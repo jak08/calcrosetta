@@ -1,0 +1,571 @@
+{
+  "pack_id": "hp35s.summation",
+  "calculator_id": "hp35s",
+  "topic": "Summation, Statistics, Polar/Rect Vectors & Off-Label Engineering",
+  "manual_reference": "HP-35s User's Guide (1st Ed.), Chapter 1 (p. 1-5), Chapter 4 (pp. 4-10–4-11), Chapter 9 (p. 9-5), Chapter 10 (p. 10-4), Chapter 12 (pp. 12-1–12-12)",
+  "procedures": [
+    {
+      "task_id": "summation.clear",
+      "prerequisites": [
+        "Calculator in RPN mode (MODE → 4 RPN)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "R_SHIFT",
+          "explain": "Press blue right-shift key (↱)."
+        },
+        {
+          "type": "key",
+          "key_id": "BACKSPACE",
+          "shift": "right",
+          "function": "CLEAR",
+          "lcd_preview": "1x  2VARS  3ALL\n4Σ  5STK  6CLVAR",
+          "explain": "Opens the CLEAR menu (HP-35s User's Guide, Ch. 1, p. 1-5)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_4",
+          "lcd_preview": "0.0000\n0.0000",
+          "explain": "Selects option 4 (4Σ) to zero all six statistics registers (n, Σx, Σy, Σx², Σy², Σxy) without clearing the stack (Ch. 12, p. 12-2)."
+        }
+      ],
+      "result_state": {
+        "n, Σx, Σy, Σx², Σy², Σxy": "0",
+        "Stack": "Preserved"
+      },
+      "hidden_registers_used": [
+        "n",
+        "Σx",
+        "Σy",
+        "Σx²",
+        "Σy²",
+        "Σxy"
+      ],
+      "notes": "Like the HP-42S (and unlike the HP-15C), clearing Σ registers via ↱ CLEAR 4 leaves your X/Y/Z/T stack intact."
+    },
+    {
+      "task_id": "summation.add_pair",
+      "prerequisites": [
+        "Clear statistics registers first via ↱ CLEAR 4"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Key in y-value",
+          "explain": "In RPN two-variable entry, enter the dependent y-value first (User's Guide, Ch. 12, p. 12-2)."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "explain": "Lift y into the Y-register."
+        },
+        {
+          "type": "input",
+          "label": "Key in x-value",
+          "explain": "Enter the independent x-value into X."
+        },
+        {
+          "type": "key",
+          "key_id": "SIGMA_PLUS",
+          "lcd_preview": "y_val\n1.0000",
+          "explain": "Accumulates n, Σx, Σy, Σx², Σy², Σxy (internal registers −27 to −32) and displays n in X (pp. 12-2, 12-12)."
+        }
+      ],
+      "result_state": {
+        "X": "n (running count)",
+        "Stats Registers": "Updated n, Σx, Σy, Σx², Σy², Σxy"
+      },
+      "hidden_registers_used": [
+        "n",
+        "Σx",
+        "Σy",
+        "Σx²",
+        "Σy²",
+        "Σxy"
+      ],
+      "notes": "Repeat y ENTER x Σ+ for each pair. Press ↱ LASTx immediately after Σ+ to recall the x-value just entered (p. 12-2)."
+    },
+    {
+      "task_id": "summation.undo_pair",
+      "prerequisites": [
+        "At least 1 pair previously accumulated via Σ+"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Key in bad y-value",
+          "explain": "Re-enter the mistaken y-value (both x and y must be removed together, p. 12-2)."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "explain": "Lift y into the Y-register."
+        },
+        {
+          "type": "input",
+          "label": "Key in bad x-value",
+          "explain": "Re-enter the mistaken x-value into X."
+        },
+        {
+          "type": "key",
+          "key_id": "L_SHIFT",
+          "explain": "Press orange left-shift key (↰)."
+        },
+        {
+          "type": "key",
+          "key_id": "SIGMA_PLUS",
+          "shift": "left",
+          "function": "Σ−",
+          "lcd_preview": "y_val\n0.0000",
+          "explain": "Subtracts the (x, y) pair from all six statistics registers and decrements n (pp. 12-2–12-3)."
+        }
+      ],
+      "result_state": {
+        "X": "n − 1"
+      },
+      "hidden_registers_used": [
+        "n",
+        "Σx",
+        "Σy",
+        "Σx²",
+        "Σy²",
+        "Σxy"
+      ],
+      "notes": "After removing the mistaken pair with ↰ Σ−, enter the corrected pair with y ENTER x Σ+."
+    },
+    {
+      "task_id": "stats.mean",
+      "prerequisites": [
+        "At least 1 data point entered via Σ+"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "L_SHIFT",
+          "explain": "Press orange left-shift key (↰)."
+        },
+        {
+          "type": "key",
+          "key_id": "ADD",
+          "shift": "left",
+          "function": "x̄,ȳ",
+          "lcd_preview": "x̄  ȳ  x̄w\n",
+          "explain": "Opens the Mean menu containing x̄, ȳ, and weighted mean x̄w (User's Guide, Ch. 12, p. 12-4)."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "lcd_preview": "x̄_val",
+          "explain": "Selects x̄ (1st item) into X. Press ↰ x̄,ȳ ► ENTER for ȳ."
+        }
+      ],
+      "result_state": {
+        "X": "x̄ (or ȳ when scrolled one slot right with ►)"
+      },
+      "hidden_registers_used": [
+        "n",
+        "Σx",
+        "Σy"
+      ],
+      "notes": "Unlike the HP-15C and HP-42S (which return x̄ in X and ȳ in Y simultaneously), the HP-35s selects x̄, ȳ, or weighted mean x̄w individually from the ↰ x̄,ȳ menu (p. 12-4)."
+    },
+    {
+      "task_id": "stats.sdev",
+      "prerequisites": [
+        "At least 2 data points entered via Σ+"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "R_SHIFT",
+          "explain": "Press blue right-shift key (↱)."
+        },
+        {
+          "type": "key",
+          "key_id": "ADD",
+          "shift": "right",
+          "function": "s,σ",
+          "lcd_preview": "sx  sy  σx  σy\n",
+          "explain": "Opens the Standard Deviation menu containing sample (sx, sy) and population (σx, σy) deviations (Ch. 12, pp. 12-6–12-7)."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "lcd_preview": "sx_val",
+          "explain": "Selects sample standard deviation sx (n − 1 denominator). Use ► ENTER for sy, ►► ENTER for σx, or ►►► ENTER for σy."
+        }
+      ],
+      "result_state": {
+        "X": "sx (sample standard deviation; scroll right for sy, σx, σy)"
+      },
+      "hidden_registers_used": [
+        "n",
+        "Σx",
+        "Σx²",
+        "Σy",
+        "Σy²"
+      ],
+      "notes": "The HP-35s provides both sample (sx, sy) and population (σx, σy) standard deviations directly in the ↱ s,σ menu."
+    },
+    {
+      "task_id": "stats.linear_regression",
+      "prerequisites": [
+        "At least 2 (x, y) pairs entered via Σ+"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "L_SHIFT",
+          "explain": "Press orange left-shift key (↰)."
+        },
+        {
+          "type": "key",
+          "key_id": "SUB",
+          "shift": "left",
+          "function": "L.R.",
+          "lcd_preview": "x̂  ŷ  r  m  b\n",
+          "explain": "Opens the Linear Regression menu: x̂, ŷ, r, m (slope), and b (y-intercept) (User's Guide, Ch. 12, pp. 12-4, 12-7–12-8)."
+        },
+        {
+          "type": "key",
+          "key_id": "RIGHT",
+          "explain": "Scroll right across the L.R. menu toward m (3 presses from x̂, or press ◄ twice to wrap around to m)."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "lcd_preview": "m_val",
+          "explain": "Computes slope m into X. Repeat ↰ L.R. and scroll to b (last item) + ENTER for y-intercept b."
+        }
+      ],
+      "result_state": {
+        "X": "m (slope) or b (y-intercept), selected individually from ↰ L.R."
+      },
+      "hidden_registers_used": [
+        "n",
+        "Σx",
+        "Σy",
+        "Σx²",
+        "Σy²",
+        "Σxy"
+      ],
+      "notes": "Tip: Pressing ◄ once from x̂ wraps directly to b, and ◄ twice wraps directly to m (saving keystrokes)."
+    },
+    {
+      "task_id": "stats.forecast_y",
+      "prerequisites": [
+        "At least 2 (x, y) pairs loaded via Σ+"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Key in target x",
+          "explain": "Enter the target x-value to forecast ŷ for (Ch. 12, p. 12-8)."
+        },
+        {
+          "type": "key",
+          "key_id": "L_SHIFT",
+          "explain": "Press orange left-shift key (↰)."
+        },
+        {
+          "type": "key",
+          "key_id": "SUB",
+          "shift": "left",
+          "function": "L.R.",
+          "lcd_preview": "x̂  ŷ  r  m  b\n",
+          "explain": "Opens the Linear Regression menu."
+        },
+        {
+          "type": "key",
+          "key_id": "RIGHT",
+          "explain": "Move selection cursor from x̂ to ŷ (2nd item; press ► again for correlation coefficient r)."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "lcd_preview": "y_hat",
+          "explain": "Computes forecasted ŷ into X."
+        }
+      ],
+      "result_state": {
+        "X": "ŷ (predicted y); select r from ↰ L.R. for correlation coefficient"
+      },
+      "hidden_registers_used": [
+        "n",
+        "Σx",
+        "Σy",
+        "Σx²",
+        "Σy²",
+        "Σxy"
+      ],
+      "notes": "You can also predict x̂ from a given y by entering y and selecting the 1st item (x̂) in ↰ L.R."
+    },
+    {
+      "task_id": "vectors.polar_to_rect",
+      "prerequisites": [
+        "Set desired angle mode (MODE → 1 DEG or 2 RAD)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "L_SHIFT",
+          "explain": "Press orange left-shift key (↰)."
+        },
+        {
+          "type": "key",
+          "key_id": "LEFT",
+          "shift": "left",
+          "function": "DISP",
+          "lcd_preview": "1FIX 2SCI 3ENG\n4ALL ... 9xiy",
+          "explain": "Open DISPLAY menu to set rectangular complex display mode (HP-35s performs polar/rect conversions via complex numbers, Ch. 4, p. 4-11)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_9",
+          "explain": "Select 9 (xiy) so polar inputs automatically display as rectangular x i y (p. 4-11)."
+        },
+        {
+          "type": "input",
+          "label": "Key in magnitude r",
+          "explain": "Enter vector magnitude r first (unlike HP-15C/42S, magnitude comes before angle in rθa notation, p. 4-11)."
+        },
+        {
+          "type": "key",
+          "key_id": "R_SHIFT",
+          "explain": "Press blue right-shift key (↱)."
+        },
+        {
+          "type": "key",
+          "key_id": "IMAG_I",
+          "shift": "right",
+          "function": "θ",
+          "lcd_preview": "10θ_",
+          "explain": "Inserts polar angle separator θ."
+        },
+        {
+          "type": "input",
+          "label": "Key in angle θ",
+          "explain": "Type angle θ in current DEG/RAD/GRAD units."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "lcd_preview": "8.6603i5.0000",
+          "explain": "Immediately converts r∠θ into rectangular components x i y in X (p. 4-11)."
+        }
+      ],
+      "result_state": {
+        "X": "Complex object x i y (where x = r·cos θ, y = r·sin θ)"
+      },
+      "hidden_registers_used": [],
+      "notes": "On the HP-35s, you can add multiple 2D polar vectors directly by entering r₁↱θθ₁ ENTER r₂↱θθ₂ + (Ch. 9, p. 9-5) — no Σ+ registers required!"
+    },
+    {
+      "task_id": "vectors.sum_resultant",
+      "prerequisites": [
+        "Set angle mode (MODE → 1 DEG or 2 RAD) and polar complex display (↰ DISP . 0 for rθa)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "L_SHIFT",
+          "explain": "Press orange left-shift key (↰)."
+        },
+        {
+          "type": "key",
+          "key_id": "LEFT",
+          "shift": "left",
+          "function": "DISP",
+          "explain": "Open DISPLAY menu to switch complex output to polar form rθa (Ch. 4, p. 4-11; Ch. 9, p. 9-5)."
+        },
+        {
+          "type": "key",
+          "key_id": "DOT",
+          "explain": "Press . then 0 for option 10 (rθa polar notation)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_0",
+          "explain": "Activates polar display rθa."
+        },
+        {
+          "type": "input",
+          "label": "Enter 1st vector (r₁ ↱θ θ₁)",
+          "explain": "Enter each 2D vector directly as a polar complex number (or recall Σx and Σy from ↱ SUMS and form Σx + i·Σy; Ch. 9, p. 9-5 & Ch. 12, p. 12-11)."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "explain": "Push 1st vector onto stack."
+        },
+        {
+          "type": "input",
+          "label": "Enter 2nd vector (r₂ ↱θ θ₂)",
+          "explain": "Enter next 2D vector in polar or rectangular form."
+        },
+        {
+          "type": "key",
+          "key_id": "ADD",
+          "lcd_preview": "R_mag θ Angle",
+          "explain": "Press + to sum vectors directly and display the polar resultant R ∠ θ in X (p. 9-5)."
+        }
+      ],
+      "result_state": {
+        "X": "Resultant R θ Angle (extract R alone with ↱ ABS, angle alone with ↰ ARG)"
+      },
+      "hidden_registers_used": [
+        "Σx",
+        "Σy"
+      ],
+      "notes": "If your x and y components were accumulated in Σ+, recall Σx (↱ SUMS ► ENTER) and Σy (↱ SUMS ►► ENTER), or add polar phasors directly with + (Ch. 9, p. 9-5)."
+    },
+    {
+      "task_id": "engineering.dot_product",
+      "prerequisites": [
+        "Clear Σ (↱ CLEAR 4), then enter each pair as bᵢ ENTER aᵢ Σ+ (or use native 2D/3D vectors [a,b,c] ENTER [d,e,f] ×)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "R_SHIFT",
+          "explain": "Press blue right-shift key (↱)."
+        },
+        {
+          "type": "key",
+          "key_id": "SUB",
+          "shift": "right",
+          "function": "SUMS",
+          "lcd_preview": "n  Σx  Σy  Σx²  Σy²  Σxy",
+          "explain": "Opens the SUMS menu exposing all six statistics registers (User's Guide, Ch. 12, p. 12-11)."
+        },
+        {
+          "type": "key",
+          "key_id": "LEFT",
+          "explain": "Press ◄ once to wrap directly to Σxy (last item in SUMS menu; equivalent to pressing ► five times)."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "lcd_preview": "14.0000",
+          "explain": "Recalls Σxy = a · b into X for vectors of arbitrary dimension N (p. 12-11)."
+        }
+      ],
+      "result_state": {
+        "X": "Σxy = N-dimensional dot product a · b"
+      },
+      "hidden_registers_used": [
+        "Σxy"
+      ],
+      "notes": "For 2D or 3D vectors, the HP-35s also supports native bracket vectors via ↱ [] and ↰ , : entering [1,2,3] ENTER [4,5,6] × computes the dot product directly (Ch. 10, p. 10-4)!"
+    },
+    {
+      "task_id": "engineering.rms",
+      "prerequisites": [
+        "Readings entered via ↱ CLEAR 4 followed by x₁ Σ+, x₂ Σ+, …"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "R_SHIFT",
+          "explain": "Press blue right-shift key (↱)."
+        },
+        {
+          "type": "key",
+          "key_id": "SUB",
+          "shift": "right",
+          "function": "SUMS",
+          "lcd_preview": "n  Σx  Σy  Σx²  Σy²  Σxy",
+          "explain": "Opens the SUMS menu (Ch. 12, p. 12-11)."
+        },
+        {
+          "type": "key",
+          "key_id": "RIGHT",
+          "explain": "Scroll right 3 times (► ► ►) to highlight Σx²."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "explain": "Recalls Σx² into X."
+        },
+        {
+          "type": "key",
+          "key_id": "R_SHIFT",
+          "explain": "Press blue right-shift key (↱)."
+        },
+        {
+          "type": "key",
+          "key_id": "SUB",
+          "shift": "right",
+          "function": "SUMS",
+          "lcd_preview": "n  Σx  Σy  Σx²  Σy²  Σxy",
+          "explain": "Re-open SUMS menu (cursor defaults to n)."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "explain": "Recalls n into X (lifts Σx² into Y)."
+        },
+        {
+          "type": "key",
+          "key_id": "DIV",
+          "explain": "Computes mean square Σx² / n."
+        },
+        {
+          "type": "key",
+          "key_id": "SQRT",
+          "lcd_preview": "RMS_val",
+          "explain": "Takes √(Σx² / n) to yield RMS."
+        }
+      ],
+      "result_state": {
+        "X": "RMS = √(Σx² / n)"
+      },
+      "hidden_registers_used": [
+        "n",
+        "Σx²"
+      ],
+      "notes": "Because SUMS gives named menu access to Σx² and n, you don't need to memorize register numbers (−30 and −27) like on the HP-15C."
+    },
+    {
+      "task_id": "engineering.weighted_mean",
+      "prerequisites": [
+        "Clear Σ (↱ CLEAR 4), then enter each item as weight ENTER value Σ+ (y = weight, x = value; Ch. 12, p. 12-4)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "L_SHIFT",
+          "explain": "Press orange left-shift key (↰)."
+        },
+        {
+          "type": "key",
+          "key_id": "ADD",
+          "shift": "left",
+          "function": "x̄,ȳ",
+          "lcd_preview": "x̄  ȳ  x̄w\n",
+          "explain": "Opens the Mean menu — the HP-35s has weighted mean (x̄w) built in (User's Guide, Ch. 12, p. 12-4)!"
+        },
+        {
+          "type": "key",
+          "key_id": "RIGHT",
+          "explain": "Press ► twice (► ►) to select x̄w (weighted mean of x using y as weights)."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "lcd_preview": "x̄w_val",
+          "explain": "Computes x̄w = Σ(yᵢ·xᵢ) / Σyᵢ directly into X (p. 12-4)."
+        }
+      ],
+      "result_state": {
+        "X": "x̄w = Σ(wᵢ·xᵢ) / Σwᵢ (weighted mean / 1D centroid)"
+      },
+      "hidden_registers_used": [
+        "Σy",
+        "Σxy"
+      ],
+      "notes": "Order check: HP-35s x̄w uses y as the weight and x as the value (weight ENTER value Σ+), matching the HP-42S WMN convention!"
+    }
+  ]
+}

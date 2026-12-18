@@ -1,0 +1,224 @@
+{
+  "pack_id": "hp35s.basics",
+  "calculator_id": "hp35s",
+  "topic": "Stack Manipulation, DISPLAY & MODE Menus, and Variable Arithmetic",
+  "manual_reference": "HP-35s User's Guide (1st Ed.), Chapter 1 (pp. 1-21–1-25), Chapter 2 (pp. 2-3–2-10), Chapter 3 (pp. 3-2–3-8), Chapter 4 (p. 4-4)",
+  "procedures": [
+    {
+      "task_id": "basics.stack_manipulation",
+      "prerequisites": [
+        "Calculator in RPN mode (MODE → 4 RPN); 2-line display shows Y above X"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "XY",
+          "lcd_preview": "4.0000\n3.0000",
+          "explain": "Swap X and Y registers without affecting Z or T (User's Guide, Ch. 2, p. 2-4)."
+        },
+        {
+          "type": "key",
+          "key_id": "RDOWN",
+          "lcd_preview": "2.0000\n4.0000",
+          "explain": "Roll the 4-level stack down one level (T→Z→Y→X→T) with zero data loss (p. 2-3)."
+        },
+        {
+          "type": "key",
+          "key_id": "R_SHIFT",
+          "explain": "Press blue right-shift key (↱)."
+        },
+        {
+          "type": "key",
+          "key_id": "RDOWN",
+          "shift": "right",
+          "function": "R↑",
+          "lcd_preview": "4.0000\n3.0000",
+          "explain": "Roll the 4-level stack up one level (X→Y→Z→T→X) — dedicated shifted key just like the HP-15C (p. 2-3)."
+        },
+        {
+          "type": "key",
+          "key_id": "R_SHIFT",
+          "explain": "Press blue right-shift key (↱)."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "shift": "right",
+          "function": "LASTx",
+          "lcd_preview": "3.0000\n12.9000",
+          "explain": "Lift stack and recall the prior X operand from LAST X for error recovery or reuse (pp. 2-8–2-10)."
+        }
+      ],
+      "result_state": {
+        "Display": "Line 1 = Y, Line 2 = X (both visible simultaneously)",
+        "Undo": "Also supports ↰ UNDO (on ←) to undo accidental operations (p. 1-11)"
+      },
+      "hidden_registers_used": [],
+      "notes": "Unlike the HP-42S, the HP-35s keeps both R↓ and ↱ R↑ directly on the keypad and adds a dedicated ↰ UNDO key."
+    },
+    {
+      "task_id": "basics.display_formats",
+      "prerequisites": [
+        "Internal precision is 12 digits (15 intermediate) regardless of display format"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "L_SHIFT",
+          "explain": "Press orange left-shift key (↰)."
+        },
+        {
+          "type": "key",
+          "key_id": "LEFT",
+          "shift": "left",
+          "function": "DISP",
+          "lcd_preview": "1FIX 2SCI 3ENG\n4ALL 5.  6,",
+          "explain": "Opens the numbered DISPLAY menu (User's Guide, Ch. 1, pp. 1-21–1-24)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_1",
+          "lcd_preview": "FIX _",
+          "explain": "Select 1 for FIX (or 2 for SCI, 3 for ENG, 4 for ALL full floating-point, p. 1-21)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_4",
+          "lcd_preview": "0.0000\n123.4568",
+          "explain": "Enter 0–9 decimal places (use .0 or .1 for 10 or 11 decimal places, p. 1-21)."
+        },
+        {
+          "type": "key",
+          "key_id": "L_SHIFT",
+          "explain": "Press orange left-shift key (↰) to inspect full precision."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "shift": "left",
+          "function": "SHOW",
+          "lcd_preview": "1.23456789500E2",
+          "explain": "Hold ↰ SHOW to temporarily display all 12 internal digits of X (p. 1-25)."
+        }
+      ],
+      "result_state": {
+        "Display": "Formatted via ↰ DISP (1 FIX, 2 SCI, 3 ENG, 4 ALL; 5/6 radix; 7/8 separator; 9/.0 complex)",
+        "ENG shift": "Use ↰ ←ENG and ↰ ENG→ (on E and ()) to shift engineering exponents by ±3 on the fly (p. 1-22)"
+      },
+      "hidden_registers_used": [],
+      "notes": "In DISPLAY, options 9 (xiy) and .0 (rθa) also control complex-number display format (p. 1-24)."
+    },
+    {
+      "task_id": "basics.angle_modes",
+      "prerequisites": [
+        "Power-up default is Degrees (no annunciator shown)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "MODE",
+          "lcd_preview": "1DEG  2RAD  3GRAD\n4RPN  5ALG",
+          "explain": "Press unshifted MODE to open the angle and entry-logic menu (User's Guide, Ch. 4, p. 4-4)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_1",
+          "lcd_preview": "0.0000\n45.0000",
+          "explain": "Press 1 for DEG (decimal Degrees, no annunciator), 2 for RAD (RAD annunciator), or 3 for GRAD (GRAD annunciator; p. 4-4)."
+        }
+      ],
+      "result_state": {
+        "Annunciator": "Blank (DEG), RAD, or GRAD",
+        "X": "Unchanged (use ↰ →RAD / ↱ →DEG on key 9 to convert angle values, p. 4-13)"
+      },
+      "hidden_registers_used": [],
+      "notes": "The same MODE key also switches between RPN (4) and Algebraic (5) operating modes (p. 1-9)."
+    },
+    {
+      "task_id": "basics.storage_recall_arithmetic",
+      "prerequisites": [
+        "26 direct letter variables A–Z (plus indirect registers via I and J)"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Key in initial value",
+          "explain": "Enter a starting value to store in variable A (User's Guide, Ch. 3, p. 3-2)."
+        },
+        {
+          "type": "key",
+          "key_id": "R_SHIFT",
+          "explain": "Press blue right-shift key (↱)."
+        },
+        {
+          "type": "key",
+          "key_id": "RCL",
+          "shift": "right",
+          "function": "STO",
+          "lcd_preview": "STO _",
+          "explain": "Begin store operation (STO is blue-shifted on the RCL key)."
+        },
+        {
+          "type": "key",
+          "key_id": "RS",
+          "lcd_preview": "0.0000\n10.0000",
+          "explain": "Press letter A (on R/S key) to store X into variable A (A–Z are printed in blue on key bottoms)."
+        },
+        {
+          "type": "input",
+          "label": "Key in operand x",
+          "explain": "Enter value to add directly into variable A."
+        },
+        {
+          "type": "key",
+          "key_id": "R_SHIFT",
+          "explain": "Press blue right-shift key (↱)."
+        },
+        {
+          "type": "key",
+          "key_id": "RCL",
+          "shift": "right",
+          "function": "STO",
+          "lcd_preview": "STO _",
+          "explain": "Start storage arithmetic (Ch. 3, p. 3-6)."
+        },
+        {
+          "type": "key",
+          "key_id": "ADD",
+          "lcd_preview": "STO+ _",
+          "explain": "Select +, −, ×, or ÷ to operate directly into the variable without changing the stack."
+        },
+        {
+          "type": "key",
+          "key_id": "RS",
+          "lcd_preview": "10.0000\n5.0000",
+          "explain": "Updates A ← A + X in place (p. 3-6)."
+        },
+        {
+          "type": "key",
+          "key_id": "RCL",
+          "lcd_preview": "RCL _",
+          "explain": "Start recall arithmetic to operate into X without lifting the stack (Ch. 3, p. 3-7)."
+        },
+        {
+          "type": "key",
+          "key_id": "MUL",
+          "lcd_preview": "RCL× _",
+          "explain": "Choose +, −, ×, or ÷ against the stored variable."
+        },
+        {
+          "type": "key",
+          "key_id": "RS",
+          "lcd_preview": "10.0000\n75.0000",
+          "explain": "Computes X ← X × A directly in X without modifying A or disturbing Y, Z, and T (p. 3-7)."
+        }
+      ],
+      "result_state": {
+        "A (after ↱ STO + A)": "old A + x",
+        "X (after RCL × A)": "old X × A (Y, Z, T preserved)"
+      },
+      "hidden_registers_used": [],
+      "notes": "Press ↰ x≷ (on RCL) + variable letter to swap X with any variable A–Z (p. 3-8). Clear all direct variables A–Z with ↱ CLEAR 2 (p. 3-6)."
+    }
+  ]
+}

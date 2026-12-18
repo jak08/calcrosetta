@@ -1,0 +1,314 @@
+{
+  "pack_id": "hp42s.basics",
+  "calculator_id": "hp42s",
+  "topic": "Stack Manipulation, DISP & MODES Soft Menus, and Register Arithmetic",
+  "manual_reference": "HP-42S Owner's Manual (7th Ed.), Chapter 1 (pp. 34–36), Chapter 2 (pp. 42–51), Chapter 3 (pp. 55–61), Chapter 5 (p. 80), Menu Maps (pp. 302, 304)",
+  "procedures": [
+    {
+      "task_id": "basics.stack_manipulation",
+      "prerequisites": [
+        "Values loaded in the 4-level RPN stack (2-line LCD always shows Y and X simultaneously)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "XY",
+          "lcd_preview": "y: 4.0000\nx: 3.0000",
+          "explain": "Swap X and Y registers without affecting Z or T (Owner's Manual, Ch. 2, p. 44)."
+        },
+        {
+          "type": "key",
+          "key_id": "RDOWN",
+          "lcd_preview": "y: 2.0000\nx: 4.0000",
+          "explain": "Roll the 4-level stack down one level (T→Z→Y→X→T) to review all registers with no data loss (p. 44)."
+        },
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "explain": "Press orange shift key (■)."
+        },
+        {
+          "type": "key",
+          "key_id": "XY",
+          "shift": "shift",
+          "function": "LASTx",
+          "lcd_preview": "y: 4.0000\nx: 12.9000",
+          "explain": "Lift stack and recall the prior X operand from LAST X for error recovery or constant reuse (pp. 48–50)."
+        }
+      ],
+      "result_state": {
+        "Y / X": "Both visible simultaneously on the 2-line dot-matrix LCD",
+        "Stack": "4-level circular stack (X, Y, Z, T) + LAST X register"
+      },
+      "hidden_registers_used": [],
+      "notes": "Roll-up (R↑) is not a dedicated key on the HP-42S—press R↓ three times, or run R↑ via ■ CATALOG → FCN (or assign R↑ to ■ CUSTOM)."
+    },
+    {
+      "task_id": "basics.display_formats",
+      "prerequisites": [
+        "Calculator in Run mode; internal precision is 12 digits (15 intermediate) regardless of display mode"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "explain": "Press orange shift key (■)."
+        },
+        {
+          "type": "key",
+          "key_id": "EEX",
+          "shift": "shift",
+          "function": "DISP",
+          "menu_row": [
+            "FIX",
+            "SCI",
+            "ENG",
+            "ALL",
+            "RDX.",
+            "RDX,"
+          ],
+          "lcd_preview": "x: 123.4568",
+          "explain": "Opens the DISP soft menu (Owner's Manual, Ch. 1, p. 34; Menu Maps, p. 302)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "SIGMA_PLUS",
+          "menu_label": "FIX",
+          "menu_row": [
+            "FIX",
+            "SCI",
+            "ENG",
+            "ALL",
+            "RDX.",
+            "RDX,"
+          ],
+          "menu_index": 0,
+          "lcd_preview": "FIX __",
+          "explain": "Select FIX (or SCI at slot 2, ENG at slot 3) to prompt for a 2-digit decimal count 00–11 (p. 34)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_0",
+          "explain": "Enter leading digit 0 for 2-digit parameter (00–11)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_4",
+          "lcd_preview": "y: 0.0000\nx: 123.4568",
+          "explain": "Sets FIX 04 (power-up default; use SCI 04 or ENG 03 similarly, p. 34)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "LOG",
+          "menu_label": "ALL",
+          "menu_row": [
+            "FIX",
+            "SCI",
+            "ENG",
+            "ALL",
+            "RDX.",
+            "RDX,"
+          ],
+          "menu_index": 3,
+          "lcd_preview": "y: 0\nx: 123.4567895",
+          "explain": "Optional: ALL displays all significant digits up to 12 without trailing zeros (p. 34)."
+        },
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "explain": "Press orange shift key (■)."
+        },
+        {
+          "type": "key",
+          "key_id": "DOT",
+          "shift": "shift",
+          "function": "SHOW",
+          "lcd_preview": "123.456789500",
+          "explain": "Hold ■ SHOW at any time to temporarily view all 12 internal digits of X (p. 36)."
+        }
+      ],
+      "result_state": {
+        "Display": "Formatted via DISP menu (FIX/SCI/ENG 00–11 or ALL; RDX./RDX, sets radix)",
+        "Internal X": "Unchanged full 12-digit precision"
+      },
+      "hidden_registers_used": [],
+      "notes": "Press EXIT to dismiss the DISP soft menu and restore the 2-line Y/X stack display. Unlike the HP-15C, the 42S includes ALL mode and supports up to 11 decimal places."
+    },
+    {
+      "task_id": "basics.angle_modes",
+      "prerequisites": [
+        "Power-up default is Degrees (no annunciator shown)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "explain": "Press orange shift key (■)."
+        },
+        {
+          "type": "key",
+          "key_id": "CHS",
+          "shift": "shift",
+          "function": "MODES",
+          "menu_row": [
+            "DEG",
+            "RAD",
+            "GRAD",
+            "",
+            "RECT",
+            "POLAR"
+          ],
+          "lcd_preview": "x: 45.0000",
+          "explain": "Opens Row 1 of the MODES soft menu (Owner's Manual, Ch. 5, p. 80; Menu Maps, p. 304)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "SIGMA_PLUS",
+          "menu_label": "DEG",
+          "menu_row": [
+            "DEG",
+            "RAD",
+            "GRAD",
+            "",
+            "RECT",
+            "POLAR"
+          ],
+          "menu_index": 0,
+          "lcd_preview": "x: 45.0000",
+          "explain": "Select DEG (Degrees; no annunciator lit, p. 80)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "INV",
+          "menu_label": "RAD",
+          "menu_row": [
+            "DEG",
+            "RAD",
+            "GRAD",
+            "",
+            "RECT",
+            "POLAR"
+          ],
+          "menu_index": 1,
+          "lcd_preview": "RAD  x: 0.7854",
+          "explain": "Select RAD (Radians; RAD annunciator lit, p. 80)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "SQRT",
+          "menu_label": "GRAD",
+          "menu_row": [
+            "DEG",
+            "RAD",
+            "GRAD",
+            "",
+            "RECT",
+            "POLAR"
+          ],
+          "menu_index": 2,
+          "lcd_preview": "GRAD  x: 50.0000",
+          "explain": "Select GRAD (Grads, 400 per circle; GRAD annunciator lit, p. 80)."
+        },
+        {
+          "type": "key",
+          "key_id": "EXIT",
+          "lcd_preview": "y: 0.0000\nx: 50.0000",
+          "explain": "Exit the MODES menu to return to the 2-line stack display."
+        }
+      ],
+      "result_state": {
+        "Annunciator": "Blank (DEG), RAD, or GRAD (active option marked with ■ in menu)",
+        "X": "Unchanged (use ■ CONVERT → →DEG or →RAD to convert an angle value)"
+      },
+      "hidden_registers_used": [],
+      "notes": "MODES Row 1 also hosts RECT and POLAR for complex-number display/entry; press ▼ in MODES for Row 2 (SIZE, QUIET, CRES, RRES, KEY, LCLBL; p. 304)."
+    },
+    {
+      "task_id": "basics.storage_recall_arithmetic",
+      "prerequisites": [
+        "Numbered registers R00–R24 exist by default (resize via ■ MODES ▼ SIZE); named variables work identically"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Key in initial value",
+          "explain": "Enter a starting number to store into register R00 (Owner's Manual, Ch. 3, pp. 56–57)."
+        },
+        {
+          "type": "key",
+          "key_id": "STO",
+          "lcd_preview": "STO __",
+          "explain": "Start store operation (prompts for a 2-digit register 00–99, stack register via DOT, or named variable)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_0",
+          "explain": "Enter tens digit 0."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_0",
+          "lcd_preview": "y: 0.0000\nx: 10.0000",
+          "explain": "Stores X into R00 (avoid R11–R16 if using default ΣREG for statistics)."
+        },
+        {
+          "type": "input",
+          "label": "Key in operand x",
+          "explain": "Enter the value to add directly to R00."
+        },
+        {
+          "type": "key",
+          "key_id": "STO",
+          "lcd_preview": "STO __",
+          "explain": "Begin storage register arithmetic (Ch. 3, p. 61)."
+        },
+        {
+          "type": "key",
+          "key_id": "ADD",
+          "lcd_preview": "STO+ __",
+          "explain": "Choose +, −, ×, or ÷ to operate directly into the destination register or variable."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_0",
+          "explain": "Enter tens digit 0."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_0",
+          "lcd_preview": "y: 10.0000\nx: 5.0000",
+          "explain": "Updates R00 ← R00 + X in place without modifying the stack (p. 61)."
+        },
+        {
+          "type": "key",
+          "key_id": "RCL",
+          "lcd_preview": "RCL __",
+          "explain": "Begin recall arithmetic to compute into X without lifting the stack (p. 61)."
+        },
+        {
+          "type": "key",
+          "key_id": "MUL",
+          "lcd_preview": "RCL× __",
+          "explain": "Choose +, −, ×, or ÷ against the stored register or named variable."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_0",
+          "explain": "Enter tens digit 0."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_0",
+          "lcd_preview": "y: 10.0000\nx: 75.0000",
+          "explain": "Computes X ← X × R00 directly in X, saving prior X in LAST X and preserving Y, Z, and T (p. 61)."
+        }
+      ],
+      "result_state": {
+        "R00 (after STO+ 00)": "old R00 + x",
+        "X (after RCL× 00)": "old X × R00 (Y, Z, T untouched; old X saved in LAST X)"
+      },
+      "hidden_registers_used": [],
+      "notes": "On the HP-42S, STO/RCL arithmetic works on numbered registers (00–99), named variables (e.g. STO× \"ABC\"), matrices, complex numbers, and even stack registers (ST X/Y/Z/T/L via DOT; pp. 58, 61)."
+    }
+  ]
+}

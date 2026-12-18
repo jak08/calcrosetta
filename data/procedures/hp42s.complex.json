@@ -1,0 +1,226 @@
+{
+  "pack_id": "hp42s.complex",
+  "calculator_id": "hp42s",
+  "topic": "Native Complex Objects, Arithmetic & Polar/Rectangular Modes",
+  "manual_reference": "HP-42S Owner's Manual (7th Ed.), Chapter 6 (pp. 90–99), Menu Maps (p. 304), Appendix C Flag 73–74 (p. 278)",
+  "procedures": [
+    {
+      "task_id": "complex.enter_and_inspect",
+      "prerequisites": [
+        "Coordinate mode set to RECT (default) via ■ MODES → RECT (or POLAR for r∠θ entry)"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Key in real part a",
+          "explain": "Enter the real part a (or magnitude r if in POLAR mode; Owner's Manual, Ch. 6, p. 91)."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "lcd_preview": "y: 2.0000\nx: 2.0000",
+          "explain": "Lift a into the Y-register."
+        },
+        {
+          "type": "input",
+          "label": "Key in imaginary part b",
+          "explain": "Enter the imaginary part b (or angle θ in POLAR mode; press +/− if negative)."
+        },
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "explain": "Press orange shift key (■)."
+        },
+        {
+          "type": "key",
+          "key_id": "STO",
+          "shift": "shift",
+          "function": "COMPLEX",
+          "lcd_preview": "y: 0.0000\nx: 2.0000 i3.0000",
+          "explain": "Combines real Y and X into a single native complex object a + ib in X — no separate Complex mode needed (pp. 91–92)."
+        },
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "explain": "Press orange shift key (■) to inspect full 12-digit precision."
+        },
+        {
+          "type": "key",
+          "key_id": "DOT",
+          "shift": "shift",
+          "function": "SHOW",
+          "lcd_preview": "2.00000000000\ni3.00000000000",
+          "explain": "Hold ■ SHOW to see both real and imaginary parts at full 12-digit precision on two lines (p. 92)."
+        },
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "explain": "Press orange shift key (■) if you want to split z back into two real stack numbers."
+        },
+        {
+          "type": "key",
+          "key_id": "STO",
+          "shift": "shift",
+          "function": "COMPLEX",
+          "lcd_preview": "y: 2.0000\nx: 3.0000",
+          "explain": "Pressing ■ COMPLEX on an existing complex number splits it back into real part a in Y and imaginary part b in X (p. 92)."
+        }
+      ],
+      "result_state": {
+        "X (combined)": "Single complex object a + ib (both parts displayed together)",
+        "Y / X (after split)": "Y = a (real), X = b (imaginary) — press x≷y if you want to swap them"
+      },
+      "hidden_registers_used": [],
+      "notes": "Unlike the HP-15C's Flag 8 parallel imaginary stack, the HP-42S treats complex numbers as first-class objects in any stack register, variable, or matrix element. Enable complex results from real inputs (e.g. √(−5)) via ■ MODES ▼ CRES (clears Flag 74, p. 278)."
+    },
+    {
+      "task_id": "complex.arithmetic",
+      "prerequisites": [
+        "Ensure RECT mode is selected via ■ MODES → RECT if entering a + ib components"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Key in a₁",
+          "explain": "Enter real part a₁ of z₁ = a₁ + b₁i (Owner's Manual, Ch. 6, p. 93)."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "explain": "Lift a₁ into Y."
+        },
+        {
+          "type": "input",
+          "label": "Key in b₁",
+          "explain": "Enter imaginary part b₁ of z₁."
+        },
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "explain": "Press orange shift key (■)."
+        },
+        {
+          "type": "key",
+          "key_id": "STO",
+          "shift": "shift",
+          "function": "COMPLEX",
+          "lcd_preview": "y: 0.0000\nx: 2.0000 i3.0000",
+          "explain": "Forms complex number z₁ in X."
+        },
+        {
+          "type": "input",
+          "label": "Key in a₂",
+          "explain": "Enter real part a₂ of z₂ (automatically lifts z₁ into Y)."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "explain": "Lift a₂ into Y (z₁ moves to Z)."
+        },
+        {
+          "type": "input",
+          "label": "Key in b₂",
+          "explain": "Enter imaginary part b₂ of z₂."
+        },
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "explain": "Press orange shift key (■)."
+        },
+        {
+          "type": "key",
+          "key_id": "STO",
+          "shift": "shift",
+          "function": "COMPLEX",
+          "lcd_preview": "y: 2.0000 i3.0000\nx: 4.0000 i5.0000",
+          "explain": "Forms z₂ in X while z₁ drops back into Y — both full complex operands are visible simultaneously."
+        },
+        {
+          "type": "key",
+          "key_id": "ADD",
+          "lcd_preview": "y: 0.0000\nx: 6.0000 i8.0000",
+          "explain": "Press +, −, ×, or ÷ (or ■ yˣ) to compute the complex result directly in X (p. 93)."
+        }
+      ],
+      "result_state": {
+        "X": "Complex result Re(z) iIm(z) (or r ∠θ in POLAR mode)",
+        "Display": "Both real and imaginary parts displayed together without holding any key"
+      },
+      "hidden_registers_used": [],
+      "notes": "On the HP-42S, +/− negates BOTH real and imaginary parts of a complex number in X (unlike the HP-15C, where CHS negates only Re(X)). Real and complex numbers can also be mixed freely in +, −, ×, ÷."
+    },
+    {
+      "task_id": "complex.polar_rect",
+      "prerequisites": [
+        "Complex number z present in the X-register; desired angle unit (DEG/RAD/GRAD) set in MODES"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "explain": "Press orange shift key (■)."
+        },
+        {
+          "type": "key",
+          "key_id": "CHS",
+          "shift": "shift",
+          "function": "MODES",
+          "menu_row": [
+            "DEG",
+            "RAD",
+            "GRAD",
+            "",
+            "RECT",
+            "POLAR"
+          ],
+          "lcd_preview": "x: -3.0000 i4.0000",
+          "explain": "Opens MODES Row 1 containing both angle modes and RECT/POLAR coordinate modes (Ch. 6, pp. 91–93; Menu Maps, p. 304)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "XEQ",
+          "menu_label": "POLAR",
+          "menu_row": [
+            "DEG",
+            "RAD",
+            "GRAD",
+            "",
+            "RECT",
+            "POLAR"
+          ],
+          "menu_index": 5,
+          "lcd_preview": "x: 5.0000 ∠126.8699",
+          "explain": "Select POLAR (sets Flag 73): immediately re-displays z in X as r ∠θ using the active DEG/RAD/GRAD unit (pp. 92–93)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "LN",
+          "menu_label": "RECT",
+          "menu_row": [
+            "DEG",
+            "RAD",
+            "GRAD",
+            "",
+            "RECT",
+            "POLAR"
+          ],
+          "menu_index": 4,
+          "lcd_preview": "x: -3.0000 i4.0000",
+          "explain": "Select RECT (clears Flag 73): immediately re-displays z in rectangular form a + ib (pp. 92–93)."
+        },
+        {
+          "type": "key",
+          "key_id": "EXIT",
+          "lcd_preview": "y: 0.0000\nx: -3.0000 i4.0000",
+          "explain": "Dismiss the MODES menu. To extract (r, θ) or (a, b) as two separate real numbers, press ■ COMPLEX in the desired mode (p. 92)."
+        }
+      ],
+      "result_state": {
+        "In POLAR mode (Flag 73 set)": "X displays r ∠θ (and r ENTER θ ■ COMPLEX enters a phasor directly!)",
+        "In RECT mode (Flag 73 clear)": "X displays a + ib (internally always stored in rectangular form)"
+      },
+      "hidden_registers_used": [],
+      "notes": "Because the HP-42S stores complex numbers internally in rectangular form, you can perform complex arithmetic directly while in POLAR mode without converting back to rectangular first (pp. 92–93)."
+    }
+  ]
+}

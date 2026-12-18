@@ -6,14 +6,34 @@
       "id": "hp15c",
       "hardware_file": "data/hardware/hp15c.hardware.json",
       "procedure_files": [
-        "data/procedures/hp15c.summation.json"
+        "data/procedures/hp15c.basics.json",
+        "data/procedures/hp15c.summation.json",
+        "data/procedures/hp15c.complex.json",
+        "data/procedures/hp15c.matrices.json",
+        "data/procedures/hp15c.solver.json",
+        "data/procedures/hp15c.programming.json"
       ]
     },
     {
       "id": "hp42s",
       "hardware_file": "data/hardware/hp42s.hardware.json",
       "procedure_files": [
-        "data/procedures/hp42s.summation.json"
+        "data/procedures/hp42s.basics.json",
+        "data/procedures/hp42s.summation.json",
+        "data/procedures/hp42s.complex.json",
+        "data/procedures/hp42s.matrices.json",
+        "data/procedures/hp42s.solver.json",
+        "data/procedures/hp42s.programming.json"
+      ]
+    },
+    {
+      "id": "hp35s",
+      "hardware_file": "data/hardware/hp35s.hardware.json",
+      "procedure_files": [
+        "data/procedures/hp35s.basics.json",
+        "data/procedures/hp35s.summation.json",
+        "data/procedures/hp35s.complex.json",
+        "data/procedures/hp35s.solver.json"
       ]
     }
   ]

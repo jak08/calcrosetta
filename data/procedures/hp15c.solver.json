@@ -1,0 +1,258 @@
+{
+  "pack_id": "hp15c.solver",
+  "calculator_id": "hp15c",
+  "topic": "Root Finding (SOLVE) & Definite Numerical Integration (∫y)",
+  "manual_reference": "HP-15C Collector's Edition Owner's Handbook, Section 13 (pp. 180–193), Section 14 (pp. 194–204), Appendices D & E (pp. 220–258); Advanced Functions Handbook, Sections 1–2 (pp. 6–60)",
+  "procedures": [
+    {
+      "task_id": "solver.find_root",
+      "prerequisites": [
+        "Equation rearranged into f(x) = 0; at least 5 free registers in memory pool for SOLVE"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "G_SHIFT",
+          "explain": "Activate blue shift layer (g)."
+        },
+        {
+          "type": "key",
+          "key_id": "RS",
+          "shift": "g",
+          "function": "P/R",
+          "lcd_preview": "000-  PRGM",
+          "explain": "Switch into Program mode to enter the subroutine for f(x) (Owner's Handbook, Section 13, p. 181)."
+        },
+        {
+          "type": "key",
+          "key_id": "F_SHIFT",
+          "explain": "Activate gold shift layer (f)."
+        },
+        {
+          "type": "key",
+          "key_id": "SST",
+          "shift": "f",
+          "function": "LBL",
+          "explain": "Start the function subroutine with a label."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_0",
+          "lcd_preview": "001-42,21, 0",
+          "explain": "Define label 0 (or any label 0–9, .0–.9, A–E, pp. 181–182)."
+        },
+        {
+          "type": "input",
+          "label": "Key in f(x) steps",
+          "explain": "Record steps computing f(x) into X; before each call, SOLVE pre-fills all four stack levels (X, Y, Z, T) with x (p. 181)."
+        },
+        {
+          "type": "key",
+          "key_id": "G_SHIFT",
+          "explain": "Activate blue shift layer (g)."
+        },
+        {
+          "type": "key",
+          "key_id": "GSB",
+          "shift": "g",
+          "function": "RTN",
+          "lcd_preview": "008-  43 32",
+          "explain": "Terminate the f(x) subroutine with g RTN (p. 182)."
+        },
+        {
+          "type": "key",
+          "key_id": "G_SHIFT",
+          "explain": "Activate blue shift layer (g)."
+        },
+        {
+          "type": "key",
+          "key_id": "RS",
+          "shift": "g",
+          "function": "P/R",
+          "lcd_preview": "0.0000",
+          "explain": "Return to Run mode."
+        },
+        {
+          "type": "input",
+          "label": "Key in 1st estimate x₁",
+          "explain": "Enter your first initial estimate of the root (e.g. 0, p. 182)."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "explain": "Lift first estimate into Y."
+        },
+        {
+          "type": "input",
+          "label": "Key in 2nd estimate x₂",
+          "explain": "Enter your second initial estimate into X (e.g. 10) to bracket or seed the search."
+        },
+        {
+          "type": "key",
+          "key_id": "F_SHIFT",
+          "explain": "Activate gold shift layer (f)."
+        },
+        {
+          "type": "key",
+          "key_id": "DIV",
+          "shift": "f",
+          "function": "SOLVE",
+          "explain": "Invoke root finder f SOLVE (pp. 181–182)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_0",
+          "lcd_preview": "5.0000",
+          "explain": "Specify subroutine label 0; display flashes 'running' while iterating, then displays the root x* in X (pp. 182–183)."
+        },
+        {
+          "type": "key",
+          "key_id": "RDOWN",
+          "lcd_preview": "5.0000",
+          "explain": "Press R↓ once to inspect prior estimate in Y, and R↓ a second time to verify f(x*) ≈ 0 in Z (p. 183)."
+        }
+      ],
+      "result_state": {
+        "X": "Root estimate x*",
+        "Y": "Previous x estimate (close to x*)",
+        "Z": "Function value f(x*) (should be 0 or near 0)"
+      },
+      "hidden_registers_used": [],
+      "notes": "Display format does not affect SOLVE accuracy (p. 182). If no root is found, Error 8 appears (press any key to inspect best x in X and f(x) in Z). SOLVE does not use the imaginary stack; see Advanced Functions Handbook Section 3 (p. 80) for complex roots."
+    },
+    {
+      "task_id": "solver.numerical_integration",
+      "prerequisites": [
+        "Set angle mode (typically g RAD for trig integrands) and choose display digits to control integration accuracy/speed (p. 200); needs 23 free registers"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "G_SHIFT",
+          "explain": "Activate blue shift layer (g)."
+        },
+        {
+          "type": "key",
+          "key_id": "RS",
+          "shift": "g",
+          "function": "P/R",
+          "lcd_preview": "000-  PRGM",
+          "explain": "Switch into Program mode to enter the integrand subroutine f(x) (Owner's Handbook, Section 14, pp. 194–195)."
+        },
+        {
+          "type": "key",
+          "key_id": "F_SHIFT",
+          "explain": "Activate gold shift layer (f)."
+        },
+        {
+          "type": "key",
+          "key_id": "SST",
+          "shift": "f",
+          "function": "LBL",
+          "explain": "Begin integrand subroutine with a label."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_0",
+          "lcd_preview": "001-42,21, 0",
+          "explain": "Assign label 0 (or any label 0–9, .0–.9, A–E)."
+        },
+        {
+          "type": "input",
+          "label": "Key in integrand f(x)",
+          "explain": "Record steps computing f(x) into X; ∫y fills X, Y, Z, and T with x before each call (p. 197)."
+        },
+        {
+          "type": "key",
+          "key_id": "G_SHIFT",
+          "explain": "Activate blue shift layer (g)."
+        },
+        {
+          "type": "key",
+          "key_id": "GSB",
+          "shift": "g",
+          "function": "RTN",
+          "lcd_preview": "004-  43 32",
+          "explain": "End the integrand subroutine with g RTN (p. 195)."
+        },
+        {
+          "type": "key",
+          "key_id": "G_SHIFT",
+          "explain": "Activate blue shift layer (g)."
+        },
+        {
+          "type": "key",
+          "key_id": "RS",
+          "shift": "g",
+          "function": "P/R",
+          "lcd_preview": "0.0000",
+          "explain": "Switch back to Run mode."
+        },
+        {
+          "type": "key",
+          "key_id": "F_SHIFT",
+          "explain": "Activate gold shift layer (f) to set desired accuracy via display format (e.g. f SCI 2 or f FIX 4, pp. 200–201)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_8",
+          "shift": "f",
+          "function": "SCI",
+          "explain": "Select SCI display mode (recommended for integration because digits specify relative accuracy, p. 200)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_2",
+          "lcd_preview": "0.00   00",
+          "explain": "Fewer displayed digits compute faster; increase digits only as needed (pp. 200–201)."
+        },
+        {
+          "type": "input",
+          "label": "Key in lower limit a",
+          "explain": "Enter lower limit of integration a (p. 195)."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "explain": "Lift lower limit a into the Y-register."
+        },
+        {
+          "type": "input",
+          "label": "Key in upper limit b",
+          "explain": "Enter upper limit of integration b into the X-register."
+        },
+        {
+          "type": "key",
+          "key_id": "F_SHIFT",
+          "explain": "Activate gold shift layer (f)."
+        },
+        {
+          "type": "key",
+          "key_id": "MUL",
+          "shift": "f",
+          "function": "∫y",
+          "explain": "Invoke numerical integration f ∫y (pp. 195–196)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_0",
+          "lcd_preview": "2.40   00",
+          "explain": "Select label 0; display flashes 'running', then returns approximate integral I in X (p. 196)."
+        },
+        {
+          "type": "key",
+          "key_id": "XY",
+          "lcd_preview": "1.88  -03",
+          "explain": "Press x≷y to inspect the upper-bound uncertainty estimate ΔI stored in Y (p. 201)."
+        }
+      ],
+      "result_state": {
+        "X": "Integral approximation I = ∫ₐᵇ f(x) dx",
+        "Y": "Uncertainty upper bound ΔI (inspect with x≷y)",
+        "Z / T": "Upper limit b / Lower limit a"
+      },
+      "hidden_registers_used": [],
+      "notes": "Remember to set g RAD for trigonometric integrands (p. 196). The display setting (FIX/SCI/ENG n) directly controls the Romberg termination accuracy and runtime (p. 200 & Appendix E, p. 245)."
+    }
+  ]
+}

@@ -1,0 +1,362 @@
+{
+  "pack_id": "hp15c.matrices",
+  "calculator_id": "hp15c",
+  "topic": "Matrix Dimensioning, Element Entry, Determinant, Inverse & Linear Systems",
+  "manual_reference": "HP-15C Collector's Edition Owner's Handbook, Section 12 (pp. 138–159); Advanced Functions Handbook, Section 4 (pp. 96–104)",
+  "procedures": [
+    {
+      "task_id": "matrices.dimension",
+      "prerequisites": [
+        "Sufficient matrix memory in common pool (up to 64 total elements across matrices A–E; check with g MEM, p. 215)"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Key in row count m",
+          "explain": "Enter the number of rows m (Owner's Handbook, Section 12, p. 141)."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "lcd_preview": "2.0000",
+          "explain": "Lift row count m into the Y-register."
+        },
+        {
+          "type": "input",
+          "label": "Key in column count n",
+          "explain": "Enter the number of columns n into the X-register."
+        },
+        {
+          "type": "key",
+          "key_id": "F_SHIFT",
+          "explain": "Activate gold shift layer (f)."
+        },
+        {
+          "type": "key",
+          "key_id": "SIN",
+          "shift": "f",
+          "function": "DIM",
+          "explain": "Invoke matrix dimensioning (f DIM, p. 141)."
+        },
+        {
+          "type": "key",
+          "key_id": "SQRT",
+          "shift": "f",
+          "function": "A",
+          "lcd_preview": "3.0000",
+          "explain": "Select matrix A (or B–E via eˣ, 10ˣ, yˣ, 1/x; no extra f prefix is needed after f DIM, pp. 78, 141)."
+        }
+      ],
+      "result_state": {
+        "Matrix A": "Dimensioned to m × n (new elements initialized to 0)",
+        "Check dimensions": "RCL f DIM A recalls m in Y and n in X (p. 142)"
+      },
+      "hidden_registers_used": [],
+      "notes": "To free all matrix memory at once, press f MATRIX 0 (redimensions A–E to 0 × 0, p. 143). Dimensioning a single matrix to 0 × 0 uses 0 f DIM A."
+    },
+    {
+      "task_id": "matrices.enter_elements",
+      "prerequisites": [
+        "Target matrix already dimensioned via f DIM A..E (e.g. 2 × 3)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "F_SHIFT",
+          "explain": "Activate gold shift layer (f)."
+        },
+        {
+          "type": "key",
+          "key_id": "CHS",
+          "shift": "f",
+          "function": "MATRIX",
+          "explain": "Open MATRIX command prefix (Owner's Handbook, Section 12, p. 143)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_1",
+          "lcd_preview": "1.0000",
+          "explain": "f MATRIX 1 sets row pointer R0 = 1 and column pointer R1 = 1 (pp. 143–144)."
+        },
+        {
+          "type": "key",
+          "key_id": "F_SHIFT",
+          "explain": "Activate gold shift layer (f)."
+        },
+        {
+          "type": "key",
+          "key_id": "RCL",
+          "shift": "f",
+          "function": "USER",
+          "lcd_preview": "1.0000 USER",
+          "explain": "Turn on USER mode so R0 and R1 auto-increment across each row after every STO or RCL (p. 144)."
+        },
+        {
+          "type": "input",
+          "label": "Key in element aᵢⱼ",
+          "explain": "Enter the next element value in row-major order (a₁₁, a₁₂, …, aₘₙ)."
+        },
+        {
+          "type": "key",
+          "key_id": "STO",
+          "explain": "Begin storing the element into the matrix."
+        },
+        {
+          "type": "key",
+          "key_id": "SQRT",
+          "shift": "f",
+          "function": "A",
+          "lcd_preview": "A   1,1",
+          "explain": "Store X at (R0, R1) of matrix A (hold briefly to view 'A row,col'); repeat input + STO A for every element (p. 144)."
+        },
+        {
+          "type": "key",
+          "key_id": "F_SHIFT",
+          "explain": "Activate gold shift layer (f) after the last element wraps R0, R1 back to 1."
+        },
+        {
+          "type": "key",
+          "key_id": "RCL",
+          "shift": "f",
+          "function": "USER",
+          "lcd_preview": "6.0000",
+          "explain": "Deactivate USER mode when finished entering elements (p. 158)."
+        }
+      ],
+      "result_state": {
+        "Matrix A": "Populated in row-major order",
+        "R0, R1": "Automatically reset to (1, 1) after the final element"
+      },
+      "hidden_registers_used": [
+        "R0",
+        "R1"
+      ],
+      "notes": "To inspect or edit a single element without touching R0/R1, put row in Y and col in X and press RCL g A (or val ENTER row ENTER col STO g A, pp. 146–147)."
+    },
+    {
+      "task_id": "matrices.determinant",
+      "prerequisites": [
+        "Square matrix A (up to 8 × 8) dimensioned and populated"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "F_SHIFT",
+          "explain": "Activate gold shift layer (f)."
+        },
+        {
+          "type": "key",
+          "key_id": "EEX",
+          "shift": "f",
+          "function": "RESULT",
+          "explain": "Designate the result matrix that will receive the LU decomposition (Owner's Handbook, pp. 148, 150)."
+        },
+        {
+          "type": "key",
+          "key_id": "EX",
+          "shift": "f",
+          "function": "B",
+          "explain": "Set matrix B as result matrix so original matrix A is preserved (use A only if overwriting A is acceptable)."
+        },
+        {
+          "type": "key",
+          "key_id": "RCL",
+          "explain": "Recall matrix descriptor into X (p. 147)."
+        },
+        {
+          "type": "key",
+          "key_id": "CHS",
+          "shift": "f",
+          "function": "MATRIX",
+          "explain": "Abbreviated key sequence RCL MATRIX (no f prefix needed after RCL, p. 78)."
+        },
+        {
+          "type": "key",
+          "key_id": "SQRT",
+          "shift": "f",
+          "function": "A",
+          "lcd_preview": "A   2  2",
+          "explain": "Places descriptor of square matrix A into X."
+        },
+        {
+          "type": "key",
+          "key_id": "F_SHIFT",
+          "explain": "Activate gold shift layer (f)."
+        },
+        {
+          "type": "key",
+          "key_id": "CHS",
+          "shift": "f",
+          "function": "MATRIX",
+          "explain": "Open MATRIX function prefix."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_9",
+          "lcd_preview": "0.6200",
+          "explain": "f MATRIX 9 computes det(A) in X and stores the LU decomposition of A in the result matrix B (p. 150)."
+        }
+      ],
+      "result_state": {
+        "X": "det(A)",
+        "Result Matrix (B)": "LU decomposition of A (displayed with two dashes, e.g. b-- 2 2)"
+      },
+      "hidden_registers_used": [],
+      "notes": "For singular matrices det(A) = 0 (or near zero due to round-off). See Advanced Functions Handbook Section 4 (pp. 96–104) for LU decomposition and condition numbers."
+    },
+    {
+      "task_id": "matrices.inverse",
+      "prerequisites": [
+        "Nonsingular square matrix A (up to 8 × 8) dimensioned and populated"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "F_SHIFT",
+          "explain": "Activate gold shift layer (f)."
+        },
+        {
+          "type": "key",
+          "key_id": "EEX",
+          "shift": "f",
+          "function": "RESULT",
+          "explain": "Designate the result matrix for A⁻¹ (Owner's Handbook, Section 12, pp. 148, 150)."
+        },
+        {
+          "type": "key",
+          "key_id": "EX",
+          "shift": "f",
+          "function": "B",
+          "explain": "Store inverse in matrix B (or choose A to invert in place and save memory)."
+        },
+        {
+          "type": "key",
+          "key_id": "RCL",
+          "explain": "Recall matrix descriptor of A into X (p. 147)."
+        },
+        {
+          "type": "key",
+          "key_id": "CHS",
+          "shift": "f",
+          "function": "MATRIX",
+          "explain": "Abbreviated key sequence RCL MATRIX."
+        },
+        {
+          "type": "key",
+          "key_id": "SQRT",
+          "shift": "f",
+          "function": "A",
+          "lcd_preview": "A   2  2",
+          "explain": "Places descriptor of matrix A into the X-register."
+        },
+        {
+          "type": "key",
+          "key_id": "INV",
+          "lcd_preview": "b   2  2",
+          "explain": "Press 1/x (or f 1/x if USER mode is active) to compute A⁻¹ into result matrix B and display its descriptor (p. 150)."
+        }
+      ],
+      "result_state": {
+        "X": "Descriptor of result matrix B (containing A⁻¹)",
+        "Matrix A": "Unchanged (unless A was designated as the result matrix)"
+      },
+      "hidden_registers_used": [],
+      "notes": "Remember: in USER mode, press f 1/x because primary 1/x acts as label E (p. 150). To read out elements of B, set f MATRIX 1, f USER, and press RCL B repeatedly."
+    },
+    {
+      "task_id": "matrices.solve_linear_system",
+      "prerequisites": [
+        "Square coefficient matrix A (n × n) and constant matrix B (n × k) dimensioned and populated"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "F_SHIFT",
+          "explain": "Activate gold shift layer (f)."
+        },
+        {
+          "type": "key",
+          "key_id": "EEX",
+          "shift": "f",
+          "function": "RESULT",
+          "explain": "Designate a result matrix for the solution X = A⁻¹B (must NOT be A, Owner's Handbook, p. 156)."
+        },
+        {
+          "type": "key",
+          "key_id": "YX",
+          "shift": "f",
+          "function": "D",
+          "explain": "Select matrix D (e.g. Silas Farmer example, p. 158) as the solution matrix."
+        },
+        {
+          "type": "key",
+          "key_id": "RCL",
+          "explain": "Recall descriptor of constant matrix B first (goes into Y after recalling A)."
+        },
+        {
+          "type": "key",
+          "key_id": "CHS",
+          "shift": "f",
+          "function": "MATRIX",
+          "explain": "Abbreviated key sequence RCL MATRIX."
+        },
+        {
+          "type": "key",
+          "key_id": "EX",
+          "shift": "f",
+          "function": "B",
+          "lcd_preview": "b   2  3",
+          "explain": "Places descriptor of constant matrix B into X (p. 158)."
+        },
+        {
+          "type": "key",
+          "key_id": "RCL",
+          "explain": "Recall descriptor of coefficient matrix A (lifts B into Y)."
+        },
+        {
+          "type": "key",
+          "key_id": "CHS",
+          "shift": "f",
+          "function": "MATRIX",
+          "explain": "Abbreviated key sequence RCL MATRIX."
+        },
+        {
+          "type": "key",
+          "key_id": "SQRT",
+          "shift": "f",
+          "function": "A",
+          "lcd_preview": "A   2  2",
+          "explain": "Places coefficient matrix A in X with constant matrix B in Y (pp. 156, 158)."
+        },
+        {
+          "type": "key",
+          "key_id": "DIV",
+          "lcd_preview": "d   2  3",
+          "explain": "Press ÷ to solve A·X = B via LU decomposition, storing solution X in result matrix D (faster and more accurate than 1/x then ×, pp. 156, 158)."
+        },
+        {
+          "type": "key",
+          "key_id": "RCL",
+          "explain": "With USER mode active and R0=R1=1, recall elements of solution matrix D sequentially."
+        },
+        {
+          "type": "key",
+          "key_id": "YX",
+          "shift": "f",
+          "function": "D",
+          "lcd_preview": "186.0000",
+          "explain": "Recalls d₁₁ (repeat RCL D to read every solved unknown, p. 158)."
+        }
+      ],
+      "result_state": {
+        "X": "Descriptor of result matrix D (solution X = A⁻¹B)",
+        "Matrix A": "Overwritten in place with its LU decomposition (shown as A--)"
+      },
+      "hidden_registers_used": [
+        "R0",
+        "R1"
+      ],
+      "notes": "Because ÷ converts A into its LU form, A cannot be the result matrix (p. 156). You can solve multiple right-hand-side columns simultaneously by making B an n × k matrix (pp. 156–158)."
+    }
+  ]
+}

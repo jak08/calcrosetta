@@ -1,0 +1,189 @@
+{
+  "pack_id": "hp35s.complex",
+  "calculator_id": "hp35s",
+  "topic": "Native Complex Objects (i & θ), Arithmetic & Polar/Rect Display",
+  "manual_reference": "HP-35s User's Guide (1st Ed.), Chapter 1 (p. 1-24), Chapter 4 (p. 4-11), Chapter 9 (pp. 9-1–9-8)",
+  "procedures": [
+    {
+      "task_id": "complex.enter_and_inspect",
+      "prerequisites": [
+        "No separate Complex mode required; complex numbers are entered directly inline with the dedicated i or ↱ θ key"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Key in real part a",
+          "explain": "Type the real part a directly (User's Guide, Ch. 9, pp. 9-1–9-2)."
+        },
+        {
+          "type": "key",
+          "key_id": "IMAG_I",
+          "lcd_preview": "2i_",
+          "explain": "Press the dedicated i key to separate real and imaginary parts inline (no ENTER needed between a and b!)."
+        },
+        {
+          "type": "input",
+          "label": "Key in imaginary part b",
+          "explain": "Type imaginary part b (press +/− to make b negative)."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "lcd_preview": "2.0000i3.0000\n2.0000i3.0000",
+          "explain": "Enters z = a + bi as a single native complex object in X (p. 9-2)."
+        },
+        {
+          "type": "key",
+          "key_id": "R_SHIFT",
+          "explain": "Press blue right-shift key (↱) to inspect magnitude |z|."
+        },
+        {
+          "type": "key",
+          "key_id": "CHS",
+          "shift": "right",
+          "function": "ABS",
+          "lcd_preview": "2.0000i3.0000\n3.6056",
+          "explain": "↱ ABS returns the modulus r = |z| (press ↰ ARG on the i key to get the phase angle θ directly, p. 9-3)."
+        },
+        {
+          "type": "key",
+          "key_id": "L_SHIFT",
+          "explain": "Press orange left-shift key (↰) to check full 12-digit precision."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "shift": "left",
+          "function": "SHOW",
+          "lcd_preview": "2.00000000000i\n3.00000000000",
+          "explain": "Hold ↰ SHOW to inspect both real and imaginary parts at full 12-digit precision (p. 1-25)."
+        }
+      ],
+      "result_state": {
+        "X": "Single complex object a i b (or r θ a in polar display mode)",
+        "Magnitude / Angle": "↱ ABS gives |z|; ↰ ARG gives θ"
+      },
+      "hidden_registers_used": [],
+      "notes": "Of all three HP models, the HP-35s has the fastest complex entry thanks to its unshifted i key and blue-shifted ↱ θ key (no Flag 8 or ■ COMPLEX step needed)."
+    },
+    {
+      "task_id": "complex.arithmetic",
+      "prerequisites": [
+        "Calculator in RPN mode (MODE → 4 RPN)"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Key in a₁",
+          "explain": "Enter real part a₁ of z₁ = a₁ + b₁i (User's Guide, Ch. 9, pp. 9-2–9-5)."
+        },
+        {
+          "type": "key",
+          "key_id": "IMAG_I",
+          "lcd_preview": "2i_",
+          "explain": "Insert imaginary separator i."
+        },
+        {
+          "type": "input",
+          "label": "Key in b₁",
+          "explain": "Enter imaginary part b₁ of z₁."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "lcd_preview": "2.0000i3.0000\n2.0000i3.0000",
+          "explain": "Push z₁ onto the stack (Lifts to Y when z₂ is keyed in)."
+        },
+        {
+          "type": "input",
+          "label": "Key in a₂",
+          "explain": "Enter real part a₂ of z₂."
+        },
+        {
+          "type": "key",
+          "key_id": "IMAG_I",
+          "lcd_preview": "2.0000i3.0000\n4i_",
+          "explain": "Insert imaginary separator i."
+        },
+        {
+          "type": "input",
+          "label": "Key in b₂",
+          "explain": "Enter imaginary part b₂ of z₂."
+        },
+        {
+          "type": "key",
+          "key_id": "ADD",
+          "lcd_preview": "0.0000\n6.0000i8.0000",
+          "explain": "Press +, −, ×, or ÷ (or yˣ, √x, eˣ, LN, SIN, 1/x) to compute the complex result directly in X (pp. 9-2–9-5)."
+        }
+      ],
+      "result_state": {
+        "X": "Complex result a i b (or r θ a in polar display mode)",
+        "Stack": "Complex numbers occupy a single stack level just like on the HP-42S"
+      },
+      "hidden_registers_used": [],
+      "notes": "Real and complex numbers can be freely mixed in +, −, ×, ÷, and polar/rectangular complex operands can be mixed in the same calculation (p. 9-5)."
+    },
+    {
+      "task_id": "complex.polar_rect",
+      "prerequisites": [
+        "Set desired angle unit via MODE (1 DEG, 2 RAD, or 3 GRAD)"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Enter z (a i b or r ↱θ θ)",
+          "explain": "Have a complex number in X (you can key in either a i b or r ↱θ θ in any mode, Ch. 4, p. 4-11)."
+        },
+        {
+          "type": "key",
+          "key_id": "L_SHIFT",
+          "explain": "Press orange left-shift key (↰)."
+        },
+        {
+          "type": "key",
+          "key_id": "LEFT",
+          "shift": "left",
+          "function": "DISP",
+          "lcd_preview": "9xiy  .0rθa\n",
+          "explain": "Opens the DISPLAY menu where complex display format lives (Ch. 1, p. 1-24; Ch. 4, p. 4-11)."
+        },
+        {
+          "type": "key",
+          "key_id": "DOT",
+          "explain": "Press . then 0 to select option 10 (rθa polar display)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_0",
+          "lcd_preview": "0.0000\n5.0000θ36.8699",
+          "explain": "Immediately displays z in polar/phasor form r θ angle (using current DEG/RAD/GRAD unit, p. 1-24)."
+        },
+        {
+          "type": "key",
+          "key_id": "L_SHIFT",
+          "explain": "Press orange left-shift key (↰) to switch back to rectangular display."
+        },
+        {
+          "type": "key",
+          "key_id": "LEFT",
+          "shift": "left",
+          "function": "DISP",
+          "explain": "Re-open DISPLAY menu."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_9",
+          "lcd_preview": "0.0000\n4.0000i3.0000",
+          "explain": "Selects option 9 (xiy) to display z in rectangular form x i y (p. 4-11)."
+        }
+      ],
+      "result_state": {
+        "↰ DISP . 0": "Polar/phasor display r θ a (and ↱ ABS / ↰ ARG extract r and θ separately)",
+        "↰ DISP 9": "Rectangular display x i y"
+      },
+      "hidden_registers_used": [],
+      "notes": "Like the HP-42S, switching between 9 (xiy) and .0 (rθa) re-displays complex numbers live without altering their stored value (Ch. 1, p. 1-24 & Ch. 4, p. 4-11)."
+    }
+  ]
+}

@@ -248,13 +248,13 @@
         },
         {
           "type": "key",
-          "key_id": "G_SHIFT",
-          "explain": "Activate blue shift layer (g)."
+          "key_id": "F_SHIFT",
+          "explain": "Activate gold shift layer (f)."
         },
         {
           "type": "key",
           "key_id": "NUM_1",
-          "shift": "g",
+          "shift": "f",
           "function": "→R",
           "explain": "Converts polar (r, θ) to rectangular x (in X) and y (in Y)."
         }
@@ -293,13 +293,13 @@
         },
         {
           "type": "key",
-          "key_id": "F_SHIFT",
-          "explain": "Activate gold shift layer (f)."
+          "key_id": "G_SHIFT",
+          "explain": "Activate blue shift layer (g)."
         },
         {
           "type": "key",
           "key_id": "NUM_1",
-          "shift": "f",
+          "shift": "g",
           "function": "→P",
           "explain": "Converts (Σx, Σy) back to polar resultant."
         }

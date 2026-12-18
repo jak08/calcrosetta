@@ -1,0 +1,283 @@
+{
+  "pack_id": "hp15c.programming",
+  "calculator_id": "hp15c",
+  "topic": "Program Mode, Labels, Execution, Single-Stepping & Conditionals/Flags",
+  "manual_reference": "HP-15C Collector's Edition Owner's Handbook, Section 6 (pp. 66–81), Section 7 (pp. 82–87), Section 8 (pp. 90–99), Section 9 (pp. 101–105)",
+  "procedures": [
+    {
+      "task_id": "programming.mode_and_labels",
+      "prerequisites": [
+        "Verify available program memory with g MEM if writing long programs (Appendix C, p. 215)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "G_SHIFT",
+          "explain": "Activate blue shift layer (g)."
+        },
+        {
+          "type": "key",
+          "key_id": "RS",
+          "shift": "g",
+          "function": "P/R",
+          "lcd_preview": "000-  PRGM",
+          "explain": "Switch into Program mode (PRGM annunciator lit; keystrokes are recorded, not executed, Owner's Handbook, Section 6, p. 66)."
+        },
+        {
+          "type": "key",
+          "key_id": "F_SHIFT",
+          "explain": "Activate gold shift layer (f) (optional: clear all old programs)."
+        },
+        {
+          "type": "key",
+          "key_id": "RDOWN",
+          "shift": "f",
+          "function": "PRGM",
+          "lcd_preview": "000-  PRGM",
+          "explain": "f CLEAR PRGM in Program mode erases all program memory and resets pointer to line 000 (in Run mode it only resets to line 000 without erasing, p. 67)."
+        },
+        {
+          "type": "key",
+          "key_id": "F_SHIFT",
+          "explain": "Activate gold shift layer (f)."
+        },
+        {
+          "type": "key",
+          "key_id": "SST",
+          "shift": "f",
+          "function": "LBL",
+          "explain": "Insert a program/subroutine entry label (p. 67)."
+        },
+        {
+          "type": "key",
+          "key_id": "SQRT",
+          "shift": "f",
+          "function": "A",
+          "lcd_preview": "001-42,21,11",
+          "explain": "Assign label A (or B–E, 0–9, .0–.9; no second f prefix is needed after f LBL, pp. 67, 78)."
+        },
+        {
+          "type": "input",
+          "label": "Record keystroke body",
+          "explain": "Key in the exact RPN sequence you would use manually; each merged instruction displays its line number and row-column keycode (pp. 67, 74)."
+        },
+        {
+          "type": "key",
+          "key_id": "G_SHIFT",
+          "explain": "Activate blue shift layer (g)."
+        },
+        {
+          "type": "key",
+          "key_id": "GSB",
+          "shift": "g",
+          "function": "RTN",
+          "lcd_preview": "009-  43 32",
+          "explain": "Record g RTN to return to line 000 and halt (or return to caller if invoked as a subroutine, pp. 68, 101)."
+        }
+      ],
+      "result_state": {
+        "Program Memory": "Labeled routine stored starting at line 001 with keycode 42,21,11 (f LBL A)",
+        "Mode": "Still in PRGM mode until g P/R is pressed"
+      },
+      "hidden_registers_used": [],
+      "notes": "Up to 25 distinct labels are available: A–E, 0–9, and .0–.9. Program memory dynamically converts registers from the common pool in 7-byte blocks (p. 75 & Appendix C, p. 217)."
+    },
+    {
+      "task_id": "programming.run_and_call",
+      "prerequisites": [
+        "A labeled program (e.g. LBL A) stored in program memory"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "G_SHIFT",
+          "explain": "Activate blue shift layer (g)."
+        },
+        {
+          "type": "key",
+          "key_id": "RS",
+          "shift": "g",
+          "function": "P/R",
+          "lcd_preview": "0.0000",
+          "explain": "Exit Program mode back to Run mode (PRGM annunciator disappears, Owner's Handbook, Section 6, p. 69)."
+        },
+        {
+          "type": "input",
+          "label": "Key in input x",
+          "explain": "Place initial input value(s) on the stack (or in storage registers) as expected by your program (p. 69)."
+        },
+        {
+          "type": "key",
+          "key_id": "GSB",
+          "explain": "Call a labeled program or subroutine from any label (A–E, 0–9, .0–.9, p. 69 & Section 9, p. 101)."
+        },
+        {
+          "type": "key",
+          "key_id": "SQRT",
+          "shift": "f",
+          "function": "A",
+          "lcd_preview": "7.8313",
+          "explain": "Execute label A (for letter labels A–E you can also press f A directly, or just A with f USER active, p. 69)."
+        },
+        {
+          "type": "key",
+          "key_id": "RS",
+          "lcd_preview": "7.8313",
+          "explain": "Press R/S to run from the current program line, or to resume execution after a programmed R/S stop (pp. 68–69)."
+        }
+      ],
+      "result_state": {
+        "X": "Program result (display flashes 'running' during execution)",
+        "Program Counter": "Returns to line 000 after g RTN, or stays at current line after R/S"
+      },
+      "hidden_registers_used": [],
+      "notes": "Press any key during execution to interrupt a running program cleanly after the current step (p. 78). Subroutines called via GSB can be nested up to 7 levels deep (p. 102)."
+    },
+    {
+      "task_id": "programming.single_step",
+      "prerequisites": [
+        "Program stored in memory"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "GTO",
+          "explain": "Begin non-programmable jump to a specific line number (works in Run or Program mode, Owner's Handbook, Section 7, p. 82)."
+        },
+        {
+          "type": "key",
+          "key_id": "DOT",
+          "explain": "Prefix a 3-digit line address (GTO . nnn)."
+        },
+        {
+          "type": "input",
+          "label": "Key in 3-digit line nnn",
+          "explain": "Enter 3 digits (e.g. 000 or 011; 000 ≤ nnn ≤ 672) to position the program counter without recording GTO (p. 82)."
+        },
+        {
+          "type": "key",
+          "key_id": "SST",
+          "lcd_preview": "001-42,21,11",
+          "explain": "Single-step forward: in PRGM mode inspects next line without running; in Run mode holds to preview line, then executes it on release (pp. 82, 85)."
+        },
+        {
+          "type": "key",
+          "key_id": "G_SHIFT",
+          "explain": "Activate blue shift layer (g)."
+        },
+        {
+          "type": "key",
+          "key_id": "SST",
+          "shift": "g",
+          "function": "BST",
+          "lcd_preview": "000-",
+          "explain": "Back-step one line backward (never executes an instruction even in Run mode, pp. 82, 85)."
+        },
+        {
+          "type": "key",
+          "key_id": "BACKSPACE",
+          "lcd_preview": "000-  PRGM",
+          "explain": "In PRGM mode only, press ← to delete the currently displayed instruction line (new keystrokes insert immediately after the displayed line, pp. 83, 85)."
+        }
+      ],
+      "result_state": {
+        "In PRGM mode": "Displays line number and keycode (e.g. 007-44,40, 1); ← deletes, keys insert",
+        "In Run mode": "SST previews keycode while held and executes step upon release"
+      },
+      "hidden_registers_used": [],
+      "notes": "Hold SST or g BST in Program mode to scroll continuously through program memory (p. 82). If an Error halts a running program, press any key to clear the message then g P/R to see the offending line (p. 78)."
+    },
+    {
+      "task_id": "programming.conditionals_and_flags",
+      "prerequisites": [
+        "Calculator in Program mode (g P/R) inside a labeled routine"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "G_SHIFT",
+          "explain": "Activate blue shift layer (g)."
+        },
+        {
+          "type": "key",
+          "key_id": "DIV",
+          "shift": "g",
+          "function": "x≤y",
+          "lcd_preview": "017-  43 10",
+          "explain": "Direct conditional test x ≤ y (or press g × for x = 0). Follows the 'Do if True' rule: runs next line if true, skips 1 line if false (Owner's Handbook, Section 8, pp. 91–92)."
+        },
+        {
+          "type": "key",
+          "key_id": "G_SHIFT",
+          "explain": "Activate blue shift layer (g) for the 10 numbered comparison tests."
+        },
+        {
+          "type": "key",
+          "key_id": "SUB",
+          "shift": "g",
+          "function": "TEST",
+          "explain": "Invoke g TEST n (0: x≠0, 1: x>0, 2: x<0, 3: x≥0, 4: x≤0, 5: x=y, 6: x≠y, 7: x>y, 8: x<y, 9: x≥y; p. 91)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_5",
+          "lcd_preview": "018-43,30, 5",
+          "explain": "Example: g TEST 5 tests whether x = y (if true executes next line, typically a GTO branch; if false skips it)."
+        },
+        {
+          "type": "key",
+          "key_id": "GTO",
+          "explain": "Place a branch right after the conditional test to form a conditional jump or loop (pp. 90–92)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_1",
+          "lcd_preview": "019-  22  1",
+          "explain": "Branch target label (executes only when the preceding test is True)."
+        },
+        {
+          "type": "key",
+          "key_id": "G_SHIFT",
+          "explain": "Activate blue shift layer (g) for flag operations (user flags 0–7, system flags 8–9, p. 92)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_4",
+          "shift": "g",
+          "function": "SF",
+          "explain": "Set flag n (g SF 0..9; use g CF n to clear flag n, p. 92)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_0",
+          "lcd_preview": "020-43, 4, 0",
+          "explain": "Sets user flag 0 to True."
+        },
+        {
+          "type": "key",
+          "key_id": "G_SHIFT",
+          "explain": "Activate blue shift layer (g)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_6",
+          "shift": "g",
+          "function": "F?",
+          "explain": "Test whether flag n is set (Do-if-True rule: executes next line if set, skips 1 line if clear, p. 92)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_0",
+          "lcd_preview": "021-43, 6, 0",
+          "explain": "Tests user flag 0 (system flag 8 = Complex mode, flag 9 = overflow blink, pp. 92, 99)."
+        }
+      ],
+      "result_state": {
+        "If True": "Executes the immediately following line (commonly GTO <label>)",
+        "If False": "Skips the next single instruction and continues at line + 2"
+      },
+      "hidden_registers_used": [],
+      "notes": "For counted loops, see f ISG (increment and skip if greater) and f DSE (decrement and skip if less or equal) in Section 10 (pp. 109–110). Four tests (x=0, TEST 0 x≠0, TEST 5 x=y, TEST 6 x≠y) also work on complex values (p. 132)."
+    }
+  ]
+}

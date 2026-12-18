@@ -1,0 +1,130 @@
+{
+  "pack_id": "hp35s.solver",
+  "calculator_id": "hp35s",
+  "topic": "Equation List Root Finding (↱ SOLVE) & Numerical Integration (↰ ∫)",
+  "manual_reference": "HP-35s User's Guide (1st Ed.), Chapter 6 (pp. 6-1–6-13), Chapter 7 (pp. 7-1–7-12), Chapter 8 (pp. 8-1–8-8), Chapter 15 (pp. 15-1–15-11)",
+  "procedures": [
+    {
+      "task_id": "solver.find_root",
+      "prerequisites": [
+        "Equation entered in Equation List (EQN); optional initial guess(es) stored in the target variable or stack"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "EQN",
+          "lcd_preview": "EQN LIST TOP\n",
+          "explain": "Enter the Equation List (press ▲/▼ to select an existing equation or type a new algebraic equation such as X^2-3×X-10=0; User's Guide, Ch. 6, p. 6-4 & Ch. 7, p. 7-1)."
+        },
+        {
+          "type": "input",
+          "label": "Type/select equation",
+          "explain": "Key in variables using RCL + letter (or direct alpha in EQN mode) and press ENTER to save the equation (pp. 6-4, 7-1)."
+        },
+        {
+          "type": "key",
+          "key_id": "R_SHIFT",
+          "explain": "Press blue right-shift key (↱)."
+        },
+        {
+          "type": "key",
+          "key_id": "EQN",
+          "shift": "right",
+          "function": "SOLVE",
+          "lcd_preview": "SOLVE _",
+          "explain": "Invoke ↱ SOLVE while the target equation is displayed (Ch. 7, p. 7-2)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_1",
+          "lcd_preview": "SOLVE X\nX=5.0000",
+          "explain": "Press the unknown variable letter (e.g. X on key 1); HP-35s prompts for every other variable in the equation (enter value + R/S for each) and solves for X (p. 7-2)."
+        },
+        {
+          "type": "key",
+          "key_id": "RDOWN",
+          "lcd_preview": "0.0000\n5.0000",
+          "explain": "Press R↓ to inspect prior estimate in Y and residual f(x*) ≈ 0 in Z (p. 7-2)."
+        }
+      ],
+      "result_state": {
+        "X / Variable": "Root x* (also stored into the solved variable)",
+        "Y / Z": "Previous estimate in Y; equation residual in Z (0 for exact root, p. 7-2)"
+      },
+      "hidden_registers_used": [],
+      "notes": "Unlike the HP-15C and HP-42S (which require writing an RPN program), the HP-35s can solve algebraic equations directly from its Equation List! You can also solve a keystroke program via ↰ FN= <label> then ↱ SOLVE <var> (Ch. 15, p. 15-1)."
+    },
+    {
+      "task_id": "solver.numerical_integration",
+      "prerequisites": [
+        "Set angle mode (MODE → 2 RAD for trig integrands) and set desired display precision via ↰ DISP (FIX/SCI/ENG/ALL controls integration accuracy, Ch. 8, p. 8-6)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "EQN",
+          "lcd_preview": "EQN LIST TOP\n",
+          "explain": "Enter the Equation List to store the integrand expression (e.g. COS(X×SIN(T)); User's Guide, Ch. 8, pp. 8-2–8-3)."
+        },
+        {
+          "type": "input",
+          "label": "Type integrand + ENTER",
+          "explain": "Type the algebraic integrand expression, press ENTER to save it, then press C to leave Equation mode (p. 8-3)."
+        },
+        {
+          "type": "key",
+          "key_id": "CLEAR_C",
+          "lcd_preview": "0.0000\n0.0000",
+          "explain": "Exit Equation List back to the stack to enter limits of integration."
+        },
+        {
+          "type": "input",
+          "label": "Key in lower limit a",
+          "explain": "Enter lower limit of integration a (Ch. 8, p. 8-2)."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "explain": "Lift lower limit a into the Y-register."
+        },
+        {
+          "type": "input",
+          "label": "Key in upper limit b",
+          "explain": "Enter upper limit of integration b into the X-register."
+        },
+        {
+          "type": "key",
+          "key_id": "EQN",
+          "lcd_preview": "COS(X×SIN(T))",
+          "explain": "Press EQN (and ▲/▼ if needed) to display the integrand equation (pp. 8-2–8-3)."
+        },
+        {
+          "type": "key",
+          "key_id": "L_SHIFT",
+          "explain": "Press orange left-shift key (↰)."
+        },
+        {
+          "type": "key",
+          "key_id": "EQN",
+          "shift": "left",
+          "function": "∫",
+          "lcd_preview": "∫ FN d_",
+          "explain": "Invoke numerical integration ↰ ∫ (prompts '∫ FN d_' for the variable of integration, pp. 8-2–8-3)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_9",
+          "lcd_preview": "0.0002\n2.4040",
+          "explain": "Press the variable of integration (e.g. T on key 9), respond to any constant prompts with value + R/S, and read integral I in X with uncertainty ΔI visible directly above in Y (pp. 8-3, 8-6)."
+        }
+      ],
+      "result_state": {
+        "X": "Integral approximation I = ∫ₐᵇ f(x) dx",
+        "Y": "Estimated uncertainty ΔI (visible on line 1; press x≷y to bring to X)",
+        "Z / T": "Upper limit b / Lower limit a (press R↓ R↓ to reuse limits, p. 8-2)"
+      },
+      "hidden_registers_used": [],
+      "notes": "Like the HP-15C, display format (FIX/SCI/ENG/ALL) controls integration accuracy and runtime (p. 8-6). You can also integrate a keystroke program using ↰ FN= <label> before ↰ ∫ (Ch. 15, p. 15-7)."
+    }
+  ]
+}

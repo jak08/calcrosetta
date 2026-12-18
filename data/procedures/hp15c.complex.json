@@ -1,0 +1,224 @@
+{
+  "pack_id": "hp15c.complex",
+  "calculator_id": "hp15c",
+  "topic": "Complex Mode, Entry, Arithmetic & Polar/Rectangular Conversions",
+  "manual_reference": "HP-15C Collector's Edition Owner's Handbook, Section 11 (pp. 120–137); Advanced Functions Handbook, Section 3 (pp. 65–75)",
+  "procedures": [
+    {
+      "task_id": "complex.enter_and_inspect",
+      "prerequisites": [
+        "At least 5 uncommitted registers available in memory pool (Complex mode allocates the parallel imaginary stack)"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Key in real part a",
+          "explain": "Enter the real component a of z = a + bi (Owner's Handbook, Section 11, p. 121)."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "lcd_preview": "2.0000",
+          "explain": "Lift real part a into the Y-register."
+        },
+        {
+          "type": "input",
+          "label": "Key in imaginary part b",
+          "explain": "Enter the imaginary component b into X (press CHS now if b is negative)."
+        },
+        {
+          "type": "key",
+          "key_id": "F_SHIFT",
+          "explain": "Activate gold shift layer (f)."
+        },
+        {
+          "type": "key",
+          "key_id": "TAN",
+          "shift": "f",
+          "function": "I",
+          "lcd_preview": "2.0000  C",
+          "explain": "Activates Complex mode (C annunciator lit, Flag 8 set), moves b into Im(X), and drops a into Re(X) (pp. 121–122)."
+        },
+        {
+          "type": "key",
+          "key_id": "F_SHIFT",
+          "explain": "Activate gold shift layer (f) to peek at the imaginary part."
+        },
+        {
+          "type": "key",
+          "key_id": "COS",
+          "shift": "f",
+          "function": "(i)",
+          "lcd_preview": "3.0000  C",
+          "explain": "Hold f (i) to temporarily display Im(X) without swapping real and imaginary parts (p. 124)."
+        },
+        {
+          "type": "key",
+          "key_id": "F_SHIFT",
+          "explain": "Activate gold shift layer (f) to swap real and imaginary parts."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_3",
+          "shift": "f",
+          "function": "Re≷Im",
+          "lcd_preview": "3.0000  C",
+          "explain": "Exchanges Re(X) and Im(X) in place so you can edit or operate on Im(X); press f Re≷Im again to swap back (p. 124)."
+        }
+      ],
+      "result_state": {
+        "Re(X) / Im(X)": "a + bi (swapped to b + ai after Re≷Im)",
+        "Flag 8 (C)": "Set (Complex mode active; clear with g CF 8 to free 5 registers)"
+      },
+      "hidden_registers_used": [],
+      "notes": "To get complex results from real inputs (e.g. √(−5) or sin⁻¹(2.404)) without combining X and Y, activate Complex mode directly via g SF 8 (p. 133). Deactivate with g CF 8 when finished (p. 121)."
+    },
+    {
+      "task_id": "complex.arithmetic",
+      "prerequisites": [
+        "At least 5 free registers for the parallel imaginary stack (C annunciator appears after first f I)"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Key in a₁",
+          "explain": "Enter real part a₁ of first complex number z₁ = a₁ + b₁i (Owner's Handbook, p. 122)."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "explain": "Lift a₁ into Y."
+        },
+        {
+          "type": "input",
+          "label": "Key in b₁",
+          "explain": "Enter imaginary part b₁ of z₁."
+        },
+        {
+          "type": "key",
+          "key_id": "F_SHIFT",
+          "explain": "Activate gold shift layer (f)."
+        },
+        {
+          "type": "key",
+          "key_id": "TAN",
+          "shift": "f",
+          "function": "I",
+          "lcd_preview": "2.0000  C",
+          "explain": "Forms z₁ = a₁ + b₁i in the complex X-register."
+        },
+        {
+          "type": "input",
+          "label": "Key in a₂",
+          "explain": "Enter real part a₂ of z₂ (automatically lifts z₁ into complex Y and clears Im(X) to 0)."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "explain": "Lift a₂ into real Y."
+        },
+        {
+          "type": "input",
+          "label": "Key in b₂",
+          "explain": "Enter imaginary part b₂ of z₂."
+        },
+        {
+          "type": "key",
+          "key_id": "F_SHIFT",
+          "explain": "Activate gold shift layer (f)."
+        },
+        {
+          "type": "key",
+          "key_id": "TAN",
+          "shift": "f",
+          "function": "I",
+          "lcd_preview": "4.0000  C",
+          "explain": "Forms z₂ = a₂ + b₂i in complex X with z₁ waiting in complex Y."
+        },
+        {
+          "type": "key",
+          "key_id": "ADD",
+          "lcd_preview": "6.0000  C",
+          "explain": "Execute +, −, ×, or ÷ (or yˣ) across both parallel stacks; displays Re(result) (pp. 122, 131)."
+        },
+        {
+          "type": "key",
+          "key_id": "F_SHIFT",
+          "explain": "Activate gold shift layer (f)."
+        },
+        {
+          "type": "key",
+          "key_id": "COS",
+          "shift": "f",
+          "function": "(i)",
+          "lcd_preview": "8.0000  C",
+          "explain": "Hold f (i) to view the imaginary part of the complex result (p. 122)."
+        }
+      ],
+      "result_state": {
+        "Re(X)": "Real part of z₁ op z₂",
+        "Im(X)": "Imaginary part of z₁ op z₂ (view via f (i) or swap via f Re≷Im)"
+      },
+      "hidden_registers_used": [],
+      "notes": "In Complex mode, CHS only negates Re(X) (not Im(X)); to negate both parts, press CHS, f Re≷Im, CHS, f Re≷Im (p. 124). Single-number functions (√x, eˣ, LN, SIN, 1/x, g ABS) also work natively on z in X (pp. 130–131)."
+    },
+    {
+      "task_id": "complex.polar_rect",
+      "prerequisites": [
+        "Complex mode active (C annunciator lit) and desired angle mode set (g DEG, g RAD, or g GRD)"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Enter z = a + bi in X",
+          "explain": "Have rectangular complex number a + bi in the complex X-register (Re(X) = a, Im(X) = b)."
+        },
+        {
+          "type": "key",
+          "key_id": "G_SHIFT",
+          "explain": "Activate blue shift layer (g)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_1",
+          "shift": "g",
+          "function": "→P",
+          "lcd_preview": "5.0000  C",
+          "explain": "Converts rectangular a + bi in complex X to polar magnitude r in Re(X) and angle θ in Im(X) (Owner's Handbook, Section 11, p. 134)."
+        },
+        {
+          "type": "key",
+          "key_id": "F_SHIFT",
+          "explain": "Activate gold shift layer (f) to inspect angle θ."
+        },
+        {
+          "type": "key",
+          "key_id": "COS",
+          "shift": "f",
+          "function": "(i)",
+          "lcd_preview": "36.8699  C",
+          "explain": "Hold f (i) to read the polar angle θ stored in Im(X) (in current DEG/RAD/GRD units)."
+        },
+        {
+          "type": "key",
+          "key_id": "F_SHIFT",
+          "explain": "Activate gold shift layer (f) to convert polar back to rectangular."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_1",
+          "shift": "f",
+          "function": "→R",
+          "lcd_preview": "4.0000  C",
+          "explain": "Converts polar (r in Re(X), θ in Im(X)) back to rectangular a in Re(X) and b in Im(X) (p. 134)."
+        }
+      ],
+      "result_state": {
+        "After g →P": "Re(X) = r (magnitude), Im(X) = θ (angle)",
+        "After f →R": "Re(X) = a = r·cos(θ), Im(X) = b = r·sin(θ)"
+      },
+      "hidden_registers_used": [],
+      "notes": "g →P and f →R are the ONLY two functions in Complex mode affected by the DEG/RAD/GRD annunciator (p. 134). Always convert phasors (r∠θ) to rectangular with f →R before doing complex arithmetic."
+    }
+  ]
+}

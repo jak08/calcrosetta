@@ -2,6 +2,16 @@
   "version": "1.0.0",
   "categories": [
     {
+      "id": "basics",
+      "label": "Stack, Entry & Modes",
+      "description": "Number entry, stack manipulation, display formats, and angle or system modes."
+    },
+    {
+      "id": "trig",
+      "label": "Trig, Logs & Conversions",
+      "description": "Trigonometric, hyperbolic, logarithmic, exponential, and unit or angle conversions."
+    },
+    {
       "id": "summation",
       "label": "Summation & Setup",
       "description": "Clearing, accumulating, and correcting running totals."
@@ -13,13 +23,43 @@
     },
     {
       "id": "vectors",
-      "label": "2D Vectors & Polar/Rect",
-      "description": "Coordinate conversions and multi-vector addition."
+      "label": "Vectors & Coordinate Systems",
+      "description": "Polar/rectangular conversions, multi-vector addition, and coordinate transforms."
+    },
+    {
+      "id": "complex",
+      "label": "Complex Numbers",
+      "description": "Complex entry, arithmetic, polar/rectangular forms, and complex functions."
+    },
+    {
+      "id": "matrices",
+      "label": "Matrices & Linear Systems",
+      "description": "Matrix entry, determinants, inverses, decompositions, and solving linear systems."
+    },
+    {
+      "id": "solver",
+      "label": "Root Finding & Integration",
+      "description": "Numerical root finding (SOLVE) and definite numerical integration."
+    },
+    {
+      "id": "programming",
+      "label": "Programming & Flags",
+      "description": "Keystroke programs, branching, loops, indirect addressing, and user/system flags."
+    },
+    {
+      "id": "finance",
+      "label": "Financial & TVM",
+      "description": "Time value of money, amortization, cash flows, NPV/IRR, and bond calculations (e.g., HP-12C)."
+    },
+    {
+      "id": "base_n",
+      "label": "Base-N, Bitwise & Computer Science",
+      "description": "HEX/DEC/OCT/BIN conversions, bitwise logic, shifts, and word-size arithmetic (e.g., HP-16C)."
     },
     {
       "id": "engineering",
-      "label": "Off-Label Engineering",
-      "description": "Dot products, RMS, and weighted means using raw Σ registers."
+      "label": "Off-Label Engineering Tricks",
+      "description": "Dot products, RMS, weighted means, and creative workflows using raw registers."
     }
   ],
   "tasks": [
@@ -160,6 +200,270 @@
         "weighted mean",
         "centroid",
         "center of mass"
+      ]
+    },
+    {
+      "id": "basics.stack_manipulation",
+      "category": "basics",
+      "title": "Stack Manipulation (x≷y, R↓, R↑, LSTx)",
+      "summary": "Swap X and Y, roll the 4-level operational stack down or up without losing values, and recover the prior X operand from LAST X.",
+      "formula": "X ≷ Y;  T → Z → Y → X → T;  LSTx → X",
+      "tags": [
+        "stack",
+        "rpn",
+        "swap",
+        "roll",
+        "lastx",
+        "undo"
+      ]
+    },
+    {
+      "id": "basics.display_formats",
+      "category": "basics",
+      "title": "Display Formats (FIX, SCI, ENG)",
+      "summary": "Set decimal rounding and exponent notation using Fixed-point, Scientific, or Engineering display modes.",
+      "formula": "FIX n,  SCI n,  ENG n  (n = 0..9)",
+      "tags": [
+        "display",
+        "fix",
+        "sci",
+        "eng",
+        "rounding",
+        "notation"
+      ]
+    },
+    {
+      "id": "basics.angle_modes",
+      "category": "basics",
+      "title": "Angle Modes (DEG, RAD, GRD)",
+      "summary": "Switch trigonometric angle units between decimal Degrees, Radians, and Grads.",
+      "formula": "360° = 2π rad = 400 grad",
+      "tags": [
+        "angle",
+        "deg",
+        "rad",
+        "grd",
+        "trig",
+        "mode"
+      ]
+    },
+    {
+      "id": "basics.storage_recall_arithmetic",
+      "category": "basics",
+      "title": "Storage & Recall Register Arithmetic (STO/RCL +, −, ×, ÷)",
+      "summary": "Perform arithmetic directly on a storage register or recall-operate into X without disturbing higher stack levels.",
+      "formula": "STO op n: Rₙ ← Rₙ op X;  RCL op n: X ← X op Rₙ",
+      "tags": [
+        "storage",
+        "registers",
+        "sto",
+        "rcl",
+        "memory",
+        "arithmetic"
+      ]
+    },
+    {
+      "id": "complex.enter_and_inspect",
+      "category": "complex",
+      "title": "Enter & Inspect Complex Numbers (Re + i·Im)",
+      "summary": "Activate Complex mode, enter a complex number a + bi, preview the imaginary part, and exchange real and imaginary parts.",
+      "formula": "z = a + b·i",
+      "tags": [
+        "complex",
+        "imaginary",
+        "re",
+        "im",
+        "flag 8",
+        "mode"
+      ]
+    },
+    {
+      "id": "complex.arithmetic",
+      "category": "complex",
+      "title": "Complex Arithmetic (+, −, ×, ÷)",
+      "summary": "Add, subtract, multiply, or divide complex numbers directly on the parallel real and imaginary stacks.",
+      "formula": "z₁ ± z₂,  z₁ · z₂,  z₁ / z₂",
+      "tags": [
+        "complex",
+        "arithmetic",
+        "add",
+        "multiply",
+        "divide",
+        "stack"
+      ]
+    },
+    {
+      "id": "complex.polar_rect",
+      "category": "complex",
+      "title": "Complex Polar ↔ Rectangular Conversion",
+      "summary": "Convert a complex number in X between rectangular components (a + bi) and polar/phasor form (r∠θ).",
+      "formula": "a + bi ↔ r·e^(iθ) = r∠θ",
+      "tags": [
+        "complex",
+        "polar",
+        "rectangular",
+        "phasor",
+        "magnitude",
+        "angle"
+      ]
+    },
+    {
+      "id": "matrices.dimension",
+      "category": "matrices",
+      "title": "Dimension a Matrix (rows × cols)",
+      "summary": "Allocate matrix memory and set the row and column dimensions of a named matrix.",
+      "formula": "A ∈ ℝ^(m×n)",
+      "tags": [
+        "matrix",
+        "dim",
+        "dimensions",
+        "setup",
+        "memory"
+      ]
+    },
+    {
+      "id": "matrices.enter_elements",
+      "category": "matrices",
+      "title": "Enter Matrix Elements Sequentially",
+      "summary": "Store all elements of a dimensioned matrix in row-major order using automatic row/column increment.",
+      "formula": "a₁₁, a₁₂, …, aₘₙ (row-major)",
+      "tags": [
+        "matrix",
+        "input",
+        "elements",
+        "user mode",
+        "r0",
+        "r1"
+      ]
+    },
+    {
+      "id": "matrices.determinant",
+      "category": "matrices",
+      "title": "Matrix Determinant (det A)",
+      "summary": "Compute the determinant of a square matrix and store its LU decomposition in the designated result matrix.",
+      "formula": "det(A) = |A|",
+      "tags": [
+        "matrix",
+        "determinant",
+        "lu",
+        "square",
+        "linear algebra"
+      ]
+    },
+    {
+      "id": "matrices.inverse",
+      "category": "matrices",
+      "title": "Matrix Inverse (A⁻¹)",
+      "summary": "Invert a nonsingular square matrix and store the inverse in the designated result matrix.",
+      "formula": "A · A⁻¹ = I",
+      "tags": [
+        "matrix",
+        "inverse",
+        "linear algebra",
+        "lu"
+      ]
+    },
+    {
+      "id": "matrices.solve_linear_system",
+      "category": "matrices",
+      "title": "Solve Linear System (A·X = B)",
+      "summary": "Solve a system of simultaneous linear equations A·X = B directly via LU decomposition without explicitly inverting A.",
+      "formula": "X = A⁻¹·B",
+      "tags": [
+        "matrix",
+        "linear system",
+        "equations",
+        "solve",
+        "lu",
+        "simultaneous"
+      ]
+    },
+    {
+      "id": "solver.find_root",
+      "category": "solver",
+      "title": "Numerical Root Finding (SOLVE f(x) = 0)",
+      "summary": "Find a real root of f(x) = 0 by writing a function subroutine and supplying two initial estimates.",
+      "formula": "f(x*) = 0",
+      "tags": [
+        "solve",
+        "root",
+        "zero",
+        "equation",
+        "numerical"
+      ]
+    },
+    {
+      "id": "solver.numerical_integration",
+      "category": "solver",
+      "title": "Definite Numerical Integration (∫ f(x) dx)",
+      "summary": "Numerically integrate a programmed function f(x) from lower limit a to upper limit b and check its uncertainty.",
+      "formula": "I = ∫ₐᵇ f(x) dx  (± ΔI)",
+      "tags": [
+        "integrate",
+        "integral",
+        "calculus",
+        "numerical",
+        "uncertainty"
+      ]
+    },
+    {
+      "id": "programming.mode_and_labels",
+      "category": "programming",
+      "title": "Enter Program Mode & Create Labels (P/R, LBL, RTN)",
+      "summary": "Switch into Program mode, clear or position program memory, create a labeled routine, and terminate with RTN.",
+      "formula": "LBL <name> … RTN",
+      "tags": [
+        "program",
+        "prgm",
+        "label",
+        "lbl",
+        "rtn",
+        "subroutine"
+      ]
+    },
+    {
+      "id": "programming.run_and_call",
+      "category": "programming",
+      "title": "Run & Call Programs (GSB, R/S, User Mode)",
+      "summary": "Switch back to Run mode, execute a labeled program or subroutine, and resume execution after an R/S halt.",
+      "formula": "GSB <label>  /  R/S",
+      "tags": [
+        "program",
+        "run",
+        "gsb",
+        "r/s",
+        "execute",
+        "subroutine"
+      ]
+    },
+    {
+      "id": "programming.single_step",
+      "category": "programming",
+      "title": "Single-Step & Debug Programs (SST, BST, GTO)",
+      "summary": "Jump to a program line, inspect keycodes step-by-step in Program mode, or execute one instruction at a time in Run mode.",
+      "formula": "GTO . nnn  /  SST  /  BST",
+      "tags": [
+        "program",
+        "debug",
+        "sst",
+        "bst",
+        "edit",
+        "step"
+      ]
+    },
+    {
+      "id": "programming.conditionals_and_flags",
+      "category": "programming",
+      "title": "Conditional Tests & Flags (x≤y, x=0, TEST n, SF/CF/F?)",
+      "summary": "Use direct comparisons, numbered TEST codes, and flags for branching and loops under the Do-if-True rule.",
+      "formula": "if (cond) execute next; else skip 1",
+      "tags": [
+        "program",
+        "conditional",
+        "branch",
+        "test",
+        "flags",
+        "loop"
       ]
     }
   ]

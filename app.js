@@ -7,8 +7,11 @@ const state = {
   tasksDoc: null,
   hardware: {},     // id -> hardware json
   procedures: {},   // calc_id -> { task_id -> procedure }
-  selectedCategory: "all",
   searchQuery: "",
+  hideEmptyCategories: true,
+  supportedOnly: false,
+  expandedCategories: new Set(),
+  searchCollapsedCategories: new Set(),
   selectedTaskId: null,
   compareMode: true,
   activeSlots: ["hp15c", "hp42s"],
@@ -17,12 +20,24 @@ const state = {
 
 async function init() {
   await loadInitialData();
-  if (state.tasksDoc.tasks.length > 0) {
+  if (state.tasksDoc && state.tasksDoc.tasks.length > 0) {
     state.selectedTaskId = state.tasksDoc.tasks[0].id;
+    initDefaultExpandedCategories();
   }
   bindUI();
   renderSidebar();
   renderStage();
+}
+
+function initDefaultExpandedCategories() {
+  state.expandedCategories.clear();
+  if (!state.tasksDoc) return;
+  const populated = new Set(state.tasksDoc.tasks.map(t => t.category));
+  for (const cat of state.tasksDoc.categories) {
+    if (populated.has(cat.id)) {
+      state.expandedCategories.add(cat.id);
+    }
+  }
 }
 
 async function loadInitialData() {
@@ -74,9 +89,70 @@ function registerProcedurePack(pack) {
   }
 }
 
+function getActiveCalculatorIds() {
+  const rawSlots = state.compareMode ? state.activeSlots : [state.activeSlots[0]];
+  return [...new Set(rawSlots.filter(cid => Boolean(state.hardware[cid])))];
+}
+
+function getTaskSupportCount(taskId, activeCalcIds) {
+  let count = 0;
+  for (const cid of activeCalcIds) {
+    if (state.procedures[cid] && state.procedures[cid][taskId]) count++;
+  }
+  return count;
+}
+
 function bindUI() {
-  document.getElementById("taskSearch").addEventListener("input", (e) => {
-    state.searchQuery = e.target.value.toLowerCase();
+  const searchInput = document.getElementById("taskSearch");
+  const clearSearchBtn = document.getElementById("clearSearchBtn");
+  const hideEmptyToggle = document.getElementById("toggleHideEmpty");
+  const supportedOnlyToggle = document.getElementById("toggleSupportedOnly");
+  const expandAllBtn = document.getElementById("expandAllBtn");
+  const collapseAllBtn = document.getElementById("collapseAllBtn");
+
+  hideEmptyToggle.checked = state.hideEmptyCategories;
+  supportedOnlyToggle.checked = state.supportedOnly;
+
+  const updateSearch = (val) => {
+    state.searchQuery = val.trim().toLowerCase();
+    state.searchCollapsedCategories.clear();
+    clearSearchBtn.classList.toggle("hidden", state.searchQuery.length === 0);
+    renderSidebar();
+  };
+
+  searchInput.addEventListener("input", (e) => updateSearch(e.target.value));
+  clearSearchBtn.addEventListener("click", () => {
+    searchInput.value = "";
+    updateSearch("");
+    searchInput.focus();
+  });
+
+  hideEmptyToggle.addEventListener("change", (e) => {
+    state.hideEmptyCategories = e.target.checked;
+    renderSidebar();
+  });
+
+  supportedOnlyToggle.addEventListener("change", (e) => {
+    state.supportedOnly = e.target.checked;
+    renderSidebar();
+  });
+
+  expandAllBtn.addEventListener("click", () => {
+    const groups = computeCategoryGroups();
+    state.searchCollapsedCategories.clear();
+    for (const g of groups) {
+      state.expandedCategories.add(g.category.id);
+    }
+    renderSidebar();
+  });
+
+  collapseAllBtn.addEventListener("click", () => {
+    const groups = computeCategoryGroups();
+    const hasSearch = state.searchQuery.length > 0;
+    for (const g of groups) {
+      state.expandedCategories.delete(g.category.id);
+      if (hasSearch) state.searchCollapsedCategories.add(g.category.id);
+    }
     renderSidebar();
   });
 
@@ -84,6 +160,7 @@ function bindUI() {
   compareBtn.addEventListener("click", () => {
     state.compareMode = !state.compareMode;
     compareBtn.textContent = state.compareMode ? "Compare: Side-by-Side" : "View: Single Calculator";
+    renderSidebar();
     renderStage();
   });
 
@@ -102,6 +179,7 @@ function bindUI() {
           loaded++;
         } else if (json.tasks && json.categories) {
           state.tasksDoc = json;
+          initDefaultExpandedCategories();
           loaded++;
         }
       } catch (err) {
@@ -117,47 +195,235 @@ function bindUI() {
   });
 }
 
-function renderSidebar() {
-  const catContainer = document.getElementById("categoryFilters");
-  catContainer.innerHTML = "";
-  const allChip = makeChip("All", "all");
-  catContainer.appendChild(allChip);
-  for (const c of state.tasksDoc.categories) {
-    catContainer.appendChild(makeChip(c.label.split(" ")[0], c.id));
-  }
-
-  const list = document.getElementById("taskList");
-  list.innerHTML = "";
-  const filtered = state.tasksDoc.tasks.filter(t => {
-    const catOk = state.selectedCategory === "all" || t.category === state.selectedCategory;
-    const q = state.searchQuery;
-    const textOk = !q || t.title.toLowerCase().includes(q) || t.summary.toLowerCase().includes(q) || (t.tags || []).some(tag => tag.toLowerCase().includes(q));
-    return catOk && textOk;
-  });
-
-  for (const t of filtered) {
-    const btn = document.createElement("button");
-    btn.className = "task-item" + (t.id === state.selectedTaskId ? " active" : "");
-    btn.innerHTML = `<div class="task-item-title">${t.title}</div><div class="task-item-cat">${t.category}</div>`;
-    btn.onclick = () => {
-      state.selectedTaskId = t.id;
-      state.stepIndex = {}; // reset steppers to step 0
-      renderSidebar();
-      renderStage();
-    };
-    list.appendChild(btn);
-  }
+function taskMatchesTokens(task, category, tokens) {
+  if (tokens.length === 0) return true;
+  const haystack = [
+    task.title || "",
+    task.summary || "",
+    task.formula || "",
+    ...(task.tags || []),
+    category.label || "",
+    category.id || "",
+    category.description || ""
+  ].join(" ").toLowerCase();
+  return tokens.every(tok => haystack.includes(tok));
 }
 
-function makeChip(label, id) {
-  const el = document.createElement("button");
-  el.className = "chip" + (state.selectedCategory === id ? " active" : "");
-  el.textContent = label;
-  el.onclick = () => {
-    state.selectedCategory = id;
-    renderSidebar();
-  };
-  return el;
+function categoryMatchesTokens(category, tokens) {
+  if (tokens.length === 0) return true;
+  const haystack = [
+    category.label || "",
+    category.id || "",
+    category.description || ""
+  ].join(" ").toLowerCase();
+  return tokens.every(tok => haystack.includes(tok));
+}
+
+function computeCategoryGroups() {
+  if (!state.tasksDoc) return [];
+  const activeCalcIds = getActiveCalculatorIds();
+  const tokens = state.searchQuery ? state.searchQuery.split(/\s+/).filter(Boolean) : [];
+  const hasSearch = tokens.length > 0;
+
+  const tasksByCategory = new Map();
+  for (const cat of state.tasksDoc.categories) {
+    tasksByCategory.set(cat.id, []);
+  }
+  for (const task of state.tasksDoc.tasks) {
+    if (!tasksByCategory.has(task.category)) {
+      tasksByCategory.set(task.category, []);
+    }
+    tasksByCategory.get(task.category).push(task);
+  }
+
+  const groups = [];
+  for (const cat of state.tasksDoc.categories) {
+    const allInCat = tasksByCategory.get(cat.id) || [];
+    const visibleTasks = allInCat.filter(task => {
+      if (state.supportedOnly && getTaskSupportCount(task.id, activeCalcIds) === 0) {
+        return false;
+      }
+      return taskMatchesTokens(task, cat, tokens);
+    });
+
+    if (visibleTasks.length === 0) {
+      if (state.hideEmptyCategories) continue;
+      if (hasSearch && !categoryMatchesTokens(cat, tokens)) continue;
+    }
+
+    groups.push({
+      category: cat,
+      tasks: visibleTasks,
+      totalInCategory: allInCat.length
+    });
+  }
+
+  return groups;
+}
+
+function renderSidebar() {
+  const list = document.getElementById("taskList");
+  const statsEl = document.getElementById("sidebarStats");
+  list.innerHTML = "";
+
+  if (!state.tasksDoc) {
+    statsEl.textContent = "0 tasks";
+    return;
+  }
+
+  const activeCalcIds = getActiveCalculatorIds();
+  const hasSearch = state.searchQuery.length > 0;
+  const groups = computeCategoryGroups();
+  const visibleTaskCount = groups.reduce((sum, g) => sum + g.tasks.length, 0);
+  const totalTaskCount = state.tasksDoc.tasks.length;
+
+  statsEl.textContent = visibleTaskCount === totalTaskCount
+    ? `${visibleTaskCount} task${visibleTaskCount === 1 ? "" : "s"} · ${groups.length} cat${groups.length === 1 ? "" : "s"}`
+    : `${visibleTaskCount} of ${totalTaskCount} tasks · ${groups.length} cat${groups.length === 1 ? "" : "s"}`;
+
+  if (groups.length === 0) {
+    const empty = document.createElement("div");
+    empty.className = "empty-state";
+    const msg = document.createElement("div");
+    if (hasSearch) {
+      msg.textContent = `No tasks match "${state.searchQuery}".`;
+    } else if (state.supportedOnly) {
+      msg.textContent = "No tasks are supported by the currently selected calculator(s).";
+    } else {
+      msg.textContent = "No categories to display.";
+    }
+    empty.appendChild(msg);
+
+    if (hasSearch || state.supportedOnly || state.hideEmptyCategories) {
+      const resetBtn = document.createElement("button");
+      resetBtn.type = "button";
+      resetBtn.className = "empty-state-btn";
+      resetBtn.textContent = hasSearch ? "Clear search" : "Reset filters";
+      resetBtn.onclick = () => {
+        if (hasSearch) {
+          document.getElementById("taskSearch").value = "";
+          state.searchQuery = "";
+          state.searchCollapsedCategories.clear();
+          document.getElementById("clearSearchBtn").classList.add("hidden");
+        } else {
+          state.supportedOnly = false;
+          state.hideEmptyCategories = false;
+          document.getElementById("toggleSupportedOnly").checked = false;
+          document.getElementById("toggleHideEmpty").checked = false;
+        }
+        renderSidebar();
+      };
+      empty.appendChild(resetBtn);
+    }
+    list.appendChild(empty);
+    return;
+  }
+
+  for (const group of groups) {
+    const { category, tasks, totalInCategory } = group;
+    const isEmpty = tasks.length === 0;
+    const isExpanded = hasSearch && !isEmpty
+      ? !state.searchCollapsedCategories.has(category.id)
+      : state.expandedCategories.has(category.id);
+
+    const groupEl = document.createElement("div");
+    groupEl.className = "cat-group" + (isExpanded ? " is-expanded" : "") + (isEmpty ? " is-empty" : "");
+    groupEl.dataset.categoryId = category.id;
+
+    const headerBtn = document.createElement("button");
+    headerBtn.type = "button";
+    headerBtn.className = "cat-header";
+    headerBtn.setAttribute("aria-expanded", String(isExpanded));
+    if (category.description) headerBtn.title = category.description;
+
+    const chevron = document.createElement("span");
+    chevron.className = "cat-chevron";
+    chevron.setAttribute("aria-hidden", "true");
+    chevron.textContent = "▾";
+
+    const labelSpan = document.createElement("span");
+    labelSpan.className = "cat-label";
+    labelSpan.textContent = category.label;
+
+    const countSpan = document.createElement("span");
+    countSpan.className = "cat-count";
+    countSpan.textContent = `(${tasks.length})`;
+
+    headerBtn.append(chevron, labelSpan, countSpan);
+    headerBtn.onclick = () => {
+      if (hasSearch && !isEmpty) {
+        if (state.searchCollapsedCategories.has(category.id)) {
+          state.searchCollapsedCategories.delete(category.id);
+        } else {
+          state.searchCollapsedCategories.add(category.id);
+        }
+      } else {
+        if (state.expandedCategories.has(category.id)) {
+          state.expandedCategories.delete(category.id);
+        } else {
+          state.expandedCategories.add(category.id);
+        }
+      }
+      renderSidebar();
+    };
+    groupEl.appendChild(headerBtn);
+
+    const bodyEl = document.createElement("div");
+    bodyEl.className = "cat-body";
+
+    if (isEmpty) {
+      const note = document.createElement("div");
+      note.className = "cat-empty-note";
+      note.textContent = totalInCategory > 0 && state.supportedOnly
+        ? "No tasks in this category are supported by the selected calculator(s)."
+        : "No tasks in this category yet.";
+      bodyEl.appendChild(note);
+    } else {
+      for (const t of tasks) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "task-item" + (t.id === state.selectedTaskId ? " active" : "");
+
+        const topRow = document.createElement("div");
+        topRow.className = "task-item-top";
+
+        const titleEl = document.createElement("div");
+        titleEl.className = "task-item-title";
+        titleEl.textContent = t.title;
+        topRow.appendChild(titleEl);
+
+        const supportCount = getTaskSupportCount(t.id, activeCalcIds);
+        if (activeCalcIds.length > 0 && supportCount < activeCalcIds.length) {
+          const badge = document.createElement("span");
+          badge.className = "task-support-badge" + (supportCount === 0 ? " is-none" : "");
+          badge.textContent = `${supportCount}/${activeCalcIds.length}`;
+          badge.title = `Procedure loaded for ${supportCount} of ${activeCalcIds.length} selected calculator(s)`;
+          topRow.appendChild(badge);
+        }
+
+        btn.appendChild(topRow);
+
+        if (t.formula) {
+          const formulaEl = document.createElement("div");
+          formulaEl.className = "task-item-formula";
+          formulaEl.textContent = t.formula;
+          btn.appendChild(formulaEl);
+        }
+
+        btn.onclick = () => {
+          state.selectedTaskId = t.id;
+          state.stepIndex = {}; // reset steppers to step 0
+          state.expandedCategories.add(category.id);
+          renderSidebar();
+          renderStage();
+        };
+        bodyEl.appendChild(btn);
+      }
+    }
+
+    groupEl.appendChild(bodyEl);
+    list.appendChild(groupEl);
+  }
 }
 
 function renderStage() {
@@ -208,16 +474,20 @@ function renderCalculatorCard(calcId, slotIdx, task) {
   select.onchange = (e) => {
     state.activeSlots[slotIdx] = e.target.value;
     state.stepIndex[slotIdx] = 0;
+    renderSidebar();
     renderStage();
   };
-  header.appendChild(select);
-  header.innerHTML += `<span class="paradigm-badge">${hw.paradigm}</span>`;
-  // Re-attach select event since innerHTML overwrote it
-  header.firstChild.replaceWith(select);
+  const badge = document.createElement("span");
+  badge.className = "paradigm-badge";
+  badge.textContent = hw.paradigm;
+  header.append(select, badge);
   card.appendChild(header);
 
   if (!proc) {
-    card.innerHTML += `<div class="step-explain">No procedure pack loaded yet for <strong>${task.id}</strong> on ${hw.name}. Drop in a JSON procedure pack to add it!</div>`;
+    const missing = document.createElement("div");
+    missing.className = "step-explain";
+    missing.innerHTML = `No procedure pack loaded yet for <strong>${task.id}</strong> on ${hw.name}. Drop in a JSON procedure pack to add it!`;
+    card.appendChild(missing);
     card.appendChild(renderKeypad(hw, null, null));
     return card;
   }

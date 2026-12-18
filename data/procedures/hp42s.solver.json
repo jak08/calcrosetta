@@ -1,0 +1,342 @@
+{
+  "pack_id": "hp42s.solver",
+  "calculator_id": "hp42s",
+  "topic": "Interactive Multi-Variable SOLVER & Numerical Integration (∫f(x))",
+  "manual_reference": "HP-42S Owner's Manual (7th Ed.), Chapter 12 (pp. 178–195), Chapter 13 (pp. 196–204), Menu Maps (pp. 307, 309)",
+  "procedures": [
+    {
+      "task_id": "solver.find_root",
+      "prerequisites": [
+        "Equation rearranged as f(vars) = 0; HP-42S Solver lets you solve for ANY declared MVAR variable without rewriting the program"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "explain": "Press orange shift key (■)."
+        },
+        {
+          "type": "key",
+          "key_id": "RS",
+          "shift": "shift",
+          "function": "PRGM",
+          "lcd_preview": "00 { 0-Byte Prgm }",
+          "explain": "Enter Program-entry mode to define the equation program (Owner's Manual, Ch. 12, p. 179)."
+        },
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "explain": "Press orange shift key (■)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_3",
+          "shift": "shift",
+          "function": "PGM.FCN",
+          "menu_row": [
+            "LBL",
+            "RTN",
+            "INPUT",
+            "VIEW",
+            "AVIEW",
+            "XEQ"
+          ],
+          "explain": "Open PGM.FCN to start the Solver program with a global label (p. 179)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "SIGMA_PLUS",
+          "menu_label": "LBL",
+          "menu_row": [
+            "LBL",
+            "RTN",
+            "INPUT",
+            "VIEW",
+            "AVIEW",
+            "XEQ"
+          ],
+          "menu_index": 0,
+          "lcd_preview": "01▸LBL \"VOL\"",
+          "explain": "Create a global alpha label (e.g. \"VOL\"); only programs with a global label followed by MVAR instructions appear in SOLVER (pp. 179, 182)."
+        },
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "explain": "Press orange shift key (■)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_7",
+          "shift": "shift",
+          "function": "SOLVER",
+          "menu_row": [
+            "MVAR",
+            "",
+            "",
+            "",
+            "PSLV",
+            "SOLVE"
+          ],
+          "explain": "In PRGM mode, ■ SOLVER opens the PRGM SOLVER submenu (Menu Maps, p. 309)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "SIGMA_PLUS",
+          "menu_label": "MVAR",
+          "menu_row": [
+            "MVAR",
+            "",
+            "",
+            "",
+            "PSLV",
+            "SOLVE"
+          ],
+          "menu_index": 0,
+          "lcd_preview": "02▸MVAR \"X\"",
+          "explain": "Declare each variable that should appear as a Solver soft key (repeat MVAR for every variable), then record the formula evaluating f(...) = 0 and RTN/END (pp. 180–182)."
+        },
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "explain": "Press orange shift key (■)."
+        },
+        {
+          "type": "key",
+          "key_id": "RS",
+          "shift": "shift",
+          "function": "PRGM",
+          "lcd_preview": "y: 0.0000\nx: 0.0000",
+          "explain": "Exit Program-entry mode back to Run mode (p. 182)."
+        },
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "explain": "Press orange shift key (■)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_7",
+          "shift": "shift",
+          "function": "SOLVER",
+          "menu_row": [
+            "VOL",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "lcd_preview": "Select Solve Program",
+          "explain": "Opens the SOLVER program catalog listing every program containing MVAR instructions (p. 182; Menu Maps, p. 307)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "SIGMA_PLUS",
+          "menu_label": "VOL",
+          "menu_row": [
+            "VOL",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "menu_index": 0,
+          "lcd_preview": "x: 0.0000",
+          "explain": "Select your program to display its custom Variable Menu (e.g. L, W, H, V; p. 182)."
+        },
+        {
+          "type": "input",
+          "label": "Store known vars (val + soft key)",
+          "explain": "For each known variable, key its value and press its variable soft key (e.g. 5 [L], 7 [W], 12 [H]); optionally store 1 or 2 guesses into the unknown (pp. 182–183)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "LOG",
+          "menu_label": "V",
+          "menu_row": [
+            "L",
+            "W",
+            "H",
+            "V",
+            "",
+            ""
+          ],
+          "menu_index": 3,
+          "lcd_preview": "V=420.0000",
+          "explain": "With no new number keyed in, press the unknown variable's soft key (e.g. V) to solve for it automatically (p. 183)."
+        }
+      ],
+      "result_state": {
+        "X / Y": "Root solution x* in X; previous estimate in Y",
+        "Z / T": "f(x*) in Z (0 for exact root); stop code 0–4 in T (0 = root found, p. 187)"
+      },
+      "hidden_registers_used": [],
+      "notes": "Press R/S or EXIT to pause a long search and R/S to resume (p. 187). Unlike the HP-15C (which solves a single x passed on the stack), the HP-42S Solver builds a named variable menu so you can solve for any variable in the equation."
+    },
+    {
+      "task_id": "solver.numerical_integration",
+      "prerequisites": [
+        "Set angle mode (e.g. ■ MODES → RAD for trig integrands) before integrating (Owner's Manual, Ch. 13, p. 201)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "explain": "Press orange shift key (■)."
+        },
+        {
+          "type": "key",
+          "key_id": "RS",
+          "shift": "shift",
+          "function": "PRGM",
+          "lcd_preview": "00 { 0-Byte Prgm }",
+          "explain": "Enter Program-entry mode to write the integrand program f(x) (Ch. 13, p. 197)."
+        },
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "explain": "Press orange shift key (■)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_8",
+          "shift": "shift",
+          "function": "∫f(x)",
+          "menu_row": [
+            "MVAR",
+            "",
+            "",
+            "",
+            "PINT",
+            "INTEG"
+          ],
+          "explain": "After creating a global LBL, press ■ ∫f(x) in PRGM mode to access MVAR (Menu Maps, p. 309)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "SIGMA_PLUS",
+          "menu_label": "MVAR",
+          "menu_row": [
+            "MVAR",
+            "",
+            "",
+            "",
+            "PINT",
+            "INTEG"
+          ],
+          "menu_index": 0,
+          "lcd_preview": "02▸MVAR \"T\"",
+          "explain": "Declare the variable of integration (and any constants) with MVAR, write the integrand expression, then exit PRGM mode via ■ PRGM (pp. 197–199)."
+        },
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "explain": "Press orange shift key (■)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_8",
+          "shift": "shift",
+          "function": "∫f(x)",
+          "menu_row": [
+            "J0",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "lcd_preview": "Select ∫f(x) Program",
+          "explain": "In Run mode, ■ ∫f(x) opens the catalog of programs with MVAR instructions (p. 199; Menu Maps, p. 309)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "SIGMA_PLUS",
+          "menu_label": "J0",
+          "menu_row": [
+            "J0",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "menu_index": 0,
+          "lcd_preview": "x: 0.0000",
+          "explain": "Select your integrand program to display its variable menu (store any constants first, then press the integration variable's key with no new input, p. 200)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "SIGMA_PLUS",
+          "menu_label": "LLIM",
+          "menu_row": [
+            "LLIM",
+            "ULIM",
+            "ACC",
+            "",
+            "",
+            "∫"
+          ],
+          "menu_index": 0,
+          "lcd_preview": "LLIM=0.0000",
+          "explain": "Key in lower limit a, then press LLIM (slot 1 of the Integration limits menu, p. 201; Menu Maps, p. 309)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "INV",
+          "menu_label": "ULIM",
+          "menu_row": [
+            "LLIM",
+            "ULIM",
+            "ACC",
+            "",
+            "",
+            "∫"
+          ],
+          "menu_index": 1,
+          "lcd_preview": "ULIM=3.1416",
+          "explain": "Key in upper limit b, then press ULIM (slot 2, p. 201)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "SQRT",
+          "menu_label": "ACC",
+          "menu_row": [
+            "LLIM",
+            "ULIM",
+            "ACC",
+            "",
+            "",
+            "∫"
+          ],
+          "menu_index": 2,
+          "lcd_preview": "ACC=0.0001",
+          "explain": "Key in relative accuracy factor (e.g. 0.0001) and press ACC (slot 3; decouples accuracy from display format, pp. 201–202)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "XEQ",
+          "menu_label": "∫",
+          "menu_row": [
+            "LLIM",
+            "ULIM",
+            "ACC",
+            "",
+            "",
+            "∫"
+          ],
+          "menu_index": 5,
+          "lcd_preview": "∫=2.4040",
+          "explain": "Press ∫ (slot 6) to compute the definite integral; press EXIT when finished to see integral I in X and uncertainty ΔI in Y (pp. 201–202)."
+        }
+      ],
+      "result_state": {
+        "X": "Integral approximation I = ∫ₐᵇ f(x) dx",
+        "Y": "Uncertainty upper bound ΔI (visible immediately above X on the 2-line display after EXIT)"
+      },
+      "hidden_registers_used": [],
+      "notes": "Unlike the HP-15C (which ties integration accuracy to the FIX/SCI/ENG display setting), the HP-42S uses an explicit ACC variable so you can keep FIX 4 while tuning accuracy independently (p. 202)."
+    }
+  ]
+}

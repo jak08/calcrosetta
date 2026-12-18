@@ -1,0 +1,372 @@
+{
+  "pack_id": "hp42s.matrices",
+  "calculator_id": "hp42s",
+  "topic": "MATRIX Soft Menu, Matrix Editor, DET, INV & SIMQ Linear Solver",
+  "manual_reference": "HP-42S Owner's Manual (7th Ed.), Chapter 14 (pp. 205–227), Menu Maps (p. 303)",
+  "procedures": [
+    {
+      "task_id": "matrices.dimension",
+      "prerequisites": [
+        "Available calculator RAM (matrix size limited only by free memory, ~7,200 bytes total)"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Key in row count m",
+          "explain": "Enter the number of rows m (Owner's Manual, Ch. 14, p. 206)."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "lcd_preview": "y: 2.0000\nx: 2.0000",
+          "explain": "Lift row count m into the Y-register."
+        },
+        {
+          "type": "input",
+          "label": "Key in column count n",
+          "explain": "Enter the number of columns n into the X-register."
+        },
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "explain": "Press orange shift key (■)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_9",
+          "shift": "shift",
+          "function": "MATRIX",
+          "menu_row": [
+            "NEW",
+            "INV",
+            "DET",
+            "TRAN",
+            "SIMQ",
+            "EDIT"
+          ],
+          "explain": "Opens MATRIX Menu Row 1 (Ch. 14, p. 206; Menu Maps, p. 303)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "SIGMA_PLUS",
+          "menu_label": "NEW",
+          "menu_row": [
+            "NEW",
+            "INV",
+            "DET",
+            "TRAN",
+            "SIMQ",
+            "EDIT"
+          ],
+          "menu_index": 0,
+          "lcd_preview": "x: [ 2x3 Matrix ]",
+          "explain": "Select NEW to create a zero-filled m × n matrix directly in the X-register (p. 206)."
+        }
+      ],
+      "result_state": {
+        "X": "[ m×n Matrix ] (save into a named variable with STO \"MAT1\")",
+        "Named alternative": "Press ▼ in MATRIX menu and select DIM to create/redimension a named matrix directly (p. 208)"
+      },
+      "hidden_registers_used": [],
+      "notes": "Unlike the HP-15C's fixed five matrices A–E (max 64 elements total), the HP-42S holds matrices directly on the stack or in arbitrarily named variables limited only by available RAM (pp. 206–208)."
+    },
+    {
+      "task_id": "matrices.enter_elements",
+      "prerequisites": [
+        "Matrix created in X via ■ MATRIX → NEW (or named matrix created via ■ MATRIX ▼ DIM)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "explain": "Press orange shift key (■)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_9",
+          "shift": "shift",
+          "function": "MATRIX",
+          "menu_row": [
+            "NEW",
+            "INV",
+            "DET",
+            "TRAN",
+            "SIMQ",
+            "EDIT"
+          ],
+          "explain": "Open the MATRIX menu (Owner's Manual, Ch. 14, p. 206)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "XEQ",
+          "menu_label": "EDIT",
+          "menu_row": [
+            "NEW",
+            "INV",
+            "DET",
+            "TRAN",
+            "SIMQ",
+            "EDIT"
+          ],
+          "menu_index": 5,
+          "lcd_preview": "1:1=0.0000",
+          "explain": "Opens the interactive Matrix Editor on the matrix in X (or use ▼ EDITN to edit a named matrix directly, pp. 206, 208, 211)."
+        },
+        {
+          "type": "input",
+          "label": "Key in element aᵢⱼ",
+          "explain": "Type the value for the currently displayed row:col coordinate (press STO if you want to store without moving)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "XEQ",
+          "menu_label": "→",
+          "menu_row": [
+            "←",
+            "OLD",
+            "↑",
+            "↓",
+            "GOTO",
+            "→"
+          ],
+          "menu_index": 5,
+          "lcd_preview": "1:2=0.0000",
+          "explain": "Press → (6th soft key) to store the value and advance across the row; use ←, ↑, ↓, GOTO, or OLD to navigate/undo (p. 211; Menu Maps, p. 303)."
+        },
+        {
+          "type": "key",
+          "key_id": "EXIT",
+          "lcd_preview": "y: 0.0000\nx: [ 2x3 Matrix ]",
+          "explain": "Exit the Matrix Editor and return the populated matrix to X (press EXIT again to close MATRIX menu, p. 206)."
+        }
+      ],
+      "result_state": {
+        "X": "Populated [ m×n Matrix ] (or updated named matrix if using EDITN)",
+        "Editor Row 2 (▼)": "INSR (insert row), DELR (delete row), WRAP, GROW (auto-expand rows)"
+      },
+      "hidden_registers_used": [],
+      "notes": "Press ▼ inside the Matrix Editor to access Row 2 ([INSR, , DELR, , WRAP, GROW]) for inserting/deleting rows or auto-growing a matrix as you type (pp. 213–214, 303)."
+    },
+    {
+      "task_id": "matrices.determinant",
+      "prerequisites": [
+        "Square matrix (real or complex) in the X-register"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "explain": "Press orange shift key (■)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_9",
+          "shift": "shift",
+          "function": "MATRIX",
+          "menu_row": [
+            "NEW",
+            "INV",
+            "DET",
+            "TRAN",
+            "SIMQ",
+            "EDIT"
+          ],
+          "lcd_preview": "x: [ 2x2 Matrix ]",
+          "explain": "Opens MATRIX Menu Row 1 (Owner's Manual, Ch. 14, p. 219; Menu Maps, p. 303)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "SQRT",
+          "menu_label": "DET",
+          "menu_row": [
+            "NEW",
+            "INV",
+            "DET",
+            "TRAN",
+            "SIMQ",
+            "EDIT"
+          ],
+          "menu_index": 2,
+          "lcd_preview": "x: 0.6200",
+          "explain": "Select DET (3rd soft key) to compute det(A) directly into X; original matrix is saved in LAST X (p. 219)."
+        }
+      ],
+      "result_state": {
+        "X": "det(A) (real or complex scalar)",
+        "LAST X": "Original matrix A (no separate RESULT matrix required)"
+      },
+      "hidden_registers_used": [],
+      "notes": "Unlike the HP-15C, DET on the HP-42S does not require designating a separate RESULT matrix and supports complex square matrices natively (p. 219)."
+    },
+    {
+      "task_id": "matrices.inverse",
+      "prerequisites": [
+        "Nonsingular square matrix (real or complex) in the X-register"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "explain": "Press orange shift key (■)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_9",
+          "shift": "shift",
+          "function": "MATRIX",
+          "menu_row": [
+            "NEW",
+            "INV",
+            "DET",
+            "TRAN",
+            "SIMQ",
+            "EDIT"
+          ],
+          "lcd_preview": "x: [ 2x2 Matrix ]",
+          "explain": "Opens MATRIX Menu Row 1 (Owner's Manual, Ch. 14, p. 219; Menu Maps, p. 303)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "INV",
+          "menu_label": "INV",
+          "menu_row": [
+            "NEW",
+            "INV",
+            "DET",
+            "TRAN",
+            "SIMQ",
+            "EDIT"
+          ],
+          "menu_index": 1,
+          "lcd_preview": "x: [ 2x2 Matrix ]",
+          "explain": "Select INV (2nd soft key) to replace X with A⁻¹ (original matrix is preserved in LAST X, p. 219)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "XEQ",
+          "menu_label": "EDIT",
+          "menu_row": [
+            "NEW",
+            "INV",
+            "DET",
+            "TRAN",
+            "SIMQ",
+            "EDIT"
+          ],
+          "menu_index": 5,
+          "lcd_preview": "1:1=1.3871",
+          "explain": "Optional: press EDIT to inspect the elements of A⁻¹ inside the Matrix Editor."
+        }
+      ],
+      "result_state": {
+        "X": "Inverse matrix [ n×n Matrix ] (A⁻¹)",
+        "LAST X": "Original matrix A"
+      },
+      "hidden_registers_used": [],
+      "notes": "INV works directly on both real and complex matrices without the HP-15C's complex-to-real Z̃ matrix transform (pp. 214, 219)."
+    },
+    {
+      "task_id": "matrices.solve_linear_system",
+      "prerequisites": [
+        "Linear system A·X = B with n equations and n unknowns (or stack matrices B in Y and A in X for direct ÷)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "explain": "Press orange shift key (■)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_9",
+          "shift": "shift",
+          "function": "MATRIX",
+          "menu_row": [
+            "NEW",
+            "INV",
+            "DET",
+            "TRAN",
+            "SIMQ",
+            "EDIT"
+          ],
+          "explain": "Opens MATRIX Menu Row 1 (Owner's Manual, Ch. 14, p. 221; Menu Maps, p. 303)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "LN",
+          "menu_label": "SIMQ",
+          "menu_row": [
+            "NEW",
+            "INV",
+            "DET",
+            "TRAN",
+            "SIMQ",
+            "EDIT"
+          ],
+          "menu_index": 4,
+          "lcd_preview": "SIMQ __",
+          "explain": "Select SIMQ (Simultaneous Linear Equations solver; prompts for 2-digit number of unknowns, p. 221)."
+        },
+        {
+          "type": "input",
+          "label": "Key in # unknowns (nn)",
+          "explain": "Enter 2-digit unknown count (e.g. 03 for 3×3 system); automatically creates MATA, MATB, and MATX (p. 221)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "SIGMA_PLUS",
+          "menu_label": "MATA",
+          "menu_row": [
+            "MATA",
+            "MATB",
+            "MATX",
+            "",
+            "",
+            ""
+          ],
+          "menu_index": 0,
+          "lcd_preview": "1:1=0.0000",
+          "explain": "Select MATA to open coefficient matrix A in the Matrix Editor; enter elements with →, then press EXIT (pp. 221–222)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "INV",
+          "menu_label": "MATB",
+          "menu_row": [
+            "MATA",
+            "MATB",
+            "MATX",
+            "",
+            "",
+            ""
+          ],
+          "menu_index": 1,
+          "lcd_preview": "1:1=0.0000",
+          "explain": "Select MATB to open the n×1 constant vector B in the Matrix Editor; enter constants with →, then press EXIT (p. 222)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "SQRT",
+          "menu_label": "MATX",
+          "menu_row": [
+            "MATA",
+            "MATB",
+            "MATX",
+            "",
+            "",
+            ""
+          ],
+          "menu_index": 2,
+          "lcd_preview": "1:1=4.0000",
+          "explain": "Select MATX to solve A·X = B and open the solved unknowns directly in the Matrix Editor; press ↓ or → to read x₁, x₂, …, xₙ (p. 222)."
+        }
+      ],
+      "result_state": {
+        "MATX": "Solution column vector X = A⁻¹B (also saved as named variable MATX)",
+        "MATA / MATB": "Preserved intact (unlike HP-15C ÷ which overwrites A with LU form)"
+      },
+      "hidden_registers_used": [],
+      "notes": "For multi-column right-hand sides B (n × k) or stack workflows, you can also push B then A onto the stack and press ÷ (Ch. 14, p. 219). SIMQ works with complex coefficients too if you enter complex numbers into MATA/MATB."
+    }
+  ]
+}

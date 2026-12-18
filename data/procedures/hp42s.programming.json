@@ -1,0 +1,360 @@
+{
+  "pack_id": "hp42s.programming",
+  "calculator_id": "hp42s",
+  "topic": "PRGM Mode, PGM.FCN Soft Menu, XEQ Execution, SST/BST & FLAGS",
+  "manual_reference": "HP-42S Owner's Manual (7th Ed.), Chapter 8 (pp. 108–120), Chapter 10 (pp. 141–154), Appendix C (pp. 273–280), Menu Maps (pp. 302, 305)",
+  "procedures": [
+    {
+      "task_id": "programming.mode_and_labels",
+      "prerequisites": [
+        "Optional: press ■ GTO . . in Run mode to jump to the end of program memory and start a clean new program space (Ch. 8, p. 118)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "explain": "Press orange shift key (■)."
+        },
+        {
+          "type": "key",
+          "key_id": "RS",
+          "shift": "shift",
+          "function": "PRGM",
+          "lcd_preview": "00 { 0-Byte Prgm }",
+          "explain": "Enter Program-entry mode (PRGM annunciator lit; keystrokes are recorded as readable mnemonic lines, Owner's Manual, Ch. 8, pp. 108–111)."
+        },
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "explain": "Press orange shift key (■)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_3",
+          "shift": "shift",
+          "function": "PGM.FCN",
+          "menu_row": [
+            "LBL",
+            "RTN",
+            "INPUT",
+            "VIEW",
+            "AVIEW",
+            "XEQ"
+          ],
+          "explain": "Opens PGM.FCN Menu Row 1 (Menu Maps, p. 305)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "SIGMA_PLUS",
+          "menu_label": "LBL",
+          "menu_row": [
+            "LBL",
+            "RTN",
+            "INPUT",
+            "VIEW",
+            "AVIEW",
+            "XEQ"
+          ],
+          "menu_index": 0,
+          "lcd_preview": "01▸LBL \"AREA\"",
+          "explain": "Select LBL and enter a global alpha name (up to 7 chars via ALPHA menu + ENTER) or a local label (00–99, A–J, a–e; p. 116)."
+        },
+        {
+          "type": "input",
+          "label": "Record keystroke body",
+          "explain": "Enter the RPN steps (plus INPUT, VIEW, or PROMPT from PGM.FCN); unlike the HP-15C's numeric keycodes, the 42S displays full English mnemonics."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "INV",
+          "menu_label": "RTN",
+          "menu_row": [
+            "LBL",
+            "RTN",
+            "INPUT",
+            "VIEW",
+            "AVIEW",
+            "XEQ"
+          ],
+          "menu_index": 1,
+          "lcd_preview": "05▸RTN\n06 END",
+          "explain": "Select RTN (2nd soft key) to terminate the routine or return from a subroutine (programs are separated by END lines, pp. 117–118)."
+        }
+      ],
+      "result_state": {
+        "Program Memory": "Readable mnemonic program starting with LBL \"NAME\" and ending with RTN / END",
+        "Delete program": "Use ■ CLEAR → CLP to delete an entire named program cleanly (p. 119)"
+      },
+      "hidden_registers_used": [],
+      "notes": "Each independent program ends with an END boundary, isolating its local labels (00–99, A–J, a–e) from other programs in memory (pp. 116–118)."
+    },
+    {
+      "task_id": "programming.run_and_call",
+      "prerequisites": [
+        "A globally labeled program stored in memory"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "explain": "Press orange shift key (■)."
+        },
+        {
+          "type": "key",
+          "key_id": "RS",
+          "shift": "shift",
+          "function": "PRGM",
+          "lcd_preview": "y: 0.0000\nx: 0.0000",
+          "explain": "Exit Program-entry mode back to Run mode (Owner's Manual, Ch. 8, p. 112)."
+        },
+        {
+          "type": "input",
+          "label": "Key in input x",
+          "explain": "Place starting value(s) on the stack if the program expects stack input (or let INPUT/PROMPT ask interactively)."
+        },
+        {
+          "type": "key",
+          "key_id": "XEQ",
+          "menu_row": [
+            "AREA",
+            "VOL",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "lcd_preview": "XEQ __",
+          "explain": "Press XEQ to open the program catalog soft menu showing all global labels (p. 112)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "SIGMA_PLUS",
+          "menu_label": "AREA",
+          "menu_row": [
+            "AREA",
+            "VOL",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "menu_index": 0,
+          "lcd_preview": "y: 5.0000\nx: 78.5398",
+          "explain": "Press the program's soft key to execute it (or press ■ ASSIGN to bind frequent programs to ■ CUSTOM, p. 112)."
+        },
+        {
+          "type": "key",
+          "key_id": "RS",
+          "lcd_preview": "y: 5.0000\nx: 78.5398",
+          "explain": "Press R/S to execute from the current program pointer, or to continue after a STOP, INPUT, or PROMPT pause (p. 112)."
+        }
+      ],
+      "result_state": {
+        "X": "Program result (or prompted variable display)",
+        "Interrupt": "Press R/S or EXIT at any time to halt a running program (p. 113)"
+      },
+      "hidden_registers_used": [],
+      "notes": "Inside a program, XEQ calls any global or local label as a subroutine (up to 8 pending RTN levels deep, Ch. 10, p. 143)."
+    },
+    {
+      "task_id": "programming.single_step",
+      "prerequisites": [
+        "Program stored in memory"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "explain": "Press orange shift key (■)."
+        },
+        {
+          "type": "key",
+          "key_id": "XEQ",
+          "shift": "shift",
+          "function": "GTO",
+          "lcd_preview": "GTO __",
+          "explain": "Begin jump to a program label or line number (works in Run or PRGM mode, Owner's Manual, Ch. 8, p. 111)."
+        },
+        {
+          "type": "key",
+          "key_id": "DOT",
+          "lcd_preview": "GTO . ____",
+          "explain": "Press . to jump by 4-digit line number (GTO . nnnn), or select a label directly from the catalog (p. 111)."
+        },
+        {
+          "type": "input",
+          "label": "Key in line # (e.g. 0001)",
+          "explain": "Positions the program pointer to that exact line without recording GTO."
+        },
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "explain": "Press orange shift key (■)."
+        },
+        {
+          "type": "key",
+          "key_id": "DOWN",
+          "shift": "shift",
+          "function": "SST",
+          "lcd_preview": "01 LBL \"AREA\"",
+          "explain": "Single-step forward: in Run mode hold ■ SST to preview the line and release to execute it (hold >2s for NULL to cancel); in PRGM mode use ▼/▲ to scroll without running (pp. 111, 114)."
+        },
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "explain": "Press orange shift key (■)."
+        },
+        {
+          "type": "key",
+          "key_id": "UP",
+          "shift": "shift",
+          "function": "BST",
+          "lcd_preview": "00 { 12-Byte Prgm }",
+          "explain": "Back-step one line upward without executing any instruction (p. 114)."
+        },
+        {
+          "type": "key",
+          "key_id": "BACKSPACE",
+          "lcd_preview": "00 { 10-Byte Prgm }",
+          "explain": "In PRGM mode, press ← to delete the currently highlighted instruction line (new steps insert after the pointer, pp. 111–112)."
+        }
+      ],
+      "result_state": {
+        "Run mode ■ SST": "Previews mnemonic while held, executes 1 step on release",
+        "PRGM mode ▲ / ▼ / ←": "Scrolls, inserts after pointer, or deletes current line"
+      },
+      "hidden_registers_used": [],
+      "notes": "In PRGM mode, unshifted ▲ and ▼ scroll quickly through program lines; in Run mode, ■ SST executes one instruction per press for interactive debugging (pp. 111, 114)."
+    },
+    {
+      "task_id": "programming.conditionals_and_flags",
+      "prerequisites": [
+        "Calculator in Program-entry mode (■ PRGM) inside a program"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "explain": "Press orange shift key (■)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_3",
+          "shift": "shift",
+          "function": "PGM.FCN",
+          "menu_row": [
+            "LBL",
+            "RTN",
+            "INPUT",
+            "VIEW",
+            "AVIEW",
+            "XEQ"
+          ],
+          "explain": "Opens PGM.FCN Menu Row 1 (Owner's Manual, Menu Maps, p. 305)."
+        },
+        {
+          "type": "key",
+          "key_id": "DOWN",
+          "menu_row": [
+            "X?0",
+            "X?Y",
+            "PROM",
+            "PSE",
+            "ISG",
+            "DSE"
+          ],
+          "explain": "Press ▼ to advance to PGM.FCN Row 2 containing X?0, X?Y, PROM, PSE, ISG, and DSE (p. 305)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "INV",
+          "menu_label": "X?Y",
+          "menu_row": [
+            "X?0",
+            "X?Y",
+            "PROM",
+            "PSE",
+            "ISG",
+            "DSE"
+          ],
+          "menu_index": 1,
+          "explain": "Open the X?Y comparison submenu (or pick X?0 at slot 1 for comparisons against 0; Ch. 10, p. 151; Menu Maps, p. 305)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "LN",
+          "menu_label": "X≤Y?",
+          "menu_row": [
+            "X=Y?",
+            "X≠Y?",
+            "X<Y?",
+            "X>Y?",
+            "X≤Y?",
+            "X≥Y?"
+          ],
+          "menu_index": 4,
+          "lcd_preview": "04▸X≤Y?",
+          "explain": "Record X≤Y? (Do-if-True rule: executes next line if true, skips 1 line if false; X?0 offers X=0?, X≠0?, X<0?, X>0?, X≤0?, X≥0?; p. 151)."
+        },
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "explain": "Press orange shift key (■) to access the dedicated FLAGS menu."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_6",
+          "shift": "shift",
+          "function": "FLAGS",
+          "menu_row": [
+            "SF",
+            "CF",
+            "FS?",
+            "FC?",
+            "FS?C",
+            "FC?C"
+          ],
+          "explain": "Opens the FLAGS soft menu (Ch. 10, pp. 149–150; Menu Maps, p. 302)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "SIGMA_PLUS",
+          "menu_label": "SF",
+          "menu_row": [
+            "SF",
+            "CF",
+            "FS?",
+            "FC?",
+            "FS?C",
+            "FC?C"
+          ],
+          "menu_index": 0,
+          "lcd_preview": "05▸SF 00",
+          "explain": "Set flag 00–99 with SF (or clear with CF); user flags are 00–10 and 81–99 (App. C, p. 273)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "SQRT",
+          "menu_label": "FS?",
+          "menu_row": [
+            "SF",
+            "CF",
+            "FS?",
+            "FC?",
+            "FS?C",
+            "FC?C"
+          ],
+          "menu_index": 2,
+          "lcd_preview": "06▸FS? 00",
+          "explain": "Test if flag is set (FS?) or clear (FC?), or test-and-clear atomically (FS?C / FC?C) under the Do-if-True rule (p. 150)."
+        }
+      ],
+      "result_state": {
+        "If True": "Executes the immediately following instruction (e.g. GTO or XEQ)",
+        "If False": "Skips the next instruction and continues at line + 2 (displays Yes/No if run interactively)"
+      },
+      "hidden_registers_used": [],
+      "notes": "Unlike the HP-15C's 10 flags and numbered TEST 0–9 codes, the HP-42S has 100 flags (00–99), test-and-clear ops (FS?C/FC?C), and full named comparison menus under X?0 and X?Y (pp. 150–151, 273)."
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "pack_id": "fx9910cw.solver",
+  "calculator_id": "fx9910cw",
+  "topic": "Equation App (Solver, Polynomial 2nd–4th Deg, Simul) & Calculus (∫, d/dx via SHIFT+CATALOG)",
+  "manual_reference": "Casio fx-9910CW (2nd Ed.) User's Guide: CATALOG List (p. 28), Function Analysis d/dx & ∫ (pp. 53–56), Equation & Solver (pp. 106–114)",
+  "procedures": [
+    {
+      "task_id": "solver.find_root",
+      "prerequisites": [
+        "Launch Equation app via HOME → 6 (2nd Ed. shortcut); pre-store any parameter variables (A–F, y, z) via VAR if needed (User's Guide, pp. 112–114)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "HOME",
+          "lcd_preview": "1:Calc  2:Stat  3:Dist\n4:Sprd  5:Tabl  6:Eqn",
+          "explain": "Open the HOME screen (p. 19)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_6",
+          "lcd_preview": "Equation\n1:Simul Equation\n2:Polynomial\n3:Solver",
+          "explain": "Press 6 (2nd Ed. shortcut) to launch the Equation app (pp. 20, 113)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_3",
+          "lcd_preview": "Solver\n(Input equation)",
+          "explain": "Press 3 (2nd Ed. shortcut) to open Newton's-method Solver (pp. 112–113)."
+        },
+        {
+          "type": "input",
+          "label": "Enter LHS using x key (e.g. x² − 2)",
+          "explain": "Key in the left-hand expression using x (or SHIFT + digit for A–F, y, z). Expressions without = are treated as f(x) = 0 (pp. 112–113)."
+        },
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "explain": "Optional: press gold SHIFT then ( for = to enter an explicit RHS (e.g. = 0 or = sin(A); p. 113)."
+        },
+        {
+          "type": "key",
+          "key_id": "LPAREN",
+          "shift": "shift",
+          "function": "=",
+          "lcd_preview": "x²−2=0",
+          "explain": "Inserts = sign (also available via CAT → Equation → =), enter RHS, then press EXE to register the equation (p. 113)."
+        },
+        {
+          "type": "key",
+          "key_id": "EXE",
+          "lcd_preview": "Solve Target: [x]\nx = 1\n[Execute]",
+          "explain": "Confirm the Solve Target variable (x) with OK, enter an initial guess (e.g. 1 + EXE), highlight Execute, and press EXE (p. 113)."
+        },
+        {
+          "type": "key",
+          "key_id": "EXE",
+          "lcd_preview": "x = 1.414213562\nL−R = 0",
+          "explain": "Displays the root x (stored into variable x) and the residual L−R (0 confirms convergence; pp. 113–114)."
+        },
+        {
+          "type": "note",
+          "label": "Polynomial (2nd–4th Degree) & Simultaneous Solvers",
+          "lcd_preview": "HOME → 6 → 2:Polynomial\n (2nd, 3rd, 4th deg + vertex)\nHOME → 6 → 1:Simul Eqn",
+          "explain": "For exact real or complex roots of quadratic, cubic, or quartic polynomials (plus quadratic min/max vertex), use HOME → 6 → 2:Polynomial (pp. 108–112). For 2–4 unknown linear systems, use HOME → 6 → 1:Simul Equation (p. 107)."
+        }
+      ],
+      "result_state": {
+        "x": "Numerical root stored into target variable x",
+        "L−R": "Left-minus-Right residual at the solution (0 = exact fit)"
+      },
+      "hidden_registers_used": [
+        "x"
+      ],
+      "notes": "Press BACK or EXE from the Solver result screen to try a different initial guess and locate additional roots (pp. 113–114)."
+    },
+    {
+      "task_id": "solver.numerical_integration",
+      "prerequisites": [
+        "Open Calculate app (HOME → 1); switch Angle Unit to Radian (R) in SETTINGS if integrand contains trig functions (User's Guide, pp. 28, 54–56)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "explain": "Press gold SHIFT key for the 2nd Edition CATALOG List quick shortcut (p. 28)."
+        },
+        {
+          "type": "key",
+          "key_id": "CATALOG",
+          "shift": "shift",
+          "function": "≡",
+          "lcd_preview": "1:d/dx( 2:∫( 3:Σ(\n4:logab 5:log 6:ln\n7:% 8:! 9:P 0:C",
+          "explain": "2nd Edition shortcut: SHIFT + CAT (≡) opens the 15-item CATALOG List directly (or press CAT → 1:Func Analysis → 2:Integration(∫); pp. 28, 54–55)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_2",
+          "lcd_preview": "∫_□^□ (□) dx",
+          "explain": "Press 2 on the CATALOG List to paste the Natural Textbook definite integral template immediately (uses Gauss-Kronrod quadrature with default tol = 1×10⁻¹⁰; pp. 28, 54–55)."
+        },
+        {
+          "type": "input",
+          "label": "Enter integrand f(x) using x key (e.g. ln(x) via SHIFT log□)",
+          "explain": "Type the integrand function in terms of x (p. 55)."
+        },
+        {
+          "type": "key",
+          "key_id": "RIGHT",
+          "lcd_preview": "∫_□^□ (ln(x)) dx",
+          "explain": "Press ► to jump to the lower limit box, enter lower bound a (e.g. 1), press ▲/► to the upper limit box, and enter upper bound b (e.g. SHIFT 8 for e; p. 55)."
+        },
+        {
+          "type": "key",
+          "key_id": "EXE",
+          "lcd_preview": "∫_1^e (ln(x)) dx\n               1",
+          "explain": "Evaluates the definite numerical integral and stores the result in Ans (p. 55)."
+        },
+        {
+          "type": "note",
+          "label": "Numerical Derivative (d/dx) & Custom Tolerance",
+          "lcd_preview": "SHIFT CAT → 1: d/dx(f(x))|x=a\nLineI mode: ∫(f(x),a,b,tol)",
+          "explain": "For numerical derivatives at a point, press SHIFT CAT (≡) → 1 (or CAT → 1:Func Analysis → 1:Derivative(d/dx); pp. 28, 53–54). Switch Input/Output to LineI/LineO in SETTINGS to pass an explicit tolerance tol ≥ 1×10⁻²² (pp. 54–55)."
+        }
+      ],
+      "result_state": {
+        "Ans": "Definite integral ∫ₐᵇ f(x) dx via Gauss-Kronrod quadrature (default tol = 1×10⁻¹⁰)"
+      },
+      "hidden_registers_used": [
+        "Ans"
+      ],
+      "notes": "Integration (∫) works inside Calculate, Statistics, Table, Matrix, Vector, and Equation apps (p. 55)."
+    }
+  ]
+}

@@ -1,0 +1,181 @@
+{
+  "pack_id": "fx9910cw.engineering",
+  "calculator_id": "fx9910cw",
+  "topic": "Engineering Workflows: Dot Product (Vector App / Σxy), RMS & Weighted Mean via Statistics Frequency",
+  "manual_reference": "Casio fx-9910CW (2nd Ed.) User's Guide: Statistics Frequency & Summations (pp. 77–78, 84), Vector Dot Product (pp. 129–134)",
+  "procedures": [
+    {
+      "task_id": "engineering.dot_product",
+      "prerequisites": [
+        "Launch Vector app via HOME → + (2nd Ed. shortcut) and define 2D or 3D vectors VctA and VctB via TOOLS (User's Guide, pp. 20, 129–134)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "HOME",
+          "lcd_preview": "7:Ineq  8:Cmpx  9:Base\n0:Mat   +:Vect  -:Ratio",
+          "explain": "Open the HOME screen (pp. 19–20)."
+        },
+        {
+          "type": "key",
+          "key_id": "ADD",
+          "lcd_preview": "Vector\n(Vector Calc Screen)",
+          "explain": "Press + (2nd Ed. shortcut) to launch the Vector app (p. 20)."
+        },
+        {
+          "type": "key",
+          "key_id": "TOOLS",
+          "lcd_preview": "1:VctA: 3\n2:VctB: 3\n3:VctC: None",
+          "explain": "Press TOOLS to define or edit VctA and VctB with matching dimensions (2D or 3D), then press AC to return to the Vector Calculation screen (pp. 129–132)."
+        },
+        {
+          "type": "key",
+          "key_id": "CATALOG",
+          "lcd_preview": "VctA",
+          "explain": "Press CAT → 1:Vector → 1:VctA to paste VctA (p. 134)."
+        },
+        {
+          "type": "key",
+          "key_id": "CATALOG",
+          "lcd_preview": "Vector Calc\n1:Dot Product\n2:Cross Product\n3:Angle  4:Unit Vct",
+          "explain": "Press CAT → 1:Vector → Vector Calc → 1:Dot Product to insert the · operator (p. 134)."
+        },
+        {
+          "type": "key",
+          "key_id": "CATALOG",
+          "lcd_preview": "VctA·VctB",
+          "explain": "Press CAT → 1:Vector → 2:VctB to insert VctB (p. 134)."
+        },
+        {
+          "type": "key",
+          "key_id": "EXE",
+          "lcd_preview": "VctA·VctB\n              11",
+          "explain": "Evaluates the scalar dot product VctA · VctB directly (p. 134)."
+        },
+        {
+          "type": "note",
+          "label": "N-Dimensional Dot Product (>3D) via Statistics Σxy",
+          "lcd_preview": "HOME → 2 → 2-Var (x=a, y=b)\nCAT → Statistics → Summation → Σxy",
+          "explain": "For vectors longer than 3 elements (up to 80 elements), open HOME → 2:Statistics → 2:2-Variable, enter aᵢ in x and bᵢ in y, press EXE → 3:Statistics Calc, and recall CAT → Statistics → Summation → Σxy (p. 84)."
+        }
+      ],
+      "result_state": {
+        "Ans": "Scalar dot product a · b = Σ(aᵢ·bᵢ)",
+        "Vector Calc": "Also includes Cross Product, Angle(VctA,VctB), and Unit Vector (p. 134)"
+      },
+      "hidden_registers_used": [
+        "VctA",
+        "VctB",
+        "Ans"
+      ],
+      "notes": "Vector app gives instant 2D/3D dot, cross, angle, and unit-vector operations; Statistics 2-Variable Σxy extends dot products up to 80 dimensions (pp. 74, 84, 134)."
+    },
+    {
+      "task_id": "engineering.rms",
+      "prerequisites": [
+        "Open Statistics app via HOME → 2 → 1:1-Variable and enter sample readings x₁, x₂, … into the x column (User's Guide, pp. 77, 82–84)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "HOME",
+          "lcd_preview": "1:Calc  2:Stat  3:Dist\n4:Sprd  5:Tabl  6:Eqn",
+          "explain": "Open HOME, press 2 (Statistics), then 1 (1-Variable), and enter all readings into the x column followed by EXE (pp. 19, 77)."
+        },
+        {
+          "type": "key",
+          "key_id": "EXE",
+          "lcd_preview": "1:1-Var Results\n2:Statistics Calc",
+          "explain": "From the Statistics Editor, press EXE and select 2:Statistics Calc to enter algebraic formulas using live statistical summations (p. 82)."
+        },
+        {
+          "type": "key",
+          "key_id": "SQRT",
+          "lcd_preview": "√(□)",
+          "explain": "Open the Natural Textbook square root template."
+        },
+        {
+          "type": "key",
+          "key_id": "FRAC",
+          "lcd_preview": "√(□/□)",
+          "explain": "Insert a fraction template inside the radical for Σx² / n."
+        },
+        {
+          "type": "key",
+          "key_id": "CATALOG",
+          "lcd_preview": "√(Σx²/□)",
+          "explain": "Press CAT → 1:Statistics → Summation → Σx² for the numerator, then press ▼ to move to the denominator (p. 84)."
+        },
+        {
+          "type": "key",
+          "key_id": "CATALOG",
+          "lcd_preview": "√(Σx²/n)",
+          "explain": "Press CAT → 1:Statistics → Mean/Var/Dev → n for the denominator (p. 84)."
+        },
+        {
+          "type": "key",
+          "key_id": "EXE",
+          "lcd_preview": "√(Σx²/n)\n             120",
+          "explain": "Computes the exact Root Mean Square √(Σx² / n) directly from the Statistics dataset (press FORMAT to toggle exact radical ↔ decimal; pp. 45, 84)."
+        }
+      ],
+      "result_state": {
+        "Ans": "Root Mean Square √(Σx² / n)"
+      },
+      "hidden_registers_used": [
+        "Ans"
+      ],
+      "notes": "Because Statistics Editor keeps your raw samples, you can press BACK/AC to edit any reading and re-evaluate √(Σx²/n) from history (p. 76)."
+    },
+    {
+      "task_id": "engineering.weighted_mean",
+      "prerequisites": [
+        "Launch Statistics app via HOME → 2 → 1:1-Variable (User's Guide, pp. 74, 77–78)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "HOME",
+          "lcd_preview": "1:Calc  2:Stat  3:Dist\n4:Sprd  5:Tabl  6:Eqn",
+          "explain": "Press HOME → 2 (Statistics) → 1 (1-Variable) (pp. 19, 77)."
+        },
+        {
+          "type": "key",
+          "key_id": "TOOLS",
+          "lcd_preview": "TOOLS\n1:Edit          ►\n2:Sort          ►\n3:Frequency     ►",
+          "explain": "Press TOOLS → 3:Frequency → 1:On (2nd Ed. shortcuts) to enable the Freq (weight) column before entering data (p. 77)."
+        },
+        {
+          "type": "key",
+          "key_id": "BACK",
+          "lcd_preview": "   |   x   | Freq\n1  |       |\n2  |       |",
+          "explain": "Return to the Statistics Editor, which now displays both x and Freq columns (p. 77)."
+        },
+        {
+          "type": "input",
+          "label": "Enter values xᵢ in x column and weights wᵢ in Freq column (EXE after each)",
+          "explain": "Type each value down the x column, press ► to Freq, and enter its matching weight wᵢ (supports non-integer weights; pp. 77–78)."
+        },
+        {
+          "type": "key",
+          "key_id": "EXE",
+          "lcd_preview": "1:1-Var Results\n2:Statistics Calc",
+          "explain": "Press EXE, then press 1 (2nd Ed. shortcut) for 1-Var Results (p. 78)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_1",
+          "lcd_preview": "x̄     = 6.1\nΣx    = 122\nn     = 20",
+          "explain": "Read x̄ directly at the top of 1-Var Results: x̄ = Σ(wᵢ·xᵢ)/Σwᵢ is the exact weighted mean (centroid), Σx is the weighted sum, and n is the total weight Σwᵢ (p. 78)."
+        }
+      ],
+      "result_state": {
+        "x̄": "Weighted mean Σ(wᵢ·xᵢ) / Σwᵢ (1D centroid)",
+        "Σx": "Weighted sum Σ(wᵢ·xᵢ)",
+        "n": "Total weight Σwᵢ"
+      },
+      "hidden_registers_used": [],
+      "notes": "Always turn TOOLS → Frequency → On BEFORE entering data—toggling Frequency On/Off clears existing Statistics Editor rows (p. 74)."
+    }
+  ]
+}

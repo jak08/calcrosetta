@@ -48,6 +48,19 @@
         "data/procedures/ti30xpro.solver.json",
         "data/procedures/ti30xpro.engineering.json"
       ]
+    },
+    {
+      "id": "fx9910cw",
+      "hardware_file": "data/hardware/fx9910cw.hardware.json",
+      "procedure_files": [
+        "data/procedures/fx9910cw.basics.json",
+        "data/procedures/fx9910cw.stats.json",
+        "data/procedures/fx9910cw.vectors.json",
+        "data/procedures/fx9910cw.complex.json",
+        "data/procedures/fx9910cw.matrices.json",
+        "data/procedures/fx9910cw.solver.json",
+        "data/procedures/fx9910cw.engineering.json"
+      ]
     }
   ]
 }

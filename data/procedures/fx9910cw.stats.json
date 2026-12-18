@@ -1,0 +1,265 @@
+{
+  "pack_id": "fx9910cw.stats",
+  "calculator_id": "fx9910cw",
+  "topic": "Statistics App (1-Var / 2-Var Editor), Means, Standard Deviation, Linear Regression & Forecasting",
+  "manual_reference": "Casio fx-9910CW (2nd Ed.) User's Guide: Statistical Calculations (pp. 73–89)",
+  "procedures": [
+    {
+      "task_id": "summation.clear",
+      "prerequisites": [
+        "Launch Statistics app: HOME → 2 (2nd Ed. app shortcut; User's Guide, pp. 19, 73, 76)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "HOME",
+          "lcd_preview": "1:Calc  2:Stat  3:Dist\n4:Sprd  5:Tabl  6:Eqn",
+          "explain": "Open the HOME screen (p. 19)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_2",
+          "lcd_preview": "Statistics\n1:1-Variable\n2:2-Variable",
+          "explain": "Press 2 (2nd Ed. numbered shortcut) to launch the Statistics app, then select 1:1-Variable or 2:2-Variable (pp. 19, 73)."
+        },
+        {
+          "type": "key",
+          "key_id": "TOOLS",
+          "lcd_preview": "TOOLS\n1:Edit          ►\n2:Sort          ►\n3:Frequency     ►",
+          "explain": "Inside the Statistics Editor, press TOOLS to open editor actions (p. 76)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_1",
+          "lcd_preview": "Edit\n1:Insert Row\n2:Delete All",
+          "explain": "Press 1 for Edit, then press 2 (Delete All) and confirm to wipe all rows in the Statistics Editor (p. 76)."
+        }
+      ],
+      "result_state": {
+        "Statistics Editor": "All x, y, and Freq columns cleared (switching between 1-Var and 2-Var also clears data; p. 74)"
+      },
+      "hidden_registers_used": [],
+      "notes": "Up to 160 single-variable points (80 with Frequency On) or 80 two-variable (x, y) pairs can be stored in the Statistics Editor (p. 74)."
+    },
+    {
+      "task_id": "summation.add_pair",
+      "prerequisites": [
+        "Statistics app active in 2-Variable mode (HOME → 2 → 2:2-Variable; User's Guide, pp. 74–79)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "HOME",
+          "lcd_preview": "1:Calc  2:Stat  3:Dist\n4:Sprd  5:Tabl  6:Eqn",
+          "explain": "Press HOME then 2 (2nd Ed. shortcut) to open Statistics (p. 19)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_2",
+          "lcd_preview": "Statistics\n1:1-Variable\n2:2-Variable",
+          "explain": "Press 2 for Statistics, then press 2 again to select 2-Variable (opens two-column x | y Statistics Editor; p. 78)."
+        },
+        {
+          "type": "input",
+          "label": "Key in x-values down the x column (EXE after each)",
+          "explain": "Enter x₁, EXE, x₂, EXE, … down the x column (use SHIFT − for negative values; pp. 75, 78–79)."
+        },
+        {
+          "type": "key",
+          "key_id": "RIGHT",
+          "lcd_preview": "   |   x   |   y\n1  | 1.0   | _\n2  | 1.2   |\n3  | 1.5   |",
+          "explain": "Press ► (and ▲/PGUP to row 1) to move into the y column (pp. 75, 79)."
+        },
+        {
+          "type": "input",
+          "label": "Key in matching y-values down the y column (EXE after each)",
+          "explain": "Enter y₁, EXE, y₂, EXE, … beside each x entry (p. 79)."
+        },
+        {
+          "type": "key",
+          "key_id": "EXE",
+          "lcd_preview": "1:2-Var Results\n2:Reg Results   ►\n3:Statistics Calc",
+          "explain": "When finished entering pairs, press EXE (or OK on an empty cell) to open the Statistics action menu (pp. 79–80)."
+        }
+      ],
+      "result_state": {
+        "x & y columns": "All pairs retained in the Statistics Editor and ready for 2-Var Results, Reg Results, or Statistics Calc"
+      },
+      "hidden_registers_used": [],
+      "notes": "Unlike HP-15C/42S, raw data points remain visible and editable in a table—summations Σx, Σx², Σy, Σy², Σxy are derived automatically (p. 84)."
+    },
+    {
+      "task_id": "summation.undo_pair",
+      "prerequisites": [
+        "Statistics Editor visible (from a results/calc screen, press AC or BACK to return to the editor; User's Guide, p. 76)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "UP",
+          "lcd_preview": "   |   x   |   y\n2  | 1.2   | 1.1\n3  |[1.5]  | 9.9",
+          "explain": "Use ▲ / ▼ / ◄ / ► to highlight the erroneous cell or row in the Statistics Editor (p. 76)."
+        },
+        {
+          "type": "key",
+          "key_id": "DEL",
+          "lcd_preview": "Row 3 deleted\n(remaining rows shift up)",
+          "explain": "Press DEL on any cell in the bad row to delete that entire (x, y) data pair cleanly without disturbing other entries (p. 76)."
+        },
+        {
+          "type": "note",
+          "label": "Edit a Cell In-Place or Insert a Missing Row",
+          "lcd_preview": "Overwrite: type value + EXE\nInsert: TOOLS → 1:Edit → 1:Insert Row",
+          "explain": "To fix a single value without deleting the row, highlight the cell, type the corrected number, and press EXE. To insert a row above the cursor, press TOOLS → 1:Edit → 1:Insert Row (p. 76)."
+        }
+      ],
+      "result_state": {
+        "Statistics Editor": "Bad pair removed or corrected; all summary stats and regressions recompute automatically"
+      },
+      "hidden_registers_used": [],
+      "notes": "Press TOOLS → Undo immediately if you accidentally delete the wrong row (p. 30)."
+    },
+    {
+      "task_id": "stats.mean",
+      "prerequisites": [
+        "Data entered in Statistics Editor (1-Variable or 2-Variable; User's Guide, pp. 77–79, 84)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "EXE",
+          "lcd_preview": "1:2-Var Results\n2:Reg Results   ►\n3:Statistics Calc",
+          "explain": "From the Statistics Editor, press EXE to open the results menu (pp. 78–79)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_1",
+          "lcd_preview": "x̄     = 1.99\nΣx    = 19.9\nΣx²   = 43.41\nσ²x   = 0.3809",
+          "explain": "Press 1 (2nd Ed. shortcut) for 1-Var Results (or 2-Var Results): x̄ appears immediately at the top of the screen (pp. 78–79)."
+        },
+        {
+          "type": "key",
+          "key_id": "PGDN",
+          "lcd_preview": "n     = 10\nȳ     = 1.45\nΣy    = 14.5\nΣy²   = 21.95",
+          "explain": "Press ▼▼ (PGDN) or ▼ to scroll down to n and ȳ (in 2-Var mode; p. 79). To reuse x̄ or ȳ in a formula, choose 3:Statistics Calc then CAT → Statistics → Mean/Var/Dev → x̄ or ȳ (pp. 83–84)."
+        }
+      ],
+      "result_state": {
+        "x̄": "Sample mean of x (first line of Results screen)",
+        "ȳ": "Sample mean of y (2-Var Results screen)"
+      },
+      "hidden_registers_used": [],
+      "notes": "You can store any highlighted result value to a variable (A–F, x, y, z) directly from the Results screen using VAR → [A=] → Store (pp. 42, 76)."
+    },
+    {
+      "task_id": "stats.sdev",
+      "prerequisites": [
+        "At least two data points entered in the Statistics Editor (User's Guide, pp. 77–79, 84)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "EXE",
+          "lcd_preview": "1:2-Var Results\n2:Reg Results   ►\n3:Statistics Calc",
+          "explain": "From the Statistics Editor, press EXE to display the Statistics menu (pp. 78–79)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_1",
+          "lcd_preview": "x̄     = 1.99\nΣx    = 19.9\nΣx²   = 43.41\nσ²x   = 0.3809",
+          "explain": "Press 1 (2nd Ed. shortcut) to open 1-Var Results or 2-Var Results (pp. 78–79)."
+        },
+        {
+          "type": "key",
+          "key_id": "PGDN",
+          "lcd_preview": "σx    = 0.61717\ns²x   = 0.42322\nsx    = 0.65056\nn     = 10",
+          "explain": "Press ▼▼ (PGDN) or ▼ to read sample standard deviation sx (n−1 denominator) and population σx (n denominator), plus sy/σy further down in 2-Var mode (pp. 78–79, 84)."
+        }
+      ],
+      "result_state": {
+        "sx, sy": "Sample standard deviations (n − 1 denominator)",
+        "σx, σy": "Population standard deviations (n denominator)"
+      },
+      "hidden_registers_used": [],
+      "notes": "To use sx in a calculation, open 3:Statistics Calc → CAT → Statistics → Mean/Var/Dev → sx (p. 84)."
+    },
+    {
+      "task_id": "stats.linear_regression",
+      "prerequisites": [
+        "Paired (x, y) data entered in 2-Variable Statistics Editor (User's Guide, pp. 79–81)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "EXE",
+          "lcd_preview": "1:2-Var Results\n2:Reg Results   ►\n3:Statistics Calc",
+          "explain": "From the 2-Variable Statistics Editor, press EXE (p. 80)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_2",
+          "lcd_preview": "Reg Type\n1:y=a+bx\n2:y=a+bx+cx²\n3:y=a+b·ln(x)",
+          "explain": "Press 2 (2nd Ed. shortcut) to open Reg Results and select a regression model (7 models supported; pp. 80–81)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_1",
+          "lcd_preview": "y=a+bx\na = 0.49101\nb = 0.48190\nr = 0.99636",
+          "explain": "Press 1 for linear regression y = a + bx: note Casio's convention where a is the y-intercept, b is the slope, and r is the correlation coefficient (p. 80)."
+        }
+      ],
+      "result_state": {
+        "a": "y-intercept (b in y = mx + b)",
+        "b": "Slope (m in y = mx + b)",
+        "r": "Correlation coefficient"
+      },
+      "hidden_registers_used": [],
+      "notes": "Caution when comparing with TI/HP: Casio uses y = a + bx (a = intercept, b = slope), whereas TI-30X Pro uses y = ax + b (a = slope, b = intercept). Press SHIFT x (QR) to plot the scatter/regression graph on a phone (p. 71)."
+    },
+    {
+      "task_id": "stats.forecast_y",
+      "prerequisites": [
+        "Paired (x, y) data entered in 2-Variable Statistics Editor (User's Guide, pp. 82–86)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "EXE",
+          "lcd_preview": "1:2-Var Results\n2:Reg Results   ►\n3:Statistics Calc",
+          "explain": "From the 2-Variable Statistics Editor, press EXE (p. 82)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_3",
+          "lcd_preview": "Reg Type\n1:y=a+bx\n2:y=a+bx+cx²\n3:y=a+b·ln(x)",
+          "explain": "Press 3 (2nd Ed. shortcut) to open Statistics Calc, then press 1 to select linear regression y = a + bx (pp. 82–83)."
+        },
+        {
+          "type": "input",
+          "label": "Key in target x-value (e.g. 2.2)",
+          "explain": "Type the target x value FIRST—on Casio ClassWiz, ŷ takes its argument immediately before the ŷ symbol (p. 85)."
+        },
+        {
+          "type": "key",
+          "key_id": "CATALOG",
+          "lcd_preview": "CATALOG\n1:Statistics    ►\n2:Func Analysis ►",
+          "explain": "Press CAT → 1:Statistics → Regression → ŷ (also contains a, b, r, and x̂ for inverse forecasting; pp. 83–85)."
+        },
+        {
+          "type": "key",
+          "key_id": "EXE",
+          "lcd_preview": "2.2ŷ\n         1.55120",
+          "explain": "Evaluates the predicted ŷ = a + b·x_target and stores it in Ans (pp. 85–86)."
+        }
+      ],
+      "result_state": {
+        "Ans": "Forecasted ŷ for the input x_target",
+        "r": "Recall via CAT → Statistics → Regression → r (or view in Reg Results; pp. 83–85)"
+      },
+      "hidden_registers_used": [
+        "Ans"
+      ],
+      "notes": "To forecast x̂ from a given y value, enter y_target followed by CAT → Statistics → Regression → x̂ → EXE (pp. 85–86)."
+    }
+  ]
+}

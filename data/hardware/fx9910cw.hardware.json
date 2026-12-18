@@ -1,0 +1,580 @@
+{
+  "id": "fx9910cw",
+  "name": "Casio fx-9910CW (2nd Ed.)",
+  "brand": "Casio",
+  "year": 2025,
+  "paradigm": "Natural-VPAM",
+  "summary": "2nd Edition ClassWiz Natural Textbook Display scientific calculator with high-resolution 4-gradation dot-matrix LCD, numbered menu shortcuts, SHIFT+CATALOG quick list, instant FORMAT exact/decimal toggle, 9 persistent variables (A–F, x, y, z), 4×4 matrices, 3D vectors, and Equation/Solver apps.",
+  "dimensions": {
+    "orientation": "portrait",
+    "width_mm": 77,
+    "height_mm": 162,
+    "max_width_px": 390
+  },
+  "theme": {
+    "body_bg": "#181a1f",
+    "bezel_bg": "#232730",
+    "key_bg": "#12141a",
+    "key_text": "#f3f4f6",
+    "accent": "#eab308"
+  },
+  "display": {
+    "type": "dot-matrix",
+    "lines": 4,
+    "has_soft_menus": false,
+    "soft_menu_slots": 0,
+    "default_text": "√□  D\n\n\n0"
+  },
+  "shift_layers": {
+    "shift": {
+      "label": "SHIFT",
+      "color": "#facc15",
+      "position": "above"
+    }
+  },
+  "grid": {
+    "columns": 30,
+    "row_height_px": 46
+  },
+  "register_map": [
+    {
+      "register": "A",
+      "meaning": "Persistent variable A",
+      "recall_hint": "SHIFT 4 or VAR → A"
+    },
+    {
+      "register": "B",
+      "meaning": "Persistent variable B",
+      "recall_hint": "SHIFT 5 or VAR → B"
+    },
+    {
+      "register": "C",
+      "meaning": "Persistent variable C",
+      "recall_hint": "SHIFT 6 or VAR → C"
+    },
+    {
+      "register": "D",
+      "meaning": "Persistent variable D",
+      "recall_hint": "SHIFT 1 or VAR → D"
+    },
+    {
+      "register": "E",
+      "meaning": "Persistent variable E",
+      "recall_hint": "SHIFT 2 or VAR → E"
+    },
+    {
+      "register": "F",
+      "meaning": "Persistent variable F",
+      "recall_hint": "SHIFT 3 or VAR → F"
+    },
+    {
+      "register": "x",
+      "meaning": "Persistent variable x",
+      "recall_hint": "x key or SHIFT 0"
+    },
+    {
+      "register": "y",
+      "meaning": "Persistent variable y",
+      "recall_hint": "SHIFT . or VAR → y"
+    },
+    {
+      "register": "z",
+      "meaning": "Persistent variable z",
+      "recall_hint": "SHIFT ×10ˣ or VAR → z"
+    },
+    {
+      "register": "Ans",
+      "meaning": "Last calculation result",
+      "recall_hint": "Ans key"
+    },
+    {
+      "register": "MatA",
+      "meaning": "Matrix variable A (up to 4×4)",
+      "recall_hint": "Matrix app: TOOLS / CATALOG → Matrix → MatA"
+    },
+    {
+      "register": "MatB",
+      "meaning": "Matrix variable B (up to 4×4)",
+      "recall_hint": "Matrix app: TOOLS / CATALOG → Matrix → MatB"
+    },
+    {
+      "register": "MatC",
+      "meaning": "Matrix variable C (up to 4×4)",
+      "recall_hint": "Matrix app: TOOLS / CATALOG → Matrix → MatC"
+    },
+    {
+      "register": "MatD",
+      "meaning": "Matrix variable D (up to 4×4)",
+      "recall_hint": "Matrix app: TOOLS / CATALOG → Matrix → MatD"
+    },
+    {
+      "register": "VctA",
+      "meaning": "Vector variable A (2D or 3D)",
+      "recall_hint": "Vector app: TOOLS / CATALOG → Vector → VctA"
+    },
+    {
+      "register": "VctB",
+      "meaning": "Vector variable B (2D or 3D)",
+      "recall_hint": "Vector app: TOOLS / CATALOG → Vector → VctB"
+    },
+    {
+      "register": "VctC",
+      "meaning": "Vector variable C (2D or 3D)",
+      "recall_hint": "Vector app: TOOLS / CATALOG → Vector → VctC"
+    },
+    {
+      "register": "VctD",
+      "meaning": "Vector variable D (2D or 3D)",
+      "recall_hint": "Vector app: TOOLS / CATALOG → Vector → VctD"
+    }
+  ],
+  "keys": [
+    {
+      "id": "ON",
+      "label": "ON",
+      "row": 1,
+      "col": 1,
+      "col_span": 5,
+      "style": "dark"
+    },
+    {
+      "id": "HOME",
+      "label": "HOME",
+      "row": 1,
+      "col": 6,
+      "col_span": 5,
+      "style": "dark"
+    },
+    {
+      "id": "UP",
+      "label": "▲",
+      "row": 1,
+      "col": 16,
+      "col_span": 5,
+      "style": "dark"
+    },
+    {
+      "id": "PGUP",
+      "label": "▲▲",
+      "row": 1,
+      "col": 26,
+      "col_span": 5,
+      "style": "dark"
+    },
+    {
+      "id": "SETTINGS",
+      "label": "SET",
+      "row": 2,
+      "col": 1,
+      "col_span": 5,
+      "style": "dark"
+    },
+    {
+      "id": "BACK",
+      "label": "↩",
+      "row": 2,
+      "col": 6,
+      "col_span": 5,
+      "style": "dark"
+    },
+    {
+      "id": "LEFT",
+      "label": "◄",
+      "row": 2,
+      "col": 11,
+      "col_span": 5,
+      "style": "dark"
+    },
+    {
+      "id": "OK",
+      "label": "OK",
+      "row": 2,
+      "col": 16,
+      "col_span": 5,
+      "style": "enter"
+    },
+    {
+      "id": "RIGHT",
+      "label": "►",
+      "row": 2,
+      "col": 21,
+      "col_span": 5,
+      "style": "dark"
+    },
+    {
+      "id": "PGDN",
+      "label": "▼▼",
+      "row": 2,
+      "col": 26,
+      "col_span": 5,
+      "style": "dark"
+    },
+    {
+      "id": "SHIFT",
+      "label": "SHIFT",
+      "row": 3,
+      "col": 1,
+      "col_span": 5,
+      "is_shift": "shift",
+      "style": "shift-f"
+    },
+    {
+      "id": "VARIABLE",
+      "label": "VAR",
+      "row": 3,
+      "col": 6,
+      "col_span": 5,
+      "style": "dark"
+    },
+    {
+      "id": "FUNCTION",
+      "label": "f(x)",
+      "row": 3,
+      "col": 11,
+      "col_span": 5,
+      "style": "dark"
+    },
+    {
+      "id": "DOWN",
+      "label": "▼",
+      "row": 3,
+      "col": 16,
+      "col_span": 5,
+      "style": "dark"
+    },
+    {
+      "id": "CATALOG",
+      "label": "CAT",
+      "row": 3,
+      "col": 21,
+      "col_span": 5,
+      "style": "dark",
+      "shifts": {
+        "shift": "≡"
+      }
+    },
+    {
+      "id": "TOOLS",
+      "label": "TOOLS",
+      "row": 3,
+      "col": 26,
+      "col_span": 5,
+      "style": "dark"
+    },
+    {
+      "id": "VAR_X",
+      "label": "x",
+      "row": 4,
+      "col": 1,
+      "col_span": 5,
+      "shifts": {
+        "shift": "QR"
+      }
+    },
+    {
+      "id": "FRAC",
+      "label": "□/□",
+      "row": 4,
+      "col": 6,
+      "col_span": 5,
+      "shifts": {
+        "shift": "□ □/□"
+      }
+    },
+    {
+      "id": "SQRT",
+      "label": "√□",
+      "row": 4,
+      "col": 11,
+      "col_span": 5,
+      "shifts": {
+        "shift": "ⁿ√□"
+      }
+    },
+    {
+      "id": "SQ",
+      "label": "x²",
+      "row": 4,
+      "col": 16,
+      "col_span": 5,
+      "shifts": {
+        "shift": "log"
+      }
+    },
+    {
+      "id": "POW",
+      "label": "x□",
+      "row": 4,
+      "col": 21,
+      "col_span": 5,
+      "shifts": {
+        "shift": "x⁻¹"
+      }
+    },
+    {
+      "id": "LOG_BASE",
+      "label": "log□",
+      "row": 4,
+      "col": 26,
+      "col_span": 5,
+      "shifts": {
+        "shift": "ln"
+      }
+    },
+    {
+      "id": "ANS",
+      "label": "Ans",
+      "row": 5,
+      "col": 1,
+      "col_span": 5
+    },
+    {
+      "id": "SIN",
+      "label": "sin",
+      "row": 5,
+      "col": 6,
+      "col_span": 5,
+      "shifts": {
+        "shift": "sin⁻¹"
+      }
+    },
+    {
+      "id": "COS",
+      "label": "cos",
+      "row": 5,
+      "col": 11,
+      "col_span": 5,
+      "shifts": {
+        "shift": "cos⁻¹"
+      }
+    },
+    {
+      "id": "TAN",
+      "label": "tan",
+      "row": 5,
+      "col": 16,
+      "col_span": 5,
+      "shifts": {
+        "shift": "tan⁻¹"
+      }
+    },
+    {
+      "id": "LPAREN",
+      "label": "(",
+      "row": 5,
+      "col": 21,
+      "col_span": 5,
+      "shifts": {
+        "shift": "="
+      }
+    },
+    {
+      "id": "RPAREN",
+      "label": ")",
+      "row": 5,
+      "col": 26,
+      "col_span": 5,
+      "shifts": {
+        "shift": ","
+      }
+    },
+    {
+      "id": "NUM_7",
+      "label": "7",
+      "row": 6,
+      "col": 1,
+      "col_span": 6,
+      "shifts": {
+        "shift": "π"
+      }
+    },
+    {
+      "id": "NUM_8",
+      "label": "8",
+      "row": 6,
+      "col": 7,
+      "col_span": 6,
+      "shifts": {
+        "shift": "e"
+      }
+    },
+    {
+      "id": "NUM_9",
+      "label": "9",
+      "row": 6,
+      "col": 13,
+      "col_span": 6,
+      "shifts": {
+        "shift": "i"
+      }
+    },
+    {
+      "id": "DEL",
+      "label": "DEL",
+      "row": 6,
+      "col": 19,
+      "col_span": 6,
+      "style": "dark",
+      "shifts": {
+        "shift": "INS"
+      }
+    },
+    {
+      "id": "AC",
+      "label": "AC",
+      "row": 6,
+      "col": 25,
+      "col_span": 6,
+      "style": "shift-orange",
+      "shifts": {
+        "shift": "OFF"
+      }
+    },
+    {
+      "id": "NUM_4",
+      "label": "4",
+      "row": 7,
+      "col": 1,
+      "col_span": 6,
+      "shifts": {
+        "shift": "A"
+      }
+    },
+    {
+      "id": "NUM_5",
+      "label": "5",
+      "row": 7,
+      "col": 7,
+      "col_span": 6,
+      "shifts": {
+        "shift": "B"
+      }
+    },
+    {
+      "id": "NUM_6",
+      "label": "6",
+      "row": 7,
+      "col": 13,
+      "col_span": 6,
+      "shifts": {
+        "shift": "C"
+      }
+    },
+    {
+      "id": "MUL",
+      "label": "×",
+      "row": 7,
+      "col": 19,
+      "col_span": 6
+    },
+    {
+      "id": "DIV",
+      "label": "÷",
+      "row": 7,
+      "col": 25,
+      "col_span": 6
+    },
+    {
+      "id": "NUM_1",
+      "label": "1",
+      "row": 8,
+      "col": 1,
+      "col_span": 6,
+      "shifts": {
+        "shift": "D"
+      }
+    },
+    {
+      "id": "NUM_2",
+      "label": "2",
+      "row": 8,
+      "col": 7,
+      "col_span": 6,
+      "shifts": {
+        "shift": "E"
+      }
+    },
+    {
+      "id": "NUM_3",
+      "label": "3",
+      "row": 8,
+      "col": 13,
+      "col_span": 6,
+      "shifts": {
+        "shift": "F"
+      }
+    },
+    {
+      "id": "ADD",
+      "label": "+",
+      "row": 8,
+      "col": 19,
+      "col_span": 6,
+      "shifts": {
+        "shift": "° ′ ″"
+      }
+    },
+    {
+      "id": "SUB",
+      "label": "−",
+      "row": 8,
+      "col": 25,
+      "col_span": 6,
+      "shifts": {
+        "shift": "(−)"
+      }
+    },
+    {
+      "id": "NUM_0",
+      "label": "0",
+      "row": 9,
+      "col": 1,
+      "col_span": 6,
+      "shifts": {
+        "shift": "x"
+      }
+    },
+    {
+      "id": "DOT",
+      "label": ".",
+      "row": 9,
+      "col": 7,
+      "col_span": 6,
+      "shifts": {
+        "shift": "y"
+      }
+    },
+    {
+      "id": "EXP10",
+      "label": "×10ˣ",
+      "row": 9,
+      "col": 13,
+      "col_span": 6,
+      "shifts": {
+        "shift": "z"
+      }
+    },
+    {
+      "id": "FORMAT",
+      "label": "FORMAT",
+      "row": 9,
+      "col": 19,
+      "col_span": 6,
+      "style": "dark",
+      "shifts": {
+        "shift": "⟳"
+      }
+    },
+    {
+      "id": "EXE",
+      "label": "EXE",
+      "row": 9,
+      "col": 25,
+      "col_span": 6,
+      "style": "enter",
+      "shifts": {
+        "shift": "≈"
+      }
+    }
+  ]
+}

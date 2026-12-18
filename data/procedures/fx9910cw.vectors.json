@@ -1,0 +1,125 @@
+{
+  "pack_id": "fx9910cw.vectors",
+  "calculator_id": "fx9910cw",
+  "topic": "Coordinate Conversions (Pol/Rec via CATALOG) & Vector App (VctA–VctD) Resultants",
+  "manual_reference": "Casio fx-9910CW (2nd Ed.) User's Guide: Rect/Polar Coordinate Conversion (pp. 49, 61–62), Vector Calculations (pp. 129–134)",
+  "procedures": [
+    {
+      "task_id": "vectors.polar_to_rect",
+      "prerequisites": [
+        "Open Calculate app (HOME → 1) and verify Angle Unit (D or R) in SETTINGS (User's Guide, pp. 23, 61–62)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "CATALOG",
+          "lcd_preview": "1:Func Analysis ►\n2:Probability   ►\n3:Numeric Calc  ►\n4:Angle/Coord/Se►",
+          "explain": "Open CATALOG in the Calculate app (p. 28)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_4",
+          "lcd_preview": "Angle/Coord/Sexa\n1:°  2:r  3:g\n4:Rect to Polar\n5:Polar to Rect",
+          "explain": "Press 4 (2nd Ed. numbered shortcut) for Angle/Coord/Sexa, then select Polar to Rect (Rec() (pp. 61–62)."
+        },
+        {
+          "type": "input",
+          "label": "Key in magnitude r (e.g. √2 or 5)",
+          "explain": "Enter the polar magnitude r (p. 62)."
+        },
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "explain": "Press gold SHIFT key for the comma separator."
+        },
+        {
+          "type": "key",
+          "key_id": "RPAREN",
+          "shift": "shift",
+          "function": ",",
+          "lcd_preview": "Rec(√2,",
+          "explain": "Inserts the argument comma (p. 62)."
+        },
+        {
+          "type": "input",
+          "label": "Key in angle θ (e.g. 45), then close )",
+          "explain": "Enter θ in the active Angle Unit (or append °/r from CATALOG → 4), then press ) (p. 62)."
+        },
+        {
+          "type": "key",
+          "key_id": "EXE",
+          "lcd_preview": "Rec(√2,45)\nx=1, y=1",
+          "explain": "Displays both rectangular components (x, y) AND automatically stores x into variable x and y into variable y for immediate follow-up calculations (pp. 61–62)."
+        }
+      ],
+      "result_state": {
+        "x": "Cartesian x = r·cos(θ) (auto-stored in variable x)",
+        "y": "Cartesian y = r·sin(θ) (auto-stored in variable y)"
+      },
+      "hidden_registers_used": [
+        "x",
+        "y"
+      ],
+      "notes": "For rectangular → polar, pick Rect to Polar (Pol(x, y)) under CATALOG → 4:Angle/Coord/Sexa; results r and θ are stored in x and y (pp. 61–62). Complex app also converts results via SHIFT FORMAT → Polar/Rectangular Coord (p. 49)."
+    },
+    {
+      "task_id": "vectors.sum_resultant",
+      "prerequisites": [
+        "Launch Vector app: press HOME then + (2nd Ed. shortcut for Vector app; User's Guide, pp. 20, 129–134)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "HOME",
+          "lcd_preview": "7:Ineq  8:Cmpx  9:Base\n0:Mat   +:Vect  -:Ratio",
+          "explain": "Open the HOME screen (pp. 19–20)."
+        },
+        {
+          "type": "key",
+          "key_id": "ADD",
+          "lcd_preview": "Vector\n(Vector Calc Screen)",
+          "explain": "Press + (2nd Ed. icon shortcut shown in the corner of Vector) to launch the Vector app directly (p. 20)."
+        },
+        {
+          "type": "key",
+          "key_id": "TOOLS",
+          "lcd_preview": "1:VctA: None\n2:VctB: None\n3:VctC: None\n4:VctD: None",
+          "explain": "Press TOOLS to open the Vector Variable List Screen, select VctA (2 Dimensions → Confirm), enter (x₁, y₁) with EXE, then press TOOLS to define VctB as (x₂, y₂) (pp. 129–132)."
+        },
+        {
+          "type": "key",
+          "key_id": "AC",
+          "lcd_preview": "Vector\n(Vector Calc Screen)",
+          "explain": "Return to the Vector Calculation screen (p. 130)."
+        },
+        {
+          "type": "key",
+          "key_id": "CATALOG",
+          "lcd_preview": "CATALOG → Vector:\n1:VctA  2:VctB\n3:VctC  4:VctD\n5:VctAns 6:Vector Calc",
+          "explain": "Press CAT → Vector → VctA, press +, then press CAT → Vector → VctB (p. 130)."
+        },
+        {
+          "type": "key",
+          "key_id": "EXE",
+          "lcd_preview": "VctAns =\n[ 4 ]\n[ 6 ]",
+          "explain": "Computes the exact component sum VctA + VctB and saves it into VctAns (pp. 130, 133)."
+        },
+        {
+          "type": "note",
+          "label": "Resultant Magnitude |VctAns| & Direction Angle",
+          "lcd_preview": "Abs(VctAns) → R\nPol(Rx, Ry) → R, θ",
+          "explain": "To get resultant magnitude R directly in the Vector app, press CAT → Numeric Calc → Absolute Value (Abs(), then CAT → Vector → VctAns → ) → EXE (p. 134). For polar (R, θ) of a 2D sum, run Pol(Rx, Ry) in Calculate or sum phasors r∠θ directly in the Complex app!"
+        }
+      ],
+      "result_state": {
+        "VctAns": "Component resultant vector [Σx, Σy] (or 3D [Σx, Σy, Σz])",
+        "Abs(VctAns)": "Euclidean magnitude R = √(Σx² + Σy²)"
+      },
+      "hidden_registers_used": [
+        "VctA",
+        "VctB"
+      ],
+      "notes": "For 2D phasors already in polar form (r₁∠θ₁ + r₂∠θ₂), the Complex app (HOME → 8) sums them in one line and converts to r∠θ via SHIFT FORMAT → Polar Coord (pp. 116–118)."
+    }
+  ]
+}

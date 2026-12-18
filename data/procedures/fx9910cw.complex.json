@@ -1,0 +1,178 @@
+{
+  "pack_id": "fx9910cw.complex",
+  "calculator_id": "fx9910cw",
+  "topic": "Complex App (HOME → 8), Rectangular/Polar Entry, Arithmetic & FORMAT Conversions",
+  "manual_reference": "Casio fx-9910CW (2nd Ed.) User's Guide: Complex Number Calculations (pp. 116–118), Complex Result Setting (p. 25), FORMAT Menu (pp. 46, 49)",
+  "procedures": [
+    {
+      "task_id": "complex.enter_and_inspect",
+      "prerequisites": [
+        "Launch Complex app via HOME → 8 (2nd Ed. shortcut; User's Guide, pp. 20, 116)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "HOME",
+          "lcd_preview": "7:Ineq  8:Cmpx  9:Base\n0:Mat   +:Vect  -:Ratio",
+          "explain": "Open the HOME screen (pp. 19–20)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_8",
+          "lcd_preview": "√□  D  i\n\n\n0",
+          "explain": "Press 8 (2nd Ed. numbered shortcut) to launch the Complex app. Status bar shows i (for a+bi output) or ∠ (for r∠θ output; pp. 15, 20, 25)."
+        },
+        {
+          "type": "input",
+          "label": "Key in a + b (e.g. 2 + 3)",
+          "explain": "Enter the real part, + or −, and imaginary coefficient b (p. 116)."
+        },
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "explain": "Press gold SHIFT key for the imaginary unit i."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_9",
+          "shift": "shift",
+          "function": "i",
+          "lcd_preview": "2+3i",
+          "explain": "Inserts imaginary unit i (also accessible via CAT → Complex → i; p. 116)."
+        },
+        {
+          "type": "key",
+          "key_id": "EXE",
+          "lcd_preview": "2+3i\n            2+3i",
+          "explain": "Stores z = 2 + 3i in Ans (and can be saved to variables A–F, x, y, z via VAR; p. 116)."
+        },
+        {
+          "type": "key",
+          "key_id": "CATALOG",
+          "lcd_preview": "CATALOG → Complex:\n1:Argument 2:Conjugate\n3:Real Part 4:Imag Part",
+          "explain": "Press CAT → 1:Complex to inspect Argument (arg), Conjugate (Conjg), Real Part (ReP), Imaginary Part (ImP), or CAT → Numeric Calc → Abs( for magnitude |z| (pp. 117–118)."
+        }
+      ],
+      "result_state": {
+        "Ans": "Complex value a + bi (or r∠θ depending on SETTINGS → Calc Settings → Complex Result)",
+        "Complex menu": "Argument, Conjugate, Real Part, Imaginary Part, i, ∠"
+      },
+      "hidden_registers_used": [
+        "Ans"
+      ],
+      "notes": "Change default complex output between a+bi and r∠θ in SETTINGS → 1:Calc Settings → Complex Result (p. 25)."
+    },
+    {
+      "task_id": "complex.arithmetic",
+      "prerequisites": [
+        "Complex app active (HOME → 8; User's Guide, pp. 116–117)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "LPAREN",
+          "explain": "Open parenthesis ( around the first complex operand."
+        },
+        {
+          "type": "input",
+          "label": "Key in a₁ + b₁ (e.g. 2 + 3)",
+          "explain": "Enter the real and imaginary parts of z₁."
+        },
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "explain": "Press gold SHIFT key."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_9",
+          "shift": "shift",
+          "function": "i",
+          "lcd_preview": "(2+3i",
+          "explain": "Insert i via SHIFT 9 (p. 116)."
+        },
+        {
+          "type": "key",
+          "key_id": "RPAREN",
+          "explain": "Close parenthesis ) around z₁."
+        },
+        {
+          "type": "key",
+          "key_id": "ADD",
+          "lcd_preview": "(2+3i)+",
+          "explain": "Press +, −, ×, or ÷ (or □/□ fraction template for complex division)."
+        },
+        {
+          "type": "input",
+          "label": "Key in (a₂ + b₂i) (e.g. (4 + 5 SHIFT 9))",
+          "explain": "Enter the second complex operand in parentheses (or polar r∠θ via CAT → Complex → ∠; p. 116)."
+        },
+        {
+          "type": "key",
+          "key_id": "EXE",
+          "lcd_preview": "(2+3i)+(4+5i)\n            6+8i",
+          "explain": "Evaluates the complex expression in exact Natural Textbook form (press FORMAT to toggle exact radicals/fractions ↔ decimal; pp. 45, 116–117)."
+        }
+      ],
+      "result_state": {
+        "Ans": "Exact or decimal complex result in active a+bi or r∠θ format"
+      },
+      "hidden_registers_used": [
+        "Ans"
+      ],
+      "notes": "Complex app also supports integer powers (e.g. (1+i)⁴), reciprocals (SHIFT x□), and mixed rectangular + polar expressions (pp. 116–117)."
+    },
+    {
+      "task_id": "complex.polar_rect",
+      "prerequisites": [
+        "Complex app active (HOME → 8) and desired Angle Unit (D or R) set in SETTINGS (User's Guide, pp. 49, 116, 118)"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Enter rectangular z (e.g. √2 + √2 SHIFT 9 (i))",
+          "explain": "Type a rectangular complex number a + bi (p. 118)."
+        },
+        {
+          "type": "key",
+          "key_id": "EXE",
+          "lcd_preview": "√2+√2i\n         √2+√2i",
+          "explain": "Evaluates and displays the complex result (p. 118)."
+        },
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "explain": "Press gold SHIFT key to open the FORMAT menu (in 2nd Ed., unshifted FORMAT toggles exact ↔ decimal; p. 46)."
+        },
+        {
+          "type": "key",
+          "key_id": "FORMAT",
+          "shift": "shift",
+          "function": "⟳",
+          "lcd_preview": "FORMAT\n1:Standard  2:Decimal\n3:Rectangular Coord\n4:Polar Coord",
+          "explain": "Select Polar Coord and press OK to convert the displayed result to polar form r∠θ (pp. 46, 49, 118)."
+        },
+        {
+          "type": "key",
+          "key_id": "OK",
+          "lcd_preview": "√2+√2i\n            2∠45",
+          "explain": "Displays exact polar magnitude and principal angle (−180° < θ ≤ 180°; pp. 116, 118)."
+        },
+        {
+          "type": "note",
+          "label": "Polar → Rectangular Input & Conversion",
+          "lcd_preview": "5∠30 → EXE\nSHIFT FORMAT → Rect Coord",
+          "explain": "To input polar form directly: enter magnitude r, press CAT → Complex → ∠, enter angle θ, press EXE, then press SHIFT FORMAT → Rectangular Coord (pp. 116, 118)."
+        }
+      ],
+      "result_state": {
+        "Polar Coord": "Displays r∠θ with −180° < θ ≤ 180° (or −π < θ ≤ π)",
+        "Rectangular Coord": "Displays exact/decimal a + bi"
+      },
+      "hidden_registers_used": [
+        "Ans"
+      ],
+      "notes": "SHIFT FORMAT → Polar/Rectangular Coord also works on complex polynomial roots inside the Equation app (p. 112)."
+    }
+  ]
+}

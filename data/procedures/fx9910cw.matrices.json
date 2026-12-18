@@ -1,0 +1,226 @@
+{
+  "pack_id": "fx9910cw.matrices",
+  "calculator_id": "fx9910cw",
+  "topic": "Matrix App (MatA–MatD up to 4×4), Determinants, Inverses & Simultaneous Linear Equations (HOME → 6)",
+  "manual_reference": "Casio fx-9910CW (2nd Ed.) User's Guide: Equation Calculations (pp. 106–108), Matrix Calculations (pp. 121–128)",
+  "procedures": [
+    {
+      "task_id": "matrices.dimension",
+      "prerequisites": [
+        "Launch Matrix app via HOME → 0 (2nd Ed. shortcut; supports up to 4×4 across MatA–MatD; User's Guide, pp. 20, 121–124)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "HOME",
+          "lcd_preview": "7:Ineq  8:Cmpx  9:Base\n0:Mat   +:Vect  -:Ratio",
+          "explain": "Open the HOME screen (pp. 19–20)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_0",
+          "lcd_preview": "Matrix\n(Matrix Calc Screen)",
+          "explain": "Press 0 (2nd Ed. icon shortcut for Matrix) to open the Matrix app (p. 20)."
+        },
+        {
+          "type": "key",
+          "key_id": "TOOLS",
+          "lcd_preview": "1:MatA: None\n2:MatB: None\n3:MatC: None\n4:MatD: None",
+          "explain": "Press TOOLS to open the Matrix Variable List Screen showing MatA–MatD and their current dimensions (pp. 122–123)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_1",
+          "lcd_preview": "Define MatA\n1:Rows      : 2\n2:Columns   : 2\n3:Confirm",
+          "explain": "Press 1 (or OK) for MatA (2=MatB, 3=MatC, 4=MatD). Select Rows (1–4) and Columns (1–4) with numbered shortcuts or ▲/▼ + OK (pp. 122, 124)."
+        },
+        {
+          "type": "key",
+          "key_id": "OK",
+          "lcd_preview": "MatA  2×2\n[ 0   0 ]\n[ 0   0 ]",
+          "explain": "Select Confirm and press OK to allocate MatA and launch the Matrix Editor (p. 122)."
+        }
+      ],
+      "result_state": {
+        "MatA–MatD": "Allocated up to 4×4 and retained across apps and power-off (p. 124)"
+      },
+      "hidden_registers_used": [
+        "MatA"
+      ],
+      "notes": "To resize an already-defined matrix, press TOOLS → highlight MatA → OK → Define New (pp. 123–124)."
+    },
+    {
+      "task_id": "matrices.enter_elements",
+      "prerequisites": [
+        "Matrix Editor open for MatA–MatD via HOME → 0 → TOOLS → MatA → Confirm (User's Guide, pp. 122–125)"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Key in a₁₁ (e.g. 2)",
+          "explain": "Type the first row-major element (use SHIFT − for negative entries and □/□ for fractions; p. 122)."
+        },
+        {
+          "type": "key",
+          "key_id": "EXE",
+          "lcd_preview": "MatA\n[ 2   0 ]\n[ 0   0 ]",
+          "explain": "Stores a₁₁ and advances row-major across the matrix (p. 122)."
+        },
+        {
+          "type": "input",
+          "label": "Key in remaining elements row-by-row (EXE after each)",
+          "explain": "Enter every remaining cell followed by EXE; use ▲ ▼ ◄ ► to revisit and edit any cell directly (pp. 122, 124)."
+        },
+        {
+          "type": "key",
+          "key_id": "AC",
+          "lcd_preview": "Matrix\n(Matrix Calc Screen)",
+          "explain": "Press AC (or BACK) when finished to return to the Matrix Calculation screen with MatA saved (p. 122)."
+        }
+      ],
+      "result_state": {
+        "MatA": "Populated in row-major order and preserved until redefined or reset (p. 124)"
+      },
+      "hidden_registers_used": [
+        "MatA"
+      ],
+      "notes": "You can also copy any matrix or MatAns to another slot from the editor via TOOLS → Store → MatB/MatC/MatD (p. 125)."
+    },
+    {
+      "task_id": "matrices.determinant",
+      "prerequisites": [
+        "Square matrix MatA (1×1 to 4×4) defined in the Matrix app (HOME → 0; User's Guide, p. 128)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "CATALOG",
+          "lcd_preview": "CATALOG\n1:Matrix        ►\n2:Func Analysis ►",
+          "explain": "On the Matrix Calculation screen, press CAT and select 1:Matrix (p. 128)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_1",
+          "lcd_preview": "Matrix\n1:MatA 2:MatB 3:MatC\n4:MatD 5:MatAns\n6:Matrix Calc   ►",
+          "explain": "Select Matrix Calc → Determinant to paste Det( (p. 128)."
+        },
+        {
+          "type": "key",
+          "key_id": "CATALOG",
+          "lcd_preview": "Det(MatA",
+          "explain": "Press CAT → 1:Matrix → 1:MatA (2nd Ed. shortcut) to insert MatA inside Det( (p. 128)."
+        },
+        {
+          "type": "key",
+          "key_id": "RPAREN",
+          "lcd_preview": "Det(MatA)",
+          "explain": "Close the parenthesis )."
+        },
+        {
+          "type": "key",
+          "key_id": "EXE",
+          "lcd_preview": "Det(MatA)\n               1",
+          "explain": "Evaluates Det(MatA) without modifying MatA (p. 128)."
+        }
+      ],
+      "result_state": {
+        "Ans": "Scalar determinant Det(MatA)",
+        "MatA": "Unmodified"
+      },
+      "hidden_registers_used": [
+        "MatA",
+        "Ans"
+      ],
+      "notes": "Matrix Calc also provides Transposition (Trn(), Identity(n), Matrix Squared, Matrix Cubed, and Inverse Matrix (pp. 127–128)."
+    },
+    {
+      "task_id": "matrices.inverse",
+      "prerequisites": [
+        "Nonsingular square matrix MatA (Det(MatA) ≠ 0) defined in Matrix app (HOME → 0; User's Guide, p. 127)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "CATALOG",
+          "lcd_preview": "CATALOG → Matrix\n1:MatA 2:MatB\n3:MatC 4:MatD",
+          "explain": "On the Matrix Calculation screen, press CAT → 1:Matrix → 1:MatA (p. 127)."
+        },
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "explain": "Press gold SHIFT key for the reciprocal/inverse key x⁻¹ (or use CAT → Matrix → Matrix Calc → Inverse Matrix; p. 127)."
+        },
+        {
+          "type": "key",
+          "key_id": "POW",
+          "shift": "shift",
+          "function": "x⁻¹",
+          "lcd_preview": "MatA⁻¹",
+          "explain": "Appends ⁻¹ to MatA (p. 127)."
+        },
+        {
+          "type": "key",
+          "key_id": "EXE",
+          "lcd_preview": "MatAns =\n[  1  -1 ]\n[ -1   2 ]",
+          "explain": "Computes MatA⁻¹ and opens the MatAns viewer (highlight any cell to see exact fraction/full precision; press FORMAT to toggle exact ↔ decimal; pp. 126–127)."
+        }
+      ],
+      "result_state": {
+        "MatAns": "Inverse matrix MatA⁻¹ (reusable via CAT → Matrix → MatAns)",
+        "MatA": "Unmodified"
+      },
+      "hidden_registers_used": [
+        "MatA"
+      ],
+      "notes": "MatAns is retained across power-off until cleared or overwritten by another matrix result (p. 126)."
+    },
+    {
+      "task_id": "matrices.solve_linear_system",
+      "prerequisites": [
+        "2-to-4 unknown linear system written in standard form a₁x + b₁y + c₁z (+ d₁t) = k₁ (User's Guide, pp. 106–108)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "HOME",
+          "lcd_preview": "1:Calc  2:Stat  3:Dist\n4:Sprd  5:Tabl  6:Eqn",
+          "explain": "Open the HOME screen (p. 19)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_6",
+          "lcd_preview": "Equation\n1:Simul Equation\n2:Polynomial\n3:Solver",
+          "explain": "Press 6 (2nd Ed. icon shortcut) to launch the Equation app (pp. 20, 107)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_1",
+          "lcd_preview": "Simul Equation\n1:2 Unknowns\n2:3 Unknowns\n3:4 Unknowns",
+          "explain": "Press 1 (2nd Ed. shortcut) for Simul Equation, then press 1 (2 Unknowns), 2 (3 Unknowns), or 3 (4 Unknowns) (p. 107)."
+        },
+        {
+          "type": "input",
+          "label": "Enter coefficients in Coefficient Editor (SHIFT − for negatives, EXE after each)",
+          "explain": "Input each equation's coefficients row-by-row followed by EXE (press AC inside the editor to zero all coefficients; pp. 107–108)."
+        },
+        {
+          "type": "key",
+          "key_id": "EXE",
+          "lcd_preview": "x = 1\n(press ▼/EXE for y, z)",
+          "explain": "Solves the system directly and displays x; press ▼ or EXE to step through y, z (and t), and press FORMAT to toggle exact fractions ↔ decimals (p. 108)."
+        },
+        {
+          "type": "note",
+          "label": "Matrix Alternative: MatA⁻¹ × MatB",
+          "lcd_preview": "HOME → 0 (Matrix)\nMatA⁻¹ × MatB → EXE",
+          "explain": "You can also solve A·X = B in the Matrix app (HOME → 0) by defining MatA (n×n) and MatB (n×1) via TOOLS and computing MatA⁻¹ × MatB (pp. 122–127)."
+        }
+      ],
+      "result_state": {
+        "x, y, z, t": "Exact or decimal solutions (can be stored to variables A–F, x, y, z from the solution screen via VAR; p. 108)"
+      },
+      "hidden_registers_used": [],
+      "notes": "Simul Equation handles 2×2, 3×3, and 4×4 systems natively and detects Infinite Solution / No Solution cases (pp. 107–108)."
+    }
+  ]
+}

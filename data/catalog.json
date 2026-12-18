@@ -35,6 +35,19 @@
         "data/procedures/hp35s.complex.json",
         "data/procedures/hp35s.solver.json"
       ]
+    },
+    {
+      "id": "ti30xpro",
+      "hardware_file": "data/hardware/ti30xpro.hardware.json",
+      "procedure_files": [
+        "data/procedures/ti30xpro.basics.json",
+        "data/procedures/ti30xpro.stats.json",
+        "data/procedures/ti30xpro.vectors.json",
+        "data/procedures/ti30xpro.complex.json",
+        "data/procedures/ti30xpro.matrices.json",
+        "data/procedures/ti30xpro.solver.json",
+        "data/procedures/ti30xpro.engineering.json"
+      ]
     }
   ]
 }

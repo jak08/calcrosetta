@@ -1,0 +1,346 @@
+{
+  "pack_id": "ti30xpro.stats",
+  "calculator_id": "ti30xpro",
+  "topic": "Data Editor (L1–L3), 1-Var/2-Var Statistics, Linear Regression & Forecasting",
+  "manual_reference": "TI-30X Pro MathPrint Guidebook (UK), Statistics & Regressions (pp. 30–36), Data Editor (pp. 44–45)",
+  "procedures": [
+    {
+      "task_id": "summation.clear",
+      "prerequisites": [
+        "Calculator in DEC base mode (Data Editor is available in DEC mode only, Guidebook p. 44)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "DATA",
+          "lcd_preview": "L1    L2    L3\n45    30    ---\n55    25",
+          "explain": "Open the Data Editor showing lists L1, L2, and L3 (Guidebook, p. 44)."
+        },
+        {
+          "type": "key",
+          "key_id": "DATA",
+          "lcd_preview": "[CLR] FORMULA OPS\n1:Clear L1\n2:Clear L2\n4:Clear ALL",
+          "explain": "Press data a second time inside the Data Editor to open the CLR / FORMULA / OPS menu (pp. 34, 44–45)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_4",
+          "lcd_preview": "L1    L2    L3\n---   ---   ---",
+          "explain": "Press 4 (or scroll down to 4:Clear ALL and press enter) to clear all three data lists L1, L2, and L3 (pp. 34, 45)."
+        }
+      ],
+      "result_state": {
+        "L1, L2, L3": "Empty (ready for up to 50 items per list)",
+        "Single list": "Press 1, 2, or 3 instead of 4 to clear only L1, L2, or L3"
+      },
+      "hidden_registers_used": [
+        "L1",
+        "L2",
+        "L3"
+      ],
+      "notes": "If a list has a list formula attached, clear the formula first under data → ► (FORMULA) before clearing the list (p. 45)."
+    },
+    {
+      "task_id": "summation.add_pair",
+      "prerequisites": [
+        "Clear previous data via data → data → 4:Clear ALL"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "DATA",
+          "lcd_preview": "L1    L2    L3\n---   ---   ---\nL1(1)=",
+          "explain": "Open the Data Editor (up to 50 items per list; Guidebook, pp. 34–35, 44)."
+        },
+        {
+          "type": "input",
+          "label": "Key in x-values into L1",
+          "explain": "Type each independent x-value and press enter (or ▼) to move down column L1 (p. 35)."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "lcd_preview": "L1    L2    L3\n45    ---   ---\nL1(2)=",
+          "explain": "Stores the cell value and advances to the next row in L1."
+        },
+        {
+          "type": "key",
+          "key_id": "RIGHT",
+          "lcd_preview": "L1    L2    L3\n45    ---   ---\nL2(1)=",
+          "explain": "Press ► (and 2nd ▲ if needed to jump to the top of the list) to move into column L2 (p. 45)."
+        },
+        {
+          "type": "input",
+          "label": "Key in matching y-values into L2",
+          "explain": "Type each dependent y-value corresponding to L1 and press enter (or ▼) after each (p. 35)."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "lcd_preview": "L1    L2    L3\n45    30    ---\n55    25",
+          "explain": "Stores the paired y-value; L1 and L2 must have equal length for 2-Var stats and regressions."
+        }
+      ],
+      "result_state": {
+        "L1 / L2": "Paired (x, y) dataset stored persistently in the Data Editor",
+        "Exit": "Press 2nd quit to return to the Home Screen"
+      },
+      "hidden_registers_used": [
+        "L1",
+        "L2"
+      ],
+      "notes": "Unlike RPN Σ+ calculators (where running sums are accumulated immediately and raw points are discarded), the TI-30X Pro stores your full editable dataset in L1–L3 so you can inspect, sort, or re-run any regression model."
+    },
+    {
+      "task_id": "summation.undo_pair",
+      "prerequisites": [
+        "Data pairs stored in L1 and L2"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "DATA",
+          "lcd_preview": "L1    L2    L3\n45    30    ---\n55    25",
+          "explain": "Re-open the Data Editor to inspect your stored (x, y) pairs (Guidebook, p. 45)."
+        },
+        {
+          "type": "key",
+          "key_id": "DOWN",
+          "explain": "Use ▲, ▼, ◄, and ► to highlight the mistaken cell in L1 (or L2)."
+        },
+        {
+          "type": "key",
+          "key_id": "DEL",
+          "lcd_preview": "L1    L2    L3\n45    30    ---\n---   25",
+          "explain": "Press delete to remove the highlighted cell (repeat in L2 to remove its paired y-value), OR simply type the corrected value and press enter to overwrite it in place (p. 45)."
+        }
+      ],
+      "result_state": {
+        "L1 / L2": "Mistaken entry removed or overwritten directly without re-entering the dataset"
+      },
+      "hidden_registers_used": [
+        "L1",
+        "L2"
+      ],
+      "notes": "Remember to delete BOTH the x-cell in L1 and its matching y-cell in L2 (so list lengths stay equal), then re-run 2nd stat-reg to refresh StatVars."
+    },
+    {
+      "task_id": "stats.mean",
+      "prerequisites": [
+        "Data entered into L1 (and L2 for two-variable data) via data"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "SECOND",
+          "explain": "Press blue 2nd shift key."
+        },
+        {
+          "type": "key",
+          "key_id": "DATA",
+          "shift": "2nd",
+          "function": "stat-reg",
+          "lcd_preview": "[STAT-REG] DISTR\n1:StatVars\n2:1-VAR STATS\n3:2-VAR STATS",
+          "explain": "Opens the STAT-REG / DISTR menu (Guidebook, pp. 30–31)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_3",
+          "lcd_preview": "2-VAR STATS\nxDATA: L1 L2 L3\nyDATA: L1 L2 L3\nFRQ: ONE L1 L2 L3",
+          "explain": "Select 3:2-VAR STATS for paired (x, y) data (or press 2 for 1-VAR STATS on a single list; pp. 30–31, 35)."
+        },
+        {
+          "type": "key",
+          "key_id": "DOWN",
+          "explain": "Verify xDATA=L1, yDATA=L2, FRQ=ONE using ◄/► + enter, then scroll down to highlight CALC (pp. 34–35)."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "lcd_preview": "2-VAR: L1,L2,ONE\n1:n = 2\n2:x̄ = 50\n3:Sx = 7.0710678",
+          "explain": "Runs the calculation and displays the scrollable results list: read x̄ immediately, and scroll down (▼) for ȳ (pp. 33–35)."
+        }
+      ],
+      "result_state": {
+        "Results List": "n, x̄, Sx, σx, ȳ, Sy, σy, Σx, Σx², Σy, Σy², Σxy, a, b, r², r",
+        "Reuse on Home Screen": "Press 2nd quit, then 2nd stat-reg → 1:StatVars to paste x̄ or ȳ into calculations (p. 30)"
+      },
+      "hidden_registers_used": [
+        "L1",
+        "L2"
+      ],
+      "notes": "2-VAR STATS automatically computes the full linear regression (a, b, r², r) as well and saves everything in 1:StatVars (p. 31)."
+    },
+    {
+      "task_id": "stats.sdev",
+      "prerequisites": [
+        "At least 2 data points entered in L1 (and L2 for 2-Var) via data"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "SECOND",
+          "explain": "Press blue 2nd shift key."
+        },
+        {
+          "type": "key",
+          "key_id": "DATA",
+          "shift": "2nd",
+          "function": "stat-reg",
+          "lcd_preview": "[STAT-REG] DISTR\n1:StatVars\n2:1-VAR STATS\n3:2-VAR STATS",
+          "explain": "Opens the STAT-REG menu (Guidebook, pp. 30–31)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_3",
+          "lcd_preview": "2-VAR STATS\nxDATA: L1 L2 L3\nyDATA: L1 L2 L3\nCALC",
+          "explain": "Select 3:2-VAR STATS (or 2:1-VAR STATS for single-variable data)."
+        },
+        {
+          "type": "key",
+          "key_id": "DOWN",
+          "explain": "Scroll down to highlight CALC (with xDATA=L1, yDATA=L2, FRQ=ONE)."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "lcd_preview": "2-VAR: L1,L2,ONE\n2:x̄ = 50\n3:Sx = 7.0710678\n4:σx = 5",
+          "explain": "Displays sample standard deviation Sx (n − 1) and population σx (n); press ▼ to view Sy and σy (p. 33)."
+        }
+      ],
+      "result_state": {
+        "Sx / Sy": "Sample standard deviations (n − 1 denominator)",
+        "σx / σy": "Population standard deviations (n denominator)"
+      },
+      "hidden_registers_used": [
+        "L1",
+        "L2"
+      ],
+      "notes": "Note from Guidebook p. 34: if you supply non-integer frequencies in FRQ, Sx is undefined and shows Sx=Error while σx and x̄ still compute normally."
+    },
+    {
+      "task_id": "stats.linear_regression",
+      "prerequisites": [
+        "At least 2 paired (x, y) points entered in L1 and L2 via data"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "SECOND",
+          "explain": "Press blue 2nd shift key."
+        },
+        {
+          "type": "key",
+          "key_id": "DATA",
+          "shift": "2nd",
+          "function": "stat-reg",
+          "lcd_preview": "[STAT-REG] DISTR\n2:1-VAR STATS\n3:2-VAR STATS\n4:LinReg ax+b",
+          "explain": "Opens the STAT-REG menu (Guidebook, p. 31)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_4",
+          "lcd_preview": "LinReg ax+b\nxDATA: L1\nyDATA: L2\nRegEQ: NO f(x) g(x)",
+          "explain": "Select 4:LinReg ax+b (other models 5–12 include PropReg, RecipReg, Quadratic, Cubic, Ln, Power, and Exp; pp. 31–32)."
+        },
+        {
+          "type": "key",
+          "key_id": "DOWN",
+          "explain": "Confirm xDATA=L1, yDATA=L2, FRQ=ONE, optionally choose f(x) to save the regression equation for Function Table, and highlight CALC."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "lcd_preview": "LinReg ax+b\na = -0.5\nb = 52.5\nr = -1",
+          "explain": "Computes least-squares slope a, y-intercept b, r², and correlation r, and saves them in 1:StatVars (pp. 31, 33)."
+        }
+      ],
+      "result_state": {
+        "a / b": "Slope a and y-intercept b for y = a·x + b",
+        "r² / r": "Coefficient of determination r² and correlation coefficient r"
+      },
+      "hidden_registers_used": [
+        "L1",
+        "L2"
+      ],
+      "notes": "Saving RegEQ to f(x) lets you evaluate f(x_target) directly on the Home Screen or inspect a full table of predictions via the table key (p. 30)."
+    },
+    {
+      "task_id": "stats.forecast_y",
+      "prerequisites": [
+        "Run 3:2-VAR STATS or 4:LinReg ax+b on L1/L2 first so StatVars is populated (Guidebook, pp. 33, 35)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "SECOND",
+          "explain": "Press blue 2nd shift key."
+        },
+        {
+          "type": "key",
+          "key_id": "MODE",
+          "shift": "2nd",
+          "function": "quit",
+          "lcd_preview": "DEG  MATHPRINT\n\n\n",
+          "explain": "Return to the Home Screen (p. 35)."
+        },
+        {
+          "type": "key",
+          "key_id": "SECOND",
+          "explain": "Press blue 2nd shift key."
+        },
+        {
+          "type": "key",
+          "key_id": "DATA",
+          "shift": "2nd",
+          "function": "stat-reg",
+          "lcd_preview": "[STAT-REG] DISTR\n1:StatVars\n2:1-VAR STATS\n3:2-VAR STATS",
+          "explain": "Open the STAT-REG menu."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_1",
+          "lcd_preview": "StatVars (2-VAR)\n...\nr = -1\ny'( )",
+          "explain": "Select 1:StatVars to access all computed regression variables including r, x'(, and y'( (pp. 30, 33, 35)."
+        },
+        {
+          "type": "key",
+          "key_id": "UP",
+          "explain": "Press ▲ to jump quickly toward the bottom of StatVars and highlight y'( (or r to inspect correlation; p. 35)."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "lcd_preview": "y'(_",
+          "explain": "Pastes the forecasting function y'( onto the Home Screen edit line (p. 35)."
+        },
+        {
+          "type": "input",
+          "label": "Key in target x",
+          "explain": "Type the target x-value to predict y for."
+        },
+        {
+          "type": "key",
+          "key_id": "RPAREN",
+          "explain": "Close parenthesis )."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "lcd_preview": "y'(45)        30",
+          "explain": "Evaluates ŷ = a·x + b and displays the predicted y-value (use x'( for inverse prediction from y; p. 35)."
+        }
+      ],
+      "result_state": {
+        "Ans": "Predicted ŷ = y'(x_target)",
+        "Correlation r": "Available directly in 2nd stat-reg → 1:StatVars"
+      },
+      "hidden_registers_used": [
+        "L1",
+        "L2",
+        "Ans"
+      ],
+      "notes": "Because y'( and x'( are algebraic functions pasted on the Home Screen, you can use them inside larger formulas or check multiple target x-values by scrolling history with ▲."
+    }
+  ]
+}

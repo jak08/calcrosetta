@@ -1,0 +1,311 @@
+{
+  "pack_id": "ti30xpro.matrices",
+  "calculator_id": "ti30xpro",
+  "topic": "Matrix Editor ([A]–[C] up to 3×3), Determinants, Inverses & System Solver (sys-solv)",
+  "manual_reference": "TI-30X Pro MathPrint Guidebook (UK), Matrices (pp. 50–52), System of Linear Equations Solver (pp. 57–59)",
+  "procedures": [
+    {
+      "task_id": "matrices.dimension",
+      "prerequisites": [
+        "Matrix dimensions are limited to 1 ≤ rows ≤ 3 and 1 ≤ cols ≤ 3 across definable matrices [A], [B], and [C] (Guidebook, p. 51)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "SECOND",
+          "explain": "Press blue 2nd shift key."
+        },
+        {
+          "type": "key",
+          "key_id": "MATH",
+          "shift": "2nd",
+          "function": "matrix",
+          "lcd_preview": "[NAMES] MATH EDIT\n1:[A]\n2:[B]\n3:[C]",
+          "explain": "Opens the MATRIX menu showing the NAMES, MATH, and EDIT tabs (p. 51)."
+        },
+        {
+          "type": "key",
+          "key_id": "LEFT",
+          "lcd_preview": "NAMES MATH [EDIT]\n1:[A]\n2:[B]\n3:[C]",
+          "explain": "Press ◄ once (wraps left from NAMES) to open the EDIT tab (pp. 51–52)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_1",
+          "lcd_preview": "MATRIX [A]\nROWS:    [1] 2 3\nCOLUMNS: [1] 2 3\n  OK",
+          "explain": "Press 1 (or enter) to select [A] (or 2 for [B], 3 for [C]) and open the dimension prompt (p. 52)."
+        },
+        {
+          "type": "key",
+          "key_id": "RIGHT",
+          "lcd_preview": "MATRIX [A]\nROWS:     1 [2] 3\nCOLUMNS: [1] 2 3\n  OK",
+          "explain": "Use ► / ◄ to highlight the desired row count (1, 2, or 3), then press enter to confirm rows and move to COLUMNS (p. 52)."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "lcd_preview": "MATRIX [A]\nROWS:     1 [2] 3\nCOLUMNS:  1 [2] 3\n  [OK]",
+          "explain": "Confirm ROWS, select COLUMNS with ► / ◄ and enter, then highlight OK and press enter to allocate the matrix grid (p. 52)."
+        }
+      ],
+      "result_state": {
+        "[A] / [B] / [C]": "Allocated with m×n cells (max 3×3) and ready in the Matrix Editor",
+        "[I2] / [I3]": "Built-in read-only 2×2 and 3×3 identity matrices in NAMES (p. 51)"
+      },
+      "hidden_registers_used": [],
+      "notes": "Up to three user matrices ([A], [B], [C]) plus read-only [Ans], [I2], and [I3] are listed under 2nd matrix → NAMES with their current dimensions (p. 51)."
+    },
+    {
+      "task_id": "matrices.enter_elements",
+      "prerequisites": [
+        "Matrix [A] (or [B]/[C]) is dimensioned and open in the Matrix Editor via 2nd matrix → EDIT (Guidebook, pp. 51–52)"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Key in a₁₁ (e.g. 1)",
+          "explain": "Type the first row, first column entry (supports expressions, n/d fractions, and (−) negatives)."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "lcd_preview": "[ 1   0 ]\n[ 0   0 ]\nA(1,2)=",
+          "explain": "Stores a₁₁ and advances row-major to the next cell A(1,2) (pressing ▼ also accepts and moves to the next cell; p. 52)."
+        },
+        {
+          "type": "input",
+          "label": "Key in remaining row-major entries (e.g. 2, 3, 4)",
+          "explain": "Enter each remaining element followed by enter; use ▲ ▼ ◄ ► to revisit and edit any cell directly."
+        },
+        {
+          "type": "key",
+          "key_id": "TOGGLE",
+          "lcd_preview": "[ 1   2 ]\n[ 3   4 ]\nA(2,2)=4",
+          "explain": "Optional: press ◂▸ ≈ on any highlighted cell to toggle between exact fraction/radical form and decimal display (p. 51)."
+        },
+        {
+          "type": "key",
+          "key_id": "SECOND",
+          "explain": "Press blue 2nd shift key when all elements are entered."
+        },
+        {
+          "type": "key",
+          "key_id": "MODE",
+          "shift": "2nd",
+          "function": "quit",
+          "lcd_preview": "Home Screen",
+          "explain": "Exits the Matrix Editor back to the Home Screen with all elements saved in [A] (p. 52)."
+        }
+      ],
+      "result_state": {
+        "[A]": "Populated in row-major order and preserved across calculations until re-edited or cleared"
+      },
+      "hidden_registers_used": [],
+      "notes": "Complex numbers are not supported inside matrices; all matrix cells must evaluate to real numbers (p. 67)."
+    },
+    {
+      "task_id": "matrices.determinant",
+      "prerequisites": [
+        "Square matrix [A] (1×1, 2×2, or 3×3) defined via 2nd matrix → EDIT; Home Screen active (Guidebook, pp. 51–52)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "SECOND",
+          "explain": "Press blue 2nd shift key."
+        },
+        {
+          "type": "key",
+          "key_id": "MATH",
+          "shift": "2nd",
+          "function": "matrix",
+          "lcd_preview": "[NAMES] MATH EDIT\n1:[A] 2×2",
+          "explain": "Open the MATRIX menu (p. 51)."
+        },
+        {
+          "type": "key",
+          "key_id": "RIGHT",
+          "lcd_preview": "NAMES [MATH] EDIT\n1:Determinant\n2:T Transpose\n3:Inverse",
+          "explain": "Press ► to open the Matrix MATH tab (p. 51)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_1",
+          "lcd_preview": "det(",
+          "explain": "Select 1:Determinant to paste det( onto the Home Screen (pp. 51–52)."
+        },
+        {
+          "type": "key",
+          "key_id": "SECOND",
+          "explain": "Press blue 2nd shift key to insert the matrix name."
+        },
+        {
+          "type": "key",
+          "key_id": "MATH",
+          "shift": "2nd",
+          "function": "matrix",
+          "lcd_preview": "[NAMES] MATH EDIT\n1:[A] 2×2",
+          "explain": "Open MATRIX NAMES (p. 52)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_1",
+          "lcd_preview": "det([A]",
+          "explain": "Select 1:[A] (or 2:[B], 3:[C], 4:[Ans])."
+        },
+        {
+          "type": "key",
+          "key_id": "RPAREN",
+          "lcd_preview": "det([A])",
+          "explain": "Close the parenthesis )."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "lcd_preview": "det([A])\n              -2",
+          "explain": "Evaluates det([A]) and leaves [A] completely unmodified (unlike HP-15C, no LU overwrite occurs; p. 52)."
+        }
+      ],
+      "result_state": {
+        "Ans": "Scalar determinant det([A])",
+        "[A]": "Unmodified"
+      },
+      "hidden_registers_used": [
+        "Ans"
+      ],
+      "notes": "Matrix MATH also includes 2:T Transpose, 3:Inverse, 4:ref (row echelon form), and 5:rref (reduced row echelon form) (p. 51)."
+    },
+    {
+      "task_id": "matrices.inverse",
+      "prerequisites": [
+        "Nonsingular square matrix [A] (det([A]) ≠ 0) defined via 2nd matrix → EDIT; Home Screen active (Guidebook, pp. 51–52)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "SECOND",
+          "explain": "Press blue 2nd shift key."
+        },
+        {
+          "type": "key",
+          "key_id": "MATH",
+          "shift": "2nd",
+          "function": "matrix",
+          "lcd_preview": "[NAMES] MATH EDIT\n1:[A] 2×2",
+          "explain": "Open MATRIX NAMES (p. 51)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_1",
+          "lcd_preview": "[A]",
+          "explain": "Paste 1:[A] onto the Home Screen (p. 52)."
+        },
+        {
+          "type": "key",
+          "key_id": "SECOND",
+          "explain": "Press blue 2nd shift key for Matrix MATH."
+        },
+        {
+          "type": "key",
+          "key_id": "MATH",
+          "shift": "2nd",
+          "function": "matrix",
+          "lcd_preview": "[NAMES] MATH EDIT\n1:[A] 2×2",
+          "explain": "Open the MATRIX menu."
+        },
+        {
+          "type": "key",
+          "key_id": "RIGHT",
+          "lcd_preview": "NAMES [MATH] EDIT\n1:Determinant\n2:T Transpose\n3:Inverse",
+          "explain": "Press ► to switch to the Matrix MATH tab (p. 51)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_3",
+          "lcd_preview": "[A]⁻¹",
+          "explain": "Select 3:Inverse to append ⁻¹ (you can also press 2nd x⁻¹ on the n/d key; pp. 51–52)."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "lcd_preview": "[A]⁻¹\n [ -2     1   ]\n [  3/2  -1/2 ]",
+          "explain": "Computes [A]⁻¹ in exact fraction/MathPrint form and stores the resulting matrix in [Ans] (pp. 51–52)."
+        },
+        {
+          "type": "key",
+          "key_id": "TOGGLE",
+          "lcd_preview": "[ -2     1   ]\n[  1.5  -0.5 ]",
+          "explain": "Press ◂▸ ≈ to toggle the inverse display between exact fractions and decimal approximations (p. 51)."
+        }
+      ],
+      "result_state": {
+        "[Ans]": "Inverse matrix [A]⁻¹ (accessible via 2nd matrix → 4:[Ans] to inspect full-precision cells or reuse in expressions)",
+        "[A]": "Unmodified"
+      },
+      "hidden_registers_used": [
+        "Ans"
+      ],
+      "notes": "To store [A]⁻¹ into [B] or [C], press sto→ immediately after computing, then select 2nd matrix → 2:[B] and press enter."
+    },
+    {
+      "task_id": "matrices.solve_linear_system",
+      "prerequisites": [
+        "2×2 or 3×3 simultaneous linear system written in standard form a₁x + b₁y (+ c₁z) = d₁ (Guidebook, pp. 57–59)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "SECOND",
+          "explain": "Press blue 2nd shift key."
+        },
+        {
+          "type": "key",
+          "key_id": "TAN",
+          "shift": "2nd",
+          "function": "sys-solv",
+          "lcd_preview": "SYS-SOLV\n1: 2×2\n2: 3×3",
+          "explain": "Opens the dedicated System of Linear Equations Solver (sys-solv; pp. 57–58)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_1",
+          "lcd_preview": "□x + □y = □\n□x + □y = □",
+          "explain": "Press 1 for a 2×2 system (or 2 for a 3×3 system a·x + b·y + c·z = d; pp. 58–59)."
+        },
+        {
+          "type": "input",
+          "label": "Enter coefficients row-by-row (use (−) for negatives, n/d for fractions)",
+          "explain": "Key in each coefficient and press enter to advance across the equation template (e.g. 5x − 2y + 3z = −9 uses (−) 2 for the y term; pp. 58–59)."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "lcd_preview": "  [SOLVE]",
+          "explain": "After the last RHS constant, confirm SOLVE with enter to solve the system directly (pp. 58–59)."
+        },
+        {
+          "type": "key",
+          "key_id": "TOGGLE",
+          "lcd_preview": "x = 2/5\ny = 3/10\n(press ◂▸ ≈ for 0.4, 0.3)",
+          "explain": "Press ◂▸ ≈ on each solution line to toggle exact fractions/decimals; press enter/▼ to step through x, y (and z), which are auto-stored into memory variables x, y, z (pp. 57–59)."
+        },
+        {
+          "type": "note",
+          "label": "Matrix Alternative: [A]⁻¹×[B] or rref([A])",
+          "lcd_preview": "[A]⁻¹×[B]\nrref([A])",
+          "explain": "For matrix-form solving A·X = B (up to 3×3), either evaluate [A]⁻¹×[B] on the Home Screen or apply 2nd matrix → ► (MATH) → 5:rref to an augmented matrix (pp. 51–52)."
+        }
+      ],
+      "result_state": {
+        "x, y, z": "Solution values automatically stored in memory variables x, y, and z (p. 57)",
+        "Special cases": "Reports unique solution, closed-form infinite solutions, or NO SOLUTION (pp. 57, 59)"
+      },
+      "hidden_registers_used": [
+        "x",
+        "y",
+        "z"
+      ],
+      "notes": "sys-solv handles unique, dependent (infinite solutions in closed form), and inconsistent systems without needing to invert a matrix manually (pp. 57–59)."
+    }
+  ]
+}

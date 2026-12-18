@@ -1,0 +1,232 @@
+{
+  "pack_id": "ti30xpro.basics",
+  "calculator_id": "ti30xpro",
+  "topic": "History & Ans Reuse, Display Formats, Angle Modes & Variable Storage",
+  "manual_reference": "TI-30X Pro MathPrint Guidebook (UK), Getting Started (pp. 2–12)",
+  "procedures": [
+    {
+      "task_id": "basics.stack_manipulation",
+      "prerequisites": [
+        "Home Screen active (Algebraic EOS uses scrollable calculation history + Ans instead of a 4-level RPN stack)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "UP",
+          "lcd_preview": "DEG  MATHPRINT\n7²-4(3)(1)    37\n▲ highlighted",
+          "explain": "Press ▲ from the edit line to scroll upward into previous Home Screen expressions and results (Guidebook, p. 6)."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "lcd_preview": "DEG  MATHPRINT\n7²-4(3)(1)\n(pasted to edit line)",
+          "explain": "Press enter on any highlighted history entry or answer to paste it directly onto the current edit line for reuse or editing (p. 6)."
+        },
+        {
+          "type": "key",
+          "key_id": "SECOND",
+          "explain": "Press blue 2nd shift key to recall the previous result (Ans)."
+        },
+        {
+          "type": "key",
+          "key_id": "NEG",
+          "shift": "2nd",
+          "function": "ans",
+          "lcd_preview": "DEG  MATHPRINT\nans_",
+          "explain": "Inserts ans (full 13-digit last result, retained across power-off; or simply press +, −, ×, ÷ first to auto-insert ans, p. 7)."
+        },
+        {
+          "type": "key",
+          "key_id": "TOGGLE",
+          "lcd_preview": "DEG  MATHPRINT\n√(8)         2√2\n      2.828427125",
+          "explain": "Press ◂▸ ≈ (Answer Toggle) to switch results between exact MathPrint forms (fractions, radicals, π) and decimal approximations (p. 6)."
+        }
+      ],
+      "result_state": {
+        "History": "Scrollable multi-line log of past inputs and outputs (paste via ▲ + enter)",
+        "Ans": "Last Home Screen answer stored at full 13-digit precision (2nd ans)"
+      },
+      "hidden_registers_used": [
+        "Ans"
+      ],
+      "notes": "Instead of RPN stack juggling (x≷y, R↓, LASTx), algebraic MathPrint calculators rely on scrollable history, Ans, and 8 named variables (x, y, z, t, a, b, c, d). Use 2nd ◄ or 2nd ► to jump to the start or end of a long expression (p. 6)."
+    },
+    {
+      "task_id": "basics.display_formats",
+      "prerequisites": [
+        "Internal precision is always maximal (13 digits) regardless of notation or fixed-decimal mode"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "MODE",
+          "lcd_preview": "DEG  RAD  GRAD\nNORM  SCI  ENG\nFLOAT 0123456789\nREAL  a+bi  r∠θ",
+          "explain": "Open the MODE screen (Guidebook, pp. 2–3)."
+        },
+        {
+          "type": "key",
+          "key_id": "DOWN",
+          "lcd_preview": "DEG  RAD  GRAD\n[NORM] SCI  ENG\nFLOAT 0123456789\nREAL  a+bi  r∠θ",
+          "explain": "Move down to row 2 (NORM, SCI, ENG); press ► once for SCI or twice for ENG, then enter to select (p. 3)."
+        },
+        {
+          "type": "key",
+          "key_id": "DOWN",
+          "lcd_preview": "DEG  RAD  GRAD\nNORM  SCI  ENG\n[FLOAT] 0123456789\nREAL  a+bi  r∠θ",
+          "explain": "Move down to row 3 (FLOAT or fixed decimal places 0–9); use ◄/► to highlight FLOAT or a digit 0–9 and press enter (p. 3)."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "explain": "Confirm the highlighted numeric notation or fixed-decimal setting."
+        },
+        {
+          "type": "key",
+          "key_id": "SECOND",
+          "explain": "Press blue 2nd shift key."
+        },
+        {
+          "type": "key",
+          "key_id": "MODE",
+          "shift": "2nd",
+          "function": "quit",
+          "lcd_preview": "DEG  FIX  MATHPRINT\n\n\n0.00",
+          "explain": "Press 2nd quit (or clear) to return to the Home Screen with the chosen format active (p. 2)."
+        }
+      ],
+      "result_state": {
+        "Indicators": "FIX, SCI, or ENG shown in status bar (blank for NORM + FLOAT)",
+        "Exact/Decimal": "Press ◂▸ ≈ after any result to toggle between exact MathPrint and decimal (p. 6)"
+      },
+      "hidden_registers_used": [],
+      "notes": "Scroll further down in MODE to switch between MATHPRINT (textbook 2D display) and CLASSIC (single-line display) modes (pp. 3–4)."
+    },
+    {
+      "task_id": "basics.angle_modes",
+      "prerequisites": [
+        "Default angle mode is DEGREE (DEG indicator shown)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "MODE",
+          "lcd_preview": "[DEG] RAD  GRAD\nNORM  SCI  ENG\nFLOAT 0123456789\nREAL  a+bi  r∠θ",
+          "explain": "Open the MODE screen; row 1 controls angle units (DEGREE, RADIAN, GRADIAN; Guidebook, pp. 2–3)."
+        },
+        {
+          "type": "key",
+          "key_id": "RIGHT",
+          "lcd_preview": "DEG  [RAD] GRAD\nNORM  SCI  ENG\nFLOAT 0123456789\nREAL  a+bi  r∠θ",
+          "explain": "Press ► once for RADIAN (or twice for GRADIAN; ◄ returns to DEGREE)."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "explain": "Confirm the selected angle mode."
+        },
+        {
+          "type": "key",
+          "key_id": "SECOND",
+          "explain": "Press blue 2nd shift key."
+        },
+        {
+          "type": "key",
+          "key_id": "MODE",
+          "shift": "2nd",
+          "function": "quit",
+          "lcd_preview": "RAD  MATHPRINT\n\n\n0",
+          "explain": "Return to the Home Screen (DEG, RAD, or GRAD annunciator appears at top; p. 2)."
+        }
+      ],
+      "result_state": {
+        "Annunciator": "DEG, RAD, or GRAD displayed at top of screen",
+        "Per-angle override": "Use math → DMS tab (1:°, 4:r, 5:g) to override units for a single angle without changing MODE (p. 5)"
+      },
+      "hidden_registers_used": [],
+      "notes": "Multi-tap reminder: sin, cos, and tan cycle through trig, inverse trig, and hyperbolic functions on repeated taps (e.g. press sin twice for sin⁻¹, three times for sinh, four times for sinh⁻¹; p. 4)."
+    },
+    {
+      "task_id": "basics.storage_recall_arithmetic",
+      "prerequisites": [
+        "8 memory variables available: x, y, z, t, a, b, c, d (clear all to 0 via 2nd clear var → 1:Yes, Guidebook p. 10)"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Key in initial value (e.g. 15)",
+          "explain": "Enter a number or expression to store (Guidebook, pp. 10–11)."
+        },
+        {
+          "type": "key",
+          "key_id": "STO",
+          "lcd_preview": "15→_",
+          "explain": "Press sto→ to display the store arrow (→)."
+        },
+        {
+          "type": "key",
+          "key_id": "VAR",
+          "lcd_preview": "15→x",
+          "explain": "Multi-tap x y z t to choose a variable: 1 tap = x, 2 taps = y, 3 = z, 4 = t, 5 = a, 6 = b, 7 = c, 8 = d (p. 10)."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "lcd_preview": "15→x          15",
+          "explain": "Stores the value into x (p. 11)."
+        },
+        {
+          "type": "key",
+          "key_id": "VAR",
+          "explain": "To perform update arithmetic (x + 5 → x), tap x y z t to insert x."
+        },
+        {
+          "type": "key",
+          "key_id": "ADD",
+          "explain": "Enter the arithmetic operator (+, −, ×, or ÷)."
+        },
+        {
+          "type": "input",
+          "label": "Key in operand (e.g. 5)",
+          "explain": "Enter the second operand."
+        },
+        {
+          "type": "key",
+          "key_id": "STO",
+          "explain": "Press sto→ to store the new sum back into x."
+        },
+        {
+          "type": "key",
+          "key_id": "VAR",
+          "explain": "Tap x y z t to select x as the destination."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "lcd_preview": "x+5→x         20",
+          "explain": "Evaluates x + 5 and updates x in place."
+        },
+        {
+          "type": "key",
+          "key_id": "SECOND",
+          "explain": "Press blue 2nd shift key to inspect or paste stored values."
+        },
+        {
+          "type": "key",
+          "key_id": "STO",
+          "shift": "2nd",
+          "function": "recall",
+          "lcd_preview": "RECALL VAR\n1:x = 20\n2:y = 0\n3:z = 0",
+          "explain": "Opens RECALL VAR showing all 8 variables and their current values; press 1–8 (or ▼ + enter) to paste a value directly into an expression (pp. 5, 10)."
+        }
+      ],
+      "result_state": {
+        "x": "Updated to old x + 5 (visible in 2nd recall)",
+        "Tip": "When entering two variables in a row (e.g. x·y), press ► after each multi-tap variable (p. 10)"
+      },
+      "hidden_registers_used": [
+        "x"
+      ],
+      "notes": "Variables x, y, z, t, a, b, c, d can hold either real or complex numbers and are shared automatically with Solvers, Function Table, and Expression Evaluation (p. 10)."
+    }
+  ]
+}

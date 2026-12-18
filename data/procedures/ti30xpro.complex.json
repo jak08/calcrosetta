@@ -1,0 +1,187 @@
+{
+  "pack_id": "ti30xpro.complex",
+  "calculator_id": "ti30xpro",
+  "topic": "Complex Mode (a+bi / r∠θ), Multi-Tap i Entry, Arithmetic & Polar Conversions",
+  "manual_reference": "TI-30X Pro MathPrint Guidebook (UK), Complex Numbers (pp. 67–69), Modes (p. 3)",
+  "procedures": [
+    {
+      "task_id": "complex.enter_and_inspect",
+      "prerequisites": [
+        "Calculator in DEC mode; set mode row 4 to a+bi (or r∠θ) for complex output (Guidebook, p. 67)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "MODE",
+          "lcd_preview": "DEG  RAD  GRAD\nNORM  SCI  ENG\nFLOAT 0123456789\nREAL [a+bi] r∠θ",
+          "explain": "Open MODE, press ▼ three times to row 4, press ► to highlight a+bi (or r∠θ), press enter, then 2nd quit (p. 67)."
+        },
+        {
+          "type": "input",
+          "label": "Key in a + b (e.g. 3 + 4)",
+          "explain": "Enter the real part, operator + or −, and imaginary coefficient b algebraically."
+        },
+        {
+          "type": "key",
+          "key_id": "PI_E_I",
+          "lcd_preview": "3+4i",
+          "explain": "Multi-tap π e i THREE times (1st tap = π, 2nd tap = e, 3rd tap = i; Guidebook, pp. 67–68)."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "lcd_preview": "3+4i        3+4i",
+          "explain": "Enters z = 3 + 4i and stores it in Ans (can also be stored into x, y, z, t, a, b, c, d via sto→; p. 67)."
+        },
+        {
+          "type": "key",
+          "key_id": "SECOND",
+          "explain": "Press blue 2nd shift key to inspect magnitude, angle, conjugate, real, or imaginary part."
+        },
+        {
+          "type": "key",
+          "key_id": "PI_E_I",
+          "shift": "2nd",
+          "function": "complex",
+          "lcd_preview": "COMPLEX\n1:∠  2:angle(\n3:abs(  4:►r∠θ\n5:►a+bi 6:conj(",
+          "explain": "Opens the COMPLEX menu: 2:angle(, 3:abs(, 6:conj(, 7:real(, 8:imag( (pp. 68–69)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_7",
+          "lcd_preview": "real(ans)      3",
+          "explain": "Press 7 for real( (or 8 for imag(, 6 for conj(, 3 for abs(, 2 for angle(), paste 2nd ans, close ), and press enter (pp. 68–69)."
+        }
+      ],
+      "result_state": {
+        "Ans": "Complex number a + bi (or r∠θ)",
+        "COMPLEX menu": "1:∠, 2:angle(, 3:abs(, 4:►r∠θ, 5:►a+bi, 6:conj(, 7:real(, 8:imag("
+      },
+      "hidden_registers_used": [
+        "Ans"
+      ],
+      "notes": "Complex numbers work on the Home Screen and in memory variables x–d, but are not supported inside Data Editor lists, matrices, or vectors (p. 67)."
+    },
+    {
+      "task_id": "complex.arithmetic",
+      "prerequisites": [
+        "Set mode row 4 to a+bi (or r∠θ) and DEC base mode (Guidebook, p. 67)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "LPAREN",
+          "explain": "Open parenthesis ( around the first complex operand so EOS evaluates the entire complex number as one unit."
+        },
+        {
+          "type": "input",
+          "label": "Key in a₁ + b₁ (e.g. 2 + 3)",
+          "explain": "Enter real and imaginary parts of z₁."
+        },
+        {
+          "type": "key",
+          "key_id": "PI_E_I",
+          "lcd_preview": "(2+3i",
+          "explain": "Multi-tap π e i THREE times for i (1: π, 2: e, 3: i)."
+        },
+        {
+          "type": "key",
+          "key_id": "RPAREN",
+          "explain": "Close parenthesis ) around z₁."
+        },
+        {
+          "type": "key",
+          "key_id": "ADD",
+          "lcd_preview": "(2+3i)+_",
+          "explain": "Press +, −, ×, or ÷ (parentheses are essential for × and ÷!)."
+        },
+        {
+          "type": "key",
+          "key_id": "LPAREN",
+          "explain": "Open parenthesis ( for z₂."
+        },
+        {
+          "type": "input",
+          "label": "Key in a₂ + b₂ (e.g. 4 + 5)",
+          "explain": "Enter real and imaginary parts of z₂."
+        },
+        {
+          "type": "key",
+          "key_id": "PI_E_I",
+          "lcd_preview": "(2+3i)+(4+5i",
+          "explain": "Multi-tap π e i THREE times for i."
+        },
+        {
+          "type": "key",
+          "key_id": "RPAREN",
+          "explain": "Close parenthesis ) around z₂."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "lcd_preview": "(2+3i)+(4+5i)\n            6+8i",
+          "explain": "Evaluates the complex expression directly in MathPrint and displays the result in the active a+bi or r∠θ mode (p. 67)."
+        }
+      ],
+      "result_state": {
+        "Ans": "Complex result (supports +, −, ×, ÷, x², x³, x⁻¹, and real/complex mixing; p. 67)"
+      },
+      "hidden_registers_used": [
+        "Ans"
+      ],
+      "notes": "Press ◂▸ ≈ (Answer Toggle) after complex division or polar results to switch between exact simplified fractions/radicals and decimal form."
+    },
+    {
+      "task_id": "complex.polar_rect",
+      "prerequisites": [
+        "Set desired angle unit (DEGREE or RADIAN) in mode; Home Screen active (Guidebook, pp. 8, 67–68)"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Key in rectangular z (e.g. 3 + 4i)",
+          "explain": "Enter a rectangular complex number (tap π e i 3 times for i; p. 68)."
+        },
+        {
+          "type": "key",
+          "key_id": "SECOND",
+          "explain": "Press blue 2nd shift key."
+        },
+        {
+          "type": "key",
+          "key_id": "PI_E_I",
+          "shift": "2nd",
+          "function": "complex",
+          "lcd_preview": "COMPLEX\n1:∠  2:angle(\n3:abs(  4:►r∠θ\n5:►a+bi 6:conj(",
+          "explain": "Open the COMPLEX menu (p. 68)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_4",
+          "lcd_preview": "3+4i►r∠θ",
+          "explain": "Select 4:►r∠θ to append the polar conversion operator to the end of the expression (p. 68)."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "lcd_preview": "3+4i►r∠θ\n   5∠53.13010235",
+          "explain": "Converts rectangular a + bi to polar/phasor form r∠θ in current angle units (p. 68)."
+        },
+        {
+          "type": "note",
+          "label": "Polar → Rectangular (►a+bi)",
+          "lcd_preview": "5∠30►a+bi\n  4.3301+2.5i",
+          "explain": "To convert polar to rectangular: enter magnitude r, press 2nd complex → 1:∠, enter angle θ, press 2nd complex → 5:►a+bi, and press enter (p. 68)."
+        }
+      ],
+      "result_state": {
+        "►r∠θ": "Displays polar magnitude r and angle θ",
+        "►a+bi": "Displays rectangular components a + bi (valid at the end of Home Screen expressions, p. 8)"
+      },
+      "hidden_registers_used": [
+        "Ans"
+      ],
+      "notes": "End-of-expression operators ►r∠θ and ►a+bi override the global MODE setting for a single Home Screen calculation (pp. 8, 68)."
+    }
+  ]
+}

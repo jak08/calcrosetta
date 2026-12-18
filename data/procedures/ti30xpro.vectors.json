@@ -1,0 +1,165 @@
+{
+  "pack_id": "ti30xpro.vectors",
+  "calculator_id": "ti30xpro",
+  "topic": "Rectangular/Polar Conversions (R↔P) & Dedicated Vector Editor ([u], [v], [w])",
+  "manual_reference": "TI-30X Pro MathPrint Guidebook (UK), Menus & R↔P (pp. 5, 23), Vectors (pp. 53–55)",
+  "procedures": [
+    {
+      "task_id": "vectors.polar_to_rect",
+      "prerequisites": [
+        "Verify angle mode in mode (DEGREE, RADIAN, or GRADIAN; Guidebook, p. 23)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "MATH",
+          "lcd_preview": "[MATHS] NUM DMS R↔P\n1:►n/d◄►Un/d\n2:lcm(\n3:gcd(",
+          "explain": "Open the multi-tab MATH menu (Guidebook, pp. 5, 23)."
+        },
+        {
+          "type": "key",
+          "key_id": "LEFT",
+          "lcd_preview": "MATHS NUM DMS [R↔P]\n1:P►Rx(\n2:P►Ry(\n3:R►Pr(  4:R►Pθ(",
+          "explain": "Press ◄ once to wrap immediately to the R↔P tab (p. 23)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_1",
+          "lcd_preview": "P►Rx(_",
+          "explain": "Select 1:P►Rx( to compute the Cartesian x-component (use 2:P►Ry( for the y-component; p. 23)."
+        },
+        {
+          "type": "input",
+          "label": "Key in magnitude r",
+          "explain": "Enter polar magnitude r first."
+        },
+        {
+          "type": "key",
+          "key_id": "SECOND",
+          "explain": "Press blue 2nd shift key."
+        },
+        {
+          "type": "key",
+          "key_id": "DOT",
+          "shift": "2nd",
+          "function": ",",
+          "lcd_preview": "P►Rx(5,_",
+          "explain": "Insert a comma (2nd , on the decimal point key) to separate r and θ (p. 23)."
+        },
+        {
+          "type": "input",
+          "label": "Key in angle θ",
+          "explain": "Enter angle θ in the current angle mode."
+        },
+        {
+          "type": "key",
+          "key_id": "RPAREN",
+          "explain": "Close parenthesis )."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "lcd_preview": "P►Rx(5,30)  4.3301",
+          "explain": "Displays x = r·cos(θ). Repeat with math ◄ 2:P►Ry(r,θ) for y = r·sin(θ) (p. 23)."
+        }
+      ],
+      "result_state": {
+        "P►Rx(r, θ)": "x = r·cos(θ)",
+        "P►Ry(r, θ)": "y = r·sin(θ) (tip: scroll ▲ to paste P►Rx and edit x to y, or use complex 5∠30 ►a+bi for both at once!)"
+      },
+      "hidden_registers_used": [
+        "Ans"
+      ],
+      "notes": "Unlike RPN calculators (which return x and y together in X and Y), R↔P functions return one coordinate at a time; for both (x, y) in one step, enter r ∠ θ in a+bi complex mode (p. 68)."
+    },
+    {
+      "task_id": "vectors.sum_resultant",
+      "prerequisites": [
+        "Verify angle mode (DEG/RAD) and DEC base mode (Vector menu supports 1D–3D vectors [u], [v], [w]; Guidebook, pp. 53–55)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "SECOND",
+          "explain": "Press blue 2nd shift key."
+        },
+        {
+          "type": "key",
+          "key_id": "EE",
+          "shift": "2nd",
+          "function": "vector",
+          "lcd_preview": "[NAMES] MATH EDIT\n1:[u]\n2:[v]\n3:[w]  4:[Ans]",
+          "explain": "Open the Vector menu (NAMES, MATH, EDIT; Guidebook, pp. 53–54)."
+        },
+        {
+          "type": "key",
+          "key_id": "LEFT",
+          "lcd_preview": "NAMES MATH [EDIT]\n1:[u]\n2:[v]\n3:[w]",
+          "explain": "Press ◄ to select the EDIT tab, pick 1:[u] (enter), choose dimension 2 (or 3), and enter components [x₁, y₁]; repeat for 2:[v] (p. 54)."
+        },
+        {
+          "type": "key",
+          "key_id": "SECOND",
+          "explain": "Press blue 2nd shift key."
+        },
+        {
+          "type": "key",
+          "key_id": "MODE",
+          "shift": "2nd",
+          "function": "quit",
+          "explain": "Return to the Home Screen after defining [u] and [v] (p. 54)."
+        },
+        {
+          "type": "key",
+          "key_id": "SECOND",
+          "explain": "Press blue 2nd shift key."
+        },
+        {
+          "type": "key",
+          "key_id": "EE",
+          "shift": "2nd",
+          "function": "vector",
+          "explain": "Open Vector NAMES and press 1 (or enter) to paste [u]."
+        },
+        {
+          "type": "key",
+          "key_id": "ADD",
+          "lcd_preview": "[u]+_",
+          "explain": "Press + (then 2nd vector → 2:[v]) to sum vectors algebraically: [u] + [v] (p. 54)."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "lcd_preview": "[u]+[v]\n[ 2.5  11 ]",
+          "explain": "Computes component sum [Σx, Σy] and stores the resultant vector into [Ans] (p. 54)."
+        },
+        {
+          "type": "key",
+          "key_id": "SECOND",
+          "explain": "Press blue 2nd shift key to compute resultant magnitude norm([Ans])."
+        },
+        {
+          "type": "key",
+          "key_id": "EE",
+          "shift": "2nd",
+          "function": "vector",
+          "explain": "Open Vector menu, press ► (MATH tab), press 3 (norm(), paste 4:[Ans] from NAMES, close ), and press enter (pp. 53–55)."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "lcd_preview": "norm([Ans])\n     11.28051417",
+          "explain": "Returns resultant magnitude R = √(Σx² + Σy²); compute resultant angle θ via math ◄ 4:R►Pθ(Σx, Σy) (pp. 23, 55)."
+        }
+      ],
+      "result_state": {
+        "[Ans]": "Component resultant vector [Σx, Σy]",
+        "norm([Ans]) / R►Pθ": "Magnitude R and angle θ (or add polar phasors directly in r∠θ complex mode: r₁∠θ₁ + r₂∠θ₂)"
+      },
+      "hidden_registers_used": [
+        "Ans"
+      ],
+      "notes": "For rapid 2D polar vector addition without defining [u]/[v], set mode to r∠θ and add phasors directly on the Home Screen using 2nd complex → 1:∠ (e.g. 5∠30 + 8∠120; pp. 67–68)."
+    }
+  ]
+}

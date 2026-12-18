@@ -1,0 +1,139 @@
+{
+  "pack_id": "ti30xpro.solver",
+  "calculator_id": "ti30xpro",
+  "topic": "Numeric Solver (num-solv), Polynomial Solver (poly-solv), Definite Integration (∫dx) & Derivatives (d/dx)",
+  "manual_reference": "TI-30X Pro MathPrint Guidebook (UK), Numerical Calculus (pp. 27–30), Solvers (pp. 55–59)",
+  "procedures": [
+    {
+      "task_id": "solver.find_root",
+      "prerequisites": [
+        "Equation may use any of the 8 memory variables (x, y, z, t, a, b, c, d); clear or verify existing variable values if needed (Guidebook, pp. 55–56)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "SECOND",
+          "explain": "Press blue 2nd shift key."
+        },
+        {
+          "type": "key",
+          "key_id": "SIN",
+          "shift": "2nd",
+          "function": "num-solv",
+          "lcd_preview": "Enter equation\nto solve.\n  □ = □",
+          "explain": "Opens the Numeric Equation Solver (num-solv) prompting for Left = Right (p. 55)."
+        },
+        {
+          "type": "input",
+          "label": "Enter Left-Hand Side f(x) using multi-tap x y z t key",
+          "explain": "Key in the left expression; tap x y z t repeatedly to cycle variables (1:x, 2:y, 3:z, 4:t, 5:a, 6:b, 7:c, 8:d; p. 55)."
+        },
+        {
+          "type": "key",
+          "key_id": "RIGHT",
+          "lcd_preview": "x²-2 = □",
+          "explain": "Press ► to move the cursor across the = sign to the Right-Hand Side box (enter 0 for f(x) = 0, or any RHS expression; p. 55)."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "lcd_preview": "x = 0\nBOUND={-1E99,1E99}\n  SOLVE",
+          "explain": "Confirms the equation and opens the variable screen. Enter values for known parameters and an initial guess for the unknown variable (p. 56)."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "lcd_preview": "Select variable:\n[x]  ...",
+          "explain": "Use ► / ◄ to highlight the target variable to solve for, optionally set solution bounds [LOWER, UPPER] on the next prompt, then press enter to solve (p. 56)."
+        },
+        {
+          "type": "key",
+          "key_id": "TOGGLE",
+          "lcd_preview": "x = 1.414213562\nLEFT-RIGHT = 0",
+          "explain": "Displays the root and the LEFT-RIGHT residual (0 confirms exact fit); press ◂▸ ≈ to toggle format if available. The root is saved in that variable (p. 56)."
+        },
+        {
+          "type": "note",
+          "label": "Polynomial & Linear System Solvers (poly-solv / sys-solv)",
+          "lcd_preview": "2nd cos → poly-solv:\n 1: ax²+bx+c=0\n 2: ax³+bx²+cx+d=0\n2nd tan → sys-solv",
+          "explain": "For exact real or complex roots of quadratics/cubics (plus quadratic vertex form), use 2nd poly-solv (on cos; pp. 56–57). For 2×2 or 3×3 linear systems, use 2nd sys-solv (on tan; pp. 57–59)."
+        }
+      ],
+      "result_state": {
+        "Target variable": "Updated with the numerical root (also displayed alongside LEFT-RIGHT residual)",
+        "poly-solv": "Returns exact real or complex roots x₁, x₂ (, x₃) with ◂▸ ≈ toggle"
+      },
+      "hidden_registers_used": [
+        "x"
+      ],
+      "notes": "Unlike HP-15C/HP-42S, num-solv requires no programming subroutine—enter any algebraic equation directly and solve for any variable in it (pp. 55–56)."
+    },
+    {
+      "task_id": "solver.numerical_integration",
+      "prerequisites": [
+        "Set RADIAN mode via mode if the integrand contains trigonometric functions; Home Screen in MathPrint mode (Guidebook, p. 29)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "SECOND",
+          "explain": "Press blue 2nd shift key."
+        },
+        {
+          "type": "key",
+          "key_id": "EXP_TEN",
+          "shift": "2nd",
+          "function": "∫dx",
+          "lcd_preview": "∫_□^□ (□) dx",
+          "explain": "Pastes the MathPrint definite integral template with default tolerance ε = 1E−5 (p. 29)."
+        },
+        {
+          "type": "input",
+          "label": "Enter lower limit a (e.g. 0)",
+          "explain": "Key in the lower integration bound."
+        },
+        {
+          "type": "key",
+          "key_id": "RIGHT",
+          "lcd_preview": "∫_0^□ (□) dx",
+          "explain": "Press ► (or ▲) to move the cursor to the upper limit box (p. 29)."
+        },
+        {
+          "type": "input",
+          "label": "Enter upper limit b (e.g. π — tap π e i once)",
+          "explain": "Key in the upper bound (tap π e i ONCE for π, twice for e; p. 29)."
+        },
+        {
+          "type": "key",
+          "key_id": "RIGHT",
+          "lcd_preview": "∫_0^π (□) dx",
+          "explain": "Press ► to move inside the integrand parentheses."
+        },
+        {
+          "type": "input",
+          "label": "Enter integrand f(x) (tap x y z t once for x, e.g. sin(x))",
+          "explain": "Enter the function of x directly (tap sin once for sin, twice for sin⁻¹; tap x y z t once for x; p. 29)."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "lcd_preview": "∫_0^π (sin(x)) dx\n               2",
+          "explain": "Computes the definite numerical integral and stores the result in Ans (p. 29)."
+        },
+        {
+          "type": "note",
+          "label": "Custom Tolerance (fnInt) & Numerical Derivative (d/dx)",
+          "lcd_preview": "math 8:fnInt(expr,x,a,b,ε)\n2nd ln → d/dx(□)|x=□\nmath 7:nDeriv(",
+          "explain": "To customize tolerance ε (default 1E−5), paste math → 8:fnInt( (p. 29). For numerical derivatives at a point, press 2nd d/dx (on ln log) or math → 7:nDeriv( for custom tolerance (pp. 27–28)."
+        }
+      ],
+      "result_state": {
+        "Ans": "Definite integral ∫ₐᵇ f(x) dx evaluated to tolerance ε = 1E−5 (or custom ε via math → 8:fnInt()"
+      },
+      "hidden_registers_used": [
+        "Ans"
+      ],
+      "notes": "In Classic mode, 2nd ∫dx pastes fnInt(expression,variable,lower,upper[,tolerance]) (p. 29). Remember to switch to RADIAN mode before integrating trig expressions."
+    }
+  ]
+}

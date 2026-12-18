@@ -31,12 +31,10 @@ async function init() {
 
 function initDefaultExpandedCategories() {
   state.expandedCategories.clear();
-  if (!state.tasksDoc) return;
-  const populated = new Set(state.tasksDoc.tasks.map(t => t.category));
-  for (const cat of state.tasksDoc.categories) {
-    if (populated.has(cat.id)) {
-      state.expandedCategories.add(cat.id);
-    }
+  if (!state.tasksDoc || !state.tasksDoc.tasks.length) return;
+  const activeTask = state.tasksDoc.tasks.find(t => t.id === state.selectedTaskId) || state.tasksDoc.tasks[0];
+  if (activeTask) {
+    state.expandedCategories.add(activeTask.category);
   }
 }
 
@@ -117,7 +115,7 @@ function bindUI() {
     state.searchQuery = val.trim().toLowerCase();
     state.searchCollapsedCategories.clear();
     clearSearchBtn.classList.toggle("hidden", state.searchQuery.length === 0);
-    renderSidebar();
+    renderSidebar({ resetScroll: true });
   };
 
   searchInput.addEventListener("input", (e) => updateSearch(e.target.value));
@@ -261,9 +259,10 @@ function computeCategoryGroups() {
   return groups;
 }
 
-function renderSidebar() {
+function renderSidebar({ resetScroll = false } = {}) {
   const list = document.getElementById("taskList");
   const statsEl = document.getElementById("sidebarStats");
+  const prevScrollTop = resetScroll ? 0 : list.scrollTop;
   list.innerHTML = "";
 
   if (!state.tasksDoc) {
@@ -311,11 +310,12 @@ function renderSidebar() {
           document.getElementById("toggleSupportedOnly").checked = false;
           document.getElementById("toggleHideEmpty").checked = false;
         }
-        renderSidebar();
+        renderSidebar({ resetScroll: true });
       };
       empty.appendChild(resetBtn);
     }
     list.appendChild(empty);
+    list.scrollTop = 0;
     return;
   }
 
@@ -325,9 +325,13 @@ function renderSidebar() {
     const isExpanded = hasSearch && !isEmpty
       ? !state.searchCollapsedCategories.has(category.id)
       : state.expandedCategories.has(category.id);
+    const hasActiveTask = tasks.some(t => t.id === state.selectedTaskId);
 
     const groupEl = document.createElement("div");
-    groupEl.className = "cat-group" + (isExpanded ? " is-expanded" : "") + (isEmpty ? " is-empty" : "");
+    groupEl.className = "cat-group" +
+      (isExpanded ? " is-expanded" : "") +
+      (isEmpty ? " is-empty" : "") +
+      (hasActiveTask ? " has-active-task" : "");
     groupEl.dataset.categoryId = category.id;
 
     const headerBtn = document.createElement("button");
@@ -424,6 +428,8 @@ function renderSidebar() {
     groupEl.appendChild(bodyEl);
     list.appendChild(groupEl);
   }
+
+  list.scrollTop = prevScrollTop;
 }
 
 function renderStage() {

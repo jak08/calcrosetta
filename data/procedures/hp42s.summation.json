@@ -1,0 +1,660 @@
+{
+  "pack_id": "hp42s.summation",
+  "calculator_id": "hp42s",
+  "topic": "Summation, Statistics & Vectors",
+  "manual_reference": "HP-42S Owner's Manual, Chapter 11 (Statistics)",
+  "procedures": [
+    {
+      "task_id": "summation.clear",
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "explain": "Press orange shift key (■)."
+        },
+        {
+          "type": "key",
+          "key_id": "BACKSPACE",
+          "shift": "shift",
+          "function": "CLEAR",
+          "menu_row": [
+            "CLΣ",
+            "CLP",
+            "CLV",
+            "CLST",
+            "CLA",
+            "CLX"
+          ],
+          "explain": "Opens the CLEAR soft-menu on the LCD."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "SIGMA_PLUS",
+          "menu_label": "CLΣ",
+          "menu_row": [
+            "CLΣ",
+            "CLP",
+            "CLV",
+            "CLST",
+            "CLA",
+            "CLX"
+          ],
+          "menu_index": 0,
+          "lcd_preview": "y: 0.0000\nx: 0.0000",
+          "explain": "Selects CLΣ (top-left menu key) to zero R11–R16 while leaving the stack intact."
+        }
+      ],
+      "result_state": {
+        "R11..R16": "0",
+        "Stack": "Preserved"
+      },
+      "hidden_registers_used": [
+        "R11",
+        "R12",
+        "R13",
+        "R14",
+        "R15",
+        "R16"
+      ],
+      "notes": "Unlike the HP-15C, CLΣ does NOT wipe your X/Y/Z/T stack."
+    },
+    {
+      "task_id": "summation.add_pair",
+      "prerequisites": [
+        "Clear Σ registers via ■ CLEAR → CLΣ"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Key in y-value",
+          "explain": "Enter y first."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "explain": "Lift y into the Y register."
+        },
+        {
+          "type": "input",
+          "label": "Key in x-value",
+          "explain": "Enter x into the X register."
+        },
+        {
+          "type": "key",
+          "key_id": "SIGMA_PLUS",
+          "lcd_preview": "y: y_val\nx: 1.0000",
+          "explain": "Updates R11–R16 (or R11–R23 in ALLΣ mode) and displays n in X."
+        }
+      ],
+      "result_state": {
+        "X": "n (running count)",
+        "R11..R16": "Updated running sums"
+      },
+      "hidden_registers_used": [
+        "R11",
+        "R12",
+        "R13",
+        "R14",
+        "R15",
+        "R16"
+      ],
+      "notes": "Tip: On the 42S you can also put an entire n×2 matrix in X and press Σ+ once."
+    },
+    {
+      "task_id": "summation.undo_pair",
+      "steps": [
+        {
+          "type": "input",
+          "label": "Key in bad y-value",
+          "explain": "Re-enter the mistaken y-value."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "explain": "Lift y into Y."
+        },
+        {
+          "type": "input",
+          "label": "Key in bad x-value",
+          "explain": "Re-enter the mistaken x-value."
+        },
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "explain": "Press orange shift key (■)."
+        },
+        {
+          "type": "key",
+          "key_id": "SIGMA_PLUS",
+          "shift": "shift",
+          "function": "Σ-",
+          "explain": "Removes the pair from the summation registers."
+        }
+      ],
+      "result_state": {
+        "X": "n − 1"
+      },
+      "hidden_registers_used": [
+        "R11",
+        "R12",
+        "R13",
+        "R14",
+        "R15",
+        "R16"
+      ]
+    },
+    {
+      "task_id": "stats.mean",
+      "prerequisites": [
+        "At least 1 data point entered via Σ+"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "explain": "Press orange shift key (■)."
+        },
+        {
+          "type": "key",
+          "key_id": "DIV",
+          "shift": "shift",
+          "function": "STAT",
+          "menu_row": [
+            "CFIT",
+            "SUM",
+            "MEAN",
+            "WMEAN",
+            "SDEV",
+            ""
+          ],
+          "explain": "Opens the STAT menu on the LCD."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "SQRT",
+          "menu_label": "MEAN",
+          "menu_row": [
+            "CFIT",
+            "SUM",
+            "MEAN",
+            "WMEAN",
+            "SDEV",
+            ""
+          ],
+          "menu_index": 2,
+          "explain": "Selects MEAN (3rd soft key) to put x̄ in X and ȳ in Y."
+        }
+      ],
+      "result_state": {
+        "X": "x̄ (mean of x)",
+        "Y": "ȳ (mean of y)"
+      }
+    },
+    {
+      "task_id": "stats.sdev",
+      "prerequisites": [
+        "At least 2 data points entered via Σ+"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "explain": "Press orange shift key (■)."
+        },
+        {
+          "type": "key",
+          "key_id": "DIV",
+          "shift": "shift",
+          "function": "STAT",
+          "menu_row": [
+            "CFIT",
+            "SUM",
+            "MEAN",
+            "WMEAN",
+            "SDEV",
+            ""
+          ],
+          "explain": "Opens the STAT menu."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "LN",
+          "menu_label": "SDEV",
+          "menu_row": [
+            "CFIT",
+            "SUM",
+            "MEAN",
+            "WMEAN",
+            "SDEV",
+            ""
+          ],
+          "menu_index": 4,
+          "explain": "Selects SDEV (5th soft key) to put sx in X and sy in Y."
+        }
+      ],
+      "result_state": {
+        "X": "sx",
+        "Y": "sy"
+      }
+    },
+    {
+      "task_id": "stats.linear_regression",
+      "prerequisites": [
+        "At least 2 (x, y) pairs entered via Σ+"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "explain": "Press orange shift key (■)."
+        },
+        {
+          "type": "key",
+          "key_id": "DIV",
+          "shift": "shift",
+          "function": "STAT",
+          "menu_row": [
+            "CFIT",
+            "SUM",
+            "MEAN",
+            "WMEAN",
+            "SDEV",
+            ""
+          ],
+          "explain": "Opens STAT menu."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "SIGMA_PLUS",
+          "menu_label": "CFIT",
+          "menu_row": [
+            "CFIT",
+            "SUM",
+            "MEAN",
+            "WMEAN",
+            "SDEV",
+            ""
+          ],
+          "menu_index": 0,
+          "explain": "Enters Curve Fitting submenu."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "INV",
+          "menu_label": "FIT",
+          "menu_row": [
+            "FCSTX",
+            "FCSTY",
+            "SLOPE",
+            "YINT",
+            "CORR",
+            "MODL"
+          ],
+          "menu_index": 1,
+          "explain": "Opens FIT menu (or use MODL to pick LIN/LOG/EXP/PWR/BEST)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "SQRT",
+          "menu_label": "SLOPE",
+          "menu_row": [
+            "FCSTX",
+            "FCSTY",
+            "SLOPE",
+            "YINT",
+            "CORR",
+            "MODL"
+          ],
+          "menu_index": 2,
+          "explain": "Press SLOPE for m, or YINT (4th soft key) for b."
+        }
+      ],
+      "result_state": {
+        "X": "m (slope) or b (intercept)"
+      },
+      "notes": "Enable STAT → ▼ → ALLΣ before entering data to unlock LOG, EXP, PWR, and automatic BEST model selection."
+    },
+    {
+      "task_id": "stats.forecast_y",
+      "prerequisites": [
+        "(x, y) pairs loaded via Σ+"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Key in target x",
+          "explain": "Enter the target x-value in X."
+        },
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "explain": "Press orange shift key (■)."
+        },
+        {
+          "type": "key",
+          "key_id": "DIV",
+          "shift": "shift",
+          "function": "STAT",
+          "menu_row": [
+            "CFIT",
+            "SUM",
+            "MEAN",
+            "WMEAN",
+            "SDEV",
+            ""
+          ],
+          "explain": "Opens STAT menu."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "SIGMA_PLUS",
+          "menu_label": "CFIT",
+          "menu_row": [
+            "CFIT",
+            "SUM",
+            "MEAN",
+            "WMEAN",
+            "SDEV",
+            ""
+          ],
+          "menu_index": 0,
+          "explain": "Enters CFIT."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "INV",
+          "menu_label": "FCSTY",
+          "menu_row": [
+            "FCSTX",
+            "FCSTY",
+            "SLOPE",
+            "YINT",
+            "CORR",
+            "MODL"
+          ],
+          "menu_index": 1,
+          "explain": "Predicts ŷ in X. Press CORR (5th soft key) for correlation r."
+        }
+      ],
+      "result_state": {
+        "X": "ŷ (predicted y)"
+      },
+      "notes": "Unlike the 15C, the 42S also offers FCSTX to predict x from a given y."
+    },
+    {
+      "task_id": "vectors.polar_to_rect",
+      "prerequisites": [
+        "Verify angle mode in ■ MODES"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Key in angle θ",
+          "explain": "Angle goes into Y first."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "explain": "Lift θ into Y."
+        },
+        {
+          "type": "input",
+          "label": "Key in magnitude r",
+          "explain": "Magnitude stays in X."
+        },
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "explain": "Press orange shift key (■)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_5",
+          "shift": "shift",
+          "function": "CONVERT",
+          "menu_row": [
+            "→DEG",
+            "→RAD",
+            "→HR",
+            "→HMS",
+            "→REC",
+            "→POL"
+          ],
+          "explain": "Opens CONVERT soft menu."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "LN",
+          "menu_label": "→REC",
+          "menu_row": [
+            "→DEG",
+            "→RAD",
+            "→HR",
+            "→HMS",
+            "→REC",
+            "→POL"
+          ],
+          "menu_index": 4,
+          "explain": "Selects →REC (5th soft key) to put x in X and y in Y."
+        }
+      ],
+      "result_state": {
+        "X": "x = r·cos(θ)",
+        "Y": "y = r·sin(θ)"
+      }
+    },
+    {
+      "task_id": "vectors.sum_resultant",
+      "prerequisites": [
+        "Each vector converted via →REC and summed with Σ+"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "RCL",
+          "explain": "Recall Σy from default register R13."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_1",
+          "explain": "First digit of 13."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_3",
+          "explain": "RCL 13 pulls Σy into X."
+        },
+        {
+          "type": "key",
+          "key_id": "RCL",
+          "explain": "Recall Σx from default register R11."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_1",
+          "explain": "First digit of 11."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_1",
+          "explain": "RCL 11 pulls Σx into X (lifting Σy to Y)."
+        },
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "explain": "Press orange shift key (■)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_5",
+          "shift": "shift",
+          "function": "CONVERT",
+          "menu_row": [
+            "→DEG",
+            "→RAD",
+            "→HR",
+            "→HMS",
+            "→REC",
+            "→POL"
+          ],
+          "explain": "Opens CONVERT menu."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "XEQ",
+          "menu_label": "→POL",
+          "menu_row": [
+            "→DEG",
+            "→RAD",
+            "→HR",
+            "→HMS",
+            "→REC",
+            "→POL"
+          ],
+          "menu_index": 5,
+          "explain": "Selects →POL (6th soft key) to get resultant magnitude R in X and angle θ in Y."
+        }
+      ],
+      "result_state": {
+        "X": "Resultant magnitude R",
+        "Y": "Resultant angle θ"
+      },
+      "hidden_registers_used": [
+        "R13",
+        "R11"
+      ],
+      "notes": "You can also press ■ STAT → SUM to put Σx in X and Σy in Y without memorizing R11/R13!"
+    },
+    {
+      "task_id": "engineering.dot_product",
+      "prerequisites": [
+        "■ CLEAR → CLΣ, then enter each component pair as bᵢ ENTER aᵢ Σ+"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "RCL",
+          "explain": "Recall Σxy from default register R15."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_1",
+          "explain": "First digit of 15."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_5",
+          "explain": "RCL 15 directly returns Σ(aᵢ·bᵢ), the exact dot product."
+        }
+      ],
+      "result_state": {
+        "X": "a · b (dot product)"
+      },
+      "hidden_registers_used": [
+        "R15"
+      ]
+    },
+    {
+      "task_id": "engineering.rms",
+      "prerequisites": [
+        "■ CLEAR → CLΣ, then enter each reading as xᵢ Σ+"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "RCL",
+          "explain": "Recall Σx² from R12."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_1",
+          "explain": "First digit of 12."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_2",
+          "explain": "Places Σx² in X."
+        },
+        {
+          "type": "key",
+          "key_id": "RCL",
+          "explain": "Recall count n from R16."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_1",
+          "explain": "First digit of 16."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_6",
+          "explain": "Places n in X."
+        },
+        {
+          "type": "key",
+          "key_id": "DIV",
+          "explain": "Computes mean square Σx² / n."
+        },
+        {
+          "type": "key",
+          "key_id": "SQRT",
+          "explain": "Takes square root to produce RMS."
+        }
+      ],
+      "result_state": {
+        "X": "RMS = √(Σx² / n)"
+      },
+      "hidden_registers_used": [
+        "R12",
+        "R16"
+      ]
+    },
+    {
+      "task_id": "engineering.weighted_mean",
+      "prerequisites": [
+        "■ CLEAR → CLΣ, then enter each item as value ENTER weight Σ+"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "explain": "Press orange shift key (■)."
+        },
+        {
+          "type": "key",
+          "key_id": "DIV",
+          "shift": "shift",
+          "function": "STAT",
+          "menu_row": [
+            "CFIT",
+            "SUM",
+            "MEAN",
+            "WMEAN",
+            "SDEV",
+            ""
+          ],
+          "explain": "Opens STAT menu."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "LOG",
+          "menu_label": "WMEAN",
+          "menu_row": [
+            "CFIT",
+            "SUM",
+            "MEAN",
+            "WMEAN",
+            "SDEV",
+            ""
+          ],
+          "menu_index": 3,
+          "explain": "Selects WMEAN (4th soft key) to compute Σxy / Σx directly."
+        }
+      ],
+      "result_state": {
+        "X": "x̄_w = Σxy / Σx"
+      },
+      "notes": "Built-in soft menu command—no manual register recall needed."
+    }
+  ]
+}

@@ -1,0 +1,229 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Calculator Hardware Definition",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "brand",
+    "paradigm",
+    "theme",
+    "display",
+    "shift_layers",
+    "grid",
+    "keys"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]+$"
+    },
+    "name": {
+      "type": "string"
+    },
+    "brand": {
+      "type": "string"
+    },
+    "year": {
+      "type": "integer"
+    },
+    "paradigm": {
+      "type": "string",
+      "enum": [
+        "RPN",
+        "AOS",
+        "Natural-VPAM",
+        "Algebraic",
+        "Form-Based"
+      ]
+    },
+    "summary": {
+      "type": "string"
+    },
+    "theme": {
+      "type": "object",
+      "required": [
+        "body_bg",
+        "bezel_bg",
+        "key_bg",
+        "key_text",
+        "accent"
+      ],
+      "properties": {
+        "body_bg": {
+          "type": "string"
+        },
+        "bezel_bg": {
+          "type": "string"
+        },
+        "key_bg": {
+          "type": "string"
+        },
+        "key_text": {
+          "type": "string"
+        },
+        "accent": {
+          "type": "string"
+        }
+      }
+    },
+    "display": {
+      "type": "object",
+      "required": [
+        "type",
+        "lines"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "7-segment",
+            "dot-matrix",
+            "graphing"
+          ]
+        },
+        "lines": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "has_soft_menus": {
+          "type": "boolean"
+        },
+        "soft_menu_slots": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "default_text": {
+          "type": "string"
+        }
+      }
+    },
+    "shift_layers": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "label",
+          "color",
+          "position"
+        ],
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "color": {
+            "type": "string"
+          },
+          "position": {
+            "type": "string",
+            "enum": [
+              "above",
+              "below",
+              "face"
+            ]
+          }
+        }
+      }
+    },
+    "grid": {
+      "type": "object",
+      "required": [
+        "columns"
+      ],
+      "properties": {
+        "columns": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "row_height_px": {
+          "type": "integer",
+          "minimum": 24
+        }
+      }
+    },
+    "register_map": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "register",
+          "meaning"
+        ],
+        "properties": {
+          "register": {
+            "type": "string"
+          },
+          "meaning": {
+            "type": "string"
+          },
+          "recall_hint": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "keys": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "row",
+          "col"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Z0-9_]+$"
+          },
+          "label": {
+            "type": "string"
+          },
+          "row": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "col": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "col_span": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "row_span": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "is_shift": {
+            "type": "string"
+          },
+          "soft_menu_index": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "style": {
+            "type": "string",
+            "enum": [
+              "default",
+              "accent",
+              "shift-f",
+              "shift-g",
+              "shift-orange",
+              "dark",
+              "enter"
+            ]
+          },
+          "shifts": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

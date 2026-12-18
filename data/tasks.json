@@ -1,0 +1,166 @@
+{
+  "version": "1.0.0",
+  "categories": [
+    {
+      "id": "summation",
+      "label": "Summation & Setup",
+      "description": "Clearing, accumulating, and correcting running totals."
+    },
+    {
+      "id": "stats",
+      "label": "Statistics & Regression",
+      "description": "Means, standard deviations, curve fitting, and forecasting."
+    },
+    {
+      "id": "vectors",
+      "label": "2D Vectors & Polar/Rect",
+      "description": "Coordinate conversions and multi-vector addition."
+    },
+    {
+      "id": "engineering",
+      "label": "Off-Label Engineering",
+      "description": "Dot products, RMS, and weighted means using raw Σ registers."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "summation.clear",
+      "category": "summation",
+      "title": "Clear Summation Registers",
+      "summary": "Reset all statistical/summation registers before starting a new dataset.",
+      "tags": [
+        "setup",
+        "clear",
+        "registers"
+      ]
+    },
+    {
+      "id": "summation.add_pair",
+      "category": "summation",
+      "title": "Enter Two-Variable Data (x, y)",
+      "summary": "Accumulate an (x, y) data pair into the parallel summation registers.",
+      "formula": "n++, Σx, Σx², Σy, Σy², Σxy",
+      "tags": [
+        "input",
+        "rpn",
+        "stack"
+      ]
+    },
+    {
+      "id": "summation.undo_pair",
+      "category": "summation",
+      "title": "Remove / Undo a Data Pair",
+      "summary": "Back out an accidentally entered (x, y) pair without clearing the whole dataset.",
+      "tags": [
+        "undo",
+        "correction"
+      ]
+    },
+    {
+      "id": "stats.mean",
+      "category": "stats",
+      "title": "Arithmetic Mean (x̄, ȳ)",
+      "summary": "Compute the sample mean of x (in X) and y (in Y) from accumulated data.",
+      "formula": "x̄ = Σx / n,  ȳ = Σy / n",
+      "tags": [
+        "mean",
+        "average"
+      ]
+    },
+    {
+      "id": "stats.sdev",
+      "category": "stats",
+      "title": "Sample Standard Deviation (sx, sy)",
+      "summary": "Compute the sample standard deviation (n − 1 denominator) for x and y.",
+      "formula": "s = √[ (Σx² − (Σx)²/n) / (n − 1) ]",
+      "tags": [
+        "std dev",
+        "spread"
+      ]
+    },
+    {
+      "id": "stats.linear_regression",
+      "category": "stats",
+      "title": "Linear Regression (Slope & Intercept)",
+      "summary": "Fit a straight line y = mx + b to the accumulated (x, y) pairs.",
+      "formula": "y = m·x + b",
+      "tags": [
+        "regression",
+        "fit",
+        "slope"
+      ]
+    },
+    {
+      "id": "stats.forecast_y",
+      "category": "stats",
+      "title": "Forecast ŷ & Correlation r",
+      "summary": "Predict a y-value for a given target x and inspect the correlation coefficient r.",
+      "formula": "ŷ = m·x_target + b",
+      "tags": [
+        "forecast",
+        "predict",
+        "correlation"
+      ]
+    },
+    {
+      "id": "vectors.polar_to_rect",
+      "category": "vectors",
+      "title": "Polar to Rectangular (r, θ → x, y)",
+      "summary": "Convert a 2D vector from polar magnitude and angle into Cartesian components.",
+      "formula": "x = r·cos(θ),  y = r·sin(θ)",
+      "tags": [
+        "polar",
+        "rectangular",
+        "trig"
+      ]
+    },
+    {
+      "id": "vectors.sum_resultant",
+      "category": "vectors",
+      "title": "2D Vector Resultant via Σ+",
+      "summary": "Recall accumulated Σx and Σy components and convert back to polar resultant (R, θ).",
+      "formula": "R = √(Σx² + Σy²),  θ = atan2(Σy, Σx)",
+      "tags": [
+        "vectors",
+        "phasors",
+        "resultant"
+      ]
+    },
+    {
+      "id": "engineering.dot_product",
+      "category": "engineering",
+      "title": "N-Dimensional Dot Product",
+      "summary": "Compute a · b = Σ(aᵢ · bᵢ) for vectors of any dimension using the hidden Σxy register.",
+      "formula": "a · b = Σxy",
+      "tags": [
+        "dot product",
+        "linear algebra",
+        "hidden register"
+      ]
+    },
+    {
+      "id": "engineering.rms",
+      "category": "engineering",
+      "title": "Root Mean Square (RMS)",
+      "summary": "Compute the RMS value of readings entered via Σ+ using raw Σx² and n registers.",
+      "formula": "RMS = √(Σx² / n)",
+      "tags": [
+        "rms",
+        "electrical",
+        "hidden register"
+      ]
+    },
+    {
+      "id": "engineering.weighted_mean",
+      "category": "engineering",
+      "title": "Weighted Mean / 1D Centroid",
+      "summary": "Compute Σ(wᵢ·xᵢ) / Σwᵢ after entering each item as value ENTER weight Σ+.",
+      "formula": "x̄_w = Σxy / Σx",
+      "tags": [
+        "weighted mean",
+        "centroid",
+        "center of mass"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,460 @@
+{
+  "id": "hp15c",
+  "name": "HP-15C",
+  "brand": "Hewlett-Packard",
+  "year": 1982,
+  "paradigm": "RPN",
+  "summary": "Classic landscape Voyager scientific calculator with gold (f) and blue (g) shift layers and fixed summation registers R2–R7.",
+  "theme": {
+    "body_bg": "#1e2024",
+    "bezel_bg": "#2b2f36",
+    "key_bg": "#141619",
+    "key_text": "#f3f4f6",
+    "accent": "#d4a438"
+  },
+  "display": {
+    "type": "7-segment",
+    "lines": 1,
+    "has_soft_menus": false,
+    "soft_menu_slots": 0,
+    "default_text": "0.0000"
+  },
+  "shift_layers": {
+    "f": {
+      "label": "f",
+      "color": "#eab308",
+      "position": "above"
+    },
+    "g": {
+      "label": "g",
+      "color": "#38bdf8",
+      "position": "below"
+    }
+  },
+  "grid": {
+    "columns": 10,
+    "row_height_px": 56
+  },
+  "register_map": [
+    {
+      "register": "R2",
+      "meaning": "n (item count)",
+      "recall_hint": "RCL 2"
+    },
+    {
+      "register": "R3",
+      "meaning": "Σx",
+      "recall_hint": "RCL 3"
+    },
+    {
+      "register": "R4",
+      "meaning": "Σx²",
+      "recall_hint": "RCL 4"
+    },
+    {
+      "register": "R5",
+      "meaning": "Σy",
+      "recall_hint": "RCL 5"
+    },
+    {
+      "register": "R6",
+      "meaning": "Σy²",
+      "recall_hint": "RCL 6"
+    },
+    {
+      "register": "R7",
+      "meaning": "Σxy (dot product)",
+      "recall_hint": "RCL 7"
+    }
+  ],
+  "keys": [
+    {
+      "id": "SQRT",
+      "label": "√x",
+      "row": 1,
+      "col": 1,
+      "shifts": {
+        "f": "A",
+        "g": "x²"
+      }
+    },
+    {
+      "id": "EX",
+      "label": "eˣ",
+      "row": 1,
+      "col": 2,
+      "shifts": {
+        "f": "B",
+        "g": "LN"
+      }
+    },
+    {
+      "id": "TENX",
+      "label": "10ˣ",
+      "row": 1,
+      "col": 3,
+      "shifts": {
+        "f": "C",
+        "g": "LOG"
+      }
+    },
+    {
+      "id": "YX",
+      "label": "yˣ",
+      "row": 1,
+      "col": 4,
+      "shifts": {
+        "f": "D",
+        "g": "%"
+      }
+    },
+    {
+      "id": "INV",
+      "label": "1/x",
+      "row": 1,
+      "col": 5,
+      "shifts": {
+        "f": "E",
+        "g": "Δ%"
+      }
+    },
+    {
+      "id": "CHS",
+      "label": "CHS",
+      "row": 1,
+      "col": 6,
+      "shifts": {
+        "f": "MATRIX",
+        "g": "ABS"
+      }
+    },
+    {
+      "id": "NUM_7",
+      "label": "7",
+      "row": 1,
+      "col": 7,
+      "shifts": {
+        "f": "FIX",
+        "g": "DEG"
+      }
+    },
+    {
+      "id": "NUM_8",
+      "label": "8",
+      "row": 1,
+      "col": 8,
+      "shifts": {
+        "f": "SCI",
+        "g": "RAD"
+      }
+    },
+    {
+      "id": "NUM_9",
+      "label": "9",
+      "row": 1,
+      "col": 9,
+      "shifts": {
+        "f": "ENG",
+        "g": "GRD"
+      }
+    },
+    {
+      "id": "DIV",
+      "label": "÷",
+      "row": 1,
+      "col": 10,
+      "shifts": {
+        "f": "SOLVE",
+        "g": "x≤y"
+      }
+    },
+    {
+      "id": "SST",
+      "label": "SST",
+      "row": 2,
+      "col": 1,
+      "shifts": {
+        "f": "LBL",
+        "g": "BST"
+      }
+    },
+    {
+      "id": "GTO",
+      "label": "GTO",
+      "row": 2,
+      "col": 2,
+      "shifts": {
+        "f": "HYP",
+        "g": "HYP⁻¹"
+      }
+    },
+    {
+      "id": "SIN",
+      "label": "SIN",
+      "row": 2,
+      "col": 3,
+      "shifts": {
+        "f": "DIM",
+        "g": "SIN⁻¹"
+      }
+    },
+    {
+      "id": "COS",
+      "label": "COS",
+      "row": 2,
+      "col": 4,
+      "shifts": {
+        "f": "(i)",
+        "g": "COS⁻¹"
+      }
+    },
+    {
+      "id": "TAN",
+      "label": "TAN",
+      "row": 2,
+      "col": 5,
+      "shifts": {
+        "f": "I",
+        "g": "TAN⁻¹"
+      }
+    },
+    {
+      "id": "EEX",
+      "label": "EEX",
+      "row": 2,
+      "col": 6,
+      "shifts": {
+        "f": "RESULT",
+        "g": "π"
+      }
+    },
+    {
+      "id": "NUM_4",
+      "label": "4",
+      "row": 2,
+      "col": 7,
+      "shifts": {
+        "f": "x≷",
+        "g": "SF"
+      }
+    },
+    {
+      "id": "NUM_5",
+      "label": "5",
+      "row": 2,
+      "col": 8,
+      "shifts": {
+        "f": "DSE",
+        "g": "CF"
+      }
+    },
+    {
+      "id": "NUM_6",
+      "label": "6",
+      "row": 2,
+      "col": 9,
+      "shifts": {
+        "f": "ISG",
+        "g": "F?"
+      }
+    },
+    {
+      "id": "MUL",
+      "label": "×",
+      "row": 2,
+      "col": 10,
+      "shifts": {
+        "f": "∫y",
+        "g": "x=0"
+      }
+    },
+    {
+      "id": "RS",
+      "label": "R/S",
+      "row": 3,
+      "col": 1,
+      "shifts": {
+        "f": "PSE",
+        "g": "P/R"
+      }
+    },
+    {
+      "id": "GSB",
+      "label": "GSB",
+      "row": 3,
+      "col": 2,
+      "shifts": {
+        "f": "CLEAR Σ",
+        "g": "RTN"
+      }
+    },
+    {
+      "id": "RDOWN",
+      "label": "R↓",
+      "row": 3,
+      "col": 3,
+      "shifts": {
+        "f": "PRGM",
+        "g": "R↑"
+      }
+    },
+    {
+      "id": "XY",
+      "label": "x≷y",
+      "row": 3,
+      "col": 4,
+      "shifts": {
+        "f": "REG",
+        "g": "RND"
+      }
+    },
+    {
+      "id": "BACKSPACE",
+      "label": "←",
+      "row": 3,
+      "col": 5,
+      "shifts": {
+        "f": "PREFIX",
+        "g": "CLx"
+      }
+    },
+    {
+      "id": "ENTER",
+      "label": "ENTER",
+      "row": 3,
+      "col": 6,
+      "row_span": 2,
+      "style": "enter",
+      "shifts": {
+        "f": "RAN#",
+        "g": "LSTx"
+      }
+    },
+    {
+      "id": "NUM_1",
+      "label": "1",
+      "row": 3,
+      "col": 7,
+      "shifts": {
+        "f": "→P",
+        "g": "→R"
+      }
+    },
+    {
+      "id": "NUM_2",
+      "label": "2",
+      "row": 3,
+      "col": 8,
+      "shifts": {
+        "f": "ŷ,r",
+        "g": "→H.MS"
+      }
+    },
+    {
+      "id": "NUM_3",
+      "label": "3",
+      "row": 3,
+      "col": 9,
+      "shifts": {
+        "f": "Re≷Im",
+        "g": "→H"
+      }
+    },
+    {
+      "id": "SUB",
+      "label": "−",
+      "row": 3,
+      "col": 10,
+      "shifts": {
+        "f": "Py,x",
+        "g": "TEST"
+      }
+    },
+    {
+      "id": "ON",
+      "label": "ON",
+      "row": 4,
+      "col": 1,
+      "style": "dark",
+      "shifts": {}
+    },
+    {
+      "id": "F_SHIFT",
+      "label": "f",
+      "row": 4,
+      "col": 2,
+      "is_shift": "f",
+      "style": "shift-f",
+      "shifts": {}
+    },
+    {
+      "id": "G_SHIFT",
+      "label": "g",
+      "row": 4,
+      "col": 3,
+      "is_shift": "g",
+      "style": "shift-g",
+      "shifts": {}
+    },
+    {
+      "id": "STO",
+      "label": "STO",
+      "row": 4,
+      "col": 4,
+      "shifts": {
+        "f": "FRAC",
+        "g": "INT"
+      }
+    },
+    {
+      "id": "RCL",
+      "label": "RCL",
+      "row": 4,
+      "col": 5,
+      "shifts": {
+        "f": "USER",
+        "g": "MEM"
+      }
+    },
+    {
+      "id": "NUM_0",
+      "label": "0",
+      "row": 4,
+      "col": 7,
+      "shifts": {
+        "f": "x!",
+        "g": "x̄"
+      }
+    },
+    {
+      "id": "DOT",
+      "label": ".",
+      "row": 4,
+      "col": 8,
+      "shifts": {
+        "f": "Cy,x",
+        "g": "s"
+      }
+    },
+    {
+      "id": "SIGMA_PLUS",
+      "label": "Σ+",
+      "row": 4,
+      "col": 9,
+      "shifts": {
+        "f": "L.R.",
+        "g": "Σ-"
+      }
+    },
+    {
+      "id": "ADD",
+      "label": "+",
+      "row": 4,
+      "col": 10,
+      "shifts": {
+        "f": "Cy,x",
+        "g": "LSTx"
+      }
+    }
+  ]
+}

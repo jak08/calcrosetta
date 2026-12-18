@@ -1,0 +1,429 @@
+{
+  "pack_id": "hp15c.summation",
+  "calculator_id": "hp15c",
+  "topic": "Summation, Statistics & Vectors",
+  "manual_reference": "HP-15C Owner's Handbook, Section 4 & Section 12",
+  "procedures": [
+    {
+      "task_id": "summation.clear",
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "F_SHIFT",
+          "explain": "Activate gold shift layer (f)."
+        },
+        {
+          "type": "key",
+          "key_id": "GSB",
+          "shift": "f",
+          "function": "CLEAR Σ",
+          "lcd_preview": "0.0000",
+          "explain": "Clears summation registers R2–R7 AND resets the X/Y/Z/T stack."
+        }
+      ],
+      "result_state": {
+        "R2..R7": "0",
+        "Stack": "Cleared"
+      },
+      "hidden_registers_used": [
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7"
+      ],
+      "notes": "Unlike the HP-42S, f CLEAR Σ on the 15C also clears the operational stack."
+    },
+    {
+      "task_id": "summation.add_pair",
+      "prerequisites": [
+        "Clear Σ registers first (f CLEAR Σ)"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Key in y-value",
+          "explain": "In RPN two-variable entry, y goes onto the stack first."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "explain": "Lift y into the Y register."
+        },
+        {
+          "type": "input",
+          "label": "Key in x-value",
+          "explain": "Type the x-value into the X register."
+        },
+        {
+          "type": "key",
+          "key_id": "SIGMA_PLUS",
+          "lcd_preview": "1.0000",
+          "explain": "Accumulates n, Σx, Σx², Σy, Σy², Σxy in R2–R7 and displays current count n."
+        }
+      ],
+      "result_state": {
+        "X": "n (running count)",
+        "R2..R7": "Updated running sums"
+      },
+      "hidden_registers_used": [
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7"
+      ],
+      "notes": "Repeat y ENTER x Σ+ for every data point."
+    },
+    {
+      "task_id": "summation.undo_pair",
+      "steps": [
+        {
+          "type": "input",
+          "label": "Key in bad y-value",
+          "explain": "Re-enter the mistaken y-value."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "explain": "Lift y into Y."
+        },
+        {
+          "type": "input",
+          "label": "Key in bad x-value",
+          "explain": "Re-enter the mistaken x-value."
+        },
+        {
+          "type": "key",
+          "key_id": "G_SHIFT",
+          "explain": "Activate blue shift layer (g)."
+        },
+        {
+          "type": "key",
+          "key_id": "SIGMA_PLUS",
+          "shift": "g",
+          "function": "Σ-",
+          "explain": "Subtracts the pair from R2–R7 and decrements n."
+        }
+      ],
+      "result_state": {
+        "X": "n − 1"
+      },
+      "hidden_registers_used": [
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7"
+      ]
+    },
+    {
+      "task_id": "stats.mean",
+      "prerequisites": [
+        "At least 1 data point entered via Σ+"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "G_SHIFT",
+          "explain": "Activate blue shift layer (g)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_0",
+          "shift": "g",
+          "function": "x̄",
+          "explain": "Computes mean of x in X and mean of y in Y."
+        }
+      ],
+      "result_state": {
+        "X": "x̄ (mean of x)",
+        "Y": "ȳ (mean of y)"
+      },
+      "notes": "Press x≷y to view ȳ."
+    },
+    {
+      "task_id": "stats.sdev",
+      "prerequisites": [
+        "At least 2 data points entered via Σ+"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "G_SHIFT",
+          "explain": "Activate blue shift layer (g)."
+        },
+        {
+          "type": "key",
+          "key_id": "DOT",
+          "shift": "g",
+          "function": "s",
+          "explain": "Computes sample standard deviation sx in X and sy in Y."
+        }
+      ],
+      "result_state": {
+        "X": "sx",
+        "Y": "sy"
+      },
+      "notes": "Uses the (n − 1) sample formula. Press x≷y to inspect sy."
+    },
+    {
+      "task_id": "stats.linear_regression",
+      "prerequisites": [
+        "At least 2 (x, y) pairs entered via Σ+"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "F_SHIFT",
+          "explain": "Activate gold shift layer (f)."
+        },
+        {
+          "type": "key",
+          "key_id": "SIGMA_PLUS",
+          "shift": "f",
+          "function": "L.R.",
+          "explain": "Calculates linear regression y = mx + b."
+        }
+      ],
+      "result_state": {
+        "X": "b (y-intercept)",
+        "Y": "m (slope)"
+      },
+      "notes": "Press x≷y to see the slope m. For exponential/power fits, apply g LN to y (or both x and y) before Σ+."
+    },
+    {
+      "task_id": "stats.forecast_y",
+      "prerequisites": [
+        "(x, y) pairs loaded via Σ+"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Key in target x",
+          "explain": "Enter the x-value you want to predict y for."
+        },
+        {
+          "type": "key",
+          "key_id": "F_SHIFT",
+          "explain": "Activate gold shift layer (f)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_2",
+          "shift": "f",
+          "function": "ŷ,r",
+          "explain": "Computes forecasted ŷ in X and correlation coefficient r in Y."
+        }
+      ],
+      "result_state": {
+        "X": "ŷ (predicted y)",
+        "Y": "r (correlation)"
+      },
+      "notes": "Press x≷y to read the correlation coefficient r."
+    },
+    {
+      "task_id": "vectors.polar_to_rect",
+      "prerequisites": [
+        "Verify angle mode (g DEG or g RAD)"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Key in angle θ",
+          "explain": "Angle goes into Y first."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "explain": "Lift θ into the Y register."
+        },
+        {
+          "type": "input",
+          "label": "Key in magnitude r",
+          "explain": "Magnitude stays in X."
+        },
+        {
+          "type": "key",
+          "key_id": "G_SHIFT",
+          "explain": "Activate blue shift layer (g)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_1",
+          "shift": "g",
+          "function": "→R",
+          "explain": "Converts polar (r, θ) to rectangular x (in X) and y (in Y)."
+        }
+      ],
+      "result_state": {
+        "X": "x = r·cos(θ)",
+        "Y": "y = r·sin(θ)"
+      },
+      "notes": "Because →R leaves y in Y and x in X, you can immediately press Σ+ to add the vector to a running resultant!"
+    },
+    {
+      "task_id": "vectors.sum_resultant",
+      "prerequisites": [
+        "Each vector converted via →R and summed with Σ+"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "RCL",
+          "explain": "Recall hidden Σy register (not printed on keyboard)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_5",
+          "explain": "RCL 5 pulls Σy into X."
+        },
+        {
+          "type": "key",
+          "key_id": "RCL",
+          "explain": "Recall hidden Σx register (lifts Σy into Y)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_3",
+          "explain": "RCL 3 pulls Σx into X."
+        },
+        {
+          "type": "key",
+          "key_id": "F_SHIFT",
+          "explain": "Activate gold shift layer (f)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_1",
+          "shift": "f",
+          "function": "→P",
+          "explain": "Converts (Σx, Σy) back to polar resultant."
+        }
+      ],
+      "result_state": {
+        "X": "Resultant magnitude R",
+        "Y": "Resultant angle θ"
+      },
+      "hidden_registers_used": [
+        "R5",
+        "R3"
+      ],
+      "notes": "Remember: R5 is Σy and R3 is Σx on the HP-15C."
+    },
+    {
+      "task_id": "engineering.dot_product",
+      "prerequisites": [
+        "f CLEAR Σ, then enter each component pair as bᵢ ENTER aᵢ Σ+"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "RCL",
+          "explain": "Recall the hidden Σxy register."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_7",
+          "explain": "RCL 7 directly returns Σ(aᵢ·bᵢ), the exact dot product."
+        }
+      ],
+      "result_state": {
+        "X": "a · b (dot product)"
+      },
+      "hidden_registers_used": [
+        "R7"
+      ],
+      "notes": "Works for vectors of any dimension without needing matrix memory."
+    },
+    {
+      "task_id": "engineering.rms",
+      "prerequisites": [
+        "f CLEAR Σ, then enter each reading as xᵢ Σ+"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "RCL",
+          "explain": "Recall Σx² from hidden register R4."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_4",
+          "explain": "Places Σx² in X."
+        },
+        {
+          "type": "key",
+          "key_id": "RCL",
+          "explain": "Recall count n from hidden register R2."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_2",
+          "explain": "Places n in X (lifting Σx² to Y)."
+        },
+        {
+          "type": "key",
+          "key_id": "DIV",
+          "explain": "Computes mean square Σx² / n."
+        },
+        {
+          "type": "key",
+          "key_id": "SQRT",
+          "explain": "Takes square root to produce RMS."
+        }
+      ],
+      "result_state": {
+        "X": "RMS = √(Σx² / n)"
+      },
+      "hidden_registers_used": [
+        "R4",
+        "R2"
+      ]
+    },
+    {
+      "task_id": "engineering.weighted_mean",
+      "prerequisites": [
+        "f CLEAR Σ, then enter each item as value ENTER weight Σ+"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "RCL",
+          "explain": "Recall Σxy (sum of weight × value) from R7."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_7",
+          "explain": "Places Σxy in X."
+        },
+        {
+          "type": "key",
+          "key_id": "RCL",
+          "explain": "Recall Σx (sum of weights) from R3."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_3",
+          "explain": "Places Σx in X."
+        },
+        {
+          "type": "key",
+          "key_id": "DIV",
+          "explain": "Divides Σxy by Σx for the weighted mean / 1D centroid."
+        }
+      ],
+      "result_state": {
+        "X": "x̄_w = Σxy / Σx"
+      },
+      "hidden_registers_used": [
+        "R7",
+        "R3"
+      ],
+      "notes": "Unlike the HP-42S, the 15C has no built-in WMEAN function, so direct register recall does the job in 5 keystrokes."
+    }
+  ]
+}

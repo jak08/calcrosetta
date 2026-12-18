@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Calculator Procedure Pack",
+  "type": "object",
+  "required": [
+    "pack_id",
+    "calculator_id",
+    "topic",
+    "procedures"
+  ],
+  "properties": {
+    "pack_id": {
+      "type": "string"
+    },
+    "calculator_id": {
+      "type": "string"
+    },
+    "topic": {
+      "type": "string"
+    },
+    "manual_reference": {
+      "type": "string"
+    },
+    "procedures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "task_id",
+          "steps"
+        ],
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+\\.[a-z0-9_]+$"
+          },
+          "prerequisites": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "steps": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "type"
+              ],
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "key",
+                    "input",
+                    "menu_select",
+                    "note"
+                  ]
+                },
+                "key_id": {
+                  "type": "string"
+                },
+                "shift": {
+                  "type": "string"
+                },
+                "function": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "menu_label": {
+                  "type": "string"
+                },
+                "menu_row": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "menu_index": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "lcd_preview": {
+                  "type": "string"
+                },
+                "explain": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "result_state": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "hidden_registers_used": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

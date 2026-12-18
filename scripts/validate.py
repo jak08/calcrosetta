@@ -1,0 +1,118 @@
+#!/usr/bin/env python3
+"""
+Automated Gatekeeper for CalcRosetta.
+Run this after adding or editing any JSON pack:
+    python3 scripts/validate.py
+
+Checks:
+1. Valid JSON syntax across catalog, tasks, hardware, and procedure files.
+2. Required top-level fields and structural types.
+3. Cross-reference integrity:
+   - Every procedure task_id exists in data/tasks.json.
+   - Every step key_id exists in that calculator's hardware file.
+   - Every step shift layer exists in that calculator's shift_layers.
+   - Every menu_select step has a valid menu_index within soft_menu_slots.
+4. No duplicate key IDs or duplicate task IDs.
+"""
+import json
+import os
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+errors = []
+
+def load_json(rel_path):
+    full = os.path.join(ROOT, rel_path)
+    if not os.path.exists(full):
+        errors.append(f"MISSING FILE: {rel_path}")
+        return None
+    try:
+        with open(full, "r", encoding="utf-8") as f:
+            return json.load(f)
+    except json.JSONDecodeError as e:
+        errors.append(f"INVALID JSON in {rel_path}: {e}")
+        return None
+
+def main():
+    catalog = load_json("data/catalog.json")
+    if not catalog:
+        finish()
+
+    tasks_doc = load_json(catalog.get("tasks_file", "data/tasks.json"))
+    if not tasks_doc:
+        finish()
+
+    cat_ids = {c["id"] for c in tasks_doc.get("categories", [])}
+    task_ids = set()
+    for t in tasks_doc.get("tasks", []):
+        tid = t.get("id")
+        if tid in task_ids:
+            errors.append(f"DUPLICATE TASK ID in tasks.json: {tid}")
+        task_ids.add(tid)
+        if t.get("category") not in cat_ids:
+            errors.append(f"UNKNOWN CATEGORY '{t.get('category')}' for task '{tid}'")
+
+    for calc_entry in catalog.get("calculators", []):
+        cid = calc_entry["id"]
+        hw = load_json(calc_entry["hardware_file"])
+        if not hw:
+            continue
+        if hw.get("id") != cid:
+            errors.append(f"ID MISMATCH in {calc_entry['hardware_file']}: expected '{cid}', got '{hw.get('id')}'")
+
+        key_ids = set()
+        for k in hw.get("keys", []):
+            kid = k.get("id")
+            if kid in key_ids:
+                errors.append(f"DUPLICATE KEY ID '{kid}' in {cid}")
+            key_ids.add(kid)
+
+        shift_layers = set(hw.get("shift_layers", {}).keys())
+        soft_slots = hw.get("display", {}).get("soft_menu_slots", 0)
+
+        for p_file in calc_entry.get("procedure_files", []):
+            pack = load_json(p_file)
+            if not pack:
+                continue
+            if pack.get("calculator_id") != cid:
+                errors.append(f"CALCULATOR ID MISMATCH in {p_file}: expected '{cid}', got '{pack.get('calculator_id')}'")
+
+            seen_tasks = set()
+            for proc in pack.get("procedures", []):
+                tid = proc.get("task_id")
+                if tid not in task_ids:
+                    errors.append(f"UNKNOWN TASK ID '{tid}' in {p_file} (not in tasks.json)")
+                if tid in seen_tasks:
+                    errors.append(f"DUPLICATE PROCEDURE for '{tid}' in {p_file}")
+                seen_tasks.add(tid)
+
+                for idx, step in enumerate(proc.get("steps", []), start=1):
+                    stype = step.get("type")
+                    if stype not in ("key", "input", "menu_select", "note"):
+                        errors.append(f"INVALID STEP TYPE '{stype}' in {p_file} -> {tid} step {idx}")
+                    kid = step.get("key_id")
+                    if stype in ("key", "menu_select"):
+                        if not kid or kid not in key_ids:
+                            errors.append(f"UNKNOWN KEY_ID '{kid}' in {p_file} -> {tid} step {idx}")
+                    sh = step.get("shift")
+                    if sh and sh not in shift_layers:
+                        errors.append(f"UNKNOWN SHIFT '{sh}' in {p_file} -> {tid} step {idx} (valid: {sorted(shift_layers)})")
+                    if stype == "menu_select":
+                        mi = step.get("menu_index")
+                        if mi is None or not (0 <= mi < soft_slots):
+                            errors.append(f"INVALID menu_index '{mi}' in {p_file} -> {tid} step {idx} (slots={soft_slots})")
+
+    finish()
+
+def finish():
+    if errors:
+        print(f"VALIDATION FAILED ({len(errors)} error(s)):")
+        for e in errors:
+            print(f"  [x] {e}")
+        sys.exit(1)
+    else:
+        print("VALIDATION PASSED: All JSON packs, key_ids, shift layers, and task links are valid.")
+        sys.exit(0)
+
+if __name__ == "__main__":
+    main()

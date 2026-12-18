@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CalcRosetta — Modular Calculator Learning & Comparison Engine</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">Σ</div>
+      <div>
+        <h1>CalcRosetta</h1>
+        <p class="subtitle">Data-Driven Calculator Workflow Explorer & Side-by-Side Comparison</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <label class="btn btn-secondary" title="Drop in any hardware or procedure JSON file at runtime without rebuilding">
+        + Load Local JSON Pack
+        <input type="file" id="packUploader" accept=".json" multiple hidden />
+      </label>
+      <button id="toggleCompareBtn" class="btn btn-primary">Compare: Side-by-Side</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Left Sidebar: Canonical Task Registry -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <input type="text" id="taskSearch" placeholder="Search tasks (e.g., RMS, polar, mean)..." />
+        <div id="categoryFilters" class="chip-row"></div>
+      </div>
+      <div id="taskList" class="task-list"></div>
+    </aside>
+
+    <!-- Main Stage: Side-by-Side Calculators -->
+    <section class="stage">
+      <div id="taskBanner" class="task-banner"></div>
+      <div id="calcGrid" class="calc-grid"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- Offline fallback bundle (ignored automatically when running over HTTP/HTTPS) -->
+  <script src="data/bundle.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

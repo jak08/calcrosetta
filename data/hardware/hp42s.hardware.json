@@ -1,0 +1,445 @@
+{
+  "id": "hp42s",
+  "name": "HP-42S",
+  "brand": "Hewlett-Packard",
+  "year": 1988,
+  "paradigm": "RPN",
+  "summary": "Pioneer-series RPN scientific calculator with a 2-line dot-matrix LCD, 6 dynamic soft-menu keys, single orange shift key, and configurable ΣREG (default R11–R16).",
+  "theme": {
+    "body_bg": "#1b1d21",
+    "bezel_bg": "#252930",
+    "key_bg": "#121417",
+    "key_text": "#f3f4f6",
+    "accent": "#f97316"
+  },
+  "display": {
+    "type": "dot-matrix",
+    "lines": 2,
+    "has_soft_menus": true,
+    "soft_menu_slots": 6,
+    "default_text": "y: 0.0000\nx: 0.0000"
+  },
+  "shift_layers": {
+    "shift": {
+      "label": "■",
+      "color": "#fb923c",
+      "position": "above"
+    }
+  },
+  "grid": {
+    "columns": 30,
+    "row_height_px": 50
+  },
+  "register_map": [
+    {
+      "register": "R11",
+      "meaning": "Σx",
+      "recall_hint": "RCL 11"
+    },
+    {
+      "register": "R12",
+      "meaning": "Σx²",
+      "recall_hint": "RCL 12"
+    },
+    {
+      "register": "R13",
+      "meaning": "Σy",
+      "recall_hint": "RCL 13"
+    },
+    {
+      "register": "R14",
+      "meaning": "Σy²",
+      "recall_hint": "RCL 14"
+    },
+    {
+      "register": "R15",
+      "meaning": "Σxy (dot product)",
+      "recall_hint": "RCL 15"
+    },
+    {
+      "register": "R16",
+      "meaning": "n (item count)",
+      "recall_hint": "RCL 16"
+    }
+  ],
+  "keys": [
+    {
+      "id": "SIGMA_PLUS",
+      "label": "Σ+",
+      "row": 1,
+      "col": 1,
+      "col_span": 5,
+      "soft_menu_index": 0,
+      "shifts": {
+        "shift": "Σ-"
+      }
+    },
+    {
+      "id": "INV",
+      "label": "1/x",
+      "row": 1,
+      "col": 6,
+      "col_span": 5,
+      "soft_menu_index": 1,
+      "shifts": {
+        "shift": "yˣ"
+      }
+    },
+    {
+      "id": "SQRT",
+      "label": "√x",
+      "row": 1,
+      "col": 11,
+      "col_span": 5,
+      "soft_menu_index": 2,
+      "shifts": {
+        "shift": "x²"
+      }
+    },
+    {
+      "id": "LOG",
+      "label": "LOG",
+      "row": 1,
+      "col": 16,
+      "col_span": 5,
+      "soft_menu_index": 3,
+      "shifts": {
+        "shift": "10ˣ"
+      }
+    },
+    {
+      "id": "LN",
+      "label": "LN",
+      "row": 1,
+      "col": 21,
+      "col_span": 5,
+      "soft_menu_index": 4,
+      "shifts": {
+        "shift": "eˣ"
+      }
+    },
+    {
+      "id": "XEQ",
+      "label": "XEQ",
+      "row": 1,
+      "col": 26,
+      "col_span": 5,
+      "soft_menu_index": 5,
+      "shifts": {
+        "shift": "GTO"
+      }
+    },
+    {
+      "id": "STO",
+      "label": "STO",
+      "row": 2,
+      "col": 1,
+      "col_span": 5,
+      "shifts": {
+        "shift": "COMPLEX"
+      }
+    },
+    {
+      "id": "RCL",
+      "label": "RCL",
+      "row": 2,
+      "col": 6,
+      "col_span": 5,
+      "shifts": {
+        "shift": "%"
+      }
+    },
+    {
+      "id": "RDOWN",
+      "label": "R↓",
+      "row": 2,
+      "col": 11,
+      "col_span": 5,
+      "shifts": {
+        "shift": "π"
+      }
+    },
+    {
+      "id": "SIN",
+      "label": "SIN",
+      "row": 2,
+      "col": 16,
+      "col_span": 5,
+      "shifts": {
+        "shift": "ASIN"
+      }
+    },
+    {
+      "id": "COS",
+      "label": "COS",
+      "row": 2,
+      "col": 21,
+      "col_span": 5,
+      "shifts": {
+        "shift": "ACOS"
+      }
+    },
+    {
+      "id": "TAN",
+      "label": "TAN",
+      "row": 2,
+      "col": 26,
+      "col_span": 5,
+      "shifts": {
+        "shift": "ATAN"
+      }
+    },
+    {
+      "id": "ENTER",
+      "label": "ENTER",
+      "row": 3,
+      "col": 1,
+      "col_span": 10,
+      "style": "enter",
+      "shifts": {
+        "shift": "ALPHA"
+      }
+    },
+    {
+      "id": "XY",
+      "label": "x≷y",
+      "row": 3,
+      "col": 11,
+      "col_span": 5,
+      "shifts": {
+        "shift": "LASTx"
+      }
+    },
+    {
+      "id": "CHS",
+      "label": "+/−",
+      "row": 3,
+      "col": 16,
+      "col_span": 5,
+      "shifts": {
+        "shift": "MODES"
+      }
+    },
+    {
+      "id": "EEX",
+      "label": "E",
+      "row": 3,
+      "col": 21,
+      "col_span": 5,
+      "shifts": {
+        "shift": "DISP"
+      }
+    },
+    {
+      "id": "BACKSPACE",
+      "label": "←",
+      "row": 3,
+      "col": 26,
+      "col_span": 5,
+      "shifts": {
+        "shift": "CLEAR"
+      }
+    },
+    {
+      "id": "UP",
+      "label": "▲",
+      "row": 4,
+      "col": 1,
+      "col_span": 6,
+      "shifts": {
+        "shift": "BST"
+      }
+    },
+    {
+      "id": "NUM_7",
+      "label": "7",
+      "row": 4,
+      "col": 7,
+      "col_span": 6,
+      "shifts": {
+        "shift": "SOLVER"
+      }
+    },
+    {
+      "id": "NUM_8",
+      "label": "8",
+      "row": 4,
+      "col": 13,
+      "col_span": 6,
+      "shifts": {
+        "shift": "∫f(x)"
+      }
+    },
+    {
+      "id": "NUM_9",
+      "label": "9",
+      "row": 4,
+      "col": 19,
+      "col_span": 6,
+      "shifts": {
+        "shift": "MATRIX"
+      }
+    },
+    {
+      "id": "DIV",
+      "label": "÷",
+      "row": 4,
+      "col": 25,
+      "col_span": 6,
+      "shifts": {
+        "shift": "STAT"
+      }
+    },
+    {
+      "id": "DOWN",
+      "label": "▼",
+      "row": 5,
+      "col": 1,
+      "col_span": 6,
+      "shifts": {
+        "shift": "SST"
+      }
+    },
+    {
+      "id": "NUM_4",
+      "label": "4",
+      "row": 5,
+      "col": 7,
+      "col_span": 6,
+      "shifts": {
+        "shift": "BASE"
+      }
+    },
+    {
+      "id": "NUM_5",
+      "label": "5",
+      "row": 5,
+      "col": 13,
+      "col_span": 6,
+      "shifts": {
+        "shift": "CONVERT"
+      }
+    },
+    {
+      "id": "NUM_6",
+      "label": "6",
+      "row": 5,
+      "col": 19,
+      "col_span": 6,
+      "shifts": {
+        "shift": "FLAGS"
+      }
+    },
+    {
+      "id": "MUL",
+      "label": "×",
+      "row": 5,
+      "col": 25,
+      "col_span": 6,
+      "shifts": {
+        "shift": "PROB"
+      }
+    },
+    {
+      "id": "SHIFT",
+      "label": "■",
+      "row": 6,
+      "col": 1,
+      "col_span": 6,
+      "is_shift": "shift",
+      "style": "shift-orange",
+      "shifts": {}
+    },
+    {
+      "id": "NUM_1",
+      "label": "1",
+      "row": 6,
+      "col": 7,
+      "col_span": 6,
+      "shifts": {
+        "shift": "ASSIGN"
+      }
+    },
+    {
+      "id": "NUM_2",
+      "label": "2",
+      "row": 6,
+      "col": 13,
+      "col_span": 6,
+      "shifts": {
+        "shift": "CUSTOM"
+      }
+    },
+    {
+      "id": "NUM_3",
+      "label": "3",
+      "row": 6,
+      "col": 19,
+      "col_span": 6,
+      "shifts": {
+        "shift": "PGM.FCN"
+      }
+    },
+    {
+      "id": "SUB",
+      "label": "−",
+      "row": 6,
+      "col": 25,
+      "col_span": 6,
+      "shifts": {
+        "shift": "PRINT"
+      }
+    },
+    {
+      "id": "EXIT",
+      "label": "EXIT",
+      "row": 7,
+      "col": 1,
+      "col_span": 6,
+      "style": "dark",
+      "shifts": {
+        "shift": "OFF"
+      }
+    },
+    {
+      "id": "NUM_0",
+      "label": "0",
+      "row": 7,
+      "col": 7,
+      "col_span": 6,
+      "shifts": {
+        "shift": "TOP.FCN"
+      }
+    },
+    {
+      "id": "DOT",
+      "label": ".",
+      "row": 7,
+      "col": 13,
+      "col_span": 6,
+      "shifts": {
+        "shift": "SHOW"
+      }
+    },
+    {
+      "id": "RS",
+      "label": "R/S",
+      "row": 7,
+      "col": 19,
+      "col_span": 6,
+      "shifts": {
+        "shift": "PRGM"
+      }
+    },
+    {
+      "id": "ADD",
+      "label": "+",
+      "row": 7,
+      "col": 25,
+      "col_span": 6,
+      "shifts": {
+        "shift": "CATALOG"
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "version": "1.0.0",
+  "tasks_file": "data/tasks.json",
+  "calculators": [
+    {
+      "id": "hp15c",
+      "hardware_file": "data/hardware/hp15c.hardware.json",
+      "procedure_files": [
+        "data/procedures/hp15c.summation.json"
+      ]
+    },
+    {
+      "id": "hp42s",
+      "hardware_file": "data/hardware/hp42s.hardware.json",
+      "procedure_files": [
+        "data/procedures/hp42s.summation.json"
+      ]
+    }
+  ]
+}

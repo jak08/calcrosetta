@@ -61,6 +61,16 @@
         "data/procedures/fx9910cw.solver.json",
         "data/procedures/fx9910cw.engineering.json"
       ]
+    },
+    {
+      "id": "hp12c",
+      "hardware_file": "data/hardware/hp12c.hardware.json",
+      "procedure_files": [
+        "data/procedures/hp12c.finance.json",
+        "data/procedures/hp12c.basics.json",
+        "data/procedures/hp12c.summation.json",
+        "data/procedures/hp12c.programming.json"
+      ]
     }
   ]
 }

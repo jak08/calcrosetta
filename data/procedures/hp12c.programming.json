@@ -1,0 +1,221 @@
+{
+  "pack_id": "hp12c.programming",
+  "calculator_id": "hp12c",
+  "topic": "Keystroke Programming (f P/R, f PRGM, Line Numbers 01–99, g GTO, SST/BST, g x≤y, g x=0)",
+  "manual_reference": "HP-12C User's Guide (Ed. 5): Part II — Programming Basics (Sec. 8, pp. 88–102), Branching & Looping (Sec. 9, pp. 103–112), Editing & Multiple Programs (Sec. 10–11, pp. 113–122)",
+  "procedures": [
+    {
+      "task_id": "programming.mode_and_labels",
+      "prerequisites": [
+        "HP-12C has no symbolic LBL/RTN keys—programs are addressed by two-digit line numbers (01–99) and end by looping back to line 00 via g GTO 00 (User's Guide, pp. 88–95)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "F",
+          "explain": "Press gold prefix key (f)."
+        },
+        {
+          "type": "key",
+          "key_id": "RS",
+          "shift": "f",
+          "function": "P/R",
+          "lcd_preview": "00-      PRGM",
+          "explain": "Switches into Program mode (PRGM annunciator lights up). Keys pressed now record into program memory instead of executing (p. 88)."
+        },
+        {
+          "type": "key",
+          "key_id": "F",
+          "explain": "Press gold prefix key (f) to clear old program lines (optional if appending a second program; pp. 89, 120)."
+        },
+        {
+          "type": "key",
+          "key_id": "RDOWN",
+          "shift": "f",
+          "function": "PRGM",
+          "lcd_preview": "00-      PRGM",
+          "explain": "f CLEAR PRGM erases all program memory and positions the counter at line 00 (note: in Run mode, f PRGM merely sets line counter to 00 without erasing; pp. 89, 95)."
+        },
+        {
+          "type": "input",
+          "label": "Key in program instructions (stored sequentially at lines 01, 02, …)",
+          "explain": "Each keystroke or shifted prefix sequence occupies 1 program line, displayed as a row-column keycode (e.g. 04- 25 for %; pp. 90–91)."
+        },
+        {
+          "type": "key",
+          "key_id": "G",
+          "explain": "Press blue prefix key (g) to close the routine with g GTO 00 (or R/S for multiple programs; pp. 93, 120)."
+        },
+        {
+          "type": "key",
+          "key_id": "RDOWN",
+          "shift": "g",
+          "function": "GTO",
+          "lcd_preview": "nn- 43,33 00",
+          "explain": "Press g GTO 0 0 at the end of the program so execution halts and resets cleanly to line 00 (pp. 93–94). Up to 99 lines are supported by auto-converting R19 down toward R7 (7 lines per register; pp. 94–95)."
+        }
+      ],
+      "result_state": {
+        "Program Memory": "Keystrokes stored at lines 01–nn with merged prefix codes (up to 99 lines)",
+        "Check Capacity": "Press g MEM (on 9) in Run/PRGM mode to see P-lines vs remaining registers (p. 95)"
+      },
+      "hidden_registers_used": [],
+      "notes": "Because HP-12C has no LBL/GSB, multiple programs are placed sequentially separated by R/S or g GTO 00 and launched by jumping to their starting line via g GTO nn R/S (pp. 120–122)."
+    },
+    {
+      "task_id": "programming.run_and_call",
+      "prerequisites": [
+        "Program stored in lines 01–nn (User's Guide, pp. 89, 97, 101, 122)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "F",
+          "explain": "Press gold prefix key (f)."
+        },
+        {
+          "type": "key",
+          "key_id": "RS",
+          "shift": "f",
+          "function": "P/R",
+          "lcd_preview": "0.00",
+          "explain": "Exits Program mode back to Run mode (PRGM annunciator turns off; p. 89)."
+        },
+        {
+          "type": "key",
+          "key_id": "G",
+          "explain": "Press blue prefix key (g) to position at line 00 (or starting line nn of a secondary program)."
+        },
+        {
+          "type": "key",
+          "key_id": "RDOWN",
+          "shift": "g",
+          "function": "GTO",
+          "lcd_preview": "0.00",
+          "explain": "Key 0 0 (or two-digit start line nn, e.g. g GTO 1 5 for a second program; pp. 95, 122). Note: f PRGM in Run mode also resets cleanly to line 00 without clearing memory!"
+        },
+        {
+          "type": "input",
+          "label": "Key in input value(s) into stack or registers",
+          "explain": "Supply any required starting data in X (and Y) before running (p. 89)."
+        },
+        {
+          "type": "key",
+          "key_id": "RS",
+          "lcd_preview": "running",
+          "explain": "Starts program execution ('running' flashes while computing). Press R/S again to resume after a programmed R/S halt, or press any key to interrupt a runaway loop (pp. 89, 101–102)."
+        }
+      ],
+      "result_state": {
+        "Display": "Shows final X result when program hits R/S or wraps back to line 00"
+      },
+      "hidden_registers_used": [],
+      "notes": "Insert g PSE (on R/S) inside a program to pause ~1 second and flash intermediate X results before continuing automatically (p. 97)."
+    },
+    {
+      "task_id": "programming.single_step",
+      "prerequisites": [
+        "Works in Program mode (for inspecting/editing keycodes) and in Run mode (for executing one line at a time; User's Guide, pp. 92–97, 113–115)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "G",
+          "explain": "Press blue prefix key (g) to jump directly to a specific program line."
+        },
+        {
+          "type": "key",
+          "key_id": "RDOWN",
+          "shift": "g",
+          "function": "GTO",
+          "lcd_preview": "05- 43,33 02",
+          "explain": "In Program mode, press g GTO . nn (decimal point + two-digit line number) to jump to line nn; in Run mode, omit the dot (g GTO nn; pp. 95, 103)."
+        },
+        {
+          "type": "key",
+          "key_id": "SST",
+          "lcd_preview": "06-    40",
+          "explain": "Single-Step forward: in PRGM mode displays the next line's keycode (hold down to scan all lines); in Run mode HOLD SST to preview the current line's keycode and RELEASE to execute that one instruction and see X (pp. 92, 96–97)."
+        },
+        {
+          "type": "key",
+          "key_id": "G",
+          "explain": "Press blue prefix key (g) to step backward."
+        },
+        {
+          "type": "key",
+          "key_id": "SST",
+          "shift": "g",
+          "function": "BST",
+          "lcd_preview": "05- 43,33 02",
+          "explain": "Back-Step: moves back one program line without executing it (in Run mode, hold g BST to peek at the previous line's keycode; releasing restores X; pp. 92, 95, 97)."
+        },
+        {
+          "type": "note",
+          "label": "HP-12C Overwrite Editing Rule",
+          "lcd_preview": "PRGM mode: keystrokes OVERWRITE next line",
+          "explain": "Unlike HP-15C, HP-12C does NOT insert lines in the middle of a program—keying an instruction in PRGM mode replaces the next line (pp. 113–116). To insert instructions mid-program, branch out to the end with g GTO and branch back!"
+        }
+      ],
+      "result_state": {
+        "Run mode SST": "Previews line number + keycode while held, executes 1 step on release",
+        "PRGM mode SST/BST": "Inspects program memory without modifying X"
+      },
+      "hidden_registers_used": [],
+      "notes": "Press g MEM (on 9) at any time to display P-nn r-mm (allocated program lines and remaining storage registers; p. 95)."
+    },
+    {
+      "task_id": "programming.conditionals_and_flags",
+      "prerequisites": [
+        "Program mode active (f P/R); HP-12C provides two conditional tests (g x≤y and g x=0) and no user flags (User's Guide, pp. 103–112)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "G",
+          "explain": "Press blue prefix key (g) to record a comparison test."
+        },
+        {
+          "type": "key",
+          "key_id": "XY",
+          "shift": "g",
+          "function": "x≤y",
+          "lcd_preview": "08- 43 34",
+          "explain": "Records g x≤y (tests whether X ≤ Y). Follows the HP Do-if-True rule: if TRUE, executes the immediately following line; if FALSE, skips 1 line (pp. 107–108)."
+        },
+        {
+          "type": "key",
+          "key_id": "G",
+          "explain": "Or press g x=0 (on CLx) to test whether X equals zero (ideal for countdown loop counters; p. 107)."
+        },
+        {
+          "type": "key",
+          "key_id": "CLX",
+          "shift": "g",
+          "function": "x=0",
+          "lcd_preview": "09- 43 35",
+          "explain": "Records g x=0 (tests X = 0 under the same Do-if-True / Skip-if-False rule; p. 107)."
+        },
+        {
+          "type": "key",
+          "key_id": "G",
+          "explain": "Immediately after a conditional test, place a branch instruction (g GTO nn) or R/S halt."
+        },
+        {
+          "type": "key",
+          "key_id": "RDOWN",
+          "shift": "g",
+          "function": "GTO",
+          "lcd_preview": "10- 43,33 02",
+          "explain": "Example loop pattern: decrement counter in R0 (1 STO − 0, RCL 0), test g x=0, next line g GTO 00 (exit when 0), following line g GTO 02 (repeat loop body; pp. 104–108)."
+        }
+      ],
+      "result_state": {
+        "g x≤y / g x=0": "Do-if-True: execute next line if true, skip 1 line if false",
+        "g GTO nn": "Unconditional jump to two-digit line nn (00–99)"
+      },
+      "hidden_registers_used": [],
+      "notes": "Even without user flags or ISG/DSE, R0–R4 register arithmetic (1 STO − 0) paired with g x=0 and g GTO nn implements clean counted loops (pp. 104–108)."
+    }
+  ]
+}

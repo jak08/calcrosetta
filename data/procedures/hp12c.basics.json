@@ -1,0 +1,179 @@
+{
+  "pack_id": "hp12c.basics",
+  "calculator_id": "hp12c",
+  "topic": "RPN 4-Level Stack, Display Decimals & Date Formats (D.MY/M.DY), Storage Register Arithmetic",
+  "manual_reference": "HP-12C User's Guide (Ed. 5): Getting Started & Registers (Sec. 1, pp. 16–25), Date Format (pp. 29–30), Display & Stack (Sec. 5, pp. 70–75; App. A, pp. 170–178)",
+  "procedures": [
+    {
+      "task_id": "basics.stack_manipulation",
+      "prerequisites": [
+        "HP-12C uses a classic 4-level RPN stack (X, Y, Z, T) plus LAST X; note HP-12C has R↓ but no R↑ key (press R↓ three times to roll up; User's Guide, pp. 74, 170–176)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "XY",
+          "lcd_preview": "Y ↔ X",
+          "explain": "Exchanges X and Y without affecting Z or T (essential for checking amortization principal, correlation r, accrued bond interest, and 30/360 days; pp. 74, 172)."
+        },
+        {
+          "type": "key",
+          "key_id": "RDOWN",
+          "lcd_preview": "T→Z→Y→X→T",
+          "explain": "Rolls the 4-level stack down by one position (X wraps to T) so you can inspect all four levels non-destructively (press 4 times to return to start; p. 172)."
+        },
+        {
+          "type": "key",
+          "key_id": "CLX",
+          "lcd_preview": "0.00",
+          "explain": "Clears X to 0.00 and disables stack lift so the next number typed replaces X cleanly without pushing 0 into Y (pp. 18, 75)."
+        },
+        {
+          "type": "key",
+          "key_id": "G",
+          "explain": "Press blue prefix key (g) to recover the last X operand."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "shift": "g",
+          "function": "LSTx",
+          "lcd_preview": "LAST X → X",
+          "explain": "Recalls the value that was in X before the last numeric operation—ideal for fixing typos or backing out a mistaken Σ+ via g LSTx g Σ− (pp. 74, 77, 176)."
+        }
+      ],
+      "result_state": {
+        "Stack": "X, Y, Z, T manipulated without data loss",
+        "LAST X": "Always retains prior X before unary/binary operations"
+      },
+      "hidden_registers_used": [],
+      "notes": "Remember that T replicates downward whenever a binary operation drops the stack, enabling effortless constant arithmetic (e.g. 1.07 ENTER ENTER ENTER × × ×; pp. 75, 177)."
+    },
+    {
+      "task_id": "basics.display_formats",
+      "prerequisites": [
+        "HP-12C defaults to 2 decimal places (f 2) and M.DY date format; all internal math uses full 10-digit precision (User's Guide, pp. 29–30, 71–73, 83)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "F",
+          "explain": "Press gold prefix key (f)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_2",
+          "lcd_preview": "14.87",
+          "explain": "Press f followed by any digit 0–9 to set fixed decimal places (e.g. f 2 for currency cents, f 4 for rates/factors; f 9 shows up to 8 decimals on the 10-digit display; pp. 71–72)."
+        },
+        {
+          "type": "key",
+          "key_id": "F",
+          "explain": "Press gold prefix key (f) for Scientific Notation."
+        },
+        {
+          "type": "key",
+          "key_id": "DOT",
+          "lcd_preview": "1.487456 01",
+          "explain": "f . switches the display to Scientific Notation (7-digit mantissa + 2-digit exponent). Return to fixed decimals any time with f 0–9 (p. 72)."
+        },
+        {
+          "type": "key",
+          "key_id": "F",
+          "explain": "Press gold prefix key (f) to peek at all 10 internal mantissa digits or round internally."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "shift": "f",
+          "function": "PREFIX",
+          "lcd_preview": "1487456320",
+          "explain": "Hold f PREFIX to view all 10 internal mantissa digits without changing display mode (also cancels any mistaken f, g, STO, RCL, or GTO prefix; pp. 17, 73). Press f RND (on PMT) to round internal X to the displayed decimals (p. 83)."
+        },
+        {
+          "type": "key",
+          "key_id": "G",
+          "explain": "Press blue prefix key (g) to switch calendar date format between European (D.MY) and U.S. (M.DY)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_4",
+          "shift": "g",
+          "function": "D.MY",
+          "lcd_preview": "0.00  D.MY",
+          "explain": "g D.MY switches calendar and bond date format to Day.MonthYear (DD.MMYYYY) and lights the D.MY annunciator; press g M.DY (on 5) to return to Month.DayYear (MM.DDYYYY; pp. 29–30)."
+        }
+      ],
+      "result_state": {
+        "f 0–9 / f .": "Fixed decimal places or Scientific notation (retained in Continuous Memory)",
+        "g D.MY / g M.DY": "Day.MonthYear vs Month.DayYear date format"
+      },
+      "hidden_registers_used": [],
+      "notes": "To swap decimal point and thousands separator (e.g. 1.234,56 for European style), turn calculator OFF, hold the . key, and press ON (p. 17)."
+    },
+    {
+      "task_id": "basics.storage_recall_arithmetic",
+      "prerequisites": [
+        "HP-12C provides up to 20 storage registers: R0–R9 (STO 0..9) and R.0–R.9 (STO . 0..9, i.e. R10–R19); direct STO arithmetic works on R0–R4 ONLY (User's Guide, pp. 23–25)"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Key in initial value (e.g. 58.33)",
+          "explain": "Enter the starting number into X (p. 25)."
+        },
+        {
+          "type": "key",
+          "key_id": "STO",
+          "explain": "Press STO to store X into a storage register (0–9 or .0–.9)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_0",
+          "lcd_preview": "58.33",
+          "explain": "Stores 58.33 into R0 (p. 25)."
+        },
+        {
+          "type": "input",
+          "label": "Key in adjustment amount (e.g. 22.95)",
+          "explain": "Enter the number to add, subtract, multiply, or divide into R0–R4 (p. 25)."
+        },
+        {
+          "type": "key",
+          "key_id": "STO",
+          "explain": "Press STO to begin storage register arithmetic."
+        },
+        {
+          "type": "key",
+          "key_id": "SUB",
+          "explain": "Press +, −, ×, or ÷ (e.g. − to subtract a check from the balance in R0; p. 25)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_0",
+          "lcd_preview": "22.95",
+          "explain": "Updates R0 ← R0 − X directly in place while X stays unchanged on the display (works only on registers R0 through R4; p. 25)."
+        },
+        {
+          "type": "key",
+          "key_id": "RCL",
+          "explain": "Press RCL to inspect the updated register balance."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_0",
+          "lcd_preview": "35.38",
+          "explain": "Recalls the new value from R0 onto the stack (press RCL . 0 through RCL . 9 for registers R10–R19, or RCL n/i/PV/PMT/FV for TVM registers; pp. 23–25, 32)."
+        }
+      ],
+      "result_state": {
+        "STO op 0..4": "Rₙ ← Rₙ op X (R0–R4 only; display stays X)",
+        "RCL n": "Copies Rₙ (or TVM register) into X"
+      },
+      "hidden_registers_used": [
+        "R0"
+      ],
+      "notes": "Unlike HP-15C, HP-12C does not have RCL arithmetic (RCL + n), and STO arithmetic is restricted to R0–R4 (p. 25). Press g MEM (on 9) to see how many registers remain available vs program lines (p. 95)."
+    }
+  ]
+}

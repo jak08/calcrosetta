@@ -1,0 +1,487 @@
+{
+  "pack_id": "hp12c.summation",
+  "calculator_id": "hp12c",
+  "topic": "R1–R6 Summation Registers, Statistics, Linear Estimation, Built-in Weighted Mean & Engineering Tricks",
+  "manual_reference": "HP-12C User's Guide (Ed. 5): Section 6 — Statistics Functions (pp. 76–82), Appendix D Formulas (pp. 191–192)",
+  "procedures": [
+    {
+      "task_id": "summation.clear",
+      "prerequisites": [
+        "Note: HP-12C stores statistics in R1–R6 (unlike HP-15C's R2–R7), and f CLEAR Σ clears both R1–R6 and the stack (User's Guide, pp. 76–77)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "F",
+          "explain": "Press gold prefix key (f)."
+        },
+        {
+          "type": "key",
+          "key_id": "SST",
+          "shift": "f",
+          "function": "CLEAR Σ",
+          "lcd_preview": "0.00",
+          "explain": "Clears statistical storage registers R1–R6 (n, Σx, Σx², Σy, Σy², Σxy) and the 4-level operational stack (p. 76)."
+        }
+      ],
+      "result_state": {
+        "R1–R6": "0.00 (n, Σx, Σx², Σy, Σy², Σxy)",
+        "Stack": "Cleared"
+      },
+      "hidden_registers_used": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6"
+      ],
+      "notes": "Caution: R1–R6 are shared with cash-flow registers CF1–CF6 (and general storage R1–R6). Never run Σ+ while holding active NPV/IRR cash flows."
+    },
+    {
+      "task_id": "summation.add_pair",
+      "prerequisites": [
+        "Clear R1–R6 first via f CLEAR Σ; remember RPN entry order is y FIRST, then x! (User's Guide, pp. 76–77)"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Key in y-value (dependent variable)",
+          "explain": "Enter y first so ENTER pushes y into the Y register (p. 76)."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "lcd_preview": "y",
+          "explain": "Pushes y into Y."
+        },
+        {
+          "type": "input",
+          "label": "Key in x-value (independent variable)",
+          "explain": "Enter x into the X register (for 1-variable data, key x and press Σ+ directly; p. 76)."
+        },
+        {
+          "type": "key",
+          "key_id": "SIGMA_PLUS",
+          "lcd_preview": "1.00",
+          "explain": "Accumulates (x, y) into R1–R6 (R1=n, R2=Σx, R3=Σx², R4=Σy, R5=Σy², R6=Σxy) and displays the updated item count n in X (pp. 76–77)."
+        }
+      ],
+      "result_state": {
+        "X & R1": "Item count n",
+        "R2–R6": "Updated Σx, Σx², Σy, Σy², Σxy"
+      },
+      "hidden_registers_used": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6"
+      ],
+      "notes": "Notice the register offset vs HP-15C: HP-12C uses R1–R6 (with n in R1 and Σxy in R6), whereas HP-15C uses R2–R7."
+    },
+    {
+      "task_id": "summation.undo_pair",
+      "prerequisites": [
+        "Works immediately after a mistaken Σ+ (via g LSTx) or at any later time by re-keying the bad (y, x) pair (User's Guide, p. 77)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "G",
+          "explain": "If the bad pair was JUST entered, press g LSTx to restore x (y is still in Y; otherwise key bad_y ENTER bad_x; p. 77)."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "shift": "g",
+          "function": "LSTx",
+          "lcd_preview": "x_bad",
+          "explain": "Restores the last x value into X while y remains in Y (p. 77)."
+        },
+        {
+          "type": "key",
+          "key_id": "G",
+          "explain": "Press blue prefix key (g)."
+        },
+        {
+          "type": "key",
+          "key_id": "SIGMA_PLUS",
+          "shift": "g",
+          "function": "Σ−",
+          "lcd_preview": "n - 1",
+          "explain": "Subtracts the erroneous pair from R1–R6 and displays the decremented count n − 1 (p. 77)."
+        }
+      ],
+      "result_state": {
+        "R1–R6": "Erroneous (x, y) backed out cleanly"
+      },
+      "hidden_registers_used": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6"
+      ],
+      "notes": "After removing the bad pair, enter the corrected y ENTER x Σ+ normally (p. 77)."
+    },
+    {
+      "task_id": "stats.mean",
+      "prerequisites": [
+        "At least one data point accumulated via Σ+ (User's Guide, pp. 77–78)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "G",
+          "explain": "Press blue prefix key (g)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_0",
+          "shift": "g",
+          "function": "x̄",
+          "lcd_preview": "x̄",
+          "explain": "Computes arithmetic mean of x-values in X and mean of y-values in Y (p. 77)."
+        },
+        {
+          "type": "key",
+          "key_id": "XY",
+          "lcd_preview": "ȳ",
+          "explain": "Swaps X and Y to inspect ȳ (mean of y-values; p. 78)."
+        }
+      ],
+      "result_state": {
+        "X": "x̄ (after g x̄)",
+        "Y": "ȳ (inspect via x≷y)"
+      },
+      "hidden_registers_used": [
+        "R1",
+        "R2",
+        "R4"
+      ],
+      "notes": "HP-12C computes x̄ = R2 / R1 and ȳ = R4 / R1 without disturbing R1–R6 (pp. 77, 191)."
+    },
+    {
+      "task_id": "stats.sdev",
+      "prerequisites": [
+        "At least two data points (n ≥ 2) accumulated via Σ+ (User's Guide, p. 79)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "G",
+          "explain": "Press blue prefix key (g)."
+        },
+        {
+          "type": "key",
+          "key_id": "DOT",
+          "shift": "g",
+          "function": "s",
+          "lcd_preview": "sx",
+          "explain": "Computes sample standard deviation sx (n − 1 denominator) in X and sy in Y (p. 79)."
+        },
+        {
+          "type": "key",
+          "key_id": "XY",
+          "lcd_preview": "sy",
+          "explain": "Swaps X and Y to inspect sy (sample standard deviation of y-values; p. 79)."
+        }
+      ],
+      "result_state": {
+        "X": "sx (sample std dev of x)",
+        "Y": "sy (sample std dev of y; view via x≷y)"
+      },
+      "hidden_registers_used": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5"
+      ],
+      "notes": "For population standard deviation σ (n denominator), include the mean as one additional dummy point via g x̄ Σ+ before pressing g s (p. 79)."
+    },
+    {
+      "task_id": "stats.linear_regression",
+      "prerequisites": [
+        "At least two distinct (x, y) pairs accumulated via y ENTER x Σ+; HP-12C has no dedicated L.R. key so intercept and slope are obtained from g ŷ,r (User's Guide, p. 81)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "NUM_0",
+          "lcd_preview": "0",
+          "explain": "Key in x = 0 to evaluate the y-intercept A = ŷ(0) (p. 81)."
+        },
+        {
+          "type": "key",
+          "key_id": "G",
+          "explain": "Press blue prefix key (g)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_2",
+          "shift": "g",
+          "function": "ŷ,r",
+          "lcd_preview": "A (y-intercept)",
+          "explain": "Displays y-intercept A in X (with correlation r in Y; p. 81)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_1",
+          "lcd_preview": "1",
+          "explain": "Key in x = 1 to evaluate ŷ(1) = A + B (p. 81)."
+        },
+        {
+          "type": "key",
+          "key_id": "G",
+          "explain": "Press blue prefix key (g)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_2",
+          "shift": "g",
+          "function": "ŷ,r",
+          "lcd_preview": "A + B",
+          "explain": "Places ŷ(1) = A + B in X, r in Y, and pushes intercept A into Z (p. 81)."
+        },
+        {
+          "type": "key",
+          "key_id": "XY",
+          "explain": "Swap X and Y so r is in X and ŷ(1) is in Y (p. 81)."
+        },
+        {
+          "type": "key",
+          "key_id": "RDOWN",
+          "explain": "Roll down so ŷ(1) is in X and intercept A is in Y (p. 81)."
+        },
+        {
+          "type": "key",
+          "key_id": "XY",
+          "explain": "Swap X and Y so ŷ(1) is in Y and intercept A is in X (p. 81)."
+        },
+        {
+          "type": "key",
+          "key_id": "SUB",
+          "lcd_preview": "B (slope)",
+          "explain": "Computes slope B = ŷ(1) − ŷ(0) directly in X (p. 81)."
+        }
+      ],
+      "result_state": {
+        "Intercept A": "ŷ(0) via 0 g ŷ,r",
+        "Slope B": "ŷ(1) − ŷ(0) in X (line: y = A + Bx)"
+      },
+      "hidden_registers_used": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6"
+      ],
+      "notes": "This exact 0 g ŷ,r / 1 g ŷ,r x≷y R↓ x≷y − idiom is the official HP-12C manual recipe for extracting slope and intercept (p. 81)."
+    },
+    {
+      "task_id": "stats.forecast_y",
+      "prerequisites": [
+        "At least two (x, y) pairs accumulated via y ENTER x Σ+ (User's Guide, p. 80)"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Key in target x-value",
+          "explain": "Enter the known x-value for which you want to estimate ŷ (p. 80)."
+        },
+        {
+          "type": "key",
+          "key_id": "G",
+          "explain": "Press blue prefix key (g)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_2",
+          "shift": "g",
+          "function": "ŷ,r",
+          "lcd_preview": "ŷ",
+          "explain": "Computes forecasted ŷ in X and places the correlation coefficient r in Y (p. 80)."
+        },
+        {
+          "type": "key",
+          "key_id": "XY",
+          "lcd_preview": "r",
+          "explain": "Swaps X and Y to inspect correlation coefficient r (−1 ≤ r ≤ 1; p. 80)."
+        },
+        {
+          "type": "note",
+          "label": "Inverse Forecast x̂ from y (g x̂,r)",
+          "lcd_preview": "y_target → g 1 (x̂,r)",
+          "explain": "Unlike HP-15C, the HP-12C also includes a built-in inverse estimator: key y_target and press g x̂,r (on 1) to get x̂ in X and r in Y (p. 80)."
+        }
+      ],
+      "result_state": {
+        "X": "Forecasted ŷ (before x≷y)",
+        "Y": "Correlation coefficient r (view via x≷y)"
+      },
+      "hidden_registers_used": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6"
+      ],
+      "notes": "Both g ŷ,r (on 2) and g x̂,r (on 1) automatically compute r in the Y register (p. 80)."
+    },
+    {
+      "task_id": "engineering.dot_product",
+      "prerequisites": [
+        "Press f CLEAR Σ first, then enter each vector component pair via aᵢ ENTER bᵢ Σ+ (User's Guide, pp. 76–77)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "F",
+          "explain": "Press gold prefix key (f)."
+        },
+        {
+          "type": "key",
+          "key_id": "SST",
+          "shift": "f",
+          "function": "CLEAR Σ",
+          "lcd_preview": "0.00",
+          "explain": "Zero R1–R6 before accumulating vector pairs (p. 76)."
+        },
+        {
+          "type": "input",
+          "label": "For each i = 1..N: key aᵢ ENTER bᵢ Σ+",
+          "explain": "Accumulates Σ(aᵢ · bᵢ) automatically into hidden statistics register R6 (p. 77)."
+        },
+        {
+          "type": "key",
+          "key_id": "RCL",
+          "explain": "Press RCL to read the Σxy register."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_6",
+          "lcd_preview": "Σxy = a · b",
+          "explain": "Recalls R6 = Σxy, which is the exact N-dimensional dot product a · b (note: R6 on HP-12C vs R7 on HP-15C; p. 77)."
+        }
+      ],
+      "result_state": {
+        "X": "Dot product a · b = Σ(aᵢ · bᵢ) from R6"
+      },
+      "hidden_registers_used": [
+        "R6"
+      ],
+      "notes": "You can also recall |a|² = RCL 5 (Σy²) and |b|² = RCL 3 (Σx²) from the exact same pass!"
+    },
+    {
+      "task_id": "engineering.rms",
+      "prerequisites": [
+        "Press f CLEAR Σ, then enter every sample reading xᵢ via xᵢ Σ+ (User's Guide, pp. 76–77, 83)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "RCL",
+          "explain": "Press RCL to fetch Σx²."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_3",
+          "lcd_preview": "Σx²",
+          "explain": "Recalls R3 = Σx² (sum of squares of all readings; p. 77)."
+        },
+        {
+          "type": "key",
+          "key_id": "RCL",
+          "explain": "Press RCL to fetch item count n."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_1",
+          "lcd_preview": "n",
+          "explain": "Recalls R1 = n (count of readings; p. 77)."
+        },
+        {
+          "type": "key",
+          "key_id": "DIV",
+          "lcd_preview": "Σx² / n",
+          "explain": "Divides Σx² by n to obtain mean square."
+        },
+        {
+          "type": "key",
+          "key_id": "G",
+          "explain": "Press blue prefix key (g)."
+        },
+        {
+          "type": "key",
+          "key_id": "YX",
+          "shift": "g",
+          "function": "√x",
+          "lcd_preview": "RMS",
+          "explain": "Takes the square root to display RMS = √(Σx² / n) (p. 83)."
+        }
+      ],
+      "result_state": {
+        "X": "Root Mean Square √(Σx² / n)"
+      },
+      "hidden_registers_used": [
+        "R1",
+        "R3"
+      ],
+      "notes": "Compare with HP-15C: HP-12C uses RCL 3 ÷ RCL 1 g √x (R3 = Σx², R1 = n), whereas HP-15C uses RCL 4 ÷ RCL 2 √x."
+    },
+    {
+      "task_id": "engineering.weighted_mean",
+      "prerequisites": [
+        "HP-12C includes a native built-in Weighted Mean key (g x̄w on 6)! Clear R1–R6 first via f CLEAR Σ (User's Guide, pp. 81–82)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "F",
+          "explain": "Press gold prefix key (f)."
+        },
+        {
+          "type": "key",
+          "key_id": "SST",
+          "shift": "f",
+          "function": "CLEAR Σ",
+          "lcd_preview": "0.00",
+          "explain": "Clears R1–R6 before entering weighted observations (p. 81)."
+        },
+        {
+          "type": "input",
+          "label": "For each item: key value ENTER weight Σ+",
+          "explain": "Rule from manual p. 81: key item value (y), press ENTER, key its weight (x), press Σ+ (repeat for every weighted item)."
+        },
+        {
+          "type": "key",
+          "key_id": "G",
+          "explain": "Press blue prefix key (g)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_6",
+          "shift": "g",
+          "function": "x̄w",
+          "lcd_preview": "x̄w",
+          "explain": "Computes the exact weighted mean x̄w = Σ(wᵢ·yᵢ) / Σwᵢ = R6 / R2 in one shifted keystroke (pp. 81–82, 191)."
+        }
+      ],
+      "result_state": {
+        "X": "Weighted mean x̄w = Σ(weight · item) / Σweight",
+        "R2": "Total weight Σwᵢ (RCL 2)"
+      },
+      "hidden_registers_used": [
+        "R2",
+        "R6"
+      ],
+      "notes": "Unlike HP-15C (which requires manual RCL 7 RCL 3 ÷), HP-12C has g x̄w built right onto key 6 (pp. 81–82)."
+    }
+  ]
+}

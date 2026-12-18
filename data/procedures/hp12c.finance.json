@@ -1,0 +1,723 @@
+{
+  "pack_id": "hp12c.finance",
+  "calculator_id": "hp12c",
+  "topic": "TVM (n, i, PV, PMT, FV), Amortization, Cash Flows (NPV/IRR), Bonds, Depreciation, Dates & Percentages",
+  "manual_reference": "HP-12C User's Guide (Ed. 5): Percentages & Calendar (Sec. 2, pp. 26–31), Basic Financial & Amortization (Sec. 3, pp. 32–56), NPV/IRR, Bonds & Depreciation (Sec. 4, pp. 57–69)",
+  "procedures": [
+    {
+      "task_id": "finance.tvm_clear",
+      "prerequisites": [
+        "Run mode (PRGM indicator off); run before every new TVM problem so stale values in n, i, PV, PMT, or FV do not skew results (User's Guide, p. 33)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "F",
+          "explain": "Press gold prefix key (f)."
+        },
+        {
+          "type": "key",
+          "key_id": "XY",
+          "shift": "f",
+          "function": "FIN",
+          "lcd_preview": "0.00",
+          "explain": "f CLEAR FIN resets all five financial registers (n, i, PV, PMT, FV) to 0 without erasing general storage registers R0–R19 or the stack (p. 33)."
+        },
+        {
+          "type": "note",
+          "label": "Full Reset Alternative: f CLEAR REG",
+          "lcd_preview": "f CLx → CLEAR REG",
+          "explain": "To clear the stack, all storage registers R0–R19 (including cash flows and statistics), AND all five financial registers at once, press f REG (on CLx; p. 24)."
+        }
+      ],
+      "result_state": {
+        "n, i, PV, PMT, FV": "0.00",
+        "R0–R19": "Preserved"
+      },
+      "hidden_registers_used": [
+        "n",
+        "i",
+        "PV",
+        "PMT",
+        "FV"
+      ],
+      "notes": "Because Continuous Memory retains financial registers across power-off, starting every TVM calculation with f FIN prevents hidden leftover FV or PMT values (pp. 33, 70)."
+    },
+    {
+      "task_id": "finance.tvm_payment",
+      "prerequisites": [
+        "HP-12C Cash-Flow Sign Convention: cash received (inflow, e.g. loan principal) is POSITIVE (+); cash paid out (outflow, e.g. monthly payments) is NEGATIVE (− via CHS) (User's Guide, pp. 36, 46–47)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "F",
+          "explain": "Press gold prefix key (f)."
+        },
+        {
+          "type": "key",
+          "key_id": "XY",
+          "shift": "f",
+          "function": "FIN",
+          "lcd_preview": "0.00",
+          "explain": "Clear financial registers so FV defaults cleanly to 0 for a fully amortizing loan (p. 33)."
+        },
+        {
+          "type": "key",
+          "key_id": "G",
+          "explain": "Press blue prefix key (g) to confirm ordinary-annuity End mode."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_8",
+          "shift": "g",
+          "function": "END",
+          "lcd_preview": "0.00",
+          "explain": "Sets payment mode to END (payments at end of each period; clears BEGIN annunciator; p. 37)."
+        },
+        {
+          "type": "input",
+          "label": "Key in loan term in years (e.g. 30)",
+          "explain": "Enter the number of years for a monthly loan (or total periods directly into n; p. 39)."
+        },
+        {
+          "type": "key",
+          "key_id": "G",
+          "explain": "Press blue prefix key (g)."
+        },
+        {
+          "type": "key",
+          "key_id": "N",
+          "shift": "g",
+          "function": "12×",
+          "lcd_preview": "360.00",
+          "explain": "Multiplies years by 12 and stores total monthly payments in n (e.g. 30 × 12 = 360; p. 39)."
+        },
+        {
+          "type": "input",
+          "label": "Key in annual interest rate % (e.g. 6.5)",
+          "explain": "Enter nominal annual interest rate as a percentage (e.g. 6.5 for 6.5%; p. 39)."
+        },
+        {
+          "type": "key",
+          "key_id": "G",
+          "explain": "Press blue prefix key (g)."
+        },
+        {
+          "type": "key",
+          "key_id": "I",
+          "shift": "g",
+          "function": "12÷",
+          "lcd_preview": "0.54",
+          "explain": "Divides annual rate by 12 and stores the periodic monthly rate in i (p. 39)."
+        },
+        {
+          "type": "input",
+          "label": "Key in loan principal (e.g. 300000)",
+          "explain": "Enter loan amount as POSITIVE (+ inflow to borrower; p. 36)."
+        },
+        {
+          "type": "key",
+          "key_id": "PV",
+          "lcd_preview": "300,000.00",
+          "explain": "Stores loan principal in PV (FV remains 0 from f FIN; if there is a balloon payment, enter it negative via CHS then FV; p. 46)."
+        },
+        {
+          "type": "key",
+          "key_id": "PMT",
+          "lcd_preview": "-1,896.20",
+          "explain": "Solves for periodic payment PMT—displayed NEGATIVE (−) per cash-flow sign convention because payments are cash paid out (pp. 36, 46–47)."
+        }
+      ],
+      "result_state": {
+        "X & PMT": "Periodic payment (negative = outflow from borrower)",
+        "n, i, PV, FV": "Retained for immediate f AMORT schedule (pp. 54–55)"
+      },
+      "hidden_registers_used": [
+        "n",
+        "i",
+        "PV",
+        "PMT",
+        "FV"
+      ],
+      "notes": "Always verify the sign convention: if PV is positive (loan received), PMT returns negative (cash paid out). For non-monthly compounding (e.g. quarterly), divide annual rate by 4 into i and multiply years by 4 into n."
+    },
+    {
+      "task_id": "finance.tvm_pv_fv",
+      "prerequisites": [
+        "Cash-flow sign convention: deposits/investments paid out are NEGATIVE (CHS); future lump sum received back is POSITIVE (User's Guide, pp. 36, 44–49)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "F",
+          "explain": "Press gold prefix key (f)."
+        },
+        {
+          "type": "key",
+          "key_id": "XY",
+          "shift": "f",
+          "function": "FIN",
+          "lcd_preview": "0.00",
+          "explain": "Clear financial registers so unused PMT or PV starts at 0 (p. 33)."
+        },
+        {
+          "type": "input",
+          "label": "Key in compounding periods (e.g. 10) and press n (or years g 12×)",
+          "explain": "Store total compounding periods in n (p. 39)."
+        },
+        {
+          "type": "key",
+          "key_id": "N",
+          "lcd_preview": "10.00",
+          "explain": "Stores n."
+        },
+        {
+          "type": "input",
+          "label": "Key in periodic rate % (e.g. 7) and press i (or annual g 12÷)",
+          "explain": "Store periodic interest rate in i (p. 39)."
+        },
+        {
+          "type": "key",
+          "key_id": "I",
+          "lcd_preview": "7.00",
+          "explain": "Stores i."
+        },
+        {
+          "type": "input",
+          "label": "Key in initial deposit (e.g. 5000)",
+          "explain": "Enter initial lump sum invested."
+        },
+        {
+          "type": "key",
+          "key_id": "CHS",
+          "lcd_preview": "-5,000.00",
+          "explain": "Negate with CHS to mark the initial deposit as a cash outflow (−; p. 36)."
+        },
+        {
+          "type": "key",
+          "key_id": "PV",
+          "lcd_preview": "-5,000.00",
+          "explain": "Stores initial investment in PV (if also making regular deposits, key deposit → CHS → PMT; p. 48)."
+        },
+        {
+          "type": "key",
+          "key_id": "FV",
+          "lcd_preview": "9,835.76",
+          "explain": "Computes Future Value FV (positive = inflow returned at maturity). To solve for Present Value instead, store FV (and optional PMT) and press PV (pp. 44–49)."
+        }
+      ],
+      "result_state": {
+        "X & FV": "Future Value (positive inflow when PV/PMT are negative outflows)",
+        "Reverse": "Store n, i, PMT, FV and press PV to discount back to Present Value (pp. 44–45)"
+      },
+      "hidden_registers_used": [
+        "n",
+        "i",
+        "PV",
+        "PMT",
+        "FV"
+      ],
+      "notes": "For fractional n (odd-period compounding), press STO EEX to toggle the C (compound odd-period) indicator; with C off, odd periods accrue simple interest (pp. 50–51)."
+    },
+    {
+      "task_id": "finance.tvm_beg_end",
+      "prerequisites": [
+        "Set payment timing BEFORE solving TVM problems involving periodic PMT (leases/rent = BEGIN; mortgages/loans = END; User's Guide, pp. 37–38)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "G",
+          "explain": "Press blue prefix key (g)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_7",
+          "shift": "g",
+          "function": "BEG",
+          "lcd_preview": "0.00  BEGIN",
+          "explain": "Activates Beginning-of-Period mode (Annuity Due / payments in advance, such as leases or savings deposited on day 1). The BEGIN status indicator lights up (p. 37)."
+        },
+        {
+          "type": "key",
+          "key_id": "G",
+          "explain": "Press blue prefix key (g) to return to End-of-Period mode."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_8",
+          "shift": "g",
+          "function": "END",
+          "lcd_preview": "0.00",
+          "explain": "Activates End-of-Period mode (Ordinary Annuity / payments in arrears, standard for mortgages and car loans). The BEGIN indicator turns off (p. 37)."
+        }
+      ],
+      "result_state": {
+        "BEGIN lit": "Payments occur at beginning of each period (Annuity Due)",
+        "BEGIN off": "Payments occur at end of each period (Ordinary Annuity)"
+      },
+      "hidden_registers_used": [],
+      "notes": "Payment mode is retained in Continuous Memory across power-off until changed (or reset to END on memory reset; p. 37)."
+    },
+    {
+      "task_id": "finance.amortization",
+      "prerequisites": [
+        "Store periodic rate i, loan principal PV (+), and periodic payment PMT (− via CHS), with g END (or g BEG) set; f AMORT updates PV and n! (User's Guide, pp. 54–56)"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Key in number of payments to amortize (e.g. 12 for Year 1)",
+          "explain": "Enter how many consecutive payments to amortize next (p. 54)."
+        },
+        {
+          "type": "key",
+          "key_id": "F",
+          "explain": "Press gold prefix key (f)."
+        },
+        {
+          "type": "key",
+          "key_id": "N",
+          "shift": "f",
+          "function": "AMORT",
+          "lcd_preview": "-6,608.89",
+          "explain": "Amortizes those payments and displays the portion paid toward INTEREST in X (negative = cash outflow; rounded to current display decimals; pp. 54–55)."
+        },
+        {
+          "type": "key",
+          "key_id": "XY",
+          "lcd_preview": "-271.31",
+          "explain": "Swaps X and Y to display the portion of those payments applied toward PRINCIPAL reduction (p. 55)."
+        },
+        {
+          "type": "key",
+          "key_id": "RCL",
+          "explain": "Press RCL to inspect the updated loan balance."
+        },
+        {
+          "type": "key",
+          "key_id": "PV",
+          "lcd_preview": "49,728.69",
+          "explain": "Recalls the remaining loan balance after those payments (f AMORT automatically updates PV to remaining balance and increments n by the amortized count; pp. 54–55)."
+        },
+        {
+          "type": "key",
+          "key_id": "RCL",
+          "explain": "Press RCL then n to verify total payments amortized so far."
+        },
+        {
+          "type": "key",
+          "key_id": "N",
+          "lcd_preview": "12.00",
+          "explain": "Displays cumulative payments amortized. Enter 12 f AMORT again immediately to step through Year 2, Year 3, etc. (p. 55)."
+        }
+      ],
+      "result_state": {
+        "X": "Interest paid over batch (before x≷y)",
+        "Y": "Principal paid over batch (view via x≷y)",
+        "PV": "Updated remaining balance",
+        "n": "Cumulative payments amortized"
+      },
+      "hidden_registers_used": [
+        "n",
+        "i",
+        "PV",
+        "PMT"
+      ],
+      "notes": "f AMORT rounds each period's interest to the current display decimal setting (usually f 2 for cents) so the schedule matches bank statements (p. 54)."
+    },
+    {
+      "task_id": "finance.cashflow_npv_irr",
+      "prerequisites": [
+        "Press f REG first to clear old cash flows; sign convention: outflows negative via CHS, inflows positive; up to 20 cash flows (CFo in R0, CFj in R1–R19; User's Guide, pp. 57–65)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "F",
+          "explain": "Press gold prefix key (f)."
+        },
+        {
+          "type": "key",
+          "key_id": "CLX",
+          "shift": "f",
+          "function": "REG",
+          "lcd_preview": "0.00",
+          "explain": "Clears storage registers R0–R19 and financial registers before entering a cash-flow series (p. 58)."
+        },
+        {
+          "type": "input",
+          "label": "Key in initial investment (e.g. 80000), then press CHS",
+          "explain": "Enter initial cash outlay at time 0 and negate with CHS (cash outflow; p. 59)."
+        },
+        {
+          "type": "key",
+          "key_id": "G",
+          "explain": "Press blue prefix key (g)."
+        },
+        {
+          "type": "key",
+          "key_id": "PV",
+          "shift": "g",
+          "function": "CFo",
+          "lcd_preview": "-80,000.00",
+          "explain": "Stores initial cash flow CFo in R0 and initializes n = 0 (pp. 58–61)."
+        },
+        {
+          "type": "input",
+          "label": "Key in each subsequent cash flow CFj (e.g. 15000; use CHS if outflow)",
+          "explain": "Enter cash flow for period j (enter 0 for a zero-cash-flow period; p. 59)."
+        },
+        {
+          "type": "key",
+          "key_id": "G",
+          "explain": "Press blue prefix key (g)."
+        },
+        {
+          "type": "key",
+          "key_id": "PMT",
+          "shift": "g",
+          "function": "CFj",
+          "lcd_preview": "15,000.00",
+          "explain": "Stores CFj into the next register Rj and increments n by 1 (repeat for every distinct cash flow; pp. 58–61)."
+        },
+        {
+          "type": "key",
+          "key_id": "G",
+          "explain": "Optional: if the cash flow just entered repeats consecutively k times (1–99), key in k then press g Nj."
+        },
+        {
+          "type": "key",
+          "key_id": "FV",
+          "shift": "g",
+          "function": "Nj",
+          "lcd_preview": "3.00",
+          "explain": "Sets consecutive repeat count Nj for the most recent CFj (defaults to 1 if omitted; p. 61)."
+        },
+        {
+          "type": "input",
+          "label": "Key in periodic discount rate % (e.g. 13.5) and press i",
+          "explain": "Enter the required periodic rate of return into i (p. 60)."
+        },
+        {
+          "type": "key",
+          "key_id": "I",
+          "lcd_preview": "13.50",
+          "explain": "Stores discount rate i."
+        },
+        {
+          "type": "key",
+          "key_id": "F",
+          "explain": "Press gold prefix key (f)."
+        },
+        {
+          "type": "key",
+          "key_id": "PV",
+          "shift": "f",
+          "function": "NPV",
+          "lcd_preview": "550.28",
+          "explain": "Computes Net Present Value (also stored in PV; positive NPV means return exceeds i; pp. 58–60)."
+        },
+        {
+          "type": "key",
+          "key_id": "F",
+          "explain": "Press gold prefix key (f) to solve for IRR using the same stored cash flows."
+        },
+        {
+          "type": "key",
+          "key_id": "FV",
+          "shift": "f",
+          "function": "IRR",
+          "lcd_preview": "13.72",
+          "explain": "Computes periodic Internal Rate of Return (%) and stores it in i (displays 'running' while iterating; pp. 63–64)."
+        }
+      ],
+      "result_state": {
+        "NPV": "Net Present Value in X and PV",
+        "IRR": "Periodic Internal Rate of Return (%) in X and i"
+      },
+      "hidden_registers_used": [
+        "n",
+        "i",
+        "PV",
+        "R0",
+        "R1–R19"
+      ],
+      "notes": "Cash flows overwrite R0–R19 (including the R1–R6 statistics block). If IRR flashes Error 3 (multiple sign changes), key an initial guess, press STO g IRR to guide convergence (pp. 63, 182)."
+    },
+    {
+      "task_id": "finance.depreciation",
+      "prerequisites": [
+        "Press f FIN before setting Cost (PV), Salvage (FV), Life (n), and Declining-Balance factor % (i, DB only) (User's Guide, pp. 68–69)"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Key in original asset cost (e.g. 10000) and press PV",
+          "explain": "Enter acquisition cost of the asset into PV (p. 68)."
+        },
+        {
+          "type": "key",
+          "key_id": "PV",
+          "lcd_preview": "10,000.00",
+          "explain": "Stores original cost in PV."
+        },
+        {
+          "type": "input",
+          "label": "Key in salvage value (e.g. 500; or 0 if none) and press FV",
+          "explain": "Enter estimated salvage value into FV (p. 68)."
+        },
+        {
+          "type": "key",
+          "key_id": "FV",
+          "lcd_preview": "500.00",
+          "explain": "Stores salvage value in FV."
+        },
+        {
+          "type": "input",
+          "label": "Key in useful life in years (e.g. 5) and press n",
+          "explain": "Enter asset useful life in years into n (p. 68)."
+        },
+        {
+          "type": "key",
+          "key_id": "N",
+          "lcd_preview": "5.00",
+          "explain": "Stores useful life in n."
+        },
+        {
+          "type": "input",
+          "label": "For Declining-Balance only: key in DB factor % (e.g. 200 for DDB) and press i",
+          "explain": "Skip for SL or SOYD; for Declining Balance enter factor % (e.g. 200 for double-declining, 150 for 150% DB) into i (pp. 68–69)."
+        },
+        {
+          "type": "key",
+          "key_id": "I",
+          "lcd_preview": "200.00",
+          "explain": "Stores DB factor in i."
+        },
+        {
+          "type": "input",
+          "label": "Key in depreciation year number (e.g. 1, 2, 3…)",
+          "explain": "Enter the target year index (1 through n) into X (p. 69)."
+        },
+        {
+          "type": "key",
+          "key_id": "F",
+          "explain": "Press gold prefix key (f)."
+        },
+        {
+          "type": "key",
+          "key_id": "PCT",
+          "shift": "f",
+          "function": "DB",
+          "lcd_preview": "4,000.00",
+          "explain": "Press f SL (on %T) for Straight-Line, f SOYD (on Δ%) for Sum-of-the-Years-Digits, or f DB (on %) for Declining-Balance. Displays that year's depreciation in X (pp. 68–69)."
+        },
+        {
+          "type": "key",
+          "key_id": "XY",
+          "lcd_preview": "5,500.00",
+          "explain": "Swaps X and Y to show Remaining Depreciable Value (book value minus salvage value; p. 69)."
+        }
+      ],
+      "result_state": {
+        "X": "Year-k depreciation expense",
+        "Y": "Remaining depreciable value (Book Value − Salvage; view via x≷y)"
+      },
+      "hidden_registers_used": [
+        "PV",
+        "FV",
+        "n",
+        "i"
+      ],
+      "notes": "All three methods leave PV, FV, n, and i intact so you can step through years 1, 2, 3… or compare SL, SOYD, and DB on the same asset (pp. 68–69)."
+    },
+    {
+      "task_id": "finance.bond_price_yield",
+      "prerequisites": [
+        "Set date format via g M.DY (MM.DDYYYY) or g D.MY (DD.MMYYYY); built-in bond functions use Actual/Actual semiannual coupon convention (User's Guide, pp. 66–68)"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Key in desired annual yield % (e.g. 8.15) and press i",
+          "explain": "For Bond Price: enter desired yield to maturity into i (for Bond Yield instead, enter quoted clean price per 100 into PV; pp. 67–68)."
+        },
+        {
+          "type": "key",
+          "key_id": "I",
+          "lcd_preview": "8.15",
+          "explain": "Stores desired annual YTM in i."
+        },
+        {
+          "type": "input",
+          "label": "Key in annual coupon rate % (e.g. 6.75) and press PMT",
+          "explain": "Enter annual coupon percentage into PMT (p. 67)."
+        },
+        {
+          "type": "key",
+          "key_id": "PMT",
+          "lcd_preview": "6.75",
+          "explain": "Stores annual coupon rate in PMT."
+        },
+        {
+          "type": "input",
+          "label": "Key in settlement (purchase) date (e.g. 4.282004 in M.DY)",
+          "explain": "Enter settlement date in active M.DY or D.MY format (pp. 29–30, 67)."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "lcd_preview": "4.28",
+          "explain": "Pushes settlement date into Y."
+        },
+        {
+          "type": "input",
+          "label": "Key in maturity (redemption) date (e.g. 6.042018)",
+          "explain": "Enter maturity date into X (p. 67)."
+        },
+        {
+          "type": "key",
+          "key_id": "F",
+          "explain": "Press gold prefix key (f)."
+        },
+        {
+          "type": "key",
+          "key_id": "YX",
+          "shift": "f",
+          "function": "PRICE",
+          "lcd_preview": "88.38",
+          "explain": "Computes clean bond price (% of par) in X and stores it in PV; accrued interest is placed in Y (press x≷y to view accrued interest, or press + for full/dirty price; p. 67)."
+        },
+        {
+          "type": "note",
+          "label": "Solving for Yield to Maturity (f YTM)",
+          "lcd_preview": "price PV → coupon PMT → settle ENTER mat → f YTM",
+          "explain": "To find Yield to Maturity from a quoted clean price: store price in PV, coupon rate in PMT, push settlement ENTER maturity, and press f YTM (on 1/x; result stored in X and i; pp. 67–68)."
+        }
+      ],
+      "result_state": {
+        "f PRICE": "Clean price (% of par) in X & PV; accrued interest in Y (+ gives dirty price)",
+        "f YTM": "Annual yield to maturity (%) in X & i"
+      },
+      "hidden_registers_used": [
+        "i",
+        "PV",
+        "PMT"
+      ],
+      "notes": "Built-in f PRICE and f YTM assume semiannual coupons on an Actual/Actual day basis (U.S. Treasury bonds); see Section 16 for 30/360 corporate/municipal bond programs (p. 67)."
+    },
+    {
+      "task_id": "finance.date_math",
+      "prerequisites": [
+        "Valid range: Oct 15, 1582 through Nov 25, 4046; choose date entry order with g M.DY or g D.MY (User's Guide, pp. 29–31)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "G",
+          "explain": "Press blue prefix key (g)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_5",
+          "shift": "g",
+          "function": "M.DY",
+          "lcd_preview": "0.00",
+          "explain": "Sets Month.DayYear format (MM.DDYYYY; clears D.MY annunciator). Press g D.MY (on 4) for Day.MonthYear (DD.MMYYYY; lights D.MY; pp. 29–30)."
+        },
+        {
+          "type": "input",
+          "label": "Key in start date (e.g. 5.142004 for May 14, 2004)",
+          "explain": "Always enter 2 digits for the middle field and 4 digits for the year (pp. 29–30)."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "lcd_preview": "5.14",
+          "explain": "Pushes the start date into Y."
+        },
+        {
+          "type": "input",
+          "label": "Key in end date (e.g. 9.112004) for ΔDYS, OR day offset (e.g. 120) for DATE",
+          "explain": "Enter second date for day count, or signed integer days (use CHS for past dates) for target date (pp. 30–31)."
+        },
+        {
+          "type": "key",
+          "key_id": "G",
+          "explain": "Press blue prefix key (g)."
+        },
+        {
+          "type": "key",
+          "key_id": "EEX",
+          "shift": "g",
+          "function": "ΔDYS",
+          "lcd_preview": "120.00",
+          "explain": "Computes ACTUAL calendar days between the two dates in X (including leap days). Press x≷y to view the 30/360-basis day count held in Y (p. 31)."
+        },
+        {
+          "type": "note",
+          "label": "Future or Past Date & Day of Week (g DATE)",
+          "lcd_preview": "start ENTER 120 [CHS] g DATE\n→ 9,11,2004 6 (Sat)",
+          "explain": "Key start date ENTER, key number of days (press CHS for past date), then press g DATE (on CHS). The trailing digit 1–7 gives the weekday (1 = Monday … 7 = Sunday; pp. 30–31)."
+        }
+      ],
+      "result_state": {
+        "g ΔDYS": "Actual days in X; 30/360 days in Y (view via x≷y)",
+        "g DATE": "Target date with trailing weekday digit (1=Mon … 7=Sun)"
+      },
+      "hidden_registers_used": [],
+      "notes": "After g ΔDYS, press f INT (with principal in PV and annual rate in i) to compute simple interest simultaneously on 360-day and 365-day bases (pp. 31, 33)."
+    },
+    {
+      "task_id": "finance.percent_change",
+      "prerequisites": [
+        "HP-12C percentage keys preserve the base value in the Y register so net amounts (+ or −) require no re-entry (User's Guide, pp. 26–29)"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Key in base amount (e.g. 300)",
+          "explain": "Enter the base number (or total for %T, or old value for Δ%; pp. 26–29)."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "lcd_preview": "300.00",
+          "explain": "Pushes base number into Y."
+        },
+        {
+          "type": "input",
+          "label": "Key in percentage (e.g. 14) or new/part value",
+          "explain": "Enter percentage directly as 14 (no need to convert to 0.14; p. 26)."
+        },
+        {
+          "type": "key",
+          "key_id": "PCT",
+          "lcd_preview": "42.00",
+          "explain": "Computes base × pct% (e.g. 14% of 300 = 42.00) while keeping base (300) intact in Y. Press + for markup/tax or − for discount net amount (pp. 26–27)."
+        },
+        {
+          "type": "key",
+          "key_id": "DELTA_PCT",
+          "lcd_preview": "Δ% = (new−old)/old × 100",
+          "explain": "For Percent Change: key old ENTER new, then press Δ% (wholesale ENTER retail Δ% = markup; retail ENTER wholesale Δ% = negative margin; pp. 27–28)."
+        },
+        {
+          "type": "key",
+          "key_id": "PCT_T",
+          "lcd_preview": "%T = (part / total) × 100",
+          "explain": "For Percent of Total: key total ENTER part (or sum items first, then key part), and press %T; total stays in Y so press CLx + next part + %T for multiple shares (pp. 28–29)."
+        }
+      ],
+      "result_state": {
+        "%": "Amount in X; base preserved in Y (follow with + or − for net)",
+        "Δ%": "Percent difference (X − Y) / Y × 100; base preserved in Y",
+        "%T": "Percent of total (X / Y) × 100; total preserved in Y"
+      },
+      "hidden_registers_used": [],
+      "notes": "Because %T keeps the total in Y, you can compute a full budget breakdown by repeating CLx <next_part> %T without re-entering the total (pp. 28–29)."
+    }
+  ]
+}

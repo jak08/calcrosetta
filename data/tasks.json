@@ -465,6 +465,156 @@
         "flags",
         "loop"
       ]
+    },
+    {
+      "id": "finance.tvm_clear",
+      "category": "finance",
+      "title": "Clear Financial Registers",
+      "summary": "Reset the five TVM financial registers (n, i, PV, PMT, FV) to zero before starting a new time-value-of-money problem.",
+      "formula": "n = i = PV = PMT = FV = 0",
+      "tags": [
+        "tvm",
+        "clear",
+        "setup",
+        "finance",
+        "fin"
+      ]
+    },
+    {
+      "id": "finance.tvm_payment",
+      "category": "finance",
+      "title": "Loan Payment / Mortgage PMT",
+      "summary": "Solve for the periodic loan or mortgage payment given term n, periodic interest rate i, loan principal PV, and ending balance FV.",
+      "formula": "PMT = PV · i / [1 − (1 + i)^(−n)]",
+      "tags": [
+        "tvm",
+        "loan",
+        "mortgage",
+        "pmt",
+        "payment",
+        "finance"
+      ]
+    },
+    {
+      "id": "finance.tvm_pv_fv",
+      "category": "finance",
+      "title": "Present Value / Future Value & Compounding",
+      "summary": "Compute Present Value (PV) or Future Value (FV) for lump sums or savings annuities with periodic compounding.",
+      "formula": "FV = −PV(1+i)ⁿ − PMT[(1+i)ⁿ−1]/i",
+      "tags": [
+        "tvm",
+        "pv",
+        "fv",
+        "compound interest",
+        "savings",
+        "finance"
+      ]
+    },
+    {
+      "id": "finance.tvm_beg_end",
+      "category": "finance",
+      "title": "Annuity Mode: Beginning vs. End of Period",
+      "summary": "Switch payment timing between Annuity Due (BEGIN, payments in advance) and Ordinary Annuity (END, payments in arrears).",
+      "formula": "BEG (in advance)  ↔  END (in arrears)",
+      "tags": [
+        "tvm",
+        "begin",
+        "end",
+        "annuity",
+        "lease",
+        "mode"
+      ]
+    },
+    {
+      "id": "finance.amortization",
+      "category": "finance",
+      "title": "Loan Amortization Schedule (Interest, Principal & Balance)",
+      "summary": "Amortize k consecutive payments to inspect interest paid, principal reduction, and remaining loan balance.",
+      "formula": "Int, Prin, Bal_k  (updates PV & n)",
+      "tags": [
+        "amortization",
+        "loan",
+        "mortgage",
+        "interest",
+        "principal",
+        "balance"
+      ]
+    },
+    {
+      "id": "finance.cashflow_npv_irr",
+      "category": "finance",
+      "title": "Uneven Cash Flows — NPV & IRR",
+      "summary": "Enter an initial investment CF0 and uneven cash flows CFj (with repeat counts Nj) to compute Net Present Value and Internal Rate of Return.",
+      "formula": "NPV = CF₀ + Σ CFⱼ/(1+i)ʲ;  NPV(IRR) = 0",
+      "tags": [
+        "npv",
+        "irr",
+        "cash flow",
+        "dcf",
+        "cf0",
+        "cfj",
+        "nj"
+      ]
+    },
+    {
+      "id": "finance.depreciation",
+      "category": "finance",
+      "title": "Depreciation — SL, SOYD & DB",
+      "summary": "Compute annual depreciation expense and remaining depreciable book value using Straight-Line, Sum-of-the-Years-Digits, or Declining-Balance methods.",
+      "formula": "SL, SOYD, DB  (Cost=PV, Salv=FV, Life=n)",
+      "tags": [
+        "depreciation",
+        "sl",
+        "soyd",
+        "db",
+        "accounting",
+        "book value"
+      ]
+    },
+    {
+      "id": "finance.bond_price_yield",
+      "category": "finance",
+      "title": "Bond Price & Yield to Maturity",
+      "summary": "Calculate semiannual bond price (plus accrued interest) from desired yield, or Yield to Maturity (YTM) from quoted price and dates.",
+      "formula": "PRICE (clean + accrued)  ↔  YTM (%)",
+      "tags": [
+        "bond",
+        "price",
+        "ytm",
+        "yield",
+        "coupon",
+        "fixed income"
+      ]
+    },
+    {
+      "id": "finance.date_math",
+      "category": "finance",
+      "title": "Calendar Arithmetic — Days Between Dates & Future Date",
+      "summary": "Compute actual and 30/360-basis days between two calendar dates, or find a future/past date and weekday offset by k days.",
+      "formula": "ΔDYS (actual / 30-360);  DATE + k days",
+      "tags": [
+        "date",
+        "calendar",
+        "days",
+        "30/360",
+        "dmy",
+        "mdy"
+      ]
+    },
+    {
+      "id": "finance.percent_change",
+      "category": "finance",
+      "title": "Percentage, % Change & % of Total",
+      "summary": "Calculate a percentage amount (and net markup/discount), percent difference between two values, or each component's share of a total.",
+      "formula": "base·p%;  Δ% = (b−a)/a×100;  %T = part/total×100",
+      "tags": [
+        "percent",
+        "markup",
+        "margin",
+        "discount",
+        "delta percent",
+        "share"
+      ]
     }
   ]
 }

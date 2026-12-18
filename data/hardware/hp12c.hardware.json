@@ -1,0 +1,460 @@
+{
+  "id": "hp12c",
+  "name": "HP-12C",
+  "brand": "Hewlett-Packard",
+  "year": 1981,
+  "paradigm": "RPN",
+  "summary": "Iconic landscape Voyager financial RPN calculator with gold (f) and blue (g) shift layers, dedicated TVM registers (n, i, PV, PMT, FV), discounted cash flow (NPV/IRR), bonds, depreciation, calendar math, R1–R6 statistics with built-in weighted mean, and keystroke programming.",
+  "dimensions": {
+    "orientation": "landscape",
+    "width_mm": 128,
+    "height_mm": 80,
+    "max_width_px": 640
+  },
+  "theme": {
+    "body_bg": "#1d1b18",
+    "bezel_bg": "#2c2821",
+    "key_bg": "#141416",
+    "key_text": "#f5f3ee",
+    "accent": "#d4af37"
+  },
+  "display": {
+    "type": "7-segment",
+    "lines": 1,
+    "has_soft_menus": false,
+    "soft_menu_slots": 0,
+    "default_text": "0.00"
+  },
+  "shift_layers": {
+    "f": {
+      "label": "f",
+      "color": "#eab308",
+      "position": "above"
+    },
+    "g": {
+      "label": "g",
+      "color": "#38bdf8",
+      "position": "below"
+    }
+  },
+  "grid": {
+    "columns": 10,
+    "row_height_px": 56
+  },
+  "register_map": [
+    {
+      "register": "n",
+      "meaning": "Number of compounding periods / cash-flow count",
+      "recall_hint": "RCL n"
+    },
+    {
+      "register": "i",
+      "meaning": "Periodic interest rate (%)",
+      "recall_hint": "RCL i"
+    },
+    {
+      "register": "PV",
+      "meaning": "Present value / loan principal / bond price / asset cost",
+      "recall_hint": "RCL PV"
+    },
+    {
+      "register": "PMT",
+      "meaning": "Periodic payment / annual coupon rate",
+      "recall_hint": "RCL PMT"
+    },
+    {
+      "register": "FV",
+      "meaning": "Future value / balloon / salvage value",
+      "recall_hint": "RCL FV"
+    },
+    {
+      "register": "R0",
+      "meaning": "Initial cash flow CFo (also general storage R0)",
+      "recall_hint": "RCL 0"
+    },
+    {
+      "register": "R1–R19",
+      "meaning": "Subsequent cash flows CFj (j = 1..19, Nj paired internally)",
+      "recall_hint": "RCL 1 .. RCL .9"
+    },
+    {
+      "register": "R1",
+      "meaning": "Σ: n (item count)",
+      "recall_hint": "RCL 1"
+    },
+    {
+      "register": "R2",
+      "meaning": "Σ: Σx",
+      "recall_hint": "RCL 2"
+    },
+    {
+      "register": "R3",
+      "meaning": "Σ: Σx²",
+      "recall_hint": "RCL 3"
+    },
+    {
+      "register": "R4",
+      "meaning": "Σ: Σy",
+      "recall_hint": "RCL 4"
+    },
+    {
+      "register": "R5",
+      "meaning": "Σ: Σy²",
+      "recall_hint": "RCL 5"
+    },
+    {
+      "register": "R6",
+      "meaning": "Σ: Σxy (dot product)",
+      "recall_hint": "RCL 6"
+    }
+  ],
+  "keys": [
+    {
+      "id": "N",
+      "label": "n",
+      "row": 1,
+      "col": 1,
+      "shifts": {
+        "f": "AMORT",
+        "g": "12×"
+      }
+    },
+    {
+      "id": "I",
+      "label": "i",
+      "row": 1,
+      "col": 2,
+      "shifts": {
+        "f": "INT",
+        "g": "12÷"
+      }
+    },
+    {
+      "id": "PV",
+      "label": "PV",
+      "row": 1,
+      "col": 3,
+      "shifts": {
+        "f": "NPV",
+        "g": "CFo"
+      }
+    },
+    {
+      "id": "PMT",
+      "label": "PMT",
+      "row": 1,
+      "col": 4,
+      "shifts": {
+        "f": "RND",
+        "g": "CFj"
+      }
+    },
+    {
+      "id": "FV",
+      "label": "FV",
+      "row": 1,
+      "col": 5,
+      "shifts": {
+        "f": "IRR",
+        "g": "Nj"
+      }
+    },
+    {
+      "id": "CHS",
+      "label": "CHS",
+      "row": 1,
+      "col": 6,
+      "shifts": {
+        "g": "DATE"
+      }
+    },
+    {
+      "id": "NUM_7",
+      "label": "7",
+      "row": 1,
+      "col": 7,
+      "shifts": {
+        "g": "BEG"
+      }
+    },
+    {
+      "id": "NUM_8",
+      "label": "8",
+      "row": 1,
+      "col": 8,
+      "shifts": {
+        "g": "END"
+      }
+    },
+    {
+      "id": "NUM_9",
+      "label": "9",
+      "row": 1,
+      "col": 9,
+      "shifts": {
+        "g": "MEM"
+      }
+    },
+    {
+      "id": "DIV",
+      "label": "÷",
+      "row": 1,
+      "col": 10
+    },
+    {
+      "id": "YX",
+      "label": "yˣ",
+      "row": 2,
+      "col": 1,
+      "shifts": {
+        "f": "PRICE",
+        "g": "√x"
+      }
+    },
+    {
+      "id": "RECIP",
+      "label": "1/x",
+      "row": 2,
+      "col": 2,
+      "shifts": {
+        "f": "YTM",
+        "g": "eˣ"
+      }
+    },
+    {
+      "id": "PCT_T",
+      "label": "%T",
+      "row": 2,
+      "col": 3,
+      "shifts": {
+        "f": "SL",
+        "g": "LN"
+      }
+    },
+    {
+      "id": "DELTA_PCT",
+      "label": "Δ%",
+      "row": 2,
+      "col": 4,
+      "shifts": {
+        "f": "SOYD",
+        "g": "FRAC"
+      }
+    },
+    {
+      "id": "PCT",
+      "label": "%",
+      "row": 2,
+      "col": 5,
+      "shifts": {
+        "f": "DB",
+        "g": "INTG"
+      }
+    },
+    {
+      "id": "EEX",
+      "label": "EEX",
+      "row": 2,
+      "col": 6,
+      "shifts": {
+        "g": "ΔDYS"
+      }
+    },
+    {
+      "id": "NUM_4",
+      "label": "4",
+      "row": 2,
+      "col": 7,
+      "shifts": {
+        "g": "D.MY"
+      }
+    },
+    {
+      "id": "NUM_5",
+      "label": "5",
+      "row": 2,
+      "col": 8,
+      "shifts": {
+        "g": "M.DY"
+      }
+    },
+    {
+      "id": "NUM_6",
+      "label": "6",
+      "row": 2,
+      "col": 9,
+      "shifts": {
+        "g": "x̄w"
+      }
+    },
+    {
+      "id": "MUL",
+      "label": "×",
+      "row": 2,
+      "col": 10
+    },
+    {
+      "id": "RS",
+      "label": "R/S",
+      "row": 3,
+      "col": 1,
+      "shifts": {
+        "f": "P/R",
+        "g": "PSE"
+      }
+    },
+    {
+      "id": "SST",
+      "label": "SST",
+      "row": 3,
+      "col": 2,
+      "shifts": {
+        "f": "CLEAR Σ",
+        "g": "BST"
+      }
+    },
+    {
+      "id": "RDOWN",
+      "label": "R↓",
+      "row": 3,
+      "col": 3,
+      "shifts": {
+        "f": "PRGM",
+        "g": "GTO"
+      }
+    },
+    {
+      "id": "XY",
+      "label": "x≷y",
+      "row": 3,
+      "col": 4,
+      "shifts": {
+        "f": "FIN",
+        "g": "x≤y"
+      }
+    },
+    {
+      "id": "CLX",
+      "label": "CLx",
+      "row": 3,
+      "col": 5,
+      "shifts": {
+        "f": "REG",
+        "g": "x=0"
+      }
+    },
+    {
+      "id": "ENTER",
+      "label": "ENTER",
+      "row": 3,
+      "col": 6,
+      "row_span": 2,
+      "style": "enter",
+      "shifts": {
+        "f": "PREFIX",
+        "g": "LSTx"
+      }
+    },
+    {
+      "id": "NUM_1",
+      "label": "1",
+      "row": 3,
+      "col": 7,
+      "shifts": {
+        "g": "x̂,r"
+      }
+    },
+    {
+      "id": "NUM_2",
+      "label": "2",
+      "row": 3,
+      "col": 8,
+      "shifts": {
+        "g": "ŷ,r"
+      }
+    },
+    {
+      "id": "NUM_3",
+      "label": "3",
+      "row": 3,
+      "col": 9,
+      "shifts": {
+        "g": "n!"
+      }
+    },
+    {
+      "id": "SUB",
+      "label": "−",
+      "row": 3,
+      "col": 10
+    },
+    {
+      "id": "ON",
+      "label": "ON",
+      "row": 4,
+      "col": 1,
+      "style": "dark"
+    },
+    {
+      "id": "F",
+      "label": "f",
+      "row": 4,
+      "col": 2,
+      "is_shift": "f",
+      "style": "shift-f"
+    },
+    {
+      "id": "G",
+      "label": "g",
+      "row": 4,
+      "col": 3,
+      "is_shift": "g",
+      "style": "shift-g"
+    },
+    {
+      "id": "STO",
+      "label": "STO",
+      "row": 4,
+      "col": 4
+    },
+    {
+      "id": "RCL",
+      "label": "RCL",
+      "row": 4,
+      "col": 5
+    },
+    {
+      "id": "NUM_0",
+      "label": "0",
+      "row": 4,
+      "col": 7,
+      "shifts": {
+        "g": "x̄"
+      }
+    },
+    {
+      "id": "DOT",
+      "label": ".",
+      "row": 4,
+      "col": 8,
+      "shifts": {
+        "g": "s"
+      }
+    },
+    {
+      "id": "SIGMA_PLUS",
+      "label": "Σ+",
+      "row": 4,
+      "col": 9,
+      "shifts": {
+        "g": "Σ−"
+      }
+    },
+    {
+      "id": "ADD",
+      "label": "+",
+      "row": 4,
+      "col": 10
+    }
+  ]
+}

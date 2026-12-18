@@ -292,23 +292,23 @@
       }
     },
     {
-      "id": "SQ",
-      "label": "x²",
+      "id": "POW",
+      "label": "x□",
       "row": 4,
       "col": 16,
       "col_span": 5,
       "shifts": {
-        "shift": "log"
+        "shift": "x⁻¹"
       }
     },
     {
-      "id": "POW",
-      "label": "x□",
+      "id": "SQ",
+      "label": "x²",
       "row": 4,
       "col": 21,
       "col_span": 5,
       "shifts": {
-        "shift": "x⁻¹"
+        "shift": "log"
       }
     },
     {

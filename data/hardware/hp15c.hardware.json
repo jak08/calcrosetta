@@ -5,6 +5,12 @@
   "year": 1982,
   "paradigm": "RPN",
   "summary": "Classic landscape Voyager scientific calculator with gold (f) and blue (g) shift layers and fixed summation registers R2–R7.",
+  "dimensions": {
+    "orientation": "landscape",
+    "width_mm": 128,
+    "height_mm": 80,
+    "max_width_px": 640
+  },
   "theme": {
     "body_bg": "#1e2024",
     "bezel_bg": "#2b2f36",

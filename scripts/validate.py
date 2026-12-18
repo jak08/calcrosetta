@@ -60,6 +60,22 @@ def main():
         if hw.get("id") != cid:
             errors.append(f"ID MISMATCH in {calc_entry['hardware_file']}: expected '{cid}', got '{hw.get('id')}'")
 
+        dims = hw.get("dimensions")
+        if dims is not None:
+            if not isinstance(dims, dict):
+                errors.append(f"INVALID dimensions in {calc_entry['hardware_file']}: must be an object")
+            else:
+                orient = dims.get("orientation")
+                if orient is not None and orient not in ("portrait", "landscape"):
+                    errors.append(f"INVALID dimensions.orientation '{orient}' in {cid} (expected 'portrait' or 'landscape')")
+                for dim_key in ("width_mm", "height_mm"):
+                    val = dims.get(dim_key)
+                    if val is not None and (isinstance(val, bool) or not isinstance(val, (int, float)) or val <= 0):
+                        errors.append(f"INVALID dimensions.{dim_key} '{val}' in {cid} (must be positive number)")
+                mw = dims.get("max_width_px")
+                if mw is not None and (isinstance(mw, bool) or not isinstance(mw, int) or mw < 200):
+                    errors.append(f"INVALID dimensions.max_width_px '{mw}' in {cid} (must be integer >= 200)")
+
         key_ids = set()
         for k in hw.get("keys", []):
             kid = k.get("id")

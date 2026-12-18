@@ -383,7 +383,7 @@ body {
 
 .calc-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
   gap: 20px;
 }
 
@@ -442,8 +442,13 @@ body {
 
 /* Physical Calculator Chassis */
 .chassis {
-  border-radius: 12px; padding: 14px; border: 2px solid #3a404d;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
+  width: 100%;
+  margin: 0 auto;
+  container-type: inline-size;
+  border-radius: 14px;
+  padding: 14px;
+  border: 2px solid #3a404d;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 8px 22px rgba(0,0,0,0.35);
 }
 .lcd {
   background: #9ea88e; color: #161b12;
@@ -452,34 +457,75 @@ body {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   min-height: 54px; display: flex; flex-direction: column; justify-content: space-between;
 }
-.lcd-text { font-size: 15px; font-weight: 700; white-space: pre-line; text-align: right; }
+.lcd[data-lines="2"] { min-height: 64px; }
+.lcd[data-lines="4"] { min-height: 92px; }
+.lcd-text {
+  font-size: clamp(11.5px, 3.6cqw, 15px);
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: pre-line;
+  text-align: right;
+}
+.chassis[data-orientation="landscape"] .lcd-text {
+  font-size: clamp(13px, 2.5cqw, 16px);
+}
 .lcd-softmenu {
-  display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; margin-top: 6px;
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 3px; margin-top: 6px;
 }
 .soft-slot {
-  background: #232a1d; color: #c5d1b4; font-size: 10px; font-weight: 700;
-  text-align: center; padding: 2px 1px; border-radius: 2px;
+  background: #232a1d; color: #c5d1b4; font-size: clamp(8.5px, 2.5cqw, 10px); font-weight: 700;
+  text-align: center; padding: 2px 1px; border-radius: 2px; white-space: nowrap;
 }
 .soft-slot.active-menu {
   background: #f97316; color: #111; box-shadow: 0 0 8px rgba(249,115,22,0.8);
 }
 
-.keypad { display: grid; gap: 6px; }
+.keypad {
+  display: grid;
+  row-gap: 6px;
+  column-gap: 4px;
+}
+.chassis[data-orientation="landscape"] .keypad {
+  column-gap: 5px;
+}
 .key-cell {
   display: flex; flex-direction: column; justify-content: center; align-items: center;
-  position: relative; border-radius: 6px; border: 1px solid #333945;
-  padding: 4px 2px; user-select: none; transition: transform 0.12s, box-shadow 0.12s;
+  position: relative; min-width: 0; border-radius: 6px; border: 1px solid #333945;
+  padding: 3px 2px; user-select: none; transition: transform 0.12s, box-shadow 0.12s;
 }
-.key-above { font-size: 9px; font-weight: 700; line-height: 1; margin-bottom: 2px; min-height: 10px; text-align: center; }
-.key-main { font-size: 12px; font-weight: 700; line-height: 1.1; text-align: center; }
+.key-above {
+  font-size: clamp(7px, 2.25cqw, 9px);
+  font-weight: 700; line-height: 1.05; margin-bottom: 2px; min-height: 9px;
+  max-width: 100%; text-align: center; white-space: nowrap; letter-spacing: -0.15px;
+}
+.key-main {
+  font-size: clamp(9.5px, 3.15cqw, 12px);
+  font-weight: 700; line-height: 1.08; max-width: 100%;
+  text-align: center; white-space: nowrap;
+}
 .key-bottom {
   display: flex; align-items: baseline; justify-content: center;
-  width: 100%; margin-top: 2px; min-height: 10px; padding: 0 3px; gap: 2px;
+  width: 100%; min-width: 0; margin-top: 2px; min-height: 9px; padding: 0 2px; gap: 2px;
 }
 .key-bottom.has-face { justify-content: space-between; }
-.key-below { font-size: 9px; font-weight: 700; line-height: 1; text-align: center; }
+.key-below {
+  font-size: clamp(7px, 2.2cqw, 9px);
+  font-weight: 700; line-height: 1.05; text-align: center;
+  white-space: nowrap; letter-spacing: -0.15px;
+}
 .key-bottom.has-face .key-below { text-align: left; }
-.key-face { font-size: 9px; font-weight: 800; line-height: 1; margin-left: auto; flex-shrink: 0; letter-spacing: 0.2px; }
+.key-face {
+  font-size: clamp(7px, 2.2cqw, 9px);
+  font-weight: 800; line-height: 1.05; margin-left: auto; flex-shrink: 0; letter-spacing: 0.1px;
+}
+.chassis[data-orientation="landscape"] .key-above,
+.chassis[data-orientation="landscape"] .key-below,
+.chassis[data-orientation="landscape"] .key-face {
+  font-size: clamp(7px, 1.48cqw, 9.25px);
+}
+.chassis[data-orientation="landscape"] .key-main {
+  font-size: clamp(9.5px, 2.0cqw, 12px);
+}
 
 .key-style-shift-f { background: #ca8a04 !important; color: #111 !important; border-color: #facc15 !important; }
 .key-style-shift-g { background: #0284c7 !important; color: #fff !important; border-color: #38bdf8 !important; }

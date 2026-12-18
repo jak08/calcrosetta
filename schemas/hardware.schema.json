@@ -40,6 +40,32 @@
     "summary": {
       "type": "string"
     },
+    "dimensions": {
+      "type": "object",
+      "description": "Physical chassis dimensions and recommended rendering width cap to preserve realistic proportions.",
+      "properties": {
+        "orientation": {
+          "type": "string",
+          "enum": [
+            "portrait",
+            "landscape"
+          ]
+        },
+        "width_mm": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "height_mm": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "max_width_px": {
+          "type": "integer",
+          "minimum": 200,
+          "description": "Recommended maximum rendered chassis width in pixels so legends remain readable without stretching."
+        }
+      }
+    },
     "theme": {
       "type": "object",
       "required": [

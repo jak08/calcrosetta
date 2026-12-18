@@ -5,6 +5,12 @@
   "year": 2007,
   "paradigm": "RPN",
   "summary": "2007 anniversary RPN/Algebraic scientific calculator with 2-line dot-matrix LCD, orange left-shift (↰), blue right-shift (↱), red alpha/variable legends (A–Z, (I), (J)), native complex/vector/fraction support, and Equation List SOLVE/∫.",
+  "dimensions": {
+    "orientation": "portrait",
+    "width_mm": 82,
+    "height_mm": 158,
+    "max_width_px": 390
+  },
   "theme": {
     "body_bg": "#1a1d22",
     "bezel_bg": "#2a2f38",

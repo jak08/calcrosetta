@@ -601,13 +601,22 @@ function formatStepBadge(step, hw) {
 }
 
 function renderKeypad(hw, proc, activeStep) {
+  const dims = hw.dimensions || {};
+  const orientation = dims.orientation ||
+    (dims.width_mm && dims.height_mm && dims.width_mm > dims.height_mm ? "landscape" : "portrait");
+  const defaultMaxWidth = orientation === "landscape" ? 640 : 390;
+  const maxWidthPx = dims.max_width_px || defaultMaxWidth;
+
   const chassis = document.createElement("div");
   chassis.className = "chassis";
+  chassis.dataset.orientation = orientation;
   chassis.style.background = hw.theme.body_bg;
+  chassis.style.maxWidth = `${maxWidthPx}px`;
 
   // LCD Display
   const lcd = document.createElement("div");
   lcd.className = "lcd";
+  lcd.dataset.lines = String(hw.display.lines || 1);
   const lcdText = document.createElement("div");
   lcdText.className = "lcd-text";
   lcdText.textContent = (activeStep && activeStep.lcd_preview) ? activeStep.lcd_preview : (hw.display.default_text || "0.0000");
@@ -628,11 +637,16 @@ function renderKeypad(hw, proc, activeStep) {
   }
   chassis.appendChild(lcd);
 
-  // Keys Grid
+  // Keys Grid — scale row height proportionally to the capped chassis width
   const keypad = document.createElement("div");
   keypad.className = "keypad";
-  keypad.style.gridTemplateColumns = `repeat(${hw.grid.columns}, 1fr)`;
-  keypad.style.gridAutoRows = `${hw.grid.row_height_px || 52}px`;
+  keypad.style.gridTemplateColumns = `repeat(${hw.grid.columns}, minmax(0, 1fr))`;
+
+  const baseRowHeight = hw.grid.row_height_px || 52;
+  const refInnerWidth = Math.max(200, maxWidthPx - 32);
+  const rowHeightCqw = (baseRowHeight / refInnerWidth) * 100;
+  const minRowHeight = Math.max(34, Math.round(baseRowHeight * 0.72));
+  keypad.style.gridAutoRows = `clamp(${minRowHeight}px, ${rowHeightCqw.toFixed(2)}cqw, ${baseRowHeight}px)`;
 
   const allUsedKeys = new Set((proc?.steps || []).map(s => s.key_id).filter(Boolean));
 

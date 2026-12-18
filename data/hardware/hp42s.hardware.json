@@ -5,6 +5,12 @@
   "year": 1988,
   "paradigm": "RPN",
   "summary": "Pioneer-series RPN scientific calculator with a 2-line dot-matrix LCD, 6 dynamic soft-menu keys, single orange shift key, and configurable ΣREG (default R11–R16).",
+  "dimensions": {
+    "orientation": "portrait",
+    "width_mm": 80,
+    "height_mm": 148,
+    "max_width_px": 390
+  },
   "theme": {
     "body_bg": "#1b1d21",
     "bezel_bg": "#252930",

@@ -59,7 +59,7 @@
         },
         {
           "type": "key",
-          "key_id": "NUM_3",
+          "key_id": "SUB",
           "shift": "f",
           "function": "Re≷Im",
           "lcd_preview": "3.0000  C",

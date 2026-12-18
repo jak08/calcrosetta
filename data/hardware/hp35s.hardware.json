@@ -4,7 +4,7 @@
   "brand": "Hewlett-Packard",
   "year": 2007,
   "paradigm": "RPN",
-  "summary": "2007 anniversary RPN/Algebraic scientific calculator with 2-line dot-matrix LCD, orange left-shift (↰) and blue right-shift (↱) layers, native complex/vector/fraction support, and Equation List SOLVE/∫.",
+  "summary": "2007 anniversary RPN/Algebraic scientific calculator with 2-line dot-matrix LCD, orange left-shift (↰), blue right-shift (↱), red alpha/variable legends (A–Z, (I), (J)), native complex/vector/fraction support, and Equation List SOLVE/∫.",
   "theme": {
     "body_bg": "#1a1d22",
     "bezel_bg": "#2a2f38",
@@ -29,6 +29,11 @@
       "label": "↱",
       "color": "#38bdf8",
       "position": "below"
+    },
+    "alpha": {
+      "label": "A..Z",
+      "color": "#f87171",
+      "position": "face"
     }
   },
   "grid": {
@@ -76,7 +81,8 @@
       "col_span": 5,
       "shifts": {
         "left": "FN=",
-        "right": "PRGM"
+        "right": "PRGM",
+        "alpha": "A"
       }
     },
     {
@@ -87,7 +93,8 @@
       "col_span": 5,
       "shifts": {
         "left": "ISG",
-        "right": "DSE"
+        "right": "DSE",
+        "alpha": "B"
       }
     },
     {
@@ -98,7 +105,8 @@
       "col_span": 5,
       "shifts": {
         "left": "RTN",
-        "right": "LBL"
+        "right": "LBL",
+        "alpha": "C"
       }
     },
     {
@@ -109,7 +117,8 @@
       "col_span": 5,
       "shifts": {
         "left": "x?y",
-        "right": "x?0"
+        "right": "x?0",
+        "alpha": "D"
       }
     },
     {
@@ -163,7 +172,8 @@
       "col_span": 5,
       "shifts": {
         "left": "VIEW",
-        "right": "R↑"
+        "right": "R↑",
+        "alpha": "E"
       }
     },
     {
@@ -174,7 +184,8 @@
       "col_span": 5,
       "shifts": {
         "left": "INPUT",
-        "right": "PSE"
+        "right": "PSE",
+        "alpha": "F"
       }
     },
     {
@@ -185,7 +196,8 @@
       "col_span": 5,
       "shifts": {
         "left": "ARG",
-        "right": "θ"
+        "right": "θ",
+        "alpha": "G"
       }
     },
     {
@@ -206,7 +218,8 @@
       "col_span": 5,
       "shifts": {
         "left": "HYP",
-        "right": "ASIN"
+        "right": "ASIN",
+        "alpha": "H"
       }
     },
     {
@@ -217,7 +230,8 @@
       "col_span": 5,
       "shifts": {
         "left": "π",
-        "right": "ACOS"
+        "right": "ACOS",
+        "alpha": "I"
       }
     },
     {
@@ -228,7 +242,8 @@
       "col_span": 5,
       "shifts": {
         "left": "INTG",
-        "right": "ATAN"
+        "right": "ATAN",
+        "alpha": "J"
       }
     },
     {
@@ -239,7 +254,8 @@
       "col_span": 5,
       "shifts": {
         "left": "ˣ√y",
-        "right": "x²"
+        "right": "x²",
+        "alpha": "K"
       }
     },
     {
@@ -250,7 +266,8 @@
       "col_span": 5,
       "shifts": {
         "left": "LOG",
-        "right": "LN"
+        "right": "LN",
+        "alpha": "L"
       }
     },
     {
@@ -261,7 +278,8 @@
       "col_span": 5,
       "shifts": {
         "left": "10ˣ",
-        "right": "eˣ"
+        "right": "eˣ",
+        "alpha": "M"
       }
     },
     {
@@ -284,7 +302,8 @@
       "col_span": 5,
       "shifts": {
         "left": "=",
-        "right": "ABS"
+        "right": "ABS",
+        "alpha": "N"
       }
     },
     {
@@ -295,7 +314,8 @@
       "col_span": 5,
       "shifts": {
         "left": "←ENG",
-        "right": "RND"
+        "right": "RND",
+        "alpha": "O"
       }
     },
     {
@@ -306,7 +326,8 @@
       "col_span": 5,
       "shifts": {
         "left": "ENG→",
-        "right": "[]"
+        "right": "[]",
+        "alpha": "P"
       }
     },
     {
@@ -328,7 +349,8 @@
       "col_span": 6,
       "shifts": {
         "left": "∫",
-        "right": "SOLVE"
+        "right": "SOLVE",
+        "alpha": "Q"
       }
     },
     {
@@ -339,7 +361,8 @@
       "col_span": 6,
       "shifts": {
         "left": "→°F",
-        "right": "→°C"
+        "right": "→°C",
+        "alpha": "R"
       }
     },
     {
@@ -350,7 +373,8 @@
       "col_span": 6,
       "shifts": {
         "left": "HMS→",
-        "right": "→HMS"
+        "right": "→HMS",
+        "alpha": "S"
       }
     },
     {
@@ -361,7 +385,8 @@
       "col_span": 6,
       "shifts": {
         "left": "→RAD",
-        "right": "→DEG"
+        "right": "→DEG",
+        "alpha": "T"
       }
     },
     {
@@ -393,7 +418,8 @@
       "col_span": 6,
       "shifts": {
         "left": "→lb",
-        "right": "→kg"
+        "right": "→kg",
+        "alpha": "U"
       }
     },
     {
@@ -404,7 +430,8 @@
       "col_span": 6,
       "shifts": {
         "left": "→MILE",
-        "right": "→KM"
+        "right": "→KM",
+        "alpha": "V"
       }
     },
     {
@@ -415,7 +442,8 @@
       "col_span": 6,
       "shifts": {
         "left": "→in",
-        "right": "→cm"
+        "right": "→cm",
+        "alpha": "W"
       }
     },
     {
@@ -447,7 +475,8 @@
       "col_span": 6,
       "shifts": {
         "left": "LOGIC",
-        "right": "BASE"
+        "right": "BASE",
+        "alpha": "X"
       }
     },
     {
@@ -458,7 +487,8 @@
       "col_span": 6,
       "shifts": {
         "left": "→gal",
-        "right": "→l"
+        "right": "→l",
+        "alpha": "Y"
       }
     },
     {
@@ -469,7 +499,8 @@
       "col_span": 6,
       "shifts": {
         "left": "SEED",
-        "right": "RAND"
+        "right": "RAND",
+        "alpha": "Z"
       }
     },
     {
@@ -503,7 +534,8 @@
       "col_span": 6,
       "shifts": {
         "left": ",",
-        "right": "SPACE"
+        "right": "SPACE",
+        "alpha": "(I)"
       }
     },
     {
@@ -514,7 +546,8 @@
       "col_span": 6,
       "shifts": {
         "left": "/c",
-        "right": "FDISP"
+        "right": "FDISP",
+        "alpha": "(J)"
       }
     },
     {

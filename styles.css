@@ -443,7 +443,14 @@ body {
 }
 .key-above { font-size: 9px; font-weight: 700; line-height: 1; margin-bottom: 2px; min-height: 10px; text-align: center; }
 .key-main { font-size: 12px; font-weight: 700; line-height: 1.1; text-align: center; }
-.key-below { font-size: 9px; font-weight: 700; line-height: 1; margin-top: 2px; min-height: 10px; text-align: center; }
+.key-bottom {
+  display: flex; align-items: baseline; justify-content: center;
+  width: 100%; margin-top: 2px; min-height: 10px; padding: 0 3px; gap: 2px;
+}
+.key-bottom.has-face { justify-content: space-between; }
+.key-below { font-size: 9px; font-weight: 700; line-height: 1; text-align: center; }
+.key-bottom.has-face .key-below { text-align: left; }
+.key-face { font-size: 9px; font-weight: 800; line-height: 1; margin-left: auto; flex-shrink: 0; letter-spacing: 0.2px; }
 
 .key-style-shift-f { background: #ca8a04 !important; color: #111 !important; border-color: #facc15 !important; }
 .key-style-shift-g { background: #0284c7 !important; color: #fff !important; border-color: #38bdf8 !important; }

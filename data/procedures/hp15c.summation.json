@@ -213,7 +213,7 @@
         },
         {
           "type": "key",
-          "key_id": "NUM_2",
+          "key_id": "DOT",
           "shift": "f",
           "function": "ŷ,r",
           "explain": "Computes forecasted ŷ in X and correlation coefficient r in Y."

@@ -644,17 +644,26 @@ function renderKeypad(hw, proc, activeStep) {
 
     let aboveText = "", aboveColor = "#eab308";
     let belowText = "", belowColor = "#38bdf8";
+    let faceText = "", faceColor = "#f87171";
     for (const [layerId, fnName] of Object.entries(k.shifts || {})) {
       const layer = hw.shift_layers[layerId];
       if (!layer) continue;
       if (layer.position === "above") { aboveText = fnName; aboveColor = layer.color; }
       if (layer.position === "below") { belowText = fnName; belowColor = layer.color; }
+      if (layer.position === "face") { faceText = fnName; faceColor = layer.color; }
     }
+
+    const bottomHtml = (belowText || faceText)
+      ? `<div class="key-bottom${faceText ? " has-face" : ""}">
+          ${belowText ? `<span class="key-below" style="color:${belowColor}">${belowText}</span>` : ""}
+          ${faceText ? `<span class="key-face" style="color:${faceColor}">${faceText}</span>` : ""}
+        </div>`
+      : "";
 
     cell.innerHTML = `
       <div class="key-above" style="color:${aboveColor}">${aboveText}</div>
       <div class="key-main">${k.label}</div>
-      ${belowText ? `<div class="key-below" style="color:${belowColor}">${belowText}</div>` : ""}
+      ${bottomHtml}
     `;
     keypad.appendChild(cell);
   }

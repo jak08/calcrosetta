@@ -22,8 +22,9 @@ const state = {
 
 async function init() {
   await loadInitialData();
-  if (state.tasksDoc && state.tasksDoc.tasks.length > 0) {
-    state.selectedTaskId = state.tasksDoc.tasks[0].id;
+  const firstTask = getFirstTaskInCategoryOrder();
+  if (firstTask) {
+    state.selectedTaskId = firstTask.id;
     initDefaultExpandedCategories();
   }
   bindUI();
@@ -31,10 +32,19 @@ async function init() {
   renderStage();
 }
 
+function getFirstTaskInCategoryOrder() {
+  if (!state.tasksDoc || !Array.isArray(state.tasksDoc.tasks)) return null;
+  for (const cat of state.tasksDoc.categories || []) {
+    const match = state.tasksDoc.tasks.find(t => t.category === cat.id);
+    if (match) return match;
+  }
+  return state.tasksDoc.tasks[0] || null;
+}
+
 function initDefaultExpandedCategories() {
   state.expandedCategories.clear();
   if (!state.tasksDoc || !state.tasksDoc.tasks.length) return;
-  const activeTask = state.tasksDoc.tasks.find(t => t.id === state.selectedTaskId) || state.tasksDoc.tasks[0];
+  const activeTask = state.tasksDoc.tasks.find(t => t.id === state.selectedTaskId) || getFirstTaskInCategoryOrder();
   if (activeTask) {
     state.expandedCategories.add(activeTask.category);
   }

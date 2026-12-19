@@ -3,28 +3,23 @@
   "categories": [
     {
       "id": "basics",
-      "label": "Stack, Entry & Modes",
-      "description": "Number entry, stack manipulation, display formats, and angle or system modes."
+      "label": "Fundamentals (Stack, Entry, Modes & Memory)",
+      "description": "Number entry, stack/history manipulation, display formats, angle modes, and variable/register storage."
     },
     {
       "id": "trig",
-      "label": "Trig, Logs & Conversions",
-      "description": "Trigonometric, hyperbolic, logarithmic, exponential, and unit or angle conversions."
-    },
-    {
-      "id": "summation",
-      "label": "Summation & Setup",
-      "description": "Clearing, accumulating, and correcting running totals."
+      "label": "Core Math (Trig, Logs, Conversions & Units)",
+      "description": "Trigonometric, hyperbolic, logarithmic, exponential, physical unit conversions, and utility functions."
     },
     {
       "id": "stats",
-      "label": "Statistics & Regression",
-      "description": "Means, standard deviations, curve fitting, and forecasting."
+      "label": "Summation & Statistics",
+      "description": "Clearing, accumulating, and correcting data pairs, means, standard deviations, regression, and forecasting."
     },
     {
       "id": "vectors",
-      "label": "Vectors & Coordinate Systems",
-      "description": "Polar/rectangular conversions, multi-vector addition, and coordinate transforms."
+      "label": "Vectors & Coordinates",
+      "description": "Polar/rectangular/spherical conversions, multi-vector addition, and coordinate transforms."
     },
     {
       "id": "complex",
@@ -38,44 +33,114 @@
     },
     {
       "id": "solver",
-      "label": "Root Finding & Integration",
-      "description": "Numerical root finding (SOLVE) and definite numerical integration."
+      "label": "Root Finding, Calculus & Solvers",
+      "description": "Numerical root finding (SOLVE), equation solvers, and definite numerical integration."
     },
     {
-      "id": "programming",
-      "label": "Programming & Flags",
-      "description": "Keystroke programs, branching, loops, indirect addressing, and user/system flags."
+      "id": "cas",
+      "label": "Symbolic CAS & Graphing",
+      "description": "Symbolic differentiation, integration, algebraic expand/factor/simplify, Equation Writer, and 2D/3D plotting."
     },
     {
       "id": "finance",
       "label": "Financial & TVM",
-      "description": "Time value of money, amortization, cash flows, NPV/IRR, and bond calculations (e.g., HP-12C)."
+      "description": "Time value of money, amortization, cash flows, NPV/IRR, depreciation, bonds, dates, and percentages."
     },
     {
       "id": "base_n",
       "label": "Base-N, Bitwise & Computer Science",
-      "description": "HEX/DEC/OCT/BIN conversions, bitwise logic, shifts, and word-size arithmetic (e.g., HP-16C)."
+      "description": "HEX/DEC/OCT/BIN conversions, word size, bitwise logic, shifts/rotates, bit masks, and status flags."
+    },
+    {
+      "id": "programming",
+      "label": "Programming & Flags",
+      "description": "Keystroke and User RPL programs, subroutines, single-step debugging, conditionals, loops, and flags."
     },
     {
       "id": "engineering",
       "label": "Off-Label Engineering Tricks",
-      "description": "Dot products, RMS, weighted means, and creative workflows using raw registers."
-    },
-    {
-      "id": "cas",
-      "label": "Symbolic CAS & Calculus",
-      "description": "Symbolic differentiation, integration, algebraic expansion/factoring, and textbook Equation Writer workflows."
-    },
-    {
-      "id": "graphing",
-      "label": "Graphing & Units",
-      "description": "2D/3D function plotting, plot window setup, and physical unit attachment and conversion."
+      "description": "Dot products, RMS, weighted means, and creative workflows using raw registers or built-in vector/list tools."
     }
   ],
   "tasks": [
     {
+      "id": "basics.stack_manipulation",
+      "category": "basics",
+      "title": "Stack Manipulation (x≷y, R↓, R↑, LSTx)",
+      "summary": "Swap X and Y, roll the 4-level operational stack down or up without losing values, and recover the prior X operand from LAST X.",
+      "formula": "X ≷ Y;  T → Z → Y → X → T;  LSTx → X",
+      "tags": [
+        "stack",
+        "rpn",
+        "swap",
+        "roll",
+        "lastx",
+        "undo"
+      ]
+    },
+    {
+      "id": "basics.display_formats",
+      "category": "basics",
+      "title": "Display Formats (FIX, SCI, ENG)",
+      "summary": "Set decimal rounding and exponent notation using Fixed-point, Scientific, or Engineering display modes.",
+      "formula": "FIX n,  SCI n,  ENG n  (n = 0..9)",
+      "tags": [
+        "display",
+        "fix",
+        "sci",
+        "eng",
+        "rounding",
+        "notation"
+      ]
+    },
+    {
+      "id": "basics.angle_modes",
+      "category": "basics",
+      "title": "Angle Modes (DEG, RAD, GRD)",
+      "summary": "Switch trigonometric angle units between decimal Degrees, Radians, and Grads.",
+      "formula": "360° = 2π rad = 400 grad",
+      "tags": [
+        "angle",
+        "deg",
+        "rad",
+        "grd",
+        "trig",
+        "mode"
+      ]
+    },
+    {
+      "id": "basics.storage_recall_arithmetic",
+      "category": "basics",
+      "title": "Storage & Recall Register Arithmetic (STO/RCL +, −, ×, ÷)",
+      "summary": "Perform arithmetic directly on a storage register or recall-operate into X without disturbing higher stack levels.",
+      "formula": "STO op n: Rₙ ← Rₙ op X;  RCL op n: X ← X op Rₙ",
+      "tags": [
+        "storage",
+        "registers",
+        "sto",
+        "rcl",
+        "memory",
+        "arithmetic"
+      ]
+    },
+    {
+      "id": "graphing.units_convert",
+      "category": "trig",
+      "title": "Attach & Convert Physical Units",
+      "summary": "Attach SI or Imperial physical units to a value, perform unit-aware arithmetic, and convert between compatible unit systems.",
+      "formula": "x_unit1  →  y_unit2  (CONVERT / UBASE)",
+      "tags": [
+        "units",
+        "convert",
+        "si",
+        "imperial",
+        "physics",
+        "engineering"
+      ]
+    },
+    {
       "id": "summation.clear",
-      "category": "summation",
+      "category": "stats",
       "title": "Clear Summation Registers",
       "summary": "Reset all statistical/summation registers before starting a new dataset.",
       "tags": [
@@ -86,7 +151,7 @@
     },
     {
       "id": "summation.add_pair",
-      "category": "summation",
+      "category": "stats",
       "title": "Enter Two-Variable Data (x, y)",
       "summary": "Accumulate an (x, y) data pair into the parallel summation registers.",
       "formula": "n++, Σx, Σx², Σy, Σy², Σxy",
@@ -98,7 +163,7 @@
     },
     {
       "id": "summation.undo_pair",
-      "category": "summation",
+      "category": "stats",
       "title": "Remove / Undo a Data Pair",
       "summary": "Back out an accidentally entered (x, y) pair without clearing the whole dataset.",
       "tags": [
@@ -174,102 +239,6 @@
         "vectors",
         "phasors",
         "resultant"
-      ]
-    },
-    {
-      "id": "engineering.dot_product",
-      "category": "engineering",
-      "title": "N-Dimensional Dot Product",
-      "summary": "Compute a · b = Σ(aᵢ · bᵢ) for vectors of any dimension using the hidden Σxy register.",
-      "formula": "a · b = Σxy",
-      "tags": [
-        "dot product",
-        "linear algebra",
-        "hidden register"
-      ]
-    },
-    {
-      "id": "engineering.rms",
-      "category": "engineering",
-      "title": "Root Mean Square (RMS)",
-      "summary": "Compute the RMS value of readings entered via Σ+ using raw Σx² and n registers.",
-      "formula": "RMS = √(Σx² / n)",
-      "tags": [
-        "rms",
-        "electrical",
-        "hidden register"
-      ]
-    },
-    {
-      "id": "engineering.weighted_mean",
-      "category": "engineering",
-      "title": "Weighted Mean / 1D Centroid",
-      "summary": "Compute Σ(wᵢ·xᵢ) / Σwᵢ after entering each item as value ENTER weight Σ+.",
-      "formula": "x̄_w = Σxy / Σx",
-      "tags": [
-        "weighted mean",
-        "centroid",
-        "center of mass"
-      ]
-    },
-    {
-      "id": "basics.stack_manipulation",
-      "category": "basics",
-      "title": "Stack Manipulation (x≷y, R↓, R↑, LSTx)",
-      "summary": "Swap X and Y, roll the 4-level operational stack down or up without losing values, and recover the prior X operand from LAST X.",
-      "formula": "X ≷ Y;  T → Z → Y → X → T;  LSTx → X",
-      "tags": [
-        "stack",
-        "rpn",
-        "swap",
-        "roll",
-        "lastx",
-        "undo"
-      ]
-    },
-    {
-      "id": "basics.display_formats",
-      "category": "basics",
-      "title": "Display Formats (FIX, SCI, ENG)",
-      "summary": "Set decimal rounding and exponent notation using Fixed-point, Scientific, or Engineering display modes.",
-      "formula": "FIX n,  SCI n,  ENG n  (n = 0..9)",
-      "tags": [
-        "display",
-        "fix",
-        "sci",
-        "eng",
-        "rounding",
-        "notation"
-      ]
-    },
-    {
-      "id": "basics.angle_modes",
-      "category": "basics",
-      "title": "Angle Modes (DEG, RAD, GRD)",
-      "summary": "Switch trigonometric angle units between decimal Degrees, Radians, and Grads.",
-      "formula": "360° = 2π rad = 400 grad",
-      "tags": [
-        "angle",
-        "deg",
-        "rad",
-        "grd",
-        "trig",
-        "mode"
-      ]
-    },
-    {
-      "id": "basics.storage_recall_arithmetic",
-      "category": "basics",
-      "title": "Storage & Recall Register Arithmetic (STO/RCL +, −, ×, ÷)",
-      "summary": "Perform arithmetic directly on a storage register or recall-operate into X without disturbing higher stack levels.",
-      "formula": "STO op n: Rₙ ← Rₙ op X;  RCL op n: X ← X op Rₙ",
-      "tags": [
-        "storage",
-        "registers",
-        "sto",
-        "rcl",
-        "memory",
-        "arithmetic"
       ]
     },
     {
@@ -417,63 +386,66 @@
       ]
     },
     {
-      "id": "programming.mode_and_labels",
-      "category": "programming",
-      "title": "Enter Program Mode & Create Labels (P/R, LBL, RTN)",
-      "summary": "Switch into Program mode, clear or position program memory, create a labeled routine, and terminate with RTN.",
-      "formula": "LBL <name> … RTN",
+      "id": "cas.symbolic_diff_int",
+      "category": "cas",
+      "title": "Symbolic Derivative & Indefinite Integral",
+      "summary": "Differentiate or integrate a symbolic expression analytically with respect to an independent variable using the Computer Algebra System.",
+      "formula": "d/dx f(x),  ∫ f(x) dx",
       "tags": [
-        "program",
-        "prgm",
-        "label",
-        "lbl",
-        "rtn",
-        "subroutine"
+        "cas",
+        "calculus",
+        "derivative",
+        "integral",
+        "symbolic",
+        "deriv",
+        "int"
       ]
     },
     {
-      "id": "programming.run_and_call",
-      "category": "programming",
-      "title": "Run & Call Programs (GSB, R/S, User Mode)",
-      "summary": "Switch back to Run mode, execute a labeled program or subroutine, and resume execution after an R/S halt.",
-      "formula": "GSB <label>  /  R/S",
+      "id": "cas.simplify_expand_factor",
+      "category": "cas",
+      "title": "Symbolic Simplify, Expand & Factor",
+      "summary": "Algebraically expand products, factor polynomials, collect like terms, or simplify rational expressions symbolically.",
+      "formula": "EXPAND, FACTOR, COLLECT, SIMPLIFY",
       "tags": [
-        "program",
-        "run",
-        "gsb",
-        "r/s",
-        "execute",
-        "subroutine"
+        "cas",
+        "algebra",
+        "simplify",
+        "expand",
+        "factor",
+        "collect",
+        "symbolic"
       ]
     },
     {
-      "id": "programming.single_step",
-      "category": "programming",
-      "title": "Single-Step & Debug Programs (SST, BST, GTO)",
-      "summary": "Jump to a program line, inspect keycodes step-by-step in Program mode, or execute one instruction at a time in Run mode.",
-      "formula": "GTO . nnn  /  SST  /  BST",
+      "id": "cas.equation_writer",
+      "category": "cas",
+      "title": "Build Expressions in the Equation Writer",
+      "summary": "Compose, edit, select sub-expressions, and evaluate 2D textbook mathematical formulas interactively in the Equation Writer (EQW).",
+      "formula": "EQW: 2D textbook formula editor → Stack",
       "tags": [
-        "program",
-        "debug",
-        "sst",
-        "bst",
-        "edit",
-        "step"
+        "eqw",
+        "equation writer",
+        "cas",
+        "expression",
+        "textbook",
+        "symbolic"
       ]
     },
     {
-      "id": "programming.conditionals_and_flags",
-      "category": "programming",
-      "title": "Conditional Tests & Flags (x≤y, x=0, TEST n, SF/CF/F?)",
-      "summary": "Use direct comparisons, numbered TEST codes, and flags for branching and loops under the Do-if-True rule.",
-      "formula": "if (cond) execute next; else skip 1",
+      "id": "graphing.plot_2d",
+      "category": "cas",
+      "title": "Plot a 2D Function",
+      "summary": "Define y = f(x), configure the viewing window (Xmin/Xmax, Ymin/Ymax), draw the 2D graph, and trace or find roots/extrema.",
+      "formula": "Y = f(X),  PPAR (Xmin..Xmax, Ymin..Ymax)",
       "tags": [
-        "program",
-        "conditional",
-        "branch",
-        "test",
-        "flags",
-        "loop"
+        "graph",
+        "plot",
+        "2d",
+        "function",
+        "window",
+        "trace",
+        "ppar"
       ]
     },
     {
@@ -782,81 +754,99 @@
       ]
     },
     {
-      "id": "cas.symbolic_diff_int",
-      "category": "cas",
-      "title": "Symbolic Derivative & Indefinite Integral",
-      "summary": "Differentiate or integrate a symbolic expression analytically with respect to an independent variable using the Computer Algebra System.",
-      "formula": "d/dx f(x),  ∫ f(x) dx",
+      "id": "programming.mode_and_labels",
+      "category": "programming",
+      "title": "Enter Program Mode & Create Labels (P/R, LBL, RTN)",
+      "summary": "Switch into Program mode, clear or position program memory, create a labeled routine, and terminate with RTN.",
+      "formula": "LBL <name> … RTN",
       "tags": [
-        "cas",
-        "calculus",
-        "derivative",
-        "integral",
-        "symbolic",
-        "deriv",
-        "int"
+        "program",
+        "prgm",
+        "label",
+        "lbl",
+        "rtn",
+        "subroutine"
       ]
     },
     {
-      "id": "cas.simplify_expand_factor",
-      "category": "cas",
-      "title": "Symbolic Simplify, Expand & Factor",
-      "summary": "Algebraically expand products, factor polynomials, collect like terms, or simplify rational expressions symbolically.",
-      "formula": "EXPAND, FACTOR, COLLECT, SIMPLIFY",
+      "id": "programming.run_and_call",
+      "category": "programming",
+      "title": "Run & Call Programs (GSB, R/S, User Mode)",
+      "summary": "Switch back to Run mode, execute a labeled program or subroutine, and resume execution after an R/S halt.",
+      "formula": "GSB <label>  /  R/S",
       "tags": [
-        "cas",
-        "algebra",
-        "simplify",
-        "expand",
-        "factor",
-        "collect",
-        "symbolic"
+        "program",
+        "run",
+        "gsb",
+        "r/s",
+        "execute",
+        "subroutine"
       ]
     },
     {
-      "id": "cas.equation_writer",
-      "category": "cas",
-      "title": "Build Expressions in the Equation Writer",
-      "summary": "Compose, edit, select sub-expressions, and evaluate 2D textbook mathematical formulas interactively in the Equation Writer (EQW).",
-      "formula": "EQW: 2D textbook formula editor → Stack",
+      "id": "programming.single_step",
+      "category": "programming",
+      "title": "Single-Step & Debug Programs (SST, BST, GTO)",
+      "summary": "Jump to a program line, inspect keycodes step-by-step in Program mode, or execute one instruction at a time in Run mode.",
+      "formula": "GTO . nnn  /  SST  /  BST",
       "tags": [
-        "eqw",
-        "equation writer",
-        "cas",
-        "expression",
-        "textbook",
-        "symbolic"
+        "program",
+        "debug",
+        "sst",
+        "bst",
+        "edit",
+        "step"
       ]
     },
     {
-      "id": "graphing.plot_2d",
-      "category": "graphing",
-      "title": "Plot a 2D Function",
-      "summary": "Define y = f(x), configure the viewing window (Xmin/Xmax, Ymin/Ymax), draw the 2D graph, and trace or find roots/extrema.",
-      "formula": "Y = f(X),  PPAR (Xmin..Xmax, Ymin..Ymax)",
+      "id": "programming.conditionals_and_flags",
+      "category": "programming",
+      "title": "Conditional Tests & Flags (x≤y, x=0, TEST n, SF/CF/F?)",
+      "summary": "Use direct comparisons, numbered TEST codes, and flags for branching and loops under the Do-if-True rule.",
+      "formula": "if (cond) execute next; else skip 1",
       "tags": [
-        "graph",
-        "plot",
-        "2d",
-        "function",
-        "window",
-        "trace",
-        "ppar"
+        "program",
+        "conditional",
+        "branch",
+        "test",
+        "flags",
+        "loop"
       ]
     },
     {
-      "id": "graphing.units_convert",
-      "category": "graphing",
-      "title": "Attach & Convert Physical Units",
-      "summary": "Attach SI or Imperial physical units to a value, perform unit-aware arithmetic, and convert between compatible unit systems.",
-      "formula": "x_unit1  →  y_unit2  (CONVERT / UBASE)",
+      "id": "engineering.dot_product",
+      "category": "engineering",
+      "title": "N-Dimensional Dot Product",
+      "summary": "Compute a · b = Σ(aᵢ · bᵢ) for vectors of any dimension using the hidden Σxy register.",
+      "formula": "a · b = Σxy",
       "tags": [
-        "units",
-        "convert",
-        "si",
-        "imperial",
-        "physics",
-        "engineering"
+        "dot product",
+        "linear algebra",
+        "hidden register"
+      ]
+    },
+    {
+      "id": "engineering.rms",
+      "category": "engineering",
+      "title": "Root Mean Square (RMS)",
+      "summary": "Compute the RMS value of readings entered via Σ+ using raw Σx² and n registers.",
+      "formula": "RMS = √(Σx² / n)",
+      "tags": [
+        "rms",
+        "electrical",
+        "hidden register"
+      ]
+    },
+    {
+      "id": "engineering.weighted_mean",
+      "category": "engineering",
+      "title": "Weighted Mean / 1D Centroid",
+      "summary": "Compute Σ(wᵢ·xᵢ) / Σwᵢ after entering each item as value ENTER weight Σ+.",
+      "formula": "x̄_w = Σxy / Σx",
+      "tags": [
+        "weighted mean",
+        "centroid",
+        "center of mass"
       ]
     }
   ]

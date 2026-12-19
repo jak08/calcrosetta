@@ -16,6 +16,15 @@
       </div>
     </div>
     <div class="topbar-actions">
+      <button type="button" id="syncStepsBtn" class="btn btn-toggle" aria-pressed="false" title="Step all visible calculators together in sync (Shift+←/→ always syncs)">
+        ⇄ Sync Steps
+      </button>
+      <button type="button" id="copyLinkBtn" class="btn btn-secondary" title="Copy shareable link for this task and calculator comparison">
+        🔗 Copy Link
+      </button>
+      <button type="button" id="printBtn" class="btn btn-secondary" title="Print or save compact cheat-sheet as PDF">
+        🖨 Print / PDF
+      </button>
       <button type="button" id="openCoverageBtn" class="btn btn-secondary" title="View manual coverage progress and missing chapters per calculator">
         📊 Coverage
       </button>
@@ -25,10 +34,13 @@
       </label>
       <div class="seg-control" id="compareSegControl" role="group" aria-label="Calculators in view">
         <span class="seg-label">View</span>
-        <button type="button" class="seg-btn" data-count="1" aria-pressed="false" title="Single calculator view">1</button>
-        <button type="button" class="seg-btn active" data-count="2" aria-pressed="true" title="Compare 2 calculators side-by-side">2</button>
-        <button type="button" class="seg-btn" data-count="3" aria-pressed="false" title="Compare 3 calculators side-by-side">3</button>
+        <button type="button" class="seg-btn" data-count="1" aria-pressed="false" title="Single calculator view (Key: 1)">1</button>
+        <button type="button" class="seg-btn active" data-count="2" aria-pressed="true" title="Compare 2 calculators side-by-side (Key: 2)">2</button>
+        <button type="button" class="seg-btn" data-count="3" aria-pressed="false" title="Compare 3 calculators side-by-side (Key: 3)">3</button>
       </div>
+      <button type="button" id="openShortcutsBtn" class="btn btn-icon" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)">
+        ?
+      </button>
     </div>
   </header>
 
@@ -40,7 +52,7 @@
           <input
             type="text"
             id="taskSearch"
-            placeholder="Search tasks, formulas, tags, categories..."
+            placeholder="Search tasks, formulas, tags, categories... (/)"
             autocomplete="off"
           />
           <button
@@ -91,6 +103,51 @@
         <button type="button" id="closeCoverageBtn" class="modal-close-btn" aria-label="Close coverage dashboard">×</button>
       </div>
       <div id="coverageModalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Keyboard Shortcuts Cheat-Sheet Modal -->
+  <div id="shortcutsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="shortcutsModalTitle">
+    <div class="modal-dialog modal-dialog-compact">
+      <div class="modal-header">
+        <div>
+          <h2 id="shortcutsModalTitle">Keyboard Shortcuts</h2>
+          <p class="modal-subtitle">Navigate CalcRosetta without touching the mouse (inactive while typing in inputs)</p>
+        </div>
+        <button type="button" id="closeShortcutsBtn" class="modal-close-btn" aria-label="Close keyboard shortcuts">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="shortcuts-list">
+          <div class="shortcut-row">
+            <div class="shortcut-keys"><kbd>←</kbd> <kbd>→</kbd></div>
+            <div class="shortcut-desc">Step backward / forward in active calculator (or all visible slots when <strong>Sync Steps</strong> is ON)</div>
+          </div>
+          <div class="shortcut-row">
+            <div class="shortcut-keys"><kbd>Shift</kbd> + <kbd>←</kbd> / <kbd>→</kbd></div>
+            <div class="shortcut-desc">Always step <strong>all visible calculators</strong> together in sync</div>
+          </div>
+          <div class="shortcut-row">
+            <div class="shortcut-keys"><kbd>Home</kbd> / <kbd>End</kbd></div>
+            <div class="shortcut-desc">Jump to Step 1 or final step of active calculator(s)</div>
+          </div>
+          <div class="shortcut-row">
+            <div class="shortcut-keys"><kbd>/</kbd></div>
+            <div class="shortcut-desc">Focus sidebar task search</div>
+          </div>
+          <div class="shortcut-row">
+            <div class="shortcut-keys"><kbd>Esc</kbd></div>
+            <div class="shortcut-desc">Clear / blur search or close any open modal</div>
+          </div>
+          <div class="shortcut-row">
+            <div class="shortcut-keys"><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></div>
+            <div class="shortcut-desc">Switch comparison view between 1-up, 2-up, and 3-up</div>
+          </div>
+          <div class="shortcut-row">
+            <div class="shortcut-keys"><kbd>?</kbd></div>
+            <div class="shortcut-desc">Toggle this keyboard shortcuts guide</div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 

@@ -16,6 +16,8 @@ const state = {
   searchCollapsedCategories: new Set(),
   selectedTaskId: null,
   compareCount: 2,          // 1, 2, or 3 calculators side-by-side
+  syncSteps: false,         // when true in 2-up/3-up, step all visible calculators together
+  focusedSlot: 0,           // active slot index for keyboard navigation
   calcSortMode: "brand",    // "brand" (grouped <optgroup> A-Z) | "name" (flat A-Z)
   activeSlots: [],          // populated dynamically from loaded hardware
   stepIndex: {},            // slotIndex -> current step index (or -1 for "show all")
@@ -26,14 +28,103 @@ const state = {
 async function init() {
   await loadInitialData();
   ensureActiveSlots(3);
-  const firstTask = getFirstTaskInCategoryOrder();
-  if (firstTask) {
-    state.selectedTaskId = firstTask.id;
+  const restoredFromHash = applyUrlHash();
+  if (!state.selectedTaskId) {
+    const firstTask = getFirstTaskInCategoryOrder();
+    if (firstTask) state.selectedTaskId = firstTask.id;
+  }
+  if (!restoredFromHash || state.expandedCategories.size === 0) {
     initDefaultExpandedCategories();
   }
   bindUI();
+  updateTopbarControls();
+  syncUrlHash();
   renderSidebar();
   renderStage();
+}
+
+function buildShareHash() {
+  const parts = [];
+  if (state.selectedTaskId) {
+    parts.push(`task=${encodeURIComponent(state.selectedTaskId)}`);
+  }
+  parts.push(`view=${state.compareCount}`);
+  ensureActiveSlots(state.compareCount);
+  const visibleCalcs = state.activeSlots
+    .slice(0, state.compareCount)
+    .filter(cid => Boolean(state.hardware[cid]));
+  if (visibleCalcs.length > 0) {
+    parts.push(`calcs=${visibleCalcs.map(encodeURIComponent).join(",")}`);
+  }
+  if (state.syncSteps && state.compareCount > 1) {
+    parts.push("sync=1");
+  }
+  return parts.join("&");
+}
+
+function syncUrlHash() {
+  if (!state.selectedTaskId) return;
+  const nextHash = `#${buildShareHash()}`;
+  if (window.location.hash === nextHash) return;
+  try {
+    window.history.replaceState(null, "", nextHash);
+  } catch (_) {
+    // Restricted origin (e.g. sandboxed file://); ignore silently
+  }
+}
+
+function applyUrlHash() {
+  const raw = (window.location.hash || "").replace(/^#/, "").trim();
+  if (!raw) return false;
+  const params = new URLSearchParams(raw);
+  let applied = false;
+
+  const viewParam = params.get("view");
+  if (viewParam !== null) {
+    const n = Number(viewParam);
+    if (n === 1 || n === 2 || n === 3) {
+      state.compareCount = n;
+      applied = true;
+    }
+  }
+
+  const calcsParam = params.get("calcs");
+  if (calcsParam) {
+    const requested = calcsParam
+      .split(",")
+      .map(s => s.trim())
+      .filter(cid => Boolean(state.hardware[cid]));
+    if (requested.length > 0) {
+      const nextSlots = [...requested.slice(0, 3)];
+      for (const cid of state.activeSlots) {
+        if (nextSlots.length >= 3) break;
+        if (!nextSlots.includes(cid) && state.hardware[cid]) nextSlots.push(cid);
+      }
+      state.activeSlots = nextSlots;
+      ensureActiveSlots(3);
+      applied = true;
+    }
+  }
+
+  const taskParam = params.get("task");
+  if (taskParam && state.tasksDoc && Array.isArray(state.tasksDoc.tasks)) {
+    const found = state.tasksDoc.tasks.find(t => t.id === taskParam);
+    if (found) {
+      state.selectedTaskId = found.id;
+      state.stepIndex = {};
+      state.expandedCategories.add(found.category);
+      applied = true;
+    }
+  }
+
+  const syncParam = params.get("sync");
+  if (syncParam !== null) {
+    state.syncSteps = (syncParam === "1" || syncParam.toLowerCase() === "true");
+    applied = true;
+  }
+
+  state.focusedSlot = Math.min(state.focusedSlot, state.compareCount - 1);
+  return applied;
 }
 
 function ensureActiveSlots(minSlots) {
@@ -143,6 +234,122 @@ function getTaskSupportCount(taskId, activeCalcIds) {
   return count;
 }
 
+function isEditableTarget(el) {
+  if (!el) return false;
+  const tag = (el.tagName || "").toUpperCase();
+  return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || Boolean(el.isContentEditable);
+}
+
+function updateTopbarControls() {
+  const segControl = document.getElementById("compareSegControl");
+  if (segControl) {
+    segControl.querySelectorAll(".seg-btn").forEach(btn => {
+      const isCurrent = Number(btn.dataset.count) === state.compareCount;
+      btn.classList.toggle("active", isCurrent);
+      btn.setAttribute("aria-pressed", String(isCurrent));
+    });
+  }
+  const syncBtn = document.getElementById("syncStepsBtn");
+  if (syncBtn) {
+    const showSync = state.compareCount > 1;
+    syncBtn.classList.toggle("hidden", !showSync);
+    syncBtn.classList.toggle("is-active", showSync && state.syncSteps);
+    syncBtn.setAttribute("aria-pressed", String(showSync && state.syncSteps));
+  }
+}
+
+function setCompareCount(nextCount) {
+  const clamped = Math.min(3, Math.max(1, Number(nextCount) || 2));
+  if (clamped === state.compareCount) return;
+  state.compareCount = clamped;
+  state.focusedSlot = Math.min(state.focusedSlot, state.compareCount - 1);
+  ensureActiveSlots(state.compareCount);
+  updateTopbarControls();
+  syncUrlHash();
+  renderSidebar();
+  renderStage();
+}
+
+function getSlotStepCount(slotIdx) {
+  if (!state.tasksDoc || !state.selectedTaskId) return 0;
+  const task = state.tasksDoc.tasks.find(t => t.id === state.selectedTaskId);
+  if (!task) return 0;
+  const calcId = state.activeSlots[slotIdx];
+  const proc = (state.procedures[calcId] || {})[task.id];
+  if (!proc) return 0;
+  return resolveProcedureView(calcId, slotIdx, task, proc).steps.length;
+}
+
+function getTargetStepSlots(syncAll) {
+  const useAll = (Boolean(syncAll) || state.syncSteps) && state.compareCount > 1;
+  if (useAll) {
+    return Array.from({ length: state.compareCount }, (_, idx) => idx);
+  }
+  const clamped = Math.min(Math.max(0, state.focusedSlot), state.compareCount - 1);
+  state.focusedSlot = clamped;
+  return [clamped];
+}
+
+function stepSlots(delta, { syncAll = false } = {}) {
+  const targets = getTargetStepSlots(syncAll);
+  let changed = false;
+  for (const idx of targets) {
+    const len = getSlotStepCount(idx);
+    if (len <= 0) continue;
+    const cur = state.stepIndex[idx] ?? 0;
+    const next = Math.min(len - 1, Math.max(0, cur + delta));
+    if (next !== cur) {
+      state.stepIndex[idx] = next;
+      changed = true;
+    }
+  }
+  if (changed) renderStage();
+}
+
+function jumpSlots(toEnd, { syncAll = false } = {}) {
+  const targets = getTargetStepSlots(syncAll);
+  let changed = false;
+  for (const idx of targets) {
+    const len = getSlotStepCount(idx);
+    if (len <= 0) continue;
+    const cur = state.stepIndex[idx] ?? 0;
+    const next = toEnd ? len - 1 : 0;
+    if (next !== cur) {
+      state.stepIndex[idx] = next;
+      changed = true;
+    }
+  }
+  if (changed) renderStage();
+}
+
+async function copyShareLink() {
+  syncUrlHash();
+  const url = window.location.href;
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(url);
+      showToast("Shareable link copied to clipboard!");
+      return;
+    }
+  } catch (_) {
+    // Fall through to execCommand fallback
+  }
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = url;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    document.body.removeChild(ta);
+    showToast("Shareable link copied to clipboard!");
+  } catch (_) {
+    showToast(`Shareable URL: ${url}`);
+  }
+}
+
 function bindUI() {
   const searchInput = document.getElementById("taskSearch");
   const clearSearchBtn = document.getElementById("clearSearchBtn");
@@ -197,26 +404,34 @@ function bindUI() {
     renderSidebar();
   });
 
+  const syncStepsBtn = document.getElementById("syncStepsBtn");
+  if (syncStepsBtn) {
+    syncStepsBtn.addEventListener("click", () => {
+      state.syncSteps = !state.syncSteps;
+      updateTopbarControls();
+      syncUrlHash();
+      renderStage();
+      showToast(state.syncSteps
+        ? "Sync Steps ON — all visible calculators step together."
+        : "Sync Steps OFF — stepping focused calculator individually.");
+    });
+  }
+
+  const copyLinkBtn = document.getElementById("copyLinkBtn");
+  if (copyLinkBtn) {
+    copyLinkBtn.addEventListener("click", () => copyShareLink());
+  }
+
+  const printBtn = document.getElementById("printBtn");
+  if (printBtn) {
+    printBtn.addEventListener("click", () => window.print());
+  }
+
   const segControl = document.getElementById("compareSegControl");
   if (segControl) {
-    const segBtns = Array.from(segControl.querySelectorAll(".seg-btn"));
-    const syncSegButtons = () => {
-      segBtns.forEach(btn => {
-        const isCurrent = Number(btn.dataset.count) === state.compareCount;
-        btn.classList.toggle("active", isCurrent);
-        btn.setAttribute("aria-pressed", String(isCurrent));
-      });
-    };
-    syncSegButtons();
-    segBtns.forEach(btn => {
+    Array.from(segControl.querySelectorAll(".seg-btn")).forEach(btn => {
       btn.addEventListener("click", () => {
-        const nextCount = Math.min(3, Math.max(1, Number(btn.dataset.count) || 2));
-        if (nextCount === state.compareCount) return;
-        state.compareCount = nextCount;
-        ensureActiveSlots(state.compareCount);
-        syncSegButtons();
-        renderSidebar();
-        renderStage();
+        setCompareCount(Number(btn.dataset.count) || 2);
       });
     });
   }
@@ -224,11 +439,25 @@ function bindUI() {
   const openCoverageBtn = document.getElementById("openCoverageBtn");
   const closeCoverageBtn = document.getElementById("closeCoverageBtn");
   const coverageModal = document.getElementById("coverageModal");
+  const openShortcutsBtn = document.getElementById("openShortcutsBtn");
+  const closeShortcutsBtn = document.getElementById("closeShortcutsBtn");
+  const shortcutsModal = document.getElementById("shortcutsModal");
 
-  const closeCoverageModal = () => {
-    coverageModal.classList.add("hidden");
+  const closeCoverageModal = () => coverageModal.classList.add("hidden");
+  const closeShortcutsModal = () => shortcutsModal && shortcutsModal.classList.add("hidden");
+  const toggleShortcutsModal = () => {
+    if (!shortcutsModal) return;
+    const isHidden = shortcutsModal.classList.contains("hidden");
+    if (isHidden) {
+      closeCoverageModal();
+      shortcutsModal.classList.remove("hidden");
+    } else {
+      closeShortcutsModal();
+    }
   };
+
   openCoverageBtn.addEventListener("click", () => {
+    closeShortcutsModal();
     renderCoverageModal();
     coverageModal.classList.remove("hidden");
   });
@@ -236,9 +465,99 @@ function bindUI() {
   coverageModal.addEventListener("click", (e) => {
     if (e.target === coverageModal) closeCoverageModal();
   });
+
+  if (openShortcutsBtn && shortcutsModal) {
+    openShortcutsBtn.addEventListener("click", toggleShortcutsModal);
+    closeShortcutsBtn.addEventListener("click", closeShortcutsModal);
+    shortcutsModal.addEventListener("click", (e) => {
+      if (e.target === shortcutsModal) closeShortcutsModal();
+    });
+  }
+
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && !coverageModal.classList.contains("hidden")) {
-      closeCoverageModal();
+    const shortcutsOpen = shortcutsModal && !shortcutsModal.classList.contains("hidden");
+    const coverageOpen = !coverageModal.classList.contains("hidden");
+
+    if (e.key === "Escape") {
+      if (shortcutsOpen) {
+        e.preventDefault();
+        closeShortcutsModal();
+        return;
+      }
+      if (coverageOpen) {
+        e.preventDefault();
+        closeCoverageModal();
+        return;
+      }
+      if (document.activeElement === searchInput) {
+        e.preventDefault();
+        if (searchInput.value.length > 0) {
+          searchInput.value = "";
+          updateSearch("");
+        }
+        searchInput.blur();
+      }
+      return;
+    }
+
+    if (isEditableTarget(e.target) || e.ctrlKey || e.metaKey || e.altKey) {
+      return;
+    }
+
+    if (e.key === "?") {
+      e.preventDefault();
+      toggleShortcutsModal();
+      return;
+    }
+
+    if (shortcutsOpen || coverageOpen) {
+      return;
+    }
+
+    if (e.key === "/") {
+      e.preventDefault();
+      setTimeout(() => {
+        searchInput.focus();
+        searchInput.select();
+      }, 0);
+      return;
+    }
+
+    if (e.key === "1" || e.key === "2" || e.key === "3") {
+      e.preventDefault();
+      setCompareCount(Number(e.key));
+      return;
+    }
+
+    if (e.key === "ArrowRight") {
+      e.preventDefault();
+      stepSlots(+1, { syncAll: e.shiftKey });
+      return;
+    }
+
+    if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      stepSlots(-1, { syncAll: e.shiftKey });
+      return;
+    }
+
+    if (e.key === "Home") {
+      e.preventDefault();
+      jumpSlots(false, { syncAll: e.shiftKey });
+      return;
+    }
+
+    if (e.key === "End") {
+      e.preventDefault();
+      jumpSlots(true, { syncAll: e.shiftKey });
+    }
+  });
+
+  window.addEventListener("hashchange", () => {
+    if (applyUrlHash()) {
+      updateTopbarControls();
+      renderSidebar();
+      renderStage();
     }
   });
 
@@ -269,6 +588,7 @@ function bindUI() {
     }
     if (loaded > 0) {
       showToast(`Loaded ${loaded} local JSON pack(s) dynamically — no rebuild needed!`);
+      syncUrlHash();
       renderSidebar();
       renderStage();
       if (!coverageModal.classList.contains("hidden")) renderCoverageModal();
@@ -502,6 +822,7 @@ function renderSidebar({ resetScroll = false } = {}) {
           state.selectedTaskId = t.id;
           state.stepIndex = {}; // reset steppers to step 0
           state.expandedCategories.add(category.id);
+          syncUrlHash();
           renderSidebar();
           renderStage();
         };
@@ -676,10 +997,21 @@ function renderCalculatorCard(calcId, slotIdx, task) {
   const proc = (state.procedures[calcId] || {})[task.id];
   if (state.stepIndex[slotIdx] === undefined) state.stepIndex[slotIdx] = 0;
 
+  const isFocusedCard = state.compareCount > 1 && !state.syncSteps && state.focusedSlot === slotIdx;
   const card = document.createElement("div");
-  card.className = "calc-card";
+  card.className = "calc-card" + (isFocusedCard ? " is-keyboard-focus" : "");
+  card.dataset.slotIndex = String(slotIdx);
+  card.addEventListener("pointerdown", () => {
+    if (state.focusedSlot !== slotIdx) {
+      state.focusedSlot = slotIdx;
+      document.querySelectorAll(".calc-card").forEach(el => {
+        const isCurrent = state.compareCount > 1 && !state.syncSteps && Number(el.dataset.slotIndex) === slotIdx;
+        el.classList.toggle("is-keyboard-focus", isCurrent);
+      });
+    }
+  });
 
-  // Header with sorted calculator switcher + Brand/A-Z toggle + paradigm badge
+  // Header with sorted calculator switcher + Brand/A-Z toggle + print title + paradigm badge
   const header = document.createElement("div");
   header.className = "calc-card-header";
   const selectGroup = document.createElement("div");
@@ -690,8 +1022,10 @@ function renderCalculatorCard(calcId, slotIdx, task) {
   select.setAttribute("aria-label", `Select calculator ${slotIdx + 1}`);
   populateCalculatorSelect(select, calcId);
   select.onchange = (e) => {
+    state.focusedSlot = slotIdx;
     state.activeSlots[slotIdx] = e.target.value;
     state.stepIndex[slotIdx] = 0;
+    syncUrlHash();
     renderSidebar();
     renderStage();
   };
@@ -710,10 +1044,14 @@ function renderCalculatorCard(calcId, slotIdx, task) {
 
   selectGroup.append(select, sortBtn);
 
+  const printTitle = document.createElement("div");
+  printTitle.className = "print-calc-title";
+  printTitle.innerHTML = `${hw.name}<span>${hw.brand || ""}</span>`;
+
   const badge = document.createElement("span");
   badge.className = "paradigm-badge";
   badge.textContent = hw.paradigm;
-  header.append(selectGroup, badge);
+  header.append(selectGroup, printTitle, badge);
   card.appendChild(header);
 
   if (!proc) {
@@ -739,19 +1077,40 @@ function renderCalculatorCard(calcId, slotIdx, task) {
   const controls = document.createElement("div");
   controls.className = "step-controls";
 
+  const isSyncedMulti = state.syncSteps && state.compareCount > 1;
+  let canStepPrev = curStepIdx > 0;
+  let canStepNext = curStepIdx < steps.length - 1;
+  if (isSyncedMulti) {
+    canStepPrev = false;
+    canStepNext = false;
+    for (let idx = 0; idx < state.compareCount; idx++) {
+      const len = getSlotStepCount(idx);
+      if (len <= 0) continue;
+      const cur = state.stepIndex[idx] ?? 0;
+      if (cur > 0) canStepPrev = true;
+      if (cur < len - 1) canStepNext = true;
+    }
+  }
+
   const prevBtn = document.createElement("button");
   prevBtn.type = "button";
   prevBtn.className = "step-btn";
   prevBtn.textContent = "← Prev";
-  prevBtn.disabled = curStepIdx <= 0;
-  prevBtn.onclick = () => { state.stepIndex[slotIdx] = curStepIdx - 1; renderStage(); };
+  prevBtn.disabled = !canStepPrev;
+  prevBtn.onclick = () => {
+    state.focusedSlot = slotIdx;
+    stepSlots(-1, { syncAll: isSyncedMulti });
+  };
 
   const nextBtn = document.createElement("button");
   nextBtn.type = "button";
   nextBtn.className = "step-btn";
   nextBtn.textContent = "Next →";
-  nextBtn.disabled = curStepIdx >= steps.length - 1;
-  nextBtn.onclick = () => { state.stepIndex[slotIdx] = curStepIdx + 1; renderStage(); };
+  nextBtn.disabled = !canStepNext;
+  nextBtn.onclick = () => {
+    state.focusedSlot = slotIdx;
+    stepSlots(+1, { syncAll: isSyncedMulti });
+  };
 
   controls.append(prevBtn, nextBtn);
 
@@ -764,6 +1123,7 @@ function renderCalculatorCard(calcId, slotIdx, task) {
     setupBtn.textContent = getSetupButtonLabel(view.implementedPrereqs, view.setupEnabled, totalSetupSteps);
     setupBtn.title = "Prepend prerequisite setup steps: " + view.implementedPrereqs.map(p => p.title).join(" → ");
     setupBtn.onclick = () => {
+      state.focusedSlot = slotIdx;
       const nextOn = !view.setupEnabled;
       state.includeSetup[view.stateKey] = nextOn;
       state.stepIndex[slotIdx] = nextOn ? 0 : Math.max(0, curStepIdx - view.setupCount);
@@ -804,6 +1164,7 @@ function renderCalculatorCard(calcId, slotIdx, task) {
       tab.textContent = br.label;
       if (br.summary) tab.title = br.summary;
       tab.onclick = () => {
+        state.focusedSlot = slotIdx;
         if (isSelected) return;
         state.selectedBranch[view.stateKey] = br.id;
         state.stepIndex[slotIdx] = view.setupCount + view.sharedCount;
@@ -858,10 +1219,39 @@ function renderCalculatorCard(calcId, slotIdx, task) {
     } else {
       pill.textContent = formatStepBadge(s, hw);
     }
-    pill.onclick = () => { state.stepIndex[slotIdx] = i; renderStage(); };
+    pill.onclick = () => {
+      state.focusedSlot = slotIdx;
+      state.stepIndex[slotIdx] = i;
+      renderStage();
+    };
     strip.appendChild(pill);
   });
   card.appendChild(strip);
+
+  // Print-only full numbered step list (hidden on screen via CSS)
+  const printStepsList = document.createElement("ol");
+  printStepsList.className = "print-steps-list";
+  steps.forEach(s => {
+    const li = document.createElement("li");
+    const prefix = s._isSetup ? "[Setup] " : "";
+    const badgeStrong = document.createElement("strong");
+    badgeStrong.textContent = `${prefix}${formatStepBadge(s, hw)}`;
+    li.appendChild(badgeStrong);
+    if (s.explain) {
+      li.appendChild(document.createTextNode(` — ${s.explain}`));
+    }
+    if (s.lcd_preview) {
+      const compactLcd = String(s.lcd_preview).replace(/\s*\n\s*/g, " | ").trim();
+      if (compactLcd) {
+        const lcdSpan = document.createElement("span");
+        lcdSpan.className = "print-step-lcd";
+        lcdSpan.textContent = compactLcd;
+        li.appendChild(lcdSpan);
+      }
+    }
+    printStepsList.appendChild(li);
+  });
+  card.appendChild(printStepsList);
 
   // Explanation box
   const exp = document.createElement("div");
@@ -910,6 +1300,14 @@ function renderCalculatorCard(calcId, slotIdx, task) {
     });
     regBox.appendChild(regGrid);
     card.appendChild(regBox);
+  }
+
+  // Print-only manual reference footer
+  if (proc._manualRef) {
+    const refEl = document.createElement("div");
+    refEl.className = "print-manual-ref";
+    refEl.textContent = `Reference: ${proc._manualRef}`;
+    card.appendChild(refEl);
   }
 
   return card;
@@ -1366,6 +1764,7 @@ function renderCoverageModal() {
               state.stepIndex = {};
               if (taskObj) state.expandedCategories.add(taskObj.category);
               document.getElementById("coverageModal").classList.add("hidden");
+              syncUrlHash();
               renderSidebar();
               renderStage();
             };

@@ -23,7 +23,19 @@
     "lines": 1,
     "has_soft_menus": false,
     "soft_menu_slots": 0,
-    "default_text": "0.0000"
+    "default_text": "0.0000",
+    "bg_color": "#b7be9e",
+    "text_color": "#1a2015",
+    "font_style": "7-segment",
+    "annunciators": [
+      "f",
+      "g",
+      "USER",
+      "RAD",
+      "GRAD",
+      "C",
+      "PRGM"
+    ]
   },
   "shift_layers": {
     "f": {

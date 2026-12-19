@@ -23,7 +23,18 @@
     "lines": 7,
     "has_soft_menus": true,
     "soft_menu_slots": 6,
-    "default_text": "4:\n3:\n2:\n1: 0."
+    "default_text": "4:\n3:\n2:\n1: 0.",
+    "bg_color": "#c9d1c8",
+    "text_color": "#141d16",
+    "font_style": "graphing",
+    "annunciators": [
+      "↰",
+      "↱",
+      "ALPHA",
+      "RAD",
+      "XYZ",
+      "RPN"
+    ]
   },
   "shift_layers": {
     "left": {

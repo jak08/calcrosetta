@@ -23,7 +23,17 @@
     "lines": 1,
     "has_soft_menus": false,
     "soft_menu_slots": 0,
-    "default_text": "0 h"
+    "default_text": "0 h",
+    "bg_color": "#b3bc9d",
+    "text_color": "#181e15",
+    "font_style": "7-segment",
+    "annunciators": [
+      "f",
+      "g",
+      "C",
+      "G",
+      "PRGM"
+    ]
   },
   "shift_layers": {
     "f": {

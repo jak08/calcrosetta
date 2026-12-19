@@ -53,6 +53,44 @@ body {
 .btn-secondary { background: var(--panel-alt); color: var(--text); }
 .btn-secondary:hover { border-color: var(--accent); }
 
+.seg-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px 4px 3px 9px;
+  border-radius: 9px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+.seg-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  margin-right: 5px;
+}
+.seg-btn {
+  min-width: 28px;
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+.seg-btn:hover { color: var(--text); background: var(--panel-alt); }
+.seg-btn.active {
+  background: #2563eb;
+  border-color: #60a5fa;
+  color: #fff;
+  box-shadow: 0 1px 6px rgba(37, 99, 235, 0.45);
+}
+
 .workspace {
   display: grid;
   grid-template-columns: 320px 1fr;
@@ -386,6 +424,16 @@ body {
   grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
   gap: 20px;
 }
+.calc-grid[data-slots="1"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+.calc-grid[data-slots="2"] {
+  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+}
+.calc-grid[data-slots="3"] {
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 14px;
+}
 
 .calc-card {
   background: var(--panel);
@@ -395,17 +443,38 @@ body {
   display: flex;
   flex-direction: column;
   gap: 14px;
+  min-width: 0;
+}
+.calc-grid[data-slots="3"] .calc-card {
+  padding: 12px;
+  gap: 10px;
+}
+.calc-grid[data-slots="3"] .chassis {
+  padding: 10px;
 }
 .calc-card-header {
-  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  min-width: 0;
+}
+.calc-select-group {
+  display: flex; align-items: center; gap: 6px; flex: 1; min-width: 0;
 }
 .calc-select {
   background: var(--bg); color: var(--text); border: 1px solid var(--border);
-  padding: 6px 10px; border-radius: 8px; font-size: 14px; font-weight: 700;
+  padding: 6px 10px; border-radius: 8px; font-size: 13.5px; font-weight: 700;
+  flex: 1; min-width: 0; max-width: 100%;
 }
+.calc-sort-btn {
+  padding: 5px 8px; border-radius: 7px; border: 1px solid var(--border);
+  background: var(--bg); color: var(--muted); font-size: 10.5px; font-weight: 700;
+  cursor: pointer; white-space: nowrap; flex-shrink: 0;
+  transition: border-color 0.14s ease, color 0.14s ease;
+}
+.calc-sort-btn:hover { border-color: var(--accent); color: var(--text); }
 .paradigm-badge {
   font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px;
   background: #27272a; color: var(--gold); border: 1px solid #3f3f46;
+  flex-shrink: 0;
 }
 
 /* Stepper controls */
@@ -453,28 +522,113 @@ body {
 .lcd {
   background: #9ea88e; color: #161b12;
   border: 3px solid #111; border-radius: 6px;
-  padding: 8px 10px; margin-bottom: 12px;
+  padding: 7px 10px; margin-bottom: 12px;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  min-height: 54px; display: flex; flex-direction: column; justify-content: space-between;
+  min-height: 58px; display: flex; flex-direction: column; justify-content: space-between;
+  box-shadow: inset 0 2px 6px rgba(0,0,0,0.22), inset 0 0 0 1px rgba(0,0,0,0.12);
+  position: relative;
 }
-.lcd[data-lines="2"] { min-height: 64px; }
-.lcd[data-lines="4"] { min-height: 92px; }
-.lcd[data-type="graphing"] { min-height: 126px; }
+.lcd[data-font-style="7-segment"] {
+  min-height: 60px;
+  padding: 8px 12px 5px;
+}
+.lcd[data-font-style="dot-matrix"][data-lines="2"] {
+  min-height: 76px;
+  background-image: radial-gradient(rgba(0,0,0,0.045) 0.6px, transparent 0.6px);
+  background-size: 3px 3px;
+}
+.lcd[data-font-style="dot-matrix"][data-lines="4"] {
+  min-height: 104px;
+  background-image: radial-gradient(rgba(0,0,0,0.035) 0.5px, transparent 0.5px);
+  background-size: 3px 3px;
+}
+.lcd[data-font-style="graphing"] {
+  min-height: 138px;
+  padding: 6px 9px 7px;
+  background-image: linear-gradient(rgba(0,0,0,0.025) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(0,0,0,0.025) 1px, transparent 1px);
+  background-size: 4px 4px;
+}
+
+.lcd-annunciators {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  flex-wrap: nowrap; overflow: hidden;
+  font-size: clamp(7.5px, 2.2cqw, 9.5px);
+  font-weight: 800; letter-spacing: 0.4px;
+  user-select: none;
+}
+.chassis[data-orientation="landscape"] .lcd-annunciators {
+  font-size: clamp(8px, 1.45cqw, 10px);
+}
+.lcd-annunciators.pos-top {
+  padding-bottom: 4px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid rgba(0,0,0,0.16);
+}
+.lcd-annunciators.pos-bottom {
+  padding-top: 4px;
+  margin-top: 4px;
+  border-top: 1px solid rgba(0,0,0,0.1);
+}
+.lcd-ann {
+  opacity: 0.18;
+  padding: 0 3px;
+  border-radius: 2px;
+  white-space: nowrap;
+  transition: opacity 0.12s ease, background 0.12s ease;
+}
+.lcd-ann.is-on {
+  opacity: 1;
+  background: rgba(0,0,0,0.14);
+}
+.lcd[data-font-style="7-segment"] .lcd-ann.is-on {
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 .lcd-text {
   font-size: clamp(11.5px, 3.6cqw, 15px);
   font-weight: 700;
   line-height: 1.25;
   white-space: pre-line;
   text-align: right;
+  font-variant-numeric: tabular-nums;
 }
-.lcd[data-type="graphing"] .lcd-text {
-  font-size: clamp(10.5px, 3.1cqw, 13px);
+.lcd[data-font-style="7-segment"] .lcd-text {
+  font-size: clamp(14px, 3.2cqw, 19px);
+  letter-spacing: 0.08em;
+  line-height: 1.15;
+  text-shadow: 1px 1px 0 rgba(0,0,0,0.08);
+}
+.lcd[data-font-style="dot-matrix"][data-lines="4"] .lcd-text {
+  display: flex; flex-direction: column; gap: 2px; flex: 1;
+  font-size: clamp(10.5px, 3.15cqw, 13.5px);
+  text-align: left;
+  white-space: normal;
+}
+.lcd-line {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.lcd-line.lcd-line-result {
+  text-align: right;
+  font-weight: 800;
+  margin-top: auto;
+  font-size: 1.08em;
+}
+.lcd[data-font-style="graphing"] .lcd-text {
+  font-size: clamp(10.5px, 3.05cqw, 13px);
   line-height: 1.28;
   text-align: left;
   white-space: pre-wrap;
+  flex: 1;
 }
 .chassis[data-orientation="landscape"] .lcd-text {
   font-size: clamp(13px, 2.5cqw, 16px);
+}
+.chassis[data-orientation="landscape"] .lcd[data-font-style="7-segment"] .lcd-text {
+  font-size: clamp(15px, 3.1cqw, 20px);
 }
 .lcd-softmenu {
   display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 3px; margin-top: 6px;

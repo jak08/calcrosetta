@@ -23,7 +23,18 @@
     "lines": 2,
     "has_soft_menus": false,
     "soft_menu_slots": 0,
-    "default_text": "0.0000\n0.0000"
+    "default_text": "0.0000\n0.0000",
+    "bg_color": "#aebaa0",
+    "text_color": "#151f14",
+    "font_style": "dot-matrix",
+    "annunciators": [
+      "↰",
+      "↱",
+      "ALG",
+      "RPN",
+      "RAD",
+      "PRGM"
+    ]
   },
   "shift_layers": {
     "left": {

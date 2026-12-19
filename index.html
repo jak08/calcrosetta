@@ -23,7 +23,12 @@
         + Load Local JSON Pack
         <input type="file" id="packUploader" accept=".json" multiple hidden />
       </label>
-      <button id="toggleCompareBtn" class="btn btn-primary">Compare: Side-by-Side</button>
+      <div class="seg-control" id="compareSegControl" role="group" aria-label="Calculators in view">
+        <span class="seg-label">View</span>
+        <button type="button" class="seg-btn" data-count="1" aria-pressed="false" title="Single calculator view">1</button>
+        <button type="button" class="seg-btn active" data-count="2" aria-pressed="true" title="Compare 2 calculators side-by-side">2</button>
+        <button type="button" class="seg-btn" data-count="3" aria-pressed="false" title="Compare 3 calculators side-by-side">3</button>
+      </div>
     </div>
   </header>
 

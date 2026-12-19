@@ -15,13 +15,15 @@ const state = {
   expandedCategories: new Set(),
   searchCollapsedCategories: new Set(),
   selectedTaskId: null,
-  compareMode: true,
-  activeSlots: ["hp15c", "hp42s"],
-  stepIndex: {}     // slotIndex -> current step index (or -1 for "show all")
+  compareCount: 2,          // 1, 2, or 3 calculators side-by-side
+  calcSortMode: "brand",    // "brand" (grouped <optgroup> A-Z) | "name" (flat A-Z)
+  activeSlots: [],          // populated dynamically from loaded hardware
+  stepIndex: {}             // slotIndex -> current step index (or -1 for "show all")
 };
 
 async function init() {
   await loadInitialData();
+  ensureActiveSlots(3);
   const firstTask = getFirstTaskInCategoryOrder();
   if (firstTask) {
     state.selectedTaskId = firstTask.id;
@@ -30,6 +32,19 @@ async function init() {
   bindUI();
   renderSidebar();
   renderStage();
+}
+
+function ensureActiveSlots(minSlots) {
+  const available = Object.keys(state.hardware);
+  if (available.length === 0) return;
+  state.activeSlots = state.activeSlots.filter(cid => Boolean(state.hardware[cid]));
+  for (const cid of available) {
+    if (state.activeSlots.length >= minSlots) break;
+    if (!state.activeSlots.includes(cid)) state.activeSlots.push(cid);
+  }
+  while (state.activeSlots.length < minSlots) {
+    state.activeSlots.push(available[0]);
+  }
 }
 
 function getFirstTaskInCategoryOrder() {
@@ -113,7 +128,8 @@ function registerCoverage(cov) {
 }
 
 function getActiveCalculatorIds() {
-  const rawSlots = state.compareMode ? state.activeSlots : [state.activeSlots[0]];
+  ensureActiveSlots(state.compareCount);
+  const rawSlots = state.activeSlots.slice(0, state.compareCount);
   return [...new Set(rawSlots.filter(cid => Boolean(state.hardware[cid])))];
 }
 
@@ -179,13 +195,29 @@ function bindUI() {
     renderSidebar();
   });
 
-  const compareBtn = document.getElementById("toggleCompareBtn");
-  compareBtn.addEventListener("click", () => {
-    state.compareMode = !state.compareMode;
-    compareBtn.textContent = state.compareMode ? "Compare: Side-by-Side" : "View: Single Calculator";
-    renderSidebar();
-    renderStage();
-  });
+  const segControl = document.getElementById("compareSegControl");
+  if (segControl) {
+    const segBtns = Array.from(segControl.querySelectorAll(".seg-btn"));
+    const syncSegButtons = () => {
+      segBtns.forEach(btn => {
+        const isCurrent = Number(btn.dataset.count) === state.compareCount;
+        btn.classList.toggle("active", isCurrent);
+        btn.setAttribute("aria-pressed", String(isCurrent));
+      });
+    };
+    syncSegButtons();
+    segBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const nextCount = Math.min(3, Math.max(1, Number(btn.dataset.count) || 2));
+        if (nextCount === state.compareCount) return;
+        state.compareCount = nextCount;
+        ensureActiveSlots(state.compareCount);
+        syncSegButtons();
+        renderSidebar();
+        renderStage();
+      });
+    });
+  }
 
   const openCoverageBtn = document.getElementById("openCoverageBtn");
   const closeCoverageBtn = document.getElementById("closeCoverageBtn");
@@ -482,6 +514,51 @@ function renderSidebar({ resetScroll = false } = {}) {
   list.scrollTop = prevScrollTop;
 }
 
+function compareTextNatural(a, b) {
+  return String(a || "").localeCompare(String(b || ""), undefined, {
+    numeric: true,
+    sensitivity: "base",
+    ignorePunctuation: true
+  });
+}
+
+function populateCalculatorSelect(select, selectedId) {
+  const hwList = Object.values(state.hardware);
+  if (state.calcSortMode === "brand") {
+    const byBrand = new Map();
+    for (const h of hwList) {
+      const brand = h.brand || "Other";
+      if (!byBrand.has(brand)) byBrand.set(brand, []);
+      byBrand.get(brand).push(h);
+    }
+    const brands = [...byBrand.keys()].sort(compareTextNatural);
+    for (const brand of brands) {
+      const group = document.createElement("optgroup");
+      group.label = brand;
+      const models = byBrand.get(brand).sort((a, b) => compareTextNatural(a.name, b.name));
+      for (const h of models) {
+        const opt = document.createElement("option");
+        opt.value = h.id;
+        opt.textContent = h.name;
+        if (h.id === selectedId) opt.selected = true;
+        group.appendChild(opt);
+      }
+      select.appendChild(group);
+    }
+  } else {
+    const sorted = [...hwList].sort((a, b) =>
+      compareTextNatural(a.name, b.name) || compareTextNatural(a.brand, b.brand)
+    );
+    for (const h of sorted) {
+      const opt = document.createElement("option");
+      opt.value = h.id;
+      opt.textContent = `${h.name} (${h.brand})`;
+      if (h.id === selectedId) opt.selected = true;
+      select.appendChild(opt);
+    }
+  }
+}
+
 function renderStage() {
   const task = state.tasksDoc.tasks.find(t => t.id === state.selectedTaskId);
   const banner = document.getElementById("taskBanner");
@@ -500,7 +577,9 @@ function renderStage() {
 
   const grid = document.getElementById("calcGrid");
   grid.innerHTML = "";
-  const slots = state.compareMode ? state.activeSlots : [state.activeSlots[0]];
+  ensureActiveSlots(state.compareCount);
+  grid.dataset.slots = String(state.compareCount);
+  const slots = state.activeSlots.slice(0, state.compareCount);
   slots.forEach((calcId, slotIdx) => {
     grid.appendChild(renderCalculatorCard(calcId, slotIdx, task));
   });
@@ -515,28 +594,41 @@ function renderCalculatorCard(calcId, slotIdx, task) {
   const card = document.createElement("div");
   card.className = "calc-card";
 
-  // Header with calculator switcher
+  // Header with sorted calculator switcher + Brand/A-Z toggle + paradigm badge
   const header = document.createElement("div");
   header.className = "calc-card-header";
+  const selectGroup = document.createElement("div");
+  selectGroup.className = "calc-select-group";
+
   const select = document.createElement("select");
   select.className = "calc-select";
-  Object.values(state.hardware).forEach(h => {
-    const opt = document.createElement("option");
-    opt.value = h.id;
-    opt.textContent = `${h.name} (${h.brand})`;
-    if (h.id === calcId) opt.selected = true;
-    select.appendChild(opt);
-  });
+  select.setAttribute("aria-label", `Select calculator ${slotIdx + 1}`);
+  populateCalculatorSelect(select, calcId);
   select.onchange = (e) => {
     state.activeSlots[slotIdx] = e.target.value;
     state.stepIndex[slotIdx] = 0;
     renderSidebar();
     renderStage();
   };
+
+  const sortBtn = document.createElement("button");
+  sortBtn.type = "button";
+  sortBtn.className = "calc-sort-btn";
+  sortBtn.textContent = state.calcSortMode === "brand" ? "Brand" : "A–Z";
+  sortBtn.title = state.calcSortMode === "brand"
+    ? "Grouped by Brand (click to sort flat A–Z)"
+    : "Sorted A–Z by Name (click to group by Brand)";
+  sortBtn.onclick = () => {
+    state.calcSortMode = state.calcSortMode === "brand" ? "name" : "brand";
+    renderStage();
+  };
+
+  selectGroup.append(select, sortBtn);
+
   const badge = document.createElement("span");
   badge.className = "paradigm-badge";
   badge.textContent = hw.paradigm;
-  header.append(select, badge);
+  header.append(selectGroup, badge);
   card.appendChild(header);
 
   if (!proc) {
@@ -650,6 +742,147 @@ function formatStepBadge(step, hw) {
   return base;
 }
 
+function escapeRegex(s) {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function computeActiveAnnunciators(hw, activeStep, previewText) {
+  const anns = hw.display?.annunciators || [];
+  const active = new Set();
+  if (anns.length === 0) return active;
+
+  const shiftLayers = hw.shift_layers || {};
+  const matchShiftToAnn = (layerId) => {
+    if (!layerId) return;
+    const layer = shiftLayers[layerId];
+    const candidates = new Set([layerId.toLowerCase()]);
+    if (layer && layer.label) {
+      candidates.add(layer.label.toLowerCase());
+      if (layer.label === "■") candidates.add("shift");
+      if (layer.label.toLowerCase() === "shift") candidates.add("s");
+    }
+    for (const ann of anns) {
+      if (candidates.has(ann.toLowerCase())) active.add(ann);
+    }
+  };
+
+  if (activeStep) {
+    if (activeStep.shift) matchShiftToAnn(activeStep.shift);
+    if (activeStep.key_id) {
+      const keyObj = (hw.keys || []).find(k => k.id === activeStep.key_id);
+      if (keyObj && keyObj.is_shift) matchShiftToAnn(keyObj.is_shift);
+    }
+  }
+
+  const text = String(previewText || "");
+  for (const ann of anns) {
+    if (active.has(ann)) continue;
+    // Skip pure shift symbols from accidental text matching; shift matching is handled above.
+    const isShiftLabel = Object.entries(shiftLayers).some(([id, l]) =>
+      id.toLowerCase() === ann.toLowerCase() ||
+      (l.label && l.label.toLowerCase() === ann.toLowerCase()) ||
+      (l.label === "■" && ann.toLowerCase() === "shift") ||
+      (l.label?.toLowerCase() === "shift" && ann === "S")
+    );
+    if (isShiftLabel) continue;
+
+    // Default paradigm / MathPrint / Natural-VPAM indicators
+    if (ann === hw.paradigm) { active.add(ann); continue; }
+    if ((ann === "MATH" || ann === "Math") && hw.paradigm !== "RPN") { active.add(ann); continue; }
+
+    // Match annunciator token in the live LCD preview
+    if (/^[A-Za-z0-9.]+$/.test(ann)) {
+      if (ann.length === 1) {
+        // Single-letter flags (C, G, D, R, M): require standalone uppercase token on display
+        if (new RegExp(`(^|\\s)${escapeRegex(ann)}(\\s|$)`).test(text)) active.add(ann);
+      } else {
+        if (new RegExp(`\\b${escapeRegex(ann)}\\b`, "i").test(text)) active.add(ann);
+      }
+    }
+  }
+
+  // Default angle indicator (DEG or D) on algebraic/MathPrint/VPAM screens when RAD/GRAD not active
+  if (!active.has("RAD") && !active.has("GRAD") && !active.has("R")) {
+    if (anns.includes("DEG")) active.add("DEG");
+    if (anns.includes("D") && hw.display?.font_style === "dot-matrix") active.add("D");
+  }
+
+  return active;
+}
+
+function renderLcdDisplay(hw, activeStep) {
+  const disp = hw.display || {};
+  const fontStyle = disp.font_style || disp.type || "7-segment";
+  const lineCount = disp.lines || 1;
+  const previewText = (activeStep && activeStep.lcd_preview) ? activeStep.lcd_preview : (disp.default_text || "0.0000");
+
+  const lcd = document.createElement("div");
+  lcd.className = "lcd";
+  lcd.dataset.type = disp.type || "7-segment";
+  lcd.dataset.fontStyle = fontStyle;
+  lcd.dataset.lines = String(lineCount);
+  if (disp.bg_color) lcd.style.backgroundColor = disp.bg_color;
+  if (disp.text_color) lcd.style.color = disp.text_color;
+
+  const anns = Array.isArray(disp.annunciators) ? disp.annunciators : [];
+  let annBar = null;
+  if (anns.length > 0) {
+    const lit = computeActiveAnnunciators(hw, activeStep, previewText);
+    annBar = document.createElement("div");
+    annBar.className = "lcd-annunciators " + (fontStyle === "7-segment" ? "pos-bottom" : "pos-top");
+    for (const ann of anns) {
+      const span = document.createElement("span");
+      span.className = "lcd-ann" + (lit.has(ann) ? " is-on" : "");
+      span.textContent = ann;
+      annBar.appendChild(span);
+    }
+  }
+
+  if (annBar && fontStyle !== "7-segment") {
+    lcd.appendChild(annBar);
+  }
+
+  const lcdText = document.createElement("div");
+  lcdText.className = "lcd-text";
+  if (fontStyle === "dot-matrix" && lineCount >= 4) {
+    const rawLines = String(previewText).split("\n");
+    rawLines.forEach((ln, idx) => {
+      const lineEl = document.createElement("div");
+      const trimmed = ln.trim();
+      const isLastResult =
+        rawLines.length >= 2 &&
+        idx === rawLines.length - 1 &&
+        (/^[=≈\-+]?\s*[\d.(]/.test(trimmed) || /^[\-+]?\d/.test(trimmed));
+      lineEl.className = "lcd-line" + (isLastResult ? " lcd-line-result" : "");
+      lineEl.textContent = ln || " ";
+      lcdText.appendChild(lineEl);
+    });
+  } else {
+    lcdText.textContent = previewText;
+  }
+  lcd.appendChild(lcdText);
+
+  if (annBar && fontStyle === "7-segment") {
+    lcd.appendChild(annBar);
+  }
+
+  if (disp.has_soft_menus) {
+    const menuBar = document.createElement("div");
+    menuBar.className = "lcd-softmenu";
+    const row = (activeStep && activeStep.menu_row) ? activeStep.menu_row : ["", "", "", "", "", ""];
+    for (let i = 0; i < (disp.soft_menu_slots || 6); i++) {
+      const slot = document.createElement("div");
+      const isTarget = activeStep && activeStep.type === "menu_select" && activeStep.menu_index === i;
+      slot.className = "soft-slot" + (isTarget ? " active-menu" : "");
+      slot.textContent = row[i] || "·";
+      menuBar.appendChild(slot);
+    }
+    lcd.appendChild(menuBar);
+  }
+
+  return lcd;
+}
+
 function renderKeypad(hw, proc, activeStep) {
   const dims = hw.dimensions || {};
   const orientation = dims.orientation ||
@@ -663,30 +896,8 @@ function renderKeypad(hw, proc, activeStep) {
   chassis.style.background = hw.theme.body_bg;
   chassis.style.maxWidth = `${maxWidthPx}px`;
 
-  // LCD Display
-  const lcd = document.createElement("div");
-  lcd.className = "lcd";
-  lcd.dataset.type = hw.display.type || "7-segment";
-  lcd.dataset.lines = String(hw.display.lines || 1);
-  const lcdText = document.createElement("div");
-  lcdText.className = "lcd-text";
-  lcdText.textContent = (activeStep && activeStep.lcd_preview) ? activeStep.lcd_preview : (hw.display.default_text || "0.0000");
-  lcd.appendChild(lcdText);
-
-  if (hw.display.has_soft_menus) {
-    const menuBar = document.createElement("div");
-    menuBar.className = "lcd-softmenu";
-    const row = (activeStep && activeStep.menu_row) ? activeStep.menu_row : ["", "", "", "", "", ""];
-    for (let i = 0; i < (hw.display.soft_menu_slots || 6); i++) {
-      const slot = document.createElement("div");
-      const isTarget = activeStep && activeStep.type === "menu_select" && activeStep.menu_index === i;
-      slot.className = "soft-slot" + (isTarget ? " active-menu" : "");
-      slot.textContent = row[i] || "·";
-      menuBar.appendChild(slot);
-    }
-    lcd.appendChild(menuBar);
-  }
-  chassis.appendChild(lcd);
+  // Authentic Machine-Representative LCD Display
+  chassis.appendChild(renderLcdDisplay(hw, activeStep));
 
   // Keys Grid — scale row height proportionally to the capped chassis width
   const keypad = document.createElement("div");
@@ -804,7 +1015,9 @@ function renderCoverageModal() {
   const subtitle = document.getElementById("coverageModalSubtitle");
   if (!body || !subtitle) return;
 
-  const calcs = Object.values(state.hardware);
+  const calcs = Object.values(state.hardware).sort((a, b) =>
+    compareTextNatural(a.brand, b.brand) || compareTextNatural(a.name, b.name)
+  );
   let totalPages = 0;
   let totalProcs = 0;
   for (const hw of calcs) {
@@ -962,7 +1175,7 @@ function renderCoverageModal() {
             jumpBtn.title = `Open ${item.taskId} on ${hw.name}`;
             jumpBtn.onclick = () => {
               const taskObj = state.tasksDoc.tasks.find(t => t.id === item.taskId);
-              if (!state.activeSlots.includes(hw.id)) {
+              if (!state.activeSlots.slice(0, state.compareCount).includes(hw.id)) {
                 state.activeSlots[0] = hw.id;
               }
               state.selectedTaskId = item.taskId;

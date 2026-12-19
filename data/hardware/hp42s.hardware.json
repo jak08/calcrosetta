@@ -23,7 +23,17 @@
     "lines": 2,
     "has_soft_menus": true,
     "soft_menu_slots": 6,
-    "default_text": "y: 0.0000\nx: 0.0000"
+    "default_text": "y: 0.0000\nx: 0.0000",
+    "bg_color": "#a8b698",
+    "text_color": "#141d12",
+    "font_style": "dot-matrix",
+    "annunciators": [
+      "SHIFT",
+      "RAD",
+      "GRAD",
+      "G",
+      "PRGM"
+    ]
   },
   "shift_layers": {
     "shift": {

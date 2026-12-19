@@ -121,6 +121,30 @@
         },
         "default_text": {
           "type": "string"
+        },
+        "bg_color": {
+          "type": "string",
+          "description": "Authentic LCD background color (CSS color value)."
+        },
+        "text_color": {
+          "type": "string",
+          "description": "Authentic LCD ink/segment foreground color (CSS color value)."
+        },
+        "font_style": {
+          "type": "string",
+          "enum": [
+            "7-segment",
+            "dot-matrix",
+            "graphing"
+          ],
+          "description": "Display typography and layout style."
+        },
+        "annunciators": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Machine-authentic LCD status/shift annunciator labels."
         }
       }
     },

@@ -85,8 +85,20 @@ def main():
                 errors.append(f"DUPLICATE KEY ID '{kid}' in {cid}")
             key_ids.add(kid)
 
+        disp = hw.get("display") or {}
+        for color_key in ("bg_color", "text_color"):
+            cval = disp.get(color_key)
+            if cval is not None and (not isinstance(cval, str) or not cval.strip()):
+                errors.append(f"INVALID display.{color_key} '{cval}' in {cid}")
+        fs = disp.get("font_style")
+        if fs is not None and fs not in ("7-segment", "dot-matrix", "graphing"):
+            errors.append(f"INVALID display.font_style '{fs}' in {cid}")
+        anns = disp.get("annunciators")
+        if anns is not None and (not isinstance(anns, list) or not all(isinstance(a, str) and a.strip() for a in anns)):
+            errors.append(f"INVALID display.annunciators in {cid}: must be an array of non-empty strings")
+
         shift_layers = set(hw.get("shift_layers", {}).keys())
-        soft_slots = hw.get("display", {}).get("soft_menu_slots", 0)
+        soft_slots = disp.get("soft_menu_slots", 0)
 
         calc_implemented = set()
         for p_file in calc_entry.get("procedure_files", []):

@@ -23,7 +23,17 @@
     "lines": 4,
     "has_soft_menus": false,
     "soft_menu_slots": 0,
-    "default_text": "DEG  MATHPRINT\n\n\n0"
+    "default_text": "DEG  MATHPRINT\n\n\n0",
+    "bg_color": "#cdd8d4",
+    "text_color": "#12202a",
+    "font_style": "dot-matrix",
+    "annunciators": [
+      "2nd",
+      "DEG",
+      "RAD",
+      "MATH",
+      "FIX"
+    ]
   },
   "shift_layers": {
     "2nd": {

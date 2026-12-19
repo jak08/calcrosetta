@@ -169,6 +169,18 @@
         "data/procedures/hpprime.base_n.json",
         "data/procedures/hpprime.programming.json"
       ]
+    },
+    {
+      "id": "ti84plusce",
+      "hardware_file": "data/hardware/ti84plusce.hardware.json",
+      "coverage_file": "data/coverage/ti84plusce.coverage.json",
+      "procedure_files": [
+        "data/procedures/ti84plusce.basics.json",
+        "data/procedures/ti84plusce.trig.json",
+        "data/procedures/ti84plusce.summation.json",
+        "data/procedures/ti84plusce.stats.json",
+        "data/procedures/ti84plusce.complex.json"
+      ]
     }
   ]
 }

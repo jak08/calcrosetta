@@ -1,0 +1,344 @@
+{
+  "calculator_id": "ti84plusce",
+  "manual_title": "TI-84 Plus CE Guidebooks (OS 5.7: Getting Started, Reference, Apps & TI-Basic)",
+  "total_manual_pages": 324,
+  "not_supported_tasks": [
+    "basics.stored_operations",
+    "trig.ratio_proportion",
+    "stats.math_box_qr",
+    "matrices.complex_matrices",
+    "matrices.eigenvalues",
+    "solver.nonlinear_systems",
+    "solver.double_integration",
+    "solver.expr_eval",
+    "solver.equation_library",
+    "cas.symbolic_diff_int",
+    "cas.simplify_expand_factor",
+    "cas.equation_writer",
+    "cas.trig_exp_rewrite",
+    "cas.polynomial_arithmetic",
+    "cas.limits_series_sums",
+    "cas.odes_laplace_fft",
+    "graphing.plot_3d",
+    "finance.depreciation",
+    "finance.bond_price_yield",
+    "finance.simple_interest",
+    "finance.odd_period_tvm",
+    "finance.mirr_after_tax",
+    "finance.leasing_advance",
+    "finance.bonds_30_360",
+    "base_n.mode_convert",
+    "base_n.word_size_sign",
+    "base_n.bitwise_logic",
+    "base_n.bit_shift_rotate",
+    "base_n.bit_manipulation",
+    "base_n.bit_masks",
+    "base_n.window_scroll",
+    "base_n.double_math_remainder",
+    "base_n.float_switch",
+    "base_n.status_flags",
+    "base_n.float_math",
+    "base_n.multiword_math",
+    "base_n.checksum_loop",
+    "base_n.ieee754_to_float",
+    "base_n.float_to_ieee754",
+    "programming.single_step",
+    "programming.indirect_addressing"
+  ],
+  "chapters": [
+    {
+      "chapter": "Getting Started: Home Screen, MathPrint™, Modes & Variables",
+      "tier": 1,
+      "planned_tasks": [
+        {
+          "title": "History Paste, Ans & ENTRY Recall (2nd ENTER / 2nd (−))",
+          "task_id": "basics.stack_manipulation"
+        },
+        {
+          "title": "Display Formats (NORMAL/SCI/ENG, FLOAT/0–9, MathPrint & AUTO/DEC/FRAC)",
+          "task_id": "basics.display_formats"
+        },
+        {
+          "title": "Angle Modes (RADIAN / DEGREE in MODE)",
+          "task_id": "basics.angle_modes"
+        },
+        {
+          "title": "Store & Recall Variables (STO► ALPHA A–Z, θ & 2nd RCL)",
+          "task_id": "basics.storage_recall_arithmetic"
+        }
+      ]
+    },
+    {
+      "chapter": "Math, Trig, Angle, Probability, Fractions & SciTools",
+      "tier": 1,
+      "planned_tasks": [
+        {
+          "title": "Logs, Powers, Roots, logBASE & MATH NUM (abs/round/iPart/fPart)",
+          "task_id": "trig.logs_powers_parts"
+        },
+        {
+          "title": "Hyperbolic & Inverse Hyperbolic Functions via CATALOG",
+          "task_id": "trig.hyperbolics"
+        },
+        {
+          "title": "DMS Angle Entry & ►DMS / Radian Overrides (2nd APPS ANGLE)",
+          "task_id": "trig.hms_conversion"
+        },
+        {
+          "title": "Combinatorics (nPr, nCr, !) & Random Numbers (MATH PROB)",
+          "task_id": "trig.combinatorics_random"
+        },
+        {
+          "title": "Fractions (ALPHA F1 / ►Frac), GCD/LCM & Finite Summation Σ(",
+          "task_id": "trig.fractions_pfactor_gcd"
+        },
+        {
+          "title": "Percentage, % Change & % of Total Workflows",
+          "task_id": "finance.percent_change"
+        },
+        {
+          "title": "Unit Conversions (APPS → SciTools Unit Converter)",
+          "task_id": "graphing.units_convert"
+        },
+        {
+          "title": "Physical Constants (APPS → SciTools Constants)",
+          "task_id": "trig.physical_constants"
+        }
+      ]
+    },
+    {
+      "chapter": "Lists, Statistics, Regression & Probability Distributions",
+      "tier": 1,
+      "planned_tasks": [
+        {
+          "title": "Clear Statistical Lists (STAT 4:ClrList L1,L2)",
+          "task_id": "summation.clear"
+        },
+        {
+          "title": "Enter Two-Variable Data in STAT Edit (L1, L2)",
+          "task_id": "summation.add_pair"
+        },
+        {
+          "title": "Delete or Edit a Statistical Entry in STAT Edit (DEL)",
+          "task_id": "summation.undo_pair"
+        },
+        {
+          "title": "Arithmetic Mean (1-Var Stats & 2-Var Stats)",
+          "task_id": "stats.mean"
+        },
+        {
+          "title": "Sample & Population Standard Deviation (Sx, σx)",
+          "task_id": "stats.sdev"
+        },
+        {
+          "title": "Linear Regression & Correlation (LinReg(ax+b) + STAT DIAGNOSTICS)",
+          "task_id": "stats.linear_regression"
+        },
+        {
+          "title": "Forecast ŷ via Stored RegEQ Y1(x)",
+          "task_id": "stats.forecast_y"
+        },
+        {
+          "title": "Weighted Mean via 1-Var Stats FreqList (L2)",
+          "task_id": "engineering.weighted_mean"
+        },
+        {
+          "title": "Root Mean Square (RMS) via List Math √(sum(L1²)/dim(L1))",
+          "task_id": "engineering.rms"
+        },
+        {
+          "title": "Probability Distributions (2nd VARS DISTR: Normal, Binomial & Poisson)",
+          "task_id": "stats.distributions"
+        }
+      ]
+    },
+    {
+      "chapter": "Complex Numbers (a+bi & re^(θi) Modes)",
+      "tier": 1,
+      "planned_tasks": [
+        {
+          "title": "Enter & Inspect Complex Numbers (MODE a+bi / re^(θi), 2nd i, real/imag/conj)",
+          "task_id": "complex.enter_and_inspect"
+        },
+        {
+          "title": "Complex Arithmetic (+, −, ×, ÷) on Home Screen",
+          "task_id": "complex.arithmetic"
+        },
+        {
+          "title": "Complex Polar ↔ Rectangular (MATH CPX: abs, angle, ►Polar, ►Rect)",
+          "task_id": "complex.polar_rect"
+        }
+      ]
+    },
+    {
+      "chapter": "List Operations, CellSheet Spreadsheet & Vectors",
+      "tier": 2,
+      "planned_tasks": [
+        {
+          "title": "List Formulas, Sorting (SortA/SortD), seq( & sum( (2nd LIST)",
+          "task_id": "stats.list_formulas"
+        },
+        {
+          "title": "2D Spreadsheet App (APPS → CelSheet Formulas & Ranges)",
+          "task_id": "stats.spreadsheet"
+        },
+        {
+          "title": "Polar ↔ Rectangular Coordinate Conversions (2nd ANGLE R►Pr/P►Rx)",
+          "task_id": "vectors.polar_to_rect"
+        },
+        {
+          "title": "2D Vector Addition & Resultant (SciTools Vector Calculator / List Sum)",
+          "task_id": "vectors.sum_resultant"
+        },
+        {
+          "title": "N-Dimensional Dot Product via List Product Sum sum(L1*L2)",
+          "task_id": "engineering.dot_product"
+        }
+      ]
+    },
+    {
+      "chapter": "Matrices & Linear Systems (2nd MATRIX & PlySmlt2 App)",
+      "tier": 2,
+      "planned_tasks": [
+        {
+          "title": "Dimension a Matrix [A]–[J] (2nd x⁻¹ MATRIX EDIT)",
+          "task_id": "matrices.dimension"
+        },
+        {
+          "title": "Enter Matrix Elements in Matrix Editor",
+          "task_id": "matrices.enter_elements"
+        },
+        {
+          "title": "Matrix Determinant (MATRIX MATH 1:det()",
+          "task_id": "matrices.determinant"
+        },
+        {
+          "title": "Matrix Inverse ([A]⁻¹), Transpose (ᵀ) & Identity",
+          "task_id": "matrices.inverse"
+        },
+        {
+          "title": "Solve Linear Systems (PlySmlt2, rref([A]) & [A]⁻¹[B])",
+          "task_id": "matrices.solve_linear_system"
+        },
+        {
+          "title": "Matrix Transpose, Row Operations, RREF & Residuals",
+          "task_id": "matrices.lu_norms_residuals"
+        }
+      ]
+    },
+    {
+      "chapter": "2D Graphing, Tables, Solvers & Numerical Calculus",
+      "tier": 2,
+      "planned_tasks": [
+        {
+          "title": "2D Function Plotting, Window, Trace & 2nd CALC (Zero/Max/Min/Intersect)",
+          "task_id": "graphing.plot_2d"
+        },
+        {
+          "title": "Parametric, Polar, Sequence & Conics Graphing (MODE / APPS Conics)",
+          "task_id": "graphing.polar_parametric_conic"
+        },
+        {
+          "title": "Function Tables (2nd TBLSET & 2nd TABLE Auto / Ask)",
+          "task_id": "solver.function_table"
+        },
+        {
+          "title": "Root Finding (MATH Numeric Solver, PlySmlt2 & Graph CALC Zero)",
+          "task_id": "solver.find_root"
+        },
+        {
+          "title": "Numerical Derivative (nDeriv) & Definite Integral (fnInt / Graph ∫f(x)dx)",
+          "task_id": "solver.numerical_integration"
+        },
+        {
+          "title": "Polynomial & Graphical Inequalities (APPS → Inequalz)",
+          "task_id": "solver.inequalities"
+        }
+      ]
+    },
+    {
+      "chapter": "Finance App (TVM Solver, Amortization, Cash Flows, Rates & Dates)",
+      "tier": 2,
+      "planned_tasks": [
+        {
+          "title": "Clear & Reset TVM Solver Fields (APPS 1:Finance → 1:TVM Solver)",
+          "task_id": "finance.tvm_clear"
+        },
+        {
+          "title": "Solve Loan / Mortgage Payment (PMT via ALPHA SOLVE)",
+          "task_id": "finance.tvm_payment"
+        },
+        {
+          "title": "Solve Present Value & Future Value (PV / FV)",
+          "task_id": "finance.tvm_pv_fv"
+        },
+        {
+          "title": "Solve for Term (N) & Interest Rate (I%)",
+          "task_id": "finance.tvm_n_and_i"
+        },
+        {
+          "title": "Annuity Timing Toggle (PMT: END / BEGIN)",
+          "task_id": "finance.tvm_beg_end"
+        },
+        {
+          "title": "Loan Amortization (Finance bal(, ΣPrn(, ΣInt()",
+          "task_id": "finance.amortization"
+        },
+        {
+          "title": "Uneven Cash Flows (Finance npv( & irr()",
+          "task_id": "finance.cashflow_npv_irr"
+        },
+        {
+          "title": "Review & Edit Cash Flow Lists (L1 / L2 in STAT Edit)",
+          "task_id": "finance.cashflow_review_edit"
+        },
+        {
+          "title": "Nominal ↔ Effective Rate Conversion (►Nom( & ►Eff()",
+          "task_id": "finance.rate_conversion"
+        },
+        {
+          "title": "Days Between Dates (Finance dbd()",
+          "task_id": "finance.date_math"
+        },
+        {
+          "title": "Balloon Loans & Deferred Annuities (TVM Solver)",
+          "task_id": "finance.balloon_and_deferred"
+        },
+        {
+          "title": "True APR with Loan Fees & Points (TVM Solver)",
+          "task_id": "finance.apr_with_fees"
+        }
+      ]
+    },
+    {
+      "chapter": "Memory Management, TI-Basic Programming & Graphics (DRAW)",
+      "tier": 3,
+      "planned_tasks": [
+        {
+          "title": "Memory Management, RAM/Archive & Reset (2nd + MEM)",
+          "task_id": "basics.memory_allocation"
+        },
+        {
+          "title": "Create TI-Basic Programs & Labels (PRGM NEW, Lbl / Return)",
+          "task_id": "programming.mode_and_labels"
+        },
+        {
+          "title": "Run & Call TI-Basic Programs (PRGM EXEC & Subroutines)",
+          "task_id": "programming.run_and_call"
+        },
+        {
+          "title": "Conditionals, Loops & Boolean Tests (If/Then/Else, For, While, 2nd TEST)",
+          "task_id": "programming.conditionals_and_flags"
+        },
+        {
+          "title": "Interactive Menus & Prompts (Menu(, Input, Prompt, Disp)",
+          "task_id": "programming.custom_menus"
+        },
+        {
+          "title": "Programmatic Graphics & Drawing (2nd PRGM DRAW: Line, Circle, Text, StorePic)",
+          "task_id": "programming.print_graphics"
+        }
+      ]
+    }
+  ]
+}

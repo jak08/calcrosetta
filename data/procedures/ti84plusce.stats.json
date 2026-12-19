@@ -1,0 +1,598 @@
+{
+  "calculator_id": "ti84plusce",
+  "topic": "Statistics, Regression, RMS & Distributions",
+  "manual_reference": "TI-84 Plus CE Reference Guide (OS 5.7), STAT CALC & DISTR (pp. 80–116)",
+  "procedures": [
+    {
+      "task_id": "stats.mean",
+      "prerequisites": [
+        "Enter data into L1 (1-variable) or L1 & L2 (2-variable) via STAT → 1:Edit"
+      ],
+      "prerequisite_task_ids": [
+        "summation.clear",
+        "summation.add_pair"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "STAT",
+          "explain": "Open the STAT menu."
+        },
+        {
+          "type": "key",
+          "key_id": "RIGHT",
+          "explain": "Press ► to open the STAT CALC tab.",
+          "lcd_preview": "EDIT [CALC] TESTS\n1:1-Var Stats\n2:2-Var Stats\n3:Med-Med\n4:LinReg(ax+b)"
+        }
+      ],
+      "branches": [
+        {
+          "id": "one_var_mean",
+          "label": "1-Variable Mean (1-Var Stats)",
+          "summary": "Compute x̄, Σx, Σx², n, and 5-number summary for list L1.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "NUM_1",
+              "explain": "Select 1:1-Var Stats.",
+              "lcd_preview": "1-Var Stats\nList:L1\nFreqList:\nCalculate"
+            },
+            {
+              "type": "key",
+              "key_id": "DOWN",
+              "explain": "Confirm List:L1 and leave FreqList blank (clear if previously set), then highlight Calculate."
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Run 1-Var Stats; x̄ appears on the very first output line.",
+              "lcd_preview": "1-Var Stats\n x̄=100.3\n Σx=601.8\n Σx²=60362.54\n Sx=.632455532\n σx=.5773502692\n n=6"
+            }
+          ],
+          "result_state": {
+            "x̄": "Arithmetic mean of L1 (also stored in VARS → 5:Statistics → 2:x̄)"
+          },
+          "hidden_registers_used": [
+            "L1–L6"
+          ]
+        },
+        {
+          "id": "two_var_mean",
+          "label": "2-Variable Means (2-Var Stats)",
+          "summary": "Compute both x̄ and ȳ simultaneously for paired data in L1 and L2.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "NUM_2",
+              "explain": "Select 2:2-Var Stats.",
+              "lcd_preview": "2-Var Stats\nXlist:L1\nYlist:L2\nFreqList:\nCalculate"
+            },
+            {
+              "type": "key",
+              "key_id": "DOWN",
+              "explain": "Verify Xlist:L1 and Ylist:L2, then move down to Calculate."
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Run 2-Var Stats; read x̄ at top and scroll ▼ for ȳ, Σy, Σy², and Σxy.",
+              "lcd_preview": "2-Var Stats\n x̄=2.875\n Σx=11.5\n n=4\n ȳ=59.5\n Σy=238"
+            }
+          ],
+          "result_state": {
+            "x̄, ȳ": "Means of L1 and L2 (scroll ▼ to inspect ȳ and Σxy)"
+          },
+          "hidden_registers_used": [
+            "L1–L6"
+          ]
+        }
+      ],
+      "result_state": {
+        "x̄": "Recallable anytime via VARS → 5:Statistics → x̄ / ȳ"
+      },
+      "hidden_registers_used": [
+        "L1–L6"
+      ]
+    },
+    {
+      "task_id": "stats.sdev",
+      "prerequisites": [
+        "Enter data into L1 (and L2 for 2-variable) via STAT → 1:Edit"
+      ],
+      "prerequisite_task_ids": [
+        "summation.clear",
+        "summation.add_pair"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "STAT",
+          "explain": "Open STAT."
+        },
+        {
+          "type": "key",
+          "key_id": "RIGHT",
+          "explain": "Open the CALC tab.",
+          "lcd_preview": "EDIT [CALC] TESTS\n1:1-Var Stats\n2:2-Var Stats"
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_1",
+          "explain": "Select 1:1-Var Stats (or 2:2-Var Stats for both Sx and Sy).",
+          "lcd_preview": "1-Var Stats\nList:L1\nFreqList:\nCalculate"
+        },
+        {
+          "type": "key",
+          "key_id": "DOWN",
+          "explain": "Highlight Calculate (leave FreqList empty unless using frequency weights)."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "explain": "Read Sx (sample standard deviation, n−1 denominator) vs. σx (population standard deviation, n denominator).",
+          "lcd_preview": "1-Var Stats\n x̄=100.3\n Σx=601.8\n Σx²=60362.54\n Sx=.632455532\n σx=.5773502692\n n=6"
+        }
+      ],
+      "result_state": {
+        "Sx": "Sample standard deviation (n − 1 denominator)",
+        "σx": "Population standard deviation (n denominator)"
+      },
+      "hidden_registers_used": [
+        "L1–L6"
+      ],
+      "notes": "Recall Sx or σx into Home calculations via VARS → 5:Statistics → 3:Sx or 4:σx."
+    },
+    {
+      "task_id": "stats.linear_regression",
+      "prerequisites": [
+        "Paired (x, y) data stored in L1 and L2; turn STAT DIAGNOSTICS: ON in MODE to display r and r²"
+      ],
+      "prerequisite_task_ids": [
+        "summation.clear",
+        "summation.add_pair"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "STAT",
+          "explain": "Open STAT."
+        },
+        {
+          "type": "key",
+          "key_id": "RIGHT",
+          "explain": "Switch to the CALC tab.",
+          "lcd_preview": "EDIT [CALC] TESTS\n1:1-Var Stats\n4:LinReg(ax+b)\n5:QuadReg\n8:LinReg(a+bx)"
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_4",
+          "explain": "Select 4:LinReg(ax+b) for slope a and intercept b (or 8:LinReg(a+bx) for AP Stats convention).",
+          "lcd_preview": "LinReg(ax+b)\nXlist:L1\nYlist:L2\nFreqList:\nStore RegEQ:\nCalculate"
+        },
+        {
+          "type": "key",
+          "key_id": "DOWN",
+          "explain": "Move down to Store RegEQ (optional: press ALPHA TRACE [F4] → 1:Y1 here to store the fitted line into Y1 automatically), then highlight Calculate.",
+          "lcd_preview": "LinReg(ax+b)\nXlist:L1\nYlist:L2\nStore RegEQ:Y1\n[Calculate]"
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "explain": "Compute least-squares slope a, y-intercept b, r², and correlation r (if r is missing, set MODE → STAT DIAGNOSTICS: ON).",
+          "lcd_preview": "LinReg\n y=ax+b\n a=19.875\n b=2.359375\n r²=.9999628\n r=.9999814"
+        }
+      ],
+      "result_state": {
+        "a": "Slope m (also saved in VARS → 5:Statistics → EQ → 2:a)",
+        "b": "Y-intercept (saved in EQ → 3:b)",
+        "r, r²": "Correlation & coefficient of determination (requires MODE STAT DIAGNOSTICS: ON)"
+      },
+      "hidden_registers_used": [
+        "L1–L6",
+        "Y1–Y0"
+      ],
+      "notes": "If r and r² do not appear after LinReg, press MODE, scroll down to STAT DIAGNOSTICS, select ON, and re-run LinReg."
+    },
+    {
+      "task_id": "stats.forecast_y",
+      "prerequisites": [
+        "Run LinReg(ax+b) with Store RegEQ: Y1 (so Y1 holds the full-precision fitted line)"
+      ],
+      "prerequisite_task_ids": [
+        "summation.clear",
+        "summation.add_pair",
+        "stats.linear_regression"
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "evaluate_y1",
+          "label": "Evaluate Stored Y1(x) on Home",
+          "summary": "Call the regression equation stored in Y1 using function notation Y1(x_target) for full-precision forecasting.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "ALPHA",
+              "explain": "On the Home screen, press ALPHA then TRACE [F4] for the quick Y-VARS popup (or VARS → Y-VARS → 1:Function)."
+            },
+            {
+              "type": "key",
+              "key_id": "TRACE",
+              "shift": "alpha",
+              "function": "F4",
+              "explain": "Open the F4 Y-VARS shortcut menu.",
+              "lcd_preview": "Y-VARS\n1:Y1\n2:Y2\n3:Y3"
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_1",
+              "explain": "Select 1:Y1.",
+              "lcd_preview": "Y1_"
+            },
+            {
+              "type": "key",
+              "key_id": "LPAREN",
+              "explain": "Open parentheses for function-call evaluation.",
+              "lcd_preview": "Y1(_"
+            },
+            {
+              "type": "input",
+              "label": "x_target",
+              "explain": "Type the target x value (e.g., 4.2) and close ).",
+              "lcd_preview": "Y1(4.2)_"
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Evaluate the predicted ŷ value directly from the full-precision regression equation.",
+              "lcd_preview": "Y1(4.2)\n              85.834375"
+            }
+          ],
+          "result_state": {
+            "Ans": "Forecasted ŷ = Y1(x_target) with full internal precision"
+          },
+          "hidden_registers_used": [
+            "Y1–Y0",
+            "Ans"
+          ]
+        },
+        {
+          "id": "recall_eq_vars",
+          "label": "Via VARS → Statistics → EQ (a·x + b & r)",
+          "summary": "Recall regression coefficients a, b, and r directly from VARS → 5:Statistics → EQ if Y1 was not stored.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "VARS",
+              "explain": "Open VARS."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_5",
+              "explain": "Select 5:Statistics.",
+              "lcd_preview": "XY Σ [EQ] TEST PTS\n1:RegEQ\n2:a\n3:b\n7:r\n8:r²"
+            },
+            {
+              "type": "key",
+              "key_id": "RIGHT",
+              "explain": "Press ► twice to reach the EQ tab, then select 2:a, 3:b, or 7:r to paste into a Home expression (a*4.2+b)."
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Evaluate a*x + b or display correlation r.",
+              "lcd_preview": "a*4.2+b\n              85.834375"
+            }
+          ],
+          "result_state": {
+            "Ans": "Forecasted ŷ or correlation coefficient r"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ]
+        }
+      ],
+      "result_state": {
+        "Ans": "Forecasted ŷ value (inspect r in LinReg output or VARS → 5:Statistics → EQ → 7:r)"
+      },
+      "hidden_registers_used": [
+        "Y1–Y0",
+        "Ans"
+      ]
+    },
+    {
+      "task_id": "engineering.weighted_mean",
+      "prerequisites": [
+        "Enter values/positions xᵢ into L1 and weights/masses/frequencies wᵢ into L2 via STAT → 1:Edit"
+      ],
+      "prerequisite_task_ids": [
+        "summation.clear",
+        "summation.add_pair"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "STAT",
+          "explain": "Open STAT."
+        },
+        {
+          "type": "key",
+          "key_id": "RIGHT",
+          "explain": "Switch to CALC."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_1",
+          "explain": "Select 1:1-Var Stats.",
+          "lcd_preview": "1-Var Stats\nList:L1\nFreqList:\nCalculate"
+        },
+        {
+          "type": "key",
+          "key_id": "DOWN",
+          "explain": "Move cursor down to FreqList:."
+        },
+        {
+          "type": "key",
+          "key_id": "SECOND",
+          "explain": "Press 2nd then 2 [L2] to assign L2 as the frequency/weight column."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_2",
+          "shift": "2nd",
+          "function": "L2",
+          "explain": "Set FreqList: L2.",
+          "lcd_preview": "1-Var Stats\nList:L1\nFreqList:L2\nCalculate"
+        },
+        {
+          "type": "key",
+          "key_id": "DOWN",
+          "explain": "Highlight Calculate and press ENTER."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "explain": "Read x̄ = Σ(xᵢ·wᵢ) / Σwᵢ (weighted mean / 1D center of mass). Clear FreqList before later unweighted 1-Var Stats!",
+          "lcd_preview": "1-Var Stats\n x̄=3.75\n Σx=45\n n=12"
+        }
+      ],
+      "result_state": {
+        "x̄": "Weighted mean Σ(L1·L2)/Σ(L2) (e.g., 3.75 m)",
+        "n": "Total weight Σwᵢ (e.g., 12 kg)"
+      },
+      "hidden_registers_used": [
+        "L1–L6"
+      ],
+      "notes": "FreqList accepts non-integer decimal weights too, making 1-Var Stats with FreqList:L2 ideal for 1D center-of-mass and GPA/weighted-grade calculations."
+    },
+    {
+      "task_id": "engineering.rms",
+      "prerequisites": [
+        "Enter raw waveform samples into list L1 via STAT → 1:Edit"
+      ],
+      "prerequisite_task_ids": [
+        "summation.clear",
+        "summation.add_pair"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "SECOND",
+          "explain": "On the Home screen, press 2nd then x² [√] to start √(sum(L1²)/dim(L1))."
+        },
+        {
+          "type": "key",
+          "key_id": "SQ",
+          "shift": "2nd",
+          "function": "√",
+          "explain": "Insert square root template.",
+          "lcd_preview": "√(_"
+        },
+        {
+          "type": "key",
+          "key_id": "SECOND",
+          "explain": "Press 2nd then STAT [LIST] to access List Math functions."
+        },
+        {
+          "type": "key",
+          "key_id": "STAT",
+          "shift": "2nd",
+          "function": "LIST",
+          "explain": "Open LIST menu and press ► twice to open MATH.",
+          "lcd_preview": "NAMES OPS [MATH]\n1:min(\n2:max(\n3:mean(\n5:sum("
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_3",
+          "explain": "Select 3:mean( (fastest: RMS = √(mean(L1²)) — equivalent to √(sum(L1²)/dim(L1))!).",
+          "lcd_preview": "√(mean(_"
+        },
+        {
+          "type": "key",
+          "key_id": "SECOND",
+          "explain": "Press 2nd then 1 [L1] to insert list L1."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_1",
+          "shift": "2nd",
+          "function": "L1",
+          "explain": "Insert L1.",
+          "lcd_preview": "√(mean(L1_"
+        },
+        {
+          "type": "key",
+          "key_id": "SQ",
+          "explain": "Square every element of L1 automatically with x².",
+          "lcd_preview": "√(mean(L1²_"
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "explain": "Close parentheses if desired and press ENTER to compute V_rms = √(Σxᵢ² / n).",
+          "lcd_preview": "√(mean(L1²))\n          108.0277742"
+        }
+      ],
+      "result_state": {
+        "Ans": "Root Mean Square √(mean(L1²)) = √(sum(L1²)/dim(L1))"
+      },
+      "hidden_registers_used": [
+        "L1–L6",
+        "Ans"
+      ],
+      "notes": "Because TI-84 Plus CE performs element-wise list math, √(mean(L1²)) computes RMS in a single crisp formula—or equivalently √(sum(L1²)/dim(L1))."
+    },
+    {
+      "task_id": "stats.distributions",
+      "prerequisites": [
+        "All probability distributions live under 2nd VARS [DISTR] with guided MathPrint wizards"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "SECOND",
+          "explain": "Press 2nd to activate blue DISTR above VARS."
+        },
+        {
+          "type": "key",
+          "key_id": "VARS",
+          "shift": "2nd",
+          "function": "DISTR",
+          "explain": "Open the DISTR menu.",
+          "lcd_preview": "[DISTR] DRAW\n1:normalpdf(\n2:normalcdf(\n3:invNorm(\nA:binompdf(\nB:binomcdf("
+        }
+      ],
+      "branches": [
+        {
+          "id": "normal_cdf",
+          "label": "Normal CDF (normalcdf)",
+          "summary": "Compute P(lower ≤ X ≤ upper) for Normal(μ, σ). Use -1E99 or 1E99 for ±∞ tails.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "NUM_2",
+              "explain": "Select 2:normalcdf(.",
+              "lcd_preview": "normalcdf\nlower:24.94\nupper:25.06\nμ:25\nσ:.04\nPaste"
+            },
+            {
+              "type": "input",
+              "label": "lower, upper, μ, σ",
+              "explain": "Fill lower, upper, μ, and σ (use 2nd , [EE] for -1E99 or 1E99 on one-sided tails), highlight Paste, and press ENTER."
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Press ENTER on Home to execute normalcdf(24.94, 25.06, 25, 0.04).",
+              "lcd_preview": "normalcdf(24.94,25.06,25,.04)\n          .8663855975"
+            }
+          ],
+          "result_state": {
+            "Ans": "Interval probability P(a ≤ X ≤ b)"
+          }
+        },
+        {
+          "id": "inv_norm",
+          "label": "Inverse Normal (invNorm)",
+          "summary": "Find the cutoff x-value for a given probability area (supports LEFT, CENTER, and RIGHT tails in OS 5.3+!).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "NUM_3",
+              "explain": "Select 3:invNorm(.",
+              "lcd_preview": "invNorm\narea:.95\nμ:0\nσ:1\nTail: [LEFT] CENTER RIGHT\nPaste"
+            },
+            {
+              "type": "input",
+              "label": "area, μ, σ, tail",
+              "explain": "Enter area (0..1), μ, σ, select LEFT/CENTER/RIGHT tail, highlight Paste, and press ENTER."
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Evaluate cutoff z-score or x-value.",
+              "lcd_preview": "invNorm(.95,0,1,LEFT)\n          1.644853626"
+            }
+          ],
+          "result_state": {
+            "Ans": "Quantile x (or {x_low, x_high} for CENTER tail)"
+          }
+        },
+        {
+          "id": "binomial_pdf_cdf",
+          "label": "Binomial PDF / CDF (binompdf / binomcdf)",
+          "summary": "Compute exact P(X = k) with A:binompdf( or cumulative P(X ≤ k) with B:binomcdf(.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "ALPHA",
+              "explain": "Press ALPHA MATH [A] for binompdf( or ALPHA APPS [B] for binomcdf( (or scroll ▼)."
+            },
+            {
+              "type": "key",
+              "key_id": "APPS",
+              "shift": "alpha",
+              "function": "B",
+              "explain": "Open B:binomcdf( wizard (use A for exact binompdf).",
+              "lcd_preview": "binomcdf\ntrials:15\np:.08\nx value:2\nPaste"
+            },
+            {
+              "type": "input",
+              "label": "trials, p, x",
+              "explain": "Enter trials n (15), probability p (0.08), and x value k (2), highlight Paste, and press ENTER."
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Evaluate cumulative Binomial probability P(X ≤ 2).",
+              "lcd_preview": "binomcdf(15,.08,2)\n          .8870353887"
+            }
+          ],
+          "result_state": {
+            "Ans": "P(X = k) or P(X ≤ k) for Binomial(n, p)"
+          }
+        },
+        {
+          "id": "poisson_pdf_cdf",
+          "label": "Poisson PDF / CDF (poissonpdf / poissoncdf)",
+          "summary": "Compute exact P(X = k) with C:poissonpdf( or cumulative P(X ≤ k) with D:poissoncdf(.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "ALPHA",
+              "explain": "Press ALPHA PRGM [C] for poissonpdf( or ALPHA x⁻¹ [D] for poissoncdf(."
+            },
+            {
+              "type": "key",
+              "key_id": "PRGM",
+              "shift": "alpha",
+              "function": "C",
+              "explain": "Open C:poissonpdf( wizard (use D for poissoncdf).",
+              "lcd_preview": "poissonpdf\nλ:4.5\nx value:3\nPaste"
+            },
+            {
+              "type": "input",
+              "label": "λ, x",
+              "explain": "Enter mean rate λ and count x, highlight Paste, and press ENTER."
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Evaluate Poisson probability.",
+              "lcd_preview": "poissonpdf(4.5,3)\n          .1687178791"
+            }
+          ],
+          "result_state": {
+            "Ans": "Poisson probability P(X = k) or P(X ≤ k)"
+          }
+        }
+      ],
+      "result_state": {
+        "Ans": "Distribution probability or inverse quantile"
+      },
+      "hidden_registers_used": [
+        "Ans"
+      ],
+      "notes": "For upper-tail discrete probabilities like P(X ≥ k), compute 1 − binomcdf(n, p, k − 1) on the Home screen."
+    }
+  ]
+}

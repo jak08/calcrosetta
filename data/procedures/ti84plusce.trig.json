@@ -1,0 +1,929 @@
+{
+  "calculator_id": "ti84plusce",
+  "topic": "Math, Trig, Probability, Fractions & SciTools",
+  "manual_reference": "TI-84 Plus CE Reference Guide (OS 5.7), MATH/ANGLE/CATALOG & SciTools App Guide (pp. 44–73)",
+  "procedures": [
+    {
+      "task_id": "trig.logs_powers_parts",
+      "prerequisites": [
+        "Home screen active in MathPrint™ mode"
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "natural_log_exp",
+          "label": "Natural Log (LN) & eˣ",
+          "summary": "Compute natural logarithm ln(x) or exponential eˣ directly from the LN key.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "LN",
+              "explain": "Press LN for ln( (or press 2nd LN for e^□ exponential template).",
+              "lcd_preview": "ln(_"
+            },
+            {
+              "type": "input",
+              "label": "x",
+              "explain": "Enter the argument (e.g., 10) and close ).",
+              "lcd_preview": "ln(10)_"
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Evaluate ln(x).",
+              "lcd_preview": "ln(10)\n          2.302585093"
+            }
+          ],
+          "result_state": {
+            "Ans": "ln(x) or eˣ"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ]
+        },
+        {
+          "id": "common_and_logbase",
+          "label": "Log10, 10ˣ & Custom logBASE(",
+          "summary": "Use LOG / 2nd LOG [10ˣ] for base-10, or MATH A:logBASE( for arbitrary base log_b(x).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "MATH",
+              "explain": "Press LOG for base-10 directly, or press MATH to access arbitrary-base logBASE(.",
+              "lcd_preview": "[MATH] NUM CPX PROB FRAC\n9:fnInt(\n0:summation Σ(\nA:logBASE("
+            },
+            {
+              "type": "key",
+              "key_id": "ALPHA",
+              "explain": "Press ALPHA then MATH [A] (or scroll up from item 1) to pick A:logBASE(."
+            },
+            {
+              "type": "key",
+              "key_id": "MATH",
+              "shift": "alpha",
+              "function": "A",
+              "explain": "Insert the MathPrint log_□(□) template.",
+              "lcd_preview": "log_□(□)"
+            },
+            {
+              "type": "input",
+              "label": "base, ►, x",
+              "explain": "Type the base (e.g., 2), press ► to move into the parentheses, and type x (e.g., 32).",
+              "lcd_preview": "log₂(32)_"
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Evaluate log₂(32) = 5.",
+              "lcd_preview": "log₂(32)\n                     5"
+            }
+          ],
+          "result_state": {
+            "Ans": "log₁₀(x), 10ˣ, or log_b(x)"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ]
+        },
+        {
+          "id": "powers_roots",
+          "label": "Powers (^, x²) & Roots (√, ˣ√)",
+          "summary": "Raise to any power with ^, square with x², take square roots with 2nd x² [√], or n-th roots via MATH 5:ˣ√.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "base",
+              "explain": "Enter the base number (e.g., 500).",
+              "lcd_preview": "500_"
+            },
+            {
+              "type": "key",
+              "key_id": "POW",
+              "explain": "Press ^ to jump into the MathPrint superscript exponent box (use ► to exit the exponent when done).",
+              "lcd_preview": "500^□"
+            },
+            {
+              "type": "input",
+              "label": "exponent",
+              "explain": "Type the exponent (e.g., 1/3) and press ► if continuing the expression.",
+              "lcd_preview": "500^(1/3)_"
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Evaluate the power (for square root √x, press 2nd x² directly).",
+              "lcd_preview": "500^(1/3)\n          7.93700526"
+            }
+          ],
+          "result_state": {
+            "Ans": "Evaluated power or root"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ]
+        },
+        {
+          "id": "num_parts_round",
+          "label": "Parts & Rounding (MATH NUM)",
+          "summary": "Compute abs(, round(x, n), iPart(, fPart(, int(, and remainder( from MATH → NUM.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "MATH",
+              "explain": "Open MATH."
+            },
+            {
+              "type": "key",
+              "key_id": "RIGHT",
+              "explain": "Press ► to switch to the NUM tab.",
+              "lcd_preview": "MATH [NUM] CPX PROB FRAC\n1:abs(\n2:round(\n3:iPart(\n4:fPart(\n5:int("
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_2",
+              "explain": "Choose 1:abs(, 2:round(val, dec), 3:iPart(, 4:fPart(, or 5:int( (floor).",
+              "lcd_preview": "round(_"
+            },
+            {
+              "type": "input",
+              "label": "x, decimals",
+              "explain": "Enter value and comma + decimal count (e.g., 3.14159,2) and close ).",
+              "lcd_preview": "round(3.14159,2)_"
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Evaluate the rounded/extracted value.",
+              "lcd_preview": "round(3.14159,2)\n                  3.14"
+            }
+          ],
+          "result_state": {
+            "Ans": "Absolute value, rounded value, integer part, or fractional part"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ]
+        }
+      ],
+      "result_state": {
+        "Ans": "Result stored in Ans"
+      },
+      "hidden_registers_used": [
+        "Ans"
+      ]
+    },
+    {
+      "task_id": "trig.hyperbolics",
+      "prerequisites": [
+        "Hyperbolic functions live in the alphabetical 2nd 0 [CATALOG] (not on the trig keys)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "SECOND",
+          "explain": "Press 2nd to open the blue CATALOG function above 0."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_0",
+          "shift": "2nd",
+          "function": "CATALOG",
+          "explain": "Open the full alphabetical CATALOG (ALPHA-lock turns on automatically for fast letter jump).",
+          "lcd_preview": "CATALOG\n►abs(\nand\nangle(\nANOVA(\nAns"
+        }
+      ],
+      "branches": [
+        {
+          "id": "sinh_asinh",
+          "label": "sinh( & sinh⁻¹(",
+          "summary": "Jump to letter S in CATALOG to select sinh( or sinh⁻¹(.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "LN",
+              "shift": "alpha",
+              "function": "S",
+              "explain": "Press LN [S] (ALPHA is already active in CATALOG) to jump straight to the S commands.",
+              "lcd_preview": "CATALOG\n►sin(\nsin⁻¹(\nsinh(\nsinh⁻¹("
+            },
+            {
+              "type": "key",
+              "key_id": "DOWN",
+              "explain": "Scroll ▼ to sinh( or sinh⁻¹( and press ENTER.",
+              "lcd_preview": "CATALOG\nsin⁻¹(\n►sinh(\nsinh⁻¹("
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Paste sinh( onto the Home screen.",
+              "lcd_preview": "sinh(_"
+            },
+            {
+              "type": "input",
+              "label": "x",
+              "explain": "Type x (e.g., 45/120) and close ).",
+              "lcd_preview": "sinh(45/120)_"
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Evaluate sinh(x).",
+              "lcd_preview": "sinh(45/120)\n          .3838510655"
+            }
+          ],
+          "result_state": {
+            "Ans": "sinh(x) or sinh⁻¹(x)"
+          }
+        },
+        {
+          "id": "cosh_acosh",
+          "label": "cosh( & cosh⁻¹(",
+          "summary": "Jump to letter C in CATALOG to select cosh( or cosh⁻¹(.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "PRGM",
+              "shift": "alpha",
+              "function": "C",
+              "explain": "Press PRGM [C] to jump to the C commands in CATALOG.",
+              "lcd_preview": "CATALOG\ncos(\ncos⁻¹(\n►cosh(\ncosh⁻¹("
+            },
+            {
+              "type": "key",
+              "key_id": "DOWN",
+              "explain": "Scroll ▼ to cosh( or cosh⁻¹( and press ENTER."
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Paste cosh( onto Home.",
+              "lcd_preview": "cosh(_"
+            },
+            {
+              "type": "input",
+              "label": "x",
+              "explain": "Enter x (e.g., 45/120) and close ).",
+              "lcd_preview": "cosh(45/120)_"
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Evaluate cosh(x).",
+              "lcd_preview": "cosh(45/120)\n          1.071140346"
+            }
+          ],
+          "result_state": {
+            "Ans": "cosh(x) or cosh⁻¹(x)"
+          }
+        },
+        {
+          "id": "tanh_atanh",
+          "label": "tanh( & tanh⁻¹(",
+          "summary": "Jump to letter T in CATALOG to select tanh( or tanh⁻¹(.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "NUM_4",
+              "shift": "alpha",
+              "function": "T",
+              "explain": "Press 4 [T] to jump to the T commands in CATALOG.",
+              "lcd_preview": "CATALOG\ntan(\ntan⁻¹(\n►tanh(\ntanh⁻¹("
+            },
+            {
+              "type": "key",
+              "key_id": "DOWN",
+              "explain": "Scroll ▼ to tanh( or tanh⁻¹( and press ENTER."
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Paste tanh( onto Home.",
+              "lcd_preview": "tanh(_"
+            },
+            {
+              "type": "input",
+              "label": "x",
+              "explain": "Enter x and close ).",
+              "lcd_preview": "tanh(1.2)_"
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Evaluate tanh(x).",
+              "lcd_preview": "tanh(1.2)\n          .833654607"
+            }
+          ],
+          "result_state": {
+            "Ans": "tanh(x) or tanh⁻¹(x)"
+          }
+        }
+      ],
+      "result_state": {
+        "Ans": "Hyperbolic value (independent of DEG/RAD mode)"
+      },
+      "hidden_registers_used": [
+        "Ans"
+      ],
+      "notes": "Hyperbolic functions are unaffected by DEG/RAD angle mode."
+    },
+    {
+      "task_id": "trig.hms_conversion",
+      "prerequisites": [
+        "Check MODE is set to DEGREE for DMS surveying angles"
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "dms_to_decimal",
+          "label": "Enter DMS (D° M' S\") → Decimal",
+          "summary": "Enter Degrees-Minutes-Seconds using 2nd APPS [ANGLE] for ° and ', plus ALPHA + for \".",
+          "steps": [
+            {
+              "type": "input",
+              "label": "degrees",
+              "explain": "Enter the degrees value (e.g., 28).",
+              "lcd_preview": "28_"
+            },
+            {
+              "type": "key",
+              "key_id": "SECOND",
+              "explain": "Press 2nd then APPS [ANGLE] to open the ANGLE menu."
+            },
+            {
+              "type": "key",
+              "key_id": "APPS",
+              "shift": "2nd",
+              "function": "ANGLE",
+              "explain": "Open ANGLE menu (1:°, 2:', 3:ʳ, 4:►DMS).",
+              "lcd_preview": "ANGLE\n1:°\n2:'\n3:ʳ\n4:►DMS"
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_1",
+              "explain": "Select 1:° to insert the degree symbol.",
+              "lcd_preview": "28°_"
+            },
+            {
+              "type": "input",
+              "label": "minutes",
+              "explain": "Type minutes (e.g., 42), then press 2nd APPS [ANGLE] → 2:' for minutes.",
+              "lcd_preview": "28°42'_"
+            },
+            {
+              "type": "input",
+              "label": "seconds",
+              "explain": "Type seconds (e.g., 18), then press ALPHA + [\"] for the seconds symbol.",
+              "lcd_preview": "28°42'18_"
+            },
+            {
+              "type": "key",
+              "key_id": "ALPHA",
+              "explain": "Press ALPHA then + [\"] to append seconds."
+            },
+            {
+              "type": "key",
+              "key_id": "ADD",
+              "shift": "alpha",
+              "function": "\"",
+              "explain": "Insert the \" seconds symbol.",
+              "lcd_preview": "28°42'18\"_"
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Convert to decimal degrees (or wrap inside tan(28°42'18\") directly!).",
+              "lcd_preview": "28°42'18\"\n               28.705"
+            }
+          ],
+          "result_state": {
+            "Ans": "Decimal degrees (28.705°)"
+          }
+        },
+        {
+          "id": "decimal_to_dms",
+          "label": "Decimal → DMS (►DMS)",
+          "summary": "Convert a decimal degree/hour result into D° M' S\" format using 2nd APPS [ANGLE] → 4:►DMS.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "decimal degrees",
+              "explain": "Enter decimal degrees (e.g., 54.4215) or press 2nd (−) [ANS].",
+              "lcd_preview": "54.4215_"
+            },
+            {
+              "type": "key",
+              "key_id": "SECOND",
+              "explain": "Press 2nd then APPS [ANGLE]."
+            },
+            {
+              "type": "key",
+              "key_id": "APPS",
+              "shift": "2nd",
+              "function": "ANGLE",
+              "explain": "Open ANGLE menu.",
+              "lcd_preview": "ANGLE\n1:°\n2:'\n3:ʳ\n4:►DMS"
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_4",
+              "explain": "Select 4:►DMS.",
+              "lcd_preview": "54.4215►DMS_"
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Display the formatted D° M' S\" angle.",
+              "lcd_preview": "54.4215►DMS\n           54°25'17.4\""
+            }
+          ],
+          "result_state": {
+            "Ans": "Formatted in Degrees° Minutes' Seconds\""
+          }
+        },
+        {
+          "id": "deg_rad_override",
+          "label": "Single-Value ° or ʳ Unit Override",
+          "summary": "Evaluate a degree angle while in RADIAN mode (1:°) or a radian angle while in DEGREE mode (3:ʳ).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "SIN",
+              "explain": "Start a trig expression (e.g., sin(30°) while in RADIAN mode).",
+              "lcd_preview": "sin(30_"
+            },
+            {
+              "type": "key",
+              "key_id": "SECOND",
+              "explain": "Press 2nd then APPS [ANGLE]."
+            },
+            {
+              "type": "key",
+              "key_id": "APPS",
+              "shift": "2nd",
+              "function": "ANGLE",
+              "explain": "Choose 1:° (degrees override) or 3:ʳ (radians override).",
+              "lcd_preview": "ANGLE\n1:°\n2:'\n3:ʳ\n4:►DMS"
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_1",
+              "explain": "Append ° (or 3 for ʳ), close ), and press ENTER.",
+              "lcd_preview": "sin(30°)\n                   0.5"
+            }
+          ],
+          "result_state": {
+            "Ans": "Evaluated with explicit angle unit override"
+          }
+        }
+      ],
+      "result_state": {
+        "Ans": "Converted DMS/decimal angle"
+      },
+      "hidden_registers_used": [
+        "Ans"
+      ]
+    },
+    {
+      "task_id": "trig.combinatorics_random",
+      "prerequisites": [
+        "Combinatorics and random generators are in MATH → PROB"
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "npr_ncr",
+          "label": "Permutations (nPr) & Combinations (nCr)",
+          "summary": "Compute nPr or nCr using MathPrint subscript templates in MATH → PROB.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "n",
+              "explain": "Type n first (e.g., 12) — in MathPrint™ you can also open nCr first and fill both boxes.",
+              "lcd_preview": "12_"
+            },
+            {
+              "type": "key",
+              "key_id": "MATH",
+              "explain": "Open MATH."
+            },
+            {
+              "type": "key",
+              "key_id": "LEFT",
+              "explain": "Press ◄ twice (or ► three times) to open the PROB tab.",
+              "lcd_preview": "MATH NUM CPX [PROB] FRAC\n1:rand\n2:nPr\n3:nCr\n4:!\n5:randInt("
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_3",
+              "explain": "Press 3:nCr for combinations (or 2:nPr for permutations).",
+              "lcd_preview": "₁₂C_□"
+            },
+            {
+              "type": "input",
+              "label": "r",
+              "explain": "Type r (e.g., 4) into the subscript box.",
+              "lcd_preview": "₁₂C₄_"
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Compute ₁₂C₄ = 495.",
+              "lcd_preview": "₁₂C₄\n                   495"
+            }
+          ],
+          "result_state": {
+            "Ans": "nCr or nPr count"
+          }
+        },
+        {
+          "id": "factorial",
+          "label": "Factorial (n!)",
+          "summary": "Compute n! (up to 69!) via MATH → PROB → 4:!.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "n",
+              "explain": "Type non-negative integer n (e.g., 8).",
+              "lcd_preview": "8_"
+            },
+            {
+              "type": "key",
+              "key_id": "MATH",
+              "explain": "Open MATH."
+            },
+            {
+              "type": "key",
+              "key_id": "LEFT",
+              "explain": "Press ◄ twice to open the PROB tab.",
+              "lcd_preview": "MATH NUM CPX [PROB] FRAC\n2:nPr\n3:nCr\n4:!"
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_4",
+              "explain": "Select 4:! to append the factorial operator.",
+              "lcd_preview": "8!_"
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Evaluate 8! = 40320.",
+              "lcd_preview": "8!\n                 40320"
+            }
+          ],
+          "result_state": {
+            "Ans": "n! (supports integers 0..69)"
+          }
+        },
+        {
+          "id": "random_and_seed",
+          "label": "Random Numbers (rand / randInt) & Seed",
+          "summary": "Generate uniform decimals in (0, 1) with rand, random integers with randInt(low, high[, n]), or seed with k STO► rand.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "MATH",
+              "explain": "Open MATH."
+            },
+            {
+              "type": "key",
+              "key_id": "LEFT",
+              "explain": "Press ◄ twice to reach PROB.",
+              "lcd_preview": "MATH NUM CPX [PROB] FRAC\n1:rand\n5:randInt(\n6:randNorm(\n7:randBin(\n8:randIntNoRep("
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_5",
+              "explain": "Choose 1:rand for [0,1) or 5:randInt(lower, upper[, n]) for integer draws.",
+              "lcd_preview": "randInt(\nlower:1\nupper:6\nn:5\nPaste"
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Fill bounds (e.g., 1, 6, 5), highlight Paste, press ENTER twice to generate random draws (to set a reproducible seed, run 42 STO► rand).",
+              "lcd_preview": "randInt(1,6,5)\n           {4 1 6 2 5}"
+            }
+          ],
+          "result_state": {
+            "Ans": "Random decimal, integer, or list of random integers"
+          }
+        }
+      ],
+      "result_state": {
+        "Ans": "Combinatorics or random output stored in Ans"
+      },
+      "hidden_registers_used": [
+        "Ans"
+      ]
+    },
+    {
+      "task_id": "trig.fractions_pfactor_gcd",
+      "prerequisites": [
+        "MathPrint™ enabled in MODE for stacked n/d fraction templates"
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "stacked_fractions",
+          "label": "Stacked Fractions & ►Frac / ►F◄►D",
+          "summary": "Insert stacked fractions directly with ALPHA X,T,θ,n (OS 5.3+) or ALPHA Y= [F1], and toggle fraction/decimal.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "ALPHA",
+              "explain": "Press ALPHA then Y= [F1] to open the FRAC shortcut menu (or ALPHA X,T,θ,n for instant n/d)."
+            },
+            {
+              "type": "key",
+              "key_id": "Y_EQ",
+              "shift": "alpha",
+              "function": "F1",
+              "explain": "Open the F1 FRAC popup: 1:n/d, 2:Un/d (mixed), 3:►n/d◄►Un/d, 4:►F◄►D.",
+              "lcd_preview": "FRAC\n1:n/d\n2:Un/d\n3:►n/d◄►Un/d\n4:►F◄►D"
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_2",
+              "explain": "Select 1:n/d (simple fraction) or 2:Un/d (mixed number template).",
+              "lcd_preview": "□ □/□"
+            },
+            {
+              "type": "input",
+              "label": "fraction expression",
+              "explain": "Fill whole, numerator, denominator using ►/▼ (e.g., 3 5/8 + 2 3/16 − 1 1/4).",
+              "lcd_preview": "3 5/8 + 2 3/16 - 1 1/4_"
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Evaluate exact fraction (press ALPHA Y= → 4:►F◄►D or MATH 2:►Dec to convert to decimal; MATH 1:►Frac converts decimals back to fractions).",
+              "lcd_preview": "3 5/8+2 3/16-1 1/4\n                 73/16"
+            }
+          ],
+          "result_state": {
+            "Ans": "Exact reduced fraction or decimal toggle"
+          }
+        },
+        {
+          "id": "gcd_lcm",
+          "label": "GCD & LCM (MATH NUM)",
+          "summary": "Compute greatest common divisor gcd(a, b) or least common multiple lcm(a, b) from MATH → NUM.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "MATH",
+              "explain": "Open MATH."
+            },
+            {
+              "type": "key",
+              "key_id": "RIGHT",
+              "explain": "Switch to NUM tab.",
+              "lcd_preview": "MATH [NUM] CPX PROB FRAC\n8:lcm(\n9:gcd("
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_9",
+              "explain": "Press 9:gcd( (or 8:lcm().",
+              "lcd_preview": "gcd(_"
+            },
+            {
+              "type": "input",
+              "label": "a, b",
+              "explain": "Type two non-negative integers separated by comma (e.g., 84,36) and close ).",
+              "lcd_preview": "gcd(84,36)_"
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Evaluate gcd(84, 36) = 12.",
+              "lcd_preview": "gcd(84,36)\n                    12"
+            }
+          ],
+          "result_state": {
+            "Ans": "GCD or LCM of two integers"
+          }
+        },
+        {
+          "id": "finite_summation",
+          "label": "Finite Summation Σ( (MATH 0)",
+          "summary": "Evaluate finite series Σ_{x=a}^b f(x) using the MathPrint summation template.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "MATH",
+              "explain": "Open MATH."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_0",
+              "explain": "Press 0:summation Σ( (or ALPHA WINDOW [F2] → 2:summation Σ().",
+              "lcd_preview": "   □\n   Σ (□)\n  □=□"
+            },
+            {
+              "type": "input",
+              "label": "X, start, end, expr",
+              "explain": "Fill index variable X, lower bound (e.g., 1), ▲ upper bound (e.g., 10), ► summand expression (e.g., X²).",
+              "lcd_preview": "   10\n   Σ (X²)\n  X=1"
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Evaluate finite sum (385).",
+              "lcd_preview": "Σ(X²,X,1,10)\n                   385"
+            }
+          ],
+          "result_state": {
+            "Ans": "Exact finite summation total"
+          }
+        }
+      ],
+      "result_state": {
+        "Ans": "Fraction, GCD/LCM, or Σ result (note: TI-84 Plus CE does not include a built-in prime factorization command)"
+      },
+      "hidden_registers_used": [
+        "Ans"
+      ],
+      "notes": "In OS 5.3+, ALPHA X,T,θ,n inserts an n/d stacked fraction in a single chord without opening the F1 menu."
+    },
+    {
+      "task_id": "finance.percent_change",
+      "prerequisites": [
+        "TI-84 Plus CE has no dedicated % key; express p% as p/100 or multiply by (1 ± p/100)"
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "markup_discount",
+          "label": "Percent Markup / Discount",
+          "summary": "Apply a percentage increase base×(1+p/100) or discount base×(1−p/100) directly on Home.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "base*(1+p/100)",
+              "explain": "Enter base × (1 + rate/100) for markup/tax or base × (1 − rate/100) for discount (e.g., 85*(1-0.20)*(1+0.0825)).",
+              "lcd_preview": "85*(1-.20)*(1+.0825)_"
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Evaluate net price directly in one chain.",
+              "lcd_preview": "85*(1-.20)*(1+.0825)\n                 73.61"
+            }
+          ],
+          "result_state": {
+            "Ans": "Net price after percent discount and tax"
+          }
+        },
+        {
+          "id": "percent_change_delta",
+          "label": "Percent Change (Δ%)",
+          "summary": "Compute ((new − old) ÷ old) × 100 using stacked fraction ALPHA X,T,θ,n or parentheses.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "LPAREN",
+              "explain": "Open parentheses for (new − old) ÷ old × 100.",
+              "lcd_preview": "(_"
+            },
+            {
+              "type": "input",
+              "label": "new - old",
+              "explain": "Type new − old (e.g., 289.80 − 245.60) and close ).",
+              "lcd_preview": "(289.80-245.60)_"
+            },
+            {
+              "type": "key",
+              "key_id": "DIV",
+              "explain": "Divide by the original (old) base value.",
+              "lcd_preview": "(289.80-245.60)/_"
+            },
+            {
+              "type": "input",
+              "label": "old * 100",
+              "explain": "Type old × 100 (e.g., 245.60*100).",
+              "lcd_preview": "(289.80-245.60)/245.60*100_"
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Display percentage change (+18.00%).",
+              "lcd_preview": "(289.8-245.6)/245.6*100\n          17.99674267"
+            }
+          ],
+          "result_state": {
+            "Ans": "Percent change Δ% (positive = increase, negative = decrease)"
+          }
+        },
+        {
+          "id": "percent_of_total",
+          "label": "Percent of Total (%T)",
+          "summary": "Compute part ÷ total × 100 (or convert an entire list via L1 / sum(L1) * 100).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "part / total * 100",
+              "explain": "Type part ÷ total × 100 (e.g., 38/160*100).",
+              "lcd_preview": "38/160*100_"
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Display share of total (23.75%).",
+              "lcd_preview": "38/160*100\n                 23.75"
+            }
+          ],
+          "result_state": {
+            "Ans": "Component share as a percentage of total"
+          }
+        }
+      ],
+      "result_state": {
+        "Ans": "Computed percentage value"
+      },
+      "hidden_registers_used": [
+        "Ans"
+      ]
+    },
+    {
+      "task_id": "graphing.units_convert",
+      "prerequisites": [
+        "Pre-loaded Science Tools (SciTools) App installed in APPS"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "APPS",
+          "explain": "Open the APPS list.",
+          "lcd_preview": "APPLICATIONS\n1:Finance...\n...\n8:PlySmlt2\n9:SciTools"
+        },
+        {
+          "type": "key",
+          "key_id": "DOWN",
+          "explain": "Scroll ▼ to SciTools and press ENTER (press any key past the splash screen).",
+          "lcd_preview": "SCIENCE TOOLS\n1:SIG-FIG CALCULATOR\n2:UNIT CONVERTER\n3:DATA/GRAPHS WIZARD\n4:VECTOR CALCULATOR"
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_2",
+          "explain": "Select 2:UNIT CONVERTER.",
+          "lcd_preview": "SELECT CATEGORY\n1:LENGTH     6:POWER\n2:AREA       7:PRESSURE\n3:VOLUME     8:ENERGY\n4:TIME       9:FORCE\n5:TEMP       0:MASS"
+        },
+        {
+          "type": "input",
+          "label": "category, value, from → to",
+          "explain": "Pick a unit category (e.g., 1:LENGTH or 5:TEMP), type the value, press ENTER, select source unit, press ENTER, then select destination unit.",
+          "lcd_preview": "UNIT CONVERTER: LENGTH\n  100 ft\n= 30.48 m\n[CONST] [EXPORT]"
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "explain": "View the converted quantity (press GRAPH [EXPORT] to copy the converted number to Home Ans, then Y= [QUIT] to exit SciTools)."
+        }
+      ],
+      "result_state": {
+        "SciTools": "Displays converted value; EXPORT copies result to Home Ans"
+      },
+      "hidden_registers_used": [
+        "Ans"
+      ],
+      "notes": "Inside SciTools, the top 5 graphing keys (Y=, WINDOW, ZOOM, TRACE, GRAPH) act as on-screen action buttons shown along the bottom bar."
+    },
+    {
+      "task_id": "trig.physical_constants",
+      "prerequisites": [
+        "Pre-loaded Science Tools (SciTools) App installed in APPS"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "APPS",
+          "explain": "Open APPS and launch SciTools.",
+          "lcd_preview": "SCIENCE TOOLS\n1:SIG-FIG CALCULATOR\n2:UNIT CONVERTER\n3:DATA/GRAPHS WIZARD\n4:VECTOR CALCULATOR"
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_2",
+          "explain": "Open 2:UNIT CONVERTER, then choose any category to reach the converter screen.",
+          "lcd_preview": "UNIT CONVERTER\n0\n[CONST]        [EXPORT]"
+        },
+        {
+          "type": "key",
+          "key_id": "WINDOW",
+          "explain": "Press the graphing key aligned with CONST on the bottom bar to open the Physical Constants table.",
+          "lcd_preview": "CONSTANTS (SI)\n1:Avogadro  6.02214E23\n2:c (light) 2.99792E8\n3:g (grav)  9.80665\n4:h (Planck)6.62607E-34\n5:k (Boltz) 1.38065E-23"
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "explain": "Highlight the desired constant (c, h, k, Nₐ, g, R, G, e, mₑ, mₚ) and press ENTER to paste it into the converter (then EXPORT to copy to Home Ans)."
+        }
+      ],
+      "result_state": {
+        "Ans": "Selected physical constant value exported to Home screen"
+      },
+      "hidden_registers_used": [
+        "Ans"
+      ],
+      "notes": "SciTools provides 10+ standard SI physical constants with units; export any constant to Ans or store it into a variable A–Z for multi-step physics calculations."
+    }
+  ]
+}

@@ -1,0 +1,523 @@
+{
+  "calculator_id": "ti84plusce",
+  "topic": "Home Screen, Modes & Variables",
+  "manual_reference": "TI-84 Plus CE Getting Started Guide (OS 5.7), Ch. 1–2 (pp. 7–30)",
+  "procedures": [
+    {
+      "task_id": "basics.stack_manipulation",
+      "prerequisites": [
+        "Home screen active (press 2nd MODE [QUIT] to exit any menu or app)"
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "ans_chain",
+          "label": "Reuse Last Result (Ans)",
+          "summary": "Recall the previous Home screen result directly via 2nd (−) [ANS] or by pressing an operator key immediately.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "SECOND",
+              "explain": "Press 2nd to activate the blue shift layer for ANS (or simply press +, −, ×, ÷, x² to auto-prepend Ans)."
+            },
+            {
+              "type": "key",
+              "key_id": "NEG",
+              "shift": "2nd",
+              "function": "ANS",
+              "explain": "Insert the Ans token holding full 14-digit internal precision of the last evaluated answer.",
+              "lcd_preview": "18.5+6.3\n                  24.8\nAns_"
+            },
+            {
+              "type": "key",
+              "key_id": "SQ",
+              "explain": "Apply an operation (such as x²) to Ans without retyping digits.",
+              "lcd_preview": "18.5+6.3\n                  24.8\nAns²_"
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Evaluate the chained expression; Ans updates automatically to the new result.",
+              "lcd_preview": "Ans²\n                615.04"
+            }
+          ],
+          "result_state": {
+            "Ans": "Updated to the newest Home screen result (14-digit precision)"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ]
+        },
+        {
+          "id": "entry_recall",
+          "label": "Recall Prior Entry (2nd ENTRY)",
+          "summary": "Cycle backward through previous Home screen expressions with 2nd ENTER [ENTRY] to edit and re-run.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "SECOND",
+              "explain": "Press 2nd to access the blue ENTRY function above ENTER."
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "shift": "2nd",
+              "function": "ENTRY",
+              "explain": "Paste the most recent expression onto the current input line (repeat 2nd ENTER to cycle further back).",
+              "lcd_preview": "18.5+6.3\n                  24.8\n18.5+6.3_"
+            },
+            {
+              "type": "key",
+              "key_id": "LEFT",
+              "explain": "Move cursor left to edit digits or press 2nd DEL [INS] to insert characters without overwriting.",
+              "lcd_preview": "18.5+6.3\n                  24.8\n18.5+6._3"
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Re-evaluate the edited expression.",
+              "lcd_preview": "18.5+6.5\n                    25"
+            }
+          ],
+          "result_state": {
+            "Home": "Edited prior expression re-evaluated"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ]
+        },
+        {
+          "id": "history_paste",
+          "label": "History Scroll & Paste (▲)",
+          "summary": "Scroll up through the color Home screen history, highlight any past input or output, and press ENTER to copy it down.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "UP",
+              "explain": "Press ▲ repeatedly to highlight any earlier expression or answer in the scrollable Home screen history.",
+              "lcd_preview": "[18.5+6.3]\n                  24.8\nAns²\n                615.04"
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Press ENTER to paste the highlighted history item onto your active input line.",
+              "lcd_preview": "Ans²\n                615.04\n18.5+6.3_"
+            }
+          ],
+          "result_state": {
+            "Home": "Highlighted history line pasted at cursor"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ]
+        }
+      ],
+      "result_state": {
+        "Ans": "Always stores the last Home screen output"
+      },
+      "hidden_registers_used": [
+        "Ans"
+      ],
+      "notes": "Press CLEAR once to clear the current input line, or twice to clear the Home screen (stored variables and Ans remain intact)."
+    },
+    {
+      "task_id": "basics.display_formats",
+      "prerequisites": [
+        "Open the MODE screen to configure notation, decimal places, and MathPrint/Classic style"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "MODE",
+          "explain": "Open the full-screen MODE configuration menu.",
+          "lcd_preview": "MATHPRINT  CLASSIC\nNORMAL  SCI  ENG\nFLOAT 0 1 2 3 4 5 6 7 8 9\nRADIAN  DEGREE"
+        }
+      ],
+      "branches": [
+        {
+          "id": "fix_decimals",
+          "label": "Fixed Decimals (FLOAT → 0–9)",
+          "summary": "Lock displayed results to a fixed number of decimal places (e.g., 2 places) while keeping 14-digit internal accuracy.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "DOWN",
+              "explain": "Move down to row 3 (FLOAT 0 1 2 3 4 5 6 7 8 9).",
+              "lcd_preview": "NORMAL  SCI  ENG\n[FLOAT] 0 1 2 3 4 5 6 7 8 9"
+            },
+            {
+              "type": "key",
+              "key_id": "RIGHT",
+              "explain": "Press ► until the desired decimal count (e.g., 2) is highlighted, or leave on FLOAT for floating decimals.",
+              "lcd_preview": "NORMAL  SCI  ENG\nFLOAT 0 1 [2] 3 4 5 6 7 8 9"
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Press ENTER to lock the fixed decimal setting.",
+              "lcd_preview": "NORMAL  FIX2  AUTO  MP\nFLOAT 0 1 [2] 3 4 5 6 7 8 9"
+            },
+            {
+              "type": "key",
+              "key_id": "SECOND",
+              "explain": "Press 2nd then MODE [QUIT] to return to the Home screen."
+            },
+            {
+              "type": "key",
+              "key_id": "MODE",
+              "shift": "2nd",
+              "function": "QUIT",
+              "explain": "Exit MODE back to Home; status bar now shows FIX2.",
+              "lcd_preview": "12.6/0.00475\n               2652.63"
+            }
+          ],
+          "result_state": {
+            "Mode": "Fixed decimal rounding (0–9); select FLOAT to restore full precision display"
+          }
+        },
+        {
+          "id": "sci_eng",
+          "label": "Scientific / Engineering (SCI / ENG)",
+          "summary": "Switch between NORMAL, SCI (a × 10ⁿ), and ENG (exponent multiples of 3 for m, k, M, G).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "DOWN",
+              "explain": "Move down to row 2 (NORMAL SCI ENG).",
+              "lcd_preview": "MATHPRINT  CLASSIC\n[NORMAL]  SCI  ENG"
+            },
+            {
+              "type": "key",
+              "key_id": "RIGHT",
+              "explain": "Press ► once for SCI or twice for ENG.",
+              "lcd_preview": "MATHPRINT  CLASSIC\nNORMAL  SCI  [ENG]"
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Press ENTER to activate SCI or ENG notation.",
+              "lcd_preview": "ENG  FLOAT  AUTO  MP\nNORMAL  SCI  [ENG]"
+            },
+            {
+              "type": "key",
+              "key_id": "SECOND",
+              "explain": "Press 2nd then MODE [QUIT] to return to the Home screen."
+            },
+            {
+              "type": "key",
+              "key_id": "MODE",
+              "shift": "2nd",
+              "function": "QUIT",
+              "explain": "Return to Home; values now display in ENG multiples of 10³ (e.g., 2.65263E3).",
+              "lcd_preview": "12.6/0.00475\n         2.652631579E3"
+            }
+          ],
+          "result_state": {
+            "Mode": "SCI or ENG active in top status bar"
+          }
+        },
+        {
+          "id": "mathprint_answers",
+          "label": "MathPrint™ & Answers (AUTO / DEC / FRAC)",
+          "summary": "Choose 2D MathPrint™ vs. Classic single-line mode and set default answer formatting (AUTO / DEC / FRAC).",
+          "steps": [
+            {
+              "type": "note",
+              "label": "MathPrint / Classic",
+              "explain": "Row 1 toggles MATHPRINT (stacked fractions, superscript exponents, pretty ∫/Σ templates) vs. CLASSIC (legacy single-line TI-83 syntax).",
+              "lcd_preview": "[MATHPRINT]  CLASSIC\nNORMAL  SCI  ENG"
+            },
+            {
+              "type": "key",
+              "key_id": "DOWN",
+              "explain": "Scroll down to ANSWERS: AUTO DEC FRAC (or FRAC-APPROX on older OS) to control whether fraction inputs return fractions or decimals automatically.",
+              "lcd_preview": "ANSWERS: [AUTO]  DEC\nFRACTION TYPE: [n/d] Un/d"
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Press ENTER on your preferred setting, then 2nd MODE [QUIT] to return to Home."
+            }
+          ],
+          "result_state": {
+            "Mode": "MathPrint™ and Answer format configured"
+          }
+        }
+      ],
+      "result_state": {
+        "Status Bar": "Displays active NORMAL/SCI/ENG, FLOAT/FIXn, and MP indicators"
+      },
+      "hidden_registers_used": [],
+      "notes": "In MathPrint™ mode, press ALPHA Y= [F1] → 4:►F◄►D at any time on the Home screen to toggle an answer between fraction and decimal."
+    },
+    {
+      "task_id": "basics.angle_modes",
+      "prerequisites": [
+        "TI-84 Plus CE supports RADIAN and DEGREE modes (no Gradians mode)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "MODE",
+          "explain": "Open the MODE screen.",
+          "lcd_preview": "MATHPRINT  CLASSIC\nNORMAL  SCI  ENG\nFLOAT 0 1 2 3 4 5 6 7 8 9\n[RADIAN]  DEGREE"
+        },
+        {
+          "type": "key",
+          "key_id": "DOWN",
+          "explain": "Press ▼ three times to move to the RADIAN / DEGREE row.",
+          "lcd_preview": "FLOAT 0 1 2 3 4 5 6 7 8 9\n[RADIAN]  DEGREE\nFUNCTION PARAMETRIC POLAR"
+        }
+      ],
+      "branches": [
+        {
+          "id": "degree_mode",
+          "label": "Degrees (DEG)",
+          "summary": "Switch trig functions and polar conversions to decimal degrees.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "RIGHT",
+              "explain": "Highlight DEGREE.",
+              "lcd_preview": "RADIAN  [DEGREE]\nFUNCTION PARAMETRIC POLAR"
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Press ENTER to select DEGREE (status bar updates to DEGREE / DEG).",
+              "lcd_preview": "NORMAL FLOAT AUTO REAL DEG MP\nRADIAN  [DEGREE]"
+            },
+            {
+              "type": "key",
+              "key_id": "SECOND",
+              "explain": "Press 2nd then MODE [QUIT] to return to Home."
+            },
+            {
+              "type": "key",
+              "key_id": "MODE",
+              "shift": "2nd",
+              "function": "QUIT",
+              "explain": "Return to Home screen in Degree mode.",
+              "lcd_preview": "sin(30)\n                   0.5"
+            }
+          ],
+          "result_state": {
+            "Angle": "DEGREE active (required for surveying/truss/triangle problems)"
+          }
+        },
+        {
+          "id": "radian_mode",
+          "label": "Radians (RAD)",
+          "summary": "Switch trig, calculus (nDeriv/fnInt), and graphing to Radians.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "LEFT",
+              "explain": "Highlight RADIAN.",
+              "lcd_preview": "[RADIAN]  DEGREE\nFUNCTION PARAMETRIC POLAR"
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Press ENTER to select RADIAN (status bar updates to RADIAN / RAD).",
+              "lcd_preview": "NORMAL FLOAT AUTO REAL RAD MP\n[RADIAN]  DEGREE"
+            },
+            {
+              "type": "key",
+              "key_id": "SECOND",
+              "explain": "Press 2nd then MODE [QUIT] to return to Home."
+            },
+            {
+              "type": "key",
+              "key_id": "MODE",
+              "shift": "2nd",
+              "function": "QUIT",
+              "explain": "Return to Home screen in Radian mode.",
+              "lcd_preview": "sin(π/6)\n                   0.5"
+            }
+          ],
+          "result_state": {
+            "Angle": "RADIAN active (default after RAM reset; required for calculus)"
+          }
+        }
+      ],
+      "result_state": {
+        "Status Bar": "Shows DEGREE or RADIAN at the top of every screen"
+      },
+      "hidden_registers_used": [],
+      "notes": "After a RAM reset, the TI-84 Plus CE always defaults to RADIAN mode. You can override the angle unit for a single value using 2nd APPS [ANGLE] → 1:° or 3:ʳ."
+    },
+    {
+      "task_id": "basics.storage_recall_arithmetic",
+      "prerequisites": [
+        "Home screen active; 27 variables A–Z and θ are always available"
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "store_var",
+          "label": "Store Value (STO► ALPHA A)",
+          "summary": "Assign a number or expression result into any variable A–Z or θ.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "value",
+              "explain": "Type the value or expression to store (e.g., 42.75).",
+              "lcd_preview": "42.75_"
+            },
+            {
+              "type": "key",
+              "key_id": "STO",
+              "explain": "Press STO► to append the store arrow (→).",
+              "lcd_preview": "42.75→_"
+            },
+            {
+              "type": "key",
+              "key_id": "ALPHA",
+              "explain": "Press ALPHA (green) to select a variable letter A–Z or θ."
+            },
+            {
+              "type": "key",
+              "key_id": "MATH",
+              "shift": "alpha",
+              "function": "A",
+              "explain": "Press the key for your target variable (e.g., MATH for A).",
+              "lcd_preview": "42.75→A_"
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Confirm storage; the stored value echoes on the right.",
+              "lcd_preview": "42.75→A\n                 42.75"
+            }
+          ],
+          "result_state": {
+            "A": "Holds 42.75 until overwritten or RAM cleared"
+          },
+          "hidden_registers_used": [
+            "A–Z",
+            "Ans"
+          ]
+        },
+        {
+          "id": "recall_var",
+          "label": "Recall Value (ALPHA A or 2nd RCL)",
+          "summary": "Use a variable symbolically by typing ALPHA + letter, or paste its numeric value literally with 2nd STO► [RCL].",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "SECOND",
+              "explain": "Press 2nd to activate blue RCL above STO► (or simply press ALPHA A to use A directly in a formula)."
+            },
+            {
+              "type": "key",
+              "key_id": "STO",
+              "shift": "2nd",
+              "function": "RCL",
+              "explain": "Open the inline Rcl prompt at the bottom of the screen.",
+              "lcd_preview": "Rcl _"
+            },
+            {
+              "type": "key",
+              "key_id": "ALPHA",
+              "explain": "Press ALPHA then the variable letter (e.g., A)."
+            },
+            {
+              "type": "key",
+              "key_id": "MATH",
+              "shift": "alpha",
+              "function": "A",
+              "explain": "Specify variable A to recall.",
+              "lcd_preview": "Rcl A_"
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Paste the literal stored value (42.75) directly at the cursor.",
+              "lcd_preview": "42.75_"
+            }
+          ],
+          "result_state": {
+            "Home": "Literal contents of variable A pasted into current expression"
+          },
+          "hidden_registers_used": [
+            "A–Z"
+          ]
+        },
+        {
+          "id": "register_arithmetic",
+          "label": "Update Variable (A + 8.5 STO► A)",
+          "summary": "Perform cumulative register arithmetic by operating on a variable and storing back into itself.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "ALPHA",
+              "explain": "Press ALPHA then MATH [A] to start the update expression."
+            },
+            {
+              "type": "key",
+              "key_id": "MATH",
+              "shift": "alpha",
+              "function": "A",
+              "explain": "Insert variable A.",
+              "lcd_preview": "A_"
+            },
+            {
+              "type": "key",
+              "key_id": "ADD",
+              "explain": "Press +, −, ×, or ÷ followed by the operand (e.g., + 8.5).",
+              "lcd_preview": "A+_"
+            },
+            {
+              "type": "input",
+              "label": "operand",
+              "explain": "Type the adjustment value (e.g., 8.5).",
+              "lcd_preview": "A+8.5_"
+            },
+            {
+              "type": "key",
+              "key_id": "STO",
+              "explain": "Press STO► then ALPHA A to store the updated total back into A.",
+              "lcd_preview": "A+8.5→_"
+            },
+            {
+              "type": "key",
+              "key_id": "ALPHA",
+              "explain": "Press ALPHA for destination variable A."
+            },
+            {
+              "type": "key",
+              "key_id": "MATH",
+              "shift": "alpha",
+              "function": "A",
+              "explain": "Select A as the target variable.",
+              "lcd_preview": "A+8.5→A_"
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Execute update; A now holds 51.25.",
+              "lcd_preview": "A+8.5→A\n                 51.25"
+            }
+          ],
+          "result_state": {
+            "A": "Updated in place (A ← A op operand)"
+          },
+          "hidden_registers_used": [
+            "A–Z",
+            "Ans"
+          ]
+        }
+      ],
+      "result_state": {
+        "A–Z": "26 letter variables plus θ persist across power cycles"
+      },
+      "hidden_registers_used": [
+        "A–Z",
+        "θ",
+        "Ans"
+      ],
+      "notes": "Variables X, T, θ, and n are updated automatically during graphing and Numeric Solver runs, so prefer A–W for long-term scratch storage."
+    }
+  ]
+}

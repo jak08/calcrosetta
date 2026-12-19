@@ -1,0 +1,293 @@
+{
+  "calculator_id": "ti84plusce",
+  "topic": "Complex Numbers (a+bi & re^(θi))",
+  "manual_reference": "TI-84 Plus CE Reference Guide (OS 5.7), Complex Numbers & MATH CPX (pp. 58–62)",
+  "procedures": [
+    {
+      "task_id": "complex.enter_and_inspect",
+      "prerequisites": [
+        "Set MODE to a+bi (rectangular) or re^(θi) (polar) for complex results"
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "enable_mode_enter",
+          "label": "Enable a+bi Mode & Enter a+bi",
+          "summary": "Switch MODE from REAL to a+bi and enter a complex number using 2nd . [i].",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "MODE",
+              "explain": "Open MODE and scroll down to the REAL  a+bi  re^(θi) row.",
+              "lcd_preview": "REAL  [a+bi]  re^(θi)\nFULL  HORIZONTAL  GRAPH-TABLE"
+            },
+            {
+              "type": "key",
+              "key_id": "RIGHT",
+              "explain": "Highlight a+bi (or press ► twice for polar re^(θi) display) and press ENTER.",
+              "lcd_preview": "NORMAL FLOAT AUTO a+bi DEG MP\nREAL  [a+bi]  re^(θi)"
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Lock complex display mode."
+            },
+            {
+              "type": "key",
+              "key_id": "SECOND",
+              "explain": "Press 2nd then MODE [QUIT] to return to the Home screen."
+            },
+            {
+              "type": "key",
+              "key_id": "MODE",
+              "shift": "2nd",
+              "function": "QUIT",
+              "explain": "Return to Home screen."
+            },
+            {
+              "type": "input",
+              "label": "a + b",
+              "explain": "Type the real part, + or −, and the imaginary coefficient (e.g., 3+4).",
+              "lcd_preview": "3+4_"
+            },
+            {
+              "type": "key",
+              "key_id": "SECOND",
+              "explain": "Press 2nd then decimal point [i] to insert the imaginary unit i."
+            },
+            {
+              "type": "key",
+              "key_id": "DOT",
+              "shift": "2nd",
+              "function": "i",
+              "explain": "Insert imaginary unit i (NOT ALPHA x² which is variable I!).",
+              "lcd_preview": "3+4i_"
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Confirm complex value; Ans now holds 3+4i.",
+              "lcd_preview": "3+4i\n                  3+4i"
+            }
+          ],
+          "result_state": {
+            "Ans": "Complex number a+bi stored in Ans (can also STO► A–Z)"
+          },
+          "hidden_registers_used": [
+            "Ans",
+            "A–Z"
+          ]
+        },
+        {
+          "id": "inspect_parts",
+          "label": "Inspect real(, imag(, conj(",
+          "summary": "Extract the real part, imaginary part, or complex conjugate from MATH → CPX.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "MATH",
+              "explain": "Open the MATH menu."
+            },
+            {
+              "type": "key",
+              "key_id": "RIGHT",
+              "explain": "Press ► twice to open the CPX (Complex) tab.",
+              "lcd_preview": "MATH NUM [CPX] PROB FRAC\n1:conj(\n2:real(\n3:imag(\n4:angle(\n5:abs("
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_2",
+              "explain": "Press 1 for conj(, 2 for real(, or 3 for imag(.",
+              "lcd_preview": "real(_"
+            },
+            {
+              "type": "key",
+              "key_id": "SECOND",
+              "explain": "Press 2nd (−) [ANS] (or type a complex expression), close ), and press ENTER."
+            },
+            {
+              "type": "key",
+              "key_id": "NEG",
+              "shift": "2nd",
+              "function": "ANS",
+              "explain": "Insert Ans.",
+              "lcd_preview": "real(Ans_"
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Evaluate the selected complex component.",
+              "lcd_preview": "real(Ans)\n                     3"
+            }
+          ],
+          "result_state": {
+            "Ans": "Extracted real part, imaginary part, or complex conjugate"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ]
+        }
+      ],
+      "result_state": {
+        "Mode": "a+bi or re^(θi) active; always use 2nd . for imaginary unit i"
+      },
+      "hidden_registers_used": [
+        "Ans",
+        "A–Z"
+      ],
+      "notes": "In REAL mode, complex inputs with 2nd i still work for arithmetic, but square roots of negative numbers throw ERR:NONREAL ANS unless MODE is set to a+bi or re^(θi)."
+    },
+    {
+      "task_id": "complex.arithmetic",
+      "prerequisites": [
+        "MODE set to a+bi (or re^(θi)); wrap each complex operand in parentheses for × and ÷"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "LPAREN",
+          "explain": "Open parentheses around the first complex number z₁.",
+          "lcd_preview": "(_"
+        },
+        {
+          "type": "input",
+          "label": "a+bi",
+          "explain": "Enter z₁ using 2nd . [i] (e.g., 60+40i) and close parentheses ).",
+          "lcd_preview": "(60+40i)_"
+        },
+        {
+          "type": "key",
+          "key_id": "MUL",
+          "explain": "Press +, −, ×, or ÷ (or x⁻¹ for parallel impedance reciprocal 1/Z).",
+          "lcd_preview": "(60+40i)*_"
+        },
+        {
+          "type": "key",
+          "key_id": "LPAREN",
+          "explain": "Open parentheses around the second complex number z₂.",
+          "lcd_preview": "(60+40i)*(_"
+        },
+        {
+          "type": "input",
+          "label": "c+di",
+          "explain": "Enter z₂ using 2nd . [i] (e.g., 30−50i) and close parentheses ).",
+          "lcd_preview": "(60+40i)*(30-50i)_"
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "explain": "Evaluate the complex operation directly in the active display form.",
+          "lcd_preview": "(60+40i)*(30-50i)\n            3800-1800i"
+        }
+      ],
+      "result_state": {
+        "Ans": "Complex result stored in Ans (e.g., 3800−1800i); parallel Z₁‖Z₂ = (Z₁⁻¹+Z₂⁻¹)⁻¹"
+      },
+      "hidden_registers_used": [
+        "Ans"
+      ],
+      "notes": "For parallel AC impedances, store Z₁→A and Z₂→B, then compute (A⁻¹+B⁻¹)⁻¹ cleanly without retyping!"
+    },
+    {
+      "task_id": "complex.polar_rect",
+      "prerequisites": [
+        "Check MODE angle unit (DEGREE vs. RADIAN) — ►Polar displays r·e^(θi) in radians even in DEG mode, while angle( respects the active DEG/RAD mode!"
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "mag_and_angle",
+          "label": "Magnitude & Angle (abs / angle)",
+          "summary": "Find phasor magnitude |z| and phase angle ∠z in the active DEG or RAD mode via MATH → CPX.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "MATH",
+              "explain": "Open MATH."
+            },
+            {
+              "type": "key",
+              "key_id": "RIGHT",
+              "explain": "Press ► twice to reach the CPX tab.",
+              "lcd_preview": "MATH NUM [CPX] PROB FRAC\n4:angle(\n5:abs(\n6:►Rect\n7:►Polar"
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_5",
+              "explain": "Press 5:abs( for magnitude |z| (or 4:angle( for phase angle in current DEG/RAD mode).",
+              "lcd_preview": "abs(_"
+            },
+            {
+              "type": "input",
+              "label": "z (e.g. 3+4i)",
+              "explain": "Enter the complex value or press 2nd (−) [ANS].",
+              "lcd_preview": "abs(3+4i)_"
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Display magnitude |z| = 5 (repeat with MATH CPX 4:angle(3+4i) → 53.13° in DEG mode).",
+              "lcd_preview": "abs(3+4i)\n                     5\nangle(3+4i)\n          53.13010235"
+            }
+          ],
+          "result_state": {
+            "abs(z)": "Magnitude r",
+            "angle(z)": "Phase angle θ in current DEG or RAD mode"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ]
+        },
+        {
+          "id": "to_polar_rect",
+          "label": "Convert ►Polar / ►Rect",
+          "summary": "Convert a complex value explicitly between a+bi and exponential polar r·e^(θi) form.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "z or r*e^(θi)",
+              "explain": "Type the complex number (e.g., 3+4i, or 5e^(.9273i) using 2nd LN [eˣ] and 2nd . [i]).",
+              "lcd_preview": "3+4i_"
+            },
+            {
+              "type": "key",
+              "key_id": "MATH",
+              "explain": "Open MATH."
+            },
+            {
+              "type": "key",
+              "key_id": "RIGHT",
+              "explain": "Press ► twice to open the CPX tab.",
+              "lcd_preview": "MATH NUM [CPX] PROB FRAC\n6:►Rect\n7:►Polar"
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_7",
+              "explain": "Select 7:►Polar (or 6:►Rect to convert polar r·e^(θi) back to a+bi).",
+              "lcd_preview": "3+4i►Polar_"
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Execute conversion (note: Euler notation r·e^(θi) always uses θ in radians).",
+              "lcd_preview": "3+4i►Polar\n          5e^(.927295i)"
+            }
+          ],
+          "result_state": {
+            "Ans": "Converted polar r·e^(θi) (radians) or rectangular a+bi value"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ]
+        }
+      ],
+      "result_state": {
+        "CPX": "Use angle( for degree phasor angles; r·e^(θi) expects radians (multiply degrees by π/180)"
+      },
+      "hidden_registers_used": [
+        "Ans"
+      ],
+      "notes": "Tip for EE phasors in DEG mode: enter r∠θ as r*e^(θ*π/180*i) or r*(cos(θ)+i*sin(θ)), then read magnitude with abs(Ans) and degrees with angle(Ans)."
+    }
+  ]
+}

@@ -1,0 +1,256 @@
+{
+  "calculator_id": "ti84plusce",
+  "topic": "Statistical Lists (STAT Edit)",
+  "manual_reference": "TI-84 Plus CE Reference Guide (OS 5.7), Lists & Statistics (pp. 74–92)",
+  "procedures": [
+    {
+      "task_id": "summation.clear",
+      "prerequisites": [
+        "Home screen or STAT List Editor active"
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "clrlist_command",
+          "label": "Via STAT 4:ClrList (Fastest)",
+          "summary": "Clear one or more statistical lists (L1, L2, …) from the Home screen without accidentally deleting the list column.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "STAT",
+              "explain": "Open the STAT EDIT menu.",
+              "lcd_preview": "EDIT  CALC  TESTS\n1:Edit...\n2:SortA(\n3:SortD(\n4:ClrList\n5:SetUpEditor"
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_4",
+              "explain": "Select 4:ClrList to paste ClrList onto the Home screen.",
+              "lcd_preview": "ClrList _"
+            },
+            {
+              "type": "key",
+              "key_id": "SECOND",
+              "explain": "Press 2nd then 1 [L1] to specify List 1."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_1",
+              "shift": "2nd",
+              "function": "L1",
+              "explain": "Append L1.",
+              "lcd_preview": "ClrList L1_"
+            },
+            {
+              "type": "key",
+              "key_id": "COMMA",
+              "explain": "Press comma to include L2 as well.",
+              "lcd_preview": "ClrList L1,_"
+            },
+            {
+              "type": "key",
+              "key_id": "SECOND",
+              "explain": "Press 2nd then 2 [L2] to include List 2."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_2",
+              "shift": "2nd",
+              "function": "L2",
+              "explain": "Append L2.",
+              "lcd_preview": "ClrList L1,L2_"
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Execute ClrList; both L1 and L2 are emptied cleanly.",
+              "lcd_preview": "ClrList L1,L2\n                  Done"
+            }
+          ],
+          "result_state": {
+            "L1, L2": "Cleared (empty lists ready for fresh data)"
+          },
+          "hidden_registers_used": [
+            "L1–L6"
+          ]
+        },
+        {
+          "id": "editor_clear_header",
+          "label": "Inside STAT Edit (CLEAR, not DEL)",
+          "summary": "Clear a column directly inside the List Editor by highlighting its header and pressing CLEAR ENTER.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "STAT",
+              "explain": "Open the STAT menu."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_1",
+              "explain": "Enter 1:Edit to view L1–L6.",
+              "lcd_preview": "L1     |L2     |L3\n1      |22.4   |\n2      |41.8   |"
+            },
+            {
+              "type": "key",
+              "key_id": "UP",
+              "explain": "Move cursor onto the L1 column header.",
+              "lcd_preview": "[L1]   |L2     |L3\nL1={1,2,3.5,5}"
+            },
+            {
+              "type": "key",
+              "key_id": "CLEAR",
+              "explain": "Press CLEAR (NEVER DEL, which removes the L1 column from the editor!).",
+              "lcd_preview": "[L1]   |L2     |L3\nL1="
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Press ENTER to wipe all entries in L1; repeat on L2 if needed.",
+              "lcd_preview": "L1     |L2     |L3\n------ |41.8   |\nL1(1)="
+            }
+          ],
+          "result_state": {
+            "L1": "Column emptied cleanly inside STAT Edit"
+          },
+          "hidden_registers_used": [
+            "L1–L6"
+          ],
+          "notes": "If you accidentally press DEL on a list header and L1 disappears, run STAT → 5:SetUpEditor ENTER to restore L1–L6."
+        }
+      ],
+      "result_state": {
+        "L1–L6": "Statistical lists cleared"
+      },
+      "hidden_registers_used": [
+        "L1–L6"
+      ]
+    },
+    {
+      "task_id": "summation.add_pair",
+      "prerequisites": [
+        "Clear existing list data first (STAT 4:ClrList L1,L2)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "STAT",
+          "explain": "Open the STAT menu.",
+          "lcd_preview": "EDIT  CALC  TESTS\n1:Edit...\n2:SortA(\n3:SortD(\n4:ClrList"
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_1",
+          "explain": "Open 1:Edit to enter the STAT List Editor.",
+          "lcd_preview": "L1     |L2     |L3\n------ |------ |------\nL1(1)="
+        },
+        {
+          "type": "input",
+          "label": "x values (L1)",
+          "explain": "Type each x value into L1, pressing ENTER after each entry (for 1-variable data, enter only L1).",
+          "lcd_preview": "L1     |L2     |L3\n1      |\n2      |\n3.5    |\n5      |"
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "explain": "Press ENTER to commit each cell in L1."
+        },
+        {
+          "type": "key",
+          "key_id": "RIGHT",
+          "explain": "Move cursor right to column L2 for paired y values (or weights/frequencies).",
+          "lcd_preview": "L1     |L2     |L3\n1      |------ |\nL2(1)="
+        },
+        {
+          "type": "input",
+          "label": "y values (L2)",
+          "explain": "Type each corresponding y value into L2, pressing ENTER after each. L1 and L2 must have identical lengths for 2-Var Stats or Regression.",
+          "lcd_preview": "L1     |L2     |L3\n1      |22.4   |\n2      |41.8   |\n3.5    |72.1   |\n5      |101.7  |"
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "explain": "Commit the final L2 entry; data is saved immediately in L1 and L2."
+        }
+      ],
+      "result_state": {
+        "L1": "Stores x-values (x₁, x₂, …)",
+        "L2": "Stores paired y-values (or FreqList weights)"
+      },
+      "hidden_registers_used": [
+        "L1–L6"
+      ],
+      "notes": "Unlike RPN Σ+ registers, TI-84 Plus CE stores every raw data point in L1–L6, so you can inspect, sort, transform, or edit individual cells anytime."
+    },
+    {
+      "task_id": "summation.undo_pair",
+      "prerequisites": [
+        "Data entered in L1 (and L2) inside STAT Edit"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "STAT",
+          "explain": "Open the STAT menu."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_1",
+          "explain": "Open 1:Edit to inspect your stored entries.",
+          "lcd_preview": "L1     |L2     |L3\n100.4  |\n99.8   |\n109.9  |"
+        },
+        {
+          "type": "key",
+          "key_id": "DOWN",
+          "explain": "Navigate ▼/▲/◄/► to highlight the erroneous cell (e.g., 109.9).",
+          "lcd_preview": "L1     |L2     |L3\n100.4  |\n[109.9]|\nL1(6)=109.9"
+        }
+      ],
+      "branches": [
+        {
+          "id": "delete_entry",
+          "label": "Delete Entry (DEL)",
+          "summary": "Remove a bad entry completely (shifts remaining rows up by one).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "DEL",
+              "explain": "Press DEL to delete the highlighted cell. For paired (x, y) data, move ► to L2 and press DEL on the matching y entry too so L1 and L2 stay aligned!",
+              "lcd_preview": "L1     |L2     |L3\n100.4  |\n99.5   |\n------ |\nL1(6)="
+            }
+          ],
+          "result_state": {
+            "L1": "Erroneous entry deleted and list length reduced by 1"
+          }
+        },
+        {
+          "id": "overwrite_entry",
+          "label": "Overwrite Cell Directly",
+          "summary": "Replace a typo in place without shifting other rows.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "corrected value",
+              "explain": "Type the corrected reading directly (e.g., 100.8) while the bad cell is highlighted.",
+              "lcd_preview": "L1     |L2     |L3\n[109.9]|\nL1(6)=100.8_"
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Press ENTER to replace the cell value cleanly.",
+              "lcd_preview": "L1     |L2     |L3\n100.8  |\n------ |"
+            }
+          ],
+          "result_state": {
+            "L1": "Typo corrected in place"
+          }
+        }
+      ],
+      "result_state": {
+        "L1, L2": "Dataset corrected; re-run 1-Var/2-Var Stats or LinReg to refresh results"
+      },
+      "hidden_registers_used": [
+        "L1–L6"
+      ],
+      "notes": "After deleting or editing a cell in STAT Edit, re-run STAT → CALC to recalculate updated statistics."
+    }
+  ]
+}

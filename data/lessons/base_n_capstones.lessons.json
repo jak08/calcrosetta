@@ -8,7 +8,10 @@
       "track": "base_n_capstones",
       "tier": "Capstone",
       "order": 1,
-      "tags": ["cs", "circuits"],
+      "tags": [
+        "cs",
+        "circuits"
+      ],
       "category": "Base-N & Multi-Skill Capstones",
       "difficulty": "Advanced",
       "scenario": "A microcontroller's 16-bit peripheral status register reads 0xA7C5 in hexadecimal. Bits 9..4 encode a 6-bit error code field, isolated by the mask 0x03F0. Use your calculator's Base-N and bitwise operations to inspect the register, isolate the field, and shift it down to read the error code.",
@@ -43,6 +46,166 @@
           "unit": "hex",
           "answer_format": "hex",
           "hint": "Shifting 0x03C0 right by 4 bits drops one trailing hex digit (4 bits), yielding a 2-digit hex error code (decimal 60)."
+        }
+      ]
+    },
+    {
+      "id": "signed-twos-comp-wordsize-remainder",
+      "title": "Signed Two's-Complement, Word Size & Integer Remainder",
+      "track": "base_n_capstones",
+      "tier": "Applied",
+      "order": 2,
+      "tags": [
+        "cs"
+      ],
+      "category": "Base-N & Multi-Skill Capstones",
+      "difficulty": "Intermediate",
+      "scenario": "A 16-bit digital temperature sensor sends raw readings in 16-bit two's-complement hexadecimal, arriving as 0xFF80 on a sub-zero test. Meanwhile, a 16-bit flags word 0x5A7D needs its lower 6 bits masked off, and a 4,096-byte ring buffer wraps a raw byte offset of 10,000 modulo 4,096.",
+      "steps": [
+        {
+          "prompt": "Set a 16-bit word size in Signed Two's-Complement mode, enter FF80 in HEX, and convert it to signed decimal (DEC).",
+          "task_ids": [
+            "base_n.word_size_sign",
+            "base_n.mode_convert"
+          ],
+          "expected_answer": -128,
+          "tolerance": 0,
+          "unit": "dec",
+          "answer_format": "number",
+          "hint": "In 16-bit two's-complement, values ≥ 0x8000 are negative and equal value − 65536 (so 0xFF80 = 65408 − 65536 = −128)."
+        },
+        {
+          "prompt": "Generate a 6-bit right-justified bitmask (0x003F) and compute 0x5A7D AND 0x003F in HEX. Enter the masked value in hexadecimal.",
+          "task_ids": [
+            "base_n.bit_masks",
+            "base_n.bitwise_logic"
+          ],
+          "expected_answer": "3D",
+          "unit": "hex",
+          "answer_format": "hex",
+          "hint": "MASKR(6) produces 0x003F (six 1-bits); bitwise AND with 0x5A7D clears bit 6 and all upper bits, leaving the bottom 6 bits."
+        },
+        {
+          "prompt": "Compute the integer remainder (RMD / MOD) of 10,000 divided by 4,096 to find the wrapped ring-buffer index in decimal.",
+          "task_ids": [
+            "base_n.double_math_remainder"
+          ],
+          "expected_answer": 1808,
+          "tolerance": 0,
+          "unit": "bytes",
+          "answer_format": "number",
+          "hint": "Use RMD / IREM / MOD on 10000 and 4096 (10000 = 2 × 4096 + 1808)."
+        }
+      ]
+    },
+    {
+      "id": "capstone-structural-truss-beam",
+      "title": "Capstone: Structural Truss & Beam Analysis",
+      "track": "base_n_capstones",
+      "tier": "Capstone",
+      "order": 3,
+      "tags": [
+        "physics"
+      ],
+      "category": "Base-N & Multi-Skill Capstones",
+      "difficulty": "Advanced",
+      "scenario": "Chain four core calculator skills in one realistic statics workflow for a 10 m steel beam. First, resolve two angled cable pulls at a truss joint (F₁ = 500 N at 35° and F₂ = 350 N at 120° in DEG mode) and find their resultant. Next, solve a 2×2 static equilibrium matrix for support reactions R_A (at x = 2 m) and R_B (at x = 10 m), and finally locate the beam's 1D center of mass.",
+      "steps": [
+        {
+          "prompt": "In DEG mode, resolve F₁ = 500 N ∠ 35° and F₂ = 350 N ∠ 120° into Cartesian components and compute the net vertical component F_y = F₁y + F₂y.",
+          "task_ids": [
+            "vectors.polar_to_rect",
+            "vectors.sum_resultant"
+          ],
+          "expected_answer": 589.9,
+          "tolerance": 0.5,
+          "unit": "N",
+          "answer_format": "number",
+          "hint": "Convert each polar vector to (x, y) (or sum 500·sin 35° + 350·sin 120°) to get the total vertical force F_y."
+        },
+        {
+          "prompt": "Combine the net horizontal component F_x and vertical component F_y back to polar form to find the resultant force magnitude R = √(F_x² + F_y²).",
+          "task_ids": [
+            "vectors.sum_resultant"
+          ],
+          "expected_answer": 634.83,
+          "tolerance": 0.5,
+          "unit": "N",
+          "answer_format": "number",
+          "hint": "Sum F_x = 500·cos 35° + 350·cos 120° ≈ 234.58 N alongside F_y ≈ 589.90 N, then convert (F_x, F_y) → Polar to read magnitude R."
+        },
+        {
+          "prompt": "Solve the 2×2 beam equilibrium system for left support reaction R_A (at x = 2 m) and right reaction R_B (at x = 10 m): R_A + R_B = 1200 N and 2·R_A + 10·R_B = 7600 N·m. Enter reaction force R_A.",
+          "task_ids": [
+            "matrices.solve_linear_system"
+          ],
+          "expected_answer": 550,
+          "tolerance": 0.1,
+          "unit": "N",
+          "answer_format": "number",
+          "hint": "Enter coefficient matrix [[1, 1], [2, 10]] and RHS vector [1200, 7600] into your linear solver to obtain R_A = 550 N and R_B = 650 N."
+        },
+        {
+          "prompt": "Finally, compute the 1D center of mass (weighted mean x̄_w) of three equipment loads mounted along the beam: 30 kg at x = 2.0 m, 50 kg at x = 6.0 m, and 20 kg at x = 9.0 m.",
+          "task_ids": [
+            "engineering.weighted_mean"
+          ],
+          "expected_answer": 5.4,
+          "tolerance": 0.02,
+          "unit": "m",
+          "answer_format": "number",
+          "hint": "Use weighted mean with positions xᵢ and mass weights wᵢ: (30×2.0 + 50×6.0 + 20×9.0) / (30 + 50 + 20) = 540 / 100."
+        }
+      ]
+    },
+    {
+      "id": "capstone-lab-data-financial-forecast",
+      "title": "Capstone: Lab Data to Financial Forecast",
+      "track": "base_n_capstones",
+      "tier": "Capstone",
+      "order": 4,
+      "tags": [
+        "data",
+        "finance"
+      ],
+      "category": "Base-N & Multi-Skill Capstones",
+      "difficulty": "Advanced",
+      "scenario": "A hardware startup recorded three years of annual net cashflows from a sensor line: Year 1 = $32,000, Year 2 = $41,000, and Year 3 = $51,500. Chain regression, forecasting, and DCF valuation: fit a linear trend to Years 1–3, forecast Year 4 cashflow, and compute the NPV of a $110,000 expansion (CF₀ = −$110,000) using Years 1–3 plus your Year 4 forecast at a 10% discount rate.",
+      "steps": [
+        {
+          "prompt": "Clear statistics memory, enter the three (Year, Cashflow) pairs (1, 32000), (2, 41000), and (3, 51500), and compute the linear regression slope m (annual growth rate in $/yr).",
+          "task_ids": [
+            "summation.clear",
+            "summation.add_pair",
+            "stats.linear_regression"
+          ],
+          "expected_answer": 9750,
+          "tolerance": 1.0,
+          "unit": "$/yr",
+          "answer_format": "number",
+          "hint": "Enter Year as x and Cashflow as y (watch RPN y ENTER x Σ+ order on HP Voyagers/42S), then run Linear Regression to read slope m."
+        },
+        {
+          "prompt": "Using your fitted trend line, forecast Year 4 cashflow ŷ at x = 4.",
+          "task_ids": [
+            "stats.forecast_y"
+          ],
+          "expected_answer": 61000,
+          "tolerance": 5.0,
+          "unit": "$",
+          "answer_format": "number",
+          "hint": "Evaluate ŷ(4) with your calculator's built-in forecast function (trend line is y = 9750x + 22000, so ŷ(4) = $61,000)."
+        },
+        {
+          "prompt": "Enter the 4-year cashflow series CF₀ = −110,000, CF₁ = 32,000, CF₂ = 41,000, CF₃ = 51,500, and CF₄ = 61,000, then compute the expansion's Net Present Value (NPV) at a 10% annual discount rate.",
+          "task_ids": [
+            "finance.cashflow_npv_irr"
+          ],
+          "expected_answer": 33331.74,
+          "tolerance": 1.0,
+          "unit": "$",
+          "answer_format": "number",
+          "hint": "Compute NPV = −110000 + 32000/1.1 + 41000/1.1² + 51500/1.1³ + 61000/1.1⁴ using your Cashflow NPV tool."
         }
       ]
     }

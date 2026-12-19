@@ -1,0 +1,168 @@
+{
+  "version": "1.0.0",
+  "track": "calculus_graphing",
+  "lessons": [
+    {
+      "id": "numerical-derivatives-definite-integrals",
+      "title": "Numerical Derivatives & Definite Integrals (Work & Area)",
+      "track": "calculus_graphing",
+      "tier": "Core",
+      "order": 1,
+      "tags": [
+        "physics"
+      ],
+      "category": "Calculus & Graphing",
+      "difficulty": "Intermediate",
+      "scenario": "A damped motion probe's position over time follows s(t) = 10·t·e^(−0.4t) meters, while a nonlinear progressive spring exerts a restoring force F(x) = 40x + 15x² Newtons when compressed by x meters. Use your calculator's derivative and definite integration tools to find the instantaneous velocity and total mechanical work.",
+      "steps": [
+        {
+          "prompt": "Compute the instantaneous velocity v(t) = s'(t) of s(t) = 10·t·e^(−0.4t) at t = 1.5 s (rounded to 4 decimal places).",
+          "task_ids": [
+            "cas.symbolic_diff_int",
+            "solver.numerical_integration"
+          ],
+          "expected_answer": 2.1952,
+          "tolerance": 0.01,
+          "unit": "m/s",
+          "answer_format": "number",
+          "hint": "Use your calculator's numerical derivative d/dx|_(x=1.5) (or symbolically differentiate 10·x·e^(−0.4x) → 10(1 − 0.4x)e^(−0.4x) and evaluate at x = 1.5)."
+        },
+        {
+          "prompt": "Compute the mechanical work W = ∫₀.₂¹.⁴ (40x + 15x²) dx required to compress the progressive spring from x = 0.2 m to x = 1.4 m.",
+          "task_ids": [
+            "solver.numerical_integration",
+            "cas.symbolic_diff_int"
+          ],
+          "expected_answer": 52.08,
+          "tolerance": 0.05,
+          "unit": "J",
+          "answer_format": "number",
+          "hint": "Evaluate the definite integral of 40x + 15x² from lower limit a = 0.2 to upper limit b = 1.4 (antiderivative 20x² + 5x³ evaluated from 0.2 to 1.4)."
+        }
+      ]
+    },
+    {
+      "id": "2d-curve-analysis-zeros-extrema",
+      "title": "2D Curve Analysis: Zeros, Extrema & Area",
+      "track": "calculus_graphing",
+      "tier": "Core",
+      "order": 2,
+      "tags": [
+        "physics",
+        "data"
+      ],
+      "category": "Calculus & Graphing",
+      "difficulty": "Intermediate",
+      "scenario": "A heat-exchanger efficiency curve over operating parameter x ∈ [0, 6] is modeled by the cubic polynomial f(x) = −x³ + 6x² − 4x + 2. Graph the curve (or use your solver and derivative) to locate its peak efficiency on (1, 5) and the positive crossover root where f(x) drops to zero.",
+      "steps": [
+        {
+          "prompt": "Find the local maximum value f(x_max) of f(x) = −x³ + 6x² − 4x + 2 on the interval x ∈ (1, 5).",
+          "task_ids": [
+            "graphing.plot_2d",
+            "solver.find_root"
+          ],
+          "expected_answer": 18.71,
+          "tolerance": 0.05,
+          "answer_format": "number",
+          "hint": "Plot y = −x³ + 6x² − 4x + 2 and use your Graph Extrema/Maximum tool (or solve f'(x) = −3x² + 12x − 4 = 0 near x ≈ 3.633 and plug back into f(x))."
+        },
+        {
+          "prompt": "Find the unique positive root x* > 0 where f(x*) = −x³ + 6x² − 4x + 2 = 0 (rounded to 3 decimal places).",
+          "task_ids": [
+            "graphing.plot_2d",
+            "solver.find_root"
+          ],
+          "expected_answer": 5.319,
+          "tolerance": 0.01,
+          "answer_format": "number",
+          "hint": "Use your Graph Root tool or Numerical/Polynomial Solver with an initial guess near x = 5."
+        }
+      ]
+    },
+    {
+      "id": "double-integrals-polar-area",
+      "title": "Double Integrals & Parametric/Polar Arc Length",
+      "track": "calculus_graphing",
+      "tier": "Applied",
+      "order": 3,
+      "tags": [
+        "physics"
+      ],
+      "category": "Calculus & Graphing",
+      "difficulty": "Advanced",
+      "scenario": "First, a 3 m × 2 m rectangular composite plate (0 ≤ x ≤ 3, 0 ≤ y ≤ 2) has variable areal density ρ(x, y) = 2x + 3y² kg/m². Second, a directional cardioid microphone pickup boundary follows the polar curve r(θ) = 2 + cos(θ) meters over 0 ≤ θ ≤ 2π.",
+      "steps": [
+        {
+          "prompt": "Evaluate the double integral M = ∫₀³ ∫₀² (2x + 3y²) dy dx to find the total mass of the composite plate.",
+          "task_ids": [
+            "solver.double_integration"
+          ],
+          "expected_answer": 42,
+          "tolerance": 0.05,
+          "unit": "kg",
+          "answer_format": "number",
+          "hint": "Integrate the inner y-integral from 0 to 2 first (giving 4x + 8), then integrate with respect to x from 0 to 3 (or enter nested ∫ symbols directly)."
+        },
+        {
+          "prompt": "Switch to Radians (RAD) mode and compute the total polar area A = (1/2)·∫₀^(2π) (2 + cos θ)² dθ enclosed by the cardioid microphone pattern.",
+          "task_ids": [
+            "graphing.polar_parametric_conic",
+            "solver.numerical_integration"
+          ],
+          "expected_answer": 14.14,
+          "tolerance": 0.05,
+          "unit": "m²",
+          "answer_format": "number",
+          "hint": "Make sure angle mode is RAD! Evaluate 0.5 × ∫(0 to 2π) (2 + cos(x))² dx, which equals 4.5π ≈ 14.1372."
+        }
+      ]
+    },
+    {
+      "id": "limits-taylor-series-odes-cas",
+      "title": "Limits, Taylor Series & First-Order ODEs (CAS)",
+      "track": "calculus_graphing",
+      "tier": "Applied",
+      "order": 4,
+      "tags": [
+        "physics",
+        "circuits"
+      ],
+      "category": "Calculus & Graphing",
+      "difficulty": "Advanced",
+      "scenario": "Use your calculator's symbolic CAS (or analytical verification) on three foundational engineering calculus problems: an indeterminate sinc-style limit, a 3rd-order Maclaurin approximation of eˣ, and the transient voltage response of an RC circuit governed by v'(t) + 0.5·v(t) = 6 with v(0) = 0.",
+      "steps": [
+        {
+          "prompt": "In Radians (RAD) mode, evaluate the indeterminate limit lim_(x → 0) [sin(5x) / (2x)].",
+          "task_ids": [
+            "cas.limits_series_sums"
+          ],
+          "expected_answer": 2.5,
+          "tolerance": 0.01,
+          "answer_format": "number",
+          "hint": "Use CAS limit(sin(5x)/(2x), x=0) in RAD mode (or recall sin(ax)/(bx) → a/b = 5/2 as x → 0)."
+        },
+        {
+          "prompt": "Compute the 3rd-order Taylor/Maclaurin polynomial P₃(x) of eˣ centered at x = 0, then evaluate P₃(0.6) (exact to 3 decimal places).",
+          "task_ids": [
+            "cas.limits_series_sums"
+          ],
+          "expected_answer": 1.816,
+          "tolerance": 0.005,
+          "answer_format": "number",
+          "hint": "Expanding eˣ to degree 3 gives P₃(x) = 1 + x + x²/2 + x³/6; substitute x = 0.6 to get 1 + 0.6 + 0.18 + 0.036."
+        },
+        {
+          "prompt": "Solve the first-order RC ODE v'(t) + 0.5·v(t) = 6 with initial condition v(0) = 0, and evaluate the capacitor voltage v(2) at t = 2 s.",
+          "task_ids": [
+            "cas.odes_laplace_fft"
+          ],
+          "expected_answer": 7.59,
+          "tolerance": 0.02,
+          "unit": "V",
+          "answer_format": "number",
+          "hint": "Using CAS desolve yields v(t) = 12·(1 − e^(−0.5t)); evaluate at t = 2 to get 12·(1 − e⁻¹) ≈ 7.5854 V."
+        }
+      ]
+    }
+  ]
+}

@@ -3,6 +3,7 @@
  * Loads hardware layouts and procedure packs dynamically at runtime (no recompile needed).
  */
 const COMPLETED_LESSONS_STORAGE_KEY = "calcrosetta_completed_lessons_v1";
+const PREFS_STORAGE_KEY = "calcrosetta_prefs_v1";
 
 const LESSON_TRACKS = [
   { id: "foundations", num: 1, label: "Foundations & Entry Fluency" },
@@ -25,12 +26,11 @@ const state = {
   coverage: {},     // calc_id -> coverage manifest json
   expandedCoverageCalcs: new Set(),
   searchQuery: "",
-  hideEmptyCategories: true,
   supportedOnly: false,
   expandedCategories: new Set(),
   searchCollapsedCategories: new Set(),
   selectedTaskId: null,
-  compareCount: 2,          // 1, 2, or 3 calculators side-by-side
+  compareCount: 1,          // 1, 2, or 3 calculators side-by-side (default 1-up)
   syncSteps: false,         // when true in 2-up/3-up, step all visible calculators together
   focusedSlot: 0,           // active slot index for keyboard navigation
   calcSortMode: "brand",    // "brand" (grouped <optgroup> A-Z) | "name" (flat A-Z)
@@ -44,9 +44,78 @@ const state = {
   lessonFilterTrack: "all",
   lessonFilterTier: "all",
   lessonFilterTag: "all",
+  supportedOnlyLessons: false,
+  lastActiveHelpStepKey: null,
   completedLessons: new Set(),
   lessonStepState: {}       // `${lessonId}::${stepIdx}` -> { value, status, feedback, hintOpen, helpOpen, helpTaskIdx, helpStepIdx, helpBranchId }
 };
+
+function loadUserPrefs() {
+  try {
+    const raw = window.localStorage.getItem(PREFS_STORAGE_KEY);
+    if (!raw) return false;
+    const prefs = JSON.parse(raw);
+    if (!prefs || typeof prefs !== "object") return false;
+
+    if (Array.isArray(prefs.activeSlots)) {
+      const validSlots = prefs.activeSlots.filter(cid => Boolean(state.hardware[cid]));
+      if (validSlots.length > 0) {
+        state.activeSlots = [...validSlots.slice(0, 3)];
+        ensureActiveSlots(3);
+      }
+    }
+    if (typeof prefs.lessonCalcId === "string" && state.hardware[prefs.lessonCalcId]) {
+      state.lessonCalcId = prefs.lessonCalcId;
+    }
+    if (prefs.viewCount === 1 || prefs.viewCount === 2 || prefs.viewCount === 3) {
+      state.compareCount = prefs.viewCount;
+    }
+    if (prefs.mode === "explore" || prefs.mode === "lessons") {
+      state.appMode = prefs.mode;
+    }
+    if (typeof prefs.supportedOnlyLessons === "boolean") {
+      state.supportedOnlyLessons = prefs.supportedOnlyLessons;
+    }
+    if (prefs.calcSortMode === "brand" || prefs.calcSortMode === "name") {
+      state.calcSortMode = prefs.calcSortMode;
+    }
+    if (typeof prefs.selectedTaskId === "string" && state.tasksDoc && Array.isArray(state.tasksDoc.tasks)) {
+      const foundTask = state.tasksDoc.tasks.find(t => t.id === prefs.selectedTaskId);
+      if (foundTask) {
+        state.selectedTaskId = foundTask.id;
+        state.expandedCategories.add(foundTask.category);
+      }
+    }
+    if (typeof prefs.selectedLessonId === "string" && state.lessonsDoc && Array.isArray(state.lessonsDoc.lessons)) {
+      const foundLesson = state.lessonsDoc.lessons.find(l => l.id === prefs.selectedLessonId);
+      if (foundLesson) {
+        state.selectedLessonId = foundLesson.id;
+      }
+    }
+    state.focusedSlot = Math.min(state.focusedSlot, state.compareCount - 1);
+    return true;
+  } catch (_) {
+    return false;
+  }
+}
+
+function saveUserPrefs() {
+  try {
+    const payload = {
+      activeSlots: state.activeSlots.slice(0, 3),
+      lessonCalcId: state.lessonCalcId,
+      viewCount: state.compareCount,
+      mode: state.appMode,
+      supportedOnlyLessons: Boolean(state.supportedOnlyLessons),
+      selectedTaskId: state.selectedTaskId,
+      selectedLessonId: state.selectedLessonId,
+      calcSortMode: state.calcSortMode
+    };
+    window.localStorage.setItem(PREFS_STORAGE_KEY, JSON.stringify(payload));
+  } catch (_) {
+    // ignore quota / sandbox errors
+  }
+}
 
 async function init() {
   loadCompletedLessons();
@@ -55,16 +124,19 @@ async function init() {
   if (!state.lessonCalcId) {
     state.lessonCalcId = state.hardware.hp42s ? "hp42s" : state.activeSlots[0];
   }
+  // Priority order on load: URL hash -> saved localStorage prefs -> clean defaults (explore, 1-up)
+  const restoredFromPrefs = loadUserPrefs();
   const restoredFromHash = applyUrlHash();
   if (!state.selectedTaskId) {
     const firstTask = getFirstTaskInCategoryOrder();
     if (firstTask) state.selectedTaskId = firstTask.id;
   }
   if (!state.selectedLessonId && state.lessonsDoc?.lessons?.length) {
-    const ordered = getAllLessonsOrdered();
-    if (ordered.length > 0) state.selectedLessonId = ordered[0].id;
+    const ordered = getVisibleLessonsOrdered();
+    const fallback = ordered.length > 0 ? ordered : getAllLessonsOrdered();
+    if (fallback.length > 0) state.selectedLessonId = fallback[0].id;
   }
-  if (!restoredFromHash || state.expandedCategories.size === 0) {
+  if ((!restoredFromHash && !restoredFromPrefs) || state.expandedCategories.size === 0) {
     initDefaultExpandedCategories();
   }
   bindUI();
@@ -367,11 +439,12 @@ function updateTopbarControls() {
 }
 
 function setCompareCount(nextCount) {
-  const clamped = Math.min(3, Math.max(1, Number(nextCount) || 2));
+  const clamped = Math.min(3, Math.max(1, Number(nextCount) || 1));
   if (clamped === state.compareCount) return;
   state.compareCount = clamped;
   state.focusedSlot = Math.min(state.focusedSlot, state.compareCount - 1);
   ensureActiveSlots(state.compareCount);
+  saveUserPrefs();
   updateTopbarControls();
   syncUrlHash();
   renderSidebar();
@@ -629,13 +702,13 @@ async function copyShareLink() {
 function bindUI() {
   const searchInput = document.getElementById("taskSearch");
   const clearSearchBtn = document.getElementById("clearSearchBtn");
-  const hideEmptyToggle = document.getElementById("toggleHideEmpty");
   const supportedOnlyToggle = document.getElementById("toggleSupportedOnly");
   const expandAllBtn = document.getElementById("expandAllBtn");
   const collapseAllBtn = document.getElementById("collapseAllBtn");
 
-  hideEmptyToggle.checked = state.hideEmptyCategories;
-  supportedOnlyToggle.checked = state.supportedOnly;
+  if (supportedOnlyToggle) {
+    supportedOnlyToggle.checked = state.supportedOnly;
+  }
 
   const updateSearch = (val) => {
     state.searchQuery = val.trim().toLowerCase();
@@ -651,15 +724,12 @@ function bindUI() {
     searchInput.focus();
   });
 
-  hideEmptyToggle.addEventListener("change", (e) => {
-    state.hideEmptyCategories = e.target.checked;
-    renderSidebar();
-  });
-
-  supportedOnlyToggle.addEventListener("change", (e) => {
-    state.supportedOnly = e.target.checked;
-    renderSidebar();
-  });
+  if (supportedOnlyToggle) {
+    supportedOnlyToggle.addEventListener("change", (e) => {
+      state.supportedOnly = e.target.checked;
+      renderSidebar();
+    });
+  }
 
   expandAllBtn.addEventListener("click", () => {
     const groups = computeCategoryGroups();
@@ -693,21 +763,55 @@ function bindUI() {
     });
   }
 
+  const toolsMenuWrap = document.getElementById("toolsMenuWrap");
+  const toolsMenuBtn = document.getElementById("toolsMenuBtn");
+  const toolsMenuDropdown = document.getElementById("toolsMenuDropdown");
+  const isToolsMenuOpen = () => Boolean(toolsMenuDropdown && !toolsMenuDropdown.classList.contains("hidden"));
+  const closeToolsMenu = () => {
+    if (!toolsMenuDropdown || !toolsMenuBtn) return;
+    toolsMenuDropdown.classList.add("hidden");
+    toolsMenuBtn.setAttribute("aria-expanded", "false");
+  };
+  const toggleToolsMenu = () => {
+    if (!toolsMenuDropdown || !toolsMenuBtn) return;
+    const willOpen = toolsMenuDropdown.classList.contains("hidden");
+    toolsMenuDropdown.classList.toggle("hidden", !willOpen);
+    toolsMenuBtn.setAttribute("aria-expanded", String(willOpen));
+  };
+
+  if (toolsMenuBtn && toolsMenuDropdown) {
+    toolsMenuBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      toggleToolsMenu();
+    });
+    document.addEventListener("click", (e) => {
+      if (isToolsMenuOpen() && toolsMenuWrap && !toolsMenuWrap.contains(e.target)) {
+        closeToolsMenu();
+      }
+    });
+  }
+
   const copyLinkBtn = document.getElementById("copyLinkBtn");
   if (copyLinkBtn) {
-    copyLinkBtn.addEventListener("click", () => copyShareLink());
+    copyLinkBtn.addEventListener("click", () => {
+      closeToolsMenu();
+      copyShareLink();
+    });
   }
 
   const printBtn = document.getElementById("printBtn");
   if (printBtn) {
-    printBtn.addEventListener("click", () => window.print());
+    printBtn.addEventListener("click", () => {
+      closeToolsMenu();
+      window.print();
+    });
   }
 
   const segControl = document.getElementById("compareSegControl");
   if (segControl) {
     Array.from(segControl.querySelectorAll(".seg-btn")).forEach(btn => {
       btn.addEventListener("click", () => {
-        setCompareCount(Number(btn.dataset.count) || 2);
+        setCompareCount(Number(btn.dataset.count) || 1);
       });
     });
   }
@@ -725,6 +829,7 @@ function bindUI() {
     if (!shortcutsModal) return;
     const isHidden = shortcutsModal.classList.contains("hidden");
     if (isHidden) {
+      closeToolsMenu();
       closeCoverageModal();
       shortcutsModal.classList.remove("hidden");
     } else {
@@ -733,6 +838,7 @@ function bindUI() {
   };
 
   openCoverageBtn.addEventListener("click", () => {
+    closeToolsMenu();
     closeShortcutsModal();
     renderCoverageModal();
     coverageModal.classList.remove("hidden");
@@ -755,6 +861,11 @@ function bindUI() {
     const coverageOpen = !coverageModal.classList.contains("hidden");
 
     if (e.key === "Escape") {
+      if (isToolsMenuOpen()) {
+        e.preventDefault();
+        closeToolsMenu();
+        return;
+      }
       if (shortcutsOpen) {
         e.preventDefault();
         closeShortcutsModal();
@@ -790,7 +901,41 @@ function bindUI() {
       return;
     }
 
+    if (e.key === "l" || e.key === "L") {
+      e.preventDefault();
+      closeToolsMenu();
+      setAppMode(state.appMode === "lessons" ? "explore" : "lessons");
+      return;
+    }
+
     if (state.appMode === "lessons") {
+      if (e.key === "ArrowDown" || e.key === "j" || e.key === "J") {
+        e.preventDefault();
+        navigateLessonByOffset(+1);
+        return;
+      }
+      if (e.key === "ArrowUp" || e.key === "k" || e.key === "K") {
+        e.preventDefault();
+        navigateLessonByOffset(-1);
+        return;
+      }
+      if (e.key === "ArrowRight") {
+        if (stepActiveLessonHelpDrawer(+1)) {
+          e.preventDefault();
+        }
+        return;
+      }
+      if (e.key === "ArrowLeft") {
+        if (stepActiveLessonHelpDrawer(-1)) {
+          e.preventDefault();
+        }
+        return;
+      }
+      if (e.key === "h" || e.key === "H") {
+        e.preventDefault();
+        toggleActiveLessonStepHint();
+        return;
+      }
       return;
     }
 
@@ -881,10 +1026,29 @@ function bindUI() {
     });
   }
 
+  const lessonSupportedOnlyToggle = document.getElementById("toggleLessonSupportedOnly");
+  if (lessonSupportedOnlyToggle) {
+    lessonSupportedOnlyToggle.checked = state.supportedOnlyLessons;
+    lessonSupportedOnlyToggle.addEventListener("change", (e) => {
+      state.supportedOnlyLessons = e.target.checked;
+      saveUserPrefs();
+      populateLessonFilters();
+      const visible = getVisibleLessonsOrdered();
+      if (visible.length > 0 && !visible.some(l => l.id === state.selectedLessonId)) {
+        state.selectedLessonId = visible[0].id;
+        saveUserPrefs();
+        syncUrlHash();
+      }
+      renderLessonsSidebar();
+      renderLessonStage();
+    });
+  }
+
   window.addEventListener("hashchange", () => {
     if (applyUrlHash()) {
       updateTopbarControls();
       applyAppModeVisibility();
+      populateLessonFilters();
       renderSidebar();
       renderStage();
       renderLessonsSidebar();
@@ -892,7 +1056,10 @@ function bindUI() {
     }
   });
 
-  document.getElementById("packUploader").addEventListener("change", async (e) => {
+  const packUploader = document.getElementById("packUploader");
+  packUploader.addEventListener("click", () => closeToolsMenu());
+  packUploader.addEventListener("change", async (e) => {
+    closeToolsMenu();
     const files = Array.from(e.target.files || []);
     let loaded = 0;
     for (const file of files) {
@@ -951,21 +1118,10 @@ function taskMatchesTokens(task, category, tokens) {
   return tokens.every(tok => haystack.includes(tok));
 }
 
-function categoryMatchesTokens(category, tokens) {
-  if (tokens.length === 0) return true;
-  const haystack = [
-    category.label || "",
-    category.id || "",
-    category.description || ""
-  ].join(" ").toLowerCase();
-  return tokens.every(tok => haystack.includes(tok));
-}
-
 function computeCategoryGroups() {
   if (!state.tasksDoc) return [];
   const activeCalcIds = getActiveCalculatorIds();
   const tokens = state.searchQuery ? state.searchQuery.split(/\s+/).filter(Boolean) : [];
-  const hasSearch = tokens.length > 0;
 
   const tasksByCategory = new Map();
   for (const cat of state.tasksDoc.categories) {
@@ -988,10 +1144,7 @@ function computeCategoryGroups() {
       return taskMatchesTokens(task, cat, tokens);
     });
 
-    if (visibleTasks.length === 0) {
-      if (state.hideEmptyCategories) continue;
-      if (hasSearch && !categoryMatchesTokens(cat, tokens)) continue;
-    }
+    if (visibleTasks.length === 0) continue;
 
     groups.push({
       category: cat,
@@ -1037,7 +1190,7 @@ function renderSidebar({ resetScroll = false } = {}) {
     }
     empty.appendChild(msg);
 
-    if (hasSearch || state.supportedOnly || state.hideEmptyCategories) {
+    if (hasSearch || state.supportedOnly) {
       const resetBtn = document.createElement("button");
       resetBtn.type = "button";
       resetBtn.className = "empty-state-btn";
@@ -1050,9 +1203,8 @@ function renderSidebar({ resetScroll = false } = {}) {
           document.getElementById("clearSearchBtn").classList.add("hidden");
         } else {
           state.supportedOnly = false;
-          state.hideEmptyCategories = false;
-          document.getElementById("toggleSupportedOnly").checked = false;
-          document.getElementById("toggleHideEmpty").checked = false;
+          const supEl = document.getElementById("toggleSupportedOnly");
+          if (supEl) supEl.checked = false;
         }
         renderSidebar({ resetScroll: true });
       };
@@ -1163,6 +1315,7 @@ function renderSidebar({ resetScroll = false } = {}) {
           state.stepIndex = {}; // reset steppers to step 0
           resetAllPracticeSlots({ keepActive: false });
           state.expandedCategories.add(category.id);
+          saveUserPrefs();
           syncUrlHash();
           renderSidebar();
           renderStage();
@@ -1373,6 +1526,7 @@ function renderCalculatorCard(calcId, slotIdx, task) {
     state.focusedSlot = slotIdx;
     state.activeSlots[slotIdx] = e.target.value;
     resetPracticeSlot(slotIdx, { keepActive: false });
+    saveUserPrefs();
     syncUrlHash();
     renderSidebar();
     renderStage();
@@ -1387,6 +1541,7 @@ function renderCalculatorCard(calcId, slotIdx, task) {
     : "Sorted A–Z by Name (click to group by Brand)";
   sortBtn.onclick = () => {
     state.calcSortMode = state.calcSortMode === "brand" ? "name" : "brand";
+    saveUserPrefs();
     renderStage();
   };
 
@@ -2514,10 +2669,12 @@ function setAppMode(nextMode) {
   const normalized = nextMode === "lessons" ? "lessons" : "explore";
   if (state.appMode === normalized) return;
   state.appMode = normalized;
+  saveUserPrefs();
   updateTopbarControls();
   applyAppModeVisibility();
   syncUrlHash();
   if (normalized === "lessons") {
+    populateLessonFilters();
     renderLessonsSidebar();
     renderLessonStage();
   } else {
@@ -2544,18 +2701,127 @@ function getAllLessonsOrdered() {
   });
 }
 
+function getActiveLessonCalcId() {
+  if (state.lessonCalcId && state.hardware[state.lessonCalcId]) {
+    return state.lessonCalcId;
+  }
+  return state.activeSlots[0];
+}
+
+function getVisibleLessonsOrdered() {
+  const calcId = getActiveLessonCalcId();
+  return getAllLessonsOrdered().filter(l => {
+    if (state.lessonFilterTrack !== "all" && l.track !== state.lessonFilterTrack) return false;
+    if (state.lessonFilterTier !== "all" && l.tier !== state.lessonFilterTier) return false;
+    if (state.lessonFilterTag !== "all" && !(l.tags || []).includes(state.lessonFilterTag)) return false;
+    if (state.supportedOnlyLessons && calcId && getLessonCompatibility(l, calcId).status === "none") return false;
+    return true;
+  });
+}
+
+function navigateLessonByOffset(delta) {
+  const visible = getVisibleLessonsOrdered();
+  if (visible.length === 0) return;
+  const curIdx = visible.findIndex(l => l.id === state.selectedLessonId);
+  const nextIdx = curIdx === -1
+    ? (delta > 0 ? 0 : visible.length - 1)
+    : Math.min(visible.length - 1, Math.max(0, curIdx + delta));
+  const nextLesson = visible[nextIdx];
+  if (!nextLesson || nextLesson.id === state.selectedLessonId) return;
+  state.selectedLessonId = nextLesson.id;
+  saveUserPrefs();
+  syncUrlHash();
+  renderLessonsSidebar();
+  renderLessonStage();
+  const activeItem = document.querySelector(`#lessonList .lesson-item[data-lesson-id="${CSS.escape(nextLesson.id)}"]`);
+  if (activeItem) activeItem.scrollIntoView({ block: "nearest" });
+}
+
+function getResolvedLessonDrawerSteps(calcId, taskId, branchId) {
+  const proc = (state.procedures[calcId] || {})[taskId];
+  if (!proc) return { proc: null, activeBranch: null, sharedSteps: [], resolvedSteps: [] };
+  const hasBranches = Array.isArray(proc.branches) && proc.branches.length > 0;
+  const activeBranch = hasBranches
+    ? (proc.branches.find(b => b.id === branchId) || proc.branches[0])
+    : null;
+  const sharedSteps = proc.steps || [];
+  const branchSteps = activeBranch ? (activeBranch.steps || []) : [];
+  return {
+    proc,
+    activeBranch,
+    sharedSteps,
+    resolvedSteps: [...sharedSteps, ...branchSteps]
+  };
+}
+
+function stepActiveLessonHelpDrawer(delta) {
+  const lessons = state.lessonsDoc?.lessons || [];
+  const lesson = lessons.find(l => l.id === state.selectedLessonId);
+  if (!lesson || !Array.isArray(lesson.steps)) return false;
+  const calcId = getActiveLessonCalcId();
+
+  let targetIdx = -1;
+  if (state.lastActiveHelpStepKey && state.lastActiveHelpStepKey.startsWith(`${lesson.id}::`)) {
+    const parsedIdx = Number(state.lastActiveHelpStepKey.slice(lesson.id.length + 2));
+    if (Number.isInteger(parsedIdx) && parsedIdx >= 0 && parsedIdx < lesson.steps.length) {
+      if (getLessonStepState(lesson.id, parsedIdx).helpOpen) {
+        targetIdx = parsedIdx;
+      }
+    }
+  }
+  if (targetIdx === -1) {
+    targetIdx = lesson.steps.findIndex((_, idx) => getLessonStepState(lesson.id, idx).helpOpen);
+  }
+  if (targetIdx === -1) return false;
+
+  const step = lesson.steps[targetIdx];
+  const st = getLessonStepState(lesson.id, targetIdx);
+  const taskIds = step.task_ids || [];
+  const activeTaskId = taskIds[st.helpTaskIdx] || taskIds[0];
+  const { resolvedSteps } = getResolvedLessonDrawerSteps(calcId, activeTaskId, st.helpBranchId);
+  if (resolvedSteps.length === 0) return true;
+
+  const nextStepIdx = Math.min(resolvedSteps.length - 1, Math.max(0, st.helpStepIdx + delta));
+  if (nextStepIdx !== st.helpStepIdx) {
+    st.helpStepIdx = nextStepIdx;
+    state.lastActiveHelpStepKey = `${lesson.id}::${targetIdx}`;
+    renderLessonStage();
+  }
+  return true;
+}
+
+function toggleActiveLessonStepHint() {
+  const lessons = state.lessonsDoc?.lessons || [];
+  const lesson = lessons.find(l => l.id === state.selectedLessonId);
+  if (!lesson || !Array.isArray(lesson.steps) || lesson.steps.length === 0) return;
+
+  let targetIdx = lesson.steps.findIndex((s, idx) => Boolean(s.hint) && getLessonStepState(lesson.id, idx).status !== "correct");
+  if (targetIdx === -1) {
+    targetIdx = lesson.steps.findIndex(s => Boolean(s.hint));
+  }
+  if (targetIdx === -1) return;
+
+  const st = getLessonStepState(lesson.id, targetIdx);
+  st.hintOpen = !st.hintOpen;
+  renderLessonStage();
+}
+
 function populateLessonFilters() {
   const trackSelect = document.getElementById("lessonTrackFilter");
   const tierSelect = document.getElementById("lessonTierFilter");
   const tagSelect = document.getElementById("lessonTagFilter");
   const lessons = state.lessonsDoc?.lessons || [];
+  const calcId = getActiveLessonCalcId();
+  const baseLessons = (state.supportedOnlyLessons && calcId)
+    ? lessons.filter(l => getLessonCompatibility(l, calcId).status !== "none")
+    : lessons;
 
   if (trackSelect) {
     const countsByTrack = new Map();
-    for (const l of lessons) {
+    for (const l of baseLessons) {
       countsByTrack.set(l.track, (countsByTrack.get(l.track) || 0) + 1);
     }
-    trackSelect.innerHTML = `<option value="all">All 8 Tracks (${lessons.length})</option>`;
+    trackSelect.innerHTML = `<option value="all">All 8 Tracks (${baseLessons.length})</option>`;
     for (const tr of LESSON_TRACKS) {
       const cnt = countsByTrack.get(tr.id) || 0;
       const opt = document.createElement("option");
@@ -2716,6 +2982,7 @@ function openTaskInRosetta(taskId, calcId) {
   }
   state.stepIndex = {};
   resetAllPracticeSlots({ keepActive: false });
+  saveUserPrefs();
   setAppMode("explore");
 }
 
@@ -2725,13 +2992,9 @@ function renderLessonsSidebar() {
   if (!listEl) return;
   listEl.innerHTML = "";
 
+  const calcId = getActiveLessonCalcId();
   const allLessons = getAllLessonsOrdered();
-  const filtered = allLessons.filter(l => {
-    if (state.lessonFilterTrack !== "all" && l.track !== state.lessonFilterTrack) return false;
-    if (state.lessonFilterTier !== "all" && l.tier !== state.lessonFilterTier) return false;
-    if (state.lessonFilterTag !== "all" && !(l.tags || []).includes(state.lessonFilterTag)) return false;
-    return true;
-  });
+  const filtered = getVisibleLessonsOrdered();
 
   const doneCount = allLessons.filter(l => state.completedLessons.has(l.id)).length;
   if (statsEl) {
@@ -2741,20 +3004,42 @@ function renderLessonsSidebar() {
   if (filtered.length === 0) {
     const empty = document.createElement("div");
     empty.className = "empty-state";
-    empty.textContent = "No lessons match the current track, tier, or context filter.";
+    const msg = document.createElement("div");
+    msg.textContent = state.supportedOnlyLessons
+      ? `No supported lessons match the current filters on ${state.hardware[calcId]?.name || calcId}.`
+      : "No lessons match the current track, tier, or context filter.";
+    empty.appendChild(msg);
+
+    const resetBtn = document.createElement("button");
+    resetBtn.type = "button";
+    resetBtn.className = "empty-state-btn";
+    resetBtn.textContent = "Reset filters";
+    resetBtn.onclick = () => {
+      state.lessonFilterTrack = "all";
+      state.lessonFilterTier = "all";
+      state.lessonFilterTag = "all";
+      state.supportedOnlyLessons = false;
+      const supEl = document.getElementById("toggleLessonSupportedOnly");
+      if (supEl) supEl.checked = false;
+      saveUserPrefs();
+      populateLessonFilters();
+      renderLessonsSidebar();
+    };
+    empty.appendChild(resetBtn);
     listEl.appendChild(empty);
     return;
   }
-
-  const calcId = state.lessonCalcId || state.activeSlots[0];
 
   for (const track of LESSON_TRACKS) {
     const allInTrack = allLessons.filter(l => l.track === track.id);
     const matchingInTrack = filtered.filter(l => l.track === track.id);
     if (matchingInTrack.length === 0) continue;
 
-    const trackDone = allInTrack.filter(l => state.completedLessons.has(l.id)).length;
-    const trackTotal = allInTrack.length;
+    const trackBase = (state.supportedOnlyLessons && calcId)
+      ? allInTrack.filter(l => getLessonCompatibility(l, calcId).status !== "none")
+      : allInTrack;
+    const trackDone = trackBase.filter(l => state.completedLessons.has(l.id)).length;
+    const trackTotal = trackBase.length;
     const pct = trackTotal > 0 ? Math.round((trackDone / trackTotal) * 100) : 0;
 
     const group = document.createElement("div");
@@ -2844,6 +3129,7 @@ function renderLessonsSidebar() {
 
       btn.onclick = () => {
         state.selectedLessonId = lesson.id;
+        saveUserPrefs();
         syncUrlHash();
         renderLessonsSidebar();
         renderLessonStage();
@@ -2860,11 +3146,16 @@ function renderLessonHelpDrawer(lesson, step, stepIdx, stepState, calcId) {
   const hw = state.hardware[calcId];
   const drawer = document.createElement("div");
   drawer.className = "lesson-help-drawer";
+  const drawerStepKey = `${lesson.id}::${stepIdx}`;
 
   const taskIds = step.task_ids || [];
   if (stepState.helpTaskIdx >= taskIds.length) stepState.helpTaskIdx = 0;
   const activeTaskId = taskIds[stepState.helpTaskIdx] || taskIds[0];
-  const proc = (state.procedures[calcId] || {})[activeTaskId];
+  const { proc, activeBranch, sharedSteps, resolvedSteps } = getResolvedLessonDrawerSteps(
+    calcId,
+    activeTaskId,
+    stepState.helpBranchId
+  );
 
   // Top bar: Task tabs (if multiple skills) + Open in Rosetta button
   const head = document.createElement("div");
@@ -2881,6 +3172,7 @@ function renderLessonHelpDrawer(lesson, step, stepIdx, stepState, calcId) {
       (!supported ? " is-unsupported" : "");
     tab.textContent = `${supported ? "" : "⚠ "}${getTaskTitleById(tid)}`;
     tab.onclick = () => {
+      state.lastActiveHelpStepKey = drawerStepKey;
       stepState.helpTaskIdx = idx;
       stepState.helpStepIdx = 0;
       stepState.helpBranchId = null;
@@ -2911,20 +3203,15 @@ function renderLessonHelpDrawer(lesson, step, stepIdx, stepState, calcId) {
 
   // Resolve branches for the drawer independently
   const hasBranches = Array.isArray(proc.branches) && proc.branches.length > 0;
-  let activeBranch = null;
-  if (hasBranches) {
-    activeBranch = proc.branches.find(b => b.id === stepState.helpBranchId) || proc.branches[0];
+  if (activeBranch) {
     stepState.helpBranchId = activeBranch.id;
   }
-  const sharedSteps = proc.steps || [];
-  const branchSteps = activeBranch ? (activeBranch.steps || []) : [];
-  const resolvedSteps = [...sharedSteps, ...branchSteps];
   if (stepState.helpStepIdx >= resolvedSteps.length) {
     stepState.helpStepIdx = Math.max(0, resolvedSteps.length - 1);
   }
   const activeStep = resolvedSteps[stepState.helpStepIdx] || resolvedSteps[0];
 
-  if (hasBranches) {
+  if (hasBranches && activeBranch) {
     const brBar = document.createElement("div");
     brBar.className = "lesson-drawer-branches";
     const brLabel = document.createElement("span");
@@ -2937,6 +3224,7 @@ function renderLessonHelpDrawer(lesson, step, stepIdx, stepState, calcId) {
       bBtn.className = "branch-tab" + (br.id === activeBranch.id ? " active" : "");
       bBtn.textContent = br.label;
       bBtn.onclick = () => {
+        state.lastActiveHelpStepKey = drawerStepKey;
         stepState.helpBranchId = br.id;
         stepState.helpStepIdx = sharedSteps.length;
         renderLessonStage();
@@ -2956,6 +3244,7 @@ function renderLessonHelpDrawer(lesson, step, stepIdx, stepState, calcId) {
   prevBtn.textContent = "← Prev";
   prevBtn.disabled = stepState.helpStepIdx <= 0;
   prevBtn.onclick = () => {
+    state.lastActiveHelpStepKey = drawerStepKey;
     stepState.helpStepIdx = Math.max(0, stepState.helpStepIdx - 1);
     renderLessonStage();
   };
@@ -2966,6 +3255,7 @@ function renderLessonHelpDrawer(lesson, step, stepIdx, stepState, calcId) {
   nextBtn.textContent = "Next →";
   nextBtn.disabled = stepState.helpStepIdx >= resolvedSteps.length - 1;
   nextBtn.onclick = () => {
+    state.lastActiveHelpStepKey = drawerStepKey;
     stepState.helpStepIdx = Math.min(resolvedSteps.length - 1, stepState.helpStepIdx + 1);
     renderLessonStage();
   };
@@ -2988,6 +3278,7 @@ function renderLessonHelpDrawer(lesson, step, stepIdx, stepState, calcId) {
       (s.type === "menu_select" ? " type-menu" : "");
     pill.textContent = formatStepBadge(s, hw);
     pill.onclick = () => {
+      state.lastActiveHelpStepKey = drawerStepKey;
       stepState.helpStepIdx = i;
       renderLessonStage();
     };
@@ -3021,9 +3312,7 @@ function renderLessonStage() {
   }
   state.selectedLessonId = lesson.id;
 
-  const calcId = (state.lessonCalcId && state.hardware[state.lessonCalcId])
-    ? state.lessonCalcId
-    : state.activeSlots[0];
+  const calcId = getActiveLessonCalcId();
   state.lessonCalcId = calcId;
   const hw = state.hardware[calcId];
   const compat = getLessonCompatibility(lesson, calcId);
@@ -3087,6 +3376,14 @@ function renderLessonStage() {
       st.helpStepIdx = 0;
       st.helpBranchId = null;
     });
+    populateLessonFilters();
+    if (state.supportedOnlyLessons) {
+      const visible = getVisibleLessonsOrdered();
+      if (visible.length > 0 && !visible.some(l => l.id === state.selectedLessonId)) {
+        state.selectedLessonId = visible[0].id;
+      }
+    }
+    saveUserPrefs();
     syncUrlHash();
     renderLessonsSidebar();
     renderLessonStage();
@@ -3099,6 +3396,7 @@ function renderLessonStage() {
   sortBtn.title = "Toggle calculator dropdown sorting (Brand vs. A–Z)";
   sortBtn.onclick = () => {
     state.calcSortMode = state.calcSortMode === "brand" ? "name" : "brand";
+    saveUserPrefs();
     renderLessonStage();
   };
 
@@ -3264,6 +3562,7 @@ function renderLessonStage() {
       `<span class="lesson-help-skills">(${step.task_ids.length} skill${step.task_ids.length === 1 ? "" : "s"})</span>`;
     helpToggle.onclick = () => {
       st.helpOpen = !st.helpOpen;
+      state.lastActiveHelpStepKey = st.helpOpen ? `${lesson.id}::${idx}` : null;
       renderLessonStage();
     };
     stepCard.appendChild(helpToggle);

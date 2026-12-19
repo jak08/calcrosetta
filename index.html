@@ -17,38 +17,56 @@
     </div>
     <div class="topbar-actions">
       <div class="mode-switcher" id="modeSwitcher" role="tablist" aria-label="App Mode">
-        <button type="button" class="mode-btn active" data-mode="explore" role="tab" aria-selected="true" title="Explore & compare calculator procedures side-by-side">
+        <button type="button" class="mode-btn active" data-mode="explore" role="tab" aria-selected="true" title="Explore & compare calculator procedures side-by-side (Key: L)">
           Explore Tasks
         </button>
-        <button type="button" class="mode-btn" data-mode="lessons" role="tab" aria-selected="false" title="Calculator-in-Hand Guided Lessons with real numerical scenarios">
+        <button type="button" class="mode-btn" data-mode="lessons" role="tab" aria-selected="false" title="Calculator-in-Hand Guided Lessons with real numerical scenarios (Key: L)">
           📚 Lessons
         </button>
       </div>
-      <button type="button" id="syncStepsBtn" class="btn btn-toggle" aria-pressed="false" title="Step all visible calculators together in sync (Shift+←/→ always syncs)">
+      <button type="button" id="syncStepsBtn" class="btn btn-toggle hidden" aria-pressed="false" title="Step all visible calculators together in sync (Shift+←/→ always syncs)">
         ⇄ Sync Steps
       </button>
-      <button type="button" id="copyLinkBtn" class="btn btn-secondary" title="Copy shareable link for this task and calculator comparison">
-        🔗 Copy Link
-      </button>
-      <button type="button" id="printBtn" class="btn btn-secondary" title="Print or save compact cheat-sheet as PDF">
-        🖨 Print / PDF
-      </button>
-      <button type="button" id="openCoverageBtn" class="btn btn-secondary" title="View manual coverage progress and missing chapters per calculator">
-        📊 Coverage
-      </button>
-      <label class="btn btn-secondary" title="Drop in any hardware, procedure, coverage, or lessons JSON file at runtime without rebuilding">
-        + Load Local JSON Pack
-        <input type="file" id="packUploader" accept=".json" multiple hidden />
-      </label>
       <div class="seg-control" id="compareSegControl" role="group" aria-label="Calculators in view">
         <span class="seg-label">View</span>
-        <button type="button" class="seg-btn" data-count="1" aria-pressed="false" title="Single calculator view (Key: 1)">1</button>
-        <button type="button" class="seg-btn active" data-count="2" aria-pressed="true" title="Compare 2 calculators side-by-side (Key: 2)">2</button>
+        <button type="button" class="seg-btn active" data-count="1" aria-pressed="true" title="Single calculator view (Key: 1)">1</button>
+        <button type="button" class="seg-btn" data-count="2" aria-pressed="false" title="Compare 2 calculators side-by-side (Key: 2)">2</button>
         <button type="button" class="seg-btn" data-count="3" aria-pressed="false" title="Compare 3 calculators side-by-side (Key: 3)">3</button>
       </div>
       <button type="button" id="openShortcutsBtn" class="btn btn-icon" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)">
         ?
       </button>
+      <div class="tools-menu-wrap" id="toolsMenuWrap">
+        <button
+          type="button"
+          id="toolsMenuBtn"
+          class="btn btn-icon tools-menu-btn"
+          aria-label="More tools"
+          aria-haspopup="menu"
+          aria-expanded="false"
+          title="More tools (Copy Link, Print / PDF, Coverage, Load JSON Pack)"
+        >⋯</button>
+        <div id="toolsMenuDropdown" class="tools-menu-dropdown hidden" role="menu" aria-label="Tools menu">
+          <button type="button" id="copyLinkBtn" class="tools-menu-item" role="menuitem" title="Copy shareable link for this view">
+            <span class="tools-menu-icon" aria-hidden="true">🔗</span>
+            <span>Copy Link</span>
+          </button>
+          <button type="button" id="printBtn" class="tools-menu-item" role="menuitem" title="Print or save compact cheat-sheet as PDF">
+            <span class="tools-menu-icon" aria-hidden="true">🖨</span>
+            <span>Print / PDF</span>
+          </button>
+          <button type="button" id="openCoverageBtn" class="tools-menu-item" role="menuitem" title="View manual coverage progress and missing chapters per calculator">
+            <span class="tools-menu-icon" aria-hidden="true">📊</span>
+            <span>Coverage</span>
+          </button>
+          <div class="tools-menu-divider" role="separator"></div>
+          <label class="tools-menu-item" role="menuitem" title="Drop in any hardware, procedure, coverage, or lessons JSON file at runtime without rebuilding">
+            <span class="tools-menu-icon" aria-hidden="true">＋</span>
+            <span>Load Local JSON Pack</span>
+            <input type="file" id="packUploader" accept=".json" multiple hidden />
+          </label>
+        </div>
+      </div>
     </div>
   </header>
 
@@ -73,10 +91,6 @@
             >×</button>
           </div>
           <div class="sidebar-filters">
-            <label class="filter-toggle" title="Hide categories that currently have 0 matching tasks">
-              <input type="checkbox" id="toggleHideEmpty" checked />
-              <span>Hide empty categories</span>
-            </label>
             <label class="filter-toggle" title="Only show tasks with a procedure loaded for at least one currently selected calculator">
               <input type="checkbox" id="toggleSupportedOnly" />
               <span>Only show tasks supported by selected calculators</span>
@@ -112,6 +126,12 @@
                 <option value="all">All Contexts</option>
               </select>
             </div>
+          </div>
+          <div class="sidebar-filters">
+            <label class="filter-toggle" title="Hide lessons that are Not Supported on your selected calculator">
+              <input type="checkbox" id="toggleLessonSupportedOnly" />
+              <span>Supported only</span>
+            </label>
           </div>
           <div class="sidebar-meta">
             <span id="lessonsSidebarStats" class="sidebar-stats"></span>
@@ -156,6 +176,23 @@
         <button type="button" id="closeShortcutsBtn" class="modal-close-btn" aria-label="Close keyboard shortcuts">×</button>
       </div>
       <div class="modal-body">
+        <div class="shortcuts-section-title">Global</div>
+        <div class="shortcuts-list">
+          <div class="shortcut-row">
+            <div class="shortcut-keys"><kbd>L</kbd></div>
+            <div class="shortcut-desc">Toggle between <strong>Explore Tasks</strong> and <strong>📚 Lessons</strong></div>
+          </div>
+          <div class="shortcut-row">
+            <div class="shortcut-keys"><kbd>?</kbd></div>
+            <div class="shortcut-desc">Toggle this keyboard shortcuts guide</div>
+          </div>
+          <div class="shortcut-row">
+            <div class="shortcut-keys"><kbd>Esc</kbd></div>
+            <div class="shortcut-desc">Close menus/modals or clear &amp; blur search</div>
+          </div>
+        </div>
+
+        <div class="shortcuts-section-title">Explore Tasks</div>
         <div class="shortcuts-list">
           <div class="shortcut-row">
             <div class="shortcut-keys"><kbd>←</kbd> <kbd>→</kbd></div>
@@ -174,16 +211,24 @@
             <div class="shortcut-desc">Focus sidebar task search</div>
           </div>
           <div class="shortcut-row">
-            <div class="shortcut-keys"><kbd>Esc</kbd></div>
-            <div class="shortcut-desc">Clear / blur search or close any open modal</div>
-          </div>
-          <div class="shortcut-row">
             <div class="shortcut-keys"><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></div>
             <div class="shortcut-desc">Switch comparison view between 1-up, 2-up, and 3-up</div>
           </div>
+        </div>
+
+        <div class="shortcuts-section-title">Guided Lessons</div>
+        <div class="shortcuts-list">
           <div class="shortcut-row">
-            <div class="shortcut-keys"><kbd>?</kbd></div>
-            <div class="shortcut-desc">Toggle this keyboard shortcuts guide</div>
+            <div class="shortcut-keys"><kbd>↓</kbd> / <kbd>↑</kbd> <span class="shortcut-alt">or</span> <kbd>J</kbd> / <kbd>K</kbd></div>
+            <div class="shortcut-desc">Move to next / previous visible lesson in the sidebar</div>
+          </div>
+          <div class="shortcut-row">
+            <div class="shortcut-keys"><kbd>←</kbd> <kbd>→</kbd></div>
+            <div class="shortcut-desc">Step backward / forward inside an open <strong>Show me how</strong> keystroke drawer</div>
+          </div>
+          <div class="shortcut-row">
+            <div class="shortcut-keys"><kbd>H</kbd></div>
+            <div class="shortcut-desc">Toggle the conceptual <strong>💡 Hint</strong> on the active / first incomplete step</div>
           </div>
         </div>
       </div>

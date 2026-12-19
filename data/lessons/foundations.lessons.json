@@ -22,7 +22,7 @@
           "hint": "Numerator is 24.8 × 8.5 = 210.8; denominator is 8.0. In RPN: 18.5 ENTER 6.3 + 14.2 ENTER 5.7 − × 3.2 ENTER 4.8 + ÷. In Algebraic: use parentheses or a fraction template."
         },
         {
-          "prompt": "Without retyping 26.35, reuse your previous answer (Ans on Algebraic or the live X stack register on RPN) to compute the hypotenuse √(Ans² + 15²).",
+          "prompt": "Without retyping your Step 1 result, reuse it directly from your calculator (Ans on Algebraic or the live X stack register on RPN) to compute the hypotenuse √(Ans² + 15²).",
           "task_ids": ["basics.stack_manipulation"],
           "expected_answer": 30.32,
           "tolerance": 0.03,

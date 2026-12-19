@@ -130,6 +130,113 @@
         "Ans"
       ],
       "notes": "Integration (∫) works inside Calculate, Statistics, Table, Matrix, Vector, and Equation apps (p. 55)."
+    },
+    {
+      "task_id": "solver.expr_eval",
+      "prerequisites": [
+        "Open Calculate app (HOME → 1); f(x) and g(x) defining equations replace legacy CALC for rapid formula reuse and composite functions (User's Guide, pp. 68–70)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "FUNCTION",
+          "lcd_preview": "f(x) Menu\n1:f(x)\n2:g(x)\n3:Define f(x)",
+          "explain": "Press the dedicated f(x) (FUNCTION) key to register or call defining equations f(x) and g(x) (p. 68)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_3",
+          "lcd_preview": "f(x) = _",
+          "explain": "Select [Define f(x)] (or [Define g(x)]) to open the equation registration screen (p. 68)."
+        },
+        {
+          "type": "input",
+          "label": "Enter defining equation in x (use x key, e.g. x² + 1)",
+          "explain": "Type the formula using the dedicated x key (plus any stored variables A–F, y, z; p. 68)."
+        },
+        {
+          "type": "key",
+          "key_id": "EXE",
+          "lcd_preview": "√□  D\n(f(x)=x²+1 saved)",
+          "explain": "Registers f(x) = x² + 1 and returns to the Calculate screen (shared automatically with the Table app; p. 68)."
+        },
+        {
+          "type": "key",
+          "key_id": "FUNCTION",
+          "explain": "Press f(x) again and select [f(x)] (shortcut 1) to paste f( onto the calculation line (p. 69)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_1",
+          "lcd_preview": "√□  D\nf(3)\n              10",
+          "explain": "Enter an argument (e.g. 3 ) ) and press EXE to evaluate f(3) = 10 (p. 69)."
+        },
+        {
+          "type": "note",
+          "label": "Composite Functions g(x) = f(x)×2 − x",
+          "lcd_preview": "f(x) → Define g(x)\nPress f(x) → inserts f(\ng(x) = f(x)×2 − x",
+          "explain": "While defining g(x), pressing the f(x) key inserts f(x) so you can build composite functions (avoid mutually circular f↔g definitions, which trigger Circular ERROR; pp. 69–70)."
+        }
+      ],
+      "result_state": {
+        "f(x) / g(x)": "Registered formulas callable anywhere via f(a) / g(a) and shared live with the Table app",
+        "Ans": "Evaluated result (10 for f(3))"
+      },
+      "hidden_registers_used": [
+        "Ans"
+      ],
+      "notes": "Pressing ON or changing SETTINGS → Input/Output between MathI and LineI clears registered f(x) and g(x) definitions (p. 70)."
+    },
+    {
+      "task_id": "solver.function_table",
+      "prerequisites": [
+        "Launch Table app from HOME (supports up to 30 rows for dual f(x)/g(x) or 45 rows for single f(x) or g(x); User's Guide, pp. 20, 102–106)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "HOME",
+          "lcd_preview": "HOME\nSpreadsheet [Table]\nEquation    Inequal",
+          "explain": "Press HOME, select the Table app icon, and press OK (pp. 20, 102)."
+        },
+        {
+          "type": "key",
+          "key_id": "OK",
+          "lcd_preview": "Table\n x    f(x)   g(x)",
+          "explain": "Opens the Number Table screen (uses any f(x)/g(x) already registered via the f(x) key; pp. 102–103)."
+        },
+        {
+          "type": "key",
+          "key_id": "TOOLS",
+          "lcd_preview": "TOOLS\n1:Table Type\n2:Define f(x)/g(x)\n3:Table Range",
+          "explain": "Press TOOLS to configure [Table Type] (f(x)/g(x) = 30 rows max; f(x) or g(x) alone = 45 rows max) and register [Define f(x)/g(x)] (or press the f(x) key directly; pp. 103–104)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_3",
+          "lcd_preview": "Table Range\nStart:-1   End:1\nStep:0.5\n[Execute]",
+          "explain": "Select [Table Range] (example: f(x)=x²+1/2, g(x)=x²−1/2, Start = −1, End = 1, Step = 0.5; p. 103)."
+        },
+        {
+          "type": "input",
+          "label": "Enter Start, End, and Step (EXE after each), then highlight [Execute]",
+          "explain": "Key in Start, End, and Step values (note: variable x is updated to the End value upon generation; p. 103)."
+        },
+        {
+          "type": "key",
+          "key_id": "EXE",
+          "lcd_preview": "x     f(x)   g(x)\n-1    1.5    0.5\n-0.5  0.75  -0.25\n 0    0.5   -0.5",
+          "explain": "Generates the table. Overwrite any x cell directly to evaluate a custom x value on the fly, press + or − in column x to step by ±Step, or press SHIFT x (QR) to plot the table online (pp. 71, 103, 105)."
+        }
+      ],
+      "result_state": {
+        "Table": "Columns x, f(x), and g(x) (up to 30 dual rows or 45 single-function rows); store any cell via VAR → Store",
+        "x": "Updated to the Table Range End value (run TOOLS → Recalculate if external variables or Angle Unit change; pp. 103, 105–106)"
+      },
+      "hidden_registers_used": [
+        "x"
+      ],
+      "notes": "Press DEL to delete a row or TOOLS → Edit → Insert Row / Delete All to customize table entries (p. 105)."
     }
   ]
 }

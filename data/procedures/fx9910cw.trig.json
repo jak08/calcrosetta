@@ -1,0 +1,387 @@
+{
+  "pack_id": "fx9910cw.trig",
+  "calculator_id": "fx9910cw",
+  "topic": "Logs, Powers, Engineering Symbols, Hyperbolics, Sexagesimal, Fractions/Prime Factoring, Probability, Percentages & Unit Conversions",
+  "manual_reference": "Casio fx-9910CW (2nd Ed.) User's Guide: Basic Calculations (pp. 34–39), FORMAT Conversions (pp. 48–52), Advanced Calculations (pp. 56–66)",
+  "procedures": [
+    {
+      "task_id": "trig.logs_powers_parts",
+      "prerequisites": [
+        "Open Calculate app (HOME → 1); MathI/MathO default (User's Guide, pp. 36–39, 50–51, 57, 60, 63–64)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "POW",
+          "lcd_preview": "√□  D\n2^□",
+          "explain": "Use x□ for arbitrary powers (SHIFT x⁻¹ for reciprocal), x² for squares, √□ / SHIFT ⁿ√□ for roots, and ×10ˣ for scientific notation (pp. 36–39)."
+        },
+        {
+          "type": "key",
+          "key_id": "LOG_BASE",
+          "lcd_preview": "√□  D\nlog_2(16)\n               4",
+          "explain": "Press log□ for arbitrary-base logarithms log_a(b) in MathI mode, SHIFT log (on x²) for log₁₀ (or log(a,b) with SHIFT ,), and SHIFT ln (on log□) for natural log (p. 57)."
+        },
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "explain": "Press gold SHIFT key to access the 2nd Ed. 15-item CATALOG List (≡) or constants π (SHIFT 7) and e (SHIFT 8; pp. 28, 39)."
+        },
+        {
+          "type": "key",
+          "key_id": "CATALOG",
+          "shift": "shift",
+          "function": "≡",
+          "lcd_preview": "1:d/dx( 2:∫( 3:Σ(\n4:logab 5:log 6:ln\n+:Ran#  ×:Abs ÷:Rnd",
+          "explain": "2nd Ed. shortcut: SHIFT CAT (≡) gives 1-key access to Abs (×) and Rnd (÷), or press CAT → Numeric Calc → Absolute Value / Round Off (pp. 28, 60)."
+        },
+        {
+          "type": "key",
+          "key_id": "CATALOG",
+          "lcd_preview": "CATALOG\n5:Hyperbolic/Trig\n6:Engineer Symbol\n7:Sci Constants",
+          "explain": "To input SI engineering prefixes (m, μ, n, p, f, k, M, G, T, P, E), press CAT → Engineer Symbol (e.g. 999k + 25k = 1.024M when SETTINGS → 1:Calc Settings → 4:Engineer Symbol → On; pp. 24, 63–64)."
+        },
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "explain": "Press SHIFT then FORMAT (⟳) after a result to enter ENG Conversion Mode."
+        },
+        {
+          "type": "key",
+          "key_id": "FORMAT",
+          "shift": "shift",
+          "function": "⟳",
+          "lcd_preview": "1.024M  ◄►\n(◄ / ► shifts\n exponent by ±3)",
+          "explain": "Select ENG Notation from the FORMAT menu, then press ◄ / ► to shift the engineering exponent by multiples of 3 (1.024M ↔ 1024k ↔ 1024000; press AC or BACK to exit ENG mode; pp. 50–51, 64)."
+        }
+      ],
+      "result_state": {
+        "Logs & Powers": "Direct keys x□, SHIFT x⁻¹, x², SHIFT log, log□, SHIFT ln, √□, SHIFT ⁿ√□, ×10ˣ",
+        "Numeric & ENG": "Abs/Rnd via SHIFT CAT (×/÷); 11 SI prefixes via CAT → Engineer Symbol + SHIFT FORMAT → ENG Notation"
+      },
+      "hidden_registers_used": [
+        "Ans"
+      ],
+      "notes": "Rnd(x) rounds internally to the active Number Format setting (Fix/Sci, or 11th mantissa digit under Norm; p. 60)."
+    },
+    {
+      "task_id": "trig.hyperbolics",
+      "prerequisites": [
+        "Calculate app active (angle unit D/R/G does NOT affect hyperbolic functions; User's Guide, p. 62)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "CATALOG",
+          "lcd_preview": "CATALOG\n4:Angle/Coord/Sexa\n5:Hyperbolic/Trig\n6:Engineer Symbol",
+          "explain": "Press CAT and select [Hyperbolic/Trig] (2nd Ed. numbered menu shortcut; p. 62)."
+        },
+        {
+          "type": "key",
+          "key_id": "OK",
+          "lcd_preview": "Hyperbolic/Trig\n1:sinh   2:cosh\n3:tanh   4:sinh⁻¹\n5:cosh⁻¹ 6:tanh⁻¹",
+          "explain": "Select sinh, cosh, tanh, sinh⁻¹, cosh⁻¹, or tanh⁻¹ and press OK (p. 62)."
+        },
+        {
+          "type": "input",
+          "label": "Enter argument (e.g. 1) and close )",
+          "explain": "Key in the hyperbolic argument (example: sinh(1); p. 62)."
+        },
+        {
+          "type": "key",
+          "key_id": "EXE",
+          "lcd_preview": "√□  D\nsinh(1)\n     1.175201194",
+          "explain": "Evaluates sinh(1) = 1.175201194 (p. 62)."
+        }
+      ],
+      "result_state": {
+        "Ans": "1.175201194 (hyperbolic value independent of Degree/Radian/Gradian setting)"
+      },
+      "hidden_registers_used": [
+        "Ans"
+      ],
+      "notes": "Standard trig functions sin/cos/tan and their inverses (SHIFT sin/cos/tan) have dedicated keypad keys and also appear inside CAT → Hyperbolic/Trig (pp. 62–63)."
+    },
+    {
+      "task_id": "trig.hms_conversion",
+      "prerequisites": [
+        "Calculate app active; always enter degrees and minutes even when zero (e.g. 0°9'30\"; User's Guide, pp. 51–52, 61–62)"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Enter degrees (e.g. 2 for 2°20'30\" + 0°9'30\")",
+          "explain": "Key in the degree/hour component (p. 52)."
+        },
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "explain": "Press gold SHIFT key."
+        },
+        {
+          "type": "key",
+          "key_id": "ADD",
+          "shift": "shift",
+          "function": "° ′ ″",
+          "lcd_preview": "√□  D\n2°_",
+          "explain": "Inserts the sexagesimal symbol ° (also available via CAT → Angle/Coord/Sexa → Degs Mins Secs; pp. 52, 62)."
+        },
+        {
+          "type": "input",
+          "label": "Enter minutes, SHIFT +, seconds, SHIFT + (e.g. 20°30° + 0°9°30°)",
+          "explain": "Press SHIFT + after each component: 2°20°30° + 0°9°30° (p. 52)."
+        },
+        {
+          "type": "key",
+          "key_id": "EXE",
+          "lcd_preview": "√□  D\n2°20°30°+0°9°30°\n          2°30'0\"",
+          "explain": "Computes the sexagesimal sum: 2°30'0\" (p. 52)."
+        },
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "explain": "Press SHIFT then FORMAT (⟳) to convert between sexagesimal and decimal."
+        },
+        {
+          "type": "key",
+          "key_id": "FORMAT",
+          "shift": "shift",
+          "function": "⟳",
+          "lcd_preview": "FORMAT\n2:Decimal → 2.5\n7:Sexagesimal\n       → 2°30'0\"",
+          "explain": "Select [Decimal] (or press FORMAT directly in 2nd Ed. default toggle mode) to view 2.5; select [Sexagesimal] to convert any decimal result like 1.25 → 1°15'0\" (pp. 51–52)."
+        }
+      ],
+      "result_state": {
+        "Sexagesimal": "2°30'0\" ↔ 2.5 decimal (toggle via SHIFT FORMAT → Decimal / Sexagesimal)",
+        "Angle overrides": "Use CAT → Angle/Coord/Sexa → Degrees (°), Radians (r), or Gradians (g) for inline unit conversion (e.g. π/2 r = 90° in DEG mode; p. 61)"
+      },
+      "hidden_registers_used": [
+        "Ans"
+      ],
+      "notes": "In 2nd Edition, ° ′ ″ is conveniently placed on SHIFT + so you do not need to enter CATALOG for DMS entry (pp. 52, 62)."
+    },
+    {
+      "task_id": "trig.combinatorics_random",
+      "prerequisites": [
+        "Calculate app active (Ran# and RanInt# cannot be used inside Equation Solver; User's Guide, pp. 28, 58–59)"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Enter n (e.g. 10 for 10P4 or 10C4)",
+          "explain": "Key in the total count n (example: choosing 4 people from 10; pp. 58–59)."
+        },
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "explain": "Press gold SHIFT key to use the 2nd Edition quick CATALOG List (≡)."
+        },
+        {
+          "type": "key",
+          "key_id": "CATALOG",
+          "shift": "shift",
+          "function": "≡",
+          "lcd_preview": "CATALOG List\n7:%   8:!   9:P\n0:C   +:Ran#",
+          "explain": "Press 9 for P (nPr), 0 for C (nCr), 8 for Factorial (!), or + for Ran# in one keypress (alternatively open CAT → Probability; pp. 28, 58–59)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_0",
+          "lcd_preview": "√□  D\n10C_",
+          "explain": "Inserts C (combinations); enter r (e.g. 4)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_4",
+          "explain": "Enter r = 4."
+        },
+        {
+          "type": "key",
+          "key_id": "EXE",
+          "lcd_preview": "√□  D\n10C4\n             210",
+          "explain": "Computes 10C4 = 210 (10P4 = 5040; (5+3)! = 40320; pp. 58–59)."
+        },
+        {
+          "type": "note",
+          "label": "Random Numbers (Ran# & RanInt#)",
+          "lcd_preview": "CAT → Probability:\nRan# → 0.000..0.999\nRanInt#(1,6) → 1..6",
+          "explain": "Use CAT → Probability → Random Number (Ran#, or SHIFT CAT → +) for 3-decimal uniform random numbers, or Random Integer for RanInt#(a,b) with SHIFT ) for the comma (p. 59)."
+        }
+      ],
+      "result_state": {
+        "Combinatorics": "n!, nPr, nCr accessible in 2 keypresses via SHIFT CAT (≡) → 8 / 9 / 0",
+        "Random": "Ran# ∈ [0.000, 0.999] (displays as fraction in MathI/MathO; press FORMAT for decimal) and RanInt#(a,b)"
+      },
+      "hidden_registers_used": [
+        "Ans"
+      ],
+      "notes": "In MathI/MathO mode, Ran# outputs a simplified fraction; press FORMAT to toggle to decimal or multiply by 1000 for 3-digit integers (p. 59)."
+    },
+    {
+      "task_id": "trig.fractions_pfactor_gcd",
+      "prerequisites": [
+        "Calculate app active; MathI/MathO default (prime factorization supports positive integers up to 10 digits; User's Guide, pp. 34–36, 48, 50, 56)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "FRAC",
+          "lcd_preview": "√□  D\n□/□",
+          "explain": "Press □/□ for a stacked fraction template (or SHIFT □ □/□ for mixed numbers; use ▼/► to navigate fields; pp. 34–35)."
+        },
+        {
+          "type": "input",
+          "label": "Enter 13 ▼ 4 ► EXE (result 13/4)",
+          "explain": "Evaluate an improper fraction (p. 50)."
+        },
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "explain": "Press gold SHIFT key."
+        },
+        {
+          "type": "key",
+          "key_id": "FORMAT",
+          "shift": "shift",
+          "function": "⟳",
+          "lcd_preview": "FORMAT\n1:Standard  2:Decimal\n3:Improper Fraction\n4:Mixed Number",
+          "explain": "Opens the FORMAT menu: choose [Mixed Number] (3 1/4), [Improper Fraction] (13/4), or press FORMAT directly to toggle Standard ↔ Decimal (pp. 45–46, 50)."
+        },
+        {
+          "type": "input",
+          "label": "Enter a positive integer up to 10 digits (e.g. 1014) and press EXE",
+          "explain": "Evaluate the integer you want to prime-factor (p. 48)."
+        },
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "explain": "Press gold SHIFT key."
+        },
+        {
+          "type": "key",
+          "key_id": "FORMAT",
+          "shift": "shift",
+          "function": "⟳",
+          "lcd_preview": "√□  D\n1014\n       2×3×13²",
+          "explain": "Select [Prime Factor] from the FORMAT menu to display 1014 = 2×3×13² (unfactorable factors ≥ 1,018,081 appear in parentheses; p. 48)."
+        },
+        {
+          "type": "note",
+          "label": "Finite Summation Σ Template (SHIFT CAT → 3)",
+          "lcd_preview": "Σ(x=1..5) (x+1)\n              20",
+          "explain": "Press SHIFT CAT (≡) → 3 (or CAT → Func Analysis → Summation(Σ)) to insert the 2D Σ template for finite sums (−10¹⁰ < a ≤ b < 10¹⁰; pp. 28, 56)."
+        }
+      ],
+      "result_state": {
+        "Fractions": "Auto-simplified; default Improper vs Mixed configurable in SETTINGS → Calc Settings → Fraction Result (p. 25)",
+        "Prime Factor": "1014 → 2×3×13² via SHIFT FORMAT → Prime Factor"
+      },
+      "hidden_registers_used": [
+        "Ans"
+      ],
+      "notes": "Unlike TI-30X Pro MathPrint, the fx-9910CW does not include dedicated LCM, GCD, or Π product commands, but it provides 10-digit Prime Factorization directly inside SHIFT FORMAT and 2D Σ summation in Func Analysis (pp. 48, 56)."
+    },
+    {
+      "task_id": "graphing.units_convert",
+      "prerequisites": [
+        "Calculate app active (Scientific Constants and Unit Conversions are in the CATALOG menu, not in the quick SHIFT CAT list; User's Guide, pp. 29, 64–66)"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Enter value to convert (e.g. 5 for 5 cm ► in)",
+          "explain": "Key in the number before choosing the unit conversion command (p. 65)."
+        },
+        {
+          "type": "key",
+          "key_id": "CATALOG",
+          "lcd_preview": "CATALOG\n7:Sci Constants ►\n8:Unit Conversions►\n9:Other         ►",
+          "explain": "Press CAT and select [Unit Conversions] (40 NIST SP 811 conversions across Length, Area, Volume, Mass, Velocity, Pressure, Energy, Power, Temperature; pp. 65–66)."
+        },
+        {
+          "type": "key",
+          "key_id": "OK",
+          "lcd_preview": "Unit Conversions\n1:Length   2:Area\n3:Volume   4:Mass\n5:Velocity 6:Press",
+          "explain": "Select a category (e.g. [Length]) and press OK (p. 65)."
+        },
+        {
+          "type": "key",
+          "key_id": "OK",
+          "lcd_preview": "√□  D\n5 cm►in_",
+          "explain": "Select the specific conversion (e.g. [cm►in]) and press OK to append it (pp. 65–66)."
+        },
+        {
+          "type": "key",
+          "key_id": "EXE",
+          "lcd_preview": "√□  D\n5 cm►in\n     1.968503937",
+          "explain": "Executes the conversion: 5 cm = 1.968503937 in (p. 66)."
+        },
+        {
+          "type": "note",
+          "label": "47 CODATA (2022) Scientific Constants",
+          "lcd_preview": "CAT → Sci Constants\n1:Universal (h,c,G…)\n2:Electromag 3:Atomic\n4:Phys-Chem 5:Adopted",
+          "explain": "Press CAT → [Sci Constants] to paste any of 47 CODATA 2022 constants across 6 categories (Universal, Electromagnetic, Atomic&Nuclear, Physico-Chem, Adopted Values, Other; e.g. c = 299792458 m/s; pp. 64–65)."
+        }
+      ],
+      "result_state": {
+        "Unit Conversions": "40 bidirectional NIST conversions across 9 categories",
+        "Scientific Constants": "47 CODATA (2022) constants inserted symbolically by symbol (e.g. c, h, NA, gn)"
+      },
+      "hidden_registers_used": [
+        "Ans"
+      ],
+      "notes": "Because constants paste symbolically (e.g. c, ε₀, NA), expressions stay clean and textbook-readable on screen before pressing EXE (p. 64)."
+    },
+    {
+      "task_id": "finance.percent_change",
+      "prerequisites": [
+        "Calculate app active (% cannot be entered inside the Complex app; User's Guide, pp. 28, 58)"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Enter base × rate (e.g. 150 × 20 for 20% of 150)",
+          "explain": "Enter the expression up to the percentage value (p. 58)."
+        },
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "explain": "Press gold SHIFT key."
+        },
+        {
+          "type": "key",
+          "key_id": "CATALOG",
+          "shift": "shift",
+          "function": "≡",
+          "lcd_preview": "CATALOG List\n7:%   8:!   9:P\n0:C   +:Ran#",
+          "explain": "2nd Edition shortcut: press SHIFT CAT (≡) then 7 to insert % immediately (or CAT → Probability → %; pp. 28, 58)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_7",
+          "lcd_preview": "√□  D\n150×20%_",
+          "explain": "Inserts the % symbol (divides the preceding value by 100; p. 58)."
+        },
+        {
+          "type": "key",
+          "key_id": "EXE",
+          "lcd_preview": "√□  D\n150×20%\n              30",
+          "explain": "Computes 150 × 20% = 30 (p. 58)."
+        },
+        {
+          "type": "note",
+          "label": "Percent Share (%T) & Discount/Markup Patterns",
+          "lcd_preview": "Share: 660÷880% → 75\nDisc: 3500−3500×25%\n             → 2625",
+          "explain": "To find what percent 660 is of 880, enter 660 ÷ 880% → 75. To discount 3500 by 25%, enter 3500 − 3500 × 25% → 2625 (or 3500 × (1 − 25%); p. 58)."
+        }
+      ],
+      "result_state": {
+        "Ans": "30 (or 75 for ratio share 660 ÷ 880%)"
+      },
+      "hidden_registers_used": [
+        "Ans"
+      ],
+      "notes": "Because % scales its operand by 1/100, dividing by a percentage (660 ÷ 880%) conveniently multiplies 660/880 by 100 to give 75 directly (p. 58)."
+    }
+  ]
+}

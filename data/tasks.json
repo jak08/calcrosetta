@@ -251,6 +251,20 @@
       ]
     },
     {
+      "id": "trig.ratio_proportion",
+      "category": "trig",
+      "title": "Ratio & Proportion Solver (A : B = X : D / C : X)",
+      "summary": "Solve proportional ratio equations A : B = X : D or A : B = C : X for the unknown term X using a dedicated Ratio app.",
+      "formula": "A : B = X : D  ⇒  X = A·D / B",
+      "tags": [
+        "ratio",
+        "proportion",
+        "scale",
+        "solve",
+        "fraction"
+      ]
+    },
+    {
       "id": "summation.clear",
       "category": "stats",
       "title": "Clear Summation Registers",
@@ -361,6 +375,38 @@
         "sequence",
         "sum list",
         "spreadsheet"
+      ]
+    },
+    {
+      "id": "stats.spreadsheet",
+      "category": "stats",
+      "title": "2D Spreadsheet (Formulas, Fill, Absolute Refs & Ranges)",
+      "summary": "Build multi-column spreadsheets (e.g. A1:E45) using cell formulas (=A1+7), relative/absolute ($A$1) references, Grab, range functions (Sum/Mean/Min/Max), and batch Fill Formula.",
+      "formula": "=Sum(A1:A3),  =2A1−3,  $A$1  (45×5 Grid)",
+      "tags": [
+        "spreadsheet",
+        "cell",
+        "formula",
+        "fill",
+        "absolute reference",
+        "sum",
+        "mean"
+      ]
+    },
+    {
+      "id": "stats.math_box_qr",
+      "category": "stats",
+      "title": "Probability Simulation (Dice/Coin) & QR Code Visualization",
+      "summary": "Run classroom probability simulations (Dice Roll and Coin Toss up to 250 trials with frequency tables) and generate scannable QR codes to graph or inspect results online.",
+      "formula": "Dice Roll / Coin Toss (1..250 trials);  SHIFT QR → ClassPad/WES",
+      "tags": [
+        "math box",
+        "dice",
+        "coin",
+        "simulation",
+        "probability",
+        "qr code",
+        "relative frequency"
       ]
     },
     {
@@ -635,6 +681,22 @@
         "ask-x",
         "auto",
         "tabulate"
+      ]
+    },
+    {
+      "id": "solver.inequalities",
+      "category": "solver",
+      "title": "Polynomial Inequality Solver (2nd–4th Degree)",
+      "summary": "Solve quadratic, cubic, and quartic polynomial inequalities (>, <, ≥, ≤) and display exact real solution intervals, No Solution, or All Real Numbers.",
+      "formula": "ax²+bx+c ≥ 0  (2nd, 3rd, or 4th degree)",
+      "tags": [
+        "inequality",
+        "polynomial",
+        "interval",
+        "quadratic",
+        "cubic",
+        "quartic",
+        "solver"
       ]
     },
     {

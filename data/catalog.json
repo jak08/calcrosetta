@@ -62,11 +62,14 @@
       "coverage_file": "data/coverage/fx9910cw.coverage.json",
       "procedure_files": [
         "data/procedures/fx9910cw.basics.json",
+        "data/procedures/fx9910cw.trig.json",
         "data/procedures/fx9910cw.stats.json",
         "data/procedures/fx9910cw.vectors.json",
         "data/procedures/fx9910cw.complex.json",
         "data/procedures/fx9910cw.matrices.json",
         "data/procedures/fx9910cw.solver.json",
+        "data/procedures/fx9910cw.base_n.json",
+        "data/procedures/fx9910cw.apps.json",
         "data/procedures/fx9910cw.engineering.json"
       ]
     },

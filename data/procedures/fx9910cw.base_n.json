@@ -1,0 +1,121 @@
+{
+  "pack_id": "fx9910cw.base_n",
+  "calculator_id": "fx9910cw",
+  "topic": "Base-N App: DEC/HEX/BIN/OCT Conversions, Base Prefixes & Bitwise Logic",
+  "manual_reference": "Casio fx-9910CW (2nd Ed.) User's Guide: Base-n Calculations (pp. 118–121)",
+  "procedures": [
+    {
+      "task_id": "base_n.mode_convert",
+      "prerequisites": [
+        "Launch Base-N app from HOME (32-bit signed two's complement integers; fractions and exponents are not supported in Base-N; User's Guide, pp. 20, 118–121)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "HOME",
+          "lcd_preview": "HOME\nComplex  [Base-N]\nMatrix   Vector",
+          "explain": "Open HOME, select the Base-N app icon, and press OK (launches in Decimal mode by default; pp. 20, 118)."
+        },
+        {
+          "type": "key",
+          "key_id": "OK",
+          "lcd_preview": "Dec\n\n               0",
+          "explain": "Enters the Base-N app in [Decimal] mode (p. 118)."
+        },
+        {
+          "type": "input",
+          "label": "Enter calculation in active base (e.g. 15 × 37)",
+          "explain": "Key in an integer expression in Decimal (example: 15 × 37 = 555; p. 120)."
+        },
+        {
+          "type": "key",
+          "key_id": "EXE",
+          "lcd_preview": "Dec\n15×37\n             555",
+          "explain": "Evaluates 15 × 37 = 555 in Decimal mode (p. 120)."
+        },
+        {
+          "type": "key",
+          "key_id": "FORMAT",
+          "lcd_preview": "Hex\n15×37\n        0000022B",
+          "explain": "In the Base-N app, each press of FORMAT cycles the active base and immediately converts the displayed result: [Decimal] → [Hexadecimal] → [Binary] → [Octal] (pp. 118, 120–121)."
+        },
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "explain": "To enter hex digits A–F in Hex mode, use SHIFT + 4(A), 5(B), 6(C), 1(D), 2(E), 3(F) (or CAT → Hex Value; p. 119)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_3",
+          "shift": "shift",
+          "function": "F",
+          "lcd_preview": "Hex\n1F+1\n        00000020",
+          "explain": "Inputs hex digit F (example: 1F₁₆ + 1₁₆ = 20₁₆). Note: recalling A–F via the VAR key inserts the stored variable instead of a hex digit (p. 119)."
+        },
+        {
+          "type": "note",
+          "label": "Mixed-Base Input Prefixes (CATALOG → Base Prefix)",
+          "lcd_preview": "Dec\nd10+h10+b10+o10\n              36",
+          "explain": "To mix bases inside one expression, press CAT → [Base Prefix] and choose Decimal(d), Hexadecimal(h), Binary(b), or Octal(o) immediately before each literal (p. 120)."
+        }
+      ],
+      "result_state": {
+        "Active Base": "Cycled live via FORMAT (Dec → Hex → Bin → Oct) across 32-bit signed range (−2,147,483,648 to 2,147,483,647)",
+        "Ans": "Retained as integer in Base-N mode"
+      },
+      "hidden_registers_used": [
+        "Ans"
+      ],
+      "notes": "Ranges are fixed at 32-bit signed two's complement: Hex 00000000..7FFFFFFF (+), 80000000..FFFFFFFF (−); Bin 32 bits; Oct 11 digits (p. 120)."
+    },
+    {
+      "task_id": "base_n.bitwise_logic",
+      "prerequisites": [
+        "Base-N app open (HOME → Base-N); cycle FORMAT to Binary (or Hex/Oct/Dec; User's Guide, p. 121)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "FORMAT",
+          "lcd_preview": "Bin\n\n               0",
+          "explain": "Press FORMAT twice from Decimal to enter [Binary] mode (or once for Hexadecimal; p. 118)."
+        },
+        {
+          "type": "input",
+          "label": "Enter first binary operand (e.g. 1010)",
+          "explain": "Key in the first operand (example: 1010₂ and 1100₂; p. 121)."
+        },
+        {
+          "type": "key",
+          "key_id": "CATALOG",
+          "lcd_preview": "Base-N CATALOG\n1:Logic Operation ►\n2:Base Prefix     ►",
+          "explain": "Press CAT and select [Logic Operation] (p. 121)."
+        },
+        {
+          "type": "key",
+          "key_id": "OK",
+          "lcd_preview": "Logic Operation\n1:Neg  2:Not  3:and\n4:or   5:xor  6:xnor",
+          "explain": "Choose 1:Neg (two's complement negation), 2:Not (bitwise complement), 3:and, 4:or, 5:xor, or 6:xnor and press OK (p. 121)."
+        },
+        {
+          "type": "input",
+          "label": "Enter second binary operand (e.g. 1100)",
+          "explain": "Key in the right operand for binary operators (for Not/Neg, select the unary command first, then enter 1010; p. 121)."
+        },
+        {
+          "type": "key",
+          "key_id": "EXE",
+          "lcd_preview": "Bin\n1010 and 1100\n            1000",
+          "explain": "Evaluates 1010₂ AND 1100₂ = 1000₂ (Not(1010₂) returns 32-bit two's complement 1111...110101; p. 121)."
+        }
+      ],
+      "result_state": {
+        "Ans": "Bitwise 32-bit result (cycle FORMAT to inspect in Hex, Dec, or Oct immediately)"
+      },
+      "hidden_registers_used": [
+        "Ans"
+      ],
+      "notes": "In Binary, Octal, and Hexadecimal modes, Neg(x) computes the 32-bit two's complement; in Decimal mode it negates with a minus sign (p. 121)."
+    }
+  ]
+}

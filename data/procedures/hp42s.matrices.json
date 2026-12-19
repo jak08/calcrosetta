@@ -367,6 +367,211 @@
       },
       "hidden_registers_used": [],
       "notes": "For multi-column right-hand sides B (n × k) or stack workflows, you can also push B then A onto the stack and press ÷ (Ch. 14, p. 219). SIMQ works with complex coefficients too if you enter complex numbers into MATA/MATB."
+    },
+    {
+      "task_id": "matrices.complex_matrices",
+      "prerequisites": [
+        "Two real matrices of identical dimensions (real part in Y, imaginary part in X), OR a real matrix edited with complex elements"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "explain": "Press orange shift key (■)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_9",
+          "shift": "shift",
+          "function": "MATRIX",
+          "menu_row": [
+            "NEW",
+            "INV",
+            "DET",
+            "TRAN",
+            "SIMQ",
+            "EDIT"
+          ],
+          "explain": "Opens MATRIX Menu Row 1 (Owner's Manual, Ch. 14, pp. 214–215)."
+        },
+        {
+          "type": "input",
+          "label": "Create/push real part matrix [Re] in Y and imaginary part [Im] in X",
+          "lcd_preview": "y: [ 2x2 Matrix ]\nx: [ 2x2 Matrix ]",
+          "explain": "Either create two same-sized real matrices (e.g., via NEW + EDIT) or press ENTER on a zero matrix to form a complex matrix template (p. 214)."
+        },
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "explain": "Press orange shift key (■)."
+        },
+        {
+          "type": "key",
+          "key_id": "STO",
+          "shift": "shift",
+          "function": "COMPLEX",
+          "lcd_preview": "x: [ 2x2 Cpx Matrix ]",
+          "explain": "Combines the real matrix in Y and imaginary matrix in X into a single native [ m×n Cpx Matrix ] object (press ■ COMPLEX again later to split it back into Re in Y and Im in X; Ch. 14, pp. 214–216)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "XEQ",
+          "menu_label": "EDIT",
+          "menu_row": [
+            "NEW",
+            "INV",
+            "DET",
+            "TRAN",
+            "SIMQ",
+            "EDIT"
+          ],
+          "menu_index": 5,
+          "lcd_preview": "1:1=1.0000 i2.0000",
+          "explain": "Open the complex matrix in EDIT; each element is a native complex number (key Re ENTER Im ■ COMPLEX STO, or edit in POLAR mode; pp. 215–216)."
+        },
+        {
+          "type": "key",
+          "key_id": "EXIT",
+          "lcd_preview": "x: [ 2x2 Cpx Matrix ]",
+          "explain": "Exit EDIT back to the MATRIX menu."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "INV",
+          "menu_label": "INV",
+          "menu_row": [
+            "NEW",
+            "INV",
+            "DET",
+            "TRAN",
+            "SIMQ",
+            "EDIT"
+          ],
+          "menu_index": 1,
+          "lcd_preview": "x: [ 2x2 Cpx Matrix ]",
+          "explain": "Run INV, DET, TRAN, SIMQ, +, −, ×, or ÷ natively on complex matrices — no HP-15C real-expanded Z̃ matrix required (pp. 214, 219)."
+        }
+      ],
+      "result_state": {
+        "X": "Native [ m×n Cpx Matrix ] (or complex scalar from DET)",
+        "Split back": "Press ■ COMPLEX on a complex matrix to put Re(Z) in Y and Im(Z) in X"
+      },
+      "hidden_registers_used": [],
+      "notes": "You can also convert a real matrix to complex automatically inside EDIT simply by storing any single complex number into one of its elements (Ch. 14, p. 215)."
+    },
+    {
+      "task_id": "matrices.lu_norms_residuals",
+      "prerequisites": [
+        "Matrix A in the X-register (or named matrix indexed via INDEX for PUTM/GETM submatrices)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "explain": "Press orange shift key (■)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_9",
+          "shift": "shift",
+          "function": "MATRIX",
+          "menu_row": [
+            "NEW",
+            "INV",
+            "DET",
+            "TRAN",
+            "SIMQ",
+            "EDIT"
+          ],
+          "lcd_preview": "x: [ 3x3 Matrix ]",
+          "explain": "Opens MATRIX Menu Row 1 (Owner's Manual, Ch. 14, pp. 217–220; Menu Maps, p. 303)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "LOG",
+          "menu_label": "TRAN",
+          "menu_row": [
+            "NEW",
+            "INV",
+            "DET",
+            "TRAN",
+            "SIMQ",
+            "EDIT"
+          ],
+          "menu_index": 3,
+          "lcd_preview": "x: [ 3x3 Matrix ]",
+          "explain": "Select TRAN (slot 4) to transpose the matrix in X (swaps rows and columns; p. 220)."
+        },
+        {
+          "type": "key",
+          "key_id": "DOWN",
+          "menu_row": [
+            "DOT",
+            "CROSS",
+            "UVEC",
+            "DIM",
+            "INDEX",
+            "EDITN"
+          ],
+          "explain": "Press ▼ for MATRIX Row 2: DOT, CROSS, UVEC (unit vector), DIM (resize), INDEX (select indexed matrix for element/submatrix ops), and EDITN (p. 303)."
+        },
+        {
+          "type": "key",
+          "key_id": "DOWN",
+          "menu_row": [
+            "STOIJ",
+            "RCLIJ",
+            "STOEL",
+            "RCLEL",
+            "PUTM",
+            "GETM"
+          ],
+          "explain": "Press ▼ again (or ▲ from Row 1) for MATRIX Row 3: pointer ops STOIJ/RCLIJ, element ops STOEL/RCLEL, and submatrix copy PUTM/GETM (pp. 225–227, 303)."
+        },
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "explain": "Press orange shift key (■) to access matrix norms and row-sum utilities in CATALOG → FCN."
+        },
+        {
+          "type": "key",
+          "key_id": "ADD",
+          "shift": "shift",
+          "function": "CATALOG",
+          "menu_row": [
+            "FCN",
+            "PGM",
+            "REAL",
+            "CPX",
+            "MAT",
+            "MEM"
+          ],
+          "explain": "Opens CATALOG to access FNRM (Frobenius norm), RNRM (row norm), RSUM (row sums), DIM? (query dimensions), and R<>R (swap rows; Ch. 14, pp. 217–220)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "SIGMA_PLUS",
+          "menu_label": "FCN",
+          "menu_row": [
+            "FCN",
+            "PGM",
+            "REAL",
+            "CPX",
+            "MAT",
+            "MEM"
+          ],
+          "menu_index": 0,
+          "lcd_preview": "FNRM → ‖A‖_F\nRNRM → max Σ|a_ij|",
+          "explain": "Select FCN and execute FNRM (Frobenius/Euclidean norm √Σ|aᵢⱼ|²), RNRM (∞-norm max row sum), RSUM (column vector of row sums), or DIM? (returns rows in Y, cols in X; pp. 217–220)."
+        }
+      ],
+      "result_state": {
+        "X (TRAN)": "Transposed matrix Aᵀ",
+        "X (FNRM / RNRM)": "Frobenius norm ‖A‖_F or Row (∞) norm ‖A‖_∞",
+        "Y, X (DIM?)": "Row count m in Y, column count n in X"
+      },
+      "hidden_registers_used": [],
+      "notes": "In MATRIX EDIT, press ▼ for Row 2 ([INSR, , DELR, , WRAP, GROW]) to insert/delete rows or auto-expand matrices; HP-42S performs LU decomposition internally during INV/DET/÷ without exposing an LU-overwritten matrix (Ch. 14, pp. 213–220)."
     }
   ]
 }

@@ -1,0 +1,403 @@
+{
+  "calculator_id": "hp42s",
+  "pack_name": "Real Math, Trig, Conversions, Probability & Percentages",
+  "manual_reference": "HP-42S Owner's Manual (7th Ed.), Ch. 4–5 (pp. 67–89) & Menu Maps (pp. 300, 307)",
+  "procedures": [
+    {
+      "task_id": "trig.logs_powers_parts",
+      "prerequisites": [
+        "Operand(s) entered on the RPN stack (for yˣ or MOD, key y ENTER x)"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Key in base y, press ENTER, then exponent x",
+          "lcd_preview": "y: 2.0000\nx: 10.0000",
+          "explain": "Enter base y into Y and exponent x into X (for single-argument functions like √x, LN, LOG, eˣ, 10ˣ, x², 1/x, enter x only; Ch. 5, pp. 78, 86)."
+        },
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "explain": "Press orange shift key (■)."
+        },
+        {
+          "type": "key",
+          "key_id": "INV",
+          "shift": "shift",
+          "function": "yˣ",
+          "lcd_preview": "y: 0.0000\nx: 1,024.0000",
+          "explain": "Computes yˣ (unshifted key is 1/x; top row also provides √x / ■ x², LOG / ■ 10ˣ, and LN / ■ eˣ; p. 78)."
+        },
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "explain": "Press orange shift key (■) to access integer/fractional part, rounding, and modulo functions."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_5",
+          "shift": "shift",
+          "function": "CONVERT",
+          "menu_row": [
+            "→DEG",
+            "→RAD",
+            "→HR",
+            "→HMS",
+            "→REC",
+            "→POL"
+          ],
+          "explain": "Opens CONVERT Menu Row 1 (Ch. 5, p. 86; Menu Maps, p. 300)."
+        },
+        {
+          "type": "key",
+          "key_id": "DOWN",
+          "menu_row": [
+            "IP",
+            "FP",
+            "RND",
+            "ABS",
+            "SIGN",
+            "MOD"
+          ],
+          "explain": "Press ▼ to view CONVERT Menu Row 2: IP (integer part), FP (fractional part), RND (round to current DISP setting), ABS (|x|), SIGN, and MOD (y mod x; pp. 86–87)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "SIGMA_PLUS",
+          "menu_label": "IP",
+          "menu_row": [
+            "IP",
+            "FP",
+            "RND",
+            "ABS",
+            "SIGN",
+            "MOD"
+          ],
+          "menu_index": 0,
+          "lcd_preview": "x: 1,024.0000",
+          "explain": "Select IP (or FP / RND / ABS / SIGN / MOD) to apply the number-alteration function directly to X (pp. 86–87)."
+        },
+        {
+          "type": "key",
+          "key_id": "EXIT",
+          "lcd_preview": "y: 0.0000\nx: 1,024.0000",
+          "explain": "Exit CONVERT menu back to the 2-line stack display."
+        }
+      ],
+      "result_state": {
+        "X": "Computed power, log, root, IP, FP, RND, ABS, SIGN, or y mod x",
+        "LAST X": "Previous X value (recoverable with ■ LASTx)"
+      },
+      "hidden_registers_used": [],
+      "notes": "■ π is on the R↓ key; RND rounds internal 12-digit precision to match your active FIX/SCI/ENG display setting; MOD computes y − x·floor(y/x) (Ch. 5, pp. 86–87)."
+    },
+    {
+      "task_id": "trig.hyperbolics",
+      "prerequisites": [
+        "Real or complex argument x in the X-register"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Key in argument x (e.g. 1.5)",
+          "lcd_preview": "y: 0.0000\nx: 1.5000",
+          "explain": "Enter x onto the stack (hyperbolics work identically on both real and complex numbers; Ch. 5, p. 89)."
+        },
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "explain": "Press orange shift key (■)."
+        },
+        {
+          "type": "key",
+          "key_id": "ADD",
+          "shift": "shift",
+          "function": "CATALOG",
+          "menu_row": [
+            "FCN",
+            "PGM",
+            "REAL",
+            "CPX",
+            "MAT",
+            "MEM"
+          ],
+          "explain": "Hyperbolic functions are not on the keypad; open CATALOG to execute them via FCN (or press XEQ and type the Alpha name; Ch. 4, pp. 67–68)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "SIGMA_PLUS",
+          "menu_label": "FCN",
+          "menu_row": [
+            "FCN",
+            "PGM",
+            "REAL",
+            "CPX",
+            "MAT",
+            "MEM"
+          ],
+          "menu_index": 0,
+          "lcd_preview": "x: 1.5000",
+          "explain": "Select FCN to browse all built-in HP-42S functions alphabetically (use ▼/▲ to scroll to ASINH, ACOSH, ATANH, COSH, SINH, TANH; Ch. 5, p. 89)."
+        },
+        {
+          "type": "key",
+          "key_id": "DOWN",
+          "menu_row": [
+            "SINH",
+            "COSH",
+            "TANH",
+            "ASINH",
+            "ACOSH",
+            "ATANH"
+          ],
+          "explain": "Scroll ▼/▲ to the desired hyperbolic function (or press ■ ASSIGN to pin SINH/COSH/TANH directly to your ■ CUSTOM menu; p. 68)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "SIGMA_PLUS",
+          "menu_label": "SINH",
+          "menu_row": [
+            "SINH",
+            "COSH",
+            "TANH",
+            "ASINH",
+            "ACOSH",
+            "ATANH"
+          ],
+          "menu_index": 0,
+          "lcd_preview": "y: 0.0000\nx: 2.1293",
+          "explain": "Select SINH (or COSH, TANH, ASINH, ACOSH, ATANH) to compute the hyperbolic value in X (p. 89)."
+        }
+      ],
+      "result_state": {
+        "X": "sinh(x), cosh(x), tanh(x), or inverse hyperbolic result",
+        "LAST X": "Original argument x"
+      },
+      "hidden_registers_used": [],
+      "notes": "Fastest alternative: press XEQ, type \"SINH\" in the ALPHA menu, and press ENTER — or bind SINH/COSH/TANH/ASINH/ACOSH/ATANH onto Row 1 of ■ CUSTOM via ■ ASSIGN (Ch. 4, pp. 67–69; Ch. 5, p. 89)."
+    },
+    {
+      "task_id": "trig.hms_conversion",
+      "prerequisites": [
+        "Time or angle value in X (H.MMSSss format for →HR, or decimal hours/degrees for →HMS)"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Key in H.MMSS value (e.g. 2.3045 for 2h 30m 45s)",
+          "lcd_preview": "y: 0.0000\nx: 2.3045",
+          "explain": "Enter hours/degrees as integer part, minutes as first two decimal digits, and seconds as next digits (Ch. 5, pp. 82–83)."
+        },
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "explain": "Press orange shift key (■)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_5",
+          "shift": "shift",
+          "function": "CONVERT",
+          "menu_row": [
+            "→DEG",
+            "→RAD",
+            "→HR",
+            "→HMS",
+            "→REC",
+            "→POL"
+          ],
+          "explain": "Opens CONVERT Menu Row 1 containing →DEG, →RAD, →HR, →HMS, →REC, and →POL (Ch. 5, pp. 82–84; Menu Maps, p. 300)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "SQRT",
+          "menu_label": "→HR",
+          "menu_row": [
+            "→DEG",
+            "→RAD",
+            "→HR",
+            "→HMS",
+            "→REC",
+            "→POL"
+          ],
+          "menu_index": 2,
+          "lcd_preview": "x: 2.5125",
+          "explain": "Select →HR (3rd soft key) to convert H.MMSSss to decimal hours/degrees (or select →HMS at slot 4 to convert decimal back to H.MMSSss; pp. 82–83)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "SIGMA_PLUS",
+          "menu_label": "→DEG",
+          "menu_row": [
+            "→DEG",
+            "→RAD",
+            "→HR",
+            "→HMS",
+            "→REC",
+            "→POL"
+          ],
+          "menu_index": 0,
+          "lcd_preview": "x: 143.9556",
+          "explain": "CONVERT Row 1 also converts angles between radians and degrees via →DEG (slot 1) and →RAD (slot 2) regardless of current angle mode (p. 82)."
+        },
+        {
+          "type": "note",
+          "label": "Direct HMS+ / HMS− Arithmetic (CATALOG → FCN)",
+          "lcd_preview": "HMS+ / HMS-\n2.3045 + 1.4520 = 4.1605",
+          "explain": "To add or subtract two H.MMSS values directly without converting to decimal, push y ENTER x and execute HMS+ or HMS− from ■ CATALOG → FCN (or XEQ \"HMS+\"; Ch. 5, pp. 83–84)."
+        }
+      ],
+      "result_state": {
+        "X": "Converted decimal hours/degrees (→HR), H.MMSSss (→HMS), degrees (→DEG), radians (→RAD), or sexagesimal sum/diff (HMS+/HMS−)",
+        "LAST X": "Original value before conversion"
+      },
+      "hidden_registers_used": [],
+      "notes": "Unlike the HP-15C, the HP-42S includes built-in HMS+ and HMS− sexagesimal arithmetic in ■ CATALOG → FCN, so you never have to convert to decimal and back just to add times or angles (Ch. 5, pp. 83–84)."
+    },
+    {
+      "task_id": "trig.combinatorics_random",
+      "prerequisites": [
+        "For COMB or PERM: push n ENTER r onto the stack (Y = n, X = r); for N! or GAM: x in X"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Key in n, press ENTER, then r (e.g. 52 ENTER 5)",
+          "lcd_preview": "y: 52.0000\nx: 5.0000",
+          "explain": "Place total items n in Y and selection count r in X (Ch. 5, p. 87)."
+        },
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "explain": "Press orange shift key (■)."
+        },
+        {
+          "type": "key",
+          "key_id": "MUL",
+          "shift": "shift",
+          "function": "PROB",
+          "menu_row": [
+            "COMB",
+            "PERM",
+            "N!",
+            "GAM",
+            "RAN",
+            "SEED"
+          ],
+          "explain": "Opens the dedicated PROB soft menu (Ch. 5, pp. 87–88; Menu Maps, p. 307)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "SIGMA_PLUS",
+          "menu_label": "COMB",
+          "menu_row": [
+            "COMB",
+            "PERM",
+            "N!",
+            "GAM",
+            "RAN",
+            "SEED"
+          ],
+          "menu_index": 0,
+          "lcd_preview": "x: 2,598,960.0000",
+          "explain": "Select COMB for C(n,r) = n!/(r!(n−r)!), or PERM (slot 2) for P(n,r) = n!/(n−r)! (p. 87)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "SQRT",
+          "menu_label": "N!",
+          "menu_row": [
+            "COMB",
+            "PERM",
+            "N!",
+            "GAM",
+            "RAN",
+            "SEED"
+          ],
+          "menu_index": 2,
+          "lcd_preview": "x: 120.0000",
+          "explain": "Use N! (slot 3) for integer factorial (up to 253!), or GAM (slot 4) for the continuous Gamma function Γ(x) = (x−1)! (pp. 87–88)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "LN",
+          "menu_label": "RAN",
+          "menu_row": [
+            "COMB",
+            "PERM",
+            "N!",
+            "GAM",
+            "RAN",
+            "SEED"
+          ],
+          "menu_index": 4,
+          "lcd_preview": "x: 0.4827",
+          "explain": "Press RAN (slot 5) to push a uniform pseudo-random number in [0, 1); enter a seed and press SEED (slot 6) for repeatable sequences (p. 88)."
+        }
+      ],
+      "result_state": {
+        "X": "C(n,r), P(n,r), n!, Γ(x), or pseudo-random number in [0, 1)",
+        "LAST X": "Prior X operand (for COMB/PERM/N!/GAM)"
+      },
+      "hidden_registers_used": [],
+      "notes": "HP-42S separates N! (integers 0–253) from GAM (continuous Gamma function Γ(x) for real non-negative-integer inputs, supporting up to Γ(254); Ch. 5, pp. 87–88)."
+    },
+    {
+      "task_id": "finance.percent_change",
+      "prerequisites": [
+        "Base value y in Y-register and percentage (for %) or new value (for %CH) in X-register"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Key in base value y (e.g. 200)",
+          "lcd_preview": "y: 0.0000\nx: 200.0000",
+          "explain": "Enter the base amount y (Owner's Manual, Ch. 5, pp. 78–79)."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "lcd_preview": "y: 200.0000\nx: 200.0000",
+          "explain": "Lift base value y into the Y-register."
+        },
+        {
+          "type": "input",
+          "label": "Key in percent x (e.g. 15)",
+          "lcd_preview": "y: 200.0000\nx: 15.0000",
+          "explain": "Enter the percentage rate x."
+        },
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "explain": "Press orange shift key (■)."
+        },
+        {
+          "type": "key",
+          "key_id": "RCL",
+          "shift": "shift",
+          "function": "%",
+          "lcd_preview": "y: 200.0000\nx: 30.0000",
+          "explain": "Computes (y × x)/100 into X while preserving base value y in Y so you can immediately press + (markup = 230) or − (discount = 170; Ch. 5, p. 78)."
+        },
+        {
+          "type": "key",
+          "key_id": "ADD",
+          "lcd_preview": "y: 0.0000\nx: 230.0000",
+          "explain": "Optional: press + (or −) to add (or subtract) the percentage amount from the preserved base in Y (p. 78)."
+        },
+        {
+          "type": "note",
+          "label": "Percent Change (%CH via CATALOG → FCN or XEQ)",
+          "lcd_preview": "y: 200.0000 (old)\nx: 230.0000 → %CH = 15.0000",
+          "explain": "For percent change 100·(x − y)/y: key old value y, ENTER, new value x, then run %CH from ■ CATALOG → FCN (or XEQ \"%CH\"). Base y stays in Y (Ch. 5, p. 79)."
+        }
+      ],
+      "result_state": {
+        "X (after ■ %)": "y × x / 100 (or 100·(x−y)/y after %CH)",
+        "Y": "Original base value y preserved for immediate + or −"
+      },
+      "hidden_registers_used": [],
+      "notes": "The HP-42S puts % directly on ■ RCL and provides %CH in the Function Catalog (■ CATALOG → FCN); both functions preserve the base value y in Y (Ch. 5, pp. 78–79)."
+    }
+  ]
+}

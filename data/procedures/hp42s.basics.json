@@ -309,6 +309,163 @@
       },
       "hidden_registers_used": [],
       "notes": "On the HP-42S, STO/RCL arithmetic works on numbered registers (00–99), named variables (e.g. STO× \"ABC\"), matrices, complex numbers, and even stack registers (ST X/Y/Z/T/L via DOT; pp. 58, 61)."
+    },
+    {
+      "task_id": "basics.memory_allocation",
+      "prerequisites": [
+        "HP-42S has ~7,200 bytes of unified continuous memory shared by programs, named variables, matrices, and the REGS matrix (default 25 registers R00–R24)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "explain": "Press orange shift key (■)."
+        },
+        {
+          "type": "key",
+          "key_id": "ADD",
+          "shift": "shift",
+          "function": "CATALOG",
+          "menu_row": [
+            "FCN",
+            "PGM",
+            "REAL",
+            "CPX",
+            "MAT",
+            "MEM"
+          ],
+          "lcd_preview": "y: 0.0000\nx: 0.0000",
+          "explain": "Opens the CATALOG soft menu to inspect functions, programs, variables, matrices, and available memory (Owner's Manual, Ch. 3, p. 62; Menu Maps, p. 298)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "XEQ",
+          "menu_label": "MEM",
+          "menu_row": [
+            "FCN",
+            "PGM",
+            "REAL",
+            "CPX",
+            "MAT",
+            "MEM"
+          ],
+          "menu_index": 5,
+          "lcd_preview": "Available Memory:\n6968 Bytes",
+          "explain": "Select MEM (6th soft key) to display remaining free RAM in bytes without disturbing the stack (Ch. 3, p. 62)."
+        },
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "explain": "Press orange shift key (■) to resize numbered storage registers."
+        },
+        {
+          "type": "key",
+          "key_id": "CHS",
+          "shift": "shift",
+          "function": "MODES",
+          "menu_row": [
+            "DEG",
+            "RAD",
+            "GRAD",
+            "",
+            "RECT",
+            "POLAR"
+          ],
+          "explain": "Opens MODES Row 1 (Menu Maps, p. 304)."
+        },
+        {
+          "type": "key",
+          "key_id": "DOWN",
+          "menu_row": [
+            "SIZE",
+            "QUIET",
+            "CRES",
+            "RRES",
+            "KEY",
+            "LCLBL"
+          ],
+          "explain": "Press ▼ to display MODES Row 2 containing SIZE (Ch. 3, p. 64; Menu Maps, p. 304)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "SIGMA_PLUS",
+          "menu_label": "SIZE",
+          "menu_row": [
+            "SIZE",
+            "QUIET",
+            "CRES",
+            "RRES",
+            "KEY",
+            "LCLBL"
+          ],
+          "menu_index": 0,
+          "lcd_preview": "SIZE ____",
+          "explain": "Select SIZE (1st soft key); prompts for a 4-digit count of numbered registers (each register uses 8 bytes inside the special REGS matrix, p. 64)."
+        },
+        {
+          "type": "input",
+          "label": "Key in 4-digit count (e.g. 0050)",
+          "lcd_preview": "y: 0.0000\nx: 0.0000",
+          "explain": "Enter 0050 to allocate R00–R49 (expanding fills new registers with 0; shrinking discards tail registers beyond the new limit, p. 64)."
+        },
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "explain": "Press orange shift key (■) to access the CLEAR menu for reclaiming memory."
+        },
+        {
+          "type": "key",
+          "key_id": "BACKSPACE",
+          "shift": "shift",
+          "function": "CLEAR",
+          "menu_row": [
+            "CLΣ",
+            "CLP",
+            "CLV",
+            "CLST",
+            "CLA",
+            "CLX"
+          ],
+          "explain": "Opens CLEAR Row 1: CLV deletes a named variable/matrix, CLP deletes a program (Ch. 3, p. 62; Menu Maps, p. 299)."
+        },
+        {
+          "type": "key",
+          "key_id": "DOWN",
+          "menu_row": [
+            "CLRG",
+            "CLALL",
+            "CLKY",
+            "CLMN",
+            "CLLCD",
+            ""
+          ],
+          "explain": "Press ▼ for CLEAR Row 2: CLRG zeroes all numbered registers R00–Rnn without changing SIZE (p. 64)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "SIGMA_PLUS",
+          "menu_label": "CLRG",
+          "menu_row": [
+            "CLRG",
+            "CLALL",
+            "CLKY",
+            "CLMN",
+            "CLLCD",
+            ""
+          ],
+          "menu_index": 0,
+          "lcd_preview": "y: 0.0000\nx: 0.0000",
+          "explain": "Zeroes every numbered register in REGS (named variables and programs remain untouched; p. 64)."
+        }
+      ],
+      "result_state": {
+        "REGS Matrix": "Resized to requested count (R00 through R[n-1]; 8 bytes per real register)",
+        "Available Memory": "Displayed directly in bytes via ■ CATALOG → MEM"
+      },
+      "hidden_registers_used": [
+        "REGS"
+      ],
+      "notes": "Unlike the HP-15C's manual DIM (i) partition, the HP-42S dynamically allocates RAM across programs, named variables, matrices, and the hidden REGS matrix; you can even inspect REGS directly in ■ CATALOG → MAT (Ch. 3, pp. 62–65)."
     }
   ]
 }

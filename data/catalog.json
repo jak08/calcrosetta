@@ -22,11 +22,14 @@
       "coverage_file": "data/coverage/hp42s.coverage.json",
       "procedure_files": [
         "data/procedures/hp42s.basics.json",
+        "data/procedures/hp42s.trig.json",
         "data/procedures/hp42s.summation.json",
         "data/procedures/hp42s.complex.json",
         "data/procedures/hp42s.matrices.json",
         "data/procedures/hp42s.solver.json",
-        "data/procedures/hp42s.programming.json"
+        "data/procedures/hp42s.base_n.json",
+        "data/procedures/hp42s.programming.json",
+        "data/procedures/hp42s.custom_print.json"
       ]
     },
     {

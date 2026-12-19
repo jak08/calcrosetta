@@ -355,6 +355,70 @@
       },
       "hidden_registers_used": [],
       "notes": "Unlike the HP-15C's 10 flags and numbered TEST 0–9 codes, the HP-42S has 100 flags (00–99), test-and-clear ops (FS?C/FC?C), and full named comparison menus under X?0 and X?Y (pp. 150–151, 273)."
+    },
+    {
+      "task_id": "programming.indirect_addressing",
+      "prerequisites": [
+        "Pointer value (register number 00–99, label number, or 6-char Alpha variable/label name) stored in a register, named variable, or stack register"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Store pointer target (e.g. 5 into R00, or Alpha name via ASTO)",
+          "lcd_preview": "y: 0.0000\nx: 5.0000",
+          "explain": "Store the target register number (e.g., 5 for R05) or Alpha name (via ■ ALPHA + STO) into your pointer register R00 (Owner's Manual, Ch. 4, p. 74; Ch. 10, pp. 142–143)."
+        },
+        {
+          "type": "key",
+          "key_id": "STO",
+          "lcd_preview": "STO __",
+          "explain": "Press STO (or RCL, GTO, XEQ, SF, CF, FS?, ISG, DSE, CLV, VIEW, INPUT) to start any command that accepts an indirect parameter (Ch. 10, p. 142)."
+        },
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "explain": "Press orange shift key (■)."
+        },
+        {
+          "type": "key",
+          "key_id": "DOT",
+          "shift": "shift",
+          "function": "SHOW",
+          "menu_row": [
+            "ST X",
+            "ST Y",
+            "ST Z",
+            "ST T",
+            "ST L",
+            "IND"
+          ],
+          "lcd_preview": "STO IND __",
+          "explain": "Press ■ . (or select IND at the prompt) to switch into Indirect Addressing mode — the prompt changes to STO IND __ (Ch. 4, p. 74; Ch. 10, p. 142)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_0",
+          "explain": "Enter tens digit 0 of the pointer register (or pick a named variable from the variable menu, or press . for ST X/Y/Z/T/L)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_0",
+          "lcd_preview": "05▸STO IND 00",
+          "explain": "Completes STO IND 00: looks up the integer (or Alpha name) stored inside R00 and stores X into that target register/variable (here R05; pp. 142–143)."
+        },
+        {
+          "type": "note",
+          "label": "Indirect Loops & Computed Branching (ISG / GTO IND)",
+          "lcd_preview": "06▸GTO IND \"PTR\"\n07▸XEQ IND ST X",
+          "explain": "Pair ISG/DSE (counter cccc.fffii) with STO/RCL IND to step through register arrays R00–Rnn, or use GTO IND / XEQ IND with numeric or Alpha string pointers for jump tables (Ch. 10, pp. 142–144, 152–154)."
+        }
+      ],
+      "result_state": {
+        "STO IND 00": "Stores X into R[int(R00)] (or into the named variable whose Alpha string is stored in R00)",
+        "GTO/XEQ IND": "Branches to the numeric label or Alpha label held inside the pointer register"
+      },
+      "hidden_registers_used": [],
+      "notes": "Unlike the HP-15C's single dedicated Index register I, ANY numbered register, named variable, or stack register (ST X/Y/Z/T/L) can act as an indirect pointer on the HP-42S — and it supports both numeric indices and 6-character Alpha string names (Ch. 10, pp. 142–143)."
     }
   ]
 }

@@ -52,102 +52,227 @@
     "cas.symbolic_diff_int",
     "cas.simplify_expand_factor",
     "cas.equation_writer",
-    "graphing.plot_2d"
+    "graphing.plot_2d",
+    "programming.custom_menus",
+    "programming.print_graphics"
   ],
   "chapters": [
     {
       "chapter": "Ch. 1–3: Getting Started, RPN/ALG Modes, Stack, Memory & Variables (A–Z)",
       "tier": 1,
       "planned_tasks": [
-        { "title": "Stack Manipulation (x≷y, R↓, ↱ R↑, LASTx, ↰ UNDO)", "task_id": "basics.stack_manipulation" },
-        { "title": "Display Formats (↰ DISP: FIX, SCI, ENG, ALL, ↰ SHOW)", "task_id": "basics.display_formats" },
-        { "title": "Angle Modes & Logic Mode (MODE: DEG, RAD, GRAD, RPN/ALG)", "task_id": "basics.angle_modes" },
-        { "title": "Storage & Recall Arithmetic (Variables A–Z, STO/RCL +, −, ×, ÷)", "task_id": "basics.storage_recall_arithmetic" },
-        { "title": "30 KB Memory Catalog, Indirect Count & Checksums (↰ MEM)", "task_id": "basics.memory_allocation" }
+        {
+          "title": "Stack Manipulation (x≷y, R↓, ↱ R↑, LASTx, ↰ UNDO)",
+          "task_id": "basics.stack_manipulation"
+        },
+        {
+          "title": "Display Formats (↰ DISP: FIX, SCI, ENG, ALL, ↰ SHOW)",
+          "task_id": "basics.display_formats"
+        },
+        {
+          "title": "Angle Modes & Logic Mode (MODE: DEG, RAD, GRAD, RPN/ALG)",
+          "task_id": "basics.angle_modes"
+        },
+        {
+          "title": "Storage & Recall Arithmetic (Variables A–Z, STO/RCL +, −, ×, ÷)",
+          "task_id": "basics.storage_recall_arithmetic"
+        },
+        {
+          "title": "30 KB Memory Catalog, Indirect Count & Checksums (↰ MEM)",
+          "task_id": "basics.memory_allocation"
+        }
       ]
     },
     {
       "chapter": "Ch. 4–5: Real-Number Functions, Unit Conversions, Constants & Fractions",
       "tier": 1,
       "planned_tasks": [
-        { "title": "Logs, Powers, Roots, ABS/RND & INTG Menu (SGN, INT÷, Rmdr, INTG, FP, IP)", "task_id": "trig.logs_powers_parts" },
-        { "title": "Hyperbolic & Inverse Hyperbolic Functions (↰ HYP)", "task_id": "trig.hyperbolics" },
-        { "title": "Percentages & Percent Change (↱ %, ↰ %CHG preserving Y)", "task_id": "finance.percent_change" },
-        { "title": "10 Keyboard Unit Conversions & 41 CODATA Physics Constants (↰ CONST)", "task_id": "graphing.units_convert" },
-        { "title": "HMS Time/Angle Conversions & DEG ↔ RAD (keys 8 & 9)", "task_id": "trig.hms_conversion" },
-        { "title": "Combinatorics (nCr, nPr, x!/Gamma) & Random Numbers (RAND/SEED)", "task_id": "trig.combinatorics_random" },
-        { "title": "Mixed & Improper Fractions (a.b.c, ↱ FDISP, ↰ /c & Flags 7–9)", "task_id": "trig.fractions_pfactor_gcd" }
+        {
+          "title": "Logs, Powers, Roots, ABS/RND & INTG Menu (SGN, INT÷, Rmdr, INTG, FP, IP)",
+          "task_id": "trig.logs_powers_parts"
+        },
+        {
+          "title": "Hyperbolic & Inverse Hyperbolic Functions (↰ HYP)",
+          "task_id": "trig.hyperbolics"
+        },
+        {
+          "title": "Percentages & Percent Change (↱ %, ↰ %CHG preserving Y)",
+          "task_id": "finance.percent_change"
+        },
+        {
+          "title": "10 Keyboard Unit Conversions & 41 CODATA Physics Constants (↰ CONST)",
+          "task_id": "graphing.units_convert"
+        },
+        {
+          "title": "HMS Time/Angle Conversions & DEG ↔ RAD (keys 8 & 9)",
+          "task_id": "trig.hms_conversion"
+        },
+        {
+          "title": "Combinatorics (nCr, nPr, x!/Gamma) & Random Numbers (RAND/SEED)",
+          "task_id": "trig.combinatorics_random"
+        },
+        {
+          "title": "Mixed & Improper Fractions (a.b.c, ↱ FDISP, ↰ /c & Flags 7–9)",
+          "task_id": "trig.fractions_pfactor_gcd"
+        }
       ]
     },
     {
       "chapter": "Ch. 6–8: Equation List, Built-In 2×2/3×3 Lin. Solve, SOLVE & ∫",
       "tier": 2,
       "planned_tasks": [
-        { "title": "Enter & Evaluate Equations in Equation List (EQN: ENTER / XEQ)", "task_id": "solver.expr_eval" },
-        { "title": "Find Root of an Equation or Program (↱ SOLVE)", "task_id": "solver.find_root" },
-        { "title": "Built-In 2×2 & 3×3 Linear System Solvers (EQN: 2*2 / 3*3 lin. solve)", "task_id": "matrices.solve_linear_system" },
-        { "title": "Definite Numerical Integration (↰ ∫)", "task_id": "solver.numerical_integration" }
+        {
+          "title": "Enter & Evaluate Equations in Equation List (EQN: ENTER / XEQ)",
+          "task_id": "solver.expr_eval"
+        },
+        {
+          "title": "Find Root of an Equation or Program (↱ SOLVE)",
+          "task_id": "solver.find_root"
+        },
+        {
+          "title": "Built-In 2×2 & 3×3 Linear System Solvers (EQN: 2*2 / 3*3 lin. solve)",
+          "task_id": "matrices.solve_linear_system"
+        },
+        {
+          "title": "Definite Numerical Integration (↰ ∫)",
+          "task_id": "solver.numerical_integration"
+        }
       ]
     },
     {
       "chapter": "Ch. 9: Operations with Complex Numbers (i & θ Forms)",
       "tier": 2,
       "planned_tasks": [
-        { "title": "Enter & Inspect Complex Numbers (i / θ keys)", "task_id": "complex.enter_and_inspect" },
-        { "title": "Complex Arithmetic & Functions", "task_id": "complex.arithmetic" },
-        { "title": "Complex Polar ↔ Rectangular Display (↰ DISP 9 / .0)", "task_id": "complex.polar_rect" }
+        {
+          "title": "Enter & Inspect Complex Numbers (i / θ keys)",
+          "task_id": "complex.enter_and_inspect"
+        },
+        {
+          "title": "Complex Arithmetic & Functions",
+          "task_id": "complex.arithmetic"
+        },
+        {
+          "title": "Complex Polar ↔ Rectangular Display (↰ DISP 9 / .0)",
+          "task_id": "complex.polar_rect"
+        }
       ]
     },
     {
       "chapter": "Ch. 10: Vector Arithmetic (2D & 3D Vectors)",
       "tier": 2,
       "planned_tasks": [
-        { "title": "Polar ↔ Rectangular Conversion via Complex Mode", "task_id": "vectors.polar_to_rect" },
-        { "title": "Sum Multiple Vectors (Resultant)", "task_id": "vectors.sum_resultant" },
-        { "title": "Native Vector Dot Product ([a,b,c] × [d,e,f])", "task_id": "engineering.dot_product" }
+        {
+          "title": "Polar ↔ Rectangular Conversion via Complex Mode",
+          "task_id": "vectors.polar_to_rect"
+        },
+        {
+          "title": "Sum Multiple Vectors (Resultant)",
+          "task_id": "vectors.sum_resultant"
+        },
+        {
+          "title": "Native Vector Dot Product ([a,b,c] × [d,e,f])",
+          "task_id": "engineering.dot_product"
+        }
       ]
     },
     {
       "chapter": "Ch. 11: 36-Bit Base Conversions, Bitwise Logic & Binary Windows",
       "tier": 2,
       "planned_tasks": [
-        { "title": "Base Conversions & Suffixes (↱ BASE: DEC, HEX, OCT, BIN, d/h/o/b)", "task_id": "base_n.mode_convert" },
-        { "title": "Bitwise Logic (↰ LOGIC: AND, XOR, OR, NOT, NAND, NOR)", "task_id": "base_n.bitwise_logic" },
-        { "title": "14-Digit Window Scrolling for 36-Bit Binary Numbers (↱ ◄ / ↱ ►)", "task_id": "base_n.window_scroll" }
+        {
+          "title": "Base Conversions & Suffixes (↱ BASE: DEC, HEX, OCT, BIN, d/h/o/b)",
+          "task_id": "base_n.mode_convert"
+        },
+        {
+          "title": "Bitwise Logic (↰ LOGIC: AND, XOR, OR, NOT, NAND, NOR)",
+          "task_id": "base_n.bitwise_logic"
+        },
+        {
+          "title": "14-Digit Window Scrolling for 36-Bit Binary Numbers (↱ ◄ / ↱ ►)",
+          "task_id": "base_n.window_scroll"
+        }
       ]
     },
     {
       "chapter": "Ch. 12: Statistical Operations & Summation (Σ+ / SUMS / L.R.)",
       "tier": 1,
       "planned_tasks": [
-        { "title": "Clear Summation Registers (↱ CLEAR 5 Σ)", "task_id": "summation.clear" },
-        { "title": "Accumulate Data Pairs (Σ+)", "task_id": "summation.add_pair" },
-        { "title": "Undo / Correct Pair (↰ Σ−)", "task_id": "summation.undo_pair" },
-        { "title": "Mean (x̄, ȳ)", "task_id": "stats.mean" },
-        { "title": "Standard Deviation (sx, σx, sy, σy)", "task_id": "stats.sdev" },
-        { "title": "Linear Regression (L.R.: m, b, r)", "task_id": "stats.linear_regression" },
-        { "title": "Forecasting (x̂, ŷ)", "task_id": "stats.forecast_y" },
-        { "title": "Weighted Mean (x̄w) via ↰ x̄,ȳ Menu", "task_id": "engineering.weighted_mean" },
-        { "title": "Root Mean Square (RMS) from ↱ SUMS Menu", "task_id": "engineering.rms" }
+        {
+          "title": "Clear Summation Registers (↱ CLEAR 5 Σ)",
+          "task_id": "summation.clear"
+        },
+        {
+          "title": "Accumulate Data Pairs (Σ+)",
+          "task_id": "summation.add_pair"
+        },
+        {
+          "title": "Undo / Correct Pair (↰ Σ−)",
+          "task_id": "summation.undo_pair"
+        },
+        {
+          "title": "Mean (x̄, ȳ)",
+          "task_id": "stats.mean"
+        },
+        {
+          "title": "Standard Deviation (sx, σx, sy, σy)",
+          "task_id": "stats.sdev"
+        },
+        {
+          "title": "Linear Regression (L.R.: m, b, r)",
+          "task_id": "stats.linear_regression"
+        },
+        {
+          "title": "Forecasting (x̂, ŷ)",
+          "task_id": "stats.forecast_y"
+        },
+        {
+          "title": "Weighted Mean (x̄w) via ↰ x̄,ȳ Menu",
+          "task_id": "engineering.weighted_mean"
+        },
+        {
+          "title": "Root Mean Square (RMS) from ↱ SUMS Menu",
+          "task_id": "engineering.rms"
+        }
       ]
     },
     {
       "chapter": "Ch. 13–15: Keystroke Programming, Branching, Flags, Loops & Indirect I/J",
       "tier": 2,
       "planned_tasks": [
-        { "title": "Program Mode, Labels, INPUT/VIEW & Checksums (↱ PRGM, ↱ LBL A–Z)", "task_id": "programming.mode_and_labels" },
-        { "title": "Run, Call Subroutines & Solve/Integrate Programs (XEQ, R/S, ↰ FN=)", "task_id": "programming.run_and_call" },
-        { "title": "Single-Step, Line Editing & GTO (▼/▲, ←, GTO)", "task_id": "programming.single_step" },
-        { "title": "Conditionals (x?y/x?0), Flags (0–11) & Loops (ISG/DSE)", "task_id": "programming.conditionals_and_flags" },
-        { "title": "Indirect Addressing via I/J & (I)/(J) (A–Z, Stats & 801 Registers)", "task_id": "programming.indirect_addressing" }
+        {
+          "title": "Program Mode, Labels, INPUT/VIEW & Checksums (↱ PRGM, ↱ LBL A–Z)",
+          "task_id": "programming.mode_and_labels"
+        },
+        {
+          "title": "Run, Call Subroutines & Solve/Integrate Programs (XEQ, R/S, ↰ FN=)",
+          "task_id": "programming.run_and_call"
+        },
+        {
+          "title": "Single-Step, Line Editing & GTO (▼/▲, ←, GTO)",
+          "task_id": "programming.single_step"
+        },
+        {
+          "title": "Conditionals (x?y/x?0), Flags (0–11) & Loops (ISG/DSE)",
+          "task_id": "programming.conditionals_and_flags"
+        },
+        {
+          "title": "Indirect Addressing via I/J & (I)/(J) (A–Z, Stats & 801 Registers)",
+          "task_id": "programming.indirect_addressing"
+        }
       ]
     },
     {
       "chapter": "Ch. 16–17: Statistics & Financial Application Programs",
       "tier": 3,
       "planned_tasks": [
-        { "title": "Time Value of Money (TVM) Equation List Solver (Ch. 17)", "task_id": "finance.tvm_payment" },
-        { "title": "Normal & Inverse-Normal Distribution Program (Ch. 16)", "task_id": "stats.distributions" }
+        {
+          "title": "Time Value of Money (TVM) Equation List Solver (Ch. 17)",
+          "task_id": "finance.tvm_payment"
+        },
+        {
+          "title": "Normal & Inverse-Normal Distribution Program (Ch. 16)",
+          "task_id": "stats.distributions"
+        }
       ]
     }
   ]

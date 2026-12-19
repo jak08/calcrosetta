@@ -1364,6 +1364,41 @@
       ]
     },
     {
+      "id": "programming.custom_menus",
+      "category": "programming",
+      "title": "Custom & Programmable Soft Menus (CUSTOM / VARMENU / MENU)",
+      "summary": "Assign frequent functions, variables, or programs to user custom menus, and build interactive programmable soft menus with variable prompts and key handlers.",
+      "formula": "ASSIGN → CUSTOM; MVAR → VARMENU / KEYG / KEYX → MENU",
+      "tags": [
+        "custom",
+        "assign",
+        "varmenu",
+        "mvar",
+        "menu",
+        "keyg",
+        "keyx",
+        "prompt",
+        "soft menu"
+      ]
+    },
+    {
+      "id": "programming.print_graphics",
+      "category": "programming",
+      "title": "IR Printing & Dot-Matrix Pixel Graphics (PRINT / PIXEL / AGRAPH)",
+      "summary": "Control infrared printer output (manual, normal, and trace modes; stack, program, variable, and screen dumps) and draw bitmap graphics directly on the dot-matrix LCD.",
+      "formula": "PRON / PRX / PRLCD / PRP; CLLCD → PIXEL / AGRAPH",
+      "tags": [
+        "print",
+        "infrared",
+        "trace",
+        "prlcd",
+        "pixel",
+        "agraph",
+        "graphics",
+        "cllcd"
+      ]
+    },
+    {
       "id": "engineering.dot_product",
       "category": "vectors",
       "title": "N-Dimensional Dot Product",

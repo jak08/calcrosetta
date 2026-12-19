@@ -51,91 +51,219 @@
     "cas.symbolic_diff_int",
     "cas.simplify_expand_factor",
     "cas.equation_writer",
-    "graphing.plot_2d"
+    "graphing.plot_2d",
+    "programming.custom_menus",
+    "programming.print_graphics"
   ],
   "chapters": [
     {
       "chapter": "Basic Calculations: History, FORMAT, SETTINGS & Variables (A–F, x, y, z)",
       "tier": 1,
       "planned_tasks": [
-        { "title": "Calculation History, Replay & Ans", "task_id": "basics.stack_manipulation" },
-        { "title": "Display Formats (FORMAT Exact/Decimal, Fix/Sci/Norm, SETTINGS)", "task_id": "basics.display_formats" },
-        { "title": "Angle Units (SETTINGS: Degree / Radian / Gradian)", "task_id": "basics.angle_modes" },
-        { "title": "Persistent Variables (VARIABLE: A–F, x, y, z)", "task_id": "basics.storage_recall_arithmetic" }
+        {
+          "title": "Calculation History, Replay & Ans",
+          "task_id": "basics.stack_manipulation"
+        },
+        {
+          "title": "Display Formats (FORMAT Exact/Decimal, Fix/Sci/Norm, SETTINGS)",
+          "task_id": "basics.display_formats"
+        },
+        {
+          "title": "Angle Units (SETTINGS: Degree / Radian / Gradian)",
+          "task_id": "basics.angle_modes"
+        },
+        {
+          "title": "Persistent Variables (VARIABLE: A–F, x, y, z)",
+          "task_id": "basics.storage_recall_arithmetic"
+        }
       ]
     },
     {
       "chapter": "Function Calculations: Fractions, Trig, Logs, Calculus, Constants, Units & f(x)",
       "tier": 1,
       "planned_tasks": [
-        { "title": "Fractions, Mixed Numbers, Prime Factorization & Σ Summation", "task_id": "trig.fractions_pfactor_gcd" },
-        { "title": "Logs, Powers, Roots, Numeric Calc (Abs/Rnd) & Engineering Symbols", "task_id": "trig.logs_powers_parts" },
-        { "title": "Sexagesimal (DMS) Calculations & Angle Unit Overrides (SHIFT + / FORMAT)", "task_id": "trig.hms_conversion" },
-        { "title": "Polar ↔ Rectangular Conversions (CATALOG → Angle/Coord)", "task_id": "vectors.polar_to_rect" },
-        { "title": "Hyperbolic & Inverse Hyperbolic Functions (CATALOG → Hyperbolic/Trig)", "task_id": "trig.hyperbolics" },
-        { "title": "Numerical Integration (∫) & Derivative (d/dx) via Function Analysis", "task_id": "solver.numerical_integration" },
-        { "title": "Percentages (SHIFT CAT → 7:% / Probability)", "task_id": "finance.percent_change" },
-        { "title": "Combinatorics (!, P, C) & Random Numbers (Ran#, RanInt#)", "task_id": "trig.combinatorics_random" },
-        { "title": "Unit Conversions (40 NIST) & Scientific Constants (47 CODATA 2022)", "task_id": "graphing.units_convert" },
-        { "title": "Defining Equations f(x) & g(x) & Composite Evaluation (FUNCTION Key)", "task_id": "solver.expr_eval" }
+        {
+          "title": "Fractions, Mixed Numbers, Prime Factorization & Σ Summation",
+          "task_id": "trig.fractions_pfactor_gcd"
+        },
+        {
+          "title": "Logs, Powers, Roots, Numeric Calc (Abs/Rnd) & Engineering Symbols",
+          "task_id": "trig.logs_powers_parts"
+        },
+        {
+          "title": "Sexagesimal (DMS) Calculations & Angle Unit Overrides (SHIFT + / FORMAT)",
+          "task_id": "trig.hms_conversion"
+        },
+        {
+          "title": "Polar ↔ Rectangular Conversions (CATALOG → Angle/Coord)",
+          "task_id": "vectors.polar_to_rect"
+        },
+        {
+          "title": "Hyperbolic & Inverse Hyperbolic Functions (CATALOG → Hyperbolic/Trig)",
+          "task_id": "trig.hyperbolics"
+        },
+        {
+          "title": "Numerical Integration (∫) & Derivative (d/dx) via Function Analysis",
+          "task_id": "solver.numerical_integration"
+        },
+        {
+          "title": "Percentages (SHIFT CAT → 7:% / Probability)",
+          "task_id": "finance.percent_change"
+        },
+        {
+          "title": "Combinatorics (!, P, C) & Random Numbers (Ran#, RanInt#)",
+          "task_id": "trig.combinatorics_random"
+        },
+        {
+          "title": "Unit Conversions (40 NIST) & Scientific Constants (47 CODATA 2022)",
+          "task_id": "graphing.units_convert"
+        },
+        {
+          "title": "Defining Equations f(x) & g(x) & Composite Evaluation (FUNCTION Key)",
+          "task_id": "solver.expr_eval"
+        }
       ]
     },
     {
       "chapter": "Statistics App: 1-Var / 2-Var Editor, Regressions & Forecasting",
       "tier": 1,
       "planned_tasks": [
-        { "title": "Clear Statistics Editor Data", "task_id": "summation.clear" },
-        { "title": "Enter Data Pairs in Statistics Editor", "task_id": "summation.add_pair" },
-        { "title": "Edit / Delete Rows in Statistics Editor", "task_id": "summation.undo_pair" },
-        { "title": "1-Var / 2-Var Mean (x̄, ȳ)", "task_id": "stats.mean" },
-        { "title": "Standard Deviation (sx / σx)", "task_id": "stats.sdev" },
-        { "title": "Linear & Curve Regression (y = a + bx)", "task_id": "stats.linear_regression" },
-        { "title": "Forecasting (x̂ / ŷ via CATALOG → Regression)", "task_id": "stats.forecast_y" },
-        { "title": "RMS via 1-Var Σx² & n", "task_id": "engineering.rms" },
-        { "title": "Weighted Mean via Frequency Column (TOOLS → Frequency ON)", "task_id": "engineering.weighted_mean" }
+        {
+          "title": "Clear Statistics Editor Data",
+          "task_id": "summation.clear"
+        },
+        {
+          "title": "Enter Data Pairs in Statistics Editor",
+          "task_id": "summation.add_pair"
+        },
+        {
+          "title": "Edit / Delete Rows in Statistics Editor",
+          "task_id": "summation.undo_pair"
+        },
+        {
+          "title": "1-Var / 2-Var Mean (x̄, ȳ)",
+          "task_id": "stats.mean"
+        },
+        {
+          "title": "Standard Deviation (sx / σx)",
+          "task_id": "stats.sdev"
+        },
+        {
+          "title": "Linear & Curve Regression (y = a + bx)",
+          "task_id": "stats.linear_regression"
+        },
+        {
+          "title": "Forecasting (x̂ / ŷ via CATALOG → Regression)",
+          "task_id": "stats.forecast_y"
+        },
+        {
+          "title": "RMS via 1-Var Σx² & n",
+          "task_id": "engineering.rms"
+        },
+        {
+          "title": "Weighted Mean via Frequency Column (TOOLS → Frequency ON)",
+          "task_id": "engineering.weighted_mean"
+        }
       ]
     },
     {
       "chapter": "Equation & Inequality Apps: Simultaneous, Polynomial, Solver & Inequalities",
       "tier": 2,
       "planned_tasks": [
-        { "title": "Equation App: Solver, Simultaneous (2–4 unknowns) & Polynomial (2nd–4th)", "task_id": "solver.find_root" },
-        { "title": "Inequality App (2nd to 4th Degree Polynomial Inequalities)", "task_id": "solver.inequalities" }
+        {
+          "title": "Equation App: Solver, Simultaneous (2–4 unknowns) & Polynomial (2nd–4th)",
+          "task_id": "solver.find_root"
+        },
+        {
+          "title": "Inequality App (2nd to 4th Degree Polynomial Inequalities)",
+          "task_id": "solver.inequalities"
+        }
       ]
     },
     {
       "chapter": "Complex, Matrix & Vector Apps (MatA–MatD, VctA–VctD)",
       "tier": 2,
       "planned_tasks": [
-        { "title": "Complex App: Enter & Inspect (a+bi, ReP/ImP/Conjg)", "task_id": "complex.enter_and_inspect" },
-        { "title": "Complex App: Arithmetic", "task_id": "complex.arithmetic" },
-        { "title": "Complex App: Polar ↔ Rectangular (FORMAT / CATALOG)", "task_id": "complex.polar_rect" },
-        { "title": "Vector App: Addition & Resultant", "task_id": "vectors.sum_resultant" },
-        { "title": "Vector App: Dot & Cross Product (CATALOG → Vector Calc)", "task_id": "engineering.dot_product" },
-        { "title": "Matrix App: Define Dimensions (MatA–MatD, up to 4×4)", "task_id": "matrices.dimension" },
-        { "title": "Matrix App: Enter Elements", "task_id": "matrices.enter_elements" },
-        { "title": "Matrix App: Determinant (Det)", "task_id": "matrices.determinant" },
-        { "title": "Matrix App: Inverse (MatA⁻¹)", "task_id": "matrices.inverse" },
-        { "title": "Matrix App / Equation App: Solve Ax = b", "task_id": "matrices.solve_linear_system" }
+        {
+          "title": "Complex App: Enter & Inspect (a+bi, ReP/ImP/Conjg)",
+          "task_id": "complex.enter_and_inspect"
+        },
+        {
+          "title": "Complex App: Arithmetic",
+          "task_id": "complex.arithmetic"
+        },
+        {
+          "title": "Complex App: Polar ↔ Rectangular (FORMAT / CATALOG)",
+          "task_id": "complex.polar_rect"
+        },
+        {
+          "title": "Vector App: Addition & Resultant",
+          "task_id": "vectors.sum_resultant"
+        },
+        {
+          "title": "Vector App: Dot & Cross Product (CATALOG → Vector Calc)",
+          "task_id": "engineering.dot_product"
+        },
+        {
+          "title": "Matrix App: Define Dimensions (MatA–MatD, up to 4×4)",
+          "task_id": "matrices.dimension"
+        },
+        {
+          "title": "Matrix App: Enter Elements",
+          "task_id": "matrices.enter_elements"
+        },
+        {
+          "title": "Matrix App: Determinant (Det)",
+          "task_id": "matrices.determinant"
+        },
+        {
+          "title": "Matrix App: Inverse (MatA⁻¹)",
+          "task_id": "matrices.inverse"
+        },
+        {
+          "title": "Matrix App / Equation App: Solve Ax = b",
+          "task_id": "matrices.solve_linear_system"
+        }
       ]
     },
     {
       "chapter": "Base-N App: DEC/HEX/BIN/OCT & Bitwise Logic",
       "tier": 2,
       "planned_tasks": [
-        { "title": "Base-N Mode Switching, Hex Entry & Prefixes (DEC/HEX/BIN/OCT)", "task_id": "base_n.mode_convert" },
-        { "title": "Base-N Bitwise Logic (Neg, Not, and, or, xor, xnor)", "task_id": "base_n.bitwise_logic" }
+        {
+          "title": "Base-N Mode Switching, Hex Entry & Prefixes (DEC/HEX/BIN/OCT)",
+          "task_id": "base_n.mode_convert"
+        },
+        {
+          "title": "Base-N Bitwise Logic (Neg, Not, and, or, xor, xnor)",
+          "task_id": "base_n.bitwise_logic"
+        }
       ]
     },
     {
       "chapter": "Advanced Apps: Distribution, Spreadsheet, Table, Ratio, Math Box & QR",
       "tier": 3,
       "planned_tasks": [
-        { "title": "Distribution App (Normal PD/CD, InvNormal, Binomial, Poisson)", "task_id": "stats.distributions" },
-        { "title": "Spreadsheet App (45×5 Formulas, Fill, Absolute Refs & Ranges)", "task_id": "stats.spreadsheet" },
-        { "title": "Table App (f(x), g(x) Value Tables up to 30/45 Rows)", "task_id": "solver.function_table" },
-        { "title": "Ratio App (A:B = X:D & A:B = C:X Proportions)", "task_id": "trig.ratio_proportion" },
-        { "title": "Math Box (Dice Roll / Coin Toss Simulations) & QR Code Graphing", "task_id": "stats.math_box_qr" }
+        {
+          "title": "Distribution App (Normal PD/CD, InvNormal, Binomial, Poisson)",
+          "task_id": "stats.distributions"
+        },
+        {
+          "title": "Spreadsheet App (45×5 Formulas, Fill, Absolute Refs & Ranges)",
+          "task_id": "stats.spreadsheet"
+        },
+        {
+          "title": "Table App (f(x), g(x) Value Tables up to 30/45 Rows)",
+          "task_id": "solver.function_table"
+        },
+        {
+          "title": "Ratio App (A:B = X:D & A:B = C:X Proportions)",
+          "task_id": "trig.ratio_proportion"
+        },
+        {
+          "title": "Math Box (Dice Roll / Coin Toss Simulations) & QR Code Graphing",
+          "task_id": "stats.math_box_qr"
+        }
       ]
     }
   ]

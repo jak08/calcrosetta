@@ -1,0 +1,298 @@
+{
+  "calculator_id": "hp42s",
+  "pack_name": "Custom Soft Menus, Programmable Menus, IR Printing & Pixel Graphics",
+  "manual_reference": "HP-42S Owner's Manual (7th Ed.), Ch. 4 (pp. 68–70), Ch. 7 (pp. 101–105), Ch. 9–10 (pp. 125–138, 145–147) & Menu Maps (pp. 301, 305–306)",
+  "procedures": [
+    {
+      "task_id": "programming.custom_menus",
+      "prerequisites": [
+        "CUSTOM provides 18 user-assignable slots (3 rows × 6 keys); programmable menus use MVAR/VARMENU or KEYG/KEYX + MENU inside a program"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "explain": "Press orange shift key (■)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_1",
+          "shift": "shift",
+          "function": "ASSIGN",
+          "menu_row": [
+            "FCN",
+            "PGM",
+            "REAL",
+            "CPX",
+            "MAT",
+            ""
+          ],
+          "lcd_preview": "ASSIGN",
+          "explain": "Opens the ASSIGN catalog menu to bind any built-in function, global program, or variable to your CUSTOM menu (Owner's Manual, Ch. 4, pp. 68–69)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "SIGMA_PLUS",
+          "menu_label": "FCN",
+          "menu_row": [
+            "FCN",
+            "PGM",
+            "REAL",
+            "CPX",
+            "MAT",
+            ""
+          ],
+          "menu_index": 0,
+          "lcd_preview": "ASSIGN \"SINH\" TO __",
+          "explain": "Select FCN (or PGM/REAL/CPX/MAT), pick the desired item, and press one of the 6 top soft keys (use ▼/▲ to reach rows 2 and 3, slots 07–18; p. 69)."
+        },
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "explain": "Press orange shift key (■)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_2",
+          "shift": "shift",
+          "function": "CUSTOM",
+          "menu_row": [
+            "SINH",
+            "COSH",
+            "TANH",
+            "%CH",
+            "HMS+",
+            "AREA"
+          ],
+          "lcd_preview": "x: 1.5000",
+          "explain": "Opens your personalized ■ CUSTOM menu (3 rows of 6 keys; clear all slots via ■ CLEAR ▼ CLKY; toggle local-label mode with ■ MODES ▼ KEY/LCLBL; pp. 69–70, 301)."
+        },
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "explain": "Press orange shift key (■) inside PRGM mode to build dynamic programmable menus."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_3",
+          "shift": "shift",
+          "function": "PGM.FCN",
+          "menu_row": [
+            "LBL",
+            "RTN",
+            "INPUT",
+            "VIEW",
+            "AVIEW",
+            "XEQ"
+          ],
+          "explain": "Opens PGM.FCN Row 1 (AVIEW displays the Alpha register; INPUT/VIEW prompt or display variables; Ch. 9, pp. 125–130)."
+        },
+        {
+          "type": "key",
+          "key_id": "UP",
+          "menu_row": [
+            "MVAR",
+            "VARM",
+            "GETK",
+            "MENU",
+            "KEYG",
+            "KEYX"
+          ],
+          "explain": "Press ▲ from Row 1 to jump directly to PGM.FCN Row 4: MVAR, VARM (VARMENU), GETK, MENU, KEYG, and KEYX (Ch. 9, pp. 125–128; Ch. 10, pp. 145–147; Menu Maps, p. 305)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "INV",
+          "menu_label": "VARM",
+          "menu_row": [
+            "MVAR",
+            "VARM",
+            "GETK",
+            "MENU",
+            "KEYG",
+            "KEYX"
+          ],
+          "menu_index": 1,
+          "lcd_preview": "05▸VARMENU \"OHM\"\n06▸STOP",
+          "explain": "Use MVAR declarations after a global LBL plus VARMENU \"LBL\" + STOP to create an interactive variable menu, OR define custom action keys with Alpha labels + KEYG/KEYX (1–6) + MENU + STOP (pp. 125–128, 145–147)."
+        }
+      ],
+      "result_state": {
+        "■ CUSTOM": "Displays up to 18 user-assigned functions, variables, or programs across 3 rows",
+        "VARMENU / MENU": "Presents interactive soft-key prompts driven by MVAR or KEYG/KEYX handlers (clear via ■ CLEAR ▼ CLMN)"
+      },
+      "hidden_registers_used": [],
+      "notes": "In a VARMENU program, pressing a variable key stores X into that variable (if a number was keyed) or computes/recalls it, and EXITALL exits the programmable menu cleanly (Ch. 9, pp. 125–129; Ch. 10, pp. 145–147)."
+    },
+    {
+      "task_id": "programming.print_graphics",
+      "prerequisites": [
+        "HP 82240A/B infrared thermal printer aligned ~0.5 m from the top IR LED for printing; dot-matrix LCD is 131 columns × 16 rows for PIXEL/AGRAPH"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "explain": "Press orange shift key (■)."
+        },
+        {
+          "type": "key",
+          "key_id": "SUB",
+          "shift": "shift",
+          "function": "PRINT",
+          "menu_row": [
+            "PRΣ",
+            "PRP",
+            "PRV",
+            "PRSTK",
+            "PRA",
+            "PRX"
+          ],
+          "lcd_preview": "x: 3.1416",
+          "explain": "Opens PRINT Row 1: PRΣ (stats), PRP (program), PRV (variable/matrix), PRSTK (stack), PRA (Alpha), PRX (X-register; Owner's Manual, Ch. 7, pp. 101–104; Menu Maps, p. 306)."
+        },
+        {
+          "type": "key",
+          "key_id": "UP",
+          "menu_row": [
+            "PRON",
+            "POFF",
+            "MAN",
+            "NORM",
+            "TRACE",
+            ""
+          ],
+          "explain": "Press ▲ to open PRINT Row 3: PRON/POFF (enable/disable IR printer via Flags 21 & 55), plus MAN (manual only), NORM (keystrokes), and TRACE (keystrokes + stack results, Flags 15 & 16; pp. 101–102)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "SIGMA_PLUS",
+          "menu_label": "PRON",
+          "menu_row": [
+            "PRON",
+            "POFF",
+            "MAN",
+            "NORM",
+            "TRACE",
+            ""
+          ],
+          "menu_index": 0,
+          "lcd_preview": "PRINTER  x: 3.1416",
+          "explain": "Select PRON to enable infrared printing (lights the PRINTER annunciator and sets Flags 21 & 55; p. 101)."
+        },
+        {
+          "type": "key",
+          "key_id": "DOWN",
+          "menu_row": [
+            "PRΣ",
+            "PRP",
+            "PRV",
+            "PRSTK",
+            "PRA",
+            "PRX"
+          ],
+          "explain": "Press ▼ back to Row 1 (and ▼ again for Row 2: [PRUSR, LIST, ADV, PRLCD, DELAY, ])."
+        },
+        {
+          "type": "key",
+          "key_id": "DOWN",
+          "menu_row": [
+            "PRUSR",
+            "LIST",
+            "ADV",
+            "PRLCD",
+            "DELAY",
+            ""
+          ],
+          "explain": "PRINT Row 2 includes LIST (print N program lines), ADV (paper feed), PRLCD (dump entire 131×16 graphics LCD to printer), and DELAY (seconds between lines; pp. 101–105)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "LOG",
+          "menu_label": "PRLCD",
+          "menu_row": [
+            "PRUSR",
+            "LIST",
+            "ADV",
+            "PRLCD",
+            "DELAY",
+            ""
+          ],
+          "menu_index": 3,
+          "lcd_preview": "PRINTER  x: 3.1416",
+          "explain": "Select PRLCD to transmit a pixel-for-pixel copy of the current LCD bitmap to the IR printer (p. 101)."
+        },
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "explain": "Press orange shift key (■) to access dot-matrix graphics commands (PIXEL & AGRAPH)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_3",
+          "shift": "shift",
+          "function": "PGM.FCN",
+          "menu_row": [
+            "LBL",
+            "RTN",
+            "INPUT",
+            "VIEW",
+            "AVIEW",
+            "XEQ"
+          ],
+          "explain": "Opens PGM.FCN Row 1 (Menu Maps, p. 305)."
+        },
+        {
+          "type": "key",
+          "key_id": "DOWN",
+          "menu_row": [
+            "X?0",
+            "X?Y",
+            "PROM",
+            "PSE",
+            "ISG",
+            "DSE"
+          ],
+          "explain": "Press ▼ to advance to Row 2."
+        },
+        {
+          "type": "key",
+          "key_id": "DOWN",
+          "menu_row": [
+            "AIP",
+            "XTOA",
+            "AGRA",
+            "PIXEL",
+            "BEEP",
+            "TONE"
+          ],
+          "explain": "Press ▼ again to open Row 3: AIP (append integer to Alpha), XTOA (append byte code to Alpha), AGRA (AGRAPH bitmap blit), and PIXEL (plot single dot; Ch. 9, pp. 133–138)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "LOG",
+          "menu_label": "PIXEL",
+          "menu_row": [
+            "AIP",
+            "XTOA",
+            "AGRA",
+            "PIXEL",
+            "BEEP",
+            "TONE"
+          ],
+          "menu_index": 3,
+          "lcd_preview": "08▸CLLCD\n09▸PIXEL  (row Y, col X)",
+          "explain": "First blank the LCD with ■ CLEAR ▼ CLLCD, then push row (1–16) in Y and column (1–131) in X and run PIXEL (or build 8-dot column bytes in Alpha via XTOA and blit with AGRAPH; pp. 135–138)."
+        }
+      ],
+      "result_state": {
+        "IR Printer": "PRX/PRV/PRP/PRLCD transmit via IR LED (Flags 12=double-wide, 13=lowercase, 15/16=MAN/NORM/TRACE, 21/55=printer enable)",
+        "LCD Graphics": "131×16 dot bitmap drawn via CLLCD + PIXEL (row 1..16, col 1..131) or AGRAPH (8-pixel vertical columns from Alpha)"
+      },
+      "hidden_registers_used": [
+        "Alpha"
+      ],
+      "notes": "Key system flags (App. C, pp. 273–278): Flag 12 (double-wide print), Flag 13 (lowercase print), Flags 15–16 (print mode), Flag 21/55 (printer on), Flag 24 (ignore range errors), Flag 25 (ignore next error), Flag 26 (audio enable), Flag 28/29 (radix/thousands), Flag 34/35 (AGRAPH graphics mode: normal/inverted/XOR)."
+    }
+  ]
+}

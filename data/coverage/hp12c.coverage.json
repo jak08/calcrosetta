@@ -54,88 +54,207 @@
     "cas.simplify_expand_factor",
     "cas.equation_writer",
     "graphing.plot_2d",
-    "graphing.units_convert"
+    "graphing.units_convert",
+    "programming.custom_menus",
+    "programming.print_graphics"
   ],
   "chapters": [
     {
       "chapter": "Sec. 1, 5 & App. A: Getting Started, Stack, Display Formats & Storage (R0–R.9)",
       "tier": 1,
       "planned_tasks": [
-        { "title": "RPN 4-Level Stack Manipulation (x≷y, R↓, CLx, g LSTx)", "task_id": "basics.stack_manipulation" },
-        { "title": "Display Formats (f 0–9, f ., f PREFIX, f RND, g D.MY/M.DY)", "task_id": "basics.display_formats" },
-        { "title": "Storage & Recall Arithmetic (STO/RCL 0–9, .0–.9, STO +/−/×/÷ on R0–R4)", "task_id": "basics.storage_recall_arithmetic" },
-        { "title": "Memory Status & Automatic 7-Line Register Allocation (g MEM)", "task_id": "basics.memory_allocation" }
+        {
+          "title": "RPN 4-Level Stack Manipulation (x≷y, R↓, CLx, g LSTx)",
+          "task_id": "basics.stack_manipulation"
+        },
+        {
+          "title": "Display Formats (f 0–9, f ., f PREFIX, f RND, g D.MY/M.DY)",
+          "task_id": "basics.display_formats"
+        },
+        {
+          "title": "Storage & Recall Arithmetic (STO/RCL 0–9, .0–.9, STO +/−/×/÷ on R0–R4)",
+          "task_id": "basics.storage_recall_arithmetic"
+        },
+        {
+          "title": "Memory Status & Automatic 7-Line Register Allocation (g MEM)",
+          "task_id": "basics.memory_allocation"
+        }
       ]
     },
     {
       "chapter": "Sec. 2: Percentage & Calendar Functions (%, Δ%, %T, ΔDYS, DATE)",
       "tier": 1,
       "planned_tasks": [
-        { "title": "Percentage, % Change & % of Total (%, Δ%, %T)", "task_id": "finance.percent_change" },
-        { "title": "Calendar Arithmetic (g ΔDYS actual & 30/360, g DATE)", "task_id": "finance.date_math" }
+        {
+          "title": "Percentage, % Change & % of Total (%, Δ%, %T)",
+          "task_id": "finance.percent_change"
+        },
+        {
+          "title": "Calendar Arithmetic (g ΔDYS actual & 30/360, g DATE)",
+          "task_id": "finance.date_math"
+        }
       ]
     },
     {
       "chapter": "Sec. 3: Basic Financial Functions (TVM, Simple Interest, Odd Period & Amortization)",
       "tier": 1,
       "planned_tasks": [
-        { "title": "Clear Financial Registers (f FIN / f REG)", "task_id": "finance.tvm_clear" },
-        { "title": "Loan Payment / Mortgage PMT (n, i, PV, PMT, FV, 12×/12÷)", "task_id": "finance.tvm_payment" },
-        { "title": "Present Value / Future Value & Compounding", "task_id": "finance.tvm_pv_fv" },
-        { "title": "Solve for Term (n) & Interest Rate (i / Yield)", "task_id": "finance.tvm_n_and_i" },
-        { "title": "Annuity Mode: Beginning vs. End of Period (g BEG / g END)", "task_id": "finance.tvm_beg_end" },
-        { "title": "Loan Amortization Schedule (f AMORT)", "task_id": "finance.amortization" },
-        { "title": "Simple Interest (f INT on 360-Day & 365-Day Basis)", "task_id": "finance.simple_interest" },
-        { "title": "Odd-Period Compounding & Fractional Term (STO EEX 'C' Mode)", "task_id": "finance.odd_period_tvm" }
+        {
+          "title": "Clear Financial Registers (f FIN / f REG)",
+          "task_id": "finance.tvm_clear"
+        },
+        {
+          "title": "Loan Payment / Mortgage PMT (n, i, PV, PMT, FV, 12×/12÷)",
+          "task_id": "finance.tvm_payment"
+        },
+        {
+          "title": "Present Value / Future Value & Compounding",
+          "task_id": "finance.tvm_pv_fv"
+        },
+        {
+          "title": "Solve for Term (n) & Interest Rate (i / Yield)",
+          "task_id": "finance.tvm_n_and_i"
+        },
+        {
+          "title": "Annuity Mode: Beginning vs. End of Period (g BEG / g END)",
+          "task_id": "finance.tvm_beg_end"
+        },
+        {
+          "title": "Loan Amortization Schedule (f AMORT)",
+          "task_id": "finance.amortization"
+        },
+        {
+          "title": "Simple Interest (f INT on 360-Day & 365-Day Basis)",
+          "task_id": "finance.simple_interest"
+        },
+        {
+          "title": "Odd-Period Compounding & Fractional Term (STO EEX 'C' Mode)",
+          "task_id": "finance.odd_period_tvm"
+        }
       ]
     },
     {
       "chapter": "Sec. 4: Additional Financial Functions (DCF NPV/IRR, CFj Editing, Bonds & Depreciation)",
       "tier": 2,
       "planned_tasks": [
-        { "title": "Uneven Cash Flows — NPV & IRR (g CF0, g CFj, g Nj, f NPV, f IRR)", "task_id": "finance.cashflow_npv_irr" },
-        { "title": "Review & Edit Uneven Cash Flow Entries (RCL n / RCL g CFj / STO j)", "task_id": "finance.cashflow_review_edit" },
-        { "title": "Bond Price & Yield to Maturity (f PRICE, f YTM)", "task_id": "finance.bond_price_yield" },
-        { "title": "Depreciation — SL, SOYD & DB (f SL, f SOYD, f DB)", "task_id": "finance.depreciation" }
+        {
+          "title": "Uneven Cash Flows — NPV & IRR (g CF0, g CFj, g Nj, f NPV, f IRR)",
+          "task_id": "finance.cashflow_npv_irr"
+        },
+        {
+          "title": "Review & Edit Uneven Cash Flow Entries (RCL n / RCL g CFj / STO j)",
+          "task_id": "finance.cashflow_review_edit"
+        },
+        {
+          "title": "Bond Price & Yield to Maturity (f PRICE, f YTM)",
+          "task_id": "finance.bond_price_yield"
+        },
+        {
+          "title": "Depreciation — SL, SOYD & DB (f SL, f SOYD, f DB)",
+          "task_id": "finance.depreciation"
+        }
       ]
     },
     {
       "chapter": "Sec. 6–7: Statistics, Summation (R1–R6), Weighted Mean & Math Functions",
       "tier": 1,
       "planned_tasks": [
-        { "title": "Clear Statistics Registers (f Σ)", "task_id": "summation.clear" },
-        { "title": "Accumulate Data Pairs (Σ+)", "task_id": "summation.add_pair" },
-        { "title": "Remove / Correct Pair (g Σ−)", "task_id": "summation.undo_pair" },
-        { "title": "Arithmetic Mean (g x̄)", "task_id": "stats.mean" },
-        { "title": "Sample Standard Deviation (g s)", "task_id": "stats.sdev" },
-        { "title": "Linear Estimation & Correlation (g ŷ,r / g x̂,r)", "task_id": "stats.linear_regression" },
-        { "title": "Forecasting ŷ & x̂", "task_id": "stats.forecast_y" },
-        { "title": "Built-In Weighted Mean (g x̄w)", "task_id": "engineering.weighted_mean" },
-        { "title": "Off-Label Dot Product (RCL 6) & RMS (RCL 3 / RCL 1 √x)", "task_id": "engineering.dot_product" },
-        { "title": "Root Mean Square (RMS) from R3 & R1", "task_id": "engineering.rms" },
-        { "title": "Exponentials, Logs, Powers & Number Parts (g eˣ, g LN, yˣ, g √x, g INTG, g FRAC, f RND, g n!)", "task_id": "trig.logs_powers_parts" }
+        {
+          "title": "Clear Statistics Registers (f Σ)",
+          "task_id": "summation.clear"
+        },
+        {
+          "title": "Accumulate Data Pairs (Σ+)",
+          "task_id": "summation.add_pair"
+        },
+        {
+          "title": "Remove / Correct Pair (g Σ−)",
+          "task_id": "summation.undo_pair"
+        },
+        {
+          "title": "Arithmetic Mean (g x̄)",
+          "task_id": "stats.mean"
+        },
+        {
+          "title": "Sample Standard Deviation (g s)",
+          "task_id": "stats.sdev"
+        },
+        {
+          "title": "Linear Estimation & Correlation (g ŷ,r / g x̂,r)",
+          "task_id": "stats.linear_regression"
+        },
+        {
+          "title": "Forecasting ŷ & x̂",
+          "task_id": "stats.forecast_y"
+        },
+        {
+          "title": "Built-In Weighted Mean (g x̄w)",
+          "task_id": "engineering.weighted_mean"
+        },
+        {
+          "title": "Off-Label Dot Product (RCL 6) & RMS (RCL 3 / RCL 1 √x)",
+          "task_id": "engineering.dot_product"
+        },
+        {
+          "title": "Root Mean Square (RMS) from R3 & R1",
+          "task_id": "engineering.rms"
+        },
+        {
+          "title": "Exponentials, Logs, Powers & Number Parts (g eˣ, g LN, yˣ, g √x, g INTG, g FRAC, f RND, g n!)",
+          "task_id": "trig.logs_powers_parts"
+        }
       ]
     },
     {
       "chapter": "Sec. 8–11: Keystroke Programming (f P/R, Lines 01–99, g GTO, SST/BST)",
       "tier": 2,
       "planned_tasks": [
-        { "title": "Program Mode & Line Numbering (f P/R, f PRGM, g GTO 00)", "task_id": "programming.mode_and_labels" },
-        { "title": "Running Programs & Multiple Programs (R/S, g GTO nn, g PSE)", "task_id": "programming.run_and_call" },
-        { "title": "Single-Step, Back-Step & Overwrite Editing (SST, g BST, g MEM)", "task_id": "programming.single_step" },
-        { "title": "Conditional Tests & Counted Loops (g x≤y, g x=0)", "task_id": "programming.conditionals_and_flags" }
+        {
+          "title": "Program Mode & Line Numbering (f P/R, f PRGM, g GTO 00)",
+          "task_id": "programming.mode_and_labels"
+        },
+        {
+          "title": "Running Programs & Multiple Programs (R/S, g GTO nn, g PSE)",
+          "task_id": "programming.run_and_call"
+        },
+        {
+          "title": "Single-Step, Back-Step & Overwrite Editing (SST, g BST, g MEM)",
+          "task_id": "programming.single_step"
+        },
+        {
+          "title": "Conditional Tests & Counted Loops (g x≤y, g x=0)",
+          "task_id": "programming.conditionals_and_flags"
+        }
       ]
     },
     {
       "chapter": "Part III (Sec. 12–16): Real Estate, Investment, Leasing, Savings & Bonds Solutions",
       "tier": 3,
       "planned_tasks": [
-        { "title": "Real Estate: True APR Calculations with Fees & Discount Points", "task_id": "finance.apr_with_fees" },
-        { "title": "Real Estate: Balloon Loans, Discounted Mortgages & Deferred Annuities", "task_id": "finance.balloon_and_deferred" },
-        { "title": "Investment Analysis: Modified IRR (MIRR) & Partial-Year Depreciation", "task_id": "finance.mirr_after_tax" },
-        { "title": "Leasing: Advance Payments, Yield & Residual Value", "task_id": "finance.leasing_advance" },
-        { "title": "Savings: Nominal ↔ Effective Rate Conversion & Continuous Compounding", "task_id": "finance.rate_conversion" },
-        { "title": "Bonds: 30/360 Day-Basis Corporate & Municipal Bonds", "task_id": "finance.bonds_30_360" }
+        {
+          "title": "Real Estate: True APR Calculations with Fees & Discount Points",
+          "task_id": "finance.apr_with_fees"
+        },
+        {
+          "title": "Real Estate: Balloon Loans, Discounted Mortgages & Deferred Annuities",
+          "task_id": "finance.balloon_and_deferred"
+        },
+        {
+          "title": "Investment Analysis: Modified IRR (MIRR) & Partial-Year Depreciation",
+          "task_id": "finance.mirr_after_tax"
+        },
+        {
+          "title": "Leasing: Advance Payments, Yield & Residual Value",
+          "task_id": "finance.leasing_advance"
+        },
+        {
+          "title": "Savings: Nominal ↔ Effective Rate Conversion & Continuous Compounding",
+          "task_id": "finance.rate_conversion"
+        },
+        {
+          "title": "Bonds: 30/360 Day-Basis Corporate & Municipal Bonds",
+          "task_id": "finance.bonds_30_360"
+        }
       ]
     }
   ]

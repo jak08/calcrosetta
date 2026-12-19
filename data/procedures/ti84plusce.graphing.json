@@ -1,0 +1,200 @@
+{
+  "calculator_id": "ti84plusce",
+  "topic": "2D Function, Parametric, Polar & Conic Graphing",
+  "manual_reference": "TI-84 Plus CE Getting Started & Reference Guide (OS 5.7), Graphing & Conics App (pp. 31–43)",
+  "procedures": [
+    {
+      "task_id": "graphing.plot_2d",
+      "prerequisites": [
+        "Verify MODE is set to FUNCTION (and RADIAN for trig/calculus curves)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "Y_EQ",
+          "explain": "Open the color Y= function editor.",
+          "lcd_preview": "Plot1 Plot2 Plot3\n\\Y1=_\n\\Y2=\n\\Y3="
+        },
+        {
+          "type": "input",
+          "label": "f(X)",
+          "explain": "Type the function using X,T,θ,n for X (e.g., -X³+6X²-4X+2).",
+          "lcd_preview": "\\Y1=-X³+6X²-4X+2_"
+        }
+      ],
+      "branches": [
+        {
+          "id": "plot_window_zoom",
+          "label": "Set Window / Zoom & Graph",
+          "summary": "Configure Xmin/Xmax/Ymin/Ymax in WINDOW or apply ZOOM 6:ZStandard / 0:ZoomFit, then draw with GRAPH.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "ZOOM",
+              "explain": "Press ZOOM → 6:ZStandard ([−10,10]×[−10,10]) or press WINDOW to enter custom Xmin/Xmax/Ymin/Ymax.",
+              "lcd_preview": "ZOOM MEMORY\n1:ZBox\n2:Zoom In\n6:ZStandard\n0:ZoomFit"
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_6",
+              "explain": "Draw the curve in the standard viewing window (press TRACE to step along the curve or type any X directly to jump).",
+              "lcd_preview": "Y1=-X³+6X²-4X+2\n  [2D Color Plot]\nX=0   Y=2"
+            }
+          ],
+          "result_state": {
+            "Graph": "Color 2D plot of Y1 drawn; TRACE reads (X, Y) coordinates"
+          }
+        },
+        {
+          "id": "calc_zero_extrema_area",
+          "label": "Graph CALC (Zero / Max / Min / Intersect / ∫)",
+          "summary": "Use 2nd TRACE [CALC] to find exact roots, local extrema, curve intersections, dy/dx, or shaded ∫f(x)dx.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "GRAPH",
+              "explain": "Make sure the feature of interest (root, peak, intersection) is visible inside the WINDOW."
+            },
+            {
+              "type": "key",
+              "key_id": "SECOND",
+              "explain": "Press 2nd then TRACE [CALC]."
+            },
+            {
+              "type": "key",
+              "key_id": "TRACE",
+              "shift": "2nd",
+              "function": "CALC",
+              "explain": "Choose 2:zero, 3:minimum, 4:maximum, 5:intersect, 6:dy/dx, or 7:∫f(x)dx.",
+              "lcd_preview": "CALCULATE\n1:value     5:intersect\n2:zero      6:dy/dx\n3:minimum   7:∫f(x)dx\n4:maximum"
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_4",
+              "explain": "For 2:zero / 3:minimum / 4:maximum, enter or arrow to Left Bound ENTER, Right Bound ENTER, and Guess ENTER.",
+              "lcd_preview": "Maximum\nX=3.6329932  Y=18.709297"
+            }
+          ],
+          "result_state": {
+            "X, Y": "Found feature coordinates (automatically saved into variables X and Y for Home use)"
+          },
+          "hidden_registers_used": [
+            "Y1–Y0",
+            "A–Z"
+          ]
+        }
+      ],
+      "result_state": {
+        "Y1–Y0": "Up to 10 color-coded functions plotted and analyzed simultaneously"
+      },
+      "hidden_registers_used": [
+        "Y1–Y0",
+        "A–Z"
+      ]
+    },
+    {
+      "task_id": "graphing.polar_parametric_conic",
+      "prerequisites": [
+        "Use MODE for Parametric/Polar/Sequence plotting, or APPS → Conics for guided conic sections"
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "polar_mode",
+          "label": "Polar Curves r(θ) (MODE POLAR)",
+          "summary": "Switch MODE to POLAR (and RADIAN), enter r1 = f(θ) in Y=, and press GRAPH.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "MODE",
+              "explain": "Open MODE and scroll to row 5: FUNCTION PARAMETRIC POLAR SEQ.",
+              "lcd_preview": "RADIAN  DEGREE\nFUNCTION PARAMETRIC [POLAR] SEQ"
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Select POLAR (ensure RADIAN is also active), then press Y=."
+            },
+            {
+              "type": "key",
+              "key_id": "Y_EQ",
+              "explain": "Enter r₁ using X,T,θ,n (which now inserts θ automatically), e.g., r₁=2+cos(θ).",
+              "lcd_preview": "\\r1=2+cos(θ)_"
+            },
+            {
+              "type": "key",
+              "key_id": "GRAPH",
+              "explain": "Press GRAPH (use ZOOM 5:ZSquare so circles and cardioids aren't stretched).",
+              "lcd_preview": "r1=2+cos(θ)\n[Color Polar Cardioid]\nθ=0..2π"
+            }
+          ],
+          "result_state": {
+            "Graph": "Polar curve r(θ) plotted; check WINDOW θmin=0, θmax=2π, θstep=0.13"
+          }
+        },
+        {
+          "id": "parametric_mode",
+          "label": "Parametric Trajectories (MODE PARAMETRIC)",
+          "summary": "Switch MODE to PARAMETRIC, enter paired X₁T(T) and Y₁T(T) equations, and plot.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "MODE",
+              "explain": "Open MODE, highlight PARAMETRIC on row 5, and press ENTER.",
+              "lcd_preview": "FUNCTION [PARAMETRIC] POLAR SEQ"
+            },
+            {
+              "type": "key",
+              "key_id": "Y_EQ",
+              "explain": "Enter X₁T and Y₁T using X,T,θ,n (now inserts T), e.g., X₁T=20cos(45)T and Y₁T=20sin(45)T-4.905T².",
+              "lcd_preview": "\\X1T=14.14T\n\\Y1T=14.14T-4.905T²"
+            },
+            {
+              "type": "key",
+              "key_id": "WINDOW",
+              "explain": "Adjust Tmin, Tmax, Tstep and X/Y bounds in WINDOW, then press GRAPH.",
+              "lcd_preview": "WINDOW\nTmin=0  Tmax=3  Tstep=.05\nXmin=0  Xmax=45"
+            }
+          ],
+          "result_state": {
+            "Graph": "Parametric path (X(T), Y(T)) drawn with TRACE stepping by Tstep"
+          }
+        },
+        {
+          "id": "conics_app",
+          "label": "Conics App (Circle / Ellipse / Hyperbola / Parabola)",
+          "summary": "Launch APPS → Conics for guided standard-form entry, graphing, and center/foci/vertex readouts.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "APPS",
+              "explain": "Open APPS and launch Conics.",
+              "lcd_preview": "CONICS\n1:Circle\n2:Ellipse\n3:Hyperbola\n4:Parabola"
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_2",
+              "explain": "Select conic family (e.g., 2:Ellipse), choose horizontal/vertical equation form, and fill A, B, H, K.",
+              "lcd_preview": "(X-H)²/A² + (Y-K)²/B² = 1\nA=5  B=3\nH=1  K=-2"
+            },
+            {
+              "type": "key",
+              "key_id": "GRAPH",
+              "explain": "Press GRAPH to plot the conic, or ALPHA ENTER [SOLVE] to inspect center, vertices, foci, and eccentricity."
+            }
+          ],
+          "result_state": {
+            "Conics": "Plotted conic section plus analytical center, vertices, and foci"
+          }
+        }
+      ],
+      "result_state": {
+        "Mode": "Remember to return MODE back to FUNCTION when finished"
+      },
+      "hidden_registers_used": [
+        "Y1–Y0",
+        "θ"
+      ]
+    }
+  ]
+}

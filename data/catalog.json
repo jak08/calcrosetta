@@ -179,7 +179,14 @@
         "data/procedures/ti84plusce.trig.json",
         "data/procedures/ti84plusce.summation.json",
         "data/procedures/ti84plusce.stats.json",
-        "data/procedures/ti84plusce.complex.json"
+        "data/procedures/ti84plusce.complex.json",
+        "data/procedures/ti84plusce.apps.json",
+        "data/procedures/ti84plusce.vectors.json",
+        "data/procedures/ti84plusce.matrices.json",
+        "data/procedures/ti84plusce.graphing.json",
+        "data/procedures/ti84plusce.solver.json",
+        "data/procedures/ti84plusce.finance.json",
+        "data/procedures/ti84plusce.programming.json"
       ]
     }
   ]

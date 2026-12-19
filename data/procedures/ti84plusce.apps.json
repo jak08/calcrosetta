@@ -1,0 +1,265 @@
+{
+  "calculator_id": "ti84plusce",
+  "topic": "List Formulas & CellSheet Spreadsheet",
+  "manual_reference": "TI-84 Plus CE Reference Guide (OS 5.7), LIST Operations & CellSheet App Guide (pp. 74–88)",
+  "procedures": [
+    {
+      "task_id": "stats.list_formulas",
+      "prerequisites": [
+        "Populate base values in L1 via STAT → 1:Edit before attaching formulas or running LIST operations"
+      ],
+      "prerequisite_task_ids": [
+        "summation.clear",
+        "summation.add_pair"
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "list_header_formula",
+          "label": "Dynamic List Formula (L2 = \"4.5*L1+20\")",
+          "summary": "Attach a linked formula to column header L2 in STAT Edit so L2 updates automatically whenever L1 changes.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "STAT",
+              "explain": "Open STAT and press 1:Edit to open the List Editor."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_1",
+              "explain": "Enter 1:Edit, move ► to L2, then ▲ onto the L2 column header.",
+              "lcd_preview": "L1     |[L2]   |L3\n12     |\n18     |\nL2="
+            },
+            {
+              "type": "key",
+              "key_id": "ALPHA",
+              "explain": "Press ALPHA + [\"] to wrap the formula in quotes for dynamic auto-recalculation (omit quotes for a one-time static fill)."
+            },
+            {
+              "type": "key",
+              "key_id": "ADD",
+              "shift": "alpha",
+              "function": "\"",
+              "explain": "Insert opening quote \".",
+              "lcd_preview": "L2=\"_"
+            },
+            {
+              "type": "input",
+              "label": "4.5*L1+20\"",
+              "explain": "Type 4.5*2nd 1 [L1]+20 and close with ALPHA + [\"].",
+              "lcd_preview": "L2=\"4.5*L1+20\"_"
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Fill L2 dynamically (a lock icon appears on the L2 header showing it is formula-driven).",
+              "lcd_preview": "L1     |L2🔒   |L3\n12     |74     |\n18     |101    |\n25     |132.5  |"
+            }
+          ],
+          "result_state": {
+            "L2": "Auto-recalculating list formula linked to L1"
+          },
+          "hidden_registers_used": [
+            "L1–L6"
+          ]
+        },
+        {
+          "id": "list_sum_mean",
+          "label": "Sum & Mean of a List (2nd LIST MATH)",
+          "summary": "Compute sum(L2), mean(L2), min(, max(, or cumSum( directly from the Home screen.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "SECOND",
+              "explain": "On Home, press 2nd then STAT [LIST]."
+            },
+            {
+              "type": "key",
+              "key_id": "STAT",
+              "shift": "2nd",
+              "function": "LIST",
+              "explain": "Open LIST and press ► twice to open the MATH tab.",
+              "lcd_preview": "NAMES OPS [MATH]\n1:min(   4:median(\n2:max(   5:sum(\n3:mean(  6:prod("
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_5",
+              "explain": "Select 5:sum( (or 3:mean().",
+              "lcd_preview": "sum(_"
+            },
+            {
+              "type": "key",
+              "key_id": "SECOND",
+              "explain": "Press 2nd then 2 [L2] to select list L2."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_2",
+              "shift": "2nd",
+              "function": "L2",
+              "explain": "Insert L2.",
+              "lcd_preview": "sum(L2_"
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Evaluate sum(L2) (e.g., 550).",
+              "lcd_preview": "sum(L2)\n                   550"
+            }
+          ],
+          "result_state": {
+            "Ans": "Sum or mean of list elements"
+          },
+          "hidden_registers_used": [
+            "L1–L6",
+            "Ans"
+          ]
+        },
+        {
+          "id": "list_sort_seq",
+          "label": "Sort List (SortA) & Generate seq(",
+          "summary": "Sort lists in ascending/descending order or build an arithmetic/algebraic sequence with 2nd LIST → OPS → 5:seq(.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "SECOND",
+              "explain": "Press 2nd then STAT [LIST]."
+            },
+            {
+              "type": "key",
+              "key_id": "STAT",
+              "shift": "2nd",
+              "function": "LIST",
+              "explain": "Press ► once to open the OPS tab.",
+              "lcd_preview": "NAMES [OPS] MATH\n1:SortA(\n2:SortD(\n3:dim(\n5:seq("
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_5",
+              "explain": "Select 5:seq( (or 1:SortA(L1) to sort ascending; SortA(L1,L2) keeps paired L2 aligned with L1!).",
+              "lcd_preview": "seq\nExpr:X²\nVariable:X\nstart:1\nend:5\nstep:1\nPaste"
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Paste seq(X²,X,1,5,1), optionally append STO► L1, and press ENTER.",
+              "lcd_preview": "seq(X²,X,1,5,1)→L1\n         {1 4 9 16 25}"
+            }
+          ],
+          "result_state": {
+            "L1": "Generated or sorted sequence list"
+          },
+          "hidden_registers_used": [
+            "L1–L6",
+            "Ans"
+          ]
+        }
+      ],
+      "result_state": {
+        "L1–L6": "Transformed, sorted, or summarized data lists"
+      },
+      "hidden_registers_used": [
+        "L1–L6",
+        "Ans"
+      ]
+    },
+    {
+      "task_id": "stats.spreadsheet",
+      "prerequisites": [
+        "Pre-loaded CellSheet (CelSheet) App installed under APPS"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "APPS",
+          "explain": "Open APPS and scroll to CelSheet.",
+          "lcd_preview": "APPLICATIONS\n1:Finance...\n2:CabriJr\n3:CelSheet"
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_3",
+          "explain": "Launch CelSheet (press any key past the splash screen to open the active spreadsheet grid).",
+          "lcd_preview": "   A      B      C\n1| 12   |\n2| 18   |\n3| 25   |\nA1=12"
+        }
+      ],
+      "branches": [
+        {
+          "id": "enter_formula",
+          "label": "Enter Cell Formula (=4.5*A1+20)",
+          "summary": "Type formulas starting with = (via 2nd MATH [TEST] → 1:=) referencing relative cells like A1.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "RIGHT",
+              "explain": "Highlight target cell B1.",
+              "lcd_preview": "   A      B      C\n1| 12   |[    ]|\nB1="
+            },
+            {
+              "type": "key",
+              "key_id": "SECOND",
+              "explain": "Press 2nd then MATH [TEST] → 1:= to begin a cell formula."
+            },
+            {
+              "type": "key",
+              "key_id": "MATH",
+              "shift": "2nd",
+              "function": "TEST",
+              "explain": "Press 1 for = (equals sign).",
+              "lcd_preview": "B1==_"
+            },
+            {
+              "type": "input",
+              "label": "4.5*A1+20",
+              "explain": "Type the formula using ALPHA letters for cell columns (e.g., =4.5*A1+20).",
+              "lcd_preview": "B1==4.5*A1+20_"
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Commit the formula; B1 displays 74.",
+              "lcd_preview": "   A      B      C\n1| 12   | 74   |\nB1==4.5*A1+20"
+            }
+          ],
+          "result_state": {
+            "B1": "Live formula evaluating relative reference A1"
+          }
+        },
+        {
+          "id": "fill_range_stats",
+          "label": "Fill Range & Range Stats (MENU → Edit / Stats)",
+          "summary": "Copy formulas down a column with Fill Range and run range totals/stats via the top-row MENU key.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "GRAPH",
+              "explain": "Press GRAPH [MENU] (top-right soft action bar in CelSheet) to open File / Edit / Options / Stats.",
+              "lcd_preview": "1:File   3:Options\n2:Edit   4:Stats\n5:Charts 6:Help"
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_2",
+              "explain": "Choose 2:Edit → 5:Fill Range to fill formula =4.5*A1+20 across B1:B5 (or choose 4:Stats → 1:1-Var Stats on B1:B5 for Sum and Mean).",
+              "lcd_preview": "Fill Range\nFormula: =4.5*A1+20\nRange: B1:B5\n[OK]"
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Execute Fill Range; cells B1:B5 auto-increment relative references A1..A5 (use 4:Stats for Σx=550 and x̄=110).",
+              "lcd_preview": "   A      B\n1| 12   | 74\n2| 18   | 101\n5| 15   | 87.5"
+            }
+          ],
+          "result_state": {
+            "B1:B5": "Formula filled down range; Stats reports Sum and Mean"
+          }
+        }
+      ],
+      "result_state": {
+        "CelSheet": "2D spreadsheet grid up to 999 rows × 26 columns (A–Z)"
+      },
+      "hidden_registers_used": [
+        "L1–L6"
+      ],
+      "notes": "Inside CelSheet, use 2nd MODE [QUIT] via MENU → 1:File → 6:Quit CellSheet to return cleanly to Home."
+    }
+  ]
+}

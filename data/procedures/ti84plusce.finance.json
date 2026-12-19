@@ -1,0 +1,779 @@
+{
+  "calculator_id": "ti84plusce",
+  "topic": "Finance App (TVM Solver, Amortization, Cash Flows, Rates & Dates)",
+  "manual_reference": "TI-84 Plus CE Reference Guide (OS 5.7), Finance App (pp. 122–138)",
+  "procedures": [
+    {
+      "task_id": "finance.tvm_clear",
+      "prerequisites": [
+        "Open APPS → 1:Finance → 1:TVM Solver...; TI-84 Plus CE does not have a one-key CLR TVM button, so verify/zero every field explicitly"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "APPS",
+          "explain": "Open APPS (1:Finance is always the first entry).",
+          "lcd_preview": "APPLICATIONS\n1:Finance...\n2:CabriJr\n3:CelSheet"
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_1",
+          "explain": "Open 1:Finance (CALC / VARS tabs).",
+          "lcd_preview": "[CALC] VARS\n1:TVM Solver...\n2:tvm_Pmt\n3:tvm_I%\n4:tvm_PV"
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_1",
+          "explain": "Open 1:TVM Solver...",
+          "lcd_preview": "N=0\nI%=0\nPV=0\nPMT=0\nFV=0\nP/Y=12  C/Y=12\nPMT: [END] BEGIN"
+        },
+        {
+          "type": "input",
+          "label": "zero unused fields & set P/Y, C/Y",
+          "explain": "Set unused fields among N, I%, PV, PMT, FV to 0, set P/Y (payments/year, e.g. 12; C/Y auto-matches P/Y), and verify PMT: END or BEGIN."
+        }
+      ],
+      "result_state": {
+        "TVM Solver": "All fields reset cleanly; note I% is always entered as the NOMINAL ANNUAL rate (e.g., 6.0, not 0.5) because P/Y and C/Y handle periodic conversion"
+      },
+      "hidden_registers_used": [
+        "A–Z"
+      ]
+    },
+    {
+      "task_id": "finance.tvm_payment",
+      "prerequisites": [
+        "APPS → 1:Finance → 1:TVM Solver... open with P/Y and C/Y configured (e.g., 12 for monthly)"
+      ],
+      "prerequisite_task_ids": [
+        "finance.tvm_clear"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "N, I%, PV, FV=0",
+          "explain": "Enter N (e.g., 360), annual I% (e.g., 6), PV (+350000 loan received), FV = 0, P/Y = 12, C/Y = 12, PMT: END.",
+          "lcd_preview": "N=360\nI%=6\nPV=350000\nPMT=0\nFV=0\nP/Y=12  C/Y=12\nPMT: [END] BEGIN"
+        },
+        {
+          "type": "key",
+          "key_id": "UP",
+          "explain": "Move cursor onto the PMT= line."
+        },
+        {
+          "type": "key",
+          "key_id": "ALPHA",
+          "explain": "Press ALPHA then ENTER [SOLVE] to solve the highlighted TVM field."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "shift": "alpha",
+          "function": "SOLVE",
+          "explain": "Solve for PMT (negative sign indicates cash outflow; a black square ■ marks the solved row).",
+          "lcd_preview": "N=360\nI%=6\nPV=350000\n■PMT=-2098.42684\nFV=0"
+        }
+      ],
+      "result_state": {
+        "PMT": "Periodic payment (negative outflow when PV > 0); accessible on Home via APPS → 1:Finance → VARS → 4:PMT"
+      },
+      "hidden_registers_used": [],
+      "notes": "Unlike the HP-12C, enter the full annual rate (6) in I% and set P/Y=12, C/Y=12—do NOT divide I% by 12!"
+    },
+    {
+      "task_id": "finance.tvm_pv_fv",
+      "prerequisites": [
+        "APPS → 1:Finance → 1:TVM Solver... open with cash-flow sign convention (outflows negative, inflows positive)"
+      ],
+      "prerequisite_task_ids": [
+        "finance.tvm_clear"
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "solve_fv",
+          "label": "Solve Future Value (FV)",
+          "summary": "Enter N, I%, PV, and PMT (negative for deposits), highlight FV=, and press ALPHA ENTER [SOLVE].",
+          "steps": [
+            {
+              "type": "input",
+              "label": "N, I%, PV, PMT",
+              "explain": "Enter N (240), annual I% (7.2), PV (-5000), PMT (-300), P/Y=12, C/Y=12, PMT: END (or BEGIN).",
+              "lcd_preview": "N=240\nI%=7.2\nPV=-5000\nPMT=-300\nFV=0\nP/Y=12  C/Y=12"
+            },
+            {
+              "type": "key",
+              "key_id": "DOWN",
+              "explain": "Place cursor on FV=."
+            },
+            {
+              "type": "key",
+              "key_id": "ALPHA",
+              "explain": "Press ALPHA then ENTER [SOLVE]."
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "shift": "alpha",
+              "function": "SOLVE",
+              "explain": "Compute Future Value FV (positive inflow at end of term).",
+              "lcd_preview": "N=240\nI%=7.2\nPV=-5000\nPMT=-300\n■FV=181141.5718"
+            }
+          ],
+          "result_state": {
+            "FV": "Future Value (positive when deposits PV/PMT are negative)"
+          }
+        },
+        {
+          "id": "solve_pv",
+          "label": "Solve Present Value (PV)",
+          "summary": "Enter N, I%, PMT, and FV, highlight PV=, and press ALPHA ENTER [SOLVE].",
+          "steps": [
+            {
+              "type": "input",
+              "label": "N, I%, PMT, FV",
+              "explain": "Enter N, annual I%, PMT, FV, P/Y, and C/Y, then highlight PV=.",
+              "lcd_preview": "N=60\nI%=6\nPV=0\nPMT=-500\nFV=0\nP/Y=12  C/Y=12"
+            },
+            {
+              "type": "key",
+              "key_id": "ALPHA",
+              "explain": "Press ALPHA then ENTER [SOLVE] on PV=."
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "shift": "alpha",
+              "function": "SOLVE",
+              "explain": "Compute Present Value PV (maximum affordable loan / discounted present worth).",
+              "lcd_preview": "■PV=25862.78036"
+            }
+          ],
+          "result_state": {
+            "PV": "Present Value computed"
+          }
+        }
+      ],
+      "result_state": {
+        "TVM": "Solved PV or FV saved in Finance VARS"
+      },
+      "hidden_registers_used": []
+    },
+    {
+      "task_id": "finance.tvm_n_and_i",
+      "prerequisites": [
+        "APPS → 1:Finance → 1:TVM Solver... open; PV and PMT/FV must have opposite signs or TVM throws ERR:SIGN CHG"
+      ],
+      "prerequisite_task_ids": [
+        "finance.tvm_clear"
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "solve_n",
+          "label": "Solve for Term (N)",
+          "summary": "Enter I%, PV, PMT, and FV (opposite signs), highlight N=, and press ALPHA ENTER [SOLVE].",
+          "steps": [
+            {
+              "type": "input",
+              "label": "I%, PV, PMT, FV",
+              "explain": "Enter I%=6, PV=28000, PMT=-657.60, FV=0, P/Y=12, C/Y=12, then move cursor onto N=.",
+              "lcd_preview": "N=0\nI%=6\nPV=28000\nPMT=-657.6\nFV=0\nP/Y=12  C/Y=12"
+            },
+            {
+              "type": "key",
+              "key_id": "ALPHA",
+              "explain": "Press ALPHA then ENTER [SOLVE] on N=."
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "shift": "alpha",
+              "function": "SOLVE",
+              "explain": "Compute exact fractional number of periods N (47.9984 ≈ 48 months).",
+              "lcd_preview": "■N=47.9984182"
+            }
+          ],
+          "result_state": {
+            "N": "Exact number of payment periods (unrounded, unlike HP-12C integer ceiling)"
+          }
+        },
+        {
+          "id": "solve_i",
+          "label": "Solve for Annual Rate (I%)",
+          "summary": "Enter N, PV, PMT, and FV, highlight I%=, and press ALPHA ENTER [SOLVE].",
+          "steps": [
+            {
+              "type": "input",
+              "label": "N, PV, PMT, FV",
+              "explain": "Enter N=8, PV=-10000, PMT=0, FV=18000, P/Y=1, C/Y=1, then move cursor onto I%=.",
+              "lcd_preview": "N=8\nI%=0\nPV=-10000\nPMT=0\nFV=18000\nP/Y=1  C/Y=1"
+            },
+            {
+              "type": "key",
+              "key_id": "ALPHA",
+              "explain": "Press ALPHA then ENTER [SOLVE] on I%=."
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "shift": "alpha",
+              "function": "SOLVE",
+              "explain": "Compute nominal annual interest rate I% directly (7.624%).",
+              "lcd_preview": "■I%=7.6239836"
+            }
+          ],
+          "result_state": {
+            "I%": "Nominal annual rate (already annualized according to P/Y & C/Y)"
+          }
+        }
+      ],
+      "result_state": {
+        "TVM": "Solved N or annual I%"
+      },
+      "hidden_registers_used": []
+    },
+    {
+      "task_id": "finance.tvm_beg_end",
+      "prerequisites": [
+        "APPS → 1:Finance → 1:TVM Solver... open"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "DOWN",
+          "explain": "Scroll down to the bottom line of TVM Solver: PMT: END BEGIN.",
+          "lcd_preview": "P/Y=12\nC/Y=12\nPMT: [END] BEGIN"
+        }
+      ],
+      "branches": [
+        {
+          "id": "set_begin",
+          "label": "Annuity Due (BEGIN)",
+          "summary": "Payments occur at the start of each period (leases, rent, beginning-of-month savings).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "RIGHT",
+              "explain": "Highlight BEGIN and press ENTER.",
+              "lcd_preview": "P/Y=12\nC/Y=12\nPMT: END [BEGIN]"
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Lock BEGIN mode, then move ▲ back to FV= or PMT= and press ALPHA ENTER [SOLVE]."
+            }
+          ],
+          "result_state": {
+            "PMT Timing": "BEGIN (Annuity Due) active"
+          }
+        },
+        {
+          "id": "set_end",
+          "label": "Ordinary Annuity (END)",
+          "summary": "Payments occur at the end of each period (standard mortgages and loans).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "LEFT",
+              "explain": "Highlight END and press ENTER.",
+              "lcd_preview": "P/Y=12\nC/Y=12\nPMT: [END] BEGIN"
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Lock END mode (default for loans and mortgages)."
+            }
+          ],
+          "result_state": {
+            "PMT Timing": "END (Ordinary Annuity) active"
+          }
+        }
+      ],
+      "result_state": {
+        "TVM Solver": "Payment timing toggled between END and BEGIN"
+      },
+      "hidden_registers_used": []
+    },
+    {
+      "task_id": "finance.amortization",
+      "prerequisites": [
+        "Populate TVM Solver with loan terms (N, I%, PV, solved PMT, FV=0) first, then exit to Home via 2nd MODE [QUIT]"
+      ],
+      "prerequisite_task_ids": [
+        "finance.tvm_clear",
+        "finance.tvm_payment"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "APPS",
+          "explain": "On the Home screen (after solving PMT in TVM Solver), press APPS → 1:Finance.",
+          "lcd_preview": "[CALC] VARS\n9:bal(\n0:ΣPrn(\nA:ΣInt("
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_1",
+          "explain": "Open Finance CALC menu."
+        }
+      ],
+      "branches": [
+        {
+          "id": "balance_after_k",
+          "label": "Remaining Balance (9:bal(k))",
+          "summary": "Compute remaining principal balance after payment k (optional 2nd argument rounds to d decimals).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "NUM_9",
+              "explain": "Select 9:bal(.",
+              "lcd_preview": "bal(_"
+            },
+            {
+              "type": "input",
+              "label": "k (e.g. 60)",
+              "explain": "Type the payment number k (e.g., 60 for 5 years) and close ).",
+              "lcd_preview": "bal(60)_"
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Display remaining balance after payment 60 ($325,690.25).",
+              "lcd_preview": "bal(60)\n         325690.2463"
+            }
+          ],
+          "result_state": {
+            "Ans": "Remaining loan principal balance after payment k (does not overwrite TVM Solver values!)"
+          }
+        },
+        {
+          "id": "sum_prn_int",
+          "label": "Cumulative Principal & Interest (0:ΣPrn / A:ΣInt)",
+          "summary": "Compute total principal reduced (ΣPrn(pmt1, pmt2)) or total interest paid (ΣInt(pmt1, pmt2)) across any payment range.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "NUM_0",
+              "explain": "Press 0:ΣPrn( for cumulative principal (or ALPHA MATH [A] for A:ΣInt( cumulative interest).",
+              "lcd_preview": "ΣPrn(_"
+            },
+            {
+              "type": "input",
+              "label": "pmt1, pmt2",
+              "explain": "Enter start payment, comma, end payment (e.g., 1,60 for Years 1–5) and close ).",
+              "lcd_preview": "ΣPrn(1,60)_"
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Evaluate cumulative principal or interest over [pmt1, pmt2].",
+              "lcd_preview": "ΣPrn(1,60)\n         -24309.7537\nΣInt(1,60)\n        -101595.8567"
+            }
+          ],
+          "result_state": {
+            "Ans": "Total principal or interest paid across payments [pmt1, pmt2]"
+          }
+        }
+      ],
+      "result_state": {
+        "Ans": "Amortization balance, principal, or interest (non-destructive to TVM registers)"
+      },
+      "hidden_registers_used": [
+        "Ans"
+      ]
+    },
+    {
+      "task_id": "finance.cashflow_npv_irr",
+      "prerequisites": [
+        "Store periodic cash flows CF₁..CFₙ in list L1 (and optional repeat counts in L2) via STAT → 1:Edit"
+      ],
+      "prerequisite_task_ids": [
+        "summation.clear",
+        "summation.add_pair"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "APPS",
+          "explain": "On Home (with CF₁..CFₙ stored in L1), press APPS → 1:Finance.",
+          "lcd_preview": "[CALC] VARS\n7:npv(\n8:irr("
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_1",
+          "explain": "Open Finance CALC menu."
+        }
+      ],
+      "branches": [
+        {
+          "id": "compute_npv",
+          "label": "Net Present Value (7:npv)",
+          "summary": "Syntax: npv(interestRate%, CF0, CFList[, CFFreq]) where interestRate is in percent (e.g., 10 for 10%).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "NUM_7",
+              "explain": "Select 7:npv(.",
+              "lcd_preview": "npv(_"
+            },
+            {
+              "type": "input",
+              "label": "rate%, CF0, L1",
+              "explain": "Type discount rate %, comma, initial outflow CF0 (negative), comma, 2nd 1 [L1] (plus optional comma L2 for frequencies), e.g., 10,-100000,L1.",
+              "lcd_preview": "npv(10,-100000,L1)_"
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Compute Net Present Value ($10,790.25).",
+              "lcd_preview": "npv(10,-100000,L1)\n          10790.24657"
+            }
+          ],
+          "result_state": {
+            "Ans": "Net Present Value at specified periodic discount rate"
+          }
+        },
+        {
+          "id": "compute_irr",
+          "label": "Internal Rate of Return (8:irr)",
+          "summary": "Syntax: irr(CF0, CFList[, CFFreq]) returns the periodic IRR in percent.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "NUM_8",
+              "explain": "Select 8:irr(.",
+              "lcd_preview": "irr(_"
+            },
+            {
+              "type": "input",
+              "label": "CF0, L1",
+              "explain": "Type initial outflow CF0 (negative), comma, 2nd 1 [L1] (plus optional comma L2), e.g., -100000,L1.",
+              "lcd_preview": "irr(-100000,L1)_"
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Compute IRR in % (14.56%).",
+              "lcd_preview": "irr(-100000,L1)\n          14.56339522"
+            }
+          ],
+          "result_state": {
+            "Ans": "Internal Rate of Return (in %)"
+          }
+        }
+      ],
+      "result_state": {
+        "Ans": "NPV or IRR (you can also pass inline lists like npv(10,-100000,{28000,34000,38000,42000})!)"
+      },
+      "hidden_registers_used": [
+        "L1–L6",
+        "Ans"
+      ]
+    },
+    {
+      "task_id": "finance.cashflow_review_edit",
+      "prerequisites": [
+        "Cash flows stored in list L1 (and optional repeat frequencies in L2)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "STAT",
+          "explain": "Open STAT → 1:Edit to inspect all stored cash flows in L1 (and frequencies in L2).",
+          "lcd_preview": "L1     |L2     |L3\n28000  |1      |\n34000  |1      |\n38000  |1      |\n42000  |1      |"
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_1",
+          "explain": "Enter 1:Edit and arrow ▼ to the cash flow entry to revise (e.g., L1(3) = 38000)."
+        },
+        {
+          "type": "input",
+          "label": "new CFⱼ",
+          "explain": "Type the revised cash flow (e.g., 32000) and press ENTER to overwrite in place.",
+          "lcd_preview": "L1     |L2     |L3\n28000  |1      |\n34000  |1      |\n32000  |1      |\n42000  |1      |"
+        },
+        {
+          "type": "key",
+          "key_id": "SECOND",
+          "explain": "Press 2nd MODE [QUIT], then press 2nd ENTER [ENTRY] → ENTER on Home to re-run npv( or irr( with the updated L1 immediately!"
+        },
+        {
+          "type": "key",
+          "key_id": "MODE",
+          "shift": "2nd",
+          "function": "QUIT",
+          "explain": "Return to Home and re-execute npv(10,-100000,L1) → $6,282.36.",
+          "lcd_preview": "npv(10,-100000,L1)\n          6282.357762"
+        }
+      ],
+      "result_state": {
+        "L1": "Revised cash flow saved; re-running npv(/irr( updates immediately"
+      },
+      "hidden_registers_used": [
+        "L1–L6",
+        "Ans"
+      ]
+    },
+    {
+      "task_id": "finance.rate_conversion",
+      "prerequisites": [
+        "Nominal ↔ Effective rate converters live under APPS → 1:Finance → CALC"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "APPS",
+          "explain": "Press APPS → 1:Finance to open Finance CALC."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_1",
+          "explain": "Scroll down to B:►Nom( and C:►Eff(.",
+          "lcd_preview": "[CALC] VARS\nB:►Nom(\nC:►Eff(\nD:dbd("
+        }
+      ],
+      "branches": [
+        {
+          "id": "nom_to_eff",
+          "label": "Nominal APR → Effective Rate (C:►Eff)",
+          "summary": "Convert nominal annual APR compounded m times/year into Effective Annual Rate via ►Eff(nominal%, m).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "ALPHA",
+              "explain": "Press ALPHA then PRGM [C] to select C:►Eff(."
+            },
+            {
+              "type": "key",
+              "key_id": "PRGM",
+              "shift": "alpha",
+              "function": "C",
+              "explain": "Insert ►Eff( onto Home.",
+              "lcd_preview": "►Eff(_"
+            },
+            {
+              "type": "input",
+              "label": "nominal%, m",
+              "explain": "Type nominal APR %, comma, compounding periods/year m (e.g., 6.5,12) and close ).",
+              "lcd_preview": "►Eff(6.5,12)_"
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Compute Effective Annual Rate (6.6972%).",
+              "lcd_preview": "►Eff(6.5,12)\n          6.697185181"
+            }
+          ],
+          "result_state": {
+            "Ans": "Effective Annual Rate (EAR in %)"
+          }
+        },
+        {
+          "id": "eff_to_nom",
+          "label": "Effective Rate → Nominal APR (B:►Nom)",
+          "summary": "Convert an Effective Annual Rate back to nominal APR compounded m times/year via ►Nom(effective%, m).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "ALPHA",
+              "explain": "Press ALPHA then APPS [B] to select B:►Nom(."
+            },
+            {
+              "type": "key",
+              "key_id": "APPS",
+              "shift": "alpha",
+              "function": "B",
+              "explain": "Insert ►Nom( onto Home.",
+              "lcd_preview": "►Nom(_"
+            },
+            {
+              "type": "input",
+              "label": "effective%, m",
+              "explain": "Type effective rate %, comma, compounding periods/year m (e.g., 6.6972,12) and close ).",
+              "lcd_preview": "►Nom(6.6972,12)_"
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Compute equivalent nominal APR (6.50%).",
+              "lcd_preview": "►Nom(6.6972,12)\n          6.500014002"
+            }
+          ],
+          "result_state": {
+            "Ans": "Nominal APR (in %)"
+          }
+        }
+      ],
+      "result_state": {
+        "Ans": "Converted annual interest rate (for continuous compounding, evaluate (e^(r)−1)*100 on Home)"
+      },
+      "hidden_registers_used": [
+        "Ans"
+      ]
+    },
+    {
+      "task_id": "finance.date_math",
+      "prerequisites": [
+        "TI-84 Plus CE dbd( uses MM.DDYY format (2-digit year, valid 1950–2049) or DDMM.YY"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "APPS",
+          "explain": "Press APPS → 1:Finance to open Finance CALC."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_1",
+          "explain": "Select D:dbd( (Days Between Dates) via ALPHA x⁻¹ [D].",
+          "lcd_preview": "[CALC] VARS\nB:►Nom(\nC:►Eff(\nD:dbd("
+        },
+        {
+          "type": "key",
+          "key_id": "ALPHA",
+          "explain": "Press ALPHA then x⁻¹ [D] to paste dbd(."
+        },
+        {
+          "type": "key",
+          "key_id": "INV",
+          "shift": "alpha",
+          "function": "D",
+          "explain": "Insert dbd( onto Home.",
+          "lcd_preview": "dbd(_"
+        },
+        {
+          "type": "input",
+          "label": "MM.DDYY, MM.DDYY",
+          "explain": "Enter start and end dates in MM.DDYY format separated by comma (e.g., 3.1525,11.2025 for Mar 15 2025 → Nov 20 2025) and close ).",
+          "lcd_preview": "dbd(3.1525,11.2025)_"
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "explain": "Compute exact actual calendar days between the two dates (250 days).",
+          "lcd_preview": "dbd(3.1525,11.2025)\n                   250"
+        }
+      ],
+      "result_state": {
+        "Ans": "Exact actual calendar days between date1 and date2 (includes leap days automatically)"
+      },
+      "hidden_registers_used": [
+        "Ans"
+      ],
+      "notes": "Watch the 2-digit year format: March 15, 2025 is 3.1525 (MM.DDYY) on TI-84 Plus CE (unlike HP-12C's 4-digit year 3.152025)."
+    },
+    {
+      "task_id": "finance.balloon_and_deferred",
+      "prerequisites": [
+        "APPS → 1:Finance → 1:TVM Solver... open"
+      ],
+      "prerequisite_task_ids": [
+        "finance.tvm_clear"
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "balloon_balance",
+          "label": "Balloon Payoff Balance (Solve FV at N_balloon)",
+          "summary": "Set N to the balloon due period while keeping the amortized payment PMT, then solve for FV.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "N_balloon, I%, PV, PMT",
+              "explain": "Enter balloon month N (e.g., 60), annual I% (7.5), PV (250000), fixed monthly payment PMT (-2013.98), P/Y=12, C/Y=12, PMT: END.",
+              "lcd_preview": "N=60\nI%=7.5\nPV=250000\nPMT=-2013.98\nFV=0\nP/Y=12  C/Y=12"
+            },
+            {
+              "type": "key",
+              "key_id": "ALPHA",
+              "explain": "Highlight FV= and press ALPHA ENTER [SOLVE]."
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "shift": "alpha",
+              "function": "SOLVE",
+              "explain": "Compute remaining balloon payoff due at month 60 (-$217,255.46).",
+              "lcd_preview": "■FV=-217255.4625"
+            }
+          ],
+          "result_state": {
+            "FV": "Remaining balloon principal due at N_balloon (negative = borrower outflow)"
+          }
+        },
+        {
+          "id": "deferred_annuity",
+          "label": "Deferred Annuity (Two-Stage PV Discount)",
+          "summary": "Stage 1: solve annuity PV at the start of payouts; Stage 2: discount that lump sum back across the deferral periods with PMT=0.",
+          "steps": [
+            {
+              "type": "note",
+              "label": "Stage 1: Annuity Value at Payout Start",
+              "explain": "In TVM Solver, enter payout periods N, I%, PMT, FV=0 and press ALPHA ENTER [SOLVE] on PV to get the lump sum needed when payouts begin.",
+              "lcd_preview": "N=120  I%=6\n■PV=-90073.45\nPMT=1000  FV=0"
+            },
+            {
+              "type": "note",
+              "label": "Stage 2: Discount Across Deferral Period",
+              "explain": "Move that lump sum into FV (with opposite sign), set PMT=0 and N = deferral periods (e.g., 60 months), then press ALPHA ENTER [SOLVE] on PV.",
+              "lcd_preview": "N=60  I%=6\n■PV=-66777.96\nPMT=0  FV=90073.45"
+            }
+          ],
+          "result_state": {
+            "PV": "Present value today of the deferred annuity"
+          }
+        }
+      ],
+      "result_state": {
+        "TVM Solver": "Balloon balance or deferred annuity present value"
+      },
+      "hidden_registers_used": []
+    },
+    {
+      "task_id": "finance.apr_with_fees",
+      "prerequisites": [
+        "APPS → 1:Finance → 1:TVM Solver... open"
+      ],
+      "prerequisite_task_ids": [
+        "finance.tvm_clear"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "face loan N, I%, PV",
+          "explain": "Stage 1: Enter face loan amount PV (e.g., 200000), stated note rate I% (6.0), N (360), FV=0, P/Y=12, C/Y=12, highlight PMT=, and press ALPHA ENTER [SOLVE].",
+          "lcd_preview": "N=360  I%=6\nPV=200000\n■PMT=-1199.10105\nFV=0"
+        },
+        {
+          "type": "input",
+          "label": "PV = face − fees",
+          "explain": "Stage 2: Leave PMT untouched! Replace PV with net proceeds received (face PV − origination fees − discount points, e.g., 200000−4500 = 195500).",
+          "lcd_preview": "N=360  I%=6\nPV=195500\nPMT=-1199.10105\nFV=0"
+        },
+        {
+          "type": "key",
+          "key_id": "UP",
+          "explain": "Move cursor onto I%=."
+        },
+        {
+          "type": "key",
+          "key_id": "ALPHA",
+          "explain": "Press ALPHA then ENTER [SOLVE] on I%=."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "shift": "alpha",
+          "function": "SOLVE",
+          "explain": "Compute the True APR reflecting all upfront fees and points (6.21%).",
+          "lcd_preview": "N=360\n■I%=6.2089827\nPV=195500\nPMT=-1199.10105"
+        }
+      ],
+      "result_state": {
+        "I%": "True annualized APR including loan origination fees & discount points"
+      },
+      "hidden_registers_used": []
+    }
+  ]
+}

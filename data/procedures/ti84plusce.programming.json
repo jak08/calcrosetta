@@ -1,0 +1,400 @@
+{
+  "calculator_id": "ti84plusce",
+  "topic": "Memory Management, TI-Basic Programming & Draw Graphics",
+  "manual_reference": "TI-84 Plus CE Reference Guide & CE TI-Basic Programming Guide (OS 5.7)",
+  "procedures": [
+    {
+      "task_id": "basics.memory_allocation",
+      "prerequisites": [
+        "TI-84 Plus CE stores variables/programs in RAM (154 KB) and non-volatile Flash Archive (3 MB)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "SECOND",
+          "explain": "Press 2nd then + [MEM] to open Memory Management."
+        },
+        {
+          "type": "key",
+          "key_id": "ADD",
+          "shift": "2nd",
+          "function": "MEM",
+          "explain": "Open MEMORY menu.",
+          "lcd_preview": "MEMORY\n1:About       5:Archive\n2:Mem Mgmt/Del 6:UnArchive\n3:Clear Entries 7:Reset..."
+        }
+      ],
+      "branches": [
+        {
+          "id": "mem_mgmt_archive",
+          "label": "Inspect Free RAM, Archive (*) & Delete",
+          "summary": "Check free RAM/Archive bytes, toggle Flash Archive (*) protection on programs/lists, or delete unused items.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "NUM_2",
+              "explain": "Select 2:Mem Mgmt/Del... to view free RAM and Flash Archive space by category.",
+              "lcd_preview": "RAM FREE     149218\nARC FREE    3024112\n1:All...    4:Lists...\n2:Real...   7:Prgm..."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_7",
+              "explain": "Open a category (e.g., 7:Prgm...); press ENTER on any item to toggle Flash Archive (*) protection, or press DEL to remove it permanently.",
+              "lcd_preview": "RAM FREE     149218\n*QUAD       412\n TEST       188"
+            }
+          ],
+          "result_state": {
+            "Memory": "Archived (*) items survive RAM resets and free working RAM"
+          }
+        },
+        {
+          "id": "reset_defaults",
+          "label": "Reset RAM / Defaults (7:Reset)",
+          "summary": "Restore factory defaults (MODE/WINDOW/Y=) or clear RAM without erasing Flash Archive items.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "NUM_7",
+              "explain": "Select 7:Reset... (ALL / RAM / ARCHIVE tabs).",
+              "lcd_preview": "[ALL]  RAM  ARCHIVE\n1:All RAM...\n2:Defaults..."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_2",
+              "explain": "Choose 2:Defaults... (keeps variables/programs) or 1:All RAM... (clears RAM; archived * programs stay safe), then confirm 2:Reset."
+            }
+          ],
+          "result_state": {
+            "System": "Defaults restored or RAM cleared cleanly"
+          }
+        }
+      ],
+      "result_state": {
+        "Memory": "RAM and Flash Archive inspected or managed"
+      },
+      "hidden_registers_used": []
+    },
+    {
+      "task_id": "programming.mode_and_labels",
+      "prerequisites": [
+        "TI-Basic programs are created and edited under PRGM (note: CE Python models also prompt TI-Basic vs. Python)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "PRGM",
+          "explain": "Open the PRGM menu (EXEC / EDIT / NEW)."
+        },
+        {
+          "type": "key",
+          "key_id": "LEFT",
+          "explain": "Press ◄ once (or ► twice) to select the NEW tab.",
+          "lcd_preview": "EXEC  EDIT  [NEW]\n1:Create New"
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_1",
+          "explain": "Select 1:Create New (ALPHA-lock activates automatically for the 1–8 character name).",
+          "lcd_preview": "PROGRAM\nName=_"
+        },
+        {
+          "type": "input",
+          "label": "program name (A–Z, 0–9)",
+          "explain": "Type a 1–8 character name starting with a letter (e.g., QUAD) and press ENTER.",
+          "lcd_preview": "PROGRAM:QUAD\n:_"
+        },
+        {
+          "type": "key",
+          "key_id": "PRGM",
+          "explain": "Inside the editor, press PRGM to insert control flow (CTL: 9:Lbl, 0:Goto, F:Return) and I/O commands (Input, Prompt, Disp).",
+          "lcd_preview": "[CTL] I/O COLOR EXEC\n9:Lbl\n0:Goto\nF:Return"
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_9",
+          "explain": "Insert Lbl (1–2 character label such as Lbl 1 or Lbl A), enter routine statements, and exit anytime with 2nd MODE [QUIT] (auto-saves!).",
+          "lcd_preview": "PROGRAM:QUAD\n:Lbl A\n:Prompt A,B,C\n:Disp (-B+√(B²-4AC))/(2A)\n:Return"
+        }
+      ],
+      "result_state": {
+        "PRGM": "TI-Basic program created and auto-saved in RAM"
+      },
+      "hidden_registers_used": [
+        "A–Z"
+      ]
+    },
+    {
+      "task_id": "programming.run_and_call",
+      "prerequisites": [
+        "At least one TI-Basic program saved in PRGM (must be unarchived to run)"
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "run_from_home",
+          "label": "Run Program from Home (PRGM EXEC)",
+          "summary": "Execute any saved TI-Basic program from Home and press ON anytime to break out of an infinite loop.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "PRGM",
+              "explain": "On the Home screen, press PRGM to open the EXEC tab.",
+              "lcd_preview": "[EXEC] EDIT NEW\n1:QUAD\n2:AREA"
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Select the desired program to paste prgmNAME onto Home.",
+              "lcd_preview": "prgmQUAD_"
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Press ENTER again to run the program (press ON → 1:Quit or 2:Goto to interrupt a running program).",
+              "lcd_preview": "prgmQUAD\nA=?1\nB=?-5\nC=?6\n                     3\n                  Done"
+            }
+          ],
+          "result_state": {
+            "Home": "Program executed; press ENTER again on blank Home line to re-run immediately"
+          }
+        },
+        {
+          "id": "call_subprogram",
+          "label": "Call Subprogram Inside Another Program",
+          "summary": "Invoke a helper TI-Basic program as a subroutine using PRGM → EXEC inside the program editor.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "PRGM",
+              "explain": "While inside the PRGM editor on a new colon line (:), press PRGM and press ◄ once to open the EXEC tab.",
+              "lcd_preview": "CTL I/O COLOR [EXEC]\n1:QUAD\n2:HELPER"
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Insert prgmHELPER; execution transfers to HELPER and returns automatically at Return or end-of-program.",
+              "lcd_preview": "PROGRAM:MAIN\n:Prompt X\n:prgmHELPER\n:Disp Y"
+            }
+          ],
+          "result_state": {
+            "PRGM": "Subprogram call embedded cleanly"
+          }
+        }
+      ],
+      "result_state": {
+        "PRGM": "Program executed or called as subroutine"
+      },
+      "hidden_registers_used": [
+        "A–Z",
+        "Ans"
+      ]
+    },
+    {
+      "task_id": "programming.conditionals_and_flags",
+      "prerequisites": [
+        "Inside the TI-Basic Program Editor (PRGM → EDIT)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "PRGM",
+          "explain": "Inside the program editor, press PRGM to open the CTL (Control) menu.",
+          "lcd_preview": "[CTL] I/O COLOR EXEC\n1:If     5:While\n2:Then   6:Repeat\n3:Else   7:End\n4:For("
+        }
+      ],
+      "branches": [
+        {
+          "id": "if_then_else",
+          "label": "If / Then / Else / End & 2nd TEST",
+          "summary": "Build single-line or multi-line conditional branches using relational/Boolean operators from 2nd MATH [TEST].",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "NUM_1",
+              "explain": "Insert 1:If, type left operand (e.g., D), then press 2nd MATH [TEST] for =, ≠, >, ≥, <, ≤ (and ► LOGIC for and, or, xor, not().",
+              "lcd_preview": "[TEST] LOGIC COND\n1:=   4:≥\n2:≠   5:<\n3:>   6:≤"
+            },
+            {
+              "type": "key",
+              "key_id": "SECOND",
+              "explain": "Press 2nd then MATH [TEST] to pick a comparison or Boolean logic operator."
+            },
+            {
+              "type": "key",
+              "key_id": "MATH",
+              "shift": "2nd",
+              "function": "TEST",
+              "explain": "Insert comparison (e.g., 5:< 0), then insert 2:Then, statements, 3:Else, statements, and close with 7:End.",
+              "lcd_preview": ":If D<0\n:Then\n:Disp \"COMPLEX\"\n:Else\n:Disp √(D)\n:End"
+            }
+          ],
+          "result_state": {
+            "CTL": "Multi-line conditional block terminated by End"
+          }
+        },
+        {
+          "id": "loops_for_while",
+          "label": "Loops: For(, While & Repeat",
+          "summary": "Iterate fixed counts with For(I,start,end[,step]) or condition-controlled loops with While / Repeat … End.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "NUM_4",
+              "explain": "Select 4:For( (or 5:While / 6:Repeat), fill loop bounds, body statements, and close with 7:End.",
+              "lcd_preview": ":0→S\n:For(I,1,10)\n:S+I²→S\n:End\n:Disp S"
+            }
+          ],
+          "result_state": {
+            "CTL": "Structured loop terminated by End"
+          }
+        }
+      ],
+      "result_state": {
+        "PRGM": "Conditional tests and loops (TI-Basic uses numeric variables 0/1 in place of hardware user flags)"
+      },
+      "hidden_registers_used": [
+        "A–Z"
+      ]
+    },
+    {
+      "task_id": "programming.custom_menus",
+      "prerequisites": [
+        "Inside the TI-Basic Program Editor (PRGM → EDIT)"
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "interactive_menu",
+          "label": "Branching Menu( Screen (PRGM CTL C:Menu)",
+          "summary": "Display a native full-screen numbered choice menu that jumps directly to Lbl targets.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "PRGM",
+              "explain": "In the program editor, press PRGM → CTL → C:Menu(.",
+              "lcd_preview": "[CTL] I/O COLOR EXEC\nC:Menu("
+            },
+            {
+              "type": "key",
+              "key_id": "ALPHA",
+              "explain": "Press ALPHA then PRGM [C] to insert Menu(."
+            },
+            {
+              "type": "key",
+              "key_id": "PRGM",
+              "shift": "alpha",
+              "function": "C",
+              "explain": "Syntax: Menu(\"TITLE\",\"Item1\",Lbl1,\"Item2\",Lbl2,...) — up to 9 labeled options.",
+              "lcd_preview": ":Menu(\"UNIT MODE\",\"DEG\",1,\"RAD\",2)\n:Lbl 1\n:Degree:Return\n:Lbl 2\n:Radian:Return"
+            }
+          ],
+          "result_state": {
+            "Menu(": "Full-screen interactive numbered menu inside TI-Basic"
+          }
+        },
+        {
+          "id": "input_prompt_disp",
+          "label": "User Prompts (Input / Prompt / Disp)",
+          "summary": "Ask for labeled inputs with PRGM → I/O → 1:Input or 2:Prompt and print formatted results with 3:Disp.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "PRGM",
+              "explain": "Press PRGM then ► to open the I/O tab.",
+              "lcd_preview": "CTL [I/O] COLOR EXEC\n1:Input   3:Disp\n2:Prompt  6:Output("
+            },
+            {
+              "type": "key",
+              "key_id": "RIGHT",
+              "explain": "Choose 1:Input \"LABEL:\",A for custom prompt text, 2:Prompt A,B for quick A=? B=? prompts, and 3:Disp \"ANS=\",X for output.",
+              "lcd_preview": ":Input \"RADIUS:\",R\n:πR²→A\n:Disp \"AREA=\",A"
+            }
+          ],
+          "result_state": {
+            "I/O": "Interactive labeled prompts and output display"
+          }
+        }
+      ],
+      "result_state": {
+        "PRGM": "Interactive TI-Basic UI with Menu(, Input, Prompt, and Disp"
+      },
+      "hidden_registers_used": [
+        "A–Z",
+        "Str0–Str9"
+      ]
+    },
+    {
+      "task_id": "programming.print_graphics",
+      "prerequisites": [
+        "Graphics commands draw directly onto the 265×165 color Graph screen (accessible interactively or inside TI-Basic programs)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "SECOND",
+          "explain": "Press 2nd then PRGM [DRAW] to open the color drawing commands."
+        },
+        {
+          "type": "key",
+          "key_id": "PRGM",
+          "shift": "2nd",
+          "function": "DRAW",
+          "explain": "Open DRAW menu (DRAW / POINTS / STO / BACKGROUND).",
+          "lcd_preview": "[DRAW] POINTS STO BG\n1:ClrDraw  9:Circle(\n2:Line(    0:Text(\n6:DrawF"
+        }
+      ],
+      "branches": [
+        {
+          "id": "draw_shapes_text",
+          "label": "Draw Lines, Circles, Pixels & Text",
+          "summary": "Draw geometric shapes and text annotations on the color graph canvas (optional color token from VARS/PRGM COLOR).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "NUM_2",
+              "explain": "Select 1:ClrDraw to clear canvas, 2:Line(x1,y1,x2,y2[,color]), 9:Circle(x,y,r[,color]), or 0:Text(row,col,\"str\") (POINTS tab provides Pt-On/Pxl-On).",
+              "lcd_preview": ":ClrDraw\n:Line(-5,0,5,0,BLUE)\n:Circle(0,0,4,RED)\n:Text(10,15,\"R=4\")"
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Execute drawing command on Home or inside a TI-Basic program to render on the color graph screen."
+            }
+          ],
+          "result_state": {
+            "Graph": "Color vector shapes, pixels, and text rendered on Graph screen"
+          }
+        },
+        {
+          "id": "store_recall_pic",
+          "label": "Save & Recall Graph Pictures (DRAW STO)",
+          "summary": "Save the current graph screen into Pic1–Pic0 and overlay/restore it later via DRAW → STO.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "RIGHT",
+              "explain": "Press ► twice inside 2nd PRGM [DRAW] to open the STO tab.",
+              "lcd_preview": "DRAW POINTS [STO] BG\n1:StorePic\n2:RecallPic\n3:StoreGDB\n4:RecallGDB"
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_1",
+              "explain": "Choose 1:StorePic 1 to save the graph bitmap to Pic1 (or 2:RecallPic 1 to restore it; use TI Connect CE over USB to export screenshots to PNG).",
+              "lcd_preview": "StorePic 1\n                  Done"
+            }
+          ],
+          "result_state": {
+            "Pic1–Pic0": "Graph screen bitmap saved in memory (exportable via TI Connect CE USB)"
+          }
+        }
+      ],
+      "result_state": {
+        "Graph": "Color graphics drawn or saved to Pic1–Pic0"
+      },
+      "hidden_registers_used": [
+        "Y1–Y0",
+        "Str0–Str9"
+      ],
+      "notes": "TI-84 Plus CE does not have an IR printer port; use TI Connect™ CE via USB to capture and print high-resolution color screenshots."
+    }
+  ]
+}

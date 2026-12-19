@@ -1,0 +1,382 @@
+{
+  "calculator_id": "ti84plusce",
+  "topic": "Solvers, Function Tables, Calculus & Inequalities",
+  "manual_reference": "TI-84 Plus CE Reference Guide (OS 5.7), MATH Solver/Calculus, TABLE, PlySmlt2 & Inequalz Apps",
+  "procedures": [
+    {
+      "task_id": "solver.function_table",
+      "prerequisites": [
+        "Define at least one function Y1 (and optionally Y2) in the Y= editor"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "Y_EQ",
+          "explain": "Enter f(X) into Y1 (e.g., X³−4X²+X+6) and optional g(X) into Y2.",
+          "lcd_preview": "\\Y1=X³-4X²+X+6\n\\Y2="
+        },
+        {
+          "type": "key",
+          "key_id": "SECOND",
+          "explain": "Press 2nd then WINDOW [TBLSET] to configure table stepping."
+        },
+        {
+          "type": "key",
+          "key_id": "WINDOW",
+          "shift": "2nd",
+          "function": "TBLSET",
+          "explain": "Open TABLE SETUP.",
+          "lcd_preview": "TABLE SETUP\n TblStart=0\n ΔTbl=.5\nIndpnt: [Auto] Ask\nDepend: [Auto] Ask"
+        }
+      ],
+      "branches": [
+        {
+          "id": "auto_table",
+          "label": "Auto-Stepped Table (TblStart / ΔTbl)",
+          "summary": "Generate an automatically incremented x-table starting at TblStart with step ΔTbl.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "TblStart & ΔTbl",
+              "explain": "Set TblStart (e.g., 0) and ΔTbl (e.g., 0.5), keeping Indpnt: Auto and Depend: Auto.",
+              "lcd_preview": "TABLE SETUP\n TblStart=0\n ΔTbl=.5\nIndpnt: [Auto] Ask"
+            },
+            {
+              "type": "key",
+              "key_id": "SECOND",
+              "explain": "Press 2nd then GRAPH [TABLE] to open the color table view."
+            },
+            {
+              "type": "key",
+              "key_id": "GRAPH",
+              "shift": "2nd",
+              "function": "TABLE",
+              "explain": "Scroll ▲/▼ through (X, Y1, Y2) rows; press + on any row to change ΔTbl on the fly.",
+              "lcd_preview": "  X    | Y1\n 1.5   | 1.875\n 2     | 0\n 2.5   | -.875"
+            }
+          ],
+          "result_state": {
+            "Table": "Auto-generated (X, Y1, …) values; press + to adjust ΔTbl inline"
+          }
+        },
+        {
+          "id": "ask_x_table",
+          "label": "Custom Input Table (Indpnt: Ask)",
+          "summary": "Switch Indpnt to Ask so you can type arbitrary X values and inspect Y1(X) instantly.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "DOWN",
+              "explain": "Move down to Indpnt:, highlight Ask, and press ENTER.",
+              "lcd_preview": "TABLE SETUP\nIndpnt: Auto [Ask]\nDepend: [Auto] Ask"
+            },
+            {
+              "type": "key",
+              "key_id": "SECOND",
+              "explain": "Press 2nd then GRAPH [TABLE]."
+            },
+            {
+              "type": "key",
+              "key_id": "GRAPH",
+              "shift": "2nd",
+              "function": "TABLE",
+              "explain": "Type any custom X values (e.g., 1.5, 2.5, 4.2) and press ENTER after each to fill Y1 automatically.",
+              "lcd_preview": "  X    | Y1\n 2.5   | -.875\n 4.2   | 13.728"
+            }
+          ],
+          "result_state": {
+            "Table": "On-demand custom X evaluations for all active Y= equations"
+          }
+        }
+      ],
+      "result_state": {
+        "Y1–Y0": "Tabulated values; use MODE → GRAPH-TABLE for split-screen plot + table"
+      },
+      "hidden_registers_used": [
+        "Y1–Y0"
+      ]
+    },
+    {
+      "task_id": "solver.find_root",
+      "prerequisites": [
+        "Choose Numeric Solver for any equation E1=E2, PlySmlt2 for all real/complex polynomial roots, or Graph CALC 2:zero"
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "numeric_solver",
+          "label": "MATH C:Numeric Solver (E1 = E2)",
+          "summary": "Solve any single-variable equation E1 = E2 numerically near an initial guess (OS 5.3+ supports two-sided E1/E2 directly!).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "MATH",
+              "explain": "Open MATH and press ▲ once (or ALPHA PRGM [C]) to jump straight to C:Numeric Solver...",
+              "lcd_preview": "[MATH] NUM CPX PROB\nA:logBASE(\nB:Piecewise(\nC:Numeric Solver..."
+            },
+            {
+              "type": "key",
+              "key_id": "UP",
+              "explain": "Highlight C:Numeric Solver and press ENTER."
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Open the two-box E1 = E2 equation entry screen.",
+              "lcd_preview": "EQUATION SOLVER\n E1: X³-2X-5\n E2: 0\n             [OK]"
+            },
+            {
+              "type": "input",
+              "label": "E1 and E2",
+              "explain": "Enter left side in E1 (e.g., X³−2X−5) and right side in E2 (e.g., 0), then press GRAPH [OK].",
+              "lcd_preview": "X³-2X-5=0\n X=2\n bound={-1E99,1E99}\n          [SOLVE]"
+            },
+            {
+              "type": "input",
+              "label": "initial guess X",
+              "explain": "Type an initial guess on the X= line (e.g., 2), then press GRAPH [SOLVE] (or ALPHA ENTER [SOLVE])."
+            },
+            {
+              "type": "key",
+              "key_id": "ALPHA",
+              "explain": "Press ALPHA then ENTER [SOLVE] (or GRAPH key aligned with SOLVE) to iterate to the root."
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "shift": "alpha",
+              "function": "SOLVE",
+              "explain": "Solve for X (a black square ■ marks the solved variable; E1−E2=0 confirms exact convergence).",
+              "lcd_preview": "X³-2X-5=0\n■X=2.09455148154\n E1-E2=0"
+            }
+          ],
+          "result_state": {
+            "X": "Solved root stored into variable X (usable immediately on Home)"
+          },
+          "hidden_registers_used": [
+            "A–Z"
+          ]
+        },
+        {
+          "id": "plysmlt2_poly_roots",
+          "label": "PlySmlt2 App (All Polynomial Roots)",
+          "summary": "Find ALL real and complex roots of any polynomial up to degree 10 in one shot via APPS → PlySmlt2.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "APPS",
+              "explain": "Open APPS and launch PlySmlt2 → 1:Polynomial Root Finder.",
+              "lcd_preview": "POLY ROOT FINDER\nORDER: 2 3 4 5...\nREAL  a+bi  re^(θi)\nAUTO  FRAC  DEC\n[NEXT]"
+            },
+            {
+              "type": "input",
+              "label": "degree & coefficients",
+              "explain": "Select polynomial degree (e.g., 2 or 3), press GRAPH [NEXT], enter coefficients aₙ..a₀, and press GRAPH [SOLVE].",
+              "lcd_preview": "ROOTS\n x1 = 4.565597\n x2 = -.080378"
+            }
+          ],
+          "result_state": {
+            "PlySmlt2": "Lists every real and complex root simultaneously"
+          }
+        },
+        {
+          "id": "graph_calc_zero",
+          "label": "Graph 2nd CALC → 2:zero",
+          "summary": "Locate a root visually on the plotted graph using Left Bound, Right Bound, and Guess.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "GRAPH",
+              "explain": "Plot Y1 = f(X) so the x-intercept is visible in WINDOW."
+            },
+            {
+              "type": "key",
+              "key_id": "SECOND",
+              "explain": "Press 2nd then TRACE [CALC] → 2:zero."
+            },
+            {
+              "type": "key",
+              "key_id": "TRACE",
+              "shift": "2nd",
+              "function": "CALC",
+              "explain": "Select 2:zero, bracket the crossing with Left Bound ENTER, Right Bound ENTER, and Guess ENTER.",
+              "lcd_preview": "Zero\nX=4.5655973  Y=0"
+            }
+          ],
+          "result_state": {
+            "X": "Visual root saved into variable X"
+          },
+          "hidden_registers_used": [
+            "Y1–Y0",
+            "A–Z"
+          ]
+        }
+      ],
+      "result_state": {
+        "X": "Computed root"
+      },
+      "hidden_registers_used": [
+        "A–Z",
+        "Y1–Y0"
+      ]
+    },
+    {
+      "task_id": "solver.numerical_integration",
+      "prerequisites": [
+        "Verify MODE is set to RADIAN before differentiating or integrating trigonometric functions"
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "fnint_definite",
+          "label": "Definite Integral ∫ (MATH 9:fnInt)",
+          "summary": "Evaluate ∫_a^b f(x) dx on the Home screen using the 2D MathPrint integral template.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "MATH",
+              "explain": "Open MATH (or press ALPHA WINDOW [F2] → 4:fnInt()."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_9",
+              "explain": "Select 9:fnInt( to paste the MathPrint ∫_□^□ (□) d□ template.",
+              "lcd_preview": "  □\n ∫ (□) d□\n □"
+            },
+            {
+              "type": "input",
+              "label": "a, ▲, b, ►, f(X), ►, X",
+              "explain": "Type lower bound (e.g., 0.2), press ▲ for upper bound (1.4), ► for integrand (40X+15X²), ► for variable X.",
+              "lcd_preview": "  1.4\n ∫ (40X+15X²) dX\n 0.2"
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Evaluate the definite integral via Gauss-Kronrod quadrature (52.08).",
+              "lcd_preview": "∫(40X+15X²,X,.2,1.4)\n                 52.08"
+            }
+          ],
+          "result_state": {
+            "Ans": "Numerical definite integral ∫_a^b f(x) dx"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ]
+        },
+        {
+          "id": "nderiv_point",
+          "label": "Numerical Derivative d/dx (MATH 8:nDeriv)",
+          "summary": "Compute the instantaneous derivative d/dx(f(x))|_{x=a} using symmetric difference in MathPrint.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "MATH",
+              "explain": "Open MATH (or ALPHA WINDOW [F2] → 3:nDeriv()."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_8",
+              "explain": "Select 8:nDeriv( to paste the MathPrint d/d□(□)|_{□=□} template.",
+              "lcd_preview": " d\n─── (□) |□=□\nd□"
+            },
+            {
+              "type": "input",
+              "label": "X, ►, f(X), ►, x₀",
+              "explain": "Type X in denominator, ► integrand (e.g., 10Xe^(-.4X)), ► evaluation point (e.g., 1.5).",
+              "lcd_preview": "d/dX(10Xe^(-.4X))|X=1.5"
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Evaluate instantaneous slope f'(1.5) ≈ 2.1952.",
+              "lcd_preview": "d/dX(10Xe^(-.4X))|X=1.5\n          2.195246544"
+            }
+          ],
+          "result_state": {
+            "Ans": "Numerical derivative f'(x₀)"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ]
+        },
+        {
+          "id": "graph_shaded_integral",
+          "label": "Shaded Area on Graph (2nd CALC 7:∫f(x)dx)",
+          "summary": "Shade and integrate a plotted curve directly on the color graph screen.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "GRAPH",
+              "explain": "Plot Y1 = f(X) with [a, b] inside the WINDOW."
+            },
+            {
+              "type": "key",
+              "key_id": "SECOND",
+              "explain": "Press 2nd then TRACE [CALC] → 7:∫f(x)dx."
+            },
+            {
+              "type": "key",
+              "key_id": "TRACE",
+              "shift": "2nd",
+              "function": "CALC",
+              "explain": "Press 7, type Lower Limit ENTER, then Upper Limit ENTER to shade and integrate the region.",
+              "lcd_preview": "∫f(x)dx = 52.08\nLower: 0.2  Upper: 1.4"
+            }
+          ],
+          "result_state": {
+            "Graph": "Shaded area under Y1 with integral value printed at bottom"
+          },
+          "hidden_registers_used": [
+            "Y1–Y0"
+          ]
+        }
+      ],
+      "result_state": {
+        "Ans": "Numerical integral or derivative"
+      },
+      "hidden_registers_used": [
+        "Ans",
+        "Y1–Y0"
+      ]
+    },
+    {
+      "task_id": "solver.inequalities",
+      "prerequisites": [
+        "Pre-loaded Inequality Graphing (Inequalz) App installed under APPS"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "APPS",
+          "explain": "Open APPS and launch Inequalz (press any key to enable inequality symbols in Y=).",
+          "lcd_preview": "APPLICATIONS\n5:Inequalz\n[Inequality Graphing Active]"
+        },
+        {
+          "type": "key",
+          "key_id": "Y_EQ",
+          "explain": "Open Y=; highlight the equals sign (=) beside Y1 (or switch to X= at top for vertical lines).",
+          "lcd_preview": "X=   QUIT-APP\n\\Y1[=]X²-5X+3"
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "explain": "Press ENTER on the = sign to cycle color, style, and inequality operator (<, ≤, >, ≥).",
+          "lcd_preview": "Color: BLUE\nRelation: [ < ]  (≤, >, ≥)\n[OK]"
+        },
+        {
+          "type": "key",
+          "key_id": "GRAPH",
+          "explain": "Press GRAPH to shade the solution region (use ALPHA Y= [F1] → Shades → 1:Inequality Intersection to shade only overlapping feasible regions, and 2nd TRACE [CALC] → PoI-Trace to read boundary vertices).",
+          "lcd_preview": "Y1 < X²-5X+3\n[Shaded Feasible Region]\nX=4.302776  Y=0"
+        }
+      ],
+      "result_state": {
+        "Inequalz": "Color-shaded inequality graph with intersection shading and vertex tracing"
+      },
+      "hidden_registers_used": [
+        "Y1–Y0"
+      ],
+      "notes": "To deactivate Inequalz and restore normal Y= graphing, open Y=, highlight QUIT-APP at top right, and press ENTER → 2:Quit Inequal."
+    }
+  ]
+}

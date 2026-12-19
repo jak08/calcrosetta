@@ -1,0 +1,266 @@
+{
+  "calculator_id": "ti84plusce",
+  "topic": "Vectors & Coordinate Conversions",
+  "manual_reference": "TI-84 Plus CE Reference Guide (OS 5.7), ANGLE Menu (pp. 63–66) & List Math",
+  "procedures": [
+    {
+      "task_id": "vectors.polar_to_rect",
+      "prerequisites": [
+        "Verify MODE is set to DEGREE (or RADIAN) to match your vector angles"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "SECOND",
+          "explain": "Press 2nd then APPS [ANGLE] to open Polar/Rectangular coordinate converters."
+        },
+        {
+          "type": "key",
+          "key_id": "APPS",
+          "shift": "2nd",
+          "function": "ANGLE",
+          "explain": "Open ANGLE menu (5:R►Pr, 6:R►Pθ, 7:P►Rx, 8:P►Ry).",
+          "lcd_preview": "ANGLE\n5:R►Pr(\n6:R►Pθ(\n7:P►Rx(\n8:P►Ry("
+        }
+      ],
+      "branches": [
+        {
+          "id": "polar_to_xy",
+          "label": "Polar → Rectangular (P►Rx / P►Ry)",
+          "summary": "Extract Cartesian x and y components separately from (r, θ) using 7:P►Rx(r, θ) and 8:P►Ry(r, θ).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "NUM_7",
+              "explain": "Press 7:P►Rx( for x = r·cos(θ) (repeat with 8:P►Ry( for y = r·sin(θ)).",
+              "lcd_preview": "P►Rx(_"
+            },
+            {
+              "type": "input",
+              "label": "r, θ",
+              "explain": "Enter magnitude r, comma, angle θ (e.g., 36,52) and close ).",
+              "lcd_preview": "P►Rx(36,52)_"
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Evaluate x-component (22.164); repeat with 8:P►Ry(36,52) for y = 28.368.",
+              "lcd_preview": "P►Rx(36,52)\n           22.1638126\nP►Ry(36,52)\n          28.36838718"
+            }
+          ],
+          "result_state": {
+            "Ans": "Cartesian component x = P►Rx(r,θ) or y = P►Ry(r,θ)"
+          }
+        },
+        {
+          "id": "rect_to_polar",
+          "label": "Rectangular → Polar (R►Pr / R►Pθ)",
+          "summary": "Convert (x, y) into magnitude r = R►Pr(x, y) and full-quadrant angle θ = R►Pθ(x, y).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "NUM_5",
+              "explain": "Press 5:R►Pr( for magnitude r (repeat with 6:R►Pθ( for full-quadrant angle θ in (−180°, 180°]).",
+              "lcd_preview": "R►Pr(_"
+            },
+            {
+              "type": "input",
+              "label": "x, y",
+              "explain": "Enter x, comma, y (e.g., -9.5,14.2) and close ).",
+              "lcd_preview": "R►Pr(-9.5,14.2)_"
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Compute magnitude r = 17.085; repeat with 6:R►Pθ(-9.5,14.2) for Q2 heading 123.78°.",
+              "lcd_preview": "R►Pr(-9.5,14.2)\n          17.08478856\nR►Pθ(-9.5,14.2)\n          123.7830804"
+            }
+          ],
+          "result_state": {
+            "Ans": "Magnitude r = R►Pr(x,y) or quadrant-correct angle θ = R►Pθ(x,y)"
+          }
+        }
+      ],
+      "result_state": {
+        "Ans": "Converted coordinate component in active DEG/RAD mode"
+      },
+      "hidden_registers_used": [
+        "Ans"
+      ],
+      "notes": "Tip: Unlike single-output atan(y/x), 6:R►Pθ(x, y) automatically resolves all four quadrants (Q1–Q4) cleanly."
+    },
+    {
+      "task_id": "vectors.sum_resultant",
+      "prerequisites": [
+        "Verify MODE is set to DEGREE (or RADIAN) matching the vector angles"
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "list_component_sum",
+          "label": "Via Lists L1/L2 + R►Pr / R►Pθ (Any Count)",
+          "summary": "Store polar magnitudes in L1 and angles in L2, sum x/y components using P►Rx/P►Ry, then convert back to polar resultant (R, θ).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "L1={r₁,r₂}, L2={θ₁,θ₂}",
+              "explain": "Store magnitudes into L1 and angles into L2 (e.g., {12,8}→L1 and {30,115}→L2 using 2nd ( [{] and 2nd ) [}]).",
+              "lcd_preview": "{12,8}→L1\n               {12 8}\n{30,115}→L2\n             {30 115}"
+            },
+            {
+              "type": "key",
+              "key_id": "SECOND",
+              "explain": "Compute total Σx = sum(P►Rx(L1,L2))→A and Σy = sum(P►Ry(L1,L2))→B (or sum(L1*cos(L2))→A and sum(L1*sin(L2))→B)."
+            },
+            {
+              "type": "key",
+              "key_id": "STAT",
+              "shift": "2nd",
+              "function": "LIST",
+              "explain": "Select MATH → 5:sum( to compute sum(L1*cos(L2))→A and sum(L1*sin(L2))→B.",
+              "lcd_preview": "sum(L1*cos(L2))→A\n          7.011357142\nsum(L1*sin(L2))→B\n          13.25046229"
+            },
+            {
+              "type": "key",
+              "key_id": "SECOND",
+              "explain": "Press 2nd APPS [ANGLE] → 5:R►Pr(A,B) for resultant magnitude R, and 6:R►Pθ(A,B) for resultant angle θ."
+            },
+            {
+              "type": "key",
+              "key_id": "APPS",
+              "shift": "2nd",
+              "function": "ANGLE",
+              "explain": "Evaluate R►Pr(A,B) and R►Pθ(A,B).",
+              "lcd_preview": "R►Pr(A,B)\n          14.99112687\nR►Pθ(A,B)\n          62.11357853"
+            }
+          ],
+          "result_state": {
+            "R": "Resultant magnitude = R►Pr(Σx, Σy)",
+            "θ": "Resultant angle = R►Pθ(Σx, Σy)"
+          },
+          "hidden_registers_used": [
+            "L1–L6",
+            "A–Z",
+            "Ans"
+          ]
+        },
+        {
+          "id": "scitools_vector_app",
+          "label": "Via SciTools App → Vector Calculator",
+          "summary": "Use the visual 2D Vector Calculator inside APPS → SciTools to enter two polar/rect vectors and add them directly.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "APPS",
+              "explain": "Open APPS → SciTools → 4:VECTOR CALCULATOR.",
+              "lcd_preview": "SCIENCE TOOLS\n1:SIG-FIG CALCULATOR\n2:UNIT CONVERTER\n3:DATA/GRAPHS WIZARD\n4:VECTOR CALCULATOR"
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_4",
+              "explain": "Press 4 to open the Vector Calculator, press WINDOW [NEXT] to enter V1 (r, θ or x, y) and V2.",
+              "lcd_preview": "V1: r=12  θ=30°\nV2: r=8   θ=115°\n[V1+V2] [V1-V2] [V1•V2]"
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Select V1+V2 to inspect resultant magnitude R, angle θ, and components (x, y) simultaneously.",
+              "lcd_preview": "V1 + V2\n r=14.991   θ=62.114°\n x=7.011    y=13.250"
+            }
+          ],
+          "result_state": {
+            "SciTools": "Displays resultant (r, θ) and (x, y) together"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ]
+        }
+      ],
+      "result_state": {
+        "Ans": "Resultant magnitude R and direction θ"
+      },
+      "hidden_registers_used": [
+        "L1–L6",
+        "A–Z",
+        "Ans"
+      ]
+    },
+    {
+      "task_id": "engineering.dot_product",
+      "prerequisites": [
+        "Store the components of vector a in L1 and vector b in L2 (same length, any dimension n)"
+      ],
+      "prerequisite_task_ids": [
+        "summation.clear",
+        "summation.add_pair"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "SECOND",
+          "explain": "On the Home screen, press 2nd then STAT [LIST]."
+        },
+        {
+          "type": "key",
+          "key_id": "STAT",
+          "shift": "2nd",
+          "function": "LIST",
+          "explain": "Press ► twice to open the LIST MATH tab.",
+          "lcd_preview": "NAMES OPS [MATH]\n3:mean(\n4:median(\n5:sum("
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_5",
+          "explain": "Select 5:sum(.",
+          "lcd_preview": "sum(_"
+        },
+        {
+          "type": "key",
+          "key_id": "SECOND",
+          "explain": "Press 2nd 1 [L1], then ×, then 2nd 2 [L2]."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_1",
+          "shift": "2nd",
+          "function": "L1",
+          "explain": "Insert vector list L1.",
+          "lcd_preview": "sum(L1_"
+        },
+        {
+          "type": "key",
+          "key_id": "MUL",
+          "explain": "Multiply element-by-element by L2.",
+          "lcd_preview": "sum(L1*_"
+        },
+        {
+          "type": "key",
+          "key_id": "SECOND",
+          "explain": "Press 2nd then 2 [L2]."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_2",
+          "shift": "2nd",
+          "function": "L2",
+          "explain": "Insert vector list L2.",
+          "lcd_preview": "sum(L1*L2_"
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "explain": "Evaluate N-dimensional dot product a·b = Σ(aᵢ·bᵢ) (also works inline with braces: sum({2,-3,5}*{4,1,-2})).",
+          "lcd_preview": "sum(L1*L2)\n                    -5"
+        }
+      ],
+      "result_state": {
+        "Ans": "Scalar dot product a · b = Σ(L1ᵢ · L2ᵢ)"
+      },
+      "hidden_registers_used": [
+        "L1–L6",
+        "Ans"
+      ],
+      "notes": "Works for any dimension (2D, 3D, 10D, etc.) without matrix setup—even inline on Home via sum({a1,a2,a3}*{b1,b2,b3})."
+    }
+  ]
+}

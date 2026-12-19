@@ -1,0 +1,104 @@
+{
+  "calculator_id": "hp16c",
+  "manual_title": "HP 16c Collector's Edition Computer Scientist Owner's Handbook (Ed. 2)",
+  "total_manual_pages": 140,
+  "not_supported_tasks": [
+    "basics.angle_modes",
+    "summation.clear",
+    "summation.add_pair",
+    "summation.undo_pair",
+    "stats.mean",
+    "stats.sdev",
+    "stats.linear_regression",
+    "stats.forecast_y",
+    "vectors.polar_to_rect",
+    "vectors.sum_resultant",
+    "complex.enter_and_inspect",
+    "complex.arithmetic",
+    "complex.polar_rect",
+    "matrices.dimension",
+    "matrices.enter_elements",
+    "matrices.determinant",
+    "matrices.inverse",
+    "matrices.solve_linear_system",
+    "solver.find_root",
+    "solver.numerical_integration",
+    "finance.tvm_clear",
+    "finance.tvm_payment",
+    "finance.tvm_pv_fv",
+    "finance.tvm_beg_end",
+    "finance.amortization",
+    "finance.cashflow_npv_irr",
+    "finance.depreciation",
+    "finance.bond_price_yield",
+    "finance.date_math",
+    "finance.percent_change",
+    "engineering.dot_product",
+    "engineering.rms",
+    "engineering.weighted_mean",
+    "cas.symbolic_diff_int",
+    "cas.simplify_expand_factor",
+    "cas.equation_writer",
+    "graphing.plot_2d",
+    "graphing.units_convert"
+  ],
+  "chapters": [
+    {
+      "chapter": "Sec. 1–2: Getting Started & Automatic Memory Stack (x≷y, R↓, g R↑, LSTx)",
+      "tier": 1,
+      "planned_tasks": [
+        { "title": "RPN Stack Manipulation (x≷y, R↓, g R↑, g CLx, g LSTx)", "task_id": "basics.stack_manipulation" }
+      ]
+    },
+    {
+      "chapter": "Sec. 3: Number & Display Control (Bases, WSIZE, Windows, Status & Flags)",
+      "tier": 1,
+      "planned_tasks": [
+        { "title": "Switch & Convert Between HEX, DEC, OCT, BIN (+ f SHOW)", "task_id": "base_n.mode_convert" },
+        { "title": "Set Word Size (1–64 bits) & Complement Mode (1's, 2's, UNSGN)", "task_id": "base_n.word_size_sign" },
+        { "title": "View Wide Integers via Display Windowing (f WINDOW, g <, g >)", "task_id": "base_n.window_scroll" },
+        { "title": "Display Formats & Leading-Zero Control (Flag 3, f FLOAT, f STATUS)", "task_id": "basics.display_formats" },
+        { "title": "Check/Clear Carry (C / Flag 4) & Out-of-Range (G / Flag 5) Flags", "task_id": "base_n.status_flags" }
+      ]
+    },
+    {
+      "chapter": "Sec. 4: Arithmetic, Bitwise Logic, Shifts/Rotates, Masks & Double Math",
+      "tier": 1,
+      "planned_tasks": [
+        { "title": "Bitwise Logic (f AND, f OR, f XOR, f NOT)", "task_id": "base_n.bitwise_logic" },
+        { "title": "Bit Shifts & Rotates (SL, SR, ASR, LJ, RL/RR, RLC/RRC, RLn/RRn)", "task_id": "base_n.bit_shift_rotate" },
+        { "title": "Set, Clear, Test & Count Bits (f SB, f CB, f B?, g #B)", "task_id": "base_n.bit_manipulation" },
+        { "title": "Create Left/Right Bit Masks (f MASKL, f MASKR)", "task_id": "base_n.bit_masks" },
+        { "title": "Double-Precision Multiply/Divide & Remainder (DBL×, DBL÷, DBLR, RMD)", "task_id": "base_n.double_math_remainder" }
+      ]
+    },
+    {
+      "chapter": "Sec. 5–6: Floating-Point Mode (56-Bit) & Dynamic Storage / Index Register",
+      "tier": 2,
+      "planned_tasks": [
+        { "title": "Switch Between Integer Mode & 56-Bit Floating-Point Mode (f FLOAT)", "task_id": "base_n.float_switch" },
+        { "title": "Dynamic Storage Registers (R0–R.F), Index I & Indirect (i)", "task_id": "basics.storage_recall_arithmetic" },
+        { "title": "Memory Pool Allocation Between Program Bytes & Registers (f MEM)", "task_id": null }
+      ]
+    },
+    {
+      "chapter": "Sec. 7–9: Keystroke Programming, Editing, Subroutines & Loop Counters",
+      "tier": 2,
+      "planned_tasks": [
+        { "title": "Program Mode & Hex Labels (g P/R, f PRGM, g LBL 0–F, g RTN)", "task_id": "programming.mode_and_labels" },
+        { "title": "Run & Call Subroutines (GSB 0–F, R/S, g PSE, Indirect GSB f I)", "task_id": "programming.run_and_call" },
+        { "title": "Single-Step, Back-Step & Insert/Delete Editing (SST, g BST, BSP)", "task_id": "programming.single_step" },
+        { "title": "8 Comparisons, Bit/Flag Tests & Loop Counters (f B?, g F?, g DSZ/ISZ)", "task_id": "programming.conditionals_and_flags" }
+      ]
+    },
+    {
+      "chapter": "App. A–D: Error Reference, Checksums & IEEE-754 Format Conversion Programs",
+      "tier": 3,
+      "planned_tasks": [
+        { "title": "Program: Convert IEEE-754 Floating-Point to HP-16C Format", "task_id": null },
+        { "title": "Program: Convert HP-16C Format to IEEE-754 Floating-Point", "task_id": null },
+        { "title": "Multi-Word (128-Bit) Addition & Shift Techniques", "task_id": null }
+      ]
+    }
+  ]
+}

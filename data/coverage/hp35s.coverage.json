@@ -1,0 +1,125 @@
+{
+  "calculator_id": "hp35s",
+  "manual_title": "HP 35s Scientific Calculator User's Guide (1st Ed.)",
+  "total_manual_pages": 382,
+  "not_supported_tasks": [
+    "matrices.dimension",
+    "matrices.enter_elements",
+    "matrices.determinant",
+    "matrices.inverse",
+    "matrices.solve_linear_system",
+    "finance.tvm_clear",
+    "finance.tvm_payment",
+    "finance.tvm_pv_fv",
+    "finance.tvm_beg_end",
+    "finance.amortization",
+    "finance.cashflow_npv_irr",
+    "finance.depreciation",
+    "finance.bond_price_yield",
+    "finance.date_math",
+    "finance.percent_change",
+    "base_n.word_size_sign",
+    "base_n.bit_shift_rotate",
+    "base_n.bit_manipulation",
+    "base_n.bit_masks",
+    "base_n.window_scroll",
+    "base_n.double_math_remainder",
+    "base_n.float_switch",
+    "base_n.status_flags",
+    "cas.symbolic_diff_int",
+    "cas.simplify_expand_factor",
+    "cas.equation_writer",
+    "graphing.plot_2d"
+  ],
+  "chapters": [
+    {
+      "chapter": "Ch. 1–3: Getting Started, RPN/ALG Modes, Stack & Variables (A–Z)",
+      "tier": 1,
+      "planned_tasks": [
+        { "title": "Stack Manipulation (x≷y, R↓, R↑, LASTx)", "task_id": "basics.stack_manipulation" },
+        { "title": "Display Formats (DISPLAY: FIX, SCI, ENG, ALL)", "task_id": "basics.display_formats" },
+        { "title": "Angle Modes (MODE: DEG, RAD, GRAD, RPN/ALG)", "task_id": "basics.angle_modes" },
+        { "title": "Storage & Recall Arithmetic (Variables A–Z & Indirect I/J)", "task_id": "basics.storage_recall_arithmetic" }
+      ]
+    },
+    {
+      "chapter": "Ch. 4–5: Real-Number Functions, Unit Conversions, Constants & Fractions",
+      "tier": 1,
+      "planned_tasks": [
+        { "title": "Built-In Physical Unit Conversions (CONV: in/cm, lb/kg, °C/°F)", "task_id": "graphing.units_convert" },
+        { "title": "42 Built-In Physical Constants (CONST Menu)", "task_id": null },
+        { "title": "Mixed & Improper Fractions (a b/c & /c Mode)", "task_id": null },
+        { "title": "Hyperbolics, Probability (nCr, nPr, x!) & HMS", "task_id": null }
+      ]
+    },
+    {
+      "chapter": "Ch. 6–8: Equation List, SOLVE & Numerical Integration (∫)",
+      "tier": 2,
+      "planned_tasks": [
+        { "title": "Enter & Evaluate Equations in Equation List (EQN)", "task_id": null },
+        { "title": "Find Root of an Equation (↱ SOLVE)", "task_id": "solver.find_root" },
+        { "title": "Definite Numerical Integration (↱ ∫)", "task_id": "solver.numerical_integration" }
+      ]
+    },
+    {
+      "chapter": "Ch. 9: Operations with Complex Numbers (i & θ Forms)",
+      "tier": 2,
+      "planned_tasks": [
+        { "title": "Enter & Inspect Complex Numbers (i / θ keys)", "task_id": "complex.enter_and_inspect" },
+        { "title": "Complex Arithmetic & Functions", "task_id": "complex.arithmetic" },
+        { "title": "Complex Polar ↔ Rectangular Display (↱ DISPLAY)", "task_id": "complex.polar_rect" }
+      ]
+    },
+    {
+      "chapter": "Ch. 10: Vector Arithmetic (2D & 3D Vectors)",
+      "tier": 2,
+      "planned_tasks": [
+        { "title": "Polar ↔ Rectangular Conversion (→P / →R)", "task_id": "vectors.polar_to_rect" },
+        { "title": "Sum Multiple Vectors (Resultant)", "task_id": "vectors.sum_resultant" },
+        { "title": "Native Vector Dot Product ([a,b,c] × [d,e,f])", "task_id": "engineering.dot_product" }
+      ]
+    },
+    {
+      "chapter": "Ch. 11: Base Conversions, Arithmetic & Logic (BASE)",
+      "tier": 2,
+      "planned_tasks": [
+        { "title": "Base Conversions (DEC, HEX, OCT, BIN)", "task_id": "base_n.mode_convert" },
+        { "title": "Bitwise Logic (LOGIC: AND, OR, XOR, NOT, NAND, NOR)", "task_id": "base_n.bitwise_logic" }
+      ]
+    },
+    {
+      "chapter": "Ch. 12: Statistical Operations & Summation (Σ+ / SUMS / L.R.)",
+      "tier": 1,
+      "planned_tasks": [
+        { "title": "Clear Summation Registers (CLEAR Σ)", "task_id": "summation.clear" },
+        { "title": "Accumulate Data Pairs (Σ+)", "task_id": "summation.add_pair" },
+        { "title": "Undo / Correct Pair (Σ−)", "task_id": "summation.undo_pair" },
+        { "title": "Mean (x̄, ȳ)", "task_id": "stats.mean" },
+        { "title": "Standard Deviation (sx, σx, sy, σy)", "task_id": "stats.sdev" },
+        { "title": "Linear Regression (L.R.: m, b, r)", "task_id": "stats.linear_regression" },
+        { "title": "Forecasting (x̂, ŷ)", "task_id": "stats.forecast_y" },
+        { "title": "Weighted Mean (x̄w) via x̄,ȳ Menu", "task_id": "engineering.weighted_mean" },
+        { "title": "Root Mean Square (RMS) from SUMS Menu", "task_id": "engineering.rms" }
+      ]
+    },
+    {
+      "chapter": "Ch. 13–15: Keystroke Programming, Branching & Solving Programs",
+      "tier": 2,
+      "planned_tasks": [
+        { "title": "Program Mode & Labels (PRGM, LBL A–Z)", "task_id": "programming.mode_and_labels" },
+        { "title": "Run & Call Subroutines (XEQ, R/S, RTN)", "task_id": "programming.run_and_call" },
+        { "title": "Single-Step & Line Editing (▼/▲, GTO)", "task_id": "programming.single_step" },
+        { "title": "Conditionals, Flags (0–11) & Loops (ISG/DSE)", "task_id": "programming.conditionals_and_flags" }
+      ]
+    },
+    {
+      "chapter": "Ch. 16–17: Statistics, TVM & Engineering Application Programs",
+      "tier": 3,
+      "planned_tasks": [
+        { "title": "3×3 Linear Systems & Matrix Programs", "task_id": null },
+        { "title": "Time Value of Money (TVM) Equation List Program", "task_id": null },
+        { "title": "Normal & Chi-Square Distribution Programs", "task_id": null }
+      ]
+    }
+  ]
+}

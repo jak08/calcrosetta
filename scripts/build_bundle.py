@@ -20,12 +20,15 @@ def main():
         "catalog": catalog,
         "tasks": load(catalog["tasks_file"]),
         "hardware": {},
-        "procedures": {}
+        "procedures": {},
+        "coverage": {}
     }
     for c in catalog["calculators"]:
         cid = c["id"]
         bundle["hardware"][cid] = load(c["hardware_file"])
         bundle["procedures"][cid] = [load(pf) for pf in c["procedure_files"]]
+        if c.get("coverage_file"):
+            bundle["coverage"][cid] = load(c["coverage_file"])
 
     out_path = os.path.join(ROOT, "data/bundle.js")
     with open(out_path, "w", encoding="utf-8") as f:

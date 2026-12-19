@@ -52,6 +52,8 @@ def main():
         if t.get("category") not in cat_ids:
             errors.append(f"UNKNOWN CATEGORY '{t.get('category')}' for task '{tid}'")
 
+    coverage_rows = []
+
     for calc_entry in catalog.get("calculators", []):
         cid = calc_entry["id"]
         hw = load_json(calc_entry["hardware_file"])
@@ -86,6 +88,7 @@ def main():
         shift_layers = set(hw.get("shift_layers", {}).keys())
         soft_slots = hw.get("display", {}).get("soft_menu_slots", 0)
 
+        calc_implemented = set()
         for p_file in calc_entry.get("procedure_files", []):
             pack = load_json(p_file)
             if not pack:
@@ -101,6 +104,7 @@ def main():
                 if tid in seen_tasks:
                     errors.append(f"DUPLICATE PROCEDURE for '{tid}' in {p_file}")
                 seen_tasks.add(tid)
+                calc_implemented.add(tid)
 
                 for idx, step in enumerate(proc.get("steps", []), start=1):
                     stype = step.get("type")
@@ -118,16 +122,111 @@ def main():
                         if mi is None or not (0 <= mi < soft_slots):
                             errors.append(f"INVALID menu_index '{mi}' in {p_file} -> {tid} step {idx} (slots={soft_slots})")
 
-    finish()
+        cov_file = calc_entry.get("coverage_file")
+        if cov_file:
+            cov = load_json(cov_file)
+            if cov:
+                if cov.get("calculator_id") != cid:
+                    errors.append(f"COVERAGE ID MISMATCH in {cov_file}: expected '{cid}', got '{cov.get('calculator_id')}'")
+                if not isinstance(cov.get("manual_title"), str) or not cov.get("manual_title").strip():
+                    errors.append(f"INVALID manual_title in {cov_file}")
+                pages = cov.get("total_manual_pages")
+                if isinstance(pages, bool) or not isinstance(pages, int) or pages < 1:
+                    errors.append(f"INVALID total_manual_pages '{pages}' in {cov_file}")
 
-def finish():
+                not_sup = cov.get("not_supported_tasks")
+                not_sup_set = set()
+                if not isinstance(not_sup, list):
+                    errors.append(f"INVALID not_supported_tasks in {cov_file}: must be an array")
+                else:
+                    for ntid in not_sup:
+                        if ntid not in task_ids:
+                            errors.append(f"UNKNOWN not_supported task_id '{ntid}' in {cov_file}")
+                        if ntid in not_sup_set:
+                            errors.append(f"DUPLICATE not_supported task_id '{ntid}' in {cov_file}")
+                        if ntid in calc_implemented:
+                            errors.append(f"CONFLICT in {cov_file}: '{ntid}' is listed in not_supported_tasks but IS implemented")
+                        not_sup_set.add(ntid)
+
+                chapters = cov.get("chapters")
+                t12_done = t12_total = all_done = all_total = 0
+                if not isinstance(chapters, list) or len(chapters) == 0:
+                    errors.append(f"INVALID chapters in {cov_file}: must be a non-empty array")
+                else:
+                    for cidx, ch in enumerate(chapters, start=1):
+                        if not isinstance(ch, dict):
+                            errors.append(f"INVALID chapter #{cidx} in {cov_file}: must be an object")
+                            continue
+                        if not isinstance(ch.get("chapter"), str) or not ch["chapter"].strip():
+                            errors.append(f"MISSING chapter title in {cov_file} chapter #{cidx}")
+                        tier = ch.get("tier")
+                        if tier not in (1, 2, 3) or isinstance(tier, bool):
+                            errors.append(f"INVALID tier '{tier}' in {cov_file} chapter #{cidx} (expected 1, 2, or 3)")
+                        ptasks = ch.get("planned_tasks")
+                        if not isinstance(ptasks, list) or len(ptasks) == 0:
+                            errors.append(f"INVALID planned_tasks in {cov_file} chapter #{cidx}: must be non-empty array")
+                            continue
+                        for pidx, pt in enumerate(ptasks, start=1):
+                            if not isinstance(pt, dict) or not isinstance(pt.get("title"), str) or not pt["title"].strip():
+                                errors.append(f"INVALID planned_task #{pidx} in {cov_file} chapter #{cidx}")
+                                continue
+                            ptid = pt.get("task_id")
+                            if ptid is not None:
+                                if not isinstance(ptid, str) or ptid not in task_ids:
+                                    errors.append(f"UNKNOWN planned task_id '{ptid}' in {cov_file} chapter #{cidx}")
+                                if ptid in not_sup_set:
+                                    errors.append(f"CONFLICT in {cov_file}: planned task '{ptid}' is also in not_supported_tasks")
+                            is_done = bool(ptid and ptid in calc_implemented)
+                            all_total += 1
+                            if is_done:
+                                all_done += 1
+                            if tier in (1, 2):
+                                t12_total += 1
+                                if is_done:
+                                    t12_done += 1
+
+                supported_canonical = task_ids - not_sup_set
+                parity_done = len(calc_implemented & supported_canonical)
+                parity_total = len(supported_canonical)
+                coverage_rows.append({
+                    "name": hw.get("name", cid),
+                    "id": cid,
+                    "pages": pages if isinstance(pages, int) else 0,
+                    "parity": (parity_done, parity_total),
+                    "t12": (t12_done, t12_total),
+                    "full": (all_done, all_total),
+                })
+
+    finish(coverage_rows)
+
+def fmt_pct(done, total):
+    pct = (done / total * 100.0) if total else 0.0
+    return f"{pct:5.1f}% ({done:2d}/{total:2d})"
+
+def print_coverage_summary(rows):
+    if not rows:
+        return
+    print("\n=== CalcRosetta Manual Coverage Summary ===")
+    hdr = f"{'Calculator':<26} {'Pages':>5}  {'Rosetta Parity':>16}  {'Tier 1+2 Manual':>16}  {'Full Manual':>16}"
+    print(hdr)
+    print("-" * len(hdr))
+    for r in rows:
+        print(
+            f"{r['name']:<26} {r['pages']:>5}  "
+            f"{fmt_pct(*r['parity']):>16}  "
+            f"{fmt_pct(*r['t12']):>16}  "
+            f"{fmt_pct(*r['full']):>16}"
+        )
+
+def finish(coverage_rows=None):
     if errors:
         print(f"VALIDATION FAILED ({len(errors)} error(s)):")
         for e in errors:
             print(f"  [x] {e}")
         sys.exit(1)
     else:
-        print("VALIDATION PASSED: All JSON packs, key_ids, shift layers, and task links are valid.")
+        print("VALIDATION PASSED: All JSON packs, key_ids, shift layers, task links, and coverage manifests are valid.")
+        print_coverage_summary(coverage_rows or [])
         sys.exit(0)
 
 if __name__ == "__main__":

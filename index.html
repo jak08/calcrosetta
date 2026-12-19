@@ -16,7 +16,10 @@
       </div>
     </div>
     <div class="topbar-actions">
-      <label class="btn btn-secondary" title="Drop in any hardware or procedure JSON file at runtime without rebuilding">
+      <button type="button" id="openCoverageBtn" class="btn btn-secondary" title="View manual coverage progress and missing chapters per calculator">
+        📊 Coverage
+      </button>
+      <label class="btn btn-secondary" title="Drop in any hardware, procedure, or coverage JSON file at runtime without rebuilding">
         + Load Local JSON Pack
         <input type="file" id="packUploader" accept=".json" multiple hidden />
       </label>
@@ -71,6 +74,20 @@
       <div id="calcGrid" class="calc-grid"></div>
     </section>
   </main>
+
+  <!-- Manual Coverage Dashboard Modal -->
+  <div id="coverageModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="coverageModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h2 id="coverageModalTitle">Manual Coverage Dashboard</h2>
+          <p id="coverageModalSubtitle" class="modal-subtitle"></p>
+        </div>
+        <button type="button" id="closeCoverageBtn" class="modal-close-btn" aria-label="Close coverage dashboard">×</button>
+      </div>
+      <div id="coverageModalBody" class="modal-body"></div>
+    </div>
+  </div>
 
   <div id="toast" class="toast hidden"></div>
 

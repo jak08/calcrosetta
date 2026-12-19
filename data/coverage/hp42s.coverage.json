@@ -1,0 +1,126 @@
+{
+  "calculator_id": "hp42s",
+  "manual_title": "HP-42S RPN Scientific Calculator Owner's Manual (7th Ed.)",
+  "total_manual_pages": 362,
+  "not_supported_tasks": [
+    "finance.tvm_clear",
+    "finance.tvm_payment",
+    "finance.tvm_pv_fv",
+    "finance.tvm_beg_end",
+    "finance.amortization",
+    "finance.cashflow_npv_irr",
+    "finance.depreciation",
+    "finance.bond_price_yield",
+    "finance.date_math",
+    "finance.percent_change",
+    "base_n.word_size_sign",
+    "base_n.bit_shift_rotate",
+    "base_n.bit_manipulation",
+    "base_n.bit_masks",
+    "base_n.window_scroll",
+    "base_n.double_math_remainder",
+    "base_n.float_switch",
+    "base_n.status_flags",
+    "cas.symbolic_diff_int",
+    "cas.simplify_expand_factor",
+    "cas.equation_writer",
+    "graphing.plot_2d",
+    "graphing.units_convert"
+  ],
+  "chapters": [
+    {
+      "chapter": "Ch. 1–4: Basic Operation, RPN Stack, Modes & Named Variables",
+      "tier": 1,
+      "planned_tasks": [
+        { "title": "Stack Manipulation (x≷y, R↓, R↑, CLx, LASTx)", "task_id": "basics.stack_manipulation" },
+        { "title": "Display Formats (DISP: FIX, SCI, ENG, ALL)", "task_id": "basics.display_formats" },
+        { "title": "Angle Modes (MODES: DEG, RAD, GRAD)", "task_id": "basics.angle_modes" },
+        { "title": "Storage & Recall Arithmetic (Numbered & Named Variables)", "task_id": "basics.storage_recall_arithmetic" }
+      ]
+    },
+    {
+      "chapter": "Ch. 5–6: Real-Number, Trig, Conversions & Probability Functions",
+      "tier": 1,
+      "planned_tasks": [
+        { "title": "Polar ↔ Rectangular Conversion (CONVERT → →POL/→REC)", "task_id": "vectors.polar_to_rect" },
+        { "title": "Sum Multiple Vectors (Resultant)", "task_id": "vectors.sum_resultant" },
+        { "title": "Probability Menu (COMB, PERM, N!, RAN, SEED)", "task_id": null },
+        { "title": "HMS / Time Conversions & Percentage (% / %CH)", "task_id": null }
+      ]
+    },
+    {
+      "chapter": "Ch. 7: Complex Numbers (Native Complex Stack Objects)",
+      "tier": 2,
+      "planned_tasks": [
+        { "title": "Enter & Inspect Complex Objects (COMPLEX menu)", "task_id": "complex.enter_and_inspect" },
+        { "title": "Complex Arithmetic & Transcendentals", "task_id": "complex.arithmetic" },
+        { "title": "Complex Polar ↔ Rectangular Modes (MODES: POLAR/RECT)", "task_id": "complex.polar_rect" }
+      ]
+    },
+    {
+      "chapter": "Ch. 8–11: Keystroke Programming, Alpha, Branching & CUSTOM Menu",
+      "tier": 2,
+      "planned_tasks": [
+        { "title": "Program Mode & Global/Local Labels (PRGM, LBL, END)", "task_id": "programming.mode_and_labels" },
+        { "title": "Execute & Call Subroutines (XEQ, R/S, RTN)", "task_id": "programming.run_and_call" },
+        { "title": "Single-Step, Back-Step & Catalog Editing (SST/BST/GTO)", "task_id": "programming.single_step" },
+        { "title": "Conditionals, Flags (00–99) & Loop Control (ISG/DSE)", "task_id": "programming.conditionals_and_flags" },
+        { "title": "Building Custom Soft Menus (ASSIGN / CUSTOM)", "task_id": null },
+        { "title": "Programmable Menus (VARMENU / MENU / PROMPT / AVIEW)", "task_id": null }
+      ]
+    },
+    {
+      "chapter": "Ch. 12–13: The Solver (SOLVER) & Numerical Integration (∫f(x))",
+      "tier": 2,
+      "planned_tasks": [
+        { "title": "Multi-Variable Solver (MVAR & SOLVER Menu)", "task_id": "solver.find_root" },
+        { "title": "Numerical Integration (∫f(x) Soft Menu)", "task_id": "solver.numerical_integration" }
+      ]
+    },
+    {
+      "chapter": "Ch. 14: Matrices in the HP-42S (MATRIX & SIMQ)",
+      "tier": 2,
+      "planned_tasks": [
+        { "title": "Create & Dimension Matrices (NEWMAT / DIM)", "task_id": "matrices.dimension" },
+        { "title": "Enter & Edit Matrix Elements (EDIT / EDITN)", "task_id": "matrices.enter_elements" },
+        { "title": "Matrix Determinant (MATRIX → DET)", "task_id": "matrices.determinant" },
+        { "title": "Matrix Inverse (MATRIX → INVRT / 1/x)", "task_id": "matrices.inverse" },
+        { "title": "Solve Linear Systems (SIMQ & ÷ on Matrices)", "task_id": "matrices.solve_linear_system" },
+        { "title": "Vector DOT & CROSS Products (MATRIX → DOT/CROSS)", "task_id": "engineering.dot_product" },
+        { "title": "Complex Matrices & Submatrix Indexing (GROW/WRAP)", "task_id": null }
+      ]
+    },
+    {
+      "chapter": "Ch. 15: Statistics, Summation & Curve Fitting (STAT)",
+      "tier": 1,
+      "planned_tasks": [
+        { "title": "Clear Summation Registers (CLΣ)", "task_id": "summation.clear" },
+        { "title": "Accumulate Observations (Σ+)", "task_id": "summation.add_pair" },
+        { "title": "Correct Mistake (Σ−)", "task_id": "summation.undo_pair" },
+        { "title": "Mean (STAT → MEAN)", "task_id": "stats.mean" },
+        { "title": "Standard Deviation (STAT → SDEV)", "task_id": "stats.sdev" },
+        { "title": "Curve Fitting (FIT: LINF, LOGF, EXPF, PWRF, BEST)", "task_id": "stats.linear_regression" },
+        { "title": "Forecasting (FCSTX / FCSTY)", "task_id": "stats.forecast_y" },
+        { "title": "Weighted Mean (STAT → WMEAN)", "task_id": "engineering.weighted_mean" },
+        { "title": "Root Mean Square (RMS) from Σ Registers", "task_id": "engineering.rms" }
+      ]
+    },
+    {
+      "chapter": "Ch. 16: Base Operations (BASE: HEX/DEC/OCT/BIN & LOGIC)",
+      "tier": 2,
+      "planned_tasks": [
+        { "title": "Base Conversions (HEX, DEC, OCT, BIN)", "task_id": "base_n.mode_convert" },
+        { "title": "Bitwise Logic Functions (AND, OR, XOR, NOT, BIT?)", "task_id": "base_n.bitwise_logic" }
+      ]
+    },
+    {
+      "chapter": "Ch. 11 & App. B–D: Graphics Plotting, Printing & HP-41 Compatibility",
+      "tier": 3,
+      "planned_tasks": [
+        { "title": "Infrared Printing & Plotting (PRINT / PRA / PRX / PRLCD)", "task_id": null },
+        { "title": "Pixel Graphics Commands (PIXEL / AGRAPH)", "task_id": null },
+        { "title": "System & Control Flags Reference (Flags 11–80)", "task_id": null }
+      ]
+    }
+  ]
+}

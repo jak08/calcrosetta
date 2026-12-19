@@ -1,0 +1,106 @@
+{
+  "calculator_id": "ti30xpro",
+  "manual_title": "TI-30X Pro MathPrint Guidebook (UK/EU)",
+  "total_manual_pages": 80,
+  "not_supported_tasks": [
+    "programming.mode_and_labels",
+    "programming.run_and_call",
+    "programming.single_step",
+    "programming.conditionals_and_flags",
+    "finance.tvm_clear",
+    "finance.tvm_payment",
+    "finance.tvm_pv_fv",
+    "finance.tvm_beg_end",
+    "finance.amortization",
+    "finance.cashflow_npv_irr",
+    "finance.depreciation",
+    "finance.bond_price_yield",
+    "finance.date_math",
+    "finance.percent_change",
+    "base_n.mode_convert",
+    "base_n.word_size_sign",
+    "base_n.bitwise_logic",
+    "base_n.bit_shift_rotate",
+    "base_n.bit_manipulation",
+    "base_n.bit_masks",
+    "base_n.window_scroll",
+    "base_n.double_math_remainder",
+    "base_n.float_switch",
+    "base_n.status_flags",
+    "cas.symbolic_diff_int",
+    "cas.simplify_expand_factor",
+    "cas.equation_writer",
+    "graphing.plot_2d"
+  ],
+  "chapters": [
+    {
+      "chapter": "Getting Started: Home Screen, Modes, History & Memory Variables",
+      "tier": 1,
+      "planned_tasks": [
+        { "title": "History, Ans & Expression Editing", "task_id": "basics.stack_manipulation" },
+        { "title": "Display Formats (NORM/SCI/ENG, FLOAT/FIX, MathPrint & ◄►)", "task_id": "basics.display_formats" },
+        { "title": "Angle Modes (DEG, RAD, GRAD)", "task_id": "basics.angle_modes" },
+        { "title": "Store & Recall Memory Variables (x, y, z, t, a, b, c, d)", "task_id": "basics.storage_recall_arithmetic" }
+      ]
+    },
+    {
+      "chapter": "Math Functions: Trig, Logs, Calculus, Conversions & Probability",
+      "tier": 1,
+      "planned_tasks": [
+        { "title": "Polar ↔ Rectangular Conversions (2nd angle)", "task_id": "vectors.polar_to_rect" },
+        { "title": "Numerical Derivative (d/dx) & Definite Integral (∫)", "task_id": "solver.numerical_integration" },
+        { "title": "Physical Unit Conversions & Scientific Constants (2nd convert)", "task_id": "graphing.units_convert" },
+        { "title": "Fractions, Prime Factoring (Pfactor) & LCM/GCD", "task_id": null },
+        { "title": "Probability (nCr, nPr, !, rand) & Distributions (Normal/Binomial/Poisson)", "task_id": null }
+      ]
+    },
+    {
+      "chapter": "Statistics, Data Editor (L1–L3) & Regressions",
+      "tier": 1,
+      "planned_tasks": [
+        { "title": "Clear Data Editor Lists (L1–L3)", "task_id": "summation.clear" },
+        { "title": "Enter Data Pairs in Data Editor", "task_id": "summation.add_pair" },
+        { "title": "Edit / Delete Observations in L1–L2", "task_id": "summation.undo_pair" },
+        { "title": "1-Var & 2-Var Mean", "task_id": "stats.mean" },
+        { "title": "Sample & Population Standard Deviation (Sx / σx)", "task_id": "stats.sdev" },
+        { "title": "Linear & Curve Regressions (LinReg ax+b)", "task_id": "stats.linear_regression" },
+        { "title": "Regression Forecasting (x' / y')", "task_id": "stats.forecast_y" },
+        { "title": "RMS via 1-Var Σx² & n", "task_id": "engineering.rms" },
+        { "title": "Weighted Mean via Frequency List (FRQ = L2)", "task_id": "engineering.weighted_mean" }
+      ]
+    },
+    {
+      "chapter": "Math Tools: Complex Numbers, Vectors & Matrices",
+      "tier": 2,
+      "planned_tasks": [
+        { "title": "Enter & Inspect Complex Numbers (i, real/imag/conj)", "task_id": "complex.enter_and_inspect" },
+        { "title": "Complex Arithmetic", "task_id": "complex.arithmetic" },
+        { "title": "Complex Polar ↔ Rectangular (►r∠θ / ►a+bi)", "task_id": "complex.polar_rect" },
+        { "title": "Vector Addition & Resultant", "task_id": "vectors.sum_resultant" },
+        { "title": "Vector Dot & Cross Product (2nd vector)", "task_id": "engineering.dot_product" },
+        { "title": "Dimension Matrices [A]–[C] (up to 3×3)", "task_id": "matrices.dimension" },
+        { "title": "Enter Matrix Elements", "task_id": "matrices.enter_elements" },
+        { "title": "Matrix Determinant (det)", "task_id": "matrices.determinant" },
+        { "title": "Matrix Inverse ([A]⁻¹)", "task_id": "matrices.inverse" },
+        { "title": "Solve Linear Systems (sys-solv / rref)", "task_id": "matrices.solve_linear_system" }
+      ]
+    },
+    {
+      "chapter": "Math Tools: Equation Solvers (num-solv, poly-solv, sys-solv)",
+      "tier": 2,
+      "planned_tasks": [
+        { "title": "Numerical Equation Solver (num-solv) & Polynomial Roots (poly-solv)", "task_id": "solver.find_root" },
+        { "title": "Expression Evaluation Tool (expr-eval)", "task_id": null }
+      ]
+    },
+    {
+      "chapter": "Math Tools: Function Table, List Formulas & Stored Operations",
+      "tier": 3,
+      "planned_tasks": [
+        { "title": "Generate f(x) & g(x) Function Tables (table)", "task_id": null },
+        { "title": "Data Editor List Formulas (Add/Edit Formula)", "task_id": null },
+        { "title": "Stored Repeating Operations (op)", "task_id": null }
+      ]
+    }
+  ]
+}

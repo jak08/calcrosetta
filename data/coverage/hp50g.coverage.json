@@ -1,0 +1,157 @@
+{
+  "calculator_id": "hp50g",
+  "manual_title": "HP 50g Graphing Calculator User's Guide",
+  "total_manual_pages": 887,
+  "not_supported_tasks": [
+    "finance.cashflow_npv_irr",
+    "finance.depreciation",
+    "finance.bond_price_yield",
+    "base_n.bit_manipulation",
+    "base_n.bit_masks",
+    "base_n.window_scroll",
+    "base_n.double_math_remainder",
+    "base_n.float_switch",
+    "base_n.status_flags"
+  ],
+  "chapters": [
+    {
+      "chapter": "Ch. 1–2: Getting Started, Modes, Flag 117, RPN Stack, EQW & Variables",
+      "tier": 1,
+      "planned_tasks": [
+        { "title": "Infinite RPL Stack Manipulation (DUP, SWAP, DROP, Interactive Stack, UNDO)", "task_id": "basics.stack_manipulation" },
+        { "title": "Operating Modes (RPN/ALG), Display Formats & Flag 117 Soft Menus", "task_id": "basics.display_formats" },
+        { "title": "Angle Modes (DEG/RAD/GRAD) & Coordinate Systems", "task_id": "basics.angle_modes" },
+        { "title": "Variables, Directories & HOME Filesystem (STO▸, VAR, UPDIR)", "task_id": "basics.storage_recall_arithmetic" },
+        { "title": "Build Expressions in the 2D Equation Writer (EQW)", "task_id": "cas.equation_writer" }
+      ]
+    },
+    {
+      "chapter": "Ch. 3: Real Numbers, Percentages, Physical Units & CONVERT",
+      "tier": 1,
+      "planned_tasks": [
+        { "title": "Attach & Convert Physical Units (UNITS, ↰ Convert, UBASE)", "task_id": "graphing.units_convert" },
+        { "title": "Percentage Functions (%, %CH, %T)", "task_id": "finance.percent_change" },
+        { "title": "Built-In Physical Constants Library (CONST / CONLIB)", "task_id": null }
+      ]
+    },
+    {
+      "chapter": "Ch. 4: Calculations with Complex Numbers ((a,b), i & CMPLX)",
+      "tier": 1,
+      "planned_tasks": [
+        { "title": "Enter & Inspect Complex Ordered Pairs ((a,b), ↰ i, RE/IM/CONJ)", "task_id": "complex.enter_and_inspect" },
+        { "title": "Complex Arithmetic & Transcendentals", "task_id": "complex.arithmetic" },
+        { "title": "Complex Polar ↔ Rectangular (ABS, ARG, RECT/CYLIN)", "task_id": "complex.polar_rect" }
+      ]
+    },
+    {
+      "chapter": "Ch. 5: Symbolic Algebra & Polynomial CAS (ALG Menu)",
+      "tier": 2,
+      "planned_tasks": [
+        { "title": "Symbolic Simplify, Expand, Factor & Partial Fractions (ALG)", "task_id": "cas.simplify_expand_factor" },
+        { "title": "Trigonometric & Log/Exp Rewriting (TRIG, EXP&LN, REWRITE)", "task_id": null },
+        { "title": "Polynomial Arithmetic (PROOT, PTAYL, QUOT, REMAINDER)", "task_id": null }
+      ]
+    },
+    {
+      "chapter": "Ch. 6–7: Single & Multiple Equation Solvers + Built-In Finance TVM",
+      "tier": 2,
+      "planned_tasks": [
+        { "title": "Numerical & Symbolic Root Finding (NUM.SLV, EQ, S.SLV → SOLVE)", "task_id": "solver.find_root" },
+        { "title": "TVM Clear & Variable Setup (FINANCE)", "task_id": "finance.tvm_clear" },
+        { "title": "TVM Loan Payment / Mortgage PMT", "task_id": "finance.tvm_payment" },
+        { "title": "TVM Present Value / Future Value", "task_id": "finance.tvm_pv_fv" },
+        { "title": "TVM Payment Timing (End vs Begin)", "task_id": "finance.tvm_beg_end" },
+        { "title": "Loan Amortization Schedule (AMORT)", "task_id": "finance.amortization" },
+        { "title": "Multiple Equation Solver (MES / MSLV)", "task_id": null }
+      ]
+    },
+    {
+      "chapter": "Ch. 8–9: Lists & Vector Operations (MTH → LIST / VECTR)",
+      "tier": 1,
+      "planned_tasks": [
+        { "title": "Polar/Cylindrical ↔ Rectangular Coordinates (→V2, RECT/CYLIN/SPHER)", "task_id": "vectors.polar_to_rect" },
+        { "title": "Sum Multiple Vectors (Resultant)", "task_id": "vectors.sum_resultant" },
+        { "title": "Dot & Cross Products (VECTR → DOT / CROSS)", "task_id": "engineering.dot_product" },
+        { "title": "Weighted Mean via List Operations (ΣLIST)", "task_id": "engineering.weighted_mean" },
+        { "title": "Functional List Processing (SEQ, MAP, ΔLIST, ΠLIST)", "task_id": null }
+      ]
+    },
+    {
+      "chapter": "Ch. 10–11: Matrices & Linear Algebra (MTRW, MATRICES, LIN.S)",
+      "tier": 2,
+      "planned_tasks": [
+        { "title": "Dimension Matrices (CON, IDN, RDM)", "task_id": "matrices.dimension" },
+        { "title": "Enter Matrix Elements in Matrix Writer (MTRW)", "task_id": "matrices.enter_elements" },
+        { "title": "Matrix Determinant (MATRICES → NORM → DET)", "task_id": "matrices.determinant" },
+        { "title": "Matrix Inverse (Native 1/X)", "task_id": "matrices.inverse" },
+        { "title": "Solve Linear Systems (b ÷ A, LSQ, RREF, NUM.SLV)", "task_id": "matrices.solve_linear_system" },
+        { "title": "Eigenvalues, Eigenvectors, LU/QR/SVD Factorizations", "task_id": null }
+      ]
+    },
+    {
+      "chapter": "Ch. 12: 2D & 3D Graphics, Tables & PPAR",
+      "tier": 2,
+      "planned_tasks": [
+        { "title": "Plot a 2D Function (↰ Y=, ↰ WIN, ↰ GRAPH, TRACE, FCN)", "task_id": "graphing.plot_2d" },
+        { "title": "Polar, Parametric & Conic 2D Plots + Function Tables (TBLSET/TABLE)", "task_id": null },
+        { "title": "3D Surface Plotting (Fast3D, Wireframe, Ps-Contour)", "task_id": null }
+      ]
+    },
+    {
+      "chapter": "Ch. 13–16: Symbolic Calculus, Multivariable, Vector Calculus & ODEs",
+      "tier": 2,
+      "planned_tasks": [
+        { "title": "Symbolic Derivative & Indefinite Integral (DERVX, DERIV, INTVX, RISCH)", "task_id": "cas.symbolic_diff_int" },
+        { "title": "Definite Numerical Integration (∫ + ↱ →NUM Romberg)", "task_id": "solver.numerical_integration" },
+        { "title": "Limits, Taylor Series & Symbolic Infinite Sums (lim, TAYLR, Σ)", "task_id": null },
+        { "title": "Differential Equations & Laplace/Fourier Transforms (DESOLVE, LAP, FFT)", "task_id": null }
+      ]
+    },
+    {
+      "chapter": "Ch. 17–18: Probability, Distributions & Statistics (ΣDAT / STAT)",
+      "tier": 1,
+      "planned_tasks": [
+        { "title": "Clear ΣDAT Statistics Matrix (STAT → DATA → CLΣ)", "task_id": "summation.clear" },
+        { "title": "Accumulate Observations (Σ+)", "task_id": "summation.add_pair" },
+        { "title": "Remove Last Row (Σ−)", "task_id": "summation.undo_pair" },
+        { "title": "1-Var / Multi-Var Mean (STAT → 1VAR → MEAN)", "task_id": "stats.mean" },
+        { "title": "Sample & Population Std Dev (SDEV / PSDEV)", "task_id": "stats.sdev" },
+        { "title": "Linear & Curve Regression (STAT → FIT → LR, CORR, BESTFIT)", "task_id": "stats.linear_regression" },
+        { "title": "Regression Forecasting (PREDV / PRED)", "task_id": "stats.forecast_y" },
+        { "title": "RMS via STAT → SUMS (ΣX2 & NΣ)", "task_id": "engineering.rms" },
+        { "title": "Hypothesis Tests, Confidence Intervals & Probability Distributions", "task_id": null }
+      ]
+    },
+    {
+      "chapter": "Ch. 19: Numbers in Different Bases (BASE, # Integers, LOGIC, BIT/BYTE)",
+      "tier": 2,
+      "planned_tasks": [
+        { "title": "Switch & Convert HEX/DEC/OCT/BIN (# prefix, R→B, B→R)", "task_id": "base_n.mode_convert" },
+        { "title": "Set Binary Word Size (STWS / RCWS, 1–64 bits)", "task_id": "base_n.word_size_sign" },
+        { "title": "Bitwise Logic (BASE → LOGIC: AND, OR, XOR, NOT)", "task_id": "base_n.bitwise_logic" },
+        { "title": "Bit & Byte Shifts/Rotates (BIT: RL/SL/ASR/SR/RR; BYTE)", "task_id": "base_n.bit_shift_rotate" }
+      ]
+    },
+    {
+      "chapter": "Ch. 20–21 & 24: User RPL Programming, Debugging, Custom Menus & Flags",
+      "tier": 2,
+      "planned_tasks": [
+        { "title": "Create Structured User RPL Programs (« » & STO▸)", "task_id": "programming.mode_and_labels" },
+        { "title": "Run & Call Programs via VAR Soft Menu", "task_id": "programming.run_and_call" },
+        { "title": "Interactive RPL Debugger (PRG → RUN: DBUG, SST, SST↓, HALT)", "task_id": "programming.single_step" },
+        { "title": "Branching, Loops & System/User Flags (IF/FOR/WHILE, SF/CF/FS?)", "task_id": "programming.conditionals_and_flags" },
+        { "title": "Custom Soft Menus (CST / TMENU) & User-Defined Keys (ASN)", "task_id": null }
+      ]
+    },
+    {
+      "chapter": "Ch. 22–23 & 25–27: GROBs, Strings, Date/Time, SD Cards & Equation Library",
+      "tier": 3,
+      "planned_tasks": [
+        { "title": "Date & Time Calculations (TIME → DDAYS, DATE+, Alarms)", "task_id": "finance.date_math" },
+        { "title": "Programmatic Graphics, GROBs & Animation (PICT, LINE, ANIMATE)", "task_id": null },
+        { "title": "SD Card Storage, Ports 0–2 & Installing Libraries", "task_id": null },
+        { "title": "Built-In Physics & Engineering Equation Library (EQNLIB)", "task_id": null }
+      ]
+    }
+  ]
+}

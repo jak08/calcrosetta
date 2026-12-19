@@ -1,0 +1,113 @@
+{
+  "calculator_id": "fx9910cw",
+  "manual_title": "Casio fx-9910CW (2nd Edition) User's Guide",
+  "total_manual_pages": 159,
+  "not_supported_tasks": [
+    "programming.mode_and_labels",
+    "programming.run_and_call",
+    "programming.single_step",
+    "programming.conditionals_and_flags",
+    "finance.tvm_clear",
+    "finance.tvm_payment",
+    "finance.tvm_pv_fv",
+    "finance.tvm_beg_end",
+    "finance.amortization",
+    "finance.cashflow_npv_irr",
+    "finance.depreciation",
+    "finance.bond_price_yield",
+    "finance.date_math",
+    "finance.percent_change",
+    "base_n.word_size_sign",
+    "base_n.bit_shift_rotate",
+    "base_n.bit_manipulation",
+    "base_n.bit_masks",
+    "base_n.window_scroll",
+    "base_n.double_math_remainder",
+    "base_n.float_switch",
+    "base_n.status_flags",
+    "cas.symbolic_diff_int",
+    "cas.simplify_expand_factor",
+    "cas.equation_writer",
+    "graphing.plot_2d"
+  ],
+  "chapters": [
+    {
+      "chapter": "Basic Calculations: History, FORMAT, SETTINGS & Variables (A–F, x, y, z)",
+      "tier": 1,
+      "planned_tasks": [
+        { "title": "Calculation History, Replay & Ans", "task_id": "basics.stack_manipulation" },
+        { "title": "Display Formats (FORMAT Exact/Decimal, Fix/Sci/Norm, SETTINGS)", "task_id": "basics.display_formats" },
+        { "title": "Angle Units (SETTINGS: Degree / Radian / Gradian)", "task_id": "basics.angle_modes" },
+        { "title": "Persistent Variables (VARIABLE: A–F, x, y, z)", "task_id": "basics.storage_recall_arithmetic" }
+      ]
+    },
+    {
+      "chapter": "Function Calculations: Trig, Polar/Rect, Calculus, Constants & Unit Conv",
+      "tier": 1,
+      "planned_tasks": [
+        { "title": "Polar ↔ Rectangular Conversions (CATALOG → Angle/Coord)", "task_id": "vectors.polar_to_rect" },
+        { "title": "Numerical Integration (∫) & Derivative (d/dx) via Function Analysis", "task_id": "solver.numerical_integration" },
+        { "title": "Unit Conversions & Scientific Constants (CATALOG)", "task_id": "graphing.units_convert" },
+        { "title": "Defining Equations f(x) & g(x) (FUNCTION Key)", "task_id": null },
+        { "title": "Engineering Symbols (k, M, G, μ, n) & Prime Factorization", "task_id": null }
+      ]
+    },
+    {
+      "chapter": "Statistics App: 1-Var / 2-Var Editor, Regressions & Forecasting",
+      "tier": 1,
+      "planned_tasks": [
+        { "title": "Clear Statistics Editor Data", "task_id": "summation.clear" },
+        { "title": "Enter Data Pairs in Statistics Editor", "task_id": "summation.add_pair" },
+        { "title": "Edit / Delete Rows in Statistics Editor", "task_id": "summation.undo_pair" },
+        { "title": "1-Var / 2-Var Mean (x̄, ȳ)", "task_id": "stats.mean" },
+        { "title": "Standard Deviation (sx / σx)", "task_id": "stats.sdev" },
+        { "title": "Linear & Curve Regression (y = a + bx)", "task_id": "stats.linear_regression" },
+        { "title": "Forecasting (x̂ / ŷ via CATALOG → Regression)", "task_id": "stats.forecast_y" },
+        { "title": "RMS via 1-Var Σx² & n", "task_id": "engineering.rms" },
+        { "title": "Weighted Mean via Frequency Column (TOOLS → Frequency ON)", "task_id": "engineering.weighted_mean" }
+      ]
+    },
+    {
+      "chapter": "Equation & Inequality Apps: Simultaneous, Polynomial & Solver",
+      "tier": 2,
+      "planned_tasks": [
+        { "title": "Equation App: Solver, Simultaneous (2–4 unknowns) & Polynomial (2nd–4th)", "task_id": "solver.find_root" },
+        { "title": "Inequality App (2nd to 4th Degree Inequalities)", "task_id": null }
+      ]
+    },
+    {
+      "chapter": "Complex, Matrix & Vector Apps (MatA–MatD, VctA–VctD)",
+      "tier": 2,
+      "planned_tasks": [
+        { "title": "Complex App: Enter & Inspect (a+bi, ReP/ImP/Conjg)", "task_id": "complex.enter_and_inspect" },
+        { "title": "Complex App: Arithmetic", "task_id": "complex.arithmetic" },
+        { "title": "Complex App: Polar ↔ Rectangular (FORMAT / CATALOG)", "task_id": "complex.polar_rect" },
+        { "title": "Vector App: Addition & Resultant", "task_id": "vectors.sum_resultant" },
+        { "title": "Vector App: Dot & Cross Product (CATALOG → Vector Calc)", "task_id": "engineering.dot_product" },
+        { "title": "Matrix App: Define Dimensions (MatA–MatD, up to 4×4)", "task_id": "matrices.dimension" },
+        { "title": "Matrix App: Enter Elements", "task_id": "matrices.enter_elements" },
+        { "title": "Matrix App: Determinant (Det)", "task_id": "matrices.determinant" },
+        { "title": "Matrix App: Inverse (MatA⁻¹)", "task_id": "matrices.inverse" },
+        { "title": "Matrix App / Equation App: Solve Ax = b", "task_id": "matrices.solve_linear_system" }
+      ]
+    },
+    {
+      "chapter": "Base-N App: DEC/HEX/BIN/OCT & Bitwise Logic",
+      "tier": 2,
+      "planned_tasks": [
+        { "title": "Base-N Mode Switching & Conversions (DEC/HEX/BIN/OCT)", "task_id": "base_n.mode_convert" },
+        { "title": "Base-N Bitwise Logic (and, or, xor, xnor, Not, Neg)", "task_id": "base_n.bitwise_logic" }
+      ]
+    },
+    {
+      "chapter": "Advanced Apps: Distribution, Spreadsheet, Table, Ratio, Math Box & QR",
+      "tier": 3,
+      "planned_tasks": [
+        { "title": "Distribution App (Normal PD/CD, InvNormal, Binomial, Poisson)", "task_id": null },
+        { "title": "Spreadsheet App (Formulas, Fill, Cell References)", "task_id": null },
+        { "title": "Table App (f(x), g(x) Value Tables) & Ratio App", "task_id": null },
+        { "title": "Math Box (Dice Roll / Coin Toss) & QR Code Graphing", "task_id": null }
+      ]
+    }
+  ]
+}

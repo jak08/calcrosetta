@@ -7,6 +7,8 @@ const state = {
   tasksDoc: null,
   hardware: {},     // id -> hardware json
   procedures: {},   // calc_id -> { task_id -> procedure }
+  coverage: {},     // calc_id -> coverage manifest json
+  expandedCoverageCalcs: new Set(),
   searchQuery: "",
   hideEmptyCategories: true,
   supportedOnly: false,
@@ -56,6 +58,12 @@ async function loadInitialData() {
         const pack = await (await fetch(pf)).json();
         registerProcedurePack(pack);
       }
+      if (c.coverage_file) {
+        try {
+          const covRes = await fetch(c.coverage_file);
+          if (covRes.ok) registerCoverage(await covRes.json());
+        } catch (_) { /* optional coverage file */ }
+      }
     }
   } catch (err) {
     if (window.__CALC_ROSETTA_BUNDLE__) {
@@ -64,6 +72,7 @@ async function loadInitialData() {
       state.tasksDoc = b.tasks;
       Object.values(b.hardware).forEach(registerHardware);
       Object.values(b.procedures).forEach(packs => packs.forEach(registerProcedurePack));
+      if (b.coverage) Object.values(b.coverage).forEach(registerCoverage);
     } else {
       showToast("Error loading data packs. Run via a local web server or check data/bundle.js.");
     }
@@ -84,6 +93,12 @@ function registerProcedurePack(pack) {
       _packTopic: pack.topic,
       _manualRef: pack.manual_reference
     };
+  }
+}
+
+function registerCoverage(cov) {
+  if (cov && cov.calculator_id) {
+    state.coverage[cov.calculator_id] = cov;
   }
 }
 
@@ -162,6 +177,27 @@ function bindUI() {
     renderStage();
   });
 
+  const openCoverageBtn = document.getElementById("openCoverageBtn");
+  const closeCoverageBtn = document.getElementById("closeCoverageBtn");
+  const coverageModal = document.getElementById("coverageModal");
+
+  const closeCoverageModal = () => {
+    coverageModal.classList.add("hidden");
+  };
+  openCoverageBtn.addEventListener("click", () => {
+    renderCoverageModal();
+    coverageModal.classList.remove("hidden");
+  });
+  closeCoverageBtn.addEventListener("click", closeCoverageModal);
+  coverageModal.addEventListener("click", (e) => {
+    if (e.target === coverageModal) closeCoverageModal();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !coverageModal.classList.contains("hidden")) {
+      closeCoverageModal();
+    }
+  });
+
   document.getElementById("packUploader").addEventListener("change", async (e) => {
     const files = Array.from(e.target.files || []);
     let loaded = 0;
@@ -174,6 +210,9 @@ function bindUI() {
           loaded++;
         } else if (json.procedures && json.calculator_id) {
           registerProcedurePack(json);
+          loaded++;
+        } else if (json.chapters && json.calculator_id) {
+          registerCoverage(json);
           loaded++;
         } else if (json.tasks && json.categories) {
           state.tasksDoc = json;
@@ -188,6 +227,7 @@ function bindUI() {
       showToast(`Loaded ${loaded} local JSON pack(s) dynamically — no rebuild needed!`);
       renderSidebar();
       renderStage();
+      if (!coverageModal.classList.contains("hidden")) renderCoverageModal();
     }
     e.target.value = "";
   });
@@ -698,6 +738,271 @@ function renderKeypad(hw, proc, activeStep) {
 
   chassis.appendChild(keypad);
   return chassis;
+}
+
+function computeCalculatorCoverage(calcId) {
+  const allTasks = state.tasksDoc ? state.tasksDoc.tasks : [];
+  const allTaskIds = new Set(allTasks.map(t => t.id));
+  const implemented = new Set(Object.keys(state.procedures[calcId] || {}));
+  const cov = state.coverage[calcId];
+
+  const notSupported = new Set((cov && cov.not_supported_tasks) || []);
+  const supportedCanonical = [...allTaskIds].filter(tid => !notSupported.has(tid));
+  const parityDone = supportedCanonical.filter(tid => implemented.has(tid)).length;
+  const parityTotal = supportedCanonical.length;
+
+  let t12Done = 0, t12Total = 0, fullDone = 0, fullTotal = 0;
+  const chapters = [];
+
+  if (cov && Array.isArray(cov.chapters)) {
+    for (const ch of cov.chapters) {
+      let chDone = 0;
+      const items = (ch.planned_tasks || []).map(pt => {
+        const isDone = Boolean(pt.task_id && implemented.has(pt.task_id));
+        const inCanonical = Boolean(pt.task_id && allTaskIds.has(pt.task_id));
+        if (isDone) chDone++;
+        fullTotal++;
+        if (isDone) fullDone++;
+        if (ch.tier === 1 || ch.tier === 2) {
+          t12Total++;
+          if (isDone) t12Done++;
+        }
+        return { title: pt.title, taskId: pt.task_id, isDone, inCanonical };
+      });
+      chapters.push({
+        chapter: ch.chapter,
+        tier: ch.tier,
+        done: chDone,
+        total: items.length,
+        items
+      });
+    }
+  }
+
+  return {
+    cov,
+    parity: { done: parityDone, total: parityTotal, pct: parityTotal ? (parityDone / parityTotal) * 100 : 0 },
+    t12: { done: t12Done, total: t12Total, pct: t12Total ? (t12Done / t12Total) * 100 : 0 },
+    full: { done: fullDone, total: fullTotal, pct: fullTotal ? (fullDone / fullTotal) * 100 : 0 },
+    notSupportedCount: notSupported.size,
+    chapters
+  };
+}
+
+function renderCoverageModal() {
+  const body = document.getElementById("coverageModalBody");
+  const subtitle = document.getElementById("coverageModalSubtitle");
+  if (!body || !subtitle) return;
+
+  const calcs = Object.values(state.hardware);
+  let totalPages = 0;
+  let totalProcs = 0;
+  for (const hw of calcs) {
+    totalProcs += Object.keys(state.procedures[hw.id] || {}).length;
+    if (state.coverage[hw.id] && state.coverage[hw.id].total_manual_pages) {
+      totalPages += state.coverage[hw.id].total_manual_pages;
+    }
+  }
+  subtitle.textContent =
+    `${calcs.length} calculators · ${totalProcs} documented procedures · ${totalPages.toLocaleString()} manual pages tracked · Click any calculator to inspect chapters`;
+
+  body.innerHTML = "";
+  const grid = document.createElement("div");
+  grid.className = "cov-grid";
+
+  const tierLabels = { 1: "Tier 1 · Core", 2: "Tier 2 · Signature", 3: "Tier 3 · Reference" };
+
+  for (const hw of calcs) {
+    const stats = computeCalculatorCoverage(hw.id);
+    const isExpanded = state.expandedCoverageCalcs.has(hw.id);
+
+    const card = document.createElement("div");
+    card.className = "cov-card" + (isExpanded ? " is-expanded" : "");
+    card.dataset.calcId = hw.id;
+
+    const trigger = document.createElement("button");
+    trigger.type = "button";
+    trigger.className = "cov-card-trigger";
+    trigger.setAttribute("aria-expanded", String(isExpanded));
+    trigger.onclick = () => {
+      if (state.expandedCoverageCalcs.has(hw.id)) {
+        state.expandedCoverageCalcs.delete(hw.id);
+      } else {
+        state.expandedCoverageCalcs.add(hw.id);
+      }
+      renderCoverageModal();
+    };
+
+    const head = document.createElement("div");
+    head.className = "cov-card-head";
+
+    const titleWrap = document.createElement("div");
+    const titleRow = document.createElement("div");
+    titleRow.className = "cov-card-title-row";
+
+    const titleEl = document.createElement("span");
+    titleEl.className = "cov-card-title";
+    titleEl.textContent = hw.name;
+
+    const badge = document.createElement("span");
+    badge.className = "paradigm-badge";
+    badge.textContent = hw.paradigm;
+
+    titleRow.append(titleEl, badge);
+
+    const metaEl = document.createElement("div");
+    metaEl.className = "cov-card-meta";
+    metaEl.textContent = stats.cov
+      ? `${stats.cov.manual_title} (${stats.cov.total_manual_pages} pp.)`
+      : `${hw.brand}${hw.year ? " · " + hw.year : ""} (no coverage manifest loaded)`;
+
+    titleWrap.append(titleRow, metaEl);
+
+    const chev = document.createElement("span");
+    chev.className = "cov-chevron";
+    chev.textContent = "▸";
+
+    head.append(titleWrap, chev);
+
+    const bars = document.createElement("div");
+    bars.className = "cov-bars";
+    const barDefs = [
+      { label: "Rosetta Parity (Supported Canonical)", data: stats.parity, cls: "bar-parity" },
+      { label: "Core + Signature (Tier 1–2 Manual)", data: stats.t12, cls: "bar-tier12" },
+      { label: "Full Manual (All Tiers)", data: stats.full, cls: "bar-full" }
+    ];
+    for (const b of barDefs) {
+      const row = document.createElement("div");
+      row.className = "cov-bar-row";
+
+      const lbl = document.createElement("div");
+      lbl.className = "cov-bar-label";
+      const lblName = document.createElement("span");
+      lblName.textContent = b.label;
+      const lblVal = document.createElement("span");
+      lblVal.className = "cov-bar-val";
+      lblVal.textContent = `${b.data.pct.toFixed(1)}% (${b.data.done}/${b.data.total})`;
+      lbl.append(lblName, lblVal);
+
+      const track = document.createElement("div");
+      track.className = "cov-track";
+      const fill = document.createElement("div");
+      fill.className = `cov-fill ${b.cls}`;
+      fill.style.width = `${Math.min(100, Math.max(0, b.data.pct)).toFixed(1)}%`;
+      track.appendChild(fill);
+
+      row.append(lbl, track);
+      bars.appendChild(row);
+    }
+
+    trigger.append(head, bars);
+    card.appendChild(trigger);
+
+    // Expandable Chapter-by-Chapter Checklist
+    const details = document.createElement("div");
+    details.className = "cov-details";
+
+    if (stats.chapters.length > 0) {
+      const chGrid = document.createElement("div");
+      chGrid.className = "cov-chapters";
+
+      for (const ch of stats.chapters) {
+        const chBox = document.createElement("div");
+        chBox.className = "cov-chapter";
+
+        const chHead = document.createElement("div");
+        chHead.className = "cov-chapter-head";
+
+        const chTitle = document.createElement("div");
+        chTitle.className = "cov-chapter-title";
+        chTitle.textContent = ch.chapter;
+
+        const chBadges = document.createElement("div");
+        chBadges.className = "cov-chapter-badges";
+
+        const tierPill = document.createElement("span");
+        tierPill.className = `tier-pill tier-${ch.tier}`;
+        tierPill.textContent = tierLabels[ch.tier] || `Tier ${ch.tier}`;
+
+        const frac = document.createElement("span");
+        frac.className = "cov-chapter-frac";
+        frac.textContent = `${ch.done}/${ch.total}`;
+
+        chBadges.append(tierPill, frac);
+        chHead.append(chTitle, chBadges);
+        chBox.appendChild(chHead);
+
+        const ul = document.createElement("ul");
+        ul.className = "cov-task-list";
+
+        for (const item of ch.items) {
+          const li = document.createElement("li");
+          li.className = "cov-task-item " + (item.isDone ? "is-done" : "is-todo");
+
+          const icon = document.createElement("span");
+          icon.className = "cov-check";
+          icon.textContent = item.isDone ? "✓" : "○";
+          li.appendChild(icon);
+
+          if (item.isDone && item.taskId) {
+            const jumpBtn = document.createElement("button");
+            jumpBtn.type = "button";
+            jumpBtn.className = "cov-task-jump";
+            jumpBtn.textContent = item.title;
+            jumpBtn.title = `Open ${item.taskId} on ${hw.name}`;
+            jumpBtn.onclick = () => {
+              const taskObj = state.tasksDoc.tasks.find(t => t.id === item.taskId);
+              if (!state.activeSlots.includes(hw.id)) {
+                state.activeSlots[0] = hw.id;
+              }
+              state.selectedTaskId = item.taskId;
+              state.stepIndex = {};
+              if (taskObj) state.expandedCategories.add(taskObj.category);
+              document.getElementById("coverageModal").classList.add("hidden");
+              renderSidebar();
+              renderStage();
+            };
+            li.appendChild(jumpBtn);
+          } else {
+            const textSpan = document.createElement("span");
+            textSpan.textContent = item.title;
+            if (item.inCanonical) {
+              const tag = document.createElement("span");
+              tag.className = "cov-task-tag";
+              tag.textContent = "missing proc";
+              textSpan.appendChild(tag);
+            }
+            li.appendChild(textSpan);
+          }
+
+          ul.appendChild(li);
+        }
+
+        chBox.appendChild(ul);
+        chGrid.appendChild(chBox);
+      }
+
+      details.appendChild(chGrid);
+
+      if (stats.notSupportedCount > 0) {
+        const na = document.createElement("div");
+        na.className = "cov-na-note";
+        na.textContent =
+          `${stats.notSupportedCount} canonical task(s) marked N/A for ${hw.name} hardware (excluded from Rosetta Parity denominator).`;
+        details.appendChild(na);
+      }
+    } else {
+      const empty = document.createElement("div");
+      empty.className = "cov-na-note";
+      empty.textContent = `No coverage manifest loaded for ${hw.name}.`;
+      details.appendChild(empty);
+    }
+
+    card.appendChild(details);
+    grid.appendChild(card);
+  }
+
+  body.appendChild(grid);
 }
 
 function showToast(msg) {

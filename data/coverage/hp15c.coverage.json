@@ -1,0 +1,128 @@
+{
+  "calculator_id": "hp15c",
+  "manual_title": "HP 15c Collector's Edition Owner's Handbook (plus Advanced Functions Handbook)",
+  "total_manual_pages": 308,
+  "not_supported_tasks": [
+    "finance.tvm_clear",
+    "finance.tvm_payment",
+    "finance.tvm_pv_fv",
+    "finance.tvm_beg_end",
+    "finance.amortization",
+    "finance.cashflow_npv_irr",
+    "finance.depreciation",
+    "finance.bond_price_yield",
+    "finance.date_math",
+    "finance.percent_change",
+    "base_n.mode_convert",
+    "base_n.word_size_sign",
+    "base_n.bitwise_logic",
+    "base_n.bit_shift_rotate",
+    "base_n.bit_manipulation",
+    "base_n.bit_masks",
+    "base_n.window_scroll",
+    "base_n.double_math_remainder",
+    "base_n.float_switch",
+    "base_n.status_flags",
+    "cas.symbolic_diff_int",
+    "cas.simplify_expand_factor",
+    "cas.equation_writer",
+    "graphing.plot_2d",
+    "graphing.units_convert"
+  ],
+  "chapters": [
+    {
+      "chapter": "Sec. 1 & 5: Getting Started, Display Formats & Continuous Memory",
+      "tier": 1,
+      "planned_tasks": [
+        { "title": "Display Formats (FIX, SCI, ENG)", "task_id": "basics.display_formats" },
+        { "title": "Angle Modes (DEG, RAD, GRD)", "task_id": "basics.angle_modes" }
+      ]
+    },
+    {
+      "chapter": "Sec. 2: Numeric, Trig, Log & Coordinate Functions",
+      "tier": 1,
+      "planned_tasks": [
+        { "title": "Polar ↔ Rectangular Coordinate Conversion", "task_id": "vectors.polar_to_rect" },
+        { "title": "Sum Multiple Vectors (Resultant)", "task_id": "vectors.sum_resultant" },
+        { "title": "Hyperbolic & Inverse Hyperbolic Functions (HYP)", "task_id": null },
+        { "title": "HMS ↔ Decimal Hours & Percentage (% / Δ%)", "task_id": null },
+        { "title": "Combinatorics (Py,x, Cy,x, x!) & Random Numbers", "task_id": null }
+      ]
+    },
+    {
+      "chapter": "Sec. 3: Automatic Memory Stack, LAST X & Data Storage",
+      "tier": 1,
+      "planned_tasks": [
+        { "title": "Stack Manipulation (x≷y, R↓, CLx, LSTx)", "task_id": "basics.stack_manipulation" },
+        { "title": "Storage & Recall Arithmetic (STO/RCL +, −, ×, ÷)", "task_id": "basics.storage_recall_arithmetic" }
+      ]
+    },
+    {
+      "chapter": "Sec. 4: Statistics & Summation Functions (R2–R7)",
+      "tier": 1,
+      "planned_tasks": [
+        { "title": "Clear Summation Registers (f CLEAR Σ)", "task_id": "summation.clear" },
+        { "title": "Accumulate Data Pairs (Σ+)", "task_id": "summation.add_pair" },
+        { "title": "Undo / Correct Pair (g Σ−)", "task_id": "summation.undo_pair" },
+        { "title": "Arithmetic Mean (g x̄)", "task_id": "stats.mean" },
+        { "title": "Sample Standard Deviation (g s)", "task_id": "stats.sdev" },
+        { "title": "Linear Regression (f L.R.)", "task_id": "stats.linear_regression" },
+        { "title": "Forecast ŷ & Correlation r (f ŷ,r)", "task_id": "stats.forecast_y" },
+        { "title": "Off-Label Dot Product, RMS & Weighted Mean via R2–R7", "task_id": "engineering.dot_product" },
+        { "title": "Root Mean Square (RMS) from R4 & R2", "task_id": "engineering.rms" },
+        { "title": "Weighted Mean from R7 & R3", "task_id": "engineering.weighted_mean" }
+      ]
+    },
+    {
+      "chapter": "Sec. 6–10: Keystroke Programming, Subroutines & Index Loops",
+      "tier": 2,
+      "planned_tasks": [
+        { "title": "Program Mode & Labels (g P/R, f LBL, USER)", "task_id": "programming.mode_and_labels" },
+        { "title": "Run & Call Subroutines (GSB, R/S, g RTN)", "task_id": "programming.run_and_call" },
+        { "title": "Single-Stepping & Editing (SST, g BST, GTO)", "task_id": "programming.single_step" },
+        { "title": "Conditionals, Flags (0–9) & Loop Counters (ISG/DSE)", "task_id": "programming.conditionals_and_flags" },
+        { "title": "Indirect Addressing via Index Register I / (i)", "task_id": null }
+      ]
+    },
+    {
+      "chapter": "Sec. 11: Calculating With Complex Numbers (Re/Im Dual Stack)",
+      "tier": 2,
+      "planned_tasks": [
+        { "title": "Enter & Inspect Complex Numbers (f I, f Re≷Im)", "task_id": "complex.enter_and_inspect" },
+        { "title": "Complex Arithmetic & Transcendental Functions", "task_id": "complex.arithmetic" },
+        { "title": "Complex Polar ↔ Rectangular Conversion", "task_id": "complex.polar_rect" }
+      ]
+    },
+    {
+      "chapter": "Sec. 12: Calculating With Matrices (A–E, up to 8×8)",
+      "tier": 2,
+      "planned_tasks": [
+        { "title": "Dimension Matrices (f DIM A–E)", "task_id": "matrices.dimension" },
+        { "title": "Enter & Inspect Elements (USER auto-increment)", "task_id": "matrices.enter_elements" },
+        { "title": "Matrix Determinant (f MATRIX 9)", "task_id": "matrices.determinant" },
+        { "title": "Matrix Inverse (1/x on Descriptor)", "task_id": "matrices.inverse" },
+        { "title": "Solve Linear Systems Ax = b (÷ on Descriptors)", "task_id": "matrices.solve_linear_system" },
+        { "title": "Complex Matrices (f Py,x / f Cy,x Real-Complex Transforms)", "task_id": null },
+        { "title": "LU Decomposition, Row/Frobenius Norms & Residuals", "task_id": null }
+      ]
+    },
+    {
+      "chapter": "Sec. 13–14: Root Finding (f SOLVE) & Numerical Integration (f ∫y)",
+      "tier": 2,
+      "planned_tasks": [
+        { "title": "Find Root of f(x) = 0 with f SOLVE", "task_id": "solver.find_root" },
+        { "title": "Definite Numerical Integration with f ∫y", "task_id": "solver.numerical_integration" }
+      ]
+    },
+    {
+      "chapter": "App. C–E & AFH: Memory Partitioning, Advanced SOLVE/∫ & Eigenvalues",
+      "tier": 3,
+      "planned_tasks": [
+        { "title": "Reallocating Register/Program Memory (f DIM (i))", "task_id": null },
+        { "title": "Solving Systems of Nonlinear Equations (AFH)", "task_id": null },
+        { "title": "Nested / Double Integration & Improper Integrals (AFH)", "task_id": null },
+        { "title": "Eigenvalues & Eigenvectors Program (AFH)", "task_id": null }
+      ]
+    }
+  ]
+}

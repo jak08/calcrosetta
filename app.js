@@ -4,11 +4,22 @@
  */
 const COMPLETED_LESSONS_STORAGE_KEY = "calcrosetta_completed_lessons_v1";
 
+const LESSON_TRACKS = [
+  { id: "foundations", num: 1, label: "Foundations & Entry Fluency" },
+  { id: "algebra", num: 2, label: "Algebra & Functions" },
+  { id: "trig_vectors", num: 3, label: "Trig, Vectors & Complex" },
+  { id: "stats_prob", num: 4, label: "Statistics & Probability" },
+  { id: "finance", num: 5, label: "Finance & Time Value" },
+  { id: "calculus_graphing", num: 6, label: "Calculus & Graphing" },
+  { id: "linear_algebra", num: 7, label: "Linear Algebra & Matrices" },
+  { id: "base_n_capstones", num: 8, label: "Base-N & Multi-Skill Capstones" }
+];
+
 const state = {
   appMode: "explore",       // "explore" | "lessons"
   catalog: null,
   tasksDoc: null,
-  lessonsDoc: null,
+  lessonsDoc: { version: "1.0.0", lessons: [] },
   hardware: {},     // id -> hardware json
   procedures: {},   // calc_id -> { task_id -> procedure }
   coverage: {},     // calc_id -> coverage manifest json
@@ -30,8 +41,9 @@ const state = {
   practice: {},             // slotIndex -> { active, mistakes, hintsUsed, hintRevealed, completed, armedShift, transitioning }
   selectedLessonId: null,
   lessonCalcId: null,
-  lessonFilterCategory: "all",
-  lessonFilterDifficulty: "all",
+  lessonFilterTrack: "all",
+  lessonFilterTier: "all",
+  lessonFilterTag: "all",
   completedLessons: new Set(),
   lessonStepState: {}       // `${lessonId}::${stepIdx}` -> { value, status, feedback, hintOpen, helpOpen, helpTaskIdx, helpStepIdx, helpBranchId }
 };
@@ -48,14 +60,15 @@ async function init() {
     const firstTask = getFirstTaskInCategoryOrder();
     if (firstTask) state.selectedTaskId = firstTask.id;
   }
-  if (!state.selectedLessonId && state.lessonsDoc && state.lessonsDoc.lessons?.length) {
-    state.selectedLessonId = state.lessonsDoc.lessons[0].id;
+  if (!state.selectedLessonId && state.lessonsDoc?.lessons?.length) {
+    const ordered = getAllLessonsOrdered();
+    if (ordered.length > 0) state.selectedLessonId = ordered[0].id;
   }
   if (!restoredFromHash || state.expandedCategories.size === 0) {
     initDefaultExpandedCategories();
   }
   bindUI();
-  populateLessonCategoryFilter();
+  populateLessonFilters();
   updateTopbarControls();
   applyAppModeVisibility();
   syncUrlHash();
@@ -212,6 +225,24 @@ function initDefaultExpandedCategories() {
   }
 }
 
+function registerLessonsPack(doc) {
+  if (!doc || !Array.isArray(doc.lessons)) return;
+  if (!state.lessonsDoc) state.lessonsDoc = { version: "1.0.0", lessons: [] };
+  const byId = new Map((state.lessonsDoc.lessons || []).map(l => [l.id, l]));
+  for (const lesson of doc.lessons) {
+    if (lesson && lesson.id) {
+      byId.set(lesson.id, {
+        ...lesson,
+        track: lesson.track || doc.track || "foundations",
+        tier: lesson.tier || "Core",
+        order: Number.isInteger(lesson.order) ? lesson.order : 999,
+        tags: Array.isArray(lesson.tags) ? lesson.tags : []
+      });
+    }
+  }
+  state.lessonsDoc.lessons = [...byId.values()];
+}
+
 async function loadInitialData() {
   // Try live HTTP fetch first (works on GitHub Pages, Replit, local http.server).
   // Fall back to window.__CALC_ROSETTA_BUNDLE__ if opened directly via file://.
@@ -223,11 +254,16 @@ async function loadInitialData() {
     state.catalog = catalog;
     state.tasksDoc = tasksDoc;
 
-    if (catalog.lessons_file) {
+    const lessonPaths = [];
+    if (Array.isArray(catalog.lesson_files)) lessonPaths.push(...catalog.lesson_files);
+    if (catalog.lessons_file && !lessonPaths.includes(catalog.lessons_file)) {
+      lessonPaths.push(catalog.lessons_file);
+    }
+    for (const lp of lessonPaths) {
       try {
-        const lesRes = await fetch(catalog.lessons_file);
-        if (lesRes.ok) state.lessonsDoc = await lesRes.json();
-      } catch (_) { /* optional lessons file */ }
+        const lesRes = await fetch(lp);
+        if (lesRes.ok) registerLessonsPack(await lesRes.json());
+      } catch (_) { /* optional lesson pack */ }
     }
 
     for (const c of catalog.calculators) {
@@ -249,7 +285,7 @@ async function loadInitialData() {
       const b = window.__CALC_ROSETTA_BUNDLE__;
       state.catalog = b.catalog;
       state.tasksDoc = b.tasks;
-      if (b.lessons) state.lessonsDoc = b.lessons;
+      if (b.lessons) registerLessonsPack(b.lessons);
       Object.values(b.hardware).forEach(registerHardware);
       Object.values(b.procedures).forEach(packs => packs.forEach(registerProcedurePack));
       if (b.coverage) Object.values(b.coverage).forEach(registerCoverage);
@@ -821,18 +857,26 @@ function bindUI() {
     });
   }
 
-  const lessonCatFilter = document.getElementById("lessonCategoryFilter");
-  if (lessonCatFilter) {
-    lessonCatFilter.addEventListener("change", (e) => {
-      state.lessonFilterCategory = e.target.value;
+  const lessonTrackFilter = document.getElementById("lessonTrackFilter");
+  if (lessonTrackFilter) {
+    lessonTrackFilter.addEventListener("change", (e) => {
+      state.lessonFilterTrack = e.target.value;
       renderLessonsSidebar();
     });
   }
 
-  const lessonDiffFilter = document.getElementById("lessonDifficultyFilter");
-  if (lessonDiffFilter) {
-    lessonDiffFilter.addEventListener("change", (e) => {
-      state.lessonFilterDifficulty = e.target.value;
+  const lessonTierFilter = document.getElementById("lessonTierFilter");
+  if (lessonTierFilter) {
+    lessonTierFilter.addEventListener("change", (e) => {
+      state.lessonFilterTier = e.target.value;
+      renderLessonsSidebar();
+    });
+  }
+
+  const lessonTagFilter = document.getElementById("lessonTagFilter");
+  if (lessonTagFilter) {
+    lessonTagFilter.addEventListener("change", (e) => {
+      state.lessonFilterTag = e.target.value;
       renderLessonsSidebar();
     });
   }
@@ -869,11 +913,11 @@ function bindUI() {
           initDefaultExpandedCategories();
           loaded++;
         } else if (Array.isArray(json.lessons)) {
-          state.lessonsDoc = json;
-          if (json.lessons.length > 0 && !json.lessons.some(l => l.id === state.selectedLessonId)) {
-            state.selectedLessonId = json.lessons[0].id;
+          registerLessonsPack(json);
+          if (!state.selectedLessonId && state.lessonsDoc.lessons.length > 0) {
+            state.selectedLessonId = getAllLessonsOrdered()[0].id;
           }
-          populateLessonCategoryFilter();
+          populateLessonFilters();
           loaded++;
         }
       } catch (err) {
@@ -2482,19 +2526,65 @@ function setAppMode(nextMode) {
   }
 }
 
-function populateLessonCategoryFilter() {
-  const select = document.getElementById("lessonCategoryFilter");
-  if (!select) return;
+function getTrackMeta(trackId) {
+  return LESSON_TRACKS.find(t => t.id === trackId) || { id: trackId, num: 9, label: trackId || "General" };
+}
+
+function getAllLessonsOrdered() {
   const lessons = state.lessonsDoc?.lessons || [];
-  const cats = [...new Set(lessons.map(l => l.category).filter(Boolean))];
-  select.innerHTML = `<option value="all">All Categories</option>`;
-  for (const c of cats) {
-    const opt = document.createElement("option");
-    opt.value = c;
-    opt.textContent = c;
-    select.appendChild(opt);
+  const trackOrder = new Map(LESSON_TRACKS.map((t, idx) => [t.id, idx]));
+  return [...lessons].sort((a, b) => {
+    const ta = trackOrder.has(a.track) ? trackOrder.get(a.track) : 99;
+    const tb = trackOrder.has(b.track) ? trackOrder.get(b.track) : 99;
+    if (ta !== tb) return ta - tb;
+    const oa = Number.isInteger(a.order) ? a.order : 999;
+    const ob = Number.isInteger(b.order) ? b.order : 999;
+    if (oa !== ob) return oa - ob;
+    return compareTextNatural(a.title, b.title);
+  });
+}
+
+function populateLessonFilters() {
+  const trackSelect = document.getElementById("lessonTrackFilter");
+  const tierSelect = document.getElementById("lessonTierFilter");
+  const tagSelect = document.getElementById("lessonTagFilter");
+  const lessons = state.lessonsDoc?.lessons || [];
+
+  if (trackSelect) {
+    const countsByTrack = new Map();
+    for (const l of lessons) {
+      countsByTrack.set(l.track, (countsByTrack.get(l.track) || 0) + 1);
+    }
+    trackSelect.innerHTML = `<option value="all">All 8 Tracks (${lessons.length})</option>`;
+    for (const tr of LESSON_TRACKS) {
+      const cnt = countsByTrack.get(tr.id) || 0;
+      const opt = document.createElement("option");
+      opt.value = tr.id;
+      opt.textContent = `${tr.num}. ${tr.label} (${cnt})`;
+      trackSelect.appendChild(opt);
+    }
+    trackSelect.value = state.lessonFilterTrack || "all";
   }
-  select.value = state.lessonFilterCategory || "all";
+
+  if (tierSelect) {
+    tierSelect.value = state.lessonFilterTier || "all";
+  }
+
+  if (tagSelect) {
+    const tagSet = new Set();
+    for (const l of lessons) {
+      for (const tg of l.tags || []) tagSet.add(tg);
+    }
+    const sortedTags = [...tagSet].sort(compareTextNatural);
+    tagSelect.innerHTML = `<option value="all">All Contexts</option>`;
+    for (const tg of sortedTags) {
+      const opt = document.createElement("option");
+      opt.value = tg;
+      opt.textContent = `#${tg}`;
+      tagSelect.appendChild(opt);
+    }
+    tagSelect.value = state.lessonFilterTag || "all";
+  }
 }
 
 function getLessonStepState(lessonId, stepIdx) {
@@ -2635,85 +2725,134 @@ function renderLessonsSidebar() {
   if (!listEl) return;
   listEl.innerHTML = "";
 
-  const allLessons = state.lessonsDoc?.lessons || [];
+  const allLessons = getAllLessonsOrdered();
   const filtered = allLessons.filter(l => {
-    if (state.lessonFilterCategory !== "all" && l.category !== state.lessonFilterCategory) return false;
-    if (state.lessonFilterDifficulty !== "all" && l.difficulty !== state.lessonFilterDifficulty) return false;
+    if (state.lessonFilterTrack !== "all" && l.track !== state.lessonFilterTrack) return false;
+    if (state.lessonFilterTier !== "all" && l.tier !== state.lessonFilterTier) return false;
+    if (state.lessonFilterTag !== "all" && !(l.tags || []).includes(state.lessonFilterTag)) return false;
     return true;
   });
 
   const doneCount = allLessons.filter(l => state.completedLessons.has(l.id)).length;
   if (statsEl) {
-    statsEl.textContent = `${filtered.length} lesson${filtered.length === 1 ? "" : "s"} · ${doneCount}/${allLessons.length} completed`;
+    statsEl.textContent = `${filtered.length} of ${allLessons.length} lessons · ${doneCount}/${allLessons.length} completed`;
   }
 
   if (filtered.length === 0) {
     const empty = document.createElement("div");
     empty.className = "empty-state";
-    empty.textContent = "No lessons match the current filter.";
+    empty.textContent = "No lessons match the current track, tier, or context filter.";
     listEl.appendChild(empty);
     return;
   }
 
   const calcId = state.lessonCalcId || state.activeSlots[0];
 
-  for (const lesson of filtered) {
-    const isSelected = lesson.id === state.selectedLessonId;
-    const isDone = state.completedLessons.has(lesson.id);
-    const compat = getLessonCompatibility(lesson, calcId);
+  for (const track of LESSON_TRACKS) {
+    const allInTrack = allLessons.filter(l => l.track === track.id);
+    const matchingInTrack = filtered.filter(l => l.track === track.id);
+    if (matchingInTrack.length === 0) continue;
 
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "lesson-item" + (isSelected ? " active" : "") + (isDone ? " is-completed" : "");
-    btn.dataset.lessonId = lesson.id;
+    const trackDone = allInTrack.filter(l => state.completedLessons.has(l.id)).length;
+    const trackTotal = allInTrack.length;
+    const pct = trackTotal > 0 ? Math.round((trackDone / trackTotal) * 100) : 0;
 
-    const topRow = document.createElement("div");
-    topRow.className = "lesson-item-top";
+    const group = document.createElement("div");
+    group.className = "lesson-track-group";
+    group.dataset.trackId = track.id;
 
-    const titleEl = document.createElement("div");
-    titleEl.className = "lesson-item-title";
-    titleEl.textContent = lesson.title;
-    topRow.appendChild(titleEl);
+    const header = document.createElement("div");
+    header.className = "lesson-track-header";
 
-    if (isDone) {
-      const doneBadge = document.createElement("span");
-      doneBadge.className = "lesson-done-badge";
-      doneBadge.textContent = "✓";
-      doneBadge.title = "Lesson completed";
-      topRow.appendChild(doneBadge);
+    const headerTop = document.createElement("div");
+    headerTop.className = "lesson-track-header-top";
+
+    const titleSpan = document.createElement("span");
+    titleSpan.className = "lesson-track-title";
+    titleSpan.textContent = `${track.num}. ${track.label}`;
+
+    const progSpan = document.createElement("span");
+    progSpan.className = "lesson-track-progress-text" + (trackDone === trackTotal && trackTotal > 0 ? " is-complete" : "");
+    progSpan.textContent = `${trackDone} / ${trackTotal}`;
+
+    headerTop.append(titleSpan, progSpan);
+
+    const bar = document.createElement("div");
+    bar.className = "lesson-track-bar";
+    const fill = document.createElement("div");
+    fill.className = "lesson-track-bar-fill" + (trackDone === trackTotal && trackTotal > 0 ? " is-complete" : "");
+    fill.style.width = `${pct}%`;
+    bar.appendChild(fill);
+
+    header.append(headerTop, bar);
+    group.appendChild(header);
+
+    for (const lesson of matchingInTrack) {
+      const isSelected = lesson.id === state.selectedLessonId;
+      const isDone = state.completedLessons.has(lesson.id);
+      const compat = getLessonCompatibility(lesson, calcId);
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "lesson-item" + (isSelected ? " active" : "") + (isDone ? " is-completed" : "");
+      btn.dataset.lessonId = lesson.id;
+
+      const topRow = document.createElement("div");
+      topRow.className = "lesson-item-top";
+
+      const titleEl = document.createElement("div");
+      titleEl.className = "lesson-item-title";
+      const orderPrefix = Number.isInteger(lesson.order) && lesson.order < 999 ? `${lesson.order}. ` : "";
+      titleEl.textContent = `${orderPrefix}${lesson.title}`;
+      topRow.appendChild(titleEl);
+
+      if (isDone) {
+        const doneBadge = document.createElement("span");
+        doneBadge.className = "lesson-done-badge";
+        doneBadge.textContent = "✓";
+        doneBadge.title = "Lesson completed";
+        topRow.appendChild(doneBadge);
+      }
+
+      const metaRow = document.createElement("div");
+      metaRow.className = "lesson-item-meta";
+
+      const tierSlug = String(lesson.tier || "Core").toLowerCase();
+      const tierTag = document.createElement("span");
+      tierTag.className = `lesson-tier-tag tier-${tierSlug}`;
+      tierTag.textContent = lesson.tier || "Core";
+      metaRow.appendChild(tierTag);
+
+      for (const tg of (lesson.tags || []).slice(0, 2)) {
+        const tagEl = document.createElement("span");
+        tagEl.className = "lesson-tag-pill";
+        tagEl.textContent = `#${tg}`;
+        metaRow.appendChild(tagEl);
+      }
+
+      const compatTag = document.createElement("span");
+      compatTag.className = `lesson-compat-dot compat-${compat.status}`;
+      compatTag.title = compat.status === "full"
+        ? `Fully supported on ${state.hardware[calcId]?.name || calcId}`
+        : (compat.status === "partial"
+          ? `Partially supported (${compat.supportedCount}/${compat.totalCount} skills) on ${state.hardware[calcId]?.name || calcId}`
+          : `Not natively supported on ${state.hardware[calcId]?.name || calcId}`);
+      compatTag.textContent = compat.status === "full" ? "✓" : (compat.status === "partial" ? "◐" : "—");
+      metaRow.appendChild(compatTag);
+
+      btn.append(topRow, metaRow);
+
+      btn.onclick = () => {
+        state.selectedLessonId = lesson.id;
+        syncUrlHash();
+        renderLessonsSidebar();
+        renderLessonStage();
+      };
+
+      group.appendChild(btn);
     }
 
-    const metaRow = document.createElement("div");
-    metaRow.className = "lesson-item-meta";
-
-    const catTag = document.createElement("span");
-    catTag.className = "lesson-cat-tag";
-    catTag.textContent = lesson.category;
-
-    const diffTag = document.createElement("span");
-    diffTag.className = `lesson-diff-tag diff-${lesson.difficulty.toLowerCase()}`;
-    diffTag.textContent = lesson.difficulty;
-
-    const compatTag = document.createElement("span");
-    compatTag.className = `lesson-compat-dot compat-${compat.status}`;
-    compatTag.title = compat.status === "full"
-      ? `Fully supported on ${state.hardware[calcId]?.name || calcId}`
-      : (compat.status === "partial"
-        ? `Partially supported (${compat.supportedCount}/${compat.totalCount} skills) on ${state.hardware[calcId]?.name || calcId}`
-        : `Not natively supported on ${state.hardware[calcId]?.name || calcId}`);
-    compatTag.textContent = compat.status === "full" ? "✓" : (compat.status === "partial" ? "◐" : "—");
-
-    metaRow.append(catTag, diffTag, compatTag);
-    btn.append(topRow, metaRow);
-
-    btn.onclick = () => {
-      state.selectedLessonId = lesson.id;
-      syncUrlHash();
-      renderLessonsSidebar();
-      renderLessonStage();
-    };
-
-    listEl.appendChild(btn);
+    listEl.appendChild(group);
   }
 }
 
@@ -2901,9 +3040,16 @@ function renderLessonStage() {
 
   const badgesRow = document.createElement("div");
   badgesRow.className = "lesson-header-badges";
+  const trackMeta = getTrackMeta(lesson.track);
+  const tierLabel = lesson.tier || "Core";
+  const tierSlug = tierLabel.toLowerCase();
+  const tagPillsHtml = (lesson.tags || [])
+    .map(tg => `<span class="lesson-tag-pill">#${tg}</span>`)
+    .join("");
   badgesRow.innerHTML =
-    `<span class="lesson-cat-tag">${lesson.category}</span>` +
-    `<span class="lesson-diff-tag diff-${lesson.difficulty.toLowerCase()}">${lesson.difficulty}</span>` +
+    `<span class="lesson-cat-tag">Track ${trackMeta.num} · ${trackMeta.label}</span>` +
+    `<span class="lesson-tier-tag tier-${tierSlug}">${tierLabel}</span>` +
+    tagPillsHtml +
     (state.completedLessons.has(lesson.id)
       ? `<span class="lesson-completed-pill">✓ Completed</span>`
       : "");

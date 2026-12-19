@@ -16,10 +16,20 @@ def load(rel):
 
 def main():
     catalog = load("data/catalog.json")
+    merged_lessons = []
+    lesson_paths = []
+    if isinstance(catalog.get("lesson_files"), list):
+        lesson_paths.extend(catalog["lesson_files"])
+    if catalog.get("lessons_file") and catalog["lessons_file"] not in lesson_paths:
+        lesson_paths.append(catalog["lessons_file"])
+    for lp in lesson_paths:
+        doc = load(lp)
+        merged_lessons.extend(doc.get("lessons", []))
+
     bundle = {
         "catalog": catalog,
         "tasks": load(catalog["tasks_file"]),
-        "lessons": load(catalog["lessons_file"]) if catalog.get("lessons_file") else None,
+        "lessons": {"version": "1.0.0", "lessons": merged_lessons} if merged_lessons else None,
         "hardware": {},
         "procedures": {},
         "coverage": {}

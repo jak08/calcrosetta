@@ -1,0 +1,251 @@
+{
+  "version": "1.0.0",
+  "track": "foundations",
+  "lessons": [
+    {
+      "id": "order-of-operations-stack-entry",
+      "title": "Order of Operations & Stack Entry",
+      "track": "foundations",
+      "tier": "Foundations",
+      "order": 1,
+      "tags": ["data", "physics"],
+      "category": "Foundations & Entry Fluency",
+      "difficulty": "Beginner",
+      "scenario": "Whether you hold an RPN calculator (pushing operands onto the stack with ENTER) or an algebraic/MathPrint calculator (using parentheses or stacked fractions), evaluating nested expressions cleanly without retyping intermediate numbers is the #1 foundation skill. Evaluate a nested quotient and reuse your result via Ans / LASTx.",
+      "steps": [
+        {
+          "prompt": "Compute the nested expression ((18.5 + 6.3) × (14.2 − 5.7)) ÷ (3.2 + 4.8) in one continuous chain without writing down intermediate values.",
+          "task_ids": ["basics.stack_manipulation"],
+          "expected_answer": 26.35,
+          "tolerance": 0.01,
+          "answer_format": "number",
+          "hint": "Numerator is 24.8 × 8.5 = 210.8; denominator is 8.0. In RPN: 18.5 ENTER 6.3 + 14.2 ENTER 5.7 − × 3.2 ENTER 4.8 + ÷. In Algebraic: use parentheses or a fraction template."
+        },
+        {
+          "prompt": "Without retyping 26.35, reuse your previous answer (Ans on Algebraic or the live X stack register on RPN) to compute the hypotenuse √(Ans² + 15²).",
+          "task_ids": ["basics.stack_manipulation"],
+          "expected_answer": 30.32,
+          "tolerance": 0.03,
+          "answer_format": "number",
+          "hint": "Square the current result (x²), add 15² (= 225), and take √x (or use x≷y / Ans to keep the chain alive)."
+        }
+      ]
+    },
+    {
+      "id": "display-modes-fix-sci-eng",
+      "title": "Display Modes: FIX, SCI & ENG",
+      "track": "foundations",
+      "tier": "Foundations",
+      "order": 2,
+      "tags": ["circuits", "physics"],
+      "category": "Foundations & Entry Fluency",
+      "difficulty": "Beginner",
+      "scenario": "A bench power supply applies V = 12.6 V across a test load drawing I = 0.00475 A (4.75 mA). Switching fluently between Fixed decimal places (FIX), Scientific notation (SCI), and Engineering multiples of 10³ (ENG) keeps circuit values readable without changing internal precision.",
+      "steps": [
+        {
+          "prompt": "Set your calculator to FIX 2 (2 decimal places) and compute the load resistance R = 12.6 ÷ 0.00475 in ohms (Ω).",
+          "task_ids": ["basics.display_formats"],
+          "expected_answer": 2652.63,
+          "tolerance": 0.05,
+          "unit": "Ω",
+          "answer_format": "number",
+          "hint": "Divide 12.6 by 0.00475 and read the FIX 2 display (remember display modes only round what you see, never the internal 10–12 digit value)."
+        },
+        {
+          "prompt": "Switch to ENG (Engineering) mode — or press the ENG shift key — so the exponent locks to ×10³ (kilo-ohms). Enter the mantissa in kΩ (rounded to 3 decimal places).",
+          "task_ids": ["basics.display_formats"],
+          "expected_answer": 2.653,
+          "tolerance": 0.005,
+          "unit": "kΩ",
+          "answer_format": "number",
+          "hint": "In ENG mode, 2652.63 Ω displays as 2.653 × 10³ Ω, which reads directly as 2.653 kΩ."
+        }
+      ]
+    },
+    {
+      "id": "chaining-calculations-memory-sto-rcl",
+      "title": "Chaining Calculations with Memory (STO/RCL)",
+      "track": "foundations",
+      "tier": "Foundations",
+      "order": 3,
+      "tags": ["finance", "data"],
+      "category": "Foundations & Entry Fluency",
+      "difficulty": "Beginner",
+      "scenario": "You are preparing a lab equipment purchase order where each sensor module has a base price of $42.75, incurs $8.50 in flat calibration/shipping per unit, and is taxed at 7.5% (× 1.075). Use your calculator's storage memory (STO/RCL or variables) to accumulate the landed unit cost and scale it cleanly.",
+      "steps": [
+        {
+          "prompt": "Store 42.75 into a memory register (e.g., R1 or variable A), add 8.50 to that register, and multiply the register by 1.075. Recall the landed unit cost stored in memory.",
+          "task_ids": ["basics.storage_recall_arithmetic"],
+          "expected_answer": 55.09,
+          "tolerance": 0.02,
+          "unit": "$",
+          "answer_format": "number",
+          "hint": "Check (42.75 + 8.50) = 51.25, then 51.25 × 1.075 = 55.09375. On HP calculators try STO 1, 8.5 STO + 1, 1.075 STO × 1, RCL 1."
+        },
+        {
+          "prompt": "Recall your stored landed unit cost (keeping full unrounded precision) and multiply by 14 modules to find the exact order total.",
+          "task_ids": ["basics.storage_recall_arithmetic"],
+          "expected_answer": 771.31,
+          "tolerance": 0.05,
+          "unit": "$",
+          "answer_format": "number",
+          "hint": "Multiply your recalled memory value (55.09375) by 14 — do not use the rounded 55.09 or you will be off by several cents!"
+        }
+      ]
+    },
+    {
+      "id": "fractions-exact-decimal-toggle",
+      "title": "Fractions & Exact vs. Decimal Toggle",
+      "track": "foundations",
+      "tier": "Foundations",
+      "order": 4,
+      "tags": ["physics"],
+      "category": "Foundations & Entry Fluency",
+      "difficulty": "Beginner",
+      "scenario": "In a machine-shop layout, three imperial stock measurements combine as 3 5/8 in + 2 3/16 in − 1 1/4 in. Use your calculator's fraction entry and exact-to-decimal conversion tools (a b/c, S⇔D, FORMAT, or fraction arithmetic) to find the total length and split it into three equal pieces.",
+      "steps": [
+        {
+          "prompt": "Evaluate 3 5/8 + 2 3/16 − 1 1/4 and toggle to decimal inches (exact fraction is 73/16 = 4 9/16 in).",
+          "task_ids": ["trig.fractions_pfactor_gcd"],
+          "expected_answer": 4.5625,
+          "tolerance": 0.01,
+          "unit": "in",
+          "answer_format": "number",
+          "hint": "Convert common sixteenths: 58/16 + 35/16 − 20/16 = 73/16 = 4.5625 in. On Casio/TI/HP-35s/Prime, use the fraction key and toggle S⇔D / ◄► / a b/c."
+        },
+        {
+          "prompt": "Divide that exact total length (73/16 in) into 3 equal segments and enter the decimal length of each segment (to 4 decimal places).",
+          "task_ids": ["trig.fractions_pfactor_gcd"],
+          "expected_answer": 1.5208,
+          "tolerance": 0.005,
+          "unit": "in",
+          "answer_format": "number",
+          "hint": "Divide 4.5625 (or 73/16) by 3 to obtain 73/48 ≈ 1.52083 in."
+        }
+      ]
+    },
+    {
+      "id": "percentages-markups-percent-change",
+      "title": "Percentages, Markups & Percent Change",
+      "track": "foundations",
+      "tier": "Foundations",
+      "order": 5,
+      "tags": ["finance", "data"],
+      "category": "Foundations & Entry Fluency",
+      "difficulty": "Beginner",
+      "scenario": "Percentage discounts, tax markups, and percent-change comparisons show up daily in both retail pricing and laboratory drift testing. Practice chained percent adjustments and percent-change calculations on your calculator.",
+      "steps": [
+        {
+          "prompt": "A $240 jacket is marked down by 18%, and then 8.25% sales tax is added to the discounted price. What is the final checkout price?",
+          "task_ids": ["finance.percent_change"],
+          "expected_answer": 213.04,
+          "tolerance": 0.05,
+          "unit": "$",
+          "answer_format": "number",
+          "hint": "First discount: 240 − 18% = $196.80. Then add tax: 196.80 + 8.25% = $213.036 → $213.04 (remember: −18% followed by +8.25% is NOT −9.75%!)."
+        },
+        {
+          "prompt": "During thermal soak testing, a pressure sensor's baseline output drifts from 84.0 mV to 98.7 mV. Compute the percent change (%CHG).",
+          "task_ids": ["finance.percent_change"],
+          "expected_answer": 17.5,
+          "tolerance": 0.05,
+          "unit": "%",
+          "answer_format": "number",
+          "hint": "Percent change is ((New − Old) ÷ Old) × 100 = ((98.7 − 84.0) ÷ 84.0) × 100. On HP calculators, use the built-in Δ% / %CH function."
+        }
+      ]
+    },
+    {
+      "id": "powers-roots-scientific-notation",
+      "title": "Powers, Roots & Scientific Notation",
+      "track": "foundations",
+      "tier": "Core",
+      "order": 6,
+      "tags": ["physics", "chemistry"],
+      "category": "Foundations & Entry Fluency",
+      "difficulty": "Beginner",
+      "scenario": "Astrophysics and chemistry calculations routinely span 30+ orders of magnitude. Using your calculator's scientific-exponent key (EEX / ×10ˣ) prevents order-of-operations traps when dividing by squared powers of 10.",
+      "steps": [
+        {
+          "prompt": "Compute Earth's gravitational force F = (G · M · m) ÷ r² on a 1,200 kg satellite orbiting at 400 km altitude: G = 6.6743×10⁻¹¹, M = 5.972×10²⁴ kg, m = 1200 kg, and r = 6.371×10⁶ + 4.0×10⁵ = 6.771×10⁶ m.",
+          "task_ids": ["trig.logs_powers_parts"],
+          "expected_answer": 10432.81,
+          "tolerance": 2.0,
+          "unit": "N",
+          "answer_format": "number",
+          "hint": "Use EEX / ×10ˣ for scientific exponents and square r = 6.771×10⁶ cleanly (r² ≈ 4.5846×10¹³ m²). Numerator ≈ 4.7831×10¹⁷."
+        },
+        {
+          "prompt": "Now evaluate the 4th root ⁴√(4.5 × 10⁵) using either the ˣ√y key or fractional power (4.5×10⁵)^(1/4).",
+          "task_ids": ["trig.logs_powers_parts"],
+          "expected_answer": 25.9,
+          "tolerance": 0.03,
+          "answer_format": "number",
+          "hint": "Remember ⁴√x = x^(0.25) = √(√x). On calculators with yˣ, enter 4.5E5 then raise to 0.25 (or use ˣ√y with index 4)."
+        }
+      ]
+    },
+    {
+      "id": "angle-modes-dms-conversions",
+      "title": "Angle Modes & DMS Conversions",
+      "track": "foundations",
+      "tier": "Core",
+      "order": 7,
+      "tags": ["physics"],
+      "category": "Foundations & Entry Fluency",
+      "difficulty": "Beginner",
+      "scenario": "Surveying, navigation, and astronomy express bearings in Degrees-Minutes-Seconds (DMS / HMS), while calculus and physics formulas require Radians. Practice converting a surveyor's bearing of 42° 18′ 36″ into decimal degrees and radians.",
+      "steps": [
+        {
+          "prompt": "Convert the sexagesimal bearing 42° 18′ 36″ into decimal degrees using your calculator's DMS / →H conversion.",
+          "task_ids": ["trig.hms_conversion"],
+          "expected_answer": 42.31,
+          "tolerance": 0.01,
+          "unit": "°",
+          "answer_format": "number",
+          "hint": "42 + 18/60 + 36/3600 = 42 + 0.30 + 0.01 = 42.31°. On HP calculators enter 42.1836 and run →H / →HR; on Casio/TI/HP Prime use the ° ′ ″ key."
+        },
+        {
+          "prompt": "Convert 42.31° into radians (confirming you know how to switch or convert between DEG and RAD modes).",
+          "task_ids": ["basics.angle_modes", "trig.hms_conversion"],
+          "expected_answer": 0.7384,
+          "tolerance": 0.002,
+          "unit": "rad",
+          "answer_format": "number",
+          "hint": "Use →RAD (or multiply 42.31 by π ÷ 180) to get 0.73845 rad."
+        }
+      ]
+    },
+    {
+      "id": "unit-conversions-physical-constants",
+      "title": "Unit Conversions & Physical Constants",
+      "track": "foundations",
+      "tier": "Core",
+      "order": 8,
+      "tags": ["physics", "chemistry"],
+      "category": "Foundations & Entry Fluency",
+      "difficulty": "Beginner",
+      "scenario": "Modern scientific and graphing calculators embed official unit conversion tables and CODATA physical constants — eliminating lookup errors on exams and in the lab. Practice converting imperial mass to SI kilograms and computing weight using standard gravity g₀.",
+      "steps": [
+        {
+          "prompt": "Convert a payload mass of 150 lb (avoirdupois pounds) into kilograms (kg) using your calculator's built-in unit conversion menu (or exact factor 0.45359237 kg/lb).",
+          "task_ids": ["graphing.units_convert"],
+          "expected_answer": 68.04,
+          "tolerance": 0.05,
+          "unit": "kg",
+          "answer_format": "number",
+          "hint": "Open your calculator's Unit Conversion tool (CONV / Units) and select Mass: lb → kg (150 × 0.45359237 ≈ 68.039 kg)."
+        },
+        {
+          "prompt": "Using standard gravitational acceleration g₀ = 9.80665 m/s² from your calculator's Physical Constants library (CONST / CONLIB), compute the weight W = m · g₀ of a 25 kg instrument rack in newtons (N).",
+          "task_ids": ["trig.physical_constants"],
+          "expected_answer": 245.17,
+          "tolerance": 0.1,
+          "unit": "N",
+          "answer_format": "number",
+          "hint": "Recall standard gravity g (9.80665 m/s²) from the Constants menu and multiply by 25 kg → 245.166 N."
+        }
+      ]
+    }
+  ]
+}

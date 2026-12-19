@@ -1,0 +1,54 @@
+{
+  "version": "1.0.0",
+  "track": "linear_algebra",
+  "lessons": [
+    {
+      "id": "circuit-mesh-linear-system",
+      "title": "3×3 Linear Circuit Mesh Solver",
+      "track": "linear_algebra",
+      "tier": "Applied",
+      "order": 1,
+      "tags": ["circuits"],
+      "category": "Linear Algebra & Matrices",
+      "difficulty": "Intermediate",
+      "scenario": "Kirchhoff's Voltage Law around three coupled resistive loops produces the linear system A·I = V: (1) 10·I₁ − 4·I₂ + 0·I₃ = 19 V, (2) −4·I₁ + 12·I₂ − 2·I₃ = 4 V, and (3) 0·I₁ − 2·I₂ + 8·I₃ = 13 V. Dimension and enter the matrices on your calculator to solve for all three mesh currents.",
+      "steps": [
+        {
+          "prompt": "Dimension the 3×3 resistance matrix A and 3×1 voltage vector V, enter all elements, solve A·I = V, and enter mesh current I₁.",
+          "task_ids": [
+            "matrices.dimension",
+            "matrices.enter_elements",
+            "matrices.solve_linear_system"
+          ],
+          "expected_answer": 2.5,
+          "tolerance": 0.02,
+          "unit": "A",
+          "answer_format": "number",
+          "hint": "Enter A = [[10, −4, 0], [−4, 12, −2], [0, −2, 8]] and V = [19, 4, 13], then solve using your Simultaneous Equation / Linear Solver or A⁻¹·V."
+        },
+        {
+          "prompt": "From the same solved current vector I, enter mesh current I₂.",
+          "task_ids": [
+            "matrices.solve_linear_system"
+          ],
+          "expected_answer": 1.5,
+          "tolerance": 0.02,
+          "unit": "A",
+          "answer_format": "number",
+          "hint": "Read the second component of your solution vector I (y or I₂)."
+        },
+        {
+          "prompt": "Finally, enter mesh current I₃ from your solved vector.",
+          "task_ids": [
+            "matrices.solve_linear_system"
+          ],
+          "expected_answer": 2.0,
+          "tolerance": 0.02,
+          "unit": "A",
+          "answer_format": "number",
+          "hint": "Read the third component of your solution vector I (z or I₃) and verify −2(1.5) + 8(2.0) = 13 V."
+        }
+      ]
+    }
+  ]
+}

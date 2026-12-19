@@ -281,62 +281,97 @@ def main():
                     "full": (all_done, all_total),
                 })
 
-    lessons_file = catalog.get("lessons_file")
-    if lessons_file:
-        lessons_doc = load_json(lessons_file)
-        if lessons_doc is not None:
-            if not isinstance(lessons_doc.get("version"), str) or not lessons_doc["version"].strip():
-                errors.append(f"MISSING OR INVALID version in {lessons_file}")
-            lessons_list = lessons_doc.get("lessons")
-            if not isinstance(lessons_list, list) or len(lessons_list) == 0:
-                errors.append(f"INVALID lessons array in {lessons_file}: must be non-empty array")
-            else:
-                seen_lesson_ids = set()
-                for lidx, lesson in enumerate(lessons_list, start=1):
-                    if not isinstance(lesson, dict):
-                        errors.append(f"INVALID lesson #{lidx} in {lessons_file}: must be an object")
-                        continue
-                    lid = lesson.get("id")
-                    if not isinstance(lid, str) or not lid.strip():
-                        errors.append(f"MISSING lesson.id at #{lidx} in {lessons_file}")
-                    elif lid in seen_lesson_ids:
-                        errors.append(f"DUPLICATE lesson.id '{lid}' in {lessons_file}")
-                    else:
-                        seen_lesson_ids.add(lid)
-                    for req_str in ("title", "category", "scenario"):
-                        if not isinstance(lesson.get(req_str), str) or not lesson[req_str].strip():
-                            errors.append(f"MISSING lesson.{req_str} in {lessons_file} -> {lid}")
-                    diff = lesson.get("difficulty")
-                    if diff not in ("Beginner", "Intermediate", "Advanced"):
-                        errors.append(f"INVALID lesson.difficulty '{diff}' in {lessons_file} -> {lid}")
-                    lsteps = lesson.get("steps")
-                    if not isinstance(lsteps, list) or len(lsteps) == 0:
-                        errors.append(f"INVALID lesson.steps in {lessons_file} -> {lid}: must be non-empty array")
-                        continue
-                    for sidx, lstep in enumerate(lsteps, start=1):
-                        if not isinstance(lstep, dict):
-                            errors.append(f"INVALID step #{sidx} in {lessons_file} -> {lid}")
-                            continue
-                        if not isinstance(lstep.get("prompt"), str) or not lstep["prompt"].strip():
-                            errors.append(f"MISSING step.prompt in {lessons_file} -> {lid} step #{sidx}")
-                        st_tasks = lstep.get("task_ids")
-                        if not isinstance(st_tasks, list) or len(st_tasks) == 0:
-                            errors.append(f"INVALID step.task_ids in {lessons_file} -> {lid} step #{sidx}: must be non-empty array")
-                        else:
-                            for stid in st_tasks:
-                                if not isinstance(stid, str) or stid not in task_ids:
-                                    errors.append(f"UNKNOWN task_id '{stid}' in {lessons_file} -> {lid} step #{sidx}")
-                        exp_ans = lstep.get("expected_answer")
-                        if exp_ans is None or isinstance(exp_ans, bool) or not isinstance(exp_ans, (int, float, str)):
-                            errors.append(f"INVALID step.expected_answer '{exp_ans}' in {lessons_file} -> {lid} step #{sidx}")
-                        tol = lstep.get("tolerance")
-                        if tol is not None and (isinstance(tol, bool) or not isinstance(tol, (int, float)) or tol < 0):
-                            errors.append(f"INVALID step.tolerance '{tol}' in {lessons_file} -> {lid} step #{sidx}")
-                        afmt = lstep.get("answer_format")
-                        if afmt is not None and afmt not in ("number", "hex", "bin", "text"):
-                            errors.append(f"INVALID step.answer_format '{afmt}' in {lessons_file} -> {lid} step #{sidx}")
+    lesson_paths = []
+    if isinstance(catalog.get("lesson_files"), list):
+        lesson_paths.extend(catalog["lesson_files"])
+    if catalog.get("lessons_file") and catalog["lessons_file"] not in lesson_paths:
+        lesson_paths.append(catalog["lessons_file"])
 
-    finish(coverage_rows)
+    valid_tracks = {
+        "foundations",
+        "algebra",
+        "trig_vectors",
+        "stats_prob",
+        "finance",
+        "calculus_graphing",
+        "linear_algebra",
+        "base_n_capstones",
+    }
+    valid_tiers = {"Foundations", "Core", "Applied", "Capstone"}
+    seen_lesson_ids = set()
+    total_lessons_validated = 0
+
+    for lessons_file in lesson_paths:
+        lessons_doc = load_json(lessons_file)
+        if lessons_doc is None:
+            continue
+        if not isinstance(lessons_doc.get("version"), str) or not lessons_doc["version"].strip():
+            errors.append(f"MISSING OR INVALID version in {lessons_file}")
+        pack_track = lessons_doc.get("track")
+        if pack_track is not None and pack_track not in valid_tracks:
+            errors.append(f"INVALID pack track '{pack_track}' in {lessons_file}")
+        lessons_list = lessons_doc.get("lessons")
+        if not isinstance(lessons_list, list) or len(lessons_list) == 0:
+            errors.append(f"INVALID lessons array in {lessons_file}: must be non-empty array")
+            continue
+        for lidx, lesson in enumerate(lessons_list, start=1):
+            if not isinstance(lesson, dict):
+                errors.append(f"INVALID lesson #{lidx} in {lessons_file}: must be an object")
+                continue
+            lid = lesson.get("id")
+            if not isinstance(lid, str) or not lid.strip():
+                errors.append(f"MISSING lesson.id at #{lidx} in {lessons_file}")
+            elif lid in seen_lesson_ids:
+                errors.append(f"DUPLICATE lesson.id '{lid}' across lesson packs ({lessons_file})")
+            else:
+                seen_lesson_ids.add(lid)
+                total_lessons_validated += 1
+            for req_str in ("title", "scenario"):
+                if not isinstance(lesson.get(req_str), str) or not lesson[req_str].strip():
+                    errors.append(f"MISSING lesson.{req_str} in {lessons_file} -> {lid}")
+            tr = lesson.get("track")
+            if tr not in valid_tracks:
+                errors.append(f"INVALID lesson.track '{tr}' in {lessons_file} -> {lid}")
+            tier = lesson.get("tier")
+            if tier not in valid_tiers:
+                errors.append(f"INVALID lesson.tier '{tier}' in {lessons_file} -> {lid}")
+            order = lesson.get("order")
+            if isinstance(order, bool) or not isinstance(order, int) or order < 1:
+                errors.append(f"INVALID lesson.order '{order}' in {lessons_file} -> {lid} (must be integer >= 1)")
+            tags = lesson.get("tags")
+            if tags is not None and (not isinstance(tags, list) or not all(isinstance(tg, str) and tg.strip() for tg in tags)):
+                errors.append(f"INVALID lesson.tags in {lessons_file} -> {lid}: must be array of non-empty strings")
+            diff = lesson.get("difficulty")
+            if diff is not None and diff not in ("Beginner", "Intermediate", "Advanced"):
+                errors.append(f"INVALID lesson.difficulty '{diff}' in {lessons_file} -> {lid}")
+            lsteps = lesson.get("steps")
+            if not isinstance(lsteps, list) or len(lsteps) == 0:
+                errors.append(f"INVALID lesson.steps in {lessons_file} -> {lid}: must be non-empty array")
+                continue
+            for sidx, lstep in enumerate(lsteps, start=1):
+                if not isinstance(lstep, dict):
+                    errors.append(f"INVALID step #{sidx} in {lessons_file} -> {lid}")
+                    continue
+                if not isinstance(lstep.get("prompt"), str) or not lstep["prompt"].strip():
+                    errors.append(f"MISSING step.prompt in {lessons_file} -> {lid} step #{sidx}")
+                st_tasks = lstep.get("task_ids")
+                if not isinstance(st_tasks, list) or len(st_tasks) == 0:
+                    errors.append(f"INVALID step.task_ids in {lessons_file} -> {lid} step #{sidx}: must be non-empty array")
+                else:
+                    for stid in st_tasks:
+                        if not isinstance(stid, str) or stid not in task_ids:
+                            errors.append(f"UNKNOWN task_id '{stid}' in {lessons_file} -> {lid} step #{sidx}")
+                exp_ans = lstep.get("expected_answer")
+                if exp_ans is None or isinstance(exp_ans, bool) or not isinstance(exp_ans, (int, float, str)):
+                    errors.append(f"INVALID step.expected_answer '{exp_ans}' in {lessons_file} -> {lid} step #{sidx}")
+                tol = lstep.get("tolerance")
+                if tol is not None and (isinstance(tol, bool) or not isinstance(tol, (int, float)) or tol < 0):
+                    errors.append(f"INVALID step.tolerance '{tol}' in {lessons_file} -> {lid} step #{sidx}")
+                afmt = lstep.get("answer_format")
+                if afmt is not None and afmt not in ("number", "hex", "bin", "text"):
+                    errors.append(f"INVALID step.answer_format '{afmt}' in {lessons_file} -> {lid} step #{sidx}")
+
+    finish(coverage_rows, total_lessons_validated)
 
 def fmt_pct(done, total):
     pct = (done / total * 100.0) if total else 0.0
@@ -357,14 +392,15 @@ def print_coverage_summary(rows):
             f"{fmt_pct(*r['full']):>16}"
         )
 
-def finish(coverage_rows=None):
+def finish(coverage_rows=None, total_lessons=0):
     if errors:
         print(f"VALIDATION FAILED ({len(errors)} error(s)):")
         for e in errors:
             print(f"  [x] {e}")
         sys.exit(1)
     else:
-        print("VALIDATION PASSED: All JSON packs, key_ids, shift layers, task links, and coverage manifests are valid.")
+        lesson_msg = f" ({total_lessons} guided lessons verified)" if total_lessons else ""
+        print(f"VALIDATION PASSED: All JSON packs, key_ids, shift layers, task links, and coverage manifests are valid{lesson_msg}.")
         print_coverage_summary(coverage_rows or [])
         sys.exit(0)
 

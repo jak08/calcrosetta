@@ -1,0 +1,50 @@
+{
+  "version": "1.0.0",
+  "track": "base_n_capstones",
+  "lessons": [
+    {
+      "id": "embedded-register-bitmasking",
+      "title": "Embedded Register Bitmasking",
+      "track": "base_n_capstones",
+      "tier": "Capstone",
+      "order": 1,
+      "tags": ["cs", "circuits"],
+      "category": "Base-N & Multi-Skill Capstones",
+      "difficulty": "Advanced",
+      "scenario": "A microcontroller's 16-bit peripheral status register reads 0xA7C5 in hexadecimal. Bits 9..4 encode a 6-bit error code field, isolated by the mask 0x03F0. Use your calculator's Base-N and bitwise operations to inspect the register, isolate the field, and shift it down to read the error code.",
+      "steps": [
+        {
+          "prompt": "Switch to HEX mode, enter A7C5, and convert 0xA7C5 to unsigned decimal (DEC).",
+          "task_ids": [
+            "base_n.mode_convert"
+          ],
+          "expected_answer": 42949,
+          "tolerance": 0,
+          "unit": "dec",
+          "answer_format": "number",
+          "hint": "Enter A7C5 in Hexadecimal (ensure unsigned or ≥ 32-bit wordsize so bit 15 isn't treated as a negative sign bit), then switch display base to DEC."
+        },
+        {
+          "prompt": "In HEX mode, apply the bitwise AND mask: 0xA7C5 AND 0x03F0. Enter the resulting hexadecimal value (e.g., 03C0 or 3C0).",
+          "task_ids": [
+            "base_n.bitwise_logic"
+          ],
+          "expected_answer": "3C0",
+          "unit": "hex",
+          "answer_format": "hex",
+          "hint": "Bitwise AND clears every bit outside bits 9..4, leaving only the masked nibbles in hexadecimal."
+        },
+        {
+          "prompt": "Shift your masked result (0x03C0) right by 4 bits (>> 4, equivalent to dividing by 16 in unsigned integer math) to extract the 6-bit error code in hexadecimal.",
+          "task_ids": [
+            "base_n.bit_shift_rotate"
+          ],
+          "expected_answer": "3C",
+          "unit": "hex",
+          "answer_format": "hex",
+          "hint": "Shifting 0x03C0 right by 4 bits drops one trailing hex digit (4 bits), yielding a 2-digit hex error code (decimal 60)."
+        }
+      ]
+    }
+  ]
+}

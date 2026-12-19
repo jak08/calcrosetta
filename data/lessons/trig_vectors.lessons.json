@@ -1,0 +1,44 @@
+{
+  "version": "1.0.0",
+  "track": "trig_vectors",
+  "lessons": [
+    {
+      "id": "force-vector-resultant",
+      "title": "2D Force Vector Resultant",
+      "track": "trig_vectors",
+      "tier": "Core",
+      "order": 1,
+      "tags": ["physics"],
+      "category": "Trig, Vectors & Complex",
+      "difficulty": "Beginner",
+      "scenario": "Two rigging cables pull on a steel bracket in the horizontal plane: Force 1 pulls with 12 N at 30° and Force 2 pulls with 8 N at 115° (both angles measured counter-clockwise from +x in Degrees mode). Use your calculator to resolve both forces into components, sum them, and find the resultant force vector.",
+      "steps": [
+        {
+          "prompt": "Make sure your calculator is in Degrees mode, clear any prior summation/vector data, convert Force 1 (12 N ∠ 30°) and Force 2 (8 N ∠ 115°) to rectangular components, sum them, and find the resultant magnitude R.",
+          "task_ids": [
+            "summation.clear",
+            "vectors.polar_to_rect",
+            "summation.add_pair",
+            "vectors.sum_resultant"
+          ],
+          "expected_answer": 14.99,
+          "tolerance": 0.03,
+          "unit": "N",
+          "answer_format": "number",
+          "hint": "Convert each polar vector (r, θ) to (x, y) = (r cos θ, r sin θ), accumulate Σx ≈ 7.011 N and Σy ≈ 13.250 N, then take R = √((Σx)² + (Σy)²)."
+        },
+        {
+          "prompt": "Find the resultant heading angle θ (in degrees, measured counter-clockwise from the +x axis) for the combined force vector.",
+          "task_ids": [
+            "vectors.sum_resultant"
+          ],
+          "expected_answer": 62.11,
+          "tolerance": 0.05,
+          "unit": "°",
+          "answer_format": "number",
+          "hint": "Convert your rectangular resultant (Rx, Ry) back to polar coordinates (→P / ARG / atan2) to read θ = arctan(Ry / Rx) in Degrees."
+        }
+      ]
+    }
+  ]
+}

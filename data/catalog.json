@@ -1,7 +1,14 @@
 {
   "version": "1.0.0",
   "tasks_file": "data/tasks.json",
-  "lessons_file": "data/lessons.json",
+  "lesson_files": [
+    "data/lessons/foundations.lessons.json",
+    "data/lessons/trig_vectors.lessons.json",
+    "data/lessons/stats_prob.lessons.json",
+    "data/lessons/finance.lessons.json",
+    "data/lessons/linear_algebra.lessons.json",
+    "data/lessons/base_n_capstones.lessons.json"
+  ],
   "calculators": [
     {
       "id": "hp15c",

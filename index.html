@@ -96,16 +96,22 @@
 
       <div id="lessonsSidebarPane" class="sidebar-pane hidden">
         <div class="sidebar-header">
-          <div class="lesson-filter-row">
-            <select id="lessonCategoryFilter" class="lesson-filter-select" aria-label="Filter lessons by category">
-              <option value="all">All Categories</option>
+          <div class="lesson-filter-stack">
+            <select id="lessonTrackFilter" class="lesson-filter-select" aria-label="Filter lessons by track">
+              <option value="all">All 8 Tracks</option>
             </select>
-            <select id="lessonDifficultyFilter" class="lesson-filter-select" aria-label="Filter lessons by difficulty">
-              <option value="all">All Levels</option>
-              <option value="Beginner">Beginner</option>
-              <option value="Intermediate">Intermediate</option>
-              <option value="Advanced">Advanced</option>
-            </select>
+            <div class="lesson-filter-row">
+              <select id="lessonTierFilter" class="lesson-filter-select" aria-label="Filter lessons by tier">
+                <option value="all">All Tiers</option>
+                <option value="Foundations">Foundations</option>
+                <option value="Core">Core</option>
+                <option value="Applied">Applied</option>
+                <option value="Capstone">Capstone</option>
+              </select>
+              <select id="lessonTagFilter" class="lesson-filter-select" aria-label="Filter lessons by context tag">
+                <option value="all">All Contexts</option>
+              </select>
+            </div>
           </div>
           <div class="sidebar-meta">
             <span id="lessonsSidebarStats" class="sidebar-stats"></span>

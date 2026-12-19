@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "CalcRosetta Guided Lessons Pack",
+  "title": "CalcRosetta Modular Guided Lessons Pack",
   "type": "object",
   "required": [
     "version",
@@ -10,6 +10,20 @@
     "version": {
       "type": "string"
     },
+    "track": {
+      "type": "string",
+      "enum": [
+        "foundations",
+        "algebra",
+        "trig_vectors",
+        "stats_prob",
+        "finance",
+        "calculus_graphing",
+        "linear_algebra",
+        "base_n_capstones"
+      ],
+      "description": "Optional pack-level track slug."
+    },
     "lessons": {
       "type": "array",
       "minItems": 1,
@@ -18,8 +32,9 @@
         "required": [
           "id",
           "title",
-          "category",
-          "difficulty",
+          "track",
+          "tier",
+          "order",
           "scenario",
           "steps"
         ],
@@ -31,8 +46,41 @@
           "title": {
             "type": "string"
           },
+          "track": {
+            "type": "string",
+            "enum": [
+              "foundations",
+              "algebra",
+              "trig_vectors",
+              "stats_prob",
+              "finance",
+              "calculus_graphing",
+              "linear_algebra",
+              "base_n_capstones"
+            ]
+          },
+          "tier": {
+            "type": "string",
+            "enum": [
+              "Foundations",
+              "Core",
+              "Applied",
+              "Capstone"
+            ]
+          },
+          "order": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
           "category": {
-            "type": "string"
+            "type": "string",
+            "description": "Optional human-readable category label (defaults to track label)."
           },
           "difficulty": {
             "type": "string",
@@ -40,7 +88,8 @@
               "Beginner",
               "Intermediate",
               "Advanced"
-            ]
+            ],
+            "description": "Optional legacy difficulty badge."
           },
           "scenario": {
             "type": "string"

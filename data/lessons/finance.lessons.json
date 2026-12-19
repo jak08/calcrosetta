@@ -1,0 +1,42 @@
+{
+  "version": "1.0.0",
+  "track": "finance",
+  "lessons": [
+    {
+      "id": "fixed-mortgage-analysis",
+      "title": "30-Year Fixed Mortgage Analysis",
+      "track": "finance",
+      "tier": "Applied",
+      "order": 1,
+      "tags": ["finance"],
+      "category": "Finance & Time Value",
+      "difficulty": "Intermediate",
+      "scenario": "A homebuyer takes out a $350,000 fixed-rate mortgage for 30 years (360 monthly payments) at 6.0% nominal annual interest (compounded monthly, ordinary End-of-period annuity). Use your calculator's TVM and amortization tools to verify the monthly payment and remaining balance after 5 years.",
+      "steps": [
+        {
+          "prompt": "Clear your financial registers, enter N = 360, annual rate = 6.0% (0.5%/month), PV = 350,000, FV = 0 (End mode), and solve for the monthly payment magnitude (enter as a positive dollar amount).",
+          "task_ids": [
+            "finance.tvm_clear",
+            "finance.tvm_payment"
+          ],
+          "expected_answer": 2098.43,
+          "tolerance": 0.05,
+          "unit": "$",
+          "answer_format": "number",
+          "hint": "Set P/YR = 12 (or enter monthly rate i = 6 ÷ 12 = 0.5% on HP-12C) with PV = +350000 and FV = 0, then solve for PMT (enter its positive magnitude)."
+        },
+        {
+          "prompt": "After making the first 60 monthly payments (5 full years), what is the remaining loan principal balance?",
+          "task_ids": [
+            "finance.amortization"
+          ],
+          "expected_answer": 325690.25,
+          "tolerance": 1.0,
+          "unit": "$",
+          "answer_format": "number",
+          "hint": "Run Amortization for 60 payments (or set N = 60 while keeping PMT = −2098.43 and solve for FV) to read the remaining principal balance."
+        }
+      ]
+    }
+  ]
+}

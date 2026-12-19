@@ -1,6 +1,7 @@
 {
   "version": "1.0.0",
   "tasks_file": "data/tasks.json",
+  "lessons_file": "data/lessons.json",
   "calculators": [
     {
       "id": "hp15c",

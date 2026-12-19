@@ -16,6 +16,14 @@
       </div>
     </div>
     <div class="topbar-actions">
+      <div class="mode-switcher" id="modeSwitcher" role="tablist" aria-label="App Mode">
+        <button type="button" class="mode-btn active" data-mode="explore" role="tab" aria-selected="true" title="Explore & compare calculator procedures side-by-side">
+          Explore Tasks
+        </button>
+        <button type="button" class="mode-btn" data-mode="lessons" role="tab" aria-selected="false" title="Calculator-in-Hand Guided Lessons with real numerical scenarios">
+          📚 Lessons
+        </button>
+      </div>
       <button type="button" id="syncStepsBtn" class="btn btn-toggle" aria-pressed="false" title="Step all visible calculators together in sync (Shift+←/→ always syncs)">
         ⇄ Sync Steps
       </button>
@@ -28,7 +36,7 @@
       <button type="button" id="openCoverageBtn" class="btn btn-secondary" title="View manual coverage progress and missing chapters per calculator">
         📊 Coverage
       </button>
-      <label class="btn btn-secondary" title="Drop in any hardware, procedure, or coverage JSON file at runtime without rebuilding">
+      <label class="btn btn-secondary" title="Drop in any hardware, procedure, coverage, or lessons JSON file at runtime without rebuilding">
         + Load Local JSON Pack
         <input type="file" id="packUploader" accept=".json" multiple hidden />
       </label>
@@ -45,50 +53,75 @@
   </header>
 
   <main class="workspace">
-    <!-- Left Sidebar: Canonical Task Registry -->
+    <!-- Left Sidebar: Canonical Task Registry OR Guided Lessons -->
     <aside class="sidebar">
-      <div class="sidebar-header">
-        <div class="search-wrap">
-          <input
-            type="text"
-            id="taskSearch"
-            placeholder="Search tasks, formulas, tags, categories... (/)"
-            autocomplete="off"
-          />
-          <button
-            type="button"
-            id="clearSearchBtn"
-            class="search-clear hidden"
-            aria-label="Clear search"
-            title="Clear search"
-          >×</button>
-        </div>
-        <div class="sidebar-filters">
-          <label class="filter-toggle" title="Hide categories that currently have 0 matching tasks">
-            <input type="checkbox" id="toggleHideEmpty" checked />
-            <span>Hide empty categories</span>
-          </label>
-          <label class="filter-toggle" title="Only show tasks with a procedure loaded for at least one currently selected calculator">
-            <input type="checkbox" id="toggleSupportedOnly" />
-            <span>Only show tasks supported by selected calculators</span>
-          </label>
-        </div>
-        <div class="sidebar-meta">
-          <span id="sidebarStats" class="sidebar-stats"></span>
-          <div class="accordion-actions">
-            <button type="button" id="expandAllBtn" class="link-btn">Expand all</button>
-            <span class="meta-sep">·</span>
-            <button type="button" id="collapseAllBtn" class="link-btn">Collapse all</button>
+      <div id="tasksSidebarPane" class="sidebar-pane">
+        <div class="sidebar-header">
+          <div class="search-wrap">
+            <input
+              type="text"
+              id="taskSearch"
+              placeholder="Search tasks, formulas, tags, categories... (/)"
+              autocomplete="off"
+            />
+            <button
+              type="button"
+              id="clearSearchBtn"
+              class="search-clear hidden"
+              aria-label="Clear search"
+              title="Clear search"
+            >×</button>
+          </div>
+          <div class="sidebar-filters">
+            <label class="filter-toggle" title="Hide categories that currently have 0 matching tasks">
+              <input type="checkbox" id="toggleHideEmpty" checked />
+              <span>Hide empty categories</span>
+            </label>
+            <label class="filter-toggle" title="Only show tasks with a procedure loaded for at least one currently selected calculator">
+              <input type="checkbox" id="toggleSupportedOnly" />
+              <span>Only show tasks supported by selected calculators</span>
+            </label>
+          </div>
+          <div class="sidebar-meta">
+            <span id="sidebarStats" class="sidebar-stats"></span>
+            <div class="accordion-actions">
+              <button type="button" id="expandAllBtn" class="link-btn">Expand all</button>
+              <span class="meta-sep">·</span>
+              <button type="button" id="collapseAllBtn" class="link-btn">Collapse all</button>
+            </div>
           </div>
         </div>
+        <div id="taskList" class="task-list"></div>
       </div>
-      <div id="taskList" class="task-list"></div>
+
+      <div id="lessonsSidebarPane" class="sidebar-pane hidden">
+        <div class="sidebar-header">
+          <div class="lesson-filter-row">
+            <select id="lessonCategoryFilter" class="lesson-filter-select" aria-label="Filter lessons by category">
+              <option value="all">All Categories</option>
+            </select>
+            <select id="lessonDifficultyFilter" class="lesson-filter-select" aria-label="Filter lessons by difficulty">
+              <option value="all">All Levels</option>
+              <option value="Beginner">Beginner</option>
+              <option value="Intermediate">Intermediate</option>
+              <option value="Advanced">Advanced</option>
+            </select>
+          </div>
+          <div class="sidebar-meta">
+            <span id="lessonsSidebarStats" class="sidebar-stats"></span>
+          </div>
+        </div>
+        <div id="lessonList" class="task-list"></div>
+      </div>
     </aside>
 
-    <!-- Main Stage: Side-by-Side Calculators -->
+    <!-- Main Stage: Side-by-Side Calculators OR Guided Lesson Workspace -->
     <section class="stage">
-      <div id="taskBanner" class="task-banner"></div>
-      <div id="calcGrid" class="calc-grid"></div>
+      <div id="tasksStagePane">
+        <div id="taskBanner" class="task-banner"></div>
+        <div id="calcGrid" class="calc-grid"></div>
+      </div>
+      <div id="lessonsStagePane" class="lessons-stage hidden"></div>
     </section>
   </main>
 

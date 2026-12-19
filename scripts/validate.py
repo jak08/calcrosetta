@@ -281,6 +281,61 @@ def main():
                     "full": (all_done, all_total),
                 })
 
+    lessons_file = catalog.get("lessons_file")
+    if lessons_file:
+        lessons_doc = load_json(lessons_file)
+        if lessons_doc is not None:
+            if not isinstance(lessons_doc.get("version"), str) or not lessons_doc["version"].strip():
+                errors.append(f"MISSING OR INVALID version in {lessons_file}")
+            lessons_list = lessons_doc.get("lessons")
+            if not isinstance(lessons_list, list) or len(lessons_list) == 0:
+                errors.append(f"INVALID lessons array in {lessons_file}: must be non-empty array")
+            else:
+                seen_lesson_ids = set()
+                for lidx, lesson in enumerate(lessons_list, start=1):
+                    if not isinstance(lesson, dict):
+                        errors.append(f"INVALID lesson #{lidx} in {lessons_file}: must be an object")
+                        continue
+                    lid = lesson.get("id")
+                    if not isinstance(lid, str) or not lid.strip():
+                        errors.append(f"MISSING lesson.id at #{lidx} in {lessons_file}")
+                    elif lid in seen_lesson_ids:
+                        errors.append(f"DUPLICATE lesson.id '{lid}' in {lessons_file}")
+                    else:
+                        seen_lesson_ids.add(lid)
+                    for req_str in ("title", "category", "scenario"):
+                        if not isinstance(lesson.get(req_str), str) or not lesson[req_str].strip():
+                            errors.append(f"MISSING lesson.{req_str} in {lessons_file} -> {lid}")
+                    diff = lesson.get("difficulty")
+                    if diff not in ("Beginner", "Intermediate", "Advanced"):
+                        errors.append(f"INVALID lesson.difficulty '{diff}' in {lessons_file} -> {lid}")
+                    lsteps = lesson.get("steps")
+                    if not isinstance(lsteps, list) or len(lsteps) == 0:
+                        errors.append(f"INVALID lesson.steps in {lessons_file} -> {lid}: must be non-empty array")
+                        continue
+                    for sidx, lstep in enumerate(lsteps, start=1):
+                        if not isinstance(lstep, dict):
+                            errors.append(f"INVALID step #{sidx} in {lessons_file} -> {lid}")
+                            continue
+                        if not isinstance(lstep.get("prompt"), str) or not lstep["prompt"].strip():
+                            errors.append(f"MISSING step.prompt in {lessons_file} -> {lid} step #{sidx}")
+                        st_tasks = lstep.get("task_ids")
+                        if not isinstance(st_tasks, list) or len(st_tasks) == 0:
+                            errors.append(f"INVALID step.task_ids in {lessons_file} -> {lid} step #{sidx}: must be non-empty array")
+                        else:
+                            for stid in st_tasks:
+                                if not isinstance(stid, str) or stid not in task_ids:
+                                    errors.append(f"UNKNOWN task_id '{stid}' in {lessons_file} -> {lid} step #{sidx}")
+                        exp_ans = lstep.get("expected_answer")
+                        if exp_ans is None or isinstance(exp_ans, bool) or not isinstance(exp_ans, (int, float, str)):
+                            errors.append(f"INVALID step.expected_answer '{exp_ans}' in {lessons_file} -> {lid} step #{sidx}")
+                        tol = lstep.get("tolerance")
+                        if tol is not None and (isinstance(tol, bool) or not isinstance(tol, (int, float)) or tol < 0):
+                            errors.append(f"INVALID step.tolerance '{tol}' in {lessons_file} -> {lid} step #{sidx}")
+                        afmt = lstep.get("answer_format")
+                        if afmt is not None and afmt not in ("number", "hex", "bin", "text"):
+                            errors.append(f"INVALID step.answer_format '{afmt}' in {lessons_file} -> {lid} step #{sidx}")
+
     finish(coverage_rows)
 
 def fmt_pct(done, total):

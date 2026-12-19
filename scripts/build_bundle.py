@@ -19,6 +19,7 @@ def main():
     bundle = {
         "catalog": catalog,
         "tasks": load(catalog["tasks_file"]),
+        "lessons": load(catalog["lessons_file"]) if catalog.get("lessons_file") else None,
         "hardware": {},
         "procedures": {},
         "coverage": {}

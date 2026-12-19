@@ -1,0 +1,181 @@
+{
+  "pack_id": "hp50g.complex",
+  "calculator_id": "hp50g",
+  "topic": "Native Complex Ordered Pairs (a, b), Imaginary Unit i, Complex Arithmetic, MTH/CMPLX & Polar/Rectangular Conversions",
+  "manual_reference": "HP 50g User's Guide: Calculations with Complex Numbers, Ordered Pairs, Polar Form & CMPLX Menus (Ch. 4, pp. 4-1 to 4-9)",
+  "procedures": [
+    {
+      "task_id": "complex.enter_and_inspect",
+      "prerequisites": [
+        "HP 50g natively represents complex numbers as ordered pairs (a, b) on a single stack level—no special complex mode required to enter (a, b), though CAS Complex mode enables √(−1) = i (User's Guide, Ch. 4, pp. 4-1 to 4-7)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "LS",
+          "explain": "Press white Left-Shift (↰) to insert complex parentheses ( )."
+        },
+        {
+          "type": "key",
+          "key_id": "SUB",
+          "shift": "left",
+          "function": "( )",
+          "lcd_preview": "1: ( )",
+          "explain": "Opens an ordered pair ( ). Type the real part a, then separate with comma ↱ , (on SPC) or space in RPN, then type imaginary part b (p. 4-2)."
+        },
+        {
+          "type": "input",
+          "label": "Enter real part a, press ↱ , (SPC), enter imaginary part b, press ENTER (e.g. (3, 4))",
+          "lcd_preview": "RAD XYZ DEC R= 'X'\n2:\n1:        (3.,4.)",
+          "explain": "Creates native complex object (3., 4.) on Level 1. You can also enter '3+4*i' using ↰ i (on TOOL) and press EVAL (pp. 4-2, 4-5)."
+        },
+        {
+          "type": "key",
+          "key_id": "LS",
+          "explain": "Press white Left-Shift (↰) to open MTH → CMPLX to inspect real part, imaginary part, or conjugate."
+        },
+        {
+          "type": "key",
+          "key_id": "SYMB",
+          "shift": "left",
+          "function": "MTH",
+          "lcd_preview": "MTH Menu\n1:        (3.,4.)",
+          "menu_row": ["VECTR", "MATR", "LIST", "HYP", "REAL", "BASE"],
+          "explain": "Press NXT to reach page 2 of MTH (where CMPLX lives), or press the dedicated ↱ CMPLX shortcut (on key 1; pp. 4-6 to 4-7)."
+        },
+        {
+          "type": "key",
+          "key_id": "RS",
+          "explain": "Shortcut: press orange Right-Shift (↱) + 1 (CMPLX) for immediate access to complex functions."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_1",
+          "shift": "right",
+          "function": "CMPLX",
+          "lcd_preview": "CMPLX Menu\n1:        (3.,4.)",
+          "menu_row": ["RE", "IM", "CONJ", "ABS", "ARG", "SIGN"],
+          "explain": "Opens the CMPLX menu: RE (F1) extracts real part 3, IM (F2) extracts imaginary part 4, CONJ (F3) gives (3, −4), ABS (F4) gives |z| = 5, ARG (F5) gives phase angle (pp. 4-6 to 4-7)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F3",
+          "menu_index": 2,
+          "menu_label": "CONJ",
+          "menu_row": ["RE", "IM", "CONJ", "ABS", "ARG", "SIGN"],
+          "lcd_preview": "Complex Conjugate:\n1:       (3.,-4.)",
+          "explain": "Returns the complex conjugate z* = (3, −4). Press NXT in MTH → CMPLX for C→R (splits (a, b) into two real levels) and R→C (joins two reals into (a, b); p. 4-6)."
+        }
+      ],
+      "result_state": {
+        "Level 1": "Native complex ordered pair (a, b) or inspected component",
+        "Keyboard Shortcuts": "↰ i (TOOL) = imaginary unit; ↰ ABS (÷) = |z|; ↱ ARG (÷) = ∠z"
+      },
+      "hidden_registers_used": [
+        "Stack Levels 1..N"
+      ],
+      "notes": "To enable complex results from real arguments (e.g. √(−4) → (0, 2)), open MODE → CAS (F4) and check Complex (p. 4-1)."
+    },
+    {
+      "task_id": "complex.arithmetic",
+      "prerequisites": [
+        "Two complex objects z₁ = (a, b) and z₂ = (c, d) pushed onto Levels 2 and 1 (User's Guide, Ch. 4, pp. 4-4 to 4-5, 4-8)"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Enter z₁ (e.g. (3, 4) via ↰ ( )) and press ENTER",
+          "lcd_preview": "1:        (3.,4.)",
+          "explain": "Push first complex operand onto Level 1."
+        },
+        {
+          "type": "input",
+          "label": "Enter z₂ (e.g. (1, -2)) and press ENTER",
+          "lcd_preview": "2:        (3.,4.)\n1:       (1.,-2.)",
+          "explain": "Push second complex operand onto Level 1 (p. 4-4)."
+        },
+        {
+          "type": "key",
+          "key_id": "MUL",
+          "lcd_preview": "z₁ × z₂ =\n1:      (11.,-2.)",
+          "explain": "Standard arithmetic keys (+, −, ×, ÷, 1/X, Yˣ, √x, eˣ, LN, SIN, COS, TAN) operate natively on complex objects without any extra prefix (pp. 4-4, 4-8)."
+        },
+        {
+          "type": "key",
+          "key_id": "INV",
+          "lcd_preview": "1 / (z₁ × z₂) =\n1:   (.088,.016)",
+          "explain": "Pressing 1/X computes the complex reciprocal immediately (essential for AC impedance / admittance calculations; p. 4-8)."
+        }
+      ],
+      "result_state": {
+        "Level 1": "Complex result (real, imag) or polar (r, ∠θ)"
+      },
+      "hidden_registers_used": [
+        "Stack Levels 1..N"
+      ],
+      "notes": "You can freely mix real numbers and complex numbers in arithmetic, matrices, and equations on the HP 50g (pp. 4-4, 4-8)."
+    },
+    {
+      "task_id": "complex.polar_rect",
+      "prerequisites": [
+        "Complex number on Level 1; polar entry uses (r, ∠θ) with ∠ = ALPHA ↱ 6 (User's Guide, Ch. 4, pp. 4-3, 4-6 to 4-7)"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Enter complex number in rect (3, 4) or polar (5, ∠53.13) and press ENTER",
+          "lcd_preview": "DEG XYZ DEC R= 'X'\n1:        (3.,4.)",
+          "explain": "Place z on Level 1. In DEG mode, entering (5, ∠53.13) automatically stores the equivalent complex value (p. 4-3)."
+        },
+        {
+          "type": "key",
+          "key_id": "LS",
+          "explain": "Press white Left-Shift (↰) to extract magnitude |z| directly from the keyboard."
+        },
+        {
+          "type": "key",
+          "key_id": "DIV",
+          "shift": "left",
+          "function": "ABS",
+          "lcd_preview": "|z| = r =\n1:            5.",
+          "explain": "↰ ABS computes the modulus r = √(a² + b²) = 5 (press ↱ UNDO to recover z if you also want ARG; p. 4-7)."
+        },
+        {
+          "type": "key",
+          "key_id": "RS",
+          "explain": "Press orange Right-Shift (↱) to extract phase angle θ directly from the keyboard."
+        },
+        {
+          "type": "key",
+          "key_id": "DIV",
+          "shift": "right",
+          "function": "ARG",
+          "lcd_preview": "∠z = θ (DEG) =\n1:     53.130102",
+          "explain": "↱ ARG computes the principal argument θ in the active angle mode (DEG/RAD/GRD; p. 4-7)."
+        },
+        {
+          "type": "key",
+          "key_id": "LS",
+          "explain": "To display ALL complex numbers on the stack in polar form (r, ∠θ) automatically, switch coordinate mode to CYLIN via MTH → VECTR → NXT → CYLIN."
+        },
+        {
+          "type": "key",
+          "key_id": "SYMB",
+          "shift": "left",
+          "function": "MTH",
+          "lcd_preview": "MTH → VECTR → NXT\n1:  (5.,∠53.1301)",
+          "menu_row": ["RECT", "CYLIN", "SPHER", "", "", ""],
+          "explain": "Selecting CYLIN displays every complex object as (r, ∠θ); selecting RECT switches back to (a, b) instantaneously (pp. 4-3, 9-13)."
+        }
+      ],
+      "result_state": {
+        "↰ ABS / ↱ ARG": "Extracts scalar r and θ",
+        "RECT ↔ CYLIN": "Live toggles stack display between (a, b) and (r, ∠θ)"
+      },
+      "hidden_registers_used": [
+        "Stack Levels 1..N"
+      ],
+      "notes": "You can also toggle Coord System permanently in MODE → Coord System (Polar/Cylindrical vs Rectangular; p. 4-3)."
+    }
+  ]
+}

@@ -616,6 +616,7 @@ function renderKeypad(hw, proc, activeStep) {
   // LCD Display
   const lcd = document.createElement("div");
   lcd.className = "lcd";
+  lcd.dataset.type = hw.display.type || "7-segment";
   lcd.dataset.lines = String(hw.display.lines || 1);
   const lcdText = document.createElement("div");
   lcdText.className = "lcd-text";
@@ -662,15 +663,22 @@ function renderKeypad(hw, proc, activeStep) {
     if (allUsedKeys.has(k.id)) cell.classList.add("key-highlight-used");
     if (activeStep && activeStep.key_id === k.id) cell.classList.add("key-highlight-active");
 
-    let aboveText = "", aboveColor = "#eab308";
+    const aboveItems = [];
     let belowText = "", belowColor = "#38bdf8";
     let faceText = "", faceColor = "#f87171";
     for (const [layerId, fnName] of Object.entries(k.shifts || {})) {
       const layer = hw.shift_layers[layerId];
       if (!layer) continue;
-      if (layer.position === "above") { aboveText = fnName; aboveColor = layer.color; }
+      if (layer.position === "above") aboveItems.push({ text: fnName, color: layer.color });
       if (layer.position === "below") { belowText = fnName; belowColor = layer.color; }
       if (layer.position === "face") { faceText = fnName; faceColor = layer.color; }
+    }
+
+    let aboveHtml = `<div class="key-above"></div>`;
+    if (aboveItems.length === 1) {
+      aboveHtml = `<div class="key-above" style="color:${aboveItems[0].color}">${aboveItems[0].text}</div>`;
+    } else if (aboveItems.length >= 2) {
+      aboveHtml = `<div class="key-above has-dual">${aboveItems.map(it => `<span style="color:${it.color}">${it.text}</span>`).join("")}</div>`;
     }
 
     const bottomHtml = (belowText || faceText)
@@ -681,7 +689,7 @@ function renderKeypad(hw, proc, activeStep) {
       : "";
 
     cell.innerHTML = `
-      <div class="key-above" style="color:${aboveColor}">${aboveText}</div>
+      ${aboveHtml}
       <div class="key-main">${k.label}</div>
       ${bottomHtml}
     `;

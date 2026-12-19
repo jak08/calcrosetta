@@ -1,0 +1,191 @@
+{
+  "pack_id": "hp50g.vectors",
+  "calculator_id": "hp50g",
+  "topic": "2D/3D Vectors, Coordinate Systems (RECT/CYLIN/SPHER), Vector Addition, Magnitude, Dot & Cross Products",
+  "manual_reference": "HP 50g User's Guide: Vectors, Entering Vectors, MTH/VECTOR Menu, DOT, CROSS, →V2/→V3 & Coordinate Systems (Ch. 9, pp. 9-1 to 9-16)",
+  "procedures": [
+    {
+      "task_id": "vectors.polar_to_rect",
+      "prerequisites": [
+        "HP 50g treats vectors as native stack objects; polar/cylindrical coordinates use the angle symbol ∠ (ALPHA ↱ 6) and toggle display cleanly via RECT / CYLIN / SPHER (User's Guide, Ch. 9, pp. 9-10 to 9-14)"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Enter r (or x) onto Level 2, ENTER, then θ (or y) onto Level 1",
+          "lcd_preview": "DEG XYZ DEC R= 'X'\n2:           10.\n1:           30.",
+          "explain": "Push the two components onto the stack (e.g. x = 8.6603, y = 5 for rect→polar, or r = 10, θ = 30° for polar→rect; p. 9-12)."
+        },
+        {
+          "type": "key",
+          "key_id": "LS",
+          "explain": "Press white Left-Shift (↰) to open the MTH soft menu."
+        },
+        {
+          "type": "key",
+          "key_id": "SYMB",
+          "shift": "left",
+          "function": "MTH",
+          "lcd_preview": "MTH Menu\n2:           10.\n1:           30.",
+          "menu_row": ["VECTR", "MATR", "LIST", "HYP", "REAL", "BASE"],
+          "explain": "Opens the MTH soft menu (p. 9-10)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F1",
+          "menu_index": 0,
+          "menu_label": "VECTR",
+          "menu_row": ["VECTR", "MATR", "LIST", "HYP", "REAL", "BASE"],
+          "lcd_preview": "MTH → VECTR (p.1)\n2:           10.\n1:           30.",
+          "explain": "Opens page 1 of the VECTR menu (ABS, DOT, CROSS, V→, →V2, →V3; p. 9-10)."
+        },
+        {
+          "type": "key",
+          "key_id": "NXT",
+          "lcd_preview": "MTH → VECTR (p.2)\n2:           10.\n1:           30.",
+          "menu_row": ["RECT", "CYLIN", "SPHER", "", "", ""],
+          "explain": "Press NXT to view page 2 with the coordinate mode keys: RECT (Cartesian), CYLIN (2D Polar / 3D Cylindrical), and SPHER (Spherical; p. 9-13)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F2",
+          "menu_index": 1,
+          "menu_label": "CYLIN",
+          "menu_row": ["RECT", "CYLIN", "SPHER", "", "", ""],
+          "lcd_preview": "DEG R∠Z DEC R= 'X'\n2:           10.\n1:           30.",
+          "explain": "Sets Polar/Cylindrical coordinate mode (status header changes from XYZ to R∠Z). Now building a vector with →V2 interprets Level 2 = r, Level 1 = θ (p. 9-13)."
+        },
+        {
+          "type": "key",
+          "key_id": "NXT",
+          "lcd_preview": "MTH → VECTR (p.1)\n2:           10.\n1:           30.",
+          "menu_row": ["ABS", "DOT", "CROSS", "V→", "→V2", "→V3"],
+          "explain": "Press NXT to return to page 1 of VECTR."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F5",
+          "menu_index": 4,
+          "menu_label": "→V2",
+          "menu_row": ["ABS", "DOT", "CROSS", "V→", "→V2", "→V3"],
+          "lcd_preview": "DEG R∠Z DEC R= 'X'\n1:  [ 10. ∠30. ]",
+          "explain": "→V2 packs Level 2 and Level 1 into the 2D vector [ 10. ∠30. ]. Press NXT → RECT (F1) to display it instantly in rectangular coordinates [ 8.6603 5. ] (and V→ to unpack x and y back onto the stack; pp. 9-11 to 9-14)."
+        }
+      ],
+      "result_state": {
+        "RECT / CYLIN / SPHER": "Instantly re-displays any vector on the stack in Cartesian, Polar, or Spherical form",
+        "V→": "Decomposes vector back into scalar components on the stack"
+      },
+      "hidden_registers_used": [
+        "Stack Levels 1..N"
+      ],
+      "notes": "Switching between RECT and CYLIN converts ALL vectors visible on the stack non-destructively in real time (p. 9-13)."
+    },
+    {
+      "task_id": "vectors.sum_resultant",
+      "prerequisites": [
+        "Angle mode set (e.g. DEG); vectors can be entered in rectangular [x y] or polar [r ∠θ] regardless of active coordinate display (User's Guide, Ch. 9, pp. 9-9, 9-15)"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Enter first vector (e.g. [ 10 ∠30 ] via ↰ [ ] and ALPHA ↱ 6 for ∠) and press ENTER",
+          "lcd_preview": "DEG R∠Z DEC R= 'X'\n1:  [ 10. ∠30. ]",
+          "explain": "Enter the first force/phasor vector onto Level 1 (p. 9-15)."
+        },
+        {
+          "type": "input",
+          "label": "Enter second vector (e.g. [ 15 ∠120 ]) and press ENTER",
+          "lcd_preview": "DEG R∠Z DEC R= 'X'\n2:  [ 10. ∠30. ]\n1: [ 15. ∠120. ]",
+          "explain": "Push the second vector onto Level 1 (HP 50g handles mixed polar and rectangular vectors automatically; p. 9-15)."
+        },
+        {
+          "type": "key",
+          "key_id": "ADD",
+          "lcd_preview": "DEG R∠Z DEC R= 'X'\n1: [ 18.0278 ∠86.31 ]",
+          "explain": "Press + to add the vectors directly! In R∠Z (CYLIN) mode the resultant immediately shows magnitude |R| and angle ∠θ (or switch to RECT for [Rx Ry]; p. 9-15)."
+        },
+        {
+          "type": "key",
+          "key_id": "LS",
+          "explain": "Press white Left-Shift (↰) to extract scalar magnitude |R| if needed."
+        },
+        {
+          "type": "key",
+          "key_id": "DIV",
+          "shift": "left",
+          "function": "ABS",
+          "lcd_preview": "Magnitude |R|:\n1:     18.027756",
+          "explain": "↰ ABS returns the exact Euclidean magnitude √(Rx² + Ry² [+ Rz²]) for any 2D, 3D, or N-dimensional vector (p. 9-10)."
+        }
+      ],
+      "result_state": {
+        "Level 1": "Resultant vector [|R| ∠θ] (in CYLIN) or [Rx Ry] (in RECT)"
+      },
+      "hidden_registers_used": [
+        "Stack Levels 1..N"
+      ],
+      "notes": "To sum N vectors quickly, enter each vector and press + after each one—works identically for 2D and 3D vectors (p. 9-15)."
+    },
+    {
+      "task_id": "engineering.dot_product",
+      "prerequisites": [
+        "Two equal-length vectors u and v (2D, 3D, or N-D) on the stack (User's Guide, Ch. 9, pp. 9-10 to 9-11, 9-15)"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Enter vector u (e.g. [ 3 4 5 ] via ↰ [ ]) and press ENTER",
+          "lcd_preview": "RAD XYZ DEC R= 'X'\n1:   [ 3. 4. 5. ]",
+          "explain": "Push the first vector onto Level 1 (p. 9-2)."
+        },
+        {
+          "type": "input",
+          "label": "Enter vector v (e.g. [ 2 -1 4 ]) and press ENTER",
+          "lcd_preview": "RAD XYZ DEC R= 'X'\n2:   [ 3. 4. 5. ]\n1:  [ 2. -1. 4. ]",
+          "explain": "Push the second vector onto Level 1."
+        },
+        {
+          "type": "key",
+          "key_id": "LS",
+          "explain": "Press white Left-Shift (↰) to open MTH → VECTR."
+        },
+        {
+          "type": "key",
+          "key_id": "SYMB",
+          "shift": "left",
+          "function": "MTH",
+          "lcd_preview": "MTH Menu\n2:   [ 3. 4. 5. ]\n1:  [ 2. -1. 4. ]",
+          "menu_row": ["VECTR", "MATR", "LIST", "HYP", "REAL", "BASE"],
+          "explain": "Opens the MTH soft menu (p. 9-10)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F1",
+          "menu_index": 0,
+          "menu_label": "VECTR",
+          "menu_row": ["VECTR", "MATR", "LIST", "HYP", "REAL", "BASE"],
+          "lcd_preview": "MTH → VECTR\n2:   [ 3. 4. 5. ]\n1:  [ 2. -1. 4. ]",
+          "explain": "Opens the VECTR soft menu with DOT and CROSS (pp. 9-10 to 9-11)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F2",
+          "menu_index": 1,
+          "menu_label": "DOT",
+          "menu_row": ["ABS", "DOT", "CROSS", "V→", "→V2", "→V3"],
+          "lcd_preview": "u · v =\n1:           22.",
+          "explain": "DOT computes the inner/dot product u·v = Σuᵢvᵢ = 22. Press CROSS (F3) instead for the 3D cross product u × v (pp. 9-11, 9-15)."
+        }
+      ],
+      "result_state": {
+        "DOT": "Scalar dot product u · v",
+        "CROSS": "3D cross product vector u × v"
+      },
+      "hidden_registers_used": [
+        "Stack Levels 1..N"
+      ],
+      "notes": "Angle between vectors (p. 9-15): compute u · v / (|u| · |v|) using DOT and ↰ ABS, then press ↰ ACOS."
+    }
+  ]
+}

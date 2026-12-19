@@ -1,0 +1,289 @@
+{
+  "pack_id": "hp50g.cas",
+  "calculator_id": "hp50g",
+  "topic": "Symbolic CAS Calculus (DERIV/DERVX/INT/INTVX), Algebra (EXPAND/FACTOR/COLLECT), Equation Writer (EQW), 2D Plotting (Y=/WIN/GRAPH) & Physical Units (UNITS/CONVERT)",
+  "manual_reference": "HP 50g User's Guide: Equation Writer (Ch. 2, pp. 2-12 to 2-20), Physical Units & CONVERT (Ch. 3, pp. 3-17 to 3-24), Algebraic CAS (Ch. 5, pp. 5-1 to 5-10), 2D Graphics & PPAR (Ch. 12, pp. 12-1 to 12-15), Symbolic Calculus (Ch. 13, pp. 13-1 to 13-16)",
+  "procedures": [
+    {
+      "task_id": "cas.symbolic_diff_int",
+      "prerequisites": [
+        "RAD angle mode and Exact CAS mode recommended (MODE → CAS → uncheck Approx; User's Guide, Ch. 13, pp. 13-3 to 13-16)"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Enter symbolic expression onto Level 1 (e.g. 'X^3*SIN(X)' using ' tick and X)",
+          "lcd_preview": "RAD XYZ DEC R= 'X'\n2:\n1:    'X^3*SIN(X)'",
+          "explain": "Push the quoted algebraic expression onto Level 1 (use ' on TICK or build it visually in ↱ EQW; p. 13-3)."
+        },
+        {
+          "type": "key",
+          "key_id": "LS",
+          "explain": "Press white Left-Shift (↰) to open the CALC (Calculus) soft menu."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_4",
+          "shift": "left",
+          "function": "CALC",
+          "lcd_preview": "CALC Menu\n1:    'X^3*SIN(X)'",
+          "menu_row": ["DERIV", "LIMIT", "DIFF", "TAYLR", "INT", ""],
+          "explain": "Opens the CALC menu (select 1. DERIV & INTEG for full derivative/integral tools: DERIV, DERVX, INT, INTVX, RISCH; pp. 13-3 to 13-15)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F1",
+          "menu_index": 0,
+          "menu_label": "DERVX",
+          "menu_row": ["DERVX", "DERIV", "INTVX", "INT", "RISCH", "IBP"],
+          "lcd_preview": "d/dX [X³·sin(X)]:\n1: '3*X^2*SIN(X)+X^3*COS(X)'",
+          "explain": "DERVX differentiates Level 1 with respect to the default CAS variable VX ('X'). To differentiate with respect to another variable (e.g. 'T'), push 'T' onto Level 1 and press DERIV (F2; pp. 13-3 to 13-4)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F3",
+          "menu_index": 2,
+          "menu_label": "INTVX",
+          "menu_row": ["DERVX", "DERIV", "INTVX", "INT", "RISCH", "IBP"],
+          "lcd_preview": "∫ d/dX [X³·sin(X)] dX:\n1:     'X^3*SIN(X)'",
+          "explain": "INTVX computes the symbolic indefinite antiderivative with respect to 'X' (and RISCH on F5 finds elementary antiderivatives for any variable; p. 13-14)."
+        }
+      ],
+      "result_state": {
+        "DERVX / DERIV": "Exact symbolic derivative df/dx",
+        "INTVX / RISCH": "Exact symbolic antiderivative ∫ f(x) dx"
+      },
+      "hidden_registers_used": [
+        "Stack Levels 1..N"
+      ],
+      "notes": "Direct keyboard shortcuts: ↱ ∂ (on COS) and ↱ ∫ (on TAN) insert derivative/integral templates directly in the Equation Writer or command line (pp. 13-4, 13-15)."
+    },
+    {
+      "task_id": "cas.simplify_expand_factor",
+      "prerequisites": [
+        "Symbolic expression on Level 1 (Exact CAS mode recommended; User's Guide, Ch. 5, pp. 5-3 to 5-10)"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Enter symbolic expression onto Level 1 (e.g. '(X+2)^3' or 'X^3-1')",
+          "lcd_preview": "RAD XYZ DEC R= 'X'\n2:\n1:       '(X+2)^3'",
+          "explain": "Place the algebraic expression onto Level 1 using ' (TICK) or ↱ EQW (p. 5-1)."
+        },
+        {
+          "type": "key",
+          "key_id": "RS",
+          "explain": "Press orange Right-Shift (↱) to open the ALG (Algebra) CAS menu."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_4",
+          "shift": "right",
+          "function": "ALG",
+          "lcd_preview": "ALG Menu\n1:       '(X+2)^3'",
+          "menu_row": ["COLCT", "EXPAN", "FACTO", "LNCOL", "LIN", "PARTF"],
+          "explain": "Opens the ALG soft menu: COLCT (collect), EXPAN (expand), FACTO (factor), LNCOL, LIN, and PARTF (partial fractions; NXT → SOLVE, SUBST, TEXPAND; pp. 5-3 to 5-5)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F2",
+          "menu_index": 1,
+          "menu_label": "EXPAN",
+          "menu_row": ["COLCT", "EXPAN", "FACTO", "LNCOL", "LIN", "PARTF"],
+          "lcd_preview": "Expanded:\n1: 'X^3+6*X^2+12*X+8'",
+          "explain": "EXPAN expands products and powers algebraically into polynomial form (p. 5-4)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F3",
+          "menu_index": 2,
+          "menu_label": "FACTO",
+          "menu_row": ["COLCT", "EXPAN", "FACTO", "LNCOL", "LIN", "PARTF"],
+          "lcd_preview": "Factored:\n1:       '(X+2)^3'",
+          "explain": "FACTO factors polynomials (and integers!) back into irreducible factors. Use PARTF (F6) for partial-fraction decomposition or SIMPLIFY via ↰ CONVERT → REWRITE (pp. 5-5, 5-27)."
+        }
+      ],
+      "result_state": {
+        "EXPAN / FACTO / COLCT": "Symbolic polynomial expansion, factoring, and simplification",
+        "PARTF": "Partial fraction decomposition for rational functions"
+      },
+      "hidden_registers_used": [
+        "Stack Levels 1..N"
+      ],
+      "notes": "For trigonometric identities (sin²+cos², half-angle, expansion), press ↱ TRIG (on key 8); for log/exp simplification, press ↰ EXP&LN (on key 8; p. 5-27)."
+    },
+    {
+      "task_id": "cas.equation_writer",
+      "prerequisites": [
+        "Equation Writer (EQW) builds 2D textbook formulas with fractions, roots, integrals, and sub-expression CAS evaluation (User's Guide, Ch. 2, pp. 2-12 to 2-20)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "RS",
+          "explain": "Press orange Right-Shift (↱) to launch the 2D Equation Writer (on ' TICK)."
+        },
+        {
+          "type": "key",
+          "key_id": "TICK",
+          "shift": "right",
+          "function": "EQW",
+          "lcd_preview": "EQW (Textbook Editor)\n  _\n",
+          "menu_row": ["EDIT", "CURS", "BIG", "EVAL", "FACTO", "SIMP"],
+          "explain": "Opens the graphical 2D Equation Writer. Type expressions naturally using X, +, −, ×, ÷, Yˣ, √x, ↱ ∂, ↱ ∫, and ↱ Σ (pp. 2-12 to 2-14)."
+        },
+        {
+          "type": "input",
+          "label": "Build a formula (e.g. type X Yˣ 2 ▶ + 1 ▶ ÷ X − 1)",
+          "lcd_preview": "EQW\n    X² + 1\n    ──────\n    X − 1",
+          "menu_row": ["EDIT", "CURS", "BIG", "EVAL", "FACTO", "SIMP"],
+          "explain": "Use ▶ (RIGHT arrow) to step out of an exponent or numerator and expand the selection box to the enclosing sub-expression (pp. 2-15 to 2-17)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F6",
+          "menu_index": 5,
+          "menu_label": "SIMP",
+          "menu_row": ["EDIT", "CURS", "BIG", "EVAL", "FACTO", "SIMP"],
+          "lcd_preview": "EQW (Sub-expr simplified)\n    X² + 1\n    ──────\n    X − 1",
+          "explain": "You can select ANY sub-expression with the arrow keys and press EVAL (F4), FACTO (F5), or SIMP (F6) right inside EQW without leaving textbook view (pp. 2-18 to 2-19)."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "lcd_preview": "RAD XYZ DEC R= 'X'\n2:\n1:   '(X^2+1)/(X-1)'",
+          "explain": "Press ENTER to close EQW and push the finished symbolic expression onto Level 1 (press ▼ on Level 1 anytime to reopen it in EQW; p. 2-20)."
+        }
+      ],
+      "result_state": {
+        "Level 1": "Validated symbolic expression ready for CAS, Plotting, or SOLVE"
+      },
+      "hidden_registers_used": [
+        "Stack Levels 1..N"
+      ],
+      "notes": "Enable Textbook Display in MODE → DISP to view expressions on the stack in 2D textbook notation too (p. 1-25)."
+    },
+    {
+      "task_id": "graphing.plot_2d",
+      "prerequisites": [
+        "In RPN mode, press and HOLD ↰ (Left-Shift) simultaneously with F1–F6 (Y=, WIN, GRAPH, 2D/3D, TBLSET, TABLE) to open graphing forms directly (User's Guide, Ch. 12, pp. 12-1 to 12-15; App. B, p. B-5)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "LS",
+          "explain": "In RPN mode, HOLD white Left-Shift (↰) while pressing F1 (Y=) to open the PLOT FUNCTION equation editor (p. B-5)."
+        },
+        {
+          "type": "key",
+          "key_id": "F1",
+          "shift": "left",
+          "function": "Y=",
+          "lcd_preview": "PLOT - FUNCTION\nY1(X) = 'SIN(X)/X'\nY2(X) = \n(stored in EQ)",
+          "menu_row": ["ADD", "EDIT", "CHK", "ERASE", "DRAW", "OK"],
+          "explain": "Press ADD (F1) to enter one or more functions Y1(X), Y2(X) (saved into the EQ variable). Ensure Y1(X) is checked (✓) (pp. 12-2 to 12-4)."
+        },
+        {
+          "type": "key",
+          "key_id": "LS",
+          "explain": "Hold white Left-Shift (↰) + F2 (WIN) to configure the viewing window (PPAR)."
+        },
+        {
+          "type": "key",
+          "key_id": "F2",
+          "shift": "left",
+          "function": "WIN",
+          "lcd_preview": "PLOT WINDOW (PPAR)\nH-View: -10   10\nV-View: -0.5  1.2\nAuto-Scale: [ ]",
+          "menu_row": ["EDIT", "RESET", "AUTO", "ERASE", "DRAW", "OK"],
+          "explain": "Set H-View (Xmin, Xmax) and V-View (Ymin, Ymax) in PPAR, or press AUTO (F3) for automatic Y-scaling (pp. 12-3, 12-11)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F5",
+          "menu_index": 4,
+          "menu_label": "DRAW",
+          "menu_row": ["EDIT", "RESET", "AUTO", "ERASE", "DRAW", "OK"],
+          "lcd_preview": "   1.0 |   .   \n   0.5 |  / \\  \n───────┼─/───\\─\n  -0.5 |       ",
+          "explain": "Press ERASE (F4) then DRAW (F5) (or ↰ F3 GRAPH from the stack) to plot the curve! Inside the plot, use TRACE, ZOOM, and FCN (Root, Isect, Slope, Area, Extremum; pp. 12-4 to 12-6)."
+        }
+      ],
+      "result_state": {
+        "EQ & PPAR": "Function stored in EQ; viewing bounds stored in PPAR",
+        "Graph Tools": "TRACE, ZOOM, and FCN (ROOT / AREA / SLOPE / EXTR)"
+      },
+      "hidden_registers_used": [
+        "EQ",
+        "PPAR"
+      ],
+      "notes": "Hold ↰ + F4 (2D/3D) to switch between Function, Polar, Parametric, Diff Eq, Conic, Scatter, Histogram, and 3D Fast3D/Wireframe plots (p. 12-2)."
+    },
+    {
+      "task_id": "graphing.units_convert",
+      "prerequisites": [
+        "Flag 117 set to SOFT menus (recommended for rapid unit attachment); physical units attach via underscore '_' (e.g. 100_km/h; User's Guide, Ch. 3, pp. 3-17 to 3-24)"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Enter numeric value onto Level 1 (e.g. 100)",
+          "lcd_preview": "RAD XYZ DEC R= 'X'\n1:          100.",
+          "explain": "Push the scalar magnitude onto Level 1 (p. 3-18)."
+        },
+        {
+          "type": "key",
+          "key_id": "RS",
+          "explain": "Press orange Right-Shift (↱) to open the UNITS catalog (on key 6)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_6",
+          "shift": "right",
+          "function": "UNITS",
+          "lcd_preview": "UNITS (p.1)\n1:          100.",
+          "menu_row": ["TOOLS", "LENG", "AREA", "VOL", "TIME", "SPEED"],
+          "explain": "Opens page 1 of UNITS (TOOLS, LENG, AREA, VOL, TIME, SPEED; press NXT for MASS, FORCE, ENRG, POWR, PRESS, TEMP, ELEC, ANGL, LIGHT, RAD, VISC; pp. 3-18 to 3-19)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F6",
+          "menu_index": 5,
+          "menu_label": "SPEED",
+          "menu_row": ["TOOLS", "LENG", "AREA", "VOL", "TIME", "SPEED"],
+          "lcd_preview": "UNITS → SPEED\n1:          100.",
+          "explain": "Opens the SPEED unit menu (m/s, cm/s, ft/s, kph, mph, knot; p. 3-19)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F4",
+          "menu_index": 3,
+          "menu_label": "kph",
+          "menu_row": ["m/s", "cm/s", "ft/s", "kph", "mph", "knot"],
+          "lcd_preview": "1:      100._kph",
+          "explain": "Pressing kph (F4) attaches the unit directly to Level 1 → 100._kph! (In RPN soft menus, pressing a unit key attaches it; pressing ↰ + unit key CONVERTS Level 1 to that unit! pp. 3-20 to 3-22)."
+        },
+        {
+          "type": "key",
+          "key_id": "LS",
+          "explain": "Press white Left-Shift (↰) BEFORE pressing the target unit soft key to convert immediately!"
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F5",
+          "menu_index": 4,
+          "menu_label": "mph",
+          "menu_row": ["m/s", "cm/s", "ft/s", "kph", "mph", "knot"],
+          "lcd_preview": "Converted to mph:\n1:  62.137119_mph",
+          "explain": "↰ mph converts 100._kph → 62.137119_mph in a single keystroke! For compound/custom unit conversions, use UNITS → TOOLS → CONVERT, UBASE (reduce to SI base units), or UVAL (strip unit; pp. 3-22 to 3-24)."
+        }
+      ],
+      "result_state": {
+        "Unit Soft Key": "Attaches unit to Level 1 (e.g. 100._kph)",
+        "↰ + Unit Soft Key": "Converts Level 1 directly into the target compatible unit"
+      },
+      "hidden_registers_used": [
+        "Stack Levels 1..N"
+      ],
+      "notes": "Arithmetic (+, −, ×, ÷) on unit objects automatically reconciles compatible dimensions and alerts you on dimensional mismatch (pp. 3-20 to 3-22)."
+    }
+  ]
+}

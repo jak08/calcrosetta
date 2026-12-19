@@ -1,0 +1,242 @@
+{
+  "pack_id": "hp50g.base_n",
+  "calculator_id": "hp50g",
+  "topic": "BASE Soft Menu, # Binary Integers (HEX/DEC/OCT/BIN), Word Size (STWS/RCWS), LOGIC (AND/OR/XOR/NOT) & BIT Shifts/Rotates",
+  "manual_reference": "HP 50g User's Guide: Numbers in Different Bases, BASE Menu, Wordsize, LOGIC, BIT & BYTE Sub-Menus (Ch. 19, pp. 19-1 to 19-7)",
+  "procedures": [
+    {
+      "task_id": "base_n.mode_convert",
+      "prerequisites": [
+        "Flag 117 set to SOFT menus; HP 50g distinguishes binary integers by the '#' prefix (↰ # on key 3) with suffixes h (HEX), d (DEC), o (OCT), or b (BIN) (User's Guide, Ch. 19, pp. 19-1 to 19-3)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "RS",
+          "explain": "Press orange Right-Shift (↱) to open the BASE soft menu."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_3",
+          "shift": "right",
+          "function": "BASE",
+          "lcd_preview": "RAD XYZ HEX R= 'X'\n2:\n1:",
+          "menu_row": ["HEX", "DEC", "OCT", "BIN", "R→B", "B→R"],
+          "explain": "Opens page 1 of the BASE soft menu: HEX, DEC, OCT, BIN, R→B (real to binary integer), and B→R (binary integer to real; pp. 19-1 to 19-2)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F1",
+          "menu_index": 0,
+          "menu_label": "HEX",
+          "menu_row": ["HEX", "DEC", "OCT", "BIN", "R→B", "B→R"],
+          "lcd_preview": "RAD XYZ HEX R= 'X'\n1:",
+          "explain": "Sets default binary-integer base to Hexadecimal (header annunciator changes to HEX; p. 19-2)."
+        },
+        {
+          "type": "key",
+          "key_id": "LS",
+          "explain": "Press white Left-Shift (↰) to insert the binary-integer prefix '#' (on key 3)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_3",
+          "shift": "left",
+          "function": "#",
+          "lcd_preview": "1: #FFh",
+          "menu_row": ["HEX", "DEC", "OCT", "BIN", "R→B", "B→R"],
+          "explain": "Type FF (via ALPHA F6 F6) and press ENTER → pushes # FFh onto Level 1. You can override the active base at entry by appending suffix h, d, o, or b (pp. 19-2 to 19-3)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F4",
+          "menu_index": 3,
+          "menu_label": "BIN",
+          "menu_row": ["HEX", "DEC", "OCT", "BIN", "R→B", "B→R"],
+          "lcd_preview": "RAD XYZ BIN R= 'X'\n1:      # 11111111b",
+          "explain": "Pressing BIN (F4), DEC (F2 → # 255d), or OCT (F3 → # 377o) instantly converts ALL binary integers visible on the stack! Press B→R (F6) to convert # 255d into a normal real 255. (pp. 19-2 to 19-3)."
+        }
+      ],
+      "result_state": {
+        "HEX / DEC / OCT / BIN": "Live-converts all # binary integers on the stack",
+        "R→B / B→R": "Converts between floating-point reals and # binary integers"
+      },
+      "hidden_registers_used": [
+        "Stack Levels 1..N"
+      ],
+      "notes": "Standard arithmetic keys (+, −, ×, ÷) work directly on # binary integers modulo 2^wordsize (p. 19-4)."
+    },
+    {
+      "task_id": "base_n.word_size_sign",
+      "prerequisites": [
+        "HP 50g binary integers are unsigned modulo 2^w with configurable word size 1–64 bits (default 64; User's Guide, Ch. 19, p. 19-4)"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Enter desired word size (1–64, e.g. 16) onto Level 1",
+          "lcd_preview": "RAD XYZ HEX R= 'X'\n1:           16.",
+          "explain": "Push the desired bit width (ordinary decimal real 1–64) onto Level 1 (p. 19-4)."
+        },
+        {
+          "type": "key",
+          "key_id": "RS",
+          "explain": "Press orange Right-Shift (↱) to open the BASE soft menu."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_3",
+          "shift": "right",
+          "function": "BASE",
+          "lcd_preview": "BASE (p.1)\n1:           16.",
+          "menu_row": ["HEX", "DEC", "OCT", "BIN", "R→B", "B→R"],
+          "explain": "Opens page 1 of BASE."
+        },
+        {
+          "type": "key",
+          "key_id": "NXT",
+          "lcd_preview": "BASE (p.2)\n1:           16.",
+          "menu_row": ["LOGIC", "BIT", "BYTE", "STWS", "RCWS", ""],
+          "explain": "Press NXT to reach page 2 of BASE containing LOGIC, BIT, BYTE, STWS (Store Wordsize), and RCWS (Recall Wordsize; p. 19-4)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F4",
+          "menu_index": 3,
+          "menu_label": "STWS",
+          "menu_row": ["LOGIC", "BIT", "BYTE", "STWS", "RCWS", ""],
+          "lcd_preview": "Wordsize set to 16 bits\n1:",
+          "explain": "STWS sets the binary-integer word size to 16 bits (press RCWS on F5 anytime to check the active word size; p. 19-4)."
+        }
+      ],
+      "result_state": {
+        "STWS / RCWS": "Sets or recalls binary-integer width (1–64 bits, unsigned wrap-around)"
+      },
+      "hidden_registers_used": [
+        "Stack Levels 1..N"
+      ],
+      "notes": "HP 50g # binary integers are always unsigned modulo 2^wordsize; negative wrap-around acts as 2's complement bit patterns (p. 19-4)."
+    },
+    {
+      "task_id": "base_n.bitwise_logic",
+      "prerequisites": [
+        "Two # binary integers on Levels 2 and 1 (or 1 binary integer for NOT; User's Guide, Ch. 19, pp. 19-5 to 19-6)"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Enter two # binary integers (e.g. # F0h ENTER # 0Fh ENTER)",
+          "lcd_preview": "2:         # F0h\n1:          # Fh",
+          "explain": "Push both binary integers onto the stack using ↰ # (on 3)."
+        },
+        {
+          "type": "key",
+          "key_id": "RS",
+          "explain": "Press orange Right-Shift (↱) to open BASE."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_3",
+          "shift": "right",
+          "function": "BASE",
+          "lcd_preview": "BASE (p.1)\n2:         # F0h\n1:          # Fh",
+          "menu_row": ["HEX", "DEC", "OCT", "BIN", "R→B", "B→R"],
+          "explain": "Press NXT to reach page 2 of BASE."
+        },
+        {
+          "type": "key",
+          "key_id": "NXT",
+          "lcd_preview": "BASE (p.2)\n2:         # F0h\n1:          # Fh",
+          "menu_row": ["LOGIC", "BIT", "BYTE", "STWS", "RCWS", ""],
+          "explain": "Displays the LOGIC, BIT, and BYTE sub-menus (p. 19-5)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F1",
+          "menu_index": 0,
+          "menu_label": "LOGIC",
+          "menu_row": ["LOGIC", "BIT", "BYTE", "STWS", "RCWS", ""],
+          "lcd_preview": "BASE → LOGIC\n2:         # F0h\n1:          # Fh",
+          "explain": "Opens the LOGIC soft menu: AND, OR, XOR, and NOT (p. 19-5)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F2",
+          "menu_index": 1,
+          "menu_label": "OR",
+          "menu_row": ["AND", "OR", "XOR", "NOT", "", ""],
+          "lcd_preview": "# F0h OR # Fh =\n1:         # FFh",
+          "explain": "Computes bitwise OR (# FFh). Use AND (F1), XOR (F3), or unary NOT (F4, inverts all WSIZE bits; pp. 19-5 to 19-6)."
+        }
+      ],
+      "result_state": {
+        "Level 1": "Bitwise AND, OR, XOR, or NOT result as a # binary integer"
+      },
+      "hidden_registers_used": [
+        "Stack Levels 1..N"
+      ],
+      "notes": "The same AND, OR, XOR, NOT commands also work on Boolean test values (0 / 1) in User RPL programs (p. 19-5)."
+    },
+    {
+      "task_id": "base_n.bit_shift_rotate",
+      "prerequisites": [
+        "A # binary integer on Level 1 with desired word size set via STWS (User's Guide, Ch. 19, pp. 19-6 to 19-7)"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Enter a # binary integer onto Level 1 (e.g. # 101100b)",
+          "lcd_preview": "RAD XYZ BIN R= 'X'\n1:     # 101100b",
+          "explain": "Push the binary integer to shift or rotate onto Level 1."
+        },
+        {
+          "type": "key",
+          "key_id": "RS",
+          "explain": "Press orange Right-Shift (↱) to open BASE."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_3",
+          "shift": "right",
+          "function": "BASE",
+          "lcd_preview": "BASE (p.1)\n1:     # 101100b",
+          "menu_row": ["HEX", "DEC", "OCT", "BIN", "R→B", "B→R"],
+          "explain": "Press NXT to reach page 2 of BASE."
+        },
+        {
+          "type": "key",
+          "key_id": "NXT",
+          "lcd_preview": "BASE (p.2)\n1:     # 101100b",
+          "menu_row": ["LOGIC", "BIT", "BYTE", "STWS", "RCWS", ""],
+          "explain": "Select BIT (F2) for single-bit shifts/rotates (or BYTE on F3 for 8-bit byte shifts/rotates: RLB, SLB, SRB, RRB; pp. 19-6 to 19-7)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F2",
+          "menu_index": 1,
+          "menu_label": "BIT",
+          "menu_row": ["LOGIC", "BIT", "BYTE", "STWS", "RCWS", ""],
+          "lcd_preview": "BASE → BIT\n1:     # 101100b",
+          "explain": "Opens the BIT soft menu: RL (rotate left), SL (shift left), ASR (arithmetic shift right), SR (logical shift right), and RR (rotate right; p. 19-6)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F2",
+          "menu_index": 1,
+          "menu_label": "SL",
+          "menu_row": ["RL", "SL", "ASR", "SR", "RR", ""],
+          "lcd_preview": "Shifted Left 1 bit:\n1:    # 1011000b",
+          "explain": "SL shifts left 1 bit (0 into LSB). Use RL (F1) / RR (F5) for circular bit rotates across WSIZE, SR (F4) for logical shift right, or ASR (F3) to preserve the sign bit (p. 19-6)."
+        }
+      ],
+      "result_state": {
+        "BIT Menu": "RL, SL, ASR, SR, RR (1-bit ops across WSIZE)",
+        "BYTE Menu": "RLB, SLB, SRB, RRB (8-bit byte shifts & rotates)"
+      },
+      "hidden_registers_used": [
+        "Stack Levels 1..N"
+      ],
+      "notes": "Because RR wraps bit 0 to bit (WSIZE − 1), set STWS to 8, 16, or 32 first if you don't want 64-bit rotation! (p. 19-6)."
+    }
+  ]
+}

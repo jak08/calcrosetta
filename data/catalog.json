@@ -80,6 +80,21 @@
         "data/procedures/hp16c.basics.json",
         "data/procedures/hp16c.programming.json"
       ]
+    },
+    {
+      "id": "hp50g",
+      "hardware_file": "data/hardware/hp50g.hardware.json",
+      "procedure_files": [
+        "data/procedures/hp50g.basics.json",
+        "data/procedures/hp50g.stats.json",
+        "data/procedures/hp50g.vectors.json",
+        "data/procedures/hp50g.complex.json",
+        "data/procedures/hp50g.matrices.json",
+        "data/procedures/hp50g.solver.json",
+        "data/procedures/hp50g.base_n.json",
+        "data/procedures/hp50g.cas.json",
+        "data/procedures/hp50g.programming.json"
+      ]
     }
   ]
 }

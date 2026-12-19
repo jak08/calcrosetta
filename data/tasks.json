@@ -60,6 +60,16 @@
       "id": "engineering",
       "label": "Off-Label Engineering Tricks",
       "description": "Dot products, RMS, weighted means, and creative workflows using raw registers."
+    },
+    {
+      "id": "cas",
+      "label": "Symbolic CAS & Calculus",
+      "description": "Symbolic differentiation, integration, algebraic expansion/factoring, and textbook Equation Writer workflows."
+    },
+    {
+      "id": "graphing",
+      "label": "Graphing & Units",
+      "description": "2D/3D function plotting, plot window setup, and physical unit attachment and conversion."
     }
   ],
   "tasks": [
@@ -769,6 +779,84 @@
         "sf",
         "cf",
         "f?"
+      ]
+    },
+    {
+      "id": "cas.symbolic_diff_int",
+      "category": "cas",
+      "title": "Symbolic Derivative & Indefinite Integral",
+      "summary": "Differentiate or integrate a symbolic expression analytically with respect to an independent variable using the Computer Algebra System.",
+      "formula": "d/dx f(x),  ∫ f(x) dx",
+      "tags": [
+        "cas",
+        "calculus",
+        "derivative",
+        "integral",
+        "symbolic",
+        "deriv",
+        "int"
+      ]
+    },
+    {
+      "id": "cas.simplify_expand_factor",
+      "category": "cas",
+      "title": "Symbolic Simplify, Expand & Factor",
+      "summary": "Algebraically expand products, factor polynomials, collect like terms, or simplify rational expressions symbolically.",
+      "formula": "EXPAND, FACTOR, COLLECT, SIMPLIFY",
+      "tags": [
+        "cas",
+        "algebra",
+        "simplify",
+        "expand",
+        "factor",
+        "collect",
+        "symbolic"
+      ]
+    },
+    {
+      "id": "cas.equation_writer",
+      "category": "cas",
+      "title": "Build Expressions in the Equation Writer",
+      "summary": "Compose, edit, select sub-expressions, and evaluate 2D textbook mathematical formulas interactively in the Equation Writer (EQW).",
+      "formula": "EQW: 2D textbook formula editor → Stack",
+      "tags": [
+        "eqw",
+        "equation writer",
+        "cas",
+        "expression",
+        "textbook",
+        "symbolic"
+      ]
+    },
+    {
+      "id": "graphing.plot_2d",
+      "category": "graphing",
+      "title": "Plot a 2D Function",
+      "summary": "Define y = f(x), configure the viewing window (Xmin/Xmax, Ymin/Ymax), draw the 2D graph, and trace or find roots/extrema.",
+      "formula": "Y = f(X),  PPAR (Xmin..Xmax, Ymin..Ymax)",
+      "tags": [
+        "graph",
+        "plot",
+        "2d",
+        "function",
+        "window",
+        "trace",
+        "ppar"
+      ]
+    },
+    {
+      "id": "graphing.units_convert",
+      "category": "graphing",
+      "title": "Attach & Convert Physical Units",
+      "summary": "Attach SI or Imperial physical units to a value, perform unit-aware arithmetic, and convert between compatible unit systems.",
+      "formula": "x_unit1  →  y_unit2  (CONVERT / UBASE)",
+      "tags": [
+        "units",
+        "convert",
+        "si",
+        "imperial",
+        "physics",
+        "engineering"
       ]
     }
   ]

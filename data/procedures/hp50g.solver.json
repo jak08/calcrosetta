@@ -1,0 +1,326 @@
+{
+  "pack_id": "hp50g.solver",
+  "calculator_id": "hp50g",
+  "topic": "Numerical Solver (NUM.SLV / ROOT / EQ), Symbolic SOLVE, Numerical Integration (∫ → →NUM), and Built-In TVM Finance & Amortization Solver",
+  "manual_reference": "HP 50g User's Guide: Symbolic & Numerical Solvers, TVM Finance & Amortization, SOLVE Soft Menu (Ch. 6, pp. 6-1 to 6-30), Definite & Numerical Integration (Ch. 13, pp. 13-14 to 13-16)",
+  "procedures": [
+    {
+      "task_id": "solver.find_root",
+      "prerequisites": [
+        "HP 50g provides BOTH a guided Numerical Solver (↱ NUM.SLV using EQ) AND an analytic Symbolic Solver (↰ S.SLV → SOLVE / ISOL; User's Guide, Ch. 6, pp. 6-1 to 6-5, 6-13 to 6-26)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "RS",
+          "explain": "Press orange Right-Shift (↱) to launch the Numerical Solver menu."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_7",
+          "shift": "right",
+          "function": "NUM.SLV",
+          "lcd_preview": "NUMERICAL SOLVER\n1. Solve equation..\n2. Solve diff eq..\n3. Solve poly..\n4. Solve lin sys..\n5. Finance..",
+          "menu_row": ["", "", "", "", "CANCL", "OK"],
+          "explain": "Opens the NUMERICAL SOLVER chooser with 1. Solve equation, 2. Solve diff eq, 3. Solve poly, 4. Solve lin sys, and 5. Finance (p. 6-5)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F6",
+          "menu_index": 5,
+          "menu_label": "OK",
+          "menu_row": ["", "", "", "", "CANCL", "OK"],
+          "lcd_preview": "SOLVE EQUATION\nEq: 'X^3-2*X-5=0'\nX:  2.",
+          "explain": "Press OK (F6) on '1. Solve equation..' (stores the equation in the system variable EQ). Type your equation on the Eq: line and press ENTER (pp. 6-13 to 6-15)."
+        },
+        {
+          "type": "input",
+          "label": "Highlight unknown variable (e.g. X), type an initial guess (e.g. 2) and press ENTER",
+          "lcd_preview": "SOLVE EQUATION\nEq: 'X^3-2*X-5=0'\n>X: 2.",
+          "menu_row": ["EDIT", "CHOOS", "EXPR=", "INFO", "SOLVE", ""],
+          "explain": "Supplying an initial guess (or bracket list {a b}) guides the numerical root finder to the desired root (pp. 6-15 to 6-18)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F5",
+          "menu_index": 4,
+          "menu_label": "SOLVE",
+          "menu_row": ["EDIT", "CHOOS", "EXPR=", "INFO", "SOLVE", ""],
+          "lcd_preview": "SOLVE EQUATION\nZero: 2.09455148154\nEq: 'X^3-2*X-5=0'\n>X: 2.09455148154",
+          "explain": "Press SOLVE (F5) to converge numerically to X ≈ 2.09455148 (press INFO on F4 to verify 'Zero' vs 'Sign Reversal' or 'Extremum'; p. 6-16)."
+        },
+        {
+          "type": "key",
+          "key_id": "LS",
+          "explain": "For exact analytic symbolic roots on the stack instead, press white Left-Shift (↰) + 7 (S.SLV)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_7",
+          "shift": "left",
+          "function": "S.SLV",
+          "lcd_preview": "S.SLV Menu\n2: 'X^2-5*X+6=0'\n1: 'X'",
+          "menu_row": ["SOLVE", "SOLVX", "ZEROS", "ISOL", "LINSO", "DESOL"],
+          "explain": "With an equation in Level 2 and variable 'X' in Level 1, press SOLVE (F1) for exact symbolic solutions { X=2 X=3 } (pp. 6-1 to 6-4)."
+        }
+      ],
+      "result_state": {
+        "NUM.SLV": "Converges numerically and stores equation in EQ",
+        "↰ S.SLV → SOLVE": "Analytic symbolic roots directly on the stack"
+      },
+      "hidden_registers_used": [
+        "EQ"
+      ],
+      "notes": "You can also open the classic HP-48 SOLVE soft menu (ROOT, SOLVR, DIFFE, POLY, SYS, TVM) by holding ↱ + 7 or running 74 MENU (p. 6-26)."
+    },
+    {
+      "task_id": "solver.numerical_integration",
+      "prerequisites": [
+        "RAD mode recommended for trig integrands; HP 50g attempts symbolic integration first and switches to Romberg numerical quadrature on ↱ →NUM (User's Guide, Ch. 13, pp. 13-14 to 13-16)"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Enter lower limit a (Level 4), upper limit b (Level 3), integrand 'f(X)' (Level 2), and variable 'X' (Level 1)",
+          "lcd_preview": "4:            0.\n3:            1.\n2:     'EXP(-X^2)'\n1:           'X'",
+          "explain": "In RPN mode, push a, b, 'integrand', and 'var' onto Levels 4–1 (or build ∫_a^b f(x) dx visually in the Equation Writer ↱ EQW; p. 13-15)."
+        },
+        {
+          "type": "key",
+          "key_id": "RS",
+          "explain": "Press orange Right-Shift (↱) to invoke the integral operator ∫ (on TAN)."
+        },
+        {
+          "type": "key",
+          "key_id": "TAN",
+          "shift": "right",
+          "function": "∫",
+          "lcd_preview": "1: ∫(0.,1.,EXP(-X^2),X)",
+          "explain": "↱ ∫ constructs and attempts to evaluate the definite integral. When no elementary antiderivative exists (like e^(−x²)), it stays as an unevaluated integral object on Level 1 (p. 13-15)."
+        },
+        {
+          "type": "key",
+          "key_id": "RS",
+          "explain": "Press orange Right-Shift (↱) to force numerical Romberg integration."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "shift": "right",
+          "function": "→NUM",
+          "lcd_preview": "Numerical Integral:\n1:     .746824132812",
+          "explain": "↱ →NUM integrates numerically using Romberg quadrature to the accuracy controlled by the active FIX/SCI/STD display setting (p. 13-15)."
+        }
+      ],
+      "result_state": {
+        "Level 1": "Numerical definite integral ∫_a^b f(x) dx"
+      },
+      "hidden_registers_used": [
+        "Stack Levels 1..N"
+      ],
+      "notes": "Set FIX 4 or FIX 6 in MODE before ↱ →NUM if you want fast convergence on oscillatory integrands—the Romberg tolerance matches the displayed precision (p. 13-15)."
+    },
+    {
+      "task_id": "finance.tvm_clear",
+      "prerequisites": [
+        "HP 50g's built-in Finance/TVM solver stores N, I%YR, PV, PMT, FV, and P/YR as ordinary variables in the current directory (User's Guide, Ch. 6, pp. 6-9 to 6-13)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "LS",
+          "explain": "Press white Left-Shift (↰) to open the FINANCE application (or ↱ NUM.SLV → 5. Finance)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_9",
+          "shift": "left",
+          "function": "FINANCE",
+          "lcd_preview": "TIME VALUE OF MONEY\nN: 360     I%YR: 6.5\nPV: 250000 PMT: -1580\nFV: 0      P/YR: 12",
+          "menu_row": ["EDIT", "AMORT", "SOLVE", "", "CANCL", "OK"],
+          "explain": "Opens the TIME VALUE OF MONEY form (select 1. Time Value of Money if the Finance chooser appears; p. 6-9)."
+        },
+        {
+          "type": "key",
+          "key_id": "ON",
+          "lcd_preview": "RAD XYZ DEC R= 'X'\n1:",
+          "menu_row": ["N", "I%YR", "PV", "PMT", "FV", "P/YR"],
+          "explain": "To clear all TVM variables back to defaults, exit to the stack (ON/CANCL), press VAR to see N, I%YR, PV, PMT, FV, P/YR, or purge them as a list { N I%YR PV PMT FV P/YR } PURGE (pp. 6-12 to 6-13)."
+        }
+      ],
+      "result_state": {
+        "TVM Variables": "N, I%YR, PV, PMT, FV, P/YR reset to 0 (P/YR = 12)"
+      },
+      "hidden_registers_used": [
+        "HOME"
+      ],
+      "notes": "Always zero out unused fields (especially FV = 0 on a fully amortized loan) before pressing SOLVE on the target TVM field (p. 6-10)."
+    },
+    {
+      "task_id": "finance.tvm_payment",
+      "prerequisites": [
+        "HP 50g uses standard cash-flow sign convention (cash received positive, cash paid negative) and annual nominal rate I%YR with payments-per-year P/YR (User's Guide, Ch. 6, pp. 6-9 to 6-12)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "LS",
+          "explain": "Press white Left-Shift (↰) to open the FINANCE TVM solver."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_9",
+          "shift": "left",
+          "function": "FINANCE",
+          "lcd_preview": "TIME VALUE OF MONEY\nN: 360     I%YR: 6.5\nPV: 250000 PMT: _\nFV: 0      P/YR: 12",
+          "menu_row": ["EDIT", "AMORT", "SOLVE", "", "CANCL", "OK"],
+          "explain": "Opens TIME VALUE OF MONEY. Use the arrow keys to enter total periods N (e.g. 360), annual interest I%YR (6.5), loan amount PV (250000), ending balance FV (0), and P/YR (12) (pp. 6-9 to 6-10)."
+        },
+        {
+          "type": "input",
+          "label": "Move cursor onto the PMT: field",
+          "lcd_preview": "TIME VALUE OF MONEY\nN: 360     I%YR: 6.5\nPV: 250000 >PMT: 0\nFV: 0      P/YR: 12",
+          "menu_row": ["EDIT", "AMORT", "SOLVE", "", "CANCL", "OK"],
+          "explain": "Highlight the unknown PMT field using ▼ and ▶."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F3",
+          "menu_index": 2,
+          "menu_label": "SOLVE",
+          "menu_row": ["EDIT", "AMORT", "SOLVE", "", "CANCL", "OK"],
+          "lcd_preview": "TIME VALUE OF MONEY\nN: 360     I%YR: 6.5\nPV: 250000 >PMT: -1580.17\nFV: 0      P/YR: 12",
+          "explain": "Press SOLVE (F3) to compute the exact periodic payment (negative because it is a cash outflow) and also push the solved PMT onto the RPN stack (pp. 6-10 to 6-11)."
+        }
+      ],
+      "result_state": {
+        "PMT": "Solved periodic payment displayed in form and stored in variable PMT"
+      },
+      "hidden_registers_used": [
+        "HOME"
+      ],
+      "notes": "Unlike HP-12C (which takes periodic rate i), HP 50g takes ANNUAL nominal rate I%YR and automatically divides by P/YR (p. 6-10)."
+    },
+    {
+      "task_id": "finance.tvm_pv_fv",
+      "prerequisites": [
+        "TIME VALUE OF MONEY form open via ↰ FINANCE (User's Guide, Ch. 6, pp. 6-9 to 6-11)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "LS",
+          "explain": "Press white Left-Shift (↰) to launch FINANCE."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_9",
+          "shift": "left",
+          "function": "FINANCE",
+          "lcd_preview": "TIME VALUE OF MONEY\nN: 120     I%YR: 7\nPV: -10000 PMT: -200\n>FV: 0     P/YR: 12",
+          "menu_row": ["EDIT", "AMORT", "SOLVE", "", "CANCL", "OK"],
+          "explain": "Enter known values (e.g. N = 120, I%YR = 7, PV = −10000, PMT = −200, P/YR = 12) using the arrow keys and ENTER, then highlight FV (or PV) (p. 6-10)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F3",
+          "menu_index": 2,
+          "menu_label": "SOLVE",
+          "menu_row": ["EDIT", "AMORT", "SOLVE", "", "CANCL", "OK"],
+          "lcd_preview": "TIME VALUE OF MONEY\n>FV: 54713.59\n(pushed to stack)",
+          "explain": "Press SOLVE (F3) to calculate the unknown Future Value (or Present Value; p. 6-11)."
+        }
+      ],
+      "result_state": {
+        "PV / FV": "Solved value updated in TVM form and directory variable"
+      },
+      "hidden_registers_used": [
+        "HOME"
+      ],
+      "notes": "Use +/- to enter outflows (deposits/investments) as negative so the ending FV returns positive (p. 6-10)."
+    },
+    {
+      "task_id": "finance.tvm_beg_end",
+      "prerequisites": [
+        "TIME VALUE OF MONEY form open via ↰ FINANCE (User's Guide, Ch. 6, p. 6-10)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "LS",
+          "explain": "Press white Left-Shift (↰) to open FINANCE."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_9",
+          "shift": "left",
+          "function": "FINANCE",
+          "lcd_preview": "TIME VALUE OF MONEY\nFV: 0      P/YR: 12\n>End",
+          "menu_row": ["CHOOS", "AMORT", "SOLVE", "", "CANCL", "OK"],
+          "explain": "Navigate down to the bottom payment-timing field (End vs Beg) using ▼ (p. 6-10)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F1",
+          "menu_index": 0,
+          "menu_label": "CHOOS",
+          "menu_row": ["CHOOS", "AMORT", "SOLVE", "", "CANCL", "OK"],
+          "lcd_preview": "PAYMENT MODE\n1. End (ordinary)\n2. Begin (due)",
+          "explain": "Press CHOOS (F1) or +/- to toggle between End (ordinary annuity, payments in arrears) and Begin (annuity due, payments in advance; p. 6-10)."
+        }
+      ],
+      "result_state": {
+        "Payment Mode": "End (ordinary annuity) or Begin (annuity due)"
+      },
+      "hidden_registers_used": [],
+      "notes": "Always verify End vs Begin at the bottom of the TVM form before solving leases or savings plans."
+    },
+    {
+      "task_id": "finance.amortization",
+      "prerequisites": [
+        "Loan N, I%YR, PV, PMT, FV, and P/YR already populated in the TIME VALUE OF MONEY form (User's Guide, Ch. 6, pp. 6-11 to 6-12)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "LS",
+          "explain": "Press white Left-Shift (↰) to open FINANCE with your active loan parameters."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_9",
+          "shift": "left",
+          "function": "FINANCE",
+          "lcd_preview": "TIME VALUE OF MONEY\nN: 360     I%YR: 6.5\nPV: 250000 PMT: -1580.17\nFV: 0      P/YR: 12",
+          "menu_row": ["EDIT", "AMORT", "SOLVE", "", "CANCL", "OK"],
+          "explain": "With all loan parameters set, press AMORT (F2) to open the Amortization sub-screen (p. 6-11)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F2",
+          "menu_index": 1,
+          "menu_label": "AMORT",
+          "menu_row": ["EDIT", "AMORT", "SOLVE", "", "CANCL", "OK"],
+          "lcd_preview": "AMORTIZATION\nPayments: 12\nPrincipal: _\nInterest:  _\nBalance:   _",
+          "explain": "Enter the number of consecutive payments to amortize (e.g. 12 for Year 1) and press ENTER (p. 6-11)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F2",
+          "menu_index": 1,
+          "menu_label": "AMORT",
+          "menu_row": ["EDIT", "AMORT", "NEXT", "", "CANCL", "OK"],
+          "lcd_preview": "AMORTIZATION (12 pmts)\nPrincipal: -2794.94\nInterest: -16167.10\nBalance:  247205.06",
+          "explain": "Press AMORT (F2) to calculate Principal paid, Interest paid, and remaining Balance. Press NEXT (F3) to step immediately to the next block of payments (e.g. Year 2; pp. 6-11 to 6-12)."
+        }
+      ],
+      "result_state": {
+        "AMORT": "Displays Principal, Interest, and remaining Balance; NEXT advances to the next period block"
+      },
+      "hidden_registers_used": [
+        "HOME"
+      ],
+      "notes": "Pressing OK (F6) from AMORT returns cleanly to the TVM screen without corrupting your original PV (unlike HP-12C which mutates PV directly)."
+    }
+  ]
+}

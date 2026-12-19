@@ -1,0 +1,498 @@
+{
+  "pack_id": "hp50g.stats",
+  "calculator_id": "hp50g",
+  "topic": "Statistics Matrix (ΣDAT), 1-Var/2-Var Summary Stats, Linear Regression, Forecasting, RMS & Weighted Mean",
+  "manual_reference": "HP 50g User's Guide: Applications of Lists & Weighted Average (Ch. 8, pp. 8-15 to 8-18), Pre-Programmed Statistics & STAT Soft Menu (Ch. 18, pp. 18-1 to 18-21)",
+  "procedures": [
+    {
+      "task_id": "summation.clear",
+      "prerequisites": [
+        "Flag 117 set to SOFT menus; HP 50g stores all raw statistical observations in the ΣDAT matrix variable (User's Guide, Ch. 18, p. 18-16)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "RS",
+          "explain": "Press orange Right-Shift (↱) to open the STAT soft menu."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_5",
+          "shift": "right",
+          "function": "STAT",
+          "lcd_preview": "RAD XYZ DEC R= 'X'\n2:\n1:",
+          "menu_row": ["DATA", "ΣPAR", "1VAR", "PLOT", "FIT", "SUMS"],
+          "explain": "Opens the STAT soft menu with 6 sub-menus: DATA, ΣPAR, 1VAR, PLOT, FIT, and SUMS (p. 18-15)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F1",
+          "menu_index": 0,
+          "menu_label": "DATA",
+          "menu_row": ["DATA", "ΣPAR", "1VAR", "PLOT", "FIT", "SUMS"],
+          "lcd_preview": "STAT → DATA\n2:\n1:",
+          "explain": "Opens the DATA sub-menu for manipulating ΣDAT (p. 18-16)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F3",
+          "menu_index": 2,
+          "menu_label": "CLΣ",
+          "menu_row": ["Σ+", "Σ-", "CLΣ", "ΣDAT", "STOΣ", "RCLΣ"],
+          "lcd_preview": "ΣDAT purged\n2:\n1:",
+          "explain": "CLΣ purges the current ΣDAT matrix so a fresh dataset can be accumulated cleanly (p. 18-16)."
+        }
+      ],
+      "result_state": {
+        "ΣDAT": "Purged / empty"
+      },
+      "hidden_registers_used": [
+        "ΣDAT"
+      ],
+      "notes": "Alternatively, open APPS → Stat → 1. Single-var (or 3. Fit data) and highlight ΣDAT to edit or overwrite the full data matrix directly in the Matrix Writer (pp. 18-1 to 18-2)."
+    },
+    {
+      "task_id": "summation.add_pair",
+      "prerequisites": [
+        "STAT → DATA soft menu open (↱ STAT → DATA); each Σ+ appends one scalar (1-var) or row vector [x y] (2-var) to ΣDAT (User's Guide, Ch. 18, pp. 18-16, 18-19)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "LS",
+          "explain": "Press white Left-Shift (↰) to enter an [x y] pair vector (for 1-var data, simply type x and press Σ+)."
+        },
+        {
+          "type": "key",
+          "key_id": "MUL",
+          "shift": "left",
+          "function": "[ ]",
+          "lcd_preview": "1: [ ]",
+          "menu_row": ["Σ+", "Σ-", "CLΣ", "ΣDAT", "STOΣ", "RCLΣ"],
+          "explain": "Opens vector brackets [ ]. Type x, press SPC, type y (e.g. [ 1 2.4 ]), then press ENTER (p. 18-19)."
+        },
+        {
+          "type": "input",
+          "label": "Enter x SPC y inside brackets and press ENTER",
+          "lcd_preview": "1:     [ 1. 2.4 ]",
+          "menu_row": ["Σ+", "Σ-", "CLΣ", "ΣDAT", "STOΣ", "RCLΣ"],
+          "explain": "Places the 2-element row vector [x y] on Level 1."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F1",
+          "menu_index": 0,
+          "menu_label": "Σ+",
+          "menu_row": ["Σ+", "Σ-", "CLΣ", "ΣDAT", "STOΣ", "RCLΣ"],
+          "lcd_preview": "Row appended to ΣDAT\n1:",
+          "explain": "Appends the observation to the bottom of the ΣDAT matrix (creates ΣDAT automatically if purged; p. 18-16)."
+        }
+      ],
+      "result_state": {
+        "ΣDAT": "Grows by 1 row per Σ+ call (col 1 = x, col 2 = y)"
+      },
+      "hidden_registers_used": [
+        "ΣDAT"
+      ],
+      "notes": "For bulk datasets, it is even faster to enter an N×2 table directly in the Matrix Writer (↰ MTRW) and press STOΣ (F5) to store it into ΣDAT in one shot (p. 18-16)."
+    },
+    {
+      "task_id": "summation.undo_pair",
+      "prerequisites": [
+        "At least one row present in ΣDAT and STAT → DATA soft menu open (User's Guide, Ch. 18, p. 18-16)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "RS",
+          "explain": "Press orange Right-Shift (↱) to ensure the STAT menu is active."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_5",
+          "shift": "right",
+          "function": "STAT",
+          "lcd_preview": "STAT Menu\n1:",
+          "menu_row": ["DATA", "ΣPAR", "1VAR", "PLOT", "FIT", "SUMS"],
+          "explain": "Opens the STAT soft menu."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F1",
+          "menu_index": 0,
+          "menu_label": "DATA",
+          "menu_row": ["DATA", "ΣPAR", "1VAR", "PLOT", "FIT", "SUMS"],
+          "lcd_preview": "STAT → DATA\n1:",
+          "explain": "Opens the DATA sub-menu."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F2",
+          "menu_index": 1,
+          "menu_label": "Σ-",
+          "menu_row": ["Σ+", "Σ-", "CLΣ", "ΣDAT", "STOΣ", "RCLΣ"],
+          "lcd_preview": "Last row removed:\n1:     [ 1. 2.4 ]",
+          "explain": "Σ− deletes the last row of ΣDAT and pushes that removed row onto Level 1 so you can inspect or edit it before re-adding with Σ+ (p. 18-16)."
+        }
+      ],
+      "result_state": {
+        "ΣDAT": "Last row removed",
+        "Level 1": "Deleted observation returned to stack"
+      },
+      "hidden_registers_used": [
+        "ΣDAT"
+      ],
+      "notes": "Because ΣDAT stores every raw observation (not just 6 running totals), you can also recall ΣDAT with F4, edit ANY middle row in Matrix Writer, and save back with STOΣ (p. 18-16)."
+    },
+    {
+      "task_id": "stats.mean",
+      "prerequisites": [
+        "Data matrix stored in ΣDAT (1 column for 1-var or 2+ columns for multi-var; User's Guide, Ch. 18, pp. 18-2 to 18-4, 18-17)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "RS",
+          "explain": "Press orange Right-Shift (↱) to open the STAT soft menu."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_5",
+          "shift": "right",
+          "function": "STAT",
+          "lcd_preview": "STAT Menu\n1:",
+          "menu_row": ["DATA", "ΣPAR", "1VAR", "PLOT", "FIT", "SUMS"],
+          "explain": "Opens the STAT soft menu (p. 18-15)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F3",
+          "menu_index": 2,
+          "menu_label": "1VAR",
+          "menu_row": ["DATA", "ΣPAR", "1VAR", "PLOT", "FIT", "SUMS"],
+          "lcd_preview": "STAT → 1VAR\n1:",
+          "explain": "Opens the 1-Variable statistics sub-menu (p. 18-17)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F2",
+          "menu_index": 1,
+          "menu_label": "MEAN",
+          "menu_row": ["TOT", "MEAN", "SDEV", "VAR", "MAXΣ", "MINΣ"],
+          "lcd_preview": "2:\n1:   [ 3.5  12.4 ]",
+          "explain": "MEAN computes the arithmetic mean x̄ (returns a single scalar for 1-column ΣDAT or a vector of column means for multi-column ΣDAT; p. 18-17)."
+        }
+      ],
+      "result_state": {
+        "Level 1": "Arithmetic mean x̄ (or vector of means for every column of ΣDAT)"
+      },
+      "hidden_registers_used": [
+        "ΣDAT"
+      ],
+      "notes": "For an all-in-one tagged summary (Mean, Std Dev, Variance, Total, Max, Min), use APPS → Stat → 1. Single-var → OK (pp. 18-2 to 18-4)."
+    },
+    {
+      "task_id": "stats.sdev",
+      "prerequisites": [
+        "At least 2 observations stored in ΣDAT (User's Guide, Ch. 18, pp. 18-3, 18-17)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "RS",
+          "explain": "Press orange Right-Shift (↱) to open the STAT soft menu."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_5",
+          "shift": "right",
+          "function": "STAT",
+          "lcd_preview": "STAT Menu\n1:",
+          "menu_row": ["DATA", "ΣPAR", "1VAR", "PLOT", "FIT", "SUMS"],
+          "explain": "Opens the STAT soft menu."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F3",
+          "menu_index": 2,
+          "menu_label": "1VAR",
+          "menu_row": ["DATA", "ΣPAR", "1VAR", "PLOT", "FIT", "SUMS"],
+          "lcd_preview": "STAT → 1VAR\n1:",
+          "explain": "Opens the 1VAR statistics sub-menu (p. 18-17)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F3",
+          "menu_index": 2,
+          "menu_label": "SDEV",
+          "menu_row": ["TOT", "MEAN", "SDEV", "VAR", "MAXΣ", "MINΣ"],
+          "lcd_preview": "Sample Std Dev (n-1)\n1:       1.581139",
+          "explain": "SDEV computes the sample standard deviation (divisor n−1) for each column of ΣDAT. Press NXT for PSDEV (population σ, divisor n) and PVAR (p. 18-17)."
+        }
+      ],
+      "result_state": {
+        "SDEV": "Sample standard deviation s (n − 1)",
+        "NXT → PSDEV": "Population standard deviation σ (n)"
+      },
+      "hidden_registers_used": [
+        "ΣDAT"
+      ],
+      "notes": "In APPS → Stat → 1. Single-var, toggling the Type field between Sample and Population computes all summary stats using either n−1 or n (pp. 18-2 to 18-4)."
+    },
+    {
+      "task_id": "stats.linear_regression",
+      "prerequisites": [
+        "At least 2 (x, y) rows in ΣDAT; default Xcol = 1, Ycol = 2, Model = Linear (User's Guide, Ch. 18, pp. 18-10 to 18-12, 18-18)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "RS",
+          "explain": "Press orange Right-Shift (↱) to open the STAT soft menu."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_5",
+          "shift": "right",
+          "function": "STAT",
+          "lcd_preview": "STAT Menu\n1:",
+          "menu_row": ["DATA", "ΣPAR", "1VAR", "PLOT", "FIT", "SUMS"],
+          "explain": "Opens the STAT soft menu."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F5",
+          "menu_index": 4,
+          "menu_label": "FIT",
+          "menu_row": ["DATA", "ΣPAR", "1VAR", "PLOT", "FIT", "SUMS"],
+          "lcd_preview": "STAT → FIT\n1:",
+          "explain": "Opens the FIT sub-menu (LR, PREDV, CORR, COV, LINFIT, LOGFIT; NXT → EXPFIT, PWRFIT, BESTFIT; p. 18-18)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F1",
+          "menu_index": 0,
+          "menu_label": "LR",
+          "menu_row": ["LR", "PREDV", "CORR", "COV", "LINFIT", "LOGFIT"],
+          "lcd_preview": "2: Intercept:  0.40\n1: Slope:      2.05",
+          "explain": "LR computes the linear regression y = Intercept + Slope·x, pushing Intercept onto Level 2 and Slope onto Level 1 (p. 18-18)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F3",
+          "menu_index": 2,
+          "menu_label": "CORR",
+          "menu_row": ["LR", "PREDV", "CORR", "COV", "LINFIT", "LOGFIT"],
+          "lcd_preview": "3: Intercept:  0.40\n2: Slope:      2.05\n1:        0.9982",
+          "explain": "CORR computes Pearson's correlation coefficient r (and COV computes sample covariance; p. 18-18)."
+        }
+      ],
+      "result_state": {
+        "LR": "Level 2 = Intercept (a), Level 1 = Slope (b)",
+        "CORR": "Correlation coefficient r"
+      },
+      "hidden_registers_used": [
+        "ΣDAT"
+      ],
+      "notes": "Using APPS → Stat → 3. Fit data also builds a symbolic regression equation 'a + b*X' ready to plot directly over a scatter plot (pp. 18-10 to 18-12)."
+    },
+    {
+      "task_id": "stats.forecast_y",
+      "prerequisites": [
+        "ΣDAT populated with (x, y) pairs and linear fit active (STAT → FIT; User's Guide, Ch. 18, pp. 18-12, 18-18)"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Enter target x-value onto Level 1 (e.g. 5.5)",
+          "lcd_preview": "RAD XYZ DEC R= 'X'\n2:\n1:           5.5",
+          "explain": "Place the independent value x₀ for which you want the predicted ŷ on Level 1."
+        },
+        {
+          "type": "key",
+          "key_id": "RS",
+          "explain": "Press orange Right-Shift (↱) to open the STAT soft menu."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_5",
+          "shift": "right",
+          "function": "STAT",
+          "lcd_preview": "1:           5.5",
+          "menu_row": ["DATA", "ΣPAR", "1VAR", "PLOT", "FIT", "SUMS"],
+          "explain": "Opens the STAT soft menu."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F5",
+          "menu_index": 4,
+          "menu_label": "FIT",
+          "menu_row": ["DATA", "ΣPAR", "1VAR", "PLOT", "FIT", "SUMS"],
+          "lcd_preview": "STAT → FIT\n1:           5.5",
+          "explain": "Opens the regression FIT sub-menu (p. 18-18)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F2",
+          "menu_index": 1,
+          "menu_label": "PREDV",
+          "menu_row": ["LR", "PREDV", "CORR", "COV", "LINFIT", "LOGFIT"],
+          "lcd_preview": "Predicted ŷ(5.5):\n1:        11.675",
+          "explain": "PREDV (or PREDY in APPS → Stat → Fit data → PRED) evaluates the fitted model at x₀ and returns ŷ on Level 1 (pp. 18-12, 18-18)."
+        }
+      ],
+      "result_state": {
+        "Level 1": "Predicted value ŷ from the active regression model"
+      },
+      "hidden_registers_used": [
+        "ΣDAT"
+      ],
+      "notes": "In APPS → Stat → 3. Fit data, pressing the PRED soft key lets you predict either Y from X or X from Y interactively (p. 18-12)."
+    },
+    {
+      "task_id": "engineering.rms",
+      "prerequisites": [
+        "Sample values stored in ΣDAT (single column) via Σ+ or Matrix Writer (User's Guide, Ch. 18, p. 18-18)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "RS",
+          "explain": "Press orange Right-Shift (↱) to open the STAT soft menu."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_5",
+          "shift": "right",
+          "function": "STAT",
+          "lcd_preview": "STAT Menu\n1:",
+          "menu_row": ["DATA", "ΣPAR", "1VAR", "PLOT", "FIT", "SUMS"],
+          "explain": "Opens the STAT soft menu."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F6",
+          "menu_index": 5,
+          "menu_label": "SUMS",
+          "menu_row": ["DATA", "ΣPAR", "1VAR", "PLOT", "FIT", "SUMS"],
+          "lcd_preview": "STAT → SUMS\n1:",
+          "explain": "Opens the SUMS sub-menu giving direct access to ΣX, ΣY, ΣX2, ΣY2, ΣXY, and NΣ (p. 18-18)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F3",
+          "menu_index": 2,
+          "menu_label": "ΣX2",
+          "menu_row": ["ΣX", "ΣY", "ΣX2", "ΣY2", "ΣXY", "NΣ"],
+          "lcd_preview": "1:          140.",
+          "explain": "Pushes Σx² onto Level 1 (p. 18-18)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F6",
+          "menu_index": 5,
+          "menu_label": "NΣ",
+          "menu_row": ["ΣX", "ΣY", "ΣX2", "ΣY2", "ΣXY", "NΣ"],
+          "lcd_preview": "2:          140.\n1:            5.",
+          "explain": "Pushes sample count n onto Level 1 (p. 18-18)."
+        },
+        {
+          "type": "key",
+          "key_id": "DIV",
+          "lcd_preview": "1:           28.",
+          "explain": "Computes mean square Σx² / n."
+        },
+        {
+          "type": "key",
+          "key_id": "SQRT",
+          "lcd_preview": "RMS = √(Σx²/n)\n1:       5.291503",
+          "explain": "Takes the square root to obtain the exact Root Mean Square (RMS)."
+        }
+      ],
+      "result_state": {
+        "Level 1": "RMS = √(Σx² / n)"
+      },
+      "hidden_registers_used": [
+        "ΣDAT"
+      ],
+      "notes": "Vector one-liner on HP 50g: for a vector v in Level 1, press ↰ ABS (Euclidean norm √Σx²), divide by √n!"
+    },
+    {
+      "task_id": "engineering.weighted_mean",
+      "prerequisites": [
+        "Two equal-length lists of weights {w₁ w₂ …} and values {x₁ x₂ …} (or 2-column ΣDAT with col 1 = w, col 2 = x; User's Guide, Ch. 8, p. 8-17; Ch. 18, p. 18-18)"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Enter weights list {w} (via ↰ { }) and press ENTER",
+          "lcd_preview": "1:  { 3. 4. 3. }",
+          "explain": "Push the weights list {w₁ w₂ … wₙ} onto Level 1 (Ch. 8, p. 8-17)."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "lcd_preview": "2:  { 3. 4. 3. }\n1:  { 3. 4. 3. }",
+          "explain": "Duplicates {w} so we keep one copy to compute Σw."
+        },
+        {
+          "type": "input",
+          "label": "Enter values list {x} (via ↰ { }) and press ENTER",
+          "lcd_preview": "3:  { 3. 4. 3. }\n2:  { 3. 4. 3. }\n1: { 85. 92. 78. }",
+          "explain": "Push the matching values list {x₁ x₂ … xₙ} onto Level 1 (p. 8-17)."
+        },
+        {
+          "type": "key",
+          "key_id": "MUL",
+          "lcd_preview": "2:  { 3. 4. 3. }\n1: { 255. 368. 234. }",
+          "explain": "Element-wise list multiplication computes {wᵢ·xᵢ} directly on the stack (p. 8-3, 8-17)."
+        },
+        {
+          "type": "key",
+          "key_id": "LS",
+          "explain": "Press white Left-Shift (↰) to open MTH → LIST for ΣLIST."
+        },
+        {
+          "type": "key",
+          "key_id": "SYMB",
+          "shift": "left",
+          "function": "MTH",
+          "lcd_preview": "MTH Menu\n2:  { 3. 4. 3. }\n1: { 255. 368. 234. }",
+          "menu_row": ["VECTR", "MATR", "LIST", "HYP", "REAL", "BASE"],
+          "explain": "Opens the MTH soft menu (p. 8-8)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F3",
+          "menu_index": 2,
+          "menu_label": "LIST",
+          "menu_row": ["VECTR", "MATR", "LIST", "HYP", "REAL", "BASE"],
+          "lcd_preview": "MTH → LIST\n1: { 255. 368. 234. }",
+          "explain": "Opens the LIST operations sub-menu (p. 8-8)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F2",
+          "menu_index": 1,
+          "menu_label": "ΣLIST",
+          "menu_row": ["ΔLIST", "ΣLIST", "ΠLIST", "SORT", "REVLI", "ADD"],
+          "lcd_preview": "2:  { 3. 4. 3. }\n1:          857.",
+          "explain": "ΣLIST sums {wᵢ·xᵢ} = 857. Press ▶ (SWAP), press ΣLIST again (gives Σw = 10), press ▶ (SWAP), then press ÷ to get x̄_w = 85.7 (p. 8-17)."
+        },
+        {
+          "type": "key",
+          "key_id": "DIV",
+          "lcd_preview": "Weighted Mean:\n1:          85.7",
+          "explain": "After swapping and summing {w} with ΣLIST, ÷ computes Σ(wᵢxᵢ) / Σw = 85.7! (Or with [w x] rows in ΣDAT, simply compute ΣXY ÷ ΣX in STAT → SUMS; p. 18-18.)"
+        }
+      ],
+      "result_state": {
+        "Level 1": "Weighted mean x̄_w = Σ(wᵢxᵢ) / Σw"
+      },
+      "hidden_registers_used": [
+        "ΣDAT"
+      ],
+      "notes": "Using ΣDAT with (w, x) pairs lets you compute Σ(wx)/Σw directly via STAT → SUMS → ΣXY, ΣX, ÷."
+    }
+  ]
+}

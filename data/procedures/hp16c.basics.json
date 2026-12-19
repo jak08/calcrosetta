@@ -1,0 +1,193 @@
+{
+  "pack_id": "hp16c.basics",
+  "calculator_id": "hp16c",
+  "topic": "RPN 4-Level Stack (x≷y, R↓, R↑, CLx, LSTx), Display & Float Formats, Dynamic Storage Registers & Indirect Indexing (I / (i))",
+  "manual_reference": "HP-16C Collector's Edition Owner's Handbook (Ed. 2): Stack Manipulation (Sec. 2, pp. 18–25), Status & Leading Zeros (Sec. 3, pp. 33–37), Float Formats (Sec. 5, pp. 56–58), Storage & Index Register (Sec. 6, pp. 62–69)",
+  "procedures": [
+    {
+      "task_id": "basics.stack_manipulation",
+      "prerequisites": [
+        "HP-16C uses a 4-level RPN stack (X, Y, Z, T) plus LAST X; unlike the HP-12C/15C, the HP-16C includes BOTH R↓ and blue-shifted g R↑ (Handbook, Sec. 2, pp. 18–25)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "XY",
+          "lcd_preview": "Y ↔ X",
+          "explain": "Exchanges X and Y without disturbing Z or T—essential for inspecting the low-order word after g DBL× or swapping mantissa/exponent after float→integer conversion (p. 21)."
+        },
+        {
+          "type": "key",
+          "key_id": "RDOWN",
+          "lcd_preview": "T→Z→Y→X→T",
+          "explain": "Rolls the 4-level stack down one position (X wraps to T) to inspect all four registers non-destructively (p. 21)."
+        },
+        {
+          "type": "key",
+          "key_id": "G",
+          "explain": "Press blue prefix key (g) to roll the stack upward."
+        },
+        {
+          "type": "key",
+          "key_id": "RDOWN",
+          "shift": "g",
+          "function": "R↑",
+          "lcd_preview": "X→Y→Z→T→X",
+          "explain": "g R↑ rolls the stack upward by one position (T wraps into X), reversing R↓ in a single shifted keystroke (p. 21)."
+        },
+        {
+          "type": "key",
+          "key_id": "G",
+          "explain": "Press blue prefix key (g) to clear X or recover LAST X."
+        },
+        {
+          "type": "key",
+          "key_id": "BSP",
+          "shift": "g",
+          "function": "CLx",
+          "lcd_preview": "0 h",
+          "explain": "g CLx clears X to 0 and disables stack lift so the next number typed overwrites X cleanly (unshifted BSP erases the last digit typed or clears X if digit entry is finished; pp. 16, 20)."
+        },
+        {
+          "type": "key",
+          "key_id": "G",
+          "explain": "Press blue prefix key (g) to recover the prior X operand."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "shift": "g",
+          "function": "LSTx",
+          "lcd_preview": "LAST X → X",
+          "explain": "g LSTx lifts the stack and recalls the value that was in X before the last arithmetic, bitwise, or shift operation (p. 22)."
+        }
+      ],
+      "result_state": {
+        "Stack": "X, Y, Z, T manipulated without data loss",
+        "LAST X": "Always preserves prior X before numeric/bitwise ops"
+      },
+      "hidden_registers_used": [],
+      "notes": "Press f PREFIX (on BSP) to cancel an accidental f, g, STO, RCL, GSB, or GTO prefix before completing the command (p. 17)."
+    },
+    {
+      "task_id": "basics.display_formats",
+      "prerequisites": [
+        "Display formatting differs between Integer mode (base suffix + optional leading zeros via Flag 3) and Floating-Point mode (f FLOAT 0–9 or f FLOAT . for scientific; Handbook, pp. 35–37, 56–58)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "G",
+          "explain": "In Integer mode, press blue prefix key (g) to toggle leading zeros across the full word size."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_4",
+          "shift": "g",
+          "function": "SF",
+          "lcd_preview": "00FF h",
+          "explain": "Press g SF 3 to show all leading zeros up to WSIZE (ideal for visualizing full 8/16-bit registers); press g CF 3 (on 5) to suppress leading zeros (pp. 35–36)."
+        },
+        {
+          "type": "key",
+          "key_id": "F",
+          "explain": "Press gold prefix key (f) to enter Floating-Point Decimal mode with fixed decimal places or scientific notation."
+        },
+        {
+          "type": "key",
+          "key_id": "RCL",
+          "shift": "f",
+          "function": "FLOAT",
+          "lcd_preview": "3.1416",
+          "explain": "Press f FLOAT followed by 0–9 for fixed decimal places (e.g. f FLOAT 4), or f FLOAT . for Scientific Notation (e.g. 3.141593 00). If already in Float mode, no stack conversion occurs (pp. 56–58)."
+        },
+        {
+          "type": "key",
+          "key_id": "F",
+          "explain": "Press gold prefix key (f) to inspect the complete status display or cancel a prefix."
+        },
+        {
+          "type": "key",
+          "key_id": "DOT",
+          "shift": "f",
+          "function": "STATUS",
+          "lcd_preview": "2-16-1000",
+          "explain": "Hold f STATUS to see c-ww-ffff (complement mode, decimal word size, and Flags 3–2–1–0; p. 37). In Float mode, hold f PREFIX (on BSP) to peek at all 10 mantissa digits (p. 58)."
+        }
+      ],
+      "result_state": {
+        "Integer Format": "HEX/DEC/OCT/BIN suffix + Flag 3 leading-zero toggle + f WINDOW",
+        "Float Format": "f FLOAT 0–9 (FIX) or f FLOAT . (SCI)"
+      },
+      "hidden_registers_used": [
+        "Flag 3"
+      ],
+      "notes": "Because HP-16C is a programmer calculator, it has no trigonometric angle modes (DEG/RAD/GRAD); press HEX/DEC/OCT/BIN at any time to exit Float mode back to Integer mode (p. 59)."
+    },
+    {
+      "task_id": "basics.storage_recall_arithmetic",
+      "prerequisites": [
+        "HP-16C dynamically allocates storage registers from a shared 203-byte memory pool based on WSIZE (e.g. up to 101 registers at 16-bit, 32 directly addressable as 0–9, A–F, .0–.9, .A–.F, plus R32+ via indirect f (i); Handbook, Sec. 6, pp. 62–69)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "F",
+          "explain": "Press gold prefix key (f) to inspect available memory and register count."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_0",
+          "shift": "f",
+          "function": "MEM",
+          "lcd_preview": "P-000 r-101",
+          "explain": "Hold f MEM to view remaining program bytes (P-nnn) and allocated data registers (r-nnn) at the current WSIZE (p. 64)."
+        },
+        {
+          "type": "key",
+          "key_id": "STO",
+          "lcd_preview": "00FF h",
+          "explain": "Press STO followed by 0–9, A–F (registers R0–R15) or . 0–. F (registers R16–R31) to store X without lifting the stack (p. 62)."
+        },
+        {
+          "type": "key",
+          "key_id": "RCL",
+          "lcd_preview": "00FF h",
+          "explain": "Press RCL followed by 0–9, A–F, or . 0–. F to lift the stack and copy that register into X (p. 62)."
+        },
+        {
+          "type": "key",
+          "key_id": "STO",
+          "explain": "To use indirect addressing (or loop counters), store a register index into the 68-bit Index register I via STO f I (on SST)."
+        },
+        {
+          "type": "key",
+          "key_id": "F",
+          "explain": "Press gold prefix key (f) after STO or RCL to address I or (i)."
+        },
+        {
+          "type": "key",
+          "key_id": "RS",
+          "shift": "f",
+          "function": "(i)",
+          "lcd_preview": "00FF h",
+          "explain": "STO f (i) / RCL f (i) indirectly reads or writes register R_n where n = |RI| (allowing array indexing past R31). You can also swap directly via f x≷I (on GTO) or f x≷(i) (on GSB; pp. 66–69)."
+        },
+        {
+          "type": "note",
+          "label": "No Direct STO + / − / × / ÷ Register Arithmetic",
+          "lcd_preview": "RCL n → op → STO n",
+          "explain": "Unlike the HP-15C and HP-12C, the HP-16C does NOT have direct storage register arithmetic (STO + n). To accumulate into R_n, recall R_n, perform the operation on the stack (+, −, AND, OR, etc.), and store back with STO n (p. 62)."
+        }
+      ],
+      "result_state": {
+        "STO / RCL {0..F, .0..F}": "Direct access to R0–R31 (width = WSIZE)",
+        "f I / f (i)": "68-bit Index register & indirect array register access"
+      },
+      "hidden_registers_used": [
+        "I / (i)"
+      ],
+      "notes": "Press f REG (on x≷y) to clear all allocated storage registers to 0 without affecting program memory or Index register I (p. 65)."
+    }
+  ]
+}

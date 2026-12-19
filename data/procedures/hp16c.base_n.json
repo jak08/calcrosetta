@@ -1,0 +1,642 @@
+{
+  "pack_id": "hp16c.base_n",
+  "calculator_id": "hp16c",
+  "topic": "HEX/DEC/OCT/BIN Modes, Word Size, Complement Modes, Bitwise Logic, Shifts/Rotates, Bit Manipulation, Masks, Windowing, Double Math, Float & Flags",
+  "manual_reference": "HP-16C Collector's Edition Owner's Handbook (Ed. 2): Integer Modes & Status (Sec. 3, pp. 28–38), Bitwise/Shift/Mask/Double Functions (Sec. 4, pp. 43–55), Floating Point (Sec. 5, pp. 56–60)",
+  "procedures": [
+    {
+      "task_id": "base_n.mode_convert",
+      "prerequisites": [
+        "HP-16C displays an active base suffix on the right: h (HEX), d (DEC), o (OCT), or b (BIN) (Handbook, Sec. 3, pp. 28–29)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "HEX",
+          "lcd_preview": "0 h",
+          "explain": "Switches into Hexadecimal mode (suffix 'h'). Top-row keys A–F now enter hex digits directly (p. 28)."
+        },
+        {
+          "type": "input",
+          "label": "Enter hexadecimal value (e.g. FF)",
+          "lcd_preview": "FF h",
+          "explain": "Press HEX_F twice (or any hex digits 0–9, A–F). If Flag 3 is set, leading zeros pad to WSIZE (e.g. 00FF h)."
+        },
+        {
+          "type": "key",
+          "key_id": "DEC",
+          "lcd_preview": "255 d",
+          "explain": "Converts the display and all subsequent integer entries to Decimal (suffix 'd'). Pressing OCT or BIN converts immediately to octal (377 o) or binary (11111111 b; p. 28)."
+        },
+        {
+          "type": "key",
+          "key_id": "BIN",
+          "lcd_preview": "11111111 b",
+          "explain": "Switches to Binary mode (suffix 'b'). Only digits 0 and 1 are accepted in BIN mode (pp. 28–29)."
+        },
+        {
+          "type": "key",
+          "key_id": "F",
+          "explain": "Press gold prefix key (f) to temporarily preview X in another base without leaving the current base mode."
+        },
+        {
+          "type": "key",
+          "key_id": "HEX",
+          "shift": "f",
+          "function": "SHOW",
+          "lcd_preview": "FF h",
+          "explain": "f SHOW HEX (or f SHOW DEC / OCT / BIN) briefly previews X in that base while held, then returns to your active base mode when released (p. 29)."
+        }
+      ],
+      "result_state": {
+        "HEX / DEC / OCT / BIN": "Permanently switches integer radix and converts X immediately",
+        "f SHOW {HEX|DEC|OCT|BIN}": "Temporary radix preview without changing mode"
+      },
+      "hidden_registers_used": [],
+      "notes": "In 2's Complement mode with WSIZE = 8, entering FF h and pressing DEC displays −1 d; switch to f UNSGN if you want 255 d (pp. 28–31)."
+    },
+    {
+      "task_id": "base_n.word_size_sign",
+      "prerequisites": [
+        "Integer mode active (HEX, DEC, OCT, or BIN); default power-on state is 16-bit 2's Complement (Handbook, Sec. 3, pp. 30–32, 37)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "DEC",
+          "lcd_preview": "0 d",
+          "explain": "Optional: switch to DEC so the word size you type (e.g. 8, 16, 32, or 64) is entered in decimal—f WSIZE interprets X in the current base (p. 32)."
+        },
+        {
+          "type": "input",
+          "label": "Enter desired word size (1–64, or 0 for 64 bits)",
+          "lcd_preview": "8 d",
+          "explain": "Key in any width from 1 to 64 (keying 0 selects the maximum 64-bit word size; p. 32)."
+        },
+        {
+          "type": "key",
+          "key_id": "F",
+          "explain": "Press gold prefix key (f) to set WSIZE."
+        },
+        {
+          "type": "key",
+          "key_id": "STO",
+          "shift": "f",
+          "function": "WSIZE",
+          "lcd_preview": "0 d",
+          "explain": "f WSIZE sets the register width to X bits and drops the stack. Decreasing WSIZE truncates upper bits; increasing WSIZE sign-extends in 1's/2's mode or zero-extends in UNSGN mode (pp. 32–33)."
+        },
+        {
+          "type": "key",
+          "key_id": "F",
+          "explain": "Press gold prefix key (f) to choose the signed/unsigned representation."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_2",
+          "shift": "f",
+          "function": "2's",
+          "lcd_preview": "0 d",
+          "explain": "Selects 2's Complement mode (default; range −2^(w−1) to 2^(w−1)−1). Alternatively press f 1's (on 1) for 1's Complement or f UNSGN (on 3) for Unsigned (0 to 2^w−1; pp. 30–31)."
+        },
+        {
+          "type": "key",
+          "key_id": "F",
+          "explain": "Press gold prefix key (f) to verify word size and complement mode."
+        },
+        {
+          "type": "key",
+          "key_id": "DOT",
+          "shift": "f",
+          "function": "STATUS",
+          "lcd_preview": "2-08-0000",
+          "explain": "Hold f STATUS to verify: first digit is complement mode (0 = UNSGN, 1 = 1's, 2 = 2's), middle two digits are decimal WSIZE (08), last four digits are Flags 3–2–1–0 (p. 37)."
+        }
+      ],
+      "result_state": {
+        "WSIZE": "1–64 bits (also dynamically scales number of available storage registers)",
+        "Complement Mode": "f UNSGN (0), f 1's (1), or f 2's (2)"
+      },
+      "hidden_registers_used": [
+        "WSIZE"
+      ],
+      "notes": "In Unsigned mode, CHS takes the 2's complement negated bit pattern modulo 2^w and sets Flag 5 (G, out-of-range) on underflow below 0 (pp. 30–31, 41)."
+    },
+    {
+      "task_id": "base_n.bitwise_logic",
+      "prerequisites": [
+        "Integer mode active (e.g. HEX or BIN, WSIZE = 16; Handbook, Sec. 4, pp. 44–45)"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Enter first operand y (e.g. 00FF in HEX or 10101100 in BIN)",
+          "lcd_preview": "00FF h",
+          "explain": "Key in the first bit pattern in the active base."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "lcd_preview": "00FF h",
+          "explain": "Pushes y onto the stack into Y."
+        },
+        {
+          "type": "input",
+          "label": "Enter second operand / mask x (e.g. 0F0F in HEX)",
+          "lcd_preview": "0F0F h",
+          "explain": "Key in the second operand into X."
+        },
+        {
+          "type": "key",
+          "key_id": "F",
+          "explain": "Press gold prefix key (f) for bitwise Boolean functions."
+        },
+        {
+          "type": "key",
+          "key_id": "MUL",
+          "shift": "f",
+          "function": "AND",
+          "lcd_preview": "000F h",
+          "explain": "Computes y AND x bit-by-bit (drops stack, saves x in LAST X). For OR press f OR (on +); for XOR press f XOR (on ÷) (pp. 44–45)."
+        },
+        {
+          "type": "key",
+          "key_id": "F",
+          "explain": "Press gold prefix key (f) to invert all bits in X (unary bitwise NOT)."
+        },
+        {
+          "type": "key",
+          "key_id": "SUB",
+          "shift": "f",
+          "function": "NOT",
+          "lcd_preview": "FFF0 h",
+          "explain": "f NOT inverts every bit within the current word size (1's complement of X; in 2's Complement mode this equals −(x + 1); pp. 44–45)."
+        }
+      ],
+      "result_state": {
+        "X": "Bitwise result of AND, OR, XOR, or NOT",
+        "LAST X": "Previous X operand (recover with g LSTx)"
+      },
+      "hidden_registers_used": [],
+      "notes": "Bitwise logic functions do not alter Carry (Flag 4) or Out-of-Range (Flag 5) and operate across all WSIZE bits simultaneously (p. 44)."
+    },
+    {
+      "task_id": "base_n.bit_shift_rotate",
+      "prerequisites": [
+        "Integer mode active (BIN or HEX recommended); single-bit shifts/rotates act on X, multi-bit rotates take word in Y and count n in X (Handbook, Sec. 4, pp. 46–50)"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Enter bit pattern into X (e.g. 10101100 in BIN with WSIZE = 8)",
+          "lcd_preview": "10101100 b",
+          "explain": "Key in the binary or hex word to shift or rotate."
+        },
+        {
+          "type": "key",
+          "key_id": "F",
+          "explain": "Press gold prefix key (f) for logical shifts and non-carry rotates."
+        },
+        {
+          "type": "key",
+          "key_id": "HEX_A",
+          "shift": "f",
+          "function": "SL",
+          "lcd_preview": "01011000 b  C",
+          "explain": "f SL shifts left 1 bit, shifting 0 into LSB and the old MSB into Carry (Flag 4 / C annunciator). Press f SR (on B) to shift right 1 bit logically (pp. 46–47)."
+        },
+        {
+          "type": "key",
+          "key_id": "G",
+          "explain": "Press blue prefix key (g) for arithmetic shift right (ASR), left-justify (LJ), or rotates through Carry (RLC / RRC)."
+        },
+        {
+          "type": "key",
+          "key_id": "HEX_B",
+          "shift": "g",
+          "function": "ASR",
+          "lcd_preview": "00101100 b",
+          "explain": "g ASR shifts right 1 bit while preserving the sign bit (MSB stays copied; LSB shifts into C). Press g LJ (on A) to left-justify X—lifts stack with justified word in Y and shift count in X (p. 47)."
+        },
+        {
+          "type": "key",
+          "key_id": "F",
+          "explain": "Press gold prefix key (f) for 1-bit rotates (f RL on C, f RR on D) or n-bit rotates (f RLn on E, f RRn on F)."
+        },
+        {
+          "type": "key",
+          "key_id": "HEX_C",
+          "shift": "f",
+          "function": "RL",
+          "lcd_preview": "01011000 b",
+          "explain": "f RL rotates X left 1 bit (MSB wraps to LSB and copies to C; f RR on D rotates right). For 9/17/33-bit rotation THROUGH the Carry flag, use g RLC (on C) or g RRC (on D) (pp. 48–49)."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "lcd_preview": "01011000 b",
+          "explain": "To rotate by multiple bits at once, push the word into Y and key the rotation count n into X (e.g. 4)."
+        },
+        {
+          "type": "key",
+          "key_id": "F",
+          "explain": "Press gold prefix key (f) for multi-bit rotate (or g for multi-bit rotate through Carry)."
+        },
+        {
+          "type": "key",
+          "key_id": "HEX_E",
+          "shift": "f",
+          "function": "RLn",
+          "lcd_preview": "10000101 b",
+          "explain": "f RLn rotates Y left by |X| bits (f RRn on F rotates right; g RLCn / g RRCn rotate through Carry), dropping the stack with the result in X (p. 49)."
+        }
+      ],
+      "result_state": {
+        "X": "Shifted or rotated bit pattern",
+        "Flag 4 (C)": "Receives last bit shifted/rotated out (unchanged by g LJ)"
+      },
+      "hidden_registers_used": [
+        "Flag 4 (C)"
+      ],
+      "notes": "HP-16C has multi-bit rotates (f RLn / f RRn / g RLCn / g RRCn) rather than SLn/SRn. To shift right by n bits with zero-fill, rotate right n bits with f RRn and AND with a right mask (WSIZE − n) via f MASKR (pp. 49–51)."
+    },
+    {
+      "task_id": "base_n.bit_manipulation",
+      "prerequisites": [
+        "Bits are 0-indexed from LSB (bit 0) to MSB (bit WSIZE − 1); Y holds the word and X holds the bit index for SB, CB, and B? (Handbook, Sec. 4, pp. 50–52, 89)"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Enter word into X (e.g. 10100000 in BIN or 00A0 in HEX)",
+          "lcd_preview": "10100000 b",
+          "explain": "Enter the target bit pattern."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "lcd_preview": "10100000 b",
+          "explain": "Pushes the target word into Y."
+        },
+        {
+          "type": "input",
+          "label": "Enter bit number n (0 = LSB .. WSIZE − 1, e.g. 11 in BIN = bit 3)",
+          "lcd_preview": "11 b",
+          "explain": "Key in the bit index in the active base (e.g. 11 b = 3 d targets bit 3)."
+        },
+        {
+          "type": "key",
+          "key_id": "F",
+          "explain": "Press gold prefix key (f) to set, clear, or test bit n of Y."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_4",
+          "shift": "f",
+          "function": "SB",
+          "lcd_preview": "10101000 b",
+          "explain": "f SB sets bit n of Y to 1 and drops the stack into X. Press f CB (on 5) to clear bit n to 0, or f B? (on 6) inside a program to test if bit n of Y is 1 (Do-if-True, skip next line if 0; pp. 50–51, 89)."
+        },
+        {
+          "type": "key",
+          "key_id": "G",
+          "explain": "Press blue prefix key (g) to count total 1-bits (population count / Hamming weight) in X."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_7",
+          "shift": "g",
+          "function": "#B",
+          "lcd_preview": "11 b",
+          "explain": "g #B counts the number of 1-bits in X (e.g. 3 → 11 b) and saves the original bit pattern in LAST X (p. 52)."
+        }
+      ],
+      "result_state": {
+        "f SB / f CB": "Returns modified word in X (stack drops)",
+        "f B?": "Conditional test on bit X of Y (Do-if-True in programs)",
+        "g #B": "Replaces X with total count of 1-bits (original pattern in LAST X)"
+      },
+      "hidden_registers_used": [],
+      "notes": "Specifying a bit index ≥ WSIZE triggers Error 1 (improper bit number). For popcount in word sizes 1 or 2, interpret g #B in Unsigned mode (pp. 50–52)."
+    },
+    {
+      "task_id": "base_n.bit_masks",
+      "prerequisites": [
+        "Integer mode active with desired WSIZE configured (e.g. 16-bit HEX; Handbook, Sec. 4, p. 51)"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Enter mask width k (0 ≤ k ≤ WSIZE, e.g. 4)",
+          "lcd_preview": "4 h",
+          "explain": "Key in the number of consecutive 1-bits k (interpreted in the current base; p. 51)."
+        },
+        {
+          "type": "key",
+          "key_id": "F",
+          "explain": "Press gold prefix key (f) to generate a left-justified or right-justified bitmask."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_7",
+          "shift": "f",
+          "function": "MASKL",
+          "lcd_preview": "F000 h",
+          "explain": "f MASKL creates k consecutive 1-bits left-justified at the MSB (e.g. 4 → F000 h in 16-bit mode) without moving the stack (p. 51)."
+        },
+        {
+          "type": "input",
+          "label": "Or enter k (e.g. 4) for a right-justified mask",
+          "lcd_preview": "4 h",
+          "explain": "Press ENTER or key another width k to build a right-aligned mask."
+        },
+        {
+          "type": "key",
+          "key_id": "F",
+          "explain": "Press gold prefix key (f)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_8",
+          "shift": "f",
+          "function": "MASKR",
+          "lcd_preview": "000F h",
+          "explain": "f MASKR creates k consecutive 1-bits right-justified at the LSB (e.g. 4 → 000F h). Combine with f AND to extract bit fields, or rotate first with f RRn / f RLn (p. 51)."
+        }
+      ],
+      "result_state": {
+        "f MASKL": "k leading 1-bits from MSB downward (no stack lift)",
+        "f MASKR": "k trailing 1-bits from LSB upward (no stack lift)"
+      },
+      "hidden_registers_used": [],
+      "notes": "Handbook ASCII extraction example (p. 51): with 3635 h in X (ASCII '65'), press ENTER 8 f RRn 4 f MASKR f AND to extract the high nibble '6' (6 h)."
+    },
+    {
+      "task_id": "base_n.window_scroll",
+      "prerequisites": [
+        "Integer in X is wider than 8 display digits (common in BIN with WSIZE > 8 or 64-bit HEX/OCT/DEC); a decimal point on the left/right edge indicates off-screen digits (Handbook, Sec. 3, pp. 33–36)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "G",
+          "explain": "Optional: press blue prefix key (g) to enable leading zeros (Flag 3) so all bits of every window are visible."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_4",
+          "shift": "g",
+          "function": "SF",
+          "lcd_preview": "10101100. b",
+          "explain": "Press g SF 3 to turn on leading zeros (press g CF 3 to suppress them again; pp. 35–36). A period on the left indicates higher-order digits exist beyond window 0."
+        },
+        {
+          "type": "key",
+          "key_id": "F",
+          "explain": "Press gold prefix key (f) to jump directly to an 8-digit window (0 = LSB rightmost, up to 7 = MSB for 64-bit BIN)."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "shift": "f",
+          "function": "WINDOW",
+          "lcd_preview": ".11110000. b",
+          "explain": "Press f WINDOW followed by 0–7 (e.g. f WINDOW 1 shows bits 8–15 in BIN; f WINDOW 0 returns to the least-significant 8 digits; p. 33)."
+        },
+        {
+          "type": "key",
+          "key_id": "G",
+          "explain": "Press blue prefix key (g) to scroll one digit at a time."
+        },
+        {
+          "type": "key",
+          "key_id": "STO",
+          "shift": "g",
+          "function": "<",
+          "lcd_preview": ".11100001. b",
+          "explain": "g < shifts the display window 1 digit to the LEFT (revealing less-significant digits on the right; p. 33)."
+        },
+        {
+          "type": "key",
+          "key_id": "G",
+          "explain": "Press blue prefix key (g) to scroll in the opposite direction."
+        },
+        {
+          "type": "key",
+          "key_id": "RCL",
+          "shift": "g",
+          "function": ">",
+          "lcd_preview": ".11110000. b",
+          "explain": "g > shifts the display window 1 digit to the RIGHT (revealing more-significant digits on the left; p. 33)."
+        }
+      ],
+      "result_state": {
+        "f WINDOW 0..7": "Jumps directly to 8-digit window n (0 = LSB)",
+        "g < / g >": "Scrolls display left/right by 1 digit; dots mark clipped sides"
+      },
+      "hidden_registers_used": [
+        "Flag 3"
+      ],
+      "notes": "Up to 8 windows exist in 64-bit BIN (0–7), 3 in 64-bit OCT/DEC (0–2), and 2 in 64-bit HEX (0–1). Performing any new calculation resets the view to window 0 (pp. 33–34)."
+    },
+    {
+      "task_id": "base_n.double_math_remainder",
+      "prerequisites": [
+        "Integer mode active; for HEX/OCT double math, choose a WSIZE that is a multiple of 4 (HEX) or 3 (OCT) so word boundaries don't split digits (Handbook, Sec. 4, pp. 43, 52–55)"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Double Multiply: enter y, press ENTER, enter x (e.g. 111 b ENTER 110 b in 5-bit BIN)",
+          "lcd_preview": "00110 b",
+          "explain": "Place multiplicand in Y and multiplier in X."
+        },
+        {
+          "type": "key",
+          "key_id": "G",
+          "explain": "Press blue prefix key (g) for double-word multiply."
+        },
+        {
+          "type": "key",
+          "key_id": "MUL",
+          "shift": "g",
+          "function": "DBL×",
+          "lcd_preview": "00001 b",
+          "explain": "g DBL× computes the full 2×WSIZE product without dropping the stack: MOST significant word is returned in X, LEAST significant word in Y (pp. 52–53)."
+        },
+        {
+          "type": "key",
+          "key_id": "XY",
+          "lcd_preview": "01010 b",
+          "explain": "Press x≷y to inspect the low-order word in Y (e.g. 7 × 6 = 42 = 00001 01010 b; p. 53)."
+        },
+        {
+          "type": "input",
+          "label": "Double Divide / Remainder: enter Z (LSB) ENTER Y (MSB) ENTER X (divisor)",
+          "lcd_preview": "01011 b",
+          "explain": "Load the double-word dividend with low-order word in Z, high-order word in Y, and single-word divisor in X (pp. 53–54)."
+        },
+        {
+          "type": "key",
+          "key_id": "G",
+          "explain": "Press blue prefix key (g) for g DBL÷ (quotient) or g DBLR (double remainder)."
+        },
+        {
+          "type": "key",
+          "key_id": "DIV",
+          "shift": "g",
+          "function": "DBL÷",
+          "lcd_preview": "11000 b",
+          "explain": "g DBL÷ divides (Y:Z) ÷ X, drops the stack twice, and returns the single-word quotient in X (sets Carry Flag 4 if remainder ≠ 0; Error 0 if quotient overflows WSIZE). Use g DBLR (on 9) for the double-word remainder (pp. 53–54)."
+        },
+        {
+          "type": "key",
+          "key_id": "F",
+          "explain": "For single-word integer remainder (y mod x), put y in Y, x in X, and press gold prefix key (f)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_9",
+          "shift": "f",
+          "function": "RMD",
+          "lcd_preview": "3 d",
+          "explain": "f RMD returns the single-word remainder of Y ÷ X with the sign matching the dividend Y (p. 43)."
+        }
+      ],
+      "result_state": {
+        "g DBL×": "Double-width product: X = MSB, Y = LSB (stack does not drop)",
+        "g DBL÷ / g DBLR": "Divides (Y_hi : Z_lo) by X_div; sets C if remainder ≠ 0",
+        "f RMD": "Single-word remainder of Y ÷ X"
+      },
+      "hidden_registers_used": [
+        "Flag 4 (C)"
+      ],
+      "notes": "Regular integer ÷ also sets Carry (Flag 4) whenever the division produces a nonzero remainder, letting you branch on exact divisibility with g F? 4 (pp. 42, 53)."
+    },
+    {
+      "task_id": "base_n.float_switch",
+      "prerequisites": [
+        "Entering Floating-Point mode converts Y · 2^X into a 56-bit decimal float in X (and clears Y, Z, T); returning to Integer mode converts X back to 32-bit mantissa in Y and base-2 exponent in X (Handbook, Sec. 5, pp. 56–60)"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Optional integer→float conversion: place mantissa y in Y and power-of-2 exponent x in X (0 in X for plain y)",
+          "lcd_preview": "0 d",
+          "explain": "If converting an integer y directly to float, press ENTER 0 so Y = y and X = 0 (since y · 2^0 = y; p. 56)."
+        },
+        {
+          "type": "key",
+          "key_id": "F",
+          "explain": "Press gold prefix key (f) to enter 56-bit Floating-Point Decimal mode."
+        },
+        {
+          "type": "key",
+          "key_id": "RCL",
+          "shift": "f",
+          "function": "FLOAT",
+          "lcd_preview": "255.0000",
+          "explain": "Press f FLOAT followed by 0–9 (fixed decimal places, e.g. f FLOAT 4) or . (scientific notation). Notice the h/d/o/b base suffix disappears and WSIZE becomes 56 bits internally (pp. 56–58)."
+        },
+        {
+          "type": "key",
+          "key_id": "F",
+          "explain": "In Floating-Point mode, scientific notation entry uses f EEX (on CHS), and g √x (on OCT) / g 1/x (on BIN) are unlocked."
+        },
+        {
+          "type": "key",
+          "key_id": "CHS",
+          "shift": "f",
+          "function": "EEX",
+          "lcd_preview": "1.25   06",
+          "explain": "f EEX enters a power-of-10 exponent (e.g. 1.25 f EEX 6 = 1.25 × 10^6; p. 58). Overflow (> 9.999999999 × 10^99) sets Flag 5 (G annunciator; p. 59)."
+        },
+        {
+          "type": "key",
+          "key_id": "HEX",
+          "lcd_preview": "0014 h",
+          "explain": "Press HEX, DEC, OCT, or BIN to return to Integer mode. X is split into a 32-bit integer mantissa y in Y and base-2 exponent x in X such that y · 2^x ≈ original float (p. 59)."
+        }
+      ],
+      "result_state": {
+        "Float Mode": "56-bit decimal floating-point (±9.999999999 × 10^±99); no base suffix",
+        "Return to Integer": "Y = 32-bit mantissa y, X = base-2 exponent x"
+      },
+      "hidden_registers_used": [
+        "WSIZE",
+        "Flag 5 (G)"
+      ],
+      "notes": "Values stored in data registers R0–Rn are NOT converted when switching modes—they remain preserved in their original bit format until you switch back (p. 56)."
+    },
+    {
+      "task_id": "base_n.status_flags",
+      "prerequisites": [
+        "HP-16C has 6 flags: Flags 0–2 (general user flags), Flag 3 (leading zeros), Flag 4 (Carry, C annunciator), Flag 5 (Out-of-Range / Overflow, G annunciator) (Handbook, Sec. 3, pp. 36–37; App. A, pp. 97–99)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "F",
+          "explain": "Press gold prefix key (f) to view the complete machine status code."
+        },
+        {
+          "type": "key",
+          "key_id": "DOT",
+          "shift": "f",
+          "function": "STATUS",
+          "lcd_preview": "2-16-0000",
+          "explain": "Hold f STATUS to read c-ww-ffff: complement mode (0=UNSGN, 1=1's, 2=2's), decimal WSIZE (01–64), and binary state of Flags 3, 2, 1, 0. Flags 4 (C) and 5 (G) appear directly as LCD annunciators (p. 37)."
+        },
+        {
+          "type": "key",
+          "key_id": "G",
+          "explain": "Press blue prefix key (g) to set a flag (e.g. Flag 3 for leading zeros or Flag 4 to preload Carry before RLC/RRC)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_4",
+          "shift": "g",
+          "function": "SF",
+          "lcd_preview": "0000 h  C",
+          "explain": "Press g SF 0..5 (e.g. g SF 3 enables leading zeros; g SF 4 sets Carry C; g SF 5 sets Out-of-Range G; p. 36)."
+        },
+        {
+          "type": "key",
+          "key_id": "G",
+          "explain": "Press blue prefix key (g) to clear Carry (C) or Out-of-Range (G)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_5",
+          "shift": "g",
+          "function": "CF",
+          "lcd_preview": "0 h",
+          "explain": "Press g CF 4 to clear Carry (C), g CF 5 to clear Out-of-Range (G), or g CF 3 to suppress leading zeros (p. 36)."
+        },
+        {
+          "type": "key",
+          "key_id": "G",
+          "explain": "Press blue prefix key (g) to test whether any flag 0–5 is set."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_6",
+          "shift": "g",
+          "function": "F?",
+          "lcd_preview": "0 h",
+          "explain": "Press g F? 4 (or 0..5) inside a program to branch on Carry, Overflow (5), or user flags (0–2) using the HP Do-if-True rule (executes next line if set, skips 1 line if clear; pp. 36, 89)."
+        }
+      ],
+      "result_state": {
+        "f STATUS": "Displays c-ww-ffff (complement − word size − F3 F2 F1 F0)",
+        "C / G Annunciators": "Flag 4 (Carry) and Flag 5 (Out-of-Range / Overflow)"
+      },
+      "hidden_registers_used": [
+        "Flag 3",
+        "Flag 4 (C)",
+        "Flag 5 (G)"
+      ],
+      "notes": "Flag 5 (G) lights whenever a result cannot fit in the current WSIZE and complement mode (or overflows 10^99 in Float mode); it stays latched until the next math op resets it or you clear it via g CF 5 (pp. 36, 98)."
+    }
+  ]
+}

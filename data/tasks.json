@@ -615,6 +615,161 @@
         "delta percent",
         "share"
       ]
+    },
+    {
+      "id": "base_n.mode_convert",
+      "category": "base_n",
+      "title": "Switch & Convert Between HEX, DEC, OCT, BIN",
+      "summary": "Change the active integer number base or temporarily preview X in hexadecimal, decimal, octal, or binary.",
+      "formula": "HEX (h) ↔ DEC (d) ↔ OCT (o) ↔ BIN (b)",
+      "tags": [
+        "hex",
+        "dec",
+        "oct",
+        "bin",
+        "base",
+        "radix",
+        "convert"
+      ]
+    },
+    {
+      "id": "base_n.word_size_sign",
+      "category": "base_n",
+      "title": "Set Word Size & Signed Mode (1's, 2's, Unsigned)",
+      "summary": "Configure integer register width (1–64 bits) and select 1's Complement, 2's Complement, or Unsigned representation.",
+      "formula": "WSIZE ∈ [1..64];  1's / 2's / UNSGN",
+      "tags": [
+        "word size",
+        "wsize",
+        "twos complement",
+        "ones complement",
+        "unsigned",
+        "signed"
+      ]
+    },
+    {
+      "id": "base_n.bitwise_logic",
+      "category": "base_n",
+      "title": "Bitwise Logic (AND, OR, XOR, NOT)",
+      "summary": "Perform bit-by-bit Boolean AND, OR, XOR on X and Y, or bitwise complement NOT on X within the current word size.",
+      "formula": "y AND x,  y OR x,  y XOR x,  NOT x",
+      "tags": [
+        "bitwise",
+        "logic",
+        "and",
+        "or",
+        "xor",
+        "not",
+        "boolean"
+      ]
+    },
+    {
+      "id": "base_n.bit_shift_rotate",
+      "category": "base_n",
+      "title": "Bit Shifts & Rotates (SL, SR, ASR, RL, RR, Carry)",
+      "summary": "Shift bits logically or arithmetically, left-justify, or rotate single/multiple bit positions with or without the Carry flag.",
+      "formula": "SL, SR, ASR, LJ, RL/RR, RLC/RRC, RLn/RRn",
+      "tags": [
+        "shift",
+        "rotate",
+        "sl",
+        "sr",
+        "asr",
+        "rl",
+        "rr",
+        "carry"
+      ]
+    },
+    {
+      "id": "base_n.bit_manipulation",
+      "category": "base_n",
+      "title": "Set, Clear, Test & Count Bits (SB, CB, B?, #B)",
+      "summary": "Set or clear an individual bit by index (0 = LSB), test whether a bit is set, or count total 1-bits (popcount).",
+      "formula": "SB, CB, B? (bit 0..WSIZE−1);  #B = popcount(x)",
+      "tags": [
+        "bit",
+        "set bit",
+        "clear bit",
+        "test bit",
+        "popcount",
+        "sb",
+        "cb"
+      ]
+    },
+    {
+      "id": "base_n.bit_masks",
+      "category": "base_n",
+      "title": "Create Left/Right Bit Masks (MASKL & MASKR)",
+      "summary": "Generate a left-justified or right-justified bitmask of k consecutive 1-bits for extracting or isolating bit fields.",
+      "formula": "MASKL(k),  MASKR(k)  (0 ≤ k ≤ WSIZE)",
+      "tags": [
+        "mask",
+        "maskl",
+        "maskr",
+        "bitfield",
+        "bitwise"
+      ]
+    },
+    {
+      "id": "base_n.window_scroll",
+      "category": "base_n",
+      "title": "View Wide Integers via Display Windowing",
+      "summary": "Inspect integers wider than 8 display digits by jumping to 8-digit windows (0–7) or scrolling one digit left/right.",
+      "formula": "WINDOW 0..7;  scroll < / >",
+      "tags": [
+        "window",
+        "scroll",
+        "64-bit",
+        "display",
+        "leading zeros"
+      ]
+    },
+    {
+      "id": "base_n.double_math_remainder",
+      "category": "base_n",
+      "title": "Double-Precision Multiply/Divide & Remainder",
+      "summary": "Multiply two words into a double-width (Y:X) product, divide a double-word dividend (Y:Z ÷ X), or compute integer modulus RMD/DBLR.",
+      "formula": "DBL× → (X_hi, Y_lo);  DBL÷, DBLR, RMD",
+      "tags": [
+        "double",
+        "dbl",
+        "remainder",
+        "mod",
+        "rmd",
+        "multiply",
+        "divide"
+      ]
+    },
+    {
+      "id": "base_n.float_switch",
+      "category": "base_n",
+      "title": "Switch Between Integer & Floating-Point Mode",
+      "summary": "Toggle between integer programmer mode and 56-bit Floating-Point Decimal mode, converting (y · 2ˣ) across representations.",
+      "formula": "Integer (y, x) ↔ Float y·2ˣ  (56-bit)",
+      "tags": [
+        "float",
+        "integer",
+        "scientific",
+        "ieee",
+        "mantissa",
+        "exponent"
+      ]
+    },
+    {
+      "id": "base_n.status_flags",
+      "category": "base_n",
+      "title": "Check/Clear Carry (C) & Out-of-Range (G) Flags",
+      "summary": "Inspect machine status (complement mode, word size, flags), toggle leading zeros (Flag 3), and test/clear Carry (Flag 4) and Out-of-Range (Flag 5).",
+      "formula": "STATUS → c-ww-ffff;  F3=0s, F4=C, F5=G",
+      "tags": [
+        "flags",
+        "carry",
+        "overflow",
+        "status",
+        "sf",
+        "cf",
+        "f?"
+      ]
     }
   ]
 }

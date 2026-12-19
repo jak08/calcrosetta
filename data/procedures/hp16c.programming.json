@@ -1,0 +1,231 @@
+{
+  "pack_id": "hp16c.programming",
+  "calculator_id": "hp16c",
+  "topic": "Keystroke Programming (g P/R, g LBL 0–F, GSB/GTO, g RTN, SST/g BST, 8 Comparisons, f B?, g F?, g DSZ/g ISZ)",
+  "manual_reference": "HP-16C Collector's Edition Owner's Handbook (Ed. 2): Programming Basics (Sec. 7, pp. 72–80), Editing (Sec. 8, pp. 81–84), Branching, Flags, Bit Tests & Loops (Sec. 9, pp. 85–95)",
+  "procedures": [
+    {
+      "task_id": "programming.mode_and_labels",
+      "prerequisites": [
+        "HP-16C holds up to 203 program bytes (shared with storage registers; 7 bytes = 7 lines per 56-bit block) and supports 16 labels: 0–9 and A–F (Handbook, Sec. 7, pp. 72–77)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "G",
+          "explain": "Press blue prefix key (g) to toggle Program mode."
+        },
+        {
+          "type": "key",
+          "key_id": "RS",
+          "shift": "g",
+          "function": "P/R",
+          "lcd_preview": "000-     PRGM",
+          "explain": "g P/R switches into Program mode (PRGM annunciator lights up). Note that on HP-16C, P/R and LBL are blue-shifted (g), unlike gold-shifted on HP-12C (p. 72)."
+        },
+        {
+          "type": "key",
+          "key_id": "F",
+          "explain": "Optional: press gold prefix key (f) to clear existing program memory before keying a fresh routine."
+        },
+        {
+          "type": "key",
+          "key_id": "RDOWN",
+          "shift": "f",
+          "function": "PRGM",
+          "lcd_preview": "000-     PRGM",
+          "explain": "f PRGM in Program mode clears all program lines and resets to line 000 (in Run mode, f PRGM merely moves to line 000 without erasing; p. 73)."
+        },
+        {
+          "type": "key",
+          "key_id": "G",
+          "explain": "Press blue prefix key (g) to insert a routine label."
+        },
+        {
+          "type": "key",
+          "key_id": "GTO",
+          "shift": "g",
+          "function": "LBL",
+          "lcd_preview": "001- 43,22 A",
+          "explain": "Press g LBL followed by any hex label 0–9 or A–F (e.g. g LBL A) to mark the routine entry point (p. 73)."
+        },
+        {
+          "type": "input",
+          "label": "Key in program instructions (inserted sequentially after the current line)",
+          "explain": "Each instruction records as a row-column keycode; HP-16C inserts lines cleanly in the middle of a program (unlike HP-12C overwrite mode; pp. 74, 81–83)."
+        },
+        {
+          "type": "key",
+          "key_id": "G",
+          "explain": "Press blue prefix key (g) to end the routine or subroutine."
+        },
+        {
+          "type": "key",
+          "key_id": "GSB",
+          "shift": "g",
+          "function": "RTN",
+          "lcd_preview": "012-   43 21",
+          "explain": "g RTN returns from a GSB subroutine (up to 4 nesting levels deep) or halts execution and resets to line 000 at the top level (pp. 74, 94)."
+        }
+      ],
+      "result_state": {
+        "Program Memory": "Named routines under labels 0–9 and A–F (up to 203 bytes)",
+        "Memory Check": "Hold f MEM (on 0) to view P-nnn remaining bytes and r-nnn registers"
+      },
+      "hidden_registers_used": [],
+      "notes": "In PRGM mode, pressing BSP deletes the currently displayed program line and automatically closes up the remaining lines (p. 82)."
+    },
+    {
+      "task_id": "programming.run_and_call",
+      "prerequisites": [
+        "Program defined with g LBL 0–9 or A–F and terminated with g RTN (or R/S; Handbook, Sec. 7, pp. 75–78, 94–95)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "G",
+          "explain": "Press blue prefix key (g) to exit Program mode back to Run mode."
+        },
+        {
+          "type": "key",
+          "key_id": "RS",
+          "shift": "g",
+          "function": "P/R",
+          "lcd_preview": "00FF h",
+          "explain": "g P/R returns to Run mode (PRGM annunciator turns off; p. 75)."
+        },
+        {
+          "type": "input",
+          "label": "Enter input operands into X (and Y) or storage registers",
+          "explain": "Place any arguments required by the routine onto the stack before calling."
+        },
+        {
+          "type": "key",
+          "key_id": "GSB",
+          "lcd_preview": "running",
+          "explain": "Press GSB followed by label 0–9 or A–F (e.g. GSB A) to execute that routine ('running' flashes until g RTN or R/S). Supports indirect dispatch via GSB f I or GTO f I (pp. 75, 92–95)."
+        },
+        {
+          "type": "key",
+          "key_id": "RS",
+          "lcd_preview": "0042 h",
+          "explain": "Press R/S to run from the current program line, resume after a programmed R/S data-entry halt, or interrupt a running loop (pp. 76–78). Use g PSE (on x≷y) inside programs to flash X for ~1 second (p. 78)."
+        }
+      ],
+      "result_state": {
+        "GSB {0..F}": "Calls label directly and returns to Run mode on g RTN",
+        "R/S": "Starts, resumes, or stops execution at the current line"
+      },
+      "hidden_registers_used": [],
+      "notes": "Unlike HP-15C User mode, top-row keys A–F on HP-16C always enter hex digits—always launch labeled routines with GSB A..F or GSB 0..9 (p. 75)."
+    },
+    {
+      "task_id": "programming.single_step",
+      "prerequisites": [
+        "Works in both Program mode (for inspecting/inserting/deleting lines) and Run mode (for step-by-step execution debugging; Handbook, Sec. 7–8, pp. 76–84)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "GTO",
+          "lcd_preview": "005-   42 11",
+          "explain": "Press GTO . nnn (e.g. GTO . 0 0 5) to jump directly to three-digit line nnn (000–203), or GTO {0..F} to jump to a label (pp. 81–82)."
+        },
+        {
+          "type": "key",
+          "key_id": "SST",
+          "lcd_preview": "006-   43 32",
+          "explain": "Single-Step forward: in PRGM mode advances to the next line's keycode; in Run mode HOLD SST to preview the current line's keycode and RELEASE to execute that single step and view X (pp. 76, 81)."
+        },
+        {
+          "type": "key",
+          "key_id": "G",
+          "explain": "Press blue prefix key (g) to step backward."
+        },
+        {
+          "type": "key",
+          "key_id": "SST",
+          "shift": "g",
+          "function": "BST",
+          "lcd_preview": "005-   42 11",
+          "explain": "g BST steps back one program line without executing it (hold in Run mode to peek at the previous keycode; releasing restores X; p. 81)."
+        },
+        {
+          "type": "key",
+          "key_id": "BSP",
+          "lcd_preview": "004-   43 22 A",
+          "explain": "In PRGM mode, BSP deletes the currently displayed line and shifts all later lines up cleanly; any new keystroke inserts right after the displayed line (pp. 82–83)."
+        }
+      ],
+      "result_state": {
+        "Run mode SST": "Previews line + keycode on press, executes 1 step on release",
+        "PRGM mode SST / g BST / BSP": "Navigates, inserts, and deletes instructions cleanly"
+      },
+      "hidden_registers_used": [],
+      "notes": "Hold f MEM (on 0) anytime to check remaining free program bytes before inserting additional instructions (p. 84)."
+    },
+    {
+      "task_id": "programming.conditionals_and_flags",
+      "prerequisites": [
+        "Program mode active (g P/R); HP-16C offers 8 numeric tests, bit test f B?, flag test g F? 0–5, and Index-register loop counters g DSZ / g ISZ (Handbook, Sec. 9, pp. 86–92)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "G",
+          "explain": "Press blue prefix key (g) for any of the 8 numeric comparison tests on the bottom-right keypad."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_1",
+          "shift": "g",
+          "function": "x≤y",
+          "lcd_preview": "007-   43 31",
+          "explain": "Records g x≤y (full set: g x≤y [1], g x<0 [2], g x>y [3], g x>0 [−], g x≠y [0], g x≠0 [.], g x=y [CHS], g x=0 [+]). All 8 follow Do-if-True: execute next line if TRUE, skip 1 line if FALSE (pp. 86–88)."
+        },
+        {
+          "type": "key",
+          "key_id": "F",
+          "explain": "Press gold prefix key (f) for bit testing (f B? on 6), or blue (g) for flag testing (g F? 0..5 on 6)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_6",
+          "shift": "f",
+          "function": "B?",
+          "lcd_preview": "008-   42 26",
+          "explain": "f B? tests whether bit X of Y is 1 (Do-if-True). Similarly, g F? 4 tests Carry (C), g F? 5 tests Overflow (G), and g F? 0–2 test user flags (set/clear via g SF / g CF; p. 89)."
+        },
+        {
+          "type": "key",
+          "key_id": "G",
+          "explain": "Press blue prefix key (g) for automatic loop counting using the Index register RI."
+        },
+        {
+          "type": "key",
+          "key_id": "HEX",
+          "shift": "g",
+          "function": "DSZ",
+          "lcd_preview": "009-   43 23",
+          "explain": "g DSZ decrements Index register RI by 1 and SKIPS the next line if RI = 0 (g ISZ on DEC increments RI and skips if 0). Place GTO loop_label on the very next line to exit cleanly when RI hits 0 (pp. 90–91)."
+        },
+        {
+          "type": "key",
+          "key_id": "GTO",
+          "lcd_preview": "010-    22 A",
+          "explain": "Example counted loop: store count N into RI (STO f I), start loop with g LBL A, perform body, end with g DSZ followed by GTO A—when RI reaches 0, GTO A is skipped and execution exits the loop (p. 90)."
+        }
+      ],
+      "result_state": {
+        "8 Comparisons / f B? / g F?": "Do-if-True (execute next line if true, skip 1 line if false)",
+        "g DSZ / g ISZ": "Decrement/Increment RI and Skip-if-Zero (exit loop on RI = 0)"
+      },
+      "hidden_registers_used": [
+        "I / (i)",
+        "Flag 4 (C)",
+        "Flag 5 (G)"
+      ],
+      "notes": "Watch the polarity difference! Comparison tests, f B?, and g F? are Do-if-True, whereas g DSZ and g ISZ are Skip-if-Zero (so the loop-back GTO goes immediately after g DSZ; p. 90)."
+    }
+  ]
+}

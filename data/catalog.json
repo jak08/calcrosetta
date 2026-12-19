@@ -71,6 +71,15 @@
         "data/procedures/hp12c.summation.json",
         "data/procedures/hp12c.programming.json"
       ]
+    },
+    {
+      "id": "hp16c",
+      "hardware_file": "data/hardware/hp16c.hardware.json",
+      "procedure_files": [
+        "data/procedures/hp16c.base_n.json",
+        "data/procedures/hp16c.basics.json",
+        "data/procedures/hp16c.programming.json"
+      ]
     }
   ]
 }

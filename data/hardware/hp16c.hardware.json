@@ -1,0 +1,468 @@
+{
+  "id": "hp16c",
+  "name": "HP-16C",
+  "brand": "Hewlett-Packard",
+  "year": 1982,
+  "paradigm": "RPN",
+  "summary": "Classic landscape Voyager computer-scientist RPN calculator supporting HEX/DEC/OCT/BIN integer arithmetic, variable 1–64 bit word size, 1's/2's Complement & Unsigned modes, bitwise logic, shifts/rotates, bit masks, 8-digit window scrolling, double-precision math, 56-bit floating-point mode, and 203-byte keystroke programming.",
+  "dimensions": {
+    "orientation": "landscape",
+    "width_mm": 128,
+    "height_mm": 80,
+    "max_width_px": 640
+  },
+  "theme": {
+    "body_bg": "#1b1e24",
+    "bezel_bg": "#2b303a",
+    "key_bg": "#13161b",
+    "key_text": "#f1f5f9",
+    "accent": "#94a3b8"
+  },
+  "display": {
+    "type": "7-segment",
+    "lines": 1,
+    "has_soft_menus": false,
+    "soft_menu_slots": 0,
+    "default_text": "0 h"
+  },
+  "shift_layers": {
+    "f": {
+      "label": "f",
+      "color": "#eab308",
+      "position": "above"
+    },
+    "g": {
+      "label": "g",
+      "color": "#38bdf8",
+      "position": "below"
+    }
+  },
+  "grid": {
+    "columns": 10,
+    "row_height_px": 56
+  },
+  "register_map": [
+    {
+      "register": "WSIZE",
+      "meaning": "Word size (1–64 bits, default 16)",
+      "recall_hint": "Hold f STATUS (c-ww-ffff)"
+    },
+    {
+      "register": "Flag 3",
+      "meaning": "Leading-zero display flag (1=show, 0=suppress)",
+      "recall_hint": "g SF 3 / g CF 3 / f STATUS"
+    },
+    {
+      "register": "Flag 4 (C)",
+      "meaning": "Carry flag (C annunciator)",
+      "recall_hint": "g F? 4 / g CF 4 / g SF 4"
+    },
+    {
+      "register": "Flag 5 (G)",
+      "meaning": "Out-of-Range / Overflow flag (G annunciator)",
+      "recall_hint": "g F? 5 / g CF 5 / g SF 5"
+    },
+    {
+      "register": "I / (i)",
+      "meaning": "Index register RI & indirect register/branch addressing (68 bits)",
+      "recall_hint": "RCL f I / RCL f (i) / f x≷I"
+    },
+    {
+      "register": "R0–R9 / RA–RF",
+      "meaning": "Directly addressable storage registers (size = WSIZE; dynamic count from 203-byte pool)",
+      "recall_hint": "STO/RCL 0..9 or A..F"
+    },
+    {
+      "register": "R.0–R.9 / R.A–R.F",
+      "meaning": "Extended directly addressable storage registers (R16–R31; R32+ via indirect f (i))",
+      "recall_hint": "STO/RCL . 0..F (check f MEM)"
+    }
+  ],
+  "keys": [
+    {
+      "id": "HEX_A",
+      "label": "A",
+      "row": 1,
+      "col": 1,
+      "shifts": {
+        "f": "SL",
+        "g": "LJ"
+      }
+    },
+    {
+      "id": "HEX_B",
+      "label": "B",
+      "row": 1,
+      "col": 2,
+      "shifts": {
+        "f": "SR",
+        "g": "ASR"
+      }
+    },
+    {
+      "id": "HEX_C",
+      "label": "C",
+      "row": 1,
+      "col": 3,
+      "shifts": {
+        "f": "RL",
+        "g": "RLC"
+      }
+    },
+    {
+      "id": "HEX_D",
+      "label": "D",
+      "row": 1,
+      "col": 4,
+      "shifts": {
+        "f": "RR",
+        "g": "RRC"
+      }
+    },
+    {
+      "id": "HEX_E",
+      "label": "E",
+      "row": 1,
+      "col": 5,
+      "shifts": {
+        "f": "RLn",
+        "g": "RLCn"
+      }
+    },
+    {
+      "id": "HEX_F",
+      "label": "F",
+      "row": 1,
+      "col": 6,
+      "shifts": {
+        "f": "RRn",
+        "g": "RRCn"
+      }
+    },
+    {
+      "id": "NUM_7",
+      "label": "7",
+      "row": 1,
+      "col": 7,
+      "shifts": {
+        "f": "MASKL",
+        "g": "#B"
+      }
+    },
+    {
+      "id": "NUM_8",
+      "label": "8",
+      "row": 1,
+      "col": 8,
+      "shifts": {
+        "f": "MASKR",
+        "g": "ABS"
+      }
+    },
+    {
+      "id": "NUM_9",
+      "label": "9",
+      "row": 1,
+      "col": 9,
+      "shifts": {
+        "f": "RMD",
+        "g": "DBLR"
+      }
+    },
+    {
+      "id": "DIV",
+      "label": "÷",
+      "row": 1,
+      "col": 10,
+      "shifts": {
+        "f": "XOR",
+        "g": "DBL÷"
+      }
+    },
+    {
+      "id": "GSB",
+      "label": "GSB",
+      "row": 2,
+      "col": 1,
+      "shifts": {
+        "f": "x≷(i)",
+        "g": "RTN"
+      }
+    },
+    {
+      "id": "GTO",
+      "label": "GTO",
+      "row": 2,
+      "col": 2,
+      "shifts": {
+        "f": "x≷I",
+        "g": "LBL"
+      }
+    },
+    {
+      "id": "HEX",
+      "label": "HEX",
+      "row": 2,
+      "col": 3,
+      "shifts": {
+        "f": "SHOW",
+        "g": "DSZ"
+      }
+    },
+    {
+      "id": "DEC",
+      "label": "DEC",
+      "row": 2,
+      "col": 4,
+      "shifts": {
+        "f": "SHOW",
+        "g": "ISZ"
+      }
+    },
+    {
+      "id": "OCT",
+      "label": "OCT",
+      "row": 2,
+      "col": 5,
+      "shifts": {
+        "f": "SHOW",
+        "g": "√x"
+      }
+    },
+    {
+      "id": "BIN",
+      "label": "BIN",
+      "row": 2,
+      "col": 6,
+      "shifts": {
+        "f": "SHOW",
+        "g": "1/x"
+      }
+    },
+    {
+      "id": "NUM_4",
+      "label": "4",
+      "row": 2,
+      "col": 7,
+      "shifts": {
+        "f": "SB",
+        "g": "SF"
+      }
+    },
+    {
+      "id": "NUM_5",
+      "label": "5",
+      "row": 2,
+      "col": 8,
+      "shifts": {
+        "f": "CB",
+        "g": "CF"
+      }
+    },
+    {
+      "id": "NUM_6",
+      "label": "6",
+      "row": 2,
+      "col": 9,
+      "shifts": {
+        "f": "B?",
+        "g": "F?"
+      }
+    },
+    {
+      "id": "MUL",
+      "label": "×",
+      "row": 2,
+      "col": 10,
+      "shifts": {
+        "f": "AND",
+        "g": "DBL×"
+      }
+    },
+    {
+      "id": "RS",
+      "label": "R/S",
+      "row": 3,
+      "col": 1,
+      "shifts": {
+        "f": "(i)",
+        "g": "P/R"
+      }
+    },
+    {
+      "id": "SST",
+      "label": "SST",
+      "row": 3,
+      "col": 2,
+      "shifts": {
+        "f": "I",
+        "g": "BST"
+      }
+    },
+    {
+      "id": "RDOWN",
+      "label": "R↓",
+      "row": 3,
+      "col": 3,
+      "shifts": {
+        "f": "PRGM",
+        "g": "R↑"
+      }
+    },
+    {
+      "id": "XY",
+      "label": "x≷y",
+      "row": 3,
+      "col": 4,
+      "shifts": {
+        "f": "REG",
+        "g": "PSE"
+      }
+    },
+    {
+      "id": "BSP",
+      "label": "BSP",
+      "row": 3,
+      "col": 5,
+      "shifts": {
+        "f": "PREFIX",
+        "g": "CLx"
+      }
+    },
+    {
+      "id": "ENTER",
+      "label": "ENTER",
+      "row": 3,
+      "col": 6,
+      "row_span": 2,
+      "style": "enter",
+      "shifts": {
+        "f": "WINDOW",
+        "g": "LSTx"
+      }
+    },
+    {
+      "id": "NUM_1",
+      "label": "1",
+      "row": 3,
+      "col": 7,
+      "shifts": {
+        "f": "1's",
+        "g": "x≤y"
+      }
+    },
+    {
+      "id": "NUM_2",
+      "label": "2",
+      "row": 3,
+      "col": 8,
+      "shifts": {
+        "f": "2's",
+        "g": "x<0"
+      }
+    },
+    {
+      "id": "NUM_3",
+      "label": "3",
+      "row": 3,
+      "col": 9,
+      "shifts": {
+        "f": "UNSGN",
+        "g": "x>y"
+      }
+    },
+    {
+      "id": "SUB",
+      "label": "−",
+      "row": 3,
+      "col": 10,
+      "shifts": {
+        "f": "NOT",
+        "g": "x>0"
+      }
+    },
+    {
+      "id": "ON",
+      "label": "ON",
+      "row": 4,
+      "col": 1,
+      "style": "dark"
+    },
+    {
+      "id": "F",
+      "label": "f",
+      "row": 4,
+      "col": 2,
+      "is_shift": "f",
+      "style": "shift-f"
+    },
+    {
+      "id": "G",
+      "label": "g",
+      "row": 4,
+      "col": 3,
+      "is_shift": "g",
+      "style": "shift-g"
+    },
+    {
+      "id": "STO",
+      "label": "STO",
+      "row": 4,
+      "col": 4,
+      "shifts": {
+        "f": "WSIZE",
+        "g": "<"
+      }
+    },
+    {
+      "id": "RCL",
+      "label": "RCL",
+      "row": 4,
+      "col": 5,
+      "shifts": {
+        "f": "FLOAT",
+        "g": ">"
+      }
+    },
+    {
+      "id": "NUM_0",
+      "label": "0",
+      "row": 4,
+      "col": 7,
+      "shifts": {
+        "f": "MEM",
+        "g": "x≠y"
+      }
+    },
+    {
+      "id": "DOT",
+      "label": ".",
+      "row": 4,
+      "col": 8,
+      "shifts": {
+        "f": "STATUS",
+        "g": "x≠0"
+      }
+    },
+    {
+      "id": "CHS",
+      "label": "CHS",
+      "row": 4,
+      "col": 9,
+      "shifts": {
+        "f": "EEX",
+        "g": "x=y"
+      }
+    },
+    {
+      "id": "ADD",
+      "label": "+",
+      "row": 4,
+      "col": 10,
+      "shifts": {
+        "f": "OR",
+        "g": "x=0"
+      }
+    }
+  ]
+}

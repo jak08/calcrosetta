@@ -1,0 +1,117 @@
+{
+  "pack_id": "hp35s.apps",
+  "calculator_id": "hp35s",
+  "topic": "User's Guide Application Programs: Time Value of Money (Ch. 17) & Normal / Inverse-Normal Distributions (Ch. 16)",
+  "manual_reference": "HP-35s User's Guide (1st Ed.), Chapter 16: Normal and Inverse–Normal Distributions (pp. 16-11–16-17), Chapter 17: Time Value of Money (pp. 17-1–17-6)",
+  "procedures": [
+    {
+      "task_id": "finance.tvm_payment",
+      "prerequisites": [
+        "HP-35s has no dedicated TVM row, so Ch. 17 stores the 5-variable TVM equation in the Equation List (EQN) and solves for N, I, B (PV), P (PMT), or F (FV) via ↱ SOLVE (User's Guide, Ch. 17, pp. 17-1–17-6)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "EQN",
+          "lcd_preview": "EQN LIST TOP\n",
+          "explain": "Open the Equation List to enter the official Ch. 17 Time Value of Money equation (pp. 17-1–17-2)."
+        },
+        {
+          "type": "input",
+          "label": "Enter TVM equation: P×100×(1−(1+I÷100)^−N)÷I+F×(1+I÷100)^−N+B",
+          "explain": "Use RCL + letter for P, I, N, F, B (B = initial balance/PV, P = periodic payment, F = future value, I = periodic rate %, N = periods; inflows positive, outflows negative; pp. 17-1–17-2)."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "lcd_preview": "P×100×(1-(1+I÷\n(saved in EQN)",
+          "explain": "Saves the TVM equation. Hold ↰ SHOW to verify exact textbook checksum CK=CEFA, LN=41 (p. 17-2)."
+        },
+        {
+          "type": "key",
+          "key_id": "R_SHIFT",
+          "explain": "With the TVM equation displayed, press blue right-shift (↱) to invoke SOLVE (if solving for I, store a non-zero initial guess like 1 ↱ STO I first to avoid DIVIDE BY 0; p. 17-2)."
+        },
+        {
+          "type": "key",
+          "key_id": "EQN",
+          "shift": "right",
+          "function": "SOLVE",
+          "lcd_preview": "SOLVE _",
+          "explain": "Prompts for which TVM variable to solve: N, I, B, P, or F (p. 17-3)."
+        },
+        {
+          "type": "key",
+          "key_id": "PARENS",
+          "lcd_preview": "I?\n0.0000",
+          "explain": "Press P (on ()) to solve for periodic loan payment PMT (or N/I/B/F for the other 4 TVM variables; p. 17-3)."
+        },
+        {
+          "type": "input",
+          "label": "Answer the 4 prompts + R/S (e.g. 36-mo car loan at 10.5%/yr: I=10.5÷12, N=36, F=0, B=15000)",
+          "explain": "Enter periodic rate I = annual/12, term N = 36, ending balance F = 0, and loan principal B = 15000 (+ inflow), pressing R/S after each (pp. 17-3–17-4)."
+        },
+        {
+          "type": "key",
+          "key_id": "RS",
+          "lcd_preview": "P=\n-487.5367",
+          "explain": "Solves for the monthly payment P = −487.54 (negative = cash outflow) and stores it in P (pp. 17-3–17-4)."
+        }
+      ],
+      "result_state": {
+        "Variables N, I, B, P, F": "Any 1 of the 5 TVM variables solved on demand from the single EQN entry (CK=CEFA, LN=41)"
+      },
+      "hidden_registers_used": [],
+      "notes": "Because I appears in the denominator, always ensure I ≠ 0 before solving for I (store 1 ↱ STO I first). Multiply solved monthly I by 12 to obtain annual APR (pp. 17-2–17-3)."
+    },
+    {
+      "task_id": "stats.distributions",
+      "prerequisites": [
+        "HP-35s has no built-in distribution menu; Ch. 16 implements Normal Upper-Tail Q(x), Lower-Tail P(x), and Inverse-Normal x(Q) using ↰ FN= + ↰ ∫ + ↱ SOLVE (User's Guide, Ch. 15, p. 15-10; Ch. 16, pp. 16-11–16-17)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "R_SHIFT",
+          "explain": "Press blue right-shift (↱) then PRGM to enter the Normal PDF integrand routine LBL F and integrator routine LBL Q (pp. 15-10, 16-11–16-13)."
+        },
+        {
+          "type": "key",
+          "key_id": "RS",
+          "shift": "right",
+          "function": "PRGM",
+          "lcd_preview": "PRGM\nF001 LBL F",
+          "explain": "Enter LBL F computing exp(−((D − M)/S)² / 2) followed by RTN (M = mean, S = std dev, D = dummy integration variable; p. 15-10)."
+        },
+        {
+          "type": "input",
+          "label": "Enter LBL Q: RCL M, RCL X, ↰ FN= F, ↰ ∫ FN d D, divide by S·√(2π), and adjust by 0.5 for tail Q(X)",
+          "explain": "Routine Q recalls lower limit M and upper limit X, binds ↰ FN= F, integrates via ↰ ∫ FN d D, and normalizes by 1/(S√(2π)) to obtain upper-tail Q(X) or lower-tail P(X) = 1 − Q(X) (pp. 15-10, 16-11–16-14)."
+        },
+        {
+          "type": "key",
+          "key_id": "CLEAR_C",
+          "explain": "Press C to return to Run mode and set display precision (e.g. ↰ DISP 1 4 for FIX 4) to control integration accuracy (p. 8-6)."
+        },
+        {
+          "type": "key",
+          "key_id": "XEQ",
+          "lcd_preview": "XEQ Q\nM?",
+          "explain": "Run XEQ Q ENTER, supply mean M, standard deviation S, and cutoff X when prompted (R/S after each) to integrate the Normal tail probability (pp. 16-14–16-16)."
+        },
+        {
+          "type": "note",
+          "label": "Inverse Normal via Iterative SOLVE (Avoid Nested SOLVE(∫))",
+          "lcd_preview": "Q(x) = 0.5 − ∫_M^x φ(t)dt\nNote: SOLVE cannot call ∫\n(use Ch. 16 Hastings approx)",
+          "explain": "HP-35s forbids calling ∫ inside SOLVE (raises SOLVE(∫ FN) error; p. 15-11), so the Ch. 16 Inverse-Normal routine uses a rational polynomial approximation (Abramowitz & Stegun) to find x from target tail probability Q (pp. 16-12–16-17)."
+        }
+      ],
+      "result_state": {
+        "Q(X) / P(X)": "Normal tail probabilities integrated numerically via ↰ FN= F + ↰ ∫ FN d D",
+        "Inverse Normal": "Quantile x computed via Ch. 16 rational approximation routine"
+      },
+      "hidden_registers_used": [],
+      "notes": "See Ch. 16 pp. 16-11–16-17 for the full keystroke listings and checksums of Normal/Inverse-Normal, Curve Fitting (p. 16-1), and Grouped Standard Deviation (p. 16-18)."
+    }
+  ]
+}

@@ -219,6 +219,58 @@
       },
       "hidden_registers_used": [],
       "notes": "Press ↰ x≷ (on RCL) + variable letter to swap X with any variable A–Z (p. 3-8). Clear all direct variables A–Z with ↱ CLEAR 2 (p. 3-6)."
+    },
+    {
+      "task_id": "basics.memory_allocation",
+      "prerequisites": [
+        "HP-35s dynamically shares 30 KB of continuous memory among variables (A–Z + up to 801 indirect registers), equations, and program lines (User's Guide, Ch. 1, pp. 1-28–1-29; Ch. 13, pp. 13-22–13-23)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "L_SHIFT",
+          "explain": "Press orange left-shift key (↰)."
+        },
+        {
+          "type": "key",
+          "key_id": "DOWN",
+          "shift": "left",
+          "function": "MEM",
+          "lcd_preview": "1VAR  2PGM\n000   29,850",
+          "explain": "Opens the MEM catalog showing used indirect variable count (left) and remaining free bytes out of 30 KB (right; p. 1-28)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_2",
+          "lcd_preview": "LBL C\nLN=67",
+          "explain": "Press 1 for the Variable catalog (1VAR) or 2 for the Program catalog (2PGM); scroll entries with ▲ / ▼ (pp. 1-28, 13-22)."
+        },
+        {
+          "type": "key",
+          "key_id": "L_SHIFT",
+          "explain": "While viewing a program label in 2PGM, press orange left-shift (↰) then hold SHOW to inspect its 4-hex-digit checksum."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "shift": "left",
+          "function": "SHOW",
+          "lcd_preview": "CK=97C3\nLN=67",
+          "explain": "Holding ↰ SHOW displays the program's unique hexadecimal checksum (CK=) and byte length (LN=) for entry verification (p. 13-23)."
+        },
+        {
+          "type": "key",
+          "key_id": "CLEAR_C",
+          "lcd_preview": "0.0000\n0.0000",
+          "explain": "Press C to exit the MEM catalog (or press ↱ CLEAR while highlighting an item in 1VAR/2PGM to delete that specific variable or program; pp. 1-28, 13-23)."
+        }
+      ],
+      "result_state": {
+        "Memory Pool": "30 KB dynamically allocated without fixed boundaries between indirect variables, Equation List, and programs",
+        "Checksums": "Hold ↰ SHOW in 2PGM (or on an equation in EQN) to read CK= and LN="
+      },
+      "hidden_registers_used": [],
+      "notes": "To clear all memory (variables, equations, and programs while keeping modes), press ↱ CLEAR 4 (ALL) then ◄ (Y) ENTER (p. 1-29)."
     }
   ]
 }

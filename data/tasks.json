@@ -3,23 +3,23 @@
   "categories": [
     {
       "id": "basics",
-      "label": "Fundamentals (Stack, Entry, Modes & Memory)",
-      "description": "Number entry, stack/history manipulation, display formats, angle modes, and variable/register storage."
+      "label": "Basics & Modes",
+      "description": "Stack/history manipulation, display formats, angle modes, memory/variables, and stored operations."
     },
     {
       "id": "trig",
-      "label": "Core Math (Trig, Logs, Conversions & Units)",
-      "description": "Trigonometric, hyperbolic, logarithmic, exponential, physical unit conversions, and utility functions."
+      "label": "Math, Trig & Units",
+      "description": "Trig, hyperbolics, logs, powers, fractions, percentages, ratios, HMS, combinatorics, constants, and unit conversions."
     },
     {
       "id": "stats",
-      "label": "Summation & Statistics",
-      "description": "Clearing, accumulating, and correcting data pairs, means, standard deviations, regression, and forecasting."
+      "label": "Statistics, Probability & Data",
+      "description": "Summation, means, weighted mean, RMS, standard deviation, regression, forecasting, distributions, lists, spreadsheets, and simulations."
     },
     {
       "id": "vectors",
       "label": "Vectors & Coordinates",
-      "description": "Polar/rectangular/spherical conversions, multi-vector addition, and coordinate transforms."
+      "description": "Polar/rectangular conversions, multi-vector addition/resultants, and dot/cross products."
     },
     {
       "id": "complex",
@@ -29,37 +29,32 @@
     {
       "id": "matrices",
       "label": "Matrices & Linear Systems",
-      "description": "Matrix entry, determinants, inverses, decompositions, and solving linear systems."
+      "description": "Matrix entry, determinants, inverses, decompositions, eigenvalues, and solving linear systems."
     },
     {
       "id": "solver",
-      "label": "Root Finding, Calculus & Solvers",
-      "description": "Numerical root finding (SOLVE), equation solvers, and definite numerical integration."
+      "label": "Solvers, Tables & Calculus",
+      "description": "Numerical root finding (SOLVE), definite integration, derivatives, expression evaluation, function tables, and inequalities."
     },
     {
       "id": "cas",
-      "label": "Symbolic CAS & Graphing",
-      "description": "Symbolic differentiation, integration, algebraic expand/factor/simplify, Equation Writer, and 2D/3D plotting."
+      "label": "CAS & Graphing",
+      "description": "Symbolic differentiation, integration, algebraic expand/factor/simplify, Equation Writer, and 2D plotting."
     },
     {
       "id": "finance",
-      "label": "Financial & TVM",
-      "description": "Time value of money, amortization, cash flows, NPV/IRR, depreciation, bonds, dates, and percentages."
+      "label": "Finance & TVM",
+      "description": "Time value of money, amortization, cash flows, NPV/IRR, depreciation, bonds, leases, and calendar dates."
     },
     {
       "id": "base_n",
-      "label": "Base-N, Bitwise & Computer Science",
-      "description": "HEX/DEC/OCT/BIN conversions, word size, bitwise logic, shifts/rotates, bit masks, and status flags."
+      "label": "Base-N & Bitwise",
+      "description": "HEX/DEC/OCT/BIN conversions, word size, bitwise logic, shifts/rotates, bit masks, IEEE-754, and status flags."
     },
     {
       "id": "programming",
       "label": "Programming & Flags",
-      "description": "Keystroke and User RPL programs, subroutines, single-step debugging, conditionals, loops, and flags."
-    },
-    {
-      "id": "engineering",
-      "label": "Off-Label Engineering Tricks",
-      "description": "Dot products, RMS, weighted means, and creative workflows using raw registers or built-in vector/list tools."
+      "description": "Keystroke and User RPL programs, subroutines, single-step debugging, conditionals, loops, flags, and indirect addressing."
     }
   ],
   "tasks": [
@@ -899,7 +894,7 @@
     },
     {
       "id": "finance.percent_change",
-      "category": "finance",
+      "category": "trig",
       "title": "Percentage, % Change & % of Total",
       "summary": "Calculate a percentage amount (and net markup/discount), percent difference between two values, or each component's share of a total.",
       "formula": "base·p%;  Δ% = (b−a)/a×100;  %T = part/total×100",
@@ -1370,38 +1365,42 @@
     },
     {
       "id": "engineering.dot_product",
-      "category": "engineering",
+      "category": "vectors",
       "title": "N-Dimensional Dot Product",
-      "summary": "Compute a · b = Σ(aᵢ · bᵢ) for vectors of any dimension using the hidden Σxy register.",
+      "summary": "Compute a · b = Σ(aᵢ · bᵢ) for vectors using built-in vector dot product or the hidden Σxy register.",
       "formula": "a · b = Σxy",
       "tags": [
         "dot product",
         "linear algebra",
+        "vector",
         "hidden register"
       ]
     },
     {
       "id": "engineering.rms",
-      "category": "engineering",
+      "category": "stats",
       "title": "Root Mean Square (RMS)",
-      "summary": "Compute the RMS value of readings entered via Σ+ using raw Σx² and n registers.",
+      "summary": "Compute the RMS value of readings from accumulated Σx² and n statistics registers.",
       "formula": "RMS = √(Σx² / n)",
       "tags": [
         "rms",
         "electrical",
+        "statistics",
         "hidden register"
       ]
     },
     {
       "id": "engineering.weighted_mean",
-      "category": "engineering",
+      "category": "stats",
       "title": "Weighted Mean / 1D Centroid",
-      "summary": "Compute Σ(wᵢ·xᵢ) / Σwᵢ after entering each item as value ENTER weight Σ+.",
+      "summary": "Compute Σ(wᵢ·xᵢ) / Σwᵢ using built-in weighted mean (x̄w), frequency columns, or raw Σxy / Σx registers.",
       "formula": "x̄_w = Σxy / Σx",
       "tags": [
         "weighted mean",
         "centroid",
-        "center of mass"
+        "center of mass",
+        "frequency",
+        "statistics"
       ]
     }
   ]

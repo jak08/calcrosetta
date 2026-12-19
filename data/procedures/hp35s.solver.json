@@ -125,6 +125,109 @@
       },
       "hidden_registers_used": [],
       "notes": "Like the HP-15C, display format (FIX/SCI/ENG/ALL) controls integration accuracy and runtime (p. 8-6). You can also integrate a keystroke program using ↰ FN= <label> before ↰ ∫ (Ch. 15, p. 15-7)."
+    },
+    {
+      "task_id": "solver.expr_eval",
+      "prerequisites": [
+        "Equations are stored algebraically in the Equation List (EQN) regardless of RPN or ALG mode (User's Guide, Ch. 6, pp. 6-1–6-13)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "EQN",
+          "lcd_preview": "EQN LIST TOP\n",
+          "explain": "Enter the Equation List (press ▲/▼ to browse saved equations, or start typing to add a new equation; p. 6-4)."
+        },
+        {
+          "type": "input",
+          "label": "Type an assignment or expression (e.g. V=0.25×π×D^2×L) using RCL + letter for variables and ↰ = (on +/−)",
+          "explain": "In EQN entry mode, press RCL + key to insert any variable A–Z, press ↰ = (on +/−) for '=', and press ENTER to save the equation (pp. 6-4–6-6, 6-11)."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "lcd_preview": "D?\n2.5000",
+          "explain": "With the saved equation displayed (not being edited), press ENTER to evaluate it. For assignments (LHS = RHS), HP-35s prompts only for RHS variables, stores the result in LHS, and displays it (p. 6-11)."
+        },
+        {
+          "type": "input",
+          "label": "For each variable prompt (e.g. D?, L?), press R/S to keep current value or type a new value + R/S",
+          "explain": "Enter each known parameter (you can even enter a quick RPN calculation before pressing R/S; pp. 6-11, 6-13)."
+        },
+        {
+          "type": "key",
+          "key_id": "RS",
+          "lcd_preview": "V=\n19,242,255.0033",
+          "explain": "After the final R/S, the evaluated result is returned to X and saved into variable V (p. 6-11)."
+        },
+        {
+          "type": "key",
+          "key_id": "XEQ",
+          "lcd_preview": "V?\n19,242,255.0033",
+          "explain": "Alternatively, pressing XEQ on a displayed equation prompts for ALL variables (including LHS) and computes the full LHS − RHS residual/imbalance in X (p. 6-12)."
+        }
+      ],
+      "result_state": {
+        "ENTER on EQN": "Evaluates RHS of assignment (LHS = RHS), stores result into LHS variable, and puts it in X",
+        "XEQ on EQN": "Evaluates entire equation (LHS − RHS) for residual/sensitivity checks; hold ↰ SHOW on any equation to verify its CK= checksum and LN= length (p. 6-19)"
+      },
+      "hidden_registers_used": [],
+      "notes": "Equations can reference indirect variables (I) and (J) without prompting, and can also be solved for ANY variable using ↱ SOLVE (Ch. 6 p. 6-13; Ch. 7 p. 7-1)."
+    },
+    {
+      "task_id": "matrices.solve_linear_system",
+      "prerequisites": [
+        "HP-35s has no general matrix editor, but includes TWO built-in linear system solvers ('2*2 lin. solve' and '3*3 lin. solve') permanently at the top of the EQN list (User's Guide, Ch. 7, pp. 7-6–7-7)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "EQN",
+          "lcd_preview": "3*3 lin. solve\nEQN LIST TOP",
+          "explain": "Press EQN to enter the Equation List (built-in '2*2 lin. solve' and '3*3 lin. solve' sit right beside EQN LIST TOP; p. 7-6)."
+        },
+        {
+          "type": "key",
+          "key_id": "DOWN",
+          "lcd_preview": "EQN LIST TOP\n2*2 lin. solve",
+          "explain": "Press ▼ (or ▲) to highlight either '2*2 lin. solve' (Ax+By=C, Dx+Ey=F) or '3*3 lin. solve' (Ax+By+Cz=D, Ex+Fy+Gz=H, Ix+Jy+Kz=L; p. 7-6)."
+        },
+        {
+          "type": "key",
+          "key_id": "R_SHIFT",
+          "explain": "Press blue right-shift key (↱) — note that ENTER and XEQ have no effect on the built-in linear solvers; you must use ↱ SOLVE (p. 7-6)."
+        },
+        {
+          "type": "key",
+          "key_id": "EQN",
+          "shift": "right",
+          "function": "SOLVE",
+          "lcd_preview": "A?\n0.0000",
+          "explain": "Invokes the built-in solver, prompting sequentially for coefficients A..F (2×2) or A..L (3×3) (p. 7-6)."
+        },
+        {
+          "type": "input",
+          "label": "Enter each coefficient followed by R/S (e.g. 2×2: A=1, B=2, C=5, D=3, E=4, F=11)",
+          "explain": "Key in each coefficient and press R/S to store it and advance to the next prompt (pp. 7-6–7-7)."
+        },
+        {
+          "type": "key",
+          "key_id": "RS",
+          "lcd_preview": "X=\n1.0000",
+          "explain": "After the last coefficient (F or L), HP-35s solves the system and displays X= (also saved in variable X; p. 7-7)."
+        },
+        {
+          "type": "key",
+          "key_id": "DOWN",
+          "lcd_preview": "Y=\n2.0000",
+          "explain": "Press ▼ to view Y= (and ▼ again for Z= in a 3×3 system). Infinite-solution or no-solution systems are detected automatically (pp. 7-6–7-7)."
+        }
+      ],
+      "result_state": {
+        "Variables X, Y (, Z)": "Automatically populated with the unique solution (coefficients stored in A–F or A–L)"
+      },
+      "hidden_registers_used": [],
+      "notes": "Because the HP-35s lacks built-in matrix objects (no det, inverse, or general m×n matrices), these two built-in EQN solvers are the fastest native way to solve 2×2 and 3×3 systems (p. 7-6)."
     }
   ]
 }

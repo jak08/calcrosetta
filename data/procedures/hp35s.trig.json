@@ -1,0 +1,401 @@
+{
+  "pack_id": "hp35s.trig",
+  "calculator_id": "hp35s",
+  "topic": "Logs, Powers, INTG/Parts, Hyperbolics, HMS/Angles, Probability, Fractions, Unit Conversions, Constants & Percentages",
+  "manual_reference": "HP-35s User's Guide (1st Ed.), Chapter 4 (pp. 4-1–4-18), Chapter 5 (pp. 5-1–5-10)",
+  "procedures": [
+    {
+      "task_id": "trig.logs_powers_parts",
+      "prerequisites": [
+        "RPN mode active (MODE → 4 RPN); in ALG mode press the function before the argument (User's Guide, Ch. 4, pp. 4-1–4-3, 4-17–4-18)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "YX",
+          "lcd_preview": "0.0000\n625.0000",
+          "explain": "Powers & Logs: enter y ENTER x then yˣ (5⁴=625); use ↰ LOG / ↱ LN (on yˣ), ↰ 10ˣ / ↱ eˣ (on 1/x), √x / ↰ ˣ√y / ↱ x² (on √x), and ↰ π (on COS; pp. 4-1–4-3)."
+        },
+        {
+          "type": "input",
+          "label": "Enter a test value (e.g. 58 ENTER 9 for INT÷/Rmdr, or 2.47 for IP/FP)",
+          "explain": "Enter operand(s) on the stack before opening the ↰ INTG parts/integer menu (pp. 4-2, 4-17–4-18)."
+        },
+        {
+          "type": "key",
+          "key_id": "L_SHIFT",
+          "explain": "Press orange left-shift key (↰)."
+        },
+        {
+          "type": "key",
+          "key_id": "TAN",
+          "shift": "left",
+          "function": "INTG",
+          "lcd_preview": "1SGN 2INT÷ 3Rmdr\n4INTG 5FP  6IP",
+          "explain": "Opens the 6-item INTG menu: 1 SGN (sign), 2 INT÷ (integer quotient), 3 Rmdr (remainder), 4 INTG (floor ≤ x), 5 FP (fractional part), 6 IP (integer part; pp. 4-2, 4-17–4-18)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_2",
+          "lcd_preview": "0.0000\n6.0000",
+          "explain": "Example: 58 ENTER 9 ↰ INTG 2 (INT÷) → 6; 58 ENTER 9 ↰ INTG 3 (Rmdr) → 4 (p. 4-2)."
+        },
+        {
+          "type": "key",
+          "key_id": "R_SHIFT",
+          "explain": "Press blue right-shift key (↱) for ABS (on +/−) or RND (on E)."
+        },
+        {
+          "type": "key",
+          "key_id": "CHS",
+          "shift": "right",
+          "function": "ABS",
+          "lcd_preview": "0.0000\n7.0000",
+          "explain": "Computes |x| for real numbers, modulus r for complex numbers, or Euclidean norm for vectors. ↱ RND rounds X internally to active display digits (pp. 4-17–4-18)."
+        }
+      ],
+      "result_state": {
+        "INTG menu": "1 SGN, 2 INT÷, 3 Rmdr, 4 INTG (floor), 5 FP, 6 IP",
+        "ABS / RND": "↱ ABS (on +/−) works on reals, complex numbers, and vectors; ↱ RND (on E) rounds internally"
+      },
+      "hidden_registers_used": [],
+      "notes": "Use ↰ ←ENG (on E) and ↰ ENG→ (on ()) to shift engineering-notation exponents by ±3 on the fly (p. 1-22)."
+    },
+    {
+      "task_id": "trig.hyperbolics",
+      "prerequisites": [
+        "Hyperbolic functions are independent of DEG/RAD/GRAD angle mode (User's Guide, Ch. 4, p. 4-6)"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Key in argument x (e.g. 1)",
+          "explain": "Enter x into the X-register (p. 4-6)."
+        },
+        {
+          "type": "key",
+          "key_id": "L_SHIFT",
+          "explain": "Press orange left-shift key (↰)."
+        },
+        {
+          "type": "key",
+          "key_id": "SIN",
+          "shift": "left",
+          "function": "HYP",
+          "lcd_preview": "HYP\n1_",
+          "explain": "Activates the HYP prefix (Ch. 4, p. 4-6)."
+        },
+        {
+          "type": "key",
+          "key_id": "SIN",
+          "lcd_preview": "0.0000\n1.1752",
+          "explain": "Press SIN for sinh(x) (COS for cosh, TAN for tanh). For inverse hyperbolics, press ↰ HYP then ↱ ASIN / ↱ ACOS / ↱ ATAN (p. 4-6)."
+        }
+      ],
+      "result_state": {
+        "X": "sinh(1) = 1.1752 (for inverse hyperbolics use ↰ HYP ↱ ASIN / ACOS / ATAN)"
+      },
+      "hidden_registers_used": [],
+      "notes": "In ALG mode, press ↰ HYP SIN (or ↰ HYP ↱ ASIN) first, then enter the argument and press ENTER (App. C, p. C-6)."
+    },
+    {
+      "task_id": "trig.hms_conversion",
+      "prerequisites": [
+        "H.MMSSss format stores hours/degrees in integer part, MM in 10⁻², SS in 10⁻⁴, fractional seconds in 10⁻⁶+ (User's Guide, Ch. 4, pp. 4-13–4-14)"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Enter decimal hours/degrees (e.g. 1 ENTER 7 ÷ for 1/7 hr)",
+          "explain": "Place the decimal angle or time in X (example: 1/7 hr in FIX 6; p. 4-13)."
+        },
+        {
+          "type": "key",
+          "key_id": "R_SHIFT",
+          "explain": "Press blue right-shift key (↱)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_8",
+          "shift": "right",
+          "function": "→HMS",
+          "lcd_preview": "0.000000\n0.083429",
+          "explain": "Converts decimal hours/degrees to H.MMSSss (0.083429 = 0h 8m 34.29s; p. 4-13)."
+        },
+        {
+          "type": "key",
+          "key_id": "L_SHIFT",
+          "explain": "Press orange left-shift key (↰) to convert back to decimal hours/degrees."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_8",
+          "shift": "left",
+          "function": "HMS→",
+          "lcd_preview": "0.000000\n0.142857",
+          "explain": "Converts H.MMSSss back to decimal hours/degrees (p. 4-13)."
+        },
+        {
+          "type": "key",
+          "key_id": "L_SHIFT",
+          "explain": "For direct degree ↔ radian value conversion, use key 9 (↰ →RAD / ↱ →DEG; pp. 4-13–4-14)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_9",
+          "shift": "left",
+          "function": "→RAD",
+          "lcd_preview": "0.0000\n0.5236",
+          "explain": "Example: 30 ↰ →RAD yields 0.5236 rad (π/6); ↱ →DEG converts radians to degrees (p. 4-14)."
+        }
+      ],
+      "result_state": {
+        "HMS": "↱ →HMS (decimal → H.MMSSss) and ↰ HMS→ (H.MMSSss → decimal) on key 8",
+        "Angle": "↰ →RAD and ↱ →DEG on key 9"
+      },
+      "hidden_registers_used": [],
+      "notes": "To add or subtract HMS times/angles accurately, convert each via ↰ HMS→, add/subtract in decimal, then convert the sum back with ↱ →HMS."
+    },
+    {
+      "task_id": "trig.combinatorics_random",
+      "prerequisites": [
+        "RPN mode: enter n ENTER r before nCr / nPr; x! supports 0 ≤ x ≤ 253 and non-integer Gamma Γ(x+1) (User's Guide, Ch. 4, pp. 4-15–4-16)"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Enter n (e.g. 24)",
+          "explain": "Key in total items n (example: 24 people grouped 6 at a time; p. 4-16)."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "explain": "Lift n into Y."
+        },
+        {
+          "type": "input",
+          "label": "Enter r (e.g. 6)",
+          "explain": "Key in selection size r into X."
+        },
+        {
+          "type": "key",
+          "key_id": "L_SHIFT",
+          "explain": "Press orange left-shift key (↰) for combinations nCr (or blue ↱ for permutations nPr)."
+        },
+        {
+          "type": "key",
+          "key_id": "MUL",
+          "shift": "left",
+          "function": "nCr",
+          "lcd_preview": "0.0000\n134,596.0000",
+          "explain": "Computes C(24, 6) = 134,596 (use ↱ nPr on × for permutations; pp. 4-15–4-16)."
+        },
+        {
+          "type": "key",
+          "key_id": "R_SHIFT",
+          "explain": "For factorial or Gamma Γ(x+1), press blue ↱ then Σ+ (!)."
+        },
+        {
+          "type": "key",
+          "key_id": "SIGMA_PLUS",
+          "shift": "right",
+          "function": "!",
+          "lcd_preview": "0.0000\n120.0000",
+          "explain": "Computes x! for integers 0–253 or Γ(x+1) for non-integers (e.g. 0.5 ↱ ! = √π/2; p. 4-15)."
+        },
+        {
+          "type": "key",
+          "key_id": "R_SHIFT",
+          "explain": "For uniform pseudo-random numbers in (0, 1), press ↱ RAND (on 3) or seed first with <seed> ↰ SEED (p. 4-15)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_3",
+          "shift": "right",
+          "function": "RAND",
+          "lcd_preview": "0.0000\n0.4827",
+          "explain": "Generates a Knuth spectral-test pseudo-random number in (0, 1) and updates the seed automatically (store 0 ↰ SEED for an auto-generated seed; pp. 4-15–4-16)."
+        }
+      ],
+      "result_state": {
+        "Combinatorics": "nCr (↰ ×), nPr (↱ ×), x! / Γ(x+1) (↱ Σ+)",
+        "Random": "↱ RAND (0 < x < 1) and ↰ SEED on key 3"
+      },
+      "hidden_registers_used": [],
+      "notes": "In ALG mode, enter n, press ↰ nCr (or ↱ nPr), enter r, then press ENTER (App. C, p. C-4)."
+    },
+    {
+      "task_id": "trig.fractions_pfactor_gcd",
+      "prerequisites": [
+        "Fractions are entered with two decimal points (a . b . c); internal values remain 12-digit decimals displayed as best rational approximations up to denominator 4095 (User's Guide, Ch. 5, pp. 5-1–5-10)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "R_SHIFT",
+          "explain": "Press blue right-shift key (↱)."
+        },
+        {
+          "type": "key",
+          "key_id": "DOT",
+          "shift": "right",
+          "function": "FDISP",
+          "lcd_preview": "0\n1 1/2",
+          "explain": "Toggles Fraction-display mode (Flag 7) on/off—converting 1.5 ↔ 1 1/2 immediately (p. 5-1)."
+        },
+        {
+          "type": "input",
+          "label": "Enter mixed fraction with two dots: 1 . 3 . 4 ENTER (or . 5 . 8 for 5/8)",
+          "explain": "Press . after the integer part and . between numerator and denominator; improper entries like 54/12 auto-reduce to 4 1/2 (pp. 5-1–5-2)."
+        },
+        {
+          "type": "input",
+          "label": "Set max denominator (e.g. 16 for sixteenths, or 0 for default 4095)",
+          "explain": "Enter the maximum denominator c (2–4095) you want allowed in fraction displays (pp. 5-4–5-5)."
+        },
+        {
+          "type": "key",
+          "key_id": "L_SHIFT",
+          "explain": "Press orange left-shift key (↰)."
+        },
+        {
+          "type": "key",
+          "key_id": "DOT",
+          "shift": "left",
+          "function": "/c",
+          "lcd_preview": "0\n2 8/15 ▲",
+          "explain": "Sets maximum denominator /c and enables fraction mode (1 ↰ /c recalls current /c; 0 ↰ /c restores 4095). Accuracy arrows ▲/▼ show if exact value is slightly above or below the displayed fraction (pp. 5-3–5-5)."
+        },
+        {
+          "type": "note",
+          "label": "Fraction Display Rules via Flags 7, 8 & 9",
+          "lcd_preview": "F7=ON  F8=OFF: Best ≤/c\nF8=ON  F9=OFF: Factors\nF8=ON  F9=ON : Fixed /c",
+          "explain": "By default (F8 clear), fractions use any denominator ≤ /c. Set Flag 8 (↰ FLAGS 1 8) for denominators that divide /c (e.g. ruler 16ths reduced); also set Flag 9 to lock the exact denominator /c without reducing (Ch. 5 p. 5-6; Ch. 14 p. 14-10)."
+        }
+      ],
+      "result_state": {
+        "Fraction Mode": "Toggled via ↱ FDISP (Flag 7); max denominator configured via ↰ /c (up to 4095)",
+        "Decimal Preview": "Hold ↰ SHOW to inspect the exact 12-digit decimal value without leaving Fraction mode (p. 5-5)"
+      },
+      "hidden_registers_used": [],
+      "notes": "HP-35s does not have built-in Pfactor/LCM/GCD keys (a Prime Number Generator program is given in Ch. 17, p. 17-7), but offers unmatched configurable fraction rounding (/c + Flags 7–9 + accuracy arrows)."
+    },
+    {
+      "task_id": "graphing.units_convert",
+      "prerequisites": [
+        "10 dedicated keyboard unit conversions (yellow left-shift = Imperial, blue right-shift = Metric) plus 41 built-in CODATA physics constants in ↰ CONST (User's Guide, Ch. 4, pp. 4-8–4-9, 4-14)"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Enter value to convert (e.g. 100 °C → °F, or 1 lb → kg)",
+          "explain": "Key in the source quantity in RPN mode (in ALG mode press the conversion key first; pp. 4-10, 4-14)."
+        },
+        {
+          "type": "key",
+          "key_id": "L_SHIFT",
+          "explain": "Press orange left-shift (↰) for Imperial targets (→°F on 7, →lb on 4, →MILE on 5, →in on 6, →gal on 2) or blue ↱ for Metric targets (→°C, →kg, →KM, →cm, →l)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_7",
+          "shift": "left",
+          "function": "→°F",
+          "lcd_preview": "0.0000\n212.0000",
+          "explain": "Converts 100 °C → 212.0000 °F (32 ↱ →°C gives 0.0000 °C; 1 ↱ →cm gives 2.5400 cm; p. 4-14)."
+        },
+        {
+          "type": "key",
+          "key_id": "L_SHIFT",
+          "explain": "To insert any of the 41 built-in CODATA physical constants, press orange left-shift (↰)."
+        },
+        {
+          "type": "key",
+          "key_id": "RIGHT",
+          "shift": "left",
+          "function": "CONST",
+          "lcd_preview": "c  g  G  Vm  NA\n299,792,458",
+          "explain": "Opens the 41-item CONST menu (c, g, G, Vm, NA, R∞, eV, me, mp, mn, mμ, k, h, ħ, Φ0, a0, ε0, R, F, u, μ0, …, atm, e; pp. 4-8–4-9)."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "lcd_preview": "212.0000\n299,792,458.0000",
+          "explain": "Use ◄/►/▲/▼ (or press ↰ CONST repeatedly to page forward) to underline the desired constant, then press ENTER to push its SI value onto the stack (or insert its symbol into an equation; p. 4-9)."
+        }
+      ],
+      "result_state": {
+        "Unit Keys": "5 bidirectional keyboard pairs: °F/°C (7), lb/kg (4), MILE/KM (5), in/cm (6), gal/l (2)",
+        "CONST": "41 CODATA fundamental physical constants via ↰ CONST (on ►)"
+      },
+      "hidden_registers_used": [],
+      "notes": "When inserted inside an Equation List formula or program, constants appear by name (e.g. c, NA, g) rather than raw digits (p. 4-9)."
+    },
+    {
+      "task_id": "finance.percent_change",
+      "prerequisites": [
+        "RPN mode: both ↱ % and ↰ %CHG preserve the base value in Y so you can immediately press + or − for net totals (User's Guide, Ch. 4, pp. 4-6–4-7)"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Enter base value y (e.g. 15.76)",
+          "explain": "Enter the base amount (example: $15.76 item with 6% sales tax; p. 4-6)."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "explain": "Lift base amount 15.76 into Y."
+        },
+        {
+          "type": "input",
+          "label": "Enter percentage rate x (e.g. 6)",
+          "explain": "Key in the percentage rate into X."
+        },
+        {
+          "type": "key",
+          "key_id": "R_SHIFT",
+          "explain": "Press blue right-shift key (↱)."
+        },
+        {
+          "type": "key",
+          "key_id": "DIV",
+          "shift": "right",
+          "function": "%",
+          "lcd_preview": "15.76\n0.95",
+          "explain": "Computes 6% of 15.76 = 0.95 in X while keeping base 15.76 intact in Y (p. 4-7)."
+        },
+        {
+          "type": "key",
+          "key_id": "ADD",
+          "lcd_preview": "0.00\n16.71",
+          "explain": "Press + (or − for discount) to immediately add tax to the preserved base: 16.71 (p. 4-7)."
+        },
+        {
+          "type": "input",
+          "label": "For % change: enter old value ENTER new value (e.g. 16.12 ENTER 15.76)",
+          "explain": "Order matters: Y = old (reference) value, X = new value (p. 4-7)."
+        },
+        {
+          "type": "key",
+          "key_id": "L_SHIFT",
+          "explain": "Press orange left-shift key (↰)."
+        },
+        {
+          "type": "key",
+          "key_id": "DIV",
+          "shift": "left",
+          "function": "%CHG",
+          "lcd_preview": "16.12\n-2.23",
+          "explain": "Computes (X − Y) / Y × 100 = −2.23% while keeping Y = 16.12 intact (p. 4-7)."
+        }
+      ],
+      "result_state": {
+        "X": "Percentage amount (↱ %) or percent change (↰ %CHG)",
+        "Y": "Original base value preserved for direct + / − chaining"
+      },
+      "hidden_registers_used": [],
+      "notes": "In ALG mode, enter base, press ↱ % (or ↰ %CHG), enter rate/new value, and press ENTER (App. C, p. C-3)."
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "pack_id": "hp35s.base_n",
+  "calculator_id": "hp35s",
+  "topic": "36-Bit Base Conversions (DEC/HEX/OCT/BIN), Bitwise LOGIC & 14-Digit Binary Window Scrolling",
+  "manual_reference": "HP-35s User's Guide (1st Ed.), Chapter 11: Base Conversions and Arithmetic and Logic (pp. 11-1–11-8)",
+  "procedures": [
+    {
+      "task_id": "base_n.mode_convert",
+      "prerequisites": [
+        "36-bit two's complement integer range: −34,359,738,368 to +34,359,738,367 (9 hex digits, 12 octal digits, 36 binary bits; User's Guide, Ch. 11, pp. 11-1–11-7)"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Enter a decimal integer (e.g. 125)",
+          "explain": "Key in a number in DEC mode (fractional parts are hidden in non-decimal bases unless arithmetic truncates them; p. 11-2)."
+        },
+        {
+          "type": "key",
+          "key_id": "R_SHIFT",
+          "explain": "Press blue right-shift key (↱)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_1",
+          "shift": "right",
+          "function": "BASE",
+          "lcd_preview": "1DEC 2HEX 3OCT\n4BIN 5d 6h 7o 8b",
+          "explain": "Opens the BASE menu: 1 DEC, 2 HEX, 3 OCT, 4 BIN change the active display base; 5 d, 6 h, 7 o, 8 b append explicit base suffixes to literals (pp. 11-1–11-3)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_2",
+          "lcd_preview": "HEX\n7Dh",
+          "explain": "Converts 125 to 7Dh and lights the HEX annunciator (3 OCT → 175o; 4 BIN → 1111101b; 1 DEC restores decimal; p. 11-2)."
+        },
+        {
+          "type": "key",
+          "key_id": "INV",
+          "lcd_preview": "HEX\n24FFh",
+          "explain": "Entering hex digits A–F in RPN HEX mode: the 6 keys on row 3 (SIN=A, COS=B, TAN=C, √x=D, yˣ=E, 1/x=F) act as direct A–F shortcuts! Always terminate non-decimal literals with ↱ BASE 6 (h), 7 (o), or 8 (b) (pp. 11-1–11-2, 11-5)."
+        },
+        {
+          "type": "note",
+          "label": "Mixed-Base Expressions & 2's Complement Negatives",
+          "lcd_preview": "HEX: 12Fh ENTER E9Ah +\n  → FC9h\n-546 → FFFFFFDDEh",
+          "explain": "You can mix bases by tagging each operand with ↱ BASE 5(d)/6(h)/7(o)/8(b) (numbers without a suffix are treated as decimal). Negative integers use 36-bit two's complement; values exceeding ±34.35B display TOO BIG (pp. 11-3, 11-5–11-7)."
+        }
+      ],
+      "result_state": {
+        "Annunciator": "HEX, OCT, or BIN active (blank in DEC)",
+        "X": "Displayed in selected 36-bit base with h/o/b suffix (switching back to 1 DEC restores decimal)"
+      },
+      "hidden_registers_used": [],
+      "notes": "In ALG mode, enter hex digits A–F via RCL + letter key (p. 11-1). Base settings also apply inside Equations and Programs (p. 11-8)."
+    },
+    {
+      "task_id": "base_n.bitwise_logic",
+      "prerequisites": [
+        "Set desired base via ↱ BASE (e.g. 4 BIN or 2 HEX); fractions, complex numbers, and vectors raise INVALID DATA in LOGIC functions (User's Guide, Ch. 11, p. 11-4)"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Enter first integer with base suffix (e.g. 1100 ↱ BASE 8 (b) ENTER)",
+          "explain": "Place the first integer operand in Y (example: 1100b AND 1010b; p. 11-4)."
+        },
+        {
+          "type": "input",
+          "label": "Enter second integer with base suffix (e.g. 1010 ↱ BASE 8 (b))",
+          "explain": "Place the second integer operand in X (for unary NOT, only X is needed; p. 11-4)."
+        },
+        {
+          "type": "key",
+          "key_id": "L_SHIFT",
+          "explain": "Press orange left-shift key (↰)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_1",
+          "shift": "left",
+          "function": "LOGIC",
+          "lcd_preview": "1AND 2XOR 3OR\n4NOT 5NAND 6NOR",
+          "explain": "Opens the 6-function LOGIC menu: 1 AND, 2 XOR, 3 OR, 4 NOT (36-bit 1's complement), 5 NAND, 6 NOR (p. 11-4)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_1",
+          "lcd_preview": "BIN\n1000b",
+          "explain": "Executes bitwise AND: 1100b AND 1010b = 1000b (OR → 1110b; XOR → 110b; NOT(1011b) → 36-bit 111...110100b; p. 11-4)."
+        }
+      ],
+      "result_state": {
+        "X": "36-bit bitwise result (AND, XOR, OR, NOT, NAND, or NOR)"
+      },
+      "hidden_registers_used": [],
+      "notes": "Because NOT, NAND, and NOR invert all 36 bits (setting the top sign bit to 1), long binary outputs span 3 display windows—scroll with ↱ ◄ / ↱ ► (pp. 11-4, 11-8)."
+    },
+    {
+      "task_id": "base_n.window_scroll",
+      "prerequisites": [
+        "BIN mode active (↱ BASE 4) with a binary integer wider than 14 digits (up to 36 bits, e.g. 24FFh → 10010011111111b or −546 → 36-bit negative; User's Guide, Ch. 11, pp. 11-2–11-3, 11-7–11-8)"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Produce a wide binary integer (e.g. 546 +/− ENTER then ↱ BASE 4 BIN)",
+          "explain": "Negative numbers in 36-bit two's complement always fill all 36 bits across three 14-digit display windows (pp. 11-7–11-8)."
+        },
+        {
+          "type": "key",
+          "key_id": "R_SHIFT",
+          "explain": "When the ► annunciator appears on the right, press blue right-shift (↱) before ► to page to the next 14-digit window (p. 11-8)."
+        },
+        {
+          "type": "key",
+          "key_id": "RIGHT",
+          "lcd_preview": "BIN\n◄11111111111101►",
+          "explain": "↱ ► scrolls right one 14-digit window (middle bits of −546; both ◄ and ► annunciators light; pp. 11-7–11-8)."
+        },
+        {
+          "type": "key",
+          "key_id": "R_SHIFT",
+          "explain": "Press blue right-shift (↱) again to reach the least-significant window."
+        },
+        {
+          "type": "key",
+          "key_id": "RIGHT",
+          "lcd_preview": "BIN\n◄11011110b",
+          "explain": "↱ ► shows the rightmost window ending with the 'b' base indicator (p. 11-7)."
+        },
+        {
+          "type": "key",
+          "key_id": "R_SHIFT",
+          "explain": "Press blue right-shift (↱) before ◄ to scroll back toward the most-significant bits."
+        },
+        {
+          "type": "key",
+          "key_id": "LEFT",
+          "lcd_preview": "BIN\n11111111111111►",
+          "explain": "↱ ◄ steps left one 14-digit window at a time back to the highest bits (the same ↱ ◄ / ↱ ► paging also scrolls wide fractions in Ch. 5, p. 5-5; p. 11-8)."
+        }
+      ],
+      "result_state": {
+        "Window Paging": "Three 14-digit windows cover all 36 binary bits via ↱ ◄ and ↱ ► (◄ / ► annunciators indicate hidden digits)"
+      },
+      "hidden_registers_used": [],
+      "notes": "Unlike HP-16C's numbered f WINDOW 0–7 jump keys, HP-35s uses simple page-left (↱ ◄) and page-right (↱ ►) scrolling across its fixed 36-bit binary word (p. 11-8)."
+    }
+  ]
+}

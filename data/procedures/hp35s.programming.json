@@ -1,0 +1,298 @@
+{
+  "pack_id": "hp35s.programming",
+  "calculator_id": "hp35s",
+  "topic": "Keystroke Programming: Labels, INPUT/VIEW, Subroutines, Editing, Conditionals, Flags (0–11), Loops & Indirect I/J",
+  "manual_reference": "HP-35s User's Guide (1st Ed.), Chapter 13 (pp. 13-1–13-25), Chapter 14 (pp. 14-1–14-24), Chapter 15 (pp. 15-1–15-11)",
+  "procedures": [
+    {
+      "task_id": "programming.mode_and_labels",
+      "prerequisites": [
+        "Set RPN or ALG mode before entering a program; 26 program labels A–Z share 30 KB memory (User's Guide, Ch. 13, pp. 13-3–13-16, 13-22–13-23)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "R_SHIFT",
+          "explain": "Press blue right-shift key (↱)."
+        },
+        {
+          "type": "key",
+          "key_id": "RS",
+          "shift": "right",
+          "function": "PRGM",
+          "lcd_preview": "PRGM\nPRGM TOP",
+          "explain": "Toggles Program entry mode ON (PRGM annunciator lights; press ↱ CLEAR 3 PGM if you want to wipe all existing programs first; pp. 13-6, 13-23)."
+        },
+        {
+          "type": "key",
+          "key_id": "R_SHIFT",
+          "explain": "Press blue right-shift key (↱) to start a new labeled routine."
+        },
+        {
+          "type": "key",
+          "key_id": "XEQ",
+          "shift": "right",
+          "function": "LBL",
+          "lcd_preview": "PRGM\nLBL _",
+          "explain": "Inserts LBL and prompts for a label letter A–Z (each program line is addressed by Label + 3-digit line number, e.g. A001; pp. 13-4, 13-6)."
+        },
+        {
+          "type": "key",
+          "key_id": "RS",
+          "lcd_preview": "PRGM\nA001 LBL A",
+          "explain": "Press letter A (on R/S) to create LBL A (all subsequent lines under it are numbered A002, A003, …; p. 13-6)."
+        },
+        {
+          "type": "key",
+          "key_id": "L_SHIFT",
+          "explain": "Use ↰ INPUT <var> (on x≷y) to prompt the user for data, and ↰ VIEW <var> (on R↓) to display named results (pp. 13-13–13-15)."
+        },
+        {
+          "type": "key",
+          "key_id": "XY",
+          "shift": "left",
+          "function": "INPUT",
+          "lcd_preview": "PRGM\nA002 INPUT X",
+          "explain": "Inserts INPUT (press variable letter, e.g. X on key 1); when run, halts with 'X?' until value + R/S is entered (p. 13-13)."
+        },
+        {
+          "type": "input",
+          "label": "Key in program body (RPN steps or embedded EQN equations) and ↰ VIEW <var>",
+          "explain": "You can freely embed algebraic equations (EQN … ENTER) directly as single program lines (p. 13-4)."
+        },
+        {
+          "type": "key",
+          "key_id": "L_SHIFT",
+          "explain": "Press orange left-shift key (↰)."
+        },
+        {
+          "type": "key",
+          "key_id": "XEQ",
+          "shift": "left",
+          "function": "RTN",
+          "lcd_preview": "PRGM\nA005 RTN",
+          "explain": "Terminates the program or subroutine with RTN (returns to caller or stops at PRGM TOP; p. 13-4)."
+        },
+        {
+          "type": "key",
+          "key_id": "CLEAR_C",
+          "lcd_preview": "0.0000\n0.0000",
+          "explain": "Press C (or ↱ PRGM) to exit Program mode back to Run mode. Verify entry via ↰ MEM 2 (PGM) + hold ↰ SHOW for CK= checksum (pp. 13-6, 13-23)."
+        }
+      ],
+      "result_state": {
+        "Program Memory": "Routine stored under LBL A (lines A001..A005) with unique 4-digit hex checksum in ↰ MEM → 2PGM"
+      },
+      "hidden_registers_used": [],
+      "notes": "Set Flag 10 (↰ FLAGS 1 .0) inside a program to make embedded EQN lines display as text messages (like VIEW) instead of evaluating (pp. 13-16, 14-11)."
+    },
+    {
+      "task_id": "programming.run_and_call",
+      "prerequisites": [
+        "Run mode active (PRGM annunciator off) and target label (e.g. LBL A) stored in memory (User's Guide, Ch. 13, pp. 13-10–13-19; Ch. 14, pp. 14-1–14-5; Ch. 15, pp. 15-1–15-10)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "XEQ",
+          "lcd_preview": "XEQ _",
+          "explain": "Press XEQ to call any labeled program or subroutine (supports up to 20 nested subroutine levels; pp. 13-10, 14-2)."
+        },
+        {
+          "type": "key",
+          "key_id": "RS",
+          "lcd_preview": "XEQ A_",
+          "explain": "Press the label letter (e.g. A on R/S) — HP-35s requires ENTER after XEQ <label> from the keyboard (p. 13-10)."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "lcd_preview": "X?\n0.0000",
+          "explain": "Starts executing LBL A (pauses at INPUT prompts, VIEW displays, or STOP instructions; press C or R/S to interrupt a running program; pp. 13-10, 13-19)."
+        },
+        {
+          "type": "key",
+          "key_id": "RS",
+          "lcd_preview": "0.0000\n25.0000",
+          "explain": "Press R/S to submit an INPUT value or resume after STOP/VIEW (insert ↱ PSE on x≷y in a program for a 1-second timed display pause; pp. 13-13, 13-19)."
+        },
+        {
+          "type": "note",
+          "label": "Solving or Integrating a Keystroke Program (↰ FN=)",
+          "lcd_preview": "↰ FN= A → ↱ SOLVE X\n↰ FN= A → ↰ ∫ X",
+          "explain": "To run SOLVE or ∫ on a keystroke program (instead of an EQN equation), press ↰ FN= (on R/S) + label letter, then execute ↱ SOLVE <var> or ↰ ∫ <var>. Program must end with RTN (Ch. 15, pp. 15-1–15-10)."
+        }
+      ],
+      "result_state": {
+        "Execution": "Runs until RTN or STOP; up to 20 nested XEQ subroutine returns supported"
+      },
+      "hidden_registers_used": [],
+      "notes": "In a program, GTO and XEQ always target a full 4-character address (e.g. GTO A004 or XEQ B001; Ch. 14, pp. 14-1, 14-5)."
+    },
+    {
+      "task_id": "programming.single_step",
+      "prerequisites": [
+        "Program stored in memory (User's Guide, Ch. 13, pp. 13-11, 13-20–13-21)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "GTO",
+          "lcd_preview": "GTO _",
+          "explain": "In Run mode (or PRGM mode), press GTO to position the program pointer at a specific label and 3-digit line number (p. 13-20)."
+        },
+        {
+          "type": "input",
+          "label": "Enter label + 3-digit line (e.g. A 0 0 1, or . . for PRGM TOP)",
+          "explain": "Key in the label letter and 3 digits (e.g. GTO A001; GTO . . jumps to PRGM TOP; pp. 13-20, 14-5)."
+        },
+        {
+          "type": "key",
+          "key_id": "DOWN",
+          "lcd_preview": "A002 INPUT X\n(step executed)",
+          "explain": "In Run mode, pressing ▼ single-steps through the program: holding ▼ previews the current line, and releasing ▼ executes that one instruction (p. 13-11)."
+        },
+        {
+          "type": "key",
+          "key_id": "R_SHIFT",
+          "explain": "To edit lines, press ↱ PRGM to enter Program mode."
+        },
+        {
+          "type": "key",
+          "key_id": "RS",
+          "shift": "right",
+          "function": "PRGM",
+          "lcd_preview": "PRGM\nA002 INPUT X",
+          "explain": "In Program mode, use ▼ / ▲ to step forward/backward through lines. Any new keystroke inserts directly AFTER the displayed line (p. 13-20)."
+        },
+        {
+          "type": "key",
+          "key_id": "BACKSPACE",
+          "lcd_preview": "PRGM\nA001 LBL A",
+          "explain": "Press ← (backspace) to delete the currently displayed program line and automatically renumber following lines and GTO targets (p. 13-20)."
+        }
+      ],
+      "result_state": {
+        "Run mode ▼": "Hold to preview instruction, release to execute one step",
+        "PRGM mode ▲/▼/←": "Inspect, insert after current line, or delete line with automatic GTO renumbering"
+      },
+      "hidden_registers_used": [],
+      "notes": "Press C to leave Program mode when finished editing (p. 13-20)."
+    },
+    {
+      "task_id": "programming.conditionals_and_flags",
+      "prerequisites": [
+        "HP-35s uses the classic RPN 'Do if True' rule: if a test is TRUE, execute the next line; if FALSE, skip the next line (User's Guide, Ch. 14, pp. 14-6–14-20)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "L_SHIFT",
+          "explain": "Press orange left-shift (↰) for x?y comparisons (or blue ↱ for x?0 comparisons against zero; p. 14-7)."
+        },
+        {
+          "type": "key",
+          "key_id": "MODE",
+          "shift": "left",
+          "function": "x?y",
+          "lcd_preview": "≠  ≤  <  >  ≥  =\nx?y",
+          "explain": "Opens the 6-comparison x?y menu (≠, ≤, <, >, ≥, =); highlight with ◄/► and press ENTER. Executed from the keyboard, prints YES or NO (pp. 14-7–14-8)."
+        },
+        {
+          "type": "key",
+          "key_id": "L_SHIFT",
+          "explain": "Press orange left-shift (↰) to access Flags 0–11 (F0–F4 user flags with annunciators; F5/F6 overflow; F7–F9 fractions; F10 EQN message; F11 prompt; pp. 14-9–14-12)."
+        },
+        {
+          "type": "key",
+          "key_id": "UP",
+          "shift": "left",
+          "function": "FLAGS",
+          "lcd_preview": "1SF  2CF  3FS?\n",
+          "explain": "Opens FLAGS menu: 1 SF (set), 2 CF (clear), 3 FS? (test if set). Enter 0–9, or .0 for Flag 10 and .1 for Flag 11 (p. 14-12)."
+        },
+        {
+          "type": "key",
+          "key_id": "L_SHIFT",
+          "explain": "For counted loops (FOR–NEXT style), store ±ccccccc.fffii in a variable and use ↰ ISG or ↱ DSE (on GTO; pp. 14-18–14-19)."
+        },
+        {
+          "type": "key",
+          "key_id": "GTO",
+          "shift": "left",
+          "function": "ISG",
+          "lcd_preview": "PRGM\nL004 ISG Z",
+          "explain": "ISG increments counter by ii and skips next line when current > fff (e.g. 1.010 STO Z loops 10 times: ISG Z / GTO L004). ↱ DSE decrements and skips when current ≤ fff (pp. 14-18–14-20)."
+        }
+      ],
+      "result_state": {
+        "Comparisons": "12 tests via ↰ x?y and ↱ x?0 (on MODE); YES/NO interactively, Do-if-True in programs",
+        "Flags & Loops": "Flags 0–11 via ↰ FLAGS (on ▲); counted loops via ↰ ISG / ↱ DSE (on GTO)"
+      },
+      "hidden_registers_used": [],
+      "notes": "Remember that x?y compares stack registers X and Y (NOT letter variables X and Y), and returns INVALID DATA for complex or vector values (p. 14-7)."
+    },
+    {
+      "task_id": "programming.indirect_addressing",
+      "prerequisites": [
+        "Index registers I (on COS) and J (on TAN) hold integer addresses; indirect targets (I) (on 0) and (J) (on .) address A–Z (−1..−26), stats n..Σxy (−27..−32), and up to 801 unnamed registers (0..800) (User's Guide, Ch. 14, pp. 14-20–14-24)"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Key in target address (e.g. 100 for unnamed register #100, or −1 for variable A, −27 for n)",
+          "explain": "Addresses 0..800 allocate unnamed indirect arrays dynamically; −1..−26 map to A..Z; −27..−32 map to n, Σx, Σy, Σx², Σy², Σxy (p. 14-22)."
+        },
+        {
+          "type": "key",
+          "key_id": "R_SHIFT",
+          "explain": "Press blue right-shift key (↱)."
+        },
+        {
+          "type": "key",
+          "key_id": "RCL",
+          "shift": "right",
+          "function": "STO",
+          "lcd_preview": "STO _",
+          "explain": "Store the index address into register I (or J)."
+        },
+        {
+          "type": "key",
+          "key_id": "COS",
+          "lcd_preview": "0.0000\n100.0000",
+          "explain": "Press I (alpha key on COS; or J on TAN) to set index I = 100 (p. 14-24)."
+        },
+        {
+          "type": "input",
+          "label": "Key in data value to store indirectly (e.g. 12345)",
+          "explain": "Enter the payload to store into indirect slot (I) (p. 14-24)."
+        },
+        {
+          "type": "key",
+          "key_id": "R_SHIFT",
+          "explain": "Press blue right-shift key (↱)."
+        },
+        {
+          "type": "key",
+          "key_id": "RCL",
+          "shift": "right",
+          "function": "STO",
+          "lcd_preview": "STO _",
+          "explain": "Start indirect store (also works with RCL, STO/RCL +−×÷, x≷, INPUT, VIEW, ISG, DSE, FN=, SOLVE, ∫; pp. 14-22–14-23)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_0",
+          "lcd_preview": "100.0000\n12,345.0000",
+          "explain": "Press (I) (red alpha key on 0; or (J) on .) to store 12,345 into unnamed register 100—automatically allocating indirect range 0–100 (reading beyond max allocated index raises INVALID (I); pp. 14-22–14-24)."
+        }
+      ],
+      "result_state": {
+        "Address Map": "−1..−26 = A..Z; −27..−32 = n, Σx, Σy, Σx², Σy², Σxy; 0..800 = up to 801 unnamed array registers",
+        "MEM Count": "↰ MEM shows the count of allocated unnamed indirect variables"
+      },
+      "hidden_registers_used": [],
+      "notes": "To clear unnamed indirect variables and reclaim memory, execute ↱ CLEAR 2 (VARS) or ↱ CLEAR 4 (ALL). You cannot SOLVE or ∫ for unnamed registers 0..800 or stats registers (p. 14-23)."
+    }
+  ]
+}

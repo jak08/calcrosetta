@@ -35,9 +35,13 @@
       "coverage_file": "data/coverage/hp35s.coverage.json",
       "procedure_files": [
         "data/procedures/hp35s.basics.json",
+        "data/procedures/hp35s.trig.json",
         "data/procedures/hp35s.summation.json",
         "data/procedures/hp35s.complex.json",
-        "data/procedures/hp35s.solver.json"
+        "data/procedures/hp35s.solver.json",
+        "data/procedures/hp35s.base_n.json",
+        "data/procedures/hp35s.programming.json",
+        "data/procedures/hp35s.apps.json"
       ]
     },
     {

@@ -1,0 +1,267 @@
+{
+  "pack_id": "fx991ex.vectors",
+  "calculator_id": "fx991ex",
+  "topic": "Polar ↔ Rectangular (Pol/Rec) & Mode 5 (Vector: VctA–VctD, Addition, Magnitude, Dot/Cross Product, Angle & Unit Vector)",
+  "manual_reference": "Casio fx-570EX / fx-991EX User's Guide (RJA532432-001V01), pp. 16, 28",
+  "procedures": [
+    {
+      "task_id": "vectors.polar_to_rect",
+      "prerequisites": [
+        "Calculate mode (MENU 1); check Degree/Radian angle mode (Pol/Rec automatically store their two outputs into variables x and y! User's Guide, p. 16)"
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "polar_to_rect",
+          "label": "Polar → Rectangular (SHIFT −: Rec(r, θ))",
+          "summary": "Convert magnitude r and angle θ to (x, y); results auto-store into variables x and y.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "explain": "Press SHIFT (gold)."
+            },
+            {
+              "type": "key",
+              "key_id": "SUB",
+              "shift": "shift",
+              "function": "Rec",
+              "lcd_preview": "Rec(\n\n\n",
+              "explain": "SHIFT − inserts Rec( (p. 16)."
+            },
+            {
+              "type": "input",
+              "label": "Enter r, SHIFT ) comma, θ, ) (e.g. √(2) ► SHIFT ) 45 ))",
+              "lcd_preview": "Rec(√(2),45)\n\n\n",
+              "explain": "Separate r and θ with SHIFT ) (,) (p. 16)."
+            },
+            {
+              "type": "key",
+              "key_id": "EQ",
+              "lcd_preview": "Rec(√(2),45)\nx=1, y=1\n(Stored in x & y!)\n",
+              "explain": "Press = to display x and y simultaneously; both values are automatically stored into persistent variables x and y for follow-up math! (p. 16)."
+            }
+          ],
+          "result_state": {
+            "x": "r·cos(θ) (stored in variable x)",
+            "y": "r·sin(θ) (stored in variable y)"
+          },
+          "hidden_registers_used": [
+            "x",
+            "y",
+            "Ans"
+          ],
+          "notes": "Huge speed advantage on the fx-991EX: Pol and Rec sit directly on SHIFT + and SHIFT − (vs. CATALOG → Angle/Coord on fx-9910CW)."
+        },
+        {
+          "id": "rect_to_polar",
+          "label": "Rectangular → Polar (SHIFT +: Pol(x, y))",
+          "summary": "Convert (x, y) to magnitude r (stored in x) and angle θ in (−180°, 180°] (stored in y).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "explain": "Press SHIFT (gold)."
+            },
+            {
+              "type": "key",
+              "key_id": "ADD",
+              "shift": "shift",
+              "function": "Pol",
+              "lcd_preview": "Pol(\n\n\n",
+              "explain": "SHIFT + inserts Pol( (p. 16)."
+            },
+            {
+              "type": "input",
+              "label": "Enter x, SHIFT ) comma, y, ) (e.g. √(2) ► SHIFT ) √(2) ► ))",
+              "lcd_preview": "Pol(√(2),√(2))\n\n\n",
+              "explain": "Separate x and y with SHIFT ) (,) (p. 16)."
+            },
+            {
+              "type": "key",
+              "key_id": "EQ",
+              "lcd_preview": "Pol(√(2),√(2))\nr=2, θ=45\n(Stored in x & y!)\n",
+              "explain": "Press = to display r and θ (stored into variables x and y respectively; p. 16)."
+            }
+          ],
+          "result_state": {
+            "x": "Magnitude r = √(x²+y²)",
+            "y": "Angle θ = atan2(y, x) ∈ (−180°, 180°]"
+          },
+          "hidden_registers_used": [
+            "x",
+            "y",
+            "Ans"
+          ],
+          "notes": "Recall full-precision r via x key and θ via ALPHA S⇔D (y) (p. 16)."
+        }
+      ]
+    },
+    {
+      "task_id": "vectors.sum_resultant",
+      "prerequisites": [
+        "Mode 5 (Vector) supports up to four 2D or 3D vectors (VctA–VctD) plus VctAns (User's Guide, p. 28)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "MENU",
+          "lcd_preview": "3:Base-N   4:Matrix\n5:Vector   6:Statistics\n",
+          "explain": "Press MENU (p. 28)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_5",
+          "lcd_preview": "Define Vector\n1:VctA   2:VctB\n3:VctC   4:VctD",
+          "explain": "Press 5 (Vector) and define VctA (1) and VctB (2) with dimension 2 or 3 (use OPTN → 1: Define Vector to add VctB; p. 28)."
+        },
+        {
+          "type": "key",
+          "key_id": "AC",
+          "lcd_preview": "Vector Calc\n\n\n",
+          "explain": "Press AC once VctA and VctB are entered to open the Vector calculation screen (p. 28)."
+        },
+        {
+          "type": "key",
+          "key_id": "OPTN",
+          "lcd_preview": "1:Define Vector\n2:Edit Vector\n3:VctA   4:VctB\n5:VctC   6:VctD",
+          "explain": "Press OPTN → 3 (VctA), press +, then OPTN → 4 (VctB) (p. 28)."
+        },
+        {
+          "type": "key",
+          "key_id": "EQ",
+          "lcd_preview": "VctA+VctB\n[ 5  7  2 ]\n(Saved in VctAns)\n",
+          "explain": "Press = to compute the resultant vector (automatically stored in VctAns); compute its magnitude |R| via SHIFT ( (Abs) → OPTN ▼ → 1 (VctAns) = (p. 28)."
+        }
+      ],
+      "result_state": {
+        "VctAns": "Resultant vector VctA + VctB (2D or 3D); Abs(VctAns) gives magnitude"
+      },
+      "hidden_registers_used": [
+        "VctA",
+        "VctB"
+      ],
+      "notes": "For 2D polar resultants, you can also sum x/y components in Mode 1 and apply SHIFT + Pol(Σx, Σy)."
+    },
+    {
+      "task_id": "engineering.dot_product",
+      "prerequisites": [
+        "VctA and VctB defined with matching dimension (2D or 3D) in MENU 5 (Vector); press AC to enter Vector calculation screen (User's Guide, p. 28)"
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "dot_product",
+          "label": "Dot Product (OPTN ▼ → 2: Dot Product)",
+          "summary": "Compute the scalar inner product VctA • VctB.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "OPTN",
+              "lcd_preview": "1:Define Vector\n2:Edit Vector\n3:VctA   4:VctB\n5:VctC   6:VctD",
+              "explain": "Insert VctA via OPTN → 3 (p. 28)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_3",
+              "lcd_preview": "VctA\n\n\n",
+              "explain": "Inserts VctA."
+            },
+            {
+              "type": "key",
+              "key_id": "OPTN",
+              "explain": "Press OPTN then ▼ for Vector operations (1:VctAns, 2:Dot Product, 3:Angle, 4:Unit Vector; p. 28)."
+            },
+            {
+              "type": "key",
+              "key_id": "DOWN",
+              "lcd_preview": "1:VctAns\n2:Dot Product\n3:Angle\n4:Unit Vector",
+              "explain": "Press 2 (Dot Product), then OPTN → 4 (VctB) (p. 28)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_2",
+              "lcd_preview": "VctA•VctB\n\n\n",
+              "explain": "Inserts the dot operator • between VctA and VctB."
+            },
+            {
+              "type": "key",
+              "key_id": "EQ",
+              "lcd_preview": "VctA•VctB\n32\n\n",
+              "explain": "Press = to compute the scalar dot product (p. 28)."
+            }
+          ],
+          "result_state": {
+            "Display": "Scalar dot product VctA • VctB"
+          },
+          "hidden_registers_used": [
+            "VctA",
+            "VctB",
+            "Ans"
+          ],
+          "notes": "Direct OPTN ▼ → 2 inserts • in 3 keypresses."
+        },
+        {
+          "id": "cross_product",
+          "label": "3D Cross Product (VctA × VctB)",
+          "summary": "Use the ordinary × key between two 3D vectors to compute VctA × VctB.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Insert VctA (OPTN 3), press ×, insert VctB (OPTN 4)",
+              "lcd_preview": "VctA×VctB\n\n\n",
+              "explain": "In Vector mode, standard × computes the 3D cross product (p. 28)."
+            },
+            {
+              "type": "key",
+              "key_id": "EQ",
+              "lcd_preview": "VctA×VctB\n[ -3  6  -3 ]\n\n",
+              "explain": "Press = to compute the perpendicular cross-product vector (stored in VctAns; p. 28)."
+            }
+          ],
+          "result_state": {
+            "VctAns": "3D cross-product vector VctA × VctB"
+          },
+          "hidden_registers_used": [
+            "VctA",
+            "VctB"
+          ],
+          "notes": "2D vectors are automatically promoted with z = 0 when crossed."
+        },
+        {
+          "id": "angle_unit_vector",
+          "label": "Angle Between Vectors & Unit Vector (OPTN ▼ → 3 / 4)",
+          "summary": "Find the angle θ between VctA and VctB via Angle(VctA,VctB), or normalize a vector via UnitV(VctA).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "OPTN",
+              "explain": "Press OPTN then ▼ (p. 28)."
+            },
+            {
+              "type": "key",
+              "key_id": "DOWN",
+              "lcd_preview": "1:VctAns\n2:Dot Product\n3:Angle\n4:Unit Vector",
+              "explain": "Press 3 for Angle(VctA, VctB) (comma via SHIFT )) or 4 for UnitV(VctA) (p. 28)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_3",
+              "lcd_preview": "Angle(VctA,VctB)\n25.37693353\n\n",
+              "explain": "Insert VctA, SHIFT ) comma, VctB, ), and press = (uses active D/R/G angle mode; p. 28)."
+            }
+          ],
+          "result_state": {
+            "Display": "Angle θ between VctA and VctB, or normalized Unit Vector (in VctAns)"
+          },
+          "hidden_registers_used": [
+            "VctA",
+            "VctB",
+            "Ans"
+          ],
+          "notes": "UnitV(VctB) divides VctB by its Euclidean norm |VctB| in one command (p. 28)."
+        }
+      ]
+    }
+  ]
+}

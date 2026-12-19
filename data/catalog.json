@@ -81,6 +81,23 @@
       ]
     },
     {
+      "id": "fx991ex",
+      "hardware_file": "data/hardware/fx991ex.hardware.json",
+      "coverage_file": "data/coverage/fx991ex.coverage.json",
+      "procedure_files": [
+        "data/procedures/fx991ex.basics.json",
+        "data/procedures/fx991ex.trig.json",
+        "data/procedures/fx991ex.summation.json",
+        "data/procedures/fx991ex.stats.json",
+        "data/procedures/fx991ex.vectors.json",
+        "data/procedures/fx991ex.complex.json",
+        "data/procedures/fx991ex.matrices.json",
+        "data/procedures/fx991ex.solver.json",
+        "data/procedures/fx991ex.base_n.json",
+        "data/procedures/fx991ex.apps.json"
+      ]
+    },
+    {
       "id": "hp12c",
       "hardware_file": "data/hardware/hp12c.hardware.json",
       "coverage_file": "data/coverage/hp12c.coverage.json",

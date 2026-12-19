@@ -1,0 +1,295 @@
+{
+  "pack_id": "fx991ex.matrices",
+  "calculator_id": "fx991ex",
+  "topic": "Mode 4 (Matrix: MatA–MatD up to 4×4, Determinant, Inverse, Transpose, Identity) & Mode A Linear Systems",
+  "manual_reference": "Casio fx-570EX / fx-991EX User's Guide (RJA532432-001V01), pp. 24–26",
+  "procedures": [
+    {
+      "task_id": "matrices.dimension",
+      "prerequisites": [
+        "Mode 4 (Matrix) supports four matrices MatA–MatD up to 4×4 each (plus MatAns; User's Guide, p. 25)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "MENU",
+          "lcd_preview": "1:Calculate  2:Complex\n3:Base-N     4:Matrix\n",
+          "explain": "Press MENU (p. 25)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_4",
+          "lcd_preview": "Define Matrix\n1:MatA   2:MatB\n3:MatC   4:MatD",
+          "explain": "Press 4 (Matrix) to open Define Matrix immediately (or OPTN → 1: Define Matrix later; p. 25)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_1",
+          "lcd_preview": "MatA\nNumber of Rows?\nSelect 1~4\n",
+          "explain": "Press 1 for MatA (or 2–4 for MatB–MatD), then press 1–4 for rows (p. 25)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_3",
+          "lcd_preview": "MatA\nNumber of Columns?\nSelect 1~4\n",
+          "explain": "Press row count (e.g. 3), then column count (e.g. 3) for a 3×3 matrix (up to 4×4; p. 25)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_3",
+          "lcd_preview": "MatA (3×3)\n[ 0  0  0 ]\n[ 0  0  0 ]\n[ 0  0  0 ]",
+          "explain": "Opens the zero-initialized 3×3 MatA editor grid ready for element entry (p. 25)."
+        }
+      ],
+      "result_state": {
+        "MatA": "Dimensioned m×n matrix (1–4 × 1–4) ready for element entry"
+      },
+      "hidden_registers_used": [
+        "MatA"
+      ],
+      "notes": "Notice the 4×4 matrix capacity (up from 3×3 on the older fx-991ES PLUS!). Matrix data clears when leaving Mode 4 (p. 25)."
+    },
+    {
+      "task_id": "matrices.enter_elements",
+      "prerequisites": [
+        "Matrix dimensioned in MENU 4 (or reopen any existing matrix via OPTN → 2: Edit Matrix; User's Guide, p. 25)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "OPTN",
+          "lcd_preview": "1:Define Matrix\n2:Edit Matrix\n3:MatA   4:MatB\n5:MatC   6:MatD",
+          "explain": "If on the Matrix calculation screen, press OPTN → 2 (Edit Matrix) → 1..4 to reopen MatA–MatD without resizing (p. 25)."
+        },
+        {
+          "type": "input",
+          "label": "Type each element row-by-row pressing = after each cell",
+          "lcd_preview": "MatA\n[ 2  1  0 ]\n[ 1  3  1 ]\n[ 0  1  2 ]",
+          "explain": "Enter values left-to-right across row 1, then row 2, etc.; expressions like 1÷2 or √2 are accepted and evaluated on = (p. 25)."
+        },
+        {
+          "type": "key",
+          "key_id": "AC",
+          "lcd_preview": "Matrix Calc\n\n\n",
+          "explain": "Press AC when finished to exit the Matrix Editor to the Matrix calculation screen (your matrix remains saved in MatA; p. 25)."
+        }
+      ],
+      "result_state": {
+        "MatA": "All elements stored; ready for Matrix calculations via OPTN"
+      },
+      "hidden_registers_used": [
+        "MatA"
+      ],
+      "notes": "Pressing STO + A..F does NOT store a matrix; matrix results automatically save into MatAns (recall via OPTN ▼ → 1: MatAns; p. 26)."
+    },
+    {
+      "task_id": "matrices.determinant",
+      "prerequisites": [
+        "Square matrix MatA (2×2, 3×3, or 4×4) stored in MENU 4; press AC to open Matrix calculation screen (User's Guide, p. 26)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "OPTN",
+          "lcd_preview": "1:Define Matrix\n2:Edit Matrix\n3:MatA   4:MatB\n5:MatC   6:MatD",
+          "explain": "Press OPTN then ▼ to reach Matrix functions (p. 26)."
+        },
+        {
+          "type": "key",
+          "key_id": "DOWN",
+          "lcd_preview": "1:MatAns\n2:Determinant\n3:Transposition\n4:Identity",
+          "explain": "Press 2 for Determinant Det( (p. 26)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_2",
+          "lcd_preview": "Det(\n\n\n",
+          "explain": "Inserts Det(."
+        },
+        {
+          "type": "key",
+          "key_id": "OPTN",
+          "explain": "Press OPTN → 3 (MatA) to insert the matrix name inside Det( (p. 26)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_3",
+          "lcd_preview": "Det(MatA)\n\n\n",
+          "explain": "Inserts MatA (close ) optionally)."
+        },
+        {
+          "type": "key",
+          "key_id": "EQ",
+          "lcd_preview": "Det(MatA)\n8\n\n",
+          "explain": "Press = to compute the scalar determinant (p. 26)."
+        }
+      ],
+      "result_state": {
+        "Display": "Scalar determinant det(MatA) (stored in Ans)"
+      },
+      "hidden_registers_used": [
+        "MatA",
+        "Ans"
+      ],
+      "notes": "OPTN ▼ also gives 3: Transposition (Trn(MatA)) and 4: Identity (Identity(3) for I₃; p. 26)."
+    },
+    {
+      "task_id": "matrices.inverse",
+      "prerequisites": [
+        "Nonsingular square matrix MatA (up to 4×4) stored in MENU 4; press AC to open Matrix calculation screen (User's Guide, p. 26)"
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "matrix_inverse",
+          "label": "Matrix Inverse (MatA + x⁻¹)",
+          "summary": "Invert MatA directly with the dedicated x⁻¹ key (do NOT use x□ −1!).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "OPTN",
+              "lcd_preview": "1:Define Matrix\n2:Edit Matrix\n3:MatA   4:MatB\n5:MatC   6:MatD",
+              "explain": "Press OPTN → 3 (MatA) (p. 26)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_3",
+              "lcd_preview": "MatA\n\n\n",
+              "explain": "Inserts MatA."
+            },
+            {
+              "type": "key",
+              "key_id": "INV",
+              "lcd_preview": "MatA⁻¹\n\n\n",
+              "explain": "Press the dedicated x⁻¹ key (row 4 col 3) to invert MatA (using x□ −1 causes a Syntax Error; p. 26)."
+            },
+            {
+              "type": "key",
+              "key_id": "EQ",
+              "lcd_preview": "MatAns\n[ 0.625  -0.25   0.125 ]\n[-0.25    0.5   -0.25  ]\n[ 0.125  -0.25   0.625 ]",
+              "explain": "Press = to display MatA⁻¹ (stored in MatAns); highlight any cell to view its exact fraction on the bottom line and press S⇔D to toggle! (p. 26)."
+            }
+          ],
+          "result_state": {
+            "MatAns": "Inverse matrix MatA⁻¹ (exact fraction shown for highlighted cell)"
+          },
+          "hidden_registers_used": [
+            "MatA"
+          ],
+          "notes": "You can also square or cube a matrix directly with x² and SHIFT x² (x³) (p. 26)."
+        },
+        {
+          "id": "transpose_identity",
+          "label": "Transpose & Identity Matrix (OPTN ▼ → 3 / 4)",
+          "summary": "Compute Aᵀ via OPTN ▼ → 3: Transposition or generate an n×n identity matrix via OPTN ▼ → 4: Identity.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "OPTN",
+              "explain": "Press OPTN then ▼ (p. 26)."
+            },
+            {
+              "type": "key",
+              "key_id": "DOWN",
+              "lcd_preview": "1:MatAns\n2:Determinant\n3:Transposition\n4:Identity",
+              "explain": "Press 3 for Trn(MatA) (or 4 for Identity(3) = 3×3 identity matrix; p. 26)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_3",
+              "lcd_preview": "Trn(MatA)\n\n\n",
+              "explain": "Insert MatA via OPTN → 3 and press = to store MatAᵀ in MatAns (p. 26)."
+            }
+          ],
+          "result_state": {
+            "MatAns": "Transposed matrix MatAᵀ or n×n identity matrix Iₙ"
+          },
+          "hidden_registers_used": [
+            "MatA"
+          ],
+          "notes": "OPTN ▼ → 4 (Identity) is great for building characteristic matrices like MatA − λ·Identity(3)."
+        }
+      ]
+    },
+    {
+      "task_id": "matrices.solve_linear_system",
+      "prerequisites": [
+        "Choose Mode A (Equation/Func → 1: Simul Equation) for fastest 2–4 unknown Ax = b solving, OR Mode 4 Matrix (MatA⁻¹ × MatB) for matrix workflows (User's Guide, pp. 24, 26)"
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "simul_equation_mode",
+          "label": "Simultaneous Equation Solver (MENU A → 1: 2–4 Unknowns)",
+          "summary": "Fastest method: enter coefficients into the guided 2, 3, or 4 unknown linear system table (shows exact fractions, Infinite Sol, or No Solution).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "MENU",
+              "lcd_preview": "9:Table   A:Equation/Func\nB:Inequality  C:Ratio\n",
+              "explain": "Press MENU, then press (−) for mode A (Equation/Func — single-key letter shortcut!; p. 24)."
+            },
+            {
+              "type": "key",
+              "key_id": "NEG",
+              "shift": "alpha",
+              "function": "A",
+              "lcd_preview": "1:Simul Equation\n2:Polynomial\n",
+              "explain": "Press 1 (Simul Equation) (p. 24)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_1",
+              "lcd_preview": "Simul Equation\nNumber of Unknowns?\nSelect 2~4\n",
+              "explain": "Press 2, 3, or 4 for the number of unknowns (x, y, z, t; p. 24)."
+            },
+            {
+              "type": "input",
+              "label": "Enter row coefficients and RHS constants pressing = after each",
+              "lcd_preview": " 2x + 1y = 5\n 1x + 3y = 10\n",
+              "explain": "Fill the augmented coefficient grid [A | b] pressing = after each entry (p. 24)."
+            },
+            {
+              "type": "key",
+              "key_id": "EQ",
+              "lcd_preview": "x = 1\n(press ▼ or = for y = 3)\n\n",
+              "explain": "Press = to solve; step through x, y, (z, t) with ▼ or = (press S⇔D for decimal; also flags Infinite Sol / No Solution; p. 24)."
+            }
+          ],
+          "result_state": {
+            "Display": "Exact fractional/decimal values of x, y, (z, t)"
+          },
+          "hidden_registers_used": [],
+          "notes": "Single-key mode shortcut MENU (−) opens Equation/Func directly because (−) is labeled A!"
+        },
+        {
+          "id": "matrix_inv_multiply",
+          "label": "Matrix Method (MENU 4: MatA⁻¹ × MatB)",
+          "summary": "Solve A·X = B (including multiple RHS columns!) using defined matrices MatA and MatB in Mode 4.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "OPTN",
+              "lcd_preview": "MatA⁻¹×MatB\n\n\n",
+              "explain": "In Mode 4 (Matrix) calculation screen, insert MatA (OPTN 3), press x⁻¹, press ×, then insert MatB (OPTN 4) (p. 26)."
+            },
+            {
+              "type": "key",
+              "key_id": "EQ",
+              "lcd_preview": "MatAns\n[ 1 ]\n[ 3 ]\n",
+              "explain": "Press = to compute X = A⁻¹B (stored in MatAns; p. 26)."
+            }
+          ],
+          "result_state": {
+            "MatAns": "Solution vector/matrix X = MatA⁻¹ × MatB"
+          },
+          "hidden_registers_used": [
+            "MatA",
+            "MatB"
+          ],
+          "notes": "Great when solving A·X = B for several right-hand-side vectors packed as columns of MatB."
+        }
+      ]
+    }
+  ]
+}

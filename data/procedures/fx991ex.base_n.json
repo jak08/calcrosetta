@@ -1,0 +1,187 @@
+{
+  "pack_id": "fx991ex.base_n",
+  "calculator_id": "fx991ex",
+  "topic": "Mode 3 (Base-N): 32-Bit Signed DEC/HEX/BIN/OCT Switching, Hex A–F, Base Prefixes & OPTN Bitwise Logic",
+  "manual_reference": "Casio fx-570EX / fx-991EX User's Guide (RJA532432-001V01), p. 23",
+  "procedures": [
+    {
+      "task_id": "base_n.mode_convert",
+      "prerequisites": [
+        "Mode 3 (Base-N) operates on 32-bit two's-complement signed integers; blue keycap legends DEC/HEX/BIN/OCT live on x², x□, log□, ln (User's Guide, p. 23)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "MENU",
+          "lcd_preview": "1:Calculate  2:Complex\n3:Base-N     4:Matrix\n",
+          "explain": "Press MENU (p. 23)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_3",
+          "lcd_preview": "Dec\n0\n\n",
+          "explain": "Press 3 to enter Base-N mode (starts in Dec; top line shows Dec, Hex, Bin, or Oct; p. 23)."
+        }
+      ],
+      "branches": [
+        {
+          "id": "switch_convert_base",
+          "label": "Switch Base & Convert Value (x² DEC / x□ HEX / log□ BIN / ln OCT)",
+          "summary": "Press the 4 dedicated blue base keys directly (no menus!) to switch active radix and convert the displayed result instantly.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Enter integer in active base and press = (e.g. 255 = in Dec)",
+              "lcd_preview": "Dec\n255\n\n",
+              "explain": "You must press = first so the number is on the result line (in Hex mode, row 4 keys (−), ° ′ ″, x⁻¹, sin, cos, tan type A–F directly without ALPHA!; p. 23)."
+            },
+            {
+              "type": "key",
+              "key_id": "POW",
+              "shift": "base",
+              "function": "HEX",
+              "lcd_preview": "Hex\n000000FF\n(x²=DEC x□=HEX log□=BIN ln=OCT)\n",
+              "explain": "Press x□ (HEX) for 000000FF, log□ (BIN) for binary, ln (OCT) for octal, or x² (DEC) to return to decimal — 1 unshifted keypress each! (p. 23)."
+            }
+          ],
+          "result_state": {
+            "Display": "32-bit two's-complement value converted to target radix (DEC/HEX/BIN/OCT)"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "HUGE ergonomic advantage over the fx-9910CW: DEC, HEX, BIN, OCT, and hex digits A–F are ALL single unshifted keypresses on the fx-991EX!"
+        },
+        {
+          "id": "mixed_base_prefix",
+          "label": "Mixed-Base Prefixes (OPTN ▼ → d / h / b / o)",
+          "summary": "Combine decimal, hex, binary, and octal literals inside the same calculation (e.g. d10 + hFF + b1010).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "OPTN",
+              "lcd_preview": "1:Neg   2:Not\n3:and   4:or\n5:xor   6:xnor\n",
+              "explain": "Press OPTN then ▼ to reach the base prefix menu (p. 23)."
+            },
+            {
+              "type": "key",
+              "key_id": "DOWN",
+              "lcd_preview": "1:d   2:h\n3:b   4:o\n",
+              "explain": "Press 1 (d), 2 (h), 3 (b), or 4 (o) BEFORE typing digits to override the radix of that single literal (p. 23)."
+            },
+            {
+              "type": "input",
+              "label": "Example: in Dec mode type hFF + b1010",
+              "lcd_preview": "Dec\nhFF+b1010\n\n",
+              "explain": "Mix bases freely in one expression (p. 23)."
+            },
+            {
+              "type": "key",
+              "key_id": "EQ",
+              "lcd_preview": "Dec\nhFF+b1010\n265\n",
+              "explain": "Press = to display the sum in the active mode's base (265 in Dec; p. 23)."
+            }
+          ],
+          "result_state": {
+            "Display": "Mixed-base expression evaluated in active display radix"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "Base-N mode uses 32-bit signed range (−2,147,483,648 to 2,147,483,647 in Dec; 00000000 to FFFFFFFF in Hex; p. 23)."
+        }
+      ]
+    },
+    {
+      "task_id": "base_n.bitwise_logic",
+      "prerequisites": [
+        "Mode 3 (Base-N) active (MENU 3); bitwise operators live directly on OPTN Page 1 (User's Guide, p. 23)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "MENU",
+          "lcd_preview": "1:Calculate  2:Complex\n3:Base-N     4:Matrix\n",
+          "explain": "Enter Mode 3 (Base-N) and choose your working base (e.g. x□ for HEX or log□ for BIN; p. 23)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_3",
+          "explain": "Press 3 for Base-N mode."
+        }
+      ],
+      "branches": [
+        {
+          "id": "binary_logic_ops",
+          "label": "Bitwise AND / OR / XOR / XNOR (OPTN 3–6)",
+          "summary": "Perform 32-bit bitwise logic operations between two integers.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Enter first operand (e.g. 1010 in Bin or 0F in Hex)",
+              "lcd_preview": "Hex\n0F\n\n",
+              "explain": "Type the left operand (p. 23)."
+            },
+            {
+              "type": "key",
+              "key_id": "OPTN",
+              "lcd_preview": "1:Neg   2:Not\n3:and   4:or\n5:xor   6:xnor\n",
+              "explain": "Press OPTN: 3=and, 4=or, 5=xor, 6=xnor (p. 23)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_3",
+              "lcd_preview": "Hex\n0F and \n\n",
+              "explain": "Press 3 (and), 4 (or), 5 (xor), or 6 (xnor), then type the second operand (e.g. 3C)."
+            },
+            {
+              "type": "key",
+              "key_id": "EQ",
+              "lcd_preview": "Hex\n0F and 3C\n0000000C\n",
+              "explain": "Press = to evaluate the 32-bit bitwise result (p. 23)."
+            }
+          ],
+          "result_state": {
+            "Display": "32-bit bitwise AND, OR, XOR, or XNOR result"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "Precedence: Not/Neg bind tightest, then 'and', then 'or'/'xor'/'xnor' (use parentheses for clarity; p. 9)."
+        },
+        {
+          "id": "neg_not_ops",
+          "label": "Two's Complement Neg & Bitwise NOT (OPTN 1–2)",
+          "summary": "Compute 32-bit two's-complement negation via Neg(x) or bitwise inversion (~x) via Not(x).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "OPTN",
+              "lcd_preview": "1:Neg   2:Not\n3:and   4:or\n5:xor   6:xnor\n",
+              "explain": "Press OPTN: 1 for Neg( (two's complement −x) or 2 for Not( (one's complement bitwise flip; p. 23)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_2",
+              "lcd_preview": "Hex\nNot(000000FF)\n\n",
+              "explain": "Press 2 (Not) or 1 (Neg), type the operand, close ), and press = (p. 23)."
+            },
+            {
+              "type": "key",
+              "key_id": "EQ",
+              "lcd_preview": "Hex\nNot(000000FF)\nFFFFFF00\n",
+              "explain": "Press = to display the 32-bit inverted word FFFFFF00 (p. 23)."
+            }
+          ],
+          "result_state": {
+            "Display": "32-bit two's complement Neg(x) or bitwise complement Not(x)"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "Neg(x) equals Not(x) + 1 in 32-bit two's-complement arithmetic (p. 23)."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,491 @@
+{
+  "pack_id": "fx991ex.stats",
+  "calculator_id": "fx991ex",
+  "topic": "Mode 6 (Statistics: Mean, Std Dev, Regression, Forecast, RMS, Weighted Mean) & Mode 7 (Distribution)",
+  "manual_reference": "Casio fx-570EX / fx-991EX User's Guide (RJA532432-001V01), pp. 20–22, 31–32",
+  "procedures": [
+    {
+      "task_id": "stats.mean",
+      "prerequisite_task_ids": [
+        "summation.clear",
+        "summation.add_pair"
+      ],
+      "prerequisites": [
+        "Data entered in MENU 6 Statistics Editor (User's Guide, pp. 21–22)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "OPTN",
+          "lcd_preview": "1:Select Type\n2:1-Variable Calc\n3:Data\n(2-Var: 3:2-Var Calc)",
+          "explain": "Press OPTN directly from the Statistics Editor (or after pressing AC; pp. 21–22)."
+        }
+      ],
+      "branches": [
+        {
+          "id": "summary_table",
+          "label": "Full Summary Screen (OPTN → 2: 1-Var / 3: 2-Var Calc)",
+          "summary": "Display x̄, Σx, Σx², σ²x, σx, sx, n, Min, Q1, Med, Q3, Max (and ȳ, Σy, Σxy in 2-Var) on a scrollable screen.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "NUM_3",
+              "lcd_preview": "x̄ = 174\nΣx = 522\nΣx² = 90870\nσ²x = 14",
+              "explain": "Press 3 for 2-Variable Calc (or 2 for 1-Variable Calc in 1-Var mode); scroll down with ▼ to view ȳ, n, quartiles, and min/max (pp. 21–22)."
+            }
+          ],
+          "result_state": {
+            "Summary Screen": "x̄ (and ȳ in 2-Var) plus full 5-number summary & summations"
+          },
+          "hidden_registers_used": [],
+          "notes": "Press SHIFT OPTN (QR) on the summary screen to scan and plot a box-and-whisker or scatter chart on a phone/tablet (p. 17)."
+        },
+        {
+          "id": "recall_variable",
+          "label": "Use x̄ / ȳ in a Calculation (AC → OPTN ▼ → 2: Variable)",
+          "summary": "Insert x̄ or ȳ directly into an algebraic calculation expression.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "AC",
+              "lcd_preview": "Statistics Calc\n\n\n",
+              "explain": "Press AC to leave the editor for the Statistics calculation screen (p. 22)."
+            },
+            {
+              "type": "key",
+              "key_id": "OPTN",
+              "explain": "Press OPTN, then ▼ to open the statistical variable submenus (1:Summation, 2:Variable, 3:Min/Max, 4:Regression; p. 22)."
+            },
+            {
+              "type": "key",
+              "key_id": "DOWN",
+              "lcd_preview": "1:Summation\n2:Variable\n3:Min/Max\n4:Regression",
+              "explain": "Press 2 (Variable), then 1 (x̄) or 4 (ȳ) and press = (p. 22)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_2",
+              "lcd_preview": "1:x̄    2:σ²x   3:σx\n4:sx   5:ȳ     6:σ²y\n",
+              "explain": "Select 1 (x̄) or 5 (ȳ) and press = to evaluate or use inside a formula."
+            }
+          ],
+          "result_state": {
+            "Display": "Exact numeric x̄ or ȳ usable in expressions"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "Direct OPTN ▼ submenus make recalling x̄, sx, or Σx² very fast on the fx-991EX."
+        }
+      ]
+    },
+    {
+      "task_id": "stats.sdev",
+      "prerequisite_task_ids": [
+        "summation.clear",
+        "summation.add_pair"
+      ],
+      "prerequisites": [
+        "At least 2 data points entered in MENU 6 Statistics Editor (User's Guide, pp. 21–22)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "OPTN",
+          "lcd_preview": "1:Select Type\n2:Editor\n3:2-Variable Calc\n4:Regression Calc",
+          "explain": "Press OPTN from the Statistics Editor (p. 21)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_3",
+          "lcd_preview": "x̄ = 174\nΣx = 522\nσx = 3.741657387\nsx = 4.582575695",
+          "explain": "Press 3 (2-Variable Calc) or 2 (1-Variable Calc in 1-Var mode) and scroll ▼ to read both population σx (n denominator) and sample sx (n−1 denominator) plus variance σ²x / s²x (pp. 21–22)."
+        }
+      ],
+      "result_state": {
+        "Display": "sx (sample std dev, n−1), σx (population std dev, n), s²x, σ²x (and sy, σy in 2-Var)"
+      },
+      "hidden_registers_used": [],
+      "notes": "To use sx or σx inside a formula (e.g. standard error sx/√n), press AC → OPTN ▼ → 2: Variable → 4: sx (p. 22)."
+    },
+    {
+      "task_id": "stats.linear_regression",
+      "prerequisite_task_ids": [
+        "summation.clear",
+        "summation.add_pair"
+      ],
+      "prerequisites": [
+        "Paired (x, y) data entered under MENU 6 → 2: y=a+bx (or any of the 7 regression models; User's Guide, pp. 20–22)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "OPTN",
+          "lcd_preview": "1:Select Type\n2:Editor\n3:2-Variable Calc\n4:Regression Calc",
+          "explain": "Press OPTN from the Statistics Editor (note: Casio writes linear regression as y = a + bx where a = intercept and b = slope! pp. 20, 22)."
+        }
+      ],
+      "branches": [
+        {
+          "id": "linear_reg_calc",
+          "label": "Linear Regression Results (OPTN → 4: Regression Calc)",
+          "summary": "Display intercept a, slope b, and correlation coefficient r simultaneously.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "NUM_4",
+              "lcd_preview": "y = a + bx\na = -109.2857143\nb = 1.028571429\nr = 0.9966158955",
+              "explain": "Press 4 (Regression Calc) to read intercept a, slope b, and Pearson correlation r on one screen (p. 22)."
+            }
+          ],
+          "result_state": {
+            "a": "y-intercept",
+            "b": "slope",
+            "r": "correlation coefficient (−1 ≤ r ≤ 1)"
+          },
+          "hidden_registers_used": [],
+          "notes": "Watch the Casio convention: y = a + bx (a is intercept, b is slope) — reversed from TI/HP y = ax + b! Press SHIFT OPTN (QR) on this screen to visualize the scatter plot + fit line."
+        },
+        {
+          "id": "switch_curve_model",
+          "label": "Switch Curve Fit Model (OPTN → 1: Select Type)",
+          "summary": "Refit the exact same (x, y) table with Quadratic, Logarithmic, e-Exp, ab-Exp, Power, or Inverse regression without re-entering data.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "NUM_1",
+              "lcd_preview": "2:y=a+bx  3:y=a+bx+cx²\n4:y=a+b·ln(x)\n▼ 1:a·e^(bx) 2:a·b^x\n  3:a·x^b    4:a+b/x",
+              "explain": "Press 1 (Select Type) and pick any other 2-Var model (3..4 or ▼ 1..4) — your existing (x, y) data is preserved as long as you stay in 2-Var! Then press OPTN → 4: Regression Calc (pp. 20–21)."
+            }
+          ],
+          "result_state": {
+            "Model": "Refitted parameters a, b, (c or r) on existing (x, y) data"
+          },
+          "hidden_registers_used": [],
+          "notes": "Switching between 2-Var regression models preserves your table; switching to 1-Variable wipes it (p. 21)."
+        }
+      ]
+    },
+    {
+      "task_id": "stats.forecast_y",
+      "prerequisite_task_ids": [
+        "summation.clear",
+        "summation.add_pair"
+      ],
+      "prerequisites": [
+        "Paired (x, y) data entered in MENU 6 Statistics Editor (User's Guide, p. 22)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "AC",
+          "lcd_preview": "Statistics Calc\n\n\n",
+          "explain": "Press AC from the Statistics Editor to reach the calculation screen (p. 22)."
+        }
+      ],
+      "branches": [
+        {
+          "id": "predict_y_hat",
+          "label": "Forecast ŷ from x (x_target → OPTN ▼ 4 → 5: ŷ)",
+          "summary": "Enter target x first, then append ŷ from OPTN ▼ → 4: Regression to compute ŷ = a + b·x.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Enter target x value (e.g. 175)",
+              "lcd_preview": "175\n\n\n",
+              "explain": "On Casio ClassWiz, type the numeric argument BEFORE inserting ŷ or x̂ (postfix syntax! p. 22)."
+            },
+            {
+              "type": "key",
+              "key_id": "OPTN",
+              "explain": "Press OPTN, then ▼ to reach the statistical submenus."
+            },
+            {
+              "type": "key",
+              "key_id": "DOWN",
+              "lcd_preview": "1:Summation\n2:Variable\n3:Min/Max\n4:Regression",
+              "explain": "Press 4 (Regression) (p. 22)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_4",
+              "lcd_preview": "1:a   2:b   3:r\n4:x̂   5:ŷ\n",
+              "explain": "Press 5 (ŷ) to append ŷ after 175 (or 4 for x̂ given a target y; p. 22)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_5",
+              "lcd_preview": "175ŷ\n\n\n",
+              "explain": "Appends postfix ŷ operator."
+            },
+            {
+              "type": "key",
+              "key_id": "EQ",
+              "lcd_preview": "175ŷ\n70.71428571\n\n",
+              "explain": "Press = to compute the predicted ŷ (p. 22)."
+            }
+          ],
+          "result_state": {
+            "Display": "Predicted ŷ for x_target (using active regression model)"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "Use 3: r from the same OPTN ▼ → 4 menu to recall correlation r (or r² via x²) in calculations."
+        },
+        {
+          "id": "predict_x_hat",
+          "label": "Inverse Forecast x̂ from y (y_target → OPTN ▼ 4 → 4: x̂)",
+          "summary": "Enter target y first, then append x̂ (or x̂₁/x̂₂ for quadratic regression).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Enter target y value (e.g. 72)",
+              "lcd_preview": "72\n\n\n",
+              "explain": "Type the target y value before inserting x̂ (p. 22)."
+            },
+            {
+              "type": "key",
+              "key_id": "OPTN",
+              "explain": "Press OPTN then ▼."
+            },
+            {
+              "type": "key",
+              "key_id": "DOWN",
+              "explain": "Press 4 (Regression)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_4",
+              "lcd_preview": "1:a   2:b   3:r\n4:x̂   5:ŷ\n",
+              "explain": "Press 4 (x̂) then = (quadratic regression provides x̂₁ and x̂₂; p. 22)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_4",
+              "lcd_preview": "72x̂\n\n\n",
+              "explain": "Appends postfix x̂ operator."
+            },
+            {
+              "type": "key",
+              "key_id": "EQ",
+              "lcd_preview": "72x̂\n176.25\n\n",
+              "explain": "Press = to compute predicted x̂ (p. 22)."
+            }
+          ],
+          "result_state": {
+            "Display": "Predicted x̂ for y_target"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "Remember postfix syntax: 72x̂ (NOT x̂(72))."
+        }
+      ]
+    },
+    {
+      "task_id": "engineering.rms",
+      "prerequisite_task_ids": [
+        "summation.clear",
+        "summation.add_pair"
+      ],
+      "prerequisites": [
+        "Signal samples entered in MENU 6 Statistics Editor (1-Variable or 2-Variable x column; User's Guide, pp. 21–22)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "AC",
+          "lcd_preview": "Statistics Calc\n\n\n",
+          "explain": "Press AC from the Statistics Editor to reach the calculation screen (p. 22)."
+        },
+        {
+          "type": "key",
+          "key_id": "SQRT",
+          "lcd_preview": "√(□)\n\n\n",
+          "explain": "Press √□ to start √(Σx² ÷ n)."
+        },
+        {
+          "type": "key",
+          "key_id": "OPTN",
+          "explain": "Press OPTN → ▼ → 1: Summation → 2: Σx² (p. 22)."
+        },
+        {
+          "type": "key",
+          "key_id": "DOWN",
+          "lcd_preview": "1:Summation\n2:Variable\n3:Min/Max\n",
+          "explain": "Press 1 (Summation) → 2 (Σx²), press ÷, then OPTN → ▼ → 2 (Variable) → n (p. 22)."
+        },
+        {
+          "type": "key",
+          "key_id": "EQ",
+          "lcd_preview": "√(Σx²÷n)\n7.071067812\n\n",
+          "explain": "Press = to evaluate the exact Root Mean Square √(Σx²/n)."
+        }
+      ],
+      "result_state": {
+        "Display": "RMS = √(Σx² / n)"
+      },
+      "hidden_registers_used": [
+        "Ans"
+      ],
+      "notes": "Tip: RMS also equals √(x̄² + σx²), which you can verify directly from the 1-Variable Calc summary screen."
+    },
+    {
+      "task_id": "engineering.weighted_mean",
+      "prerequisites": [
+        "Enable the Freq (frequency/weight) column in SETUP before entering values and weights in MENU 6 (User's Guide, pp. 7, 20–21)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "explain": "Press SHIFT (gold)."
+        },
+        {
+          "type": "key",
+          "key_id": "MENU",
+          "shift": "shift",
+          "function": "SETUP",
+          "lcd_preview": "1:Input/Output\n2:Angle Unit\n3:Number Format\n4:Engineer Symbol",
+          "explain": "Open SETUP and press ▼ to page 2 (p. 7)."
+        },
+        {
+          "type": "key",
+          "key_id": "DOWN",
+          "lcd_preview": "1:Fraction Result\n2:Complex\n3:Statistics\n4:Spreadsheet",
+          "explain": "Press 3 (Statistics) → 1 (On) to activate the Freq column (p. 7)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_3",
+          "lcd_preview": "Frequency?\n1:On\n2:Off\n",
+          "explain": "Press 1 (On) — non-integer engineering weights (like masses or credits) are supported in Freq!"
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_1",
+          "explain": "Now press MENU 6 → 1 (1-Variable) to open the (x, Freq) table (p. 20)."
+        },
+        {
+          "type": "input",
+          "label": "Enter x values in col 1 and weights in Freq col 2, then press OPTN → 2: 1-Variable Calc",
+          "lcd_preview": "x̄ = 86.25\nΣx = 345\nn = 4  (= Σw)\n",
+          "explain": "In 1-Variable Calc, x̄ is the exact weighted mean Σ(w·x)/Σw and n displays Σw (pp. 20–21)."
+        }
+      ],
+      "result_state": {
+        "x̄": "Weighted mean Σ(wᵢ·xᵢ) / Σwᵢ",
+        "n": "Total sum of weights Σwᵢ"
+      },
+      "hidden_registers_used": [],
+      "notes": "Remember to set SETUP → ▼ → 3: Statistics → 2: Off afterward if you want standard unweighted 1-col / 2-col tables."
+    },
+    {
+      "task_id": "stats.distributions",
+      "prerequisites": [
+        "Mode 7 (Distribution) computes Normal PD/CD, Inverse Normal, Binomial PD/CD, and Poisson PD/CD for either a single value (Variable) or batch table (List) (User's Guide, pp. 31–32)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "MENU",
+          "lcd_preview": "5:Vector   6:Statistics\n7:Distribution\n8:Spreadsheet  9:Table\n",
+          "explain": "Press MENU (p. 31)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_7",
+          "lcd_preview": "1:Normal PD\n2:Normal CD\n3:Inverse Normal\n4:Binomial PD",
+          "explain": "Press 7 (Distribution) — Page 1 has Normal PD/CD, InvNormal, Binomial PD; press ▼ for Binomial CD, Poisson PD/CD (p. 31)."
+        }
+      ],
+      "branches": [
+        {
+          "id": "normal_cd",
+          "label": "Normal PD / CD (Keys 1–2)",
+          "summary": "Compute Normal density or cumulative probability P(Lower ≤ X ≤ Upper) given σ and μ.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "NUM_2",
+              "lcd_preview": "Normal CD\nLower : 0\nUpper : 1.96\nσ : 1   μ : 0",
+              "explain": "Press 2 (Normal CD; or 1 for Normal PD), enter Lower, Upper, σ, and μ pressing = after each (p. 31)."
+            },
+            {
+              "type": "key",
+              "key_id": "EQ",
+              "lcd_preview": "Normal CD\np = 0.4750021048\n\n",
+              "explain": "Press = to compute probability p (result is also stored in Ans; press = again to edit parameters; p. 31)."
+            }
+          ],
+          "result_state": {
+            "p": "Normal cumulative probability P(Lower ≤ X ≤ Upper)"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "For a lower-tail probability P(X ≤ b), use a large negative Lower like −1×10⁹⁹ (p. 31)."
+        },
+        {
+          "id": "inverse_normal",
+          "label": "Inverse Normal (Key 3: Area → x)",
+          "summary": "Find the left-tail quantile x such that P(X ≤ x) = Area for N(μ, σ²).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "NUM_3",
+              "lcd_preview": "Inverse Normal\nArea : 0.975\nσ    : 1\nμ    : 0",
+              "explain": "Press 3 (Inverse Normal) and enter left-tail Area (0 < Area < 1), σ, and μ (p. 31)."
+            },
+            {
+              "type": "key",
+              "key_id": "EQ",
+              "lcd_preview": "Inverse Normal\nxInv = 1.959963985\n\n",
+              "explain": "Press = to obtain the exact quantile xInv (p. 31)."
+            }
+          ],
+          "result_state": {
+            "xInv": "Quantile x where P(X ≤ x) = Area (left tail)"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "Casio Inverse Normal always uses left-tail Area (from −∞ to x; p. 31)."
+        },
+        {
+          "id": "binomial_poisson",
+          "label": "Binomial & Poisson PD/CD (Key 4 or ▼ 1–3)",
+          "summary": "Evaluate discrete Binomial(N, p) or Poisson(λ) probabilities for a single x (2: Variable) or a whole batch table (1: List).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "DOWN",
+              "lcd_preview": "1:Binomial CD\n2:Poisson PD\n3:Poisson CD\n",
+              "explain": "Press ▼ for Binomial CD (1), Poisson PD (2), or Poisson CD (3) (or press 4 on Page 1 for Binomial PD; p. 31)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_1",
+              "lcd_preview": "Binomial CD\n1:List\n2:Variable\n",
+              "explain": "Choose 2 (Variable) for a single x, or 1 (List) to evaluate up to 25 x-values at once in a table! (p. 32)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_2",
+              "lcd_preview": "Binomial CD\nx : 3   N : 10\np : 0.25\nP = 0.7758750916",
+              "explain": "Enter x, N, p (or x and λ for Poisson) and press = to evaluate P(X ≤ x) (p. 32)."
+            }
+          ],
+          "result_state": {
+            "P": "Discrete probability P(X = x) or cumulative P(X ≤ x)"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "Press OPTN inside Distribution mode anytime to switch distribution type without returning to MENU (p. 32)."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,234 @@
+{
+  "pack_id": "fx991ex.apps",
+  "calculator_id": "fx991ex",
+  "topic": "Mode 9 (Table) + SHIFT OPTN (QR Code Graphing), Mode 8 (Spreadsheet 45×5) & Mode C (Ratio Solver)",
+  "manual_reference": "Casio fx-570EX / fx-991EX User's Guide (RJA532432-001V01), pp. 17, 27, 30, 33–36",
+  "procedures": [
+    {
+      "task_id": "solver.function_table",
+      "prerequisites": [
+        "Mode 9 (Table) generates up to 30 rows for two functions f(x) & g(x), or 45 rows for f(x) alone (configurable in SETUP ▼▼ → 2: Table; User's Guide, pp. 7, 17, 27)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "MENU",
+          "lcd_preview": "7:Distribution 8:Spread\n9:Table   A:Equation/Func\nB:Inequality  C:Ratio\n",
+          "explain": "Press MENU (p. 27)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_9",
+          "lcd_preview": "f(x)=\n\n\n",
+          "explain": "Press 9 to open Table mode (prompts for f(x), then optional g(x); press = past g(x) to leave it blank; p. 27)."
+        }
+      ],
+      "branches": [
+        {
+          "id": "generate_refine_table",
+          "label": "Generate & Refine Table (Start / End / Step + Live x Edit)",
+          "summary": "Enter f(x) (and optional g(x)), configure Start/End/Step, scroll rows, or type any new x directly in the x column to refine.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Enter f(x) (e.g. x² − 1/2 using dedicated x key) and press =, then = past g(x)",
+              "lcd_preview": "Table Range\nStart : -1\nEnd   : 1\nStep  : 0.5",
+              "explain": "Enter Start, End, and Step pressing = after each (p. 27)."
+            },
+            {
+              "type": "key",
+              "key_id": "EQ",
+              "lcd_preview": "   x    | f(x)  | g(x)\n1| -1   | 0.5   |\n2| -0.5 | -0.25 |\n3|  0   | -0.5  |",
+              "explain": "Press = to build the table! Scroll with ▲/▼; highlight any x cell and type a new x + = (or press + / − to step by ±Step) to zoom in on roots/extrema! (p. 27)."
+            }
+          ],
+          "result_state": {
+            "Table": "Live editable table of (x, f(x), g(x)) values up to 30/45 rows"
+          },
+          "hidden_registers_used": [],
+          "notes": "Press AC from the table to return to f(x)= and edit your functions (p. 27)."
+        },
+        {
+          "id": "qr_code_plot",
+          "label": "Generate QR Code to Graph Online (SHIFT OPTN: QR)",
+          "summary": "Press SHIFT OPTN on the Table, Equation, Statistics, or Calculate screen to display a scannable QR code for Casio WES graphing.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "explain": "From any Table, Equation, Statistics, or Calculate result screen, press SHIFT (gold; p. 17)."
+            },
+            {
+              "type": "key",
+              "key_id": "OPTN",
+              "shift": "shift",
+              "function": "QR",
+              "lcd_preview": "█▀▀█ ▀▄ █▀▀█\n█  █ ▄▀ █  █  QR 1/1\n▀▀▀▀ ▀  ▀▀▀▀\n(Scan -> wes.casio.com)",
+              "explain": "SHIFT OPTN (QR) generates a scannable QR code encoding f(x), g(x), and your range (use ◄/► to adjust QR contrast, ▼/= for multi-part QR, AC to exit; p. 17)."
+            }
+          ],
+          "result_state": {
+            "LCD": "Scannable QR code plotting your Table/Equation/Statistics on wes.casio.com"
+          },
+          "hidden_registers_used": [],
+          "notes": "Unlike the fx-9910CW (where QR sits on SHIFT x), the fx-991EX puts QR directly on SHIFT OPTN (p. 17)."
+        }
+      ]
+    },
+    {
+      "task_id": "stats.spreadsheet",
+      "prerequisites": [
+        "Mode 8 (Spreadsheet) provides a 45-row × 5-column grid (A1:E45, up to 1700 bytes; data clears when leaving Mode 8; User's Guide, pp. 33–36)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "MENU",
+          "lcd_preview": "7:Distribution 8:Spread\n9:Table   A:Equation/Func\n",
+          "explain": "Press MENU (p. 33)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_8",
+          "lcd_preview": "   A   |   B   |   C\n1| _   |       |\n2|     |       |\n3|     |       |",
+          "explain": "Press 8 to open the 45×5 Spreadsheet grid (A1:E45; p. 33)."
+        }
+      ],
+      "branches": [
+        {
+          "id": "cell_formulas_grab",
+          "label": "Cell Formulas, Absolute Refs ($) & Range Functions (ALPHA = / OPTN)",
+          "summary": "Enter formulas starting with ALPHA CALC (=), reference cells with ALPHA A–E or OPTN Grab, lock cells with $, and compute Sum/Mean/Min/Max.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "ALPHA",
+              "explain": "Start any formula with ALPHA CALC (=) (e.g. =2A1−3 or =Sum(A1:A5); p. 34)."
+            },
+            {
+              "type": "key",
+              "key_id": "CALC",
+              "shift": "alpha",
+              "function": "=",
+              "lcd_preview": "B1: =2A1-3\n(OPTN ▼ for Sum/Mean/\n Min/Max, $ & Grab)\n",
+              "explain": "Press ALPHA CALC (=), type cell refs using ALPHA (−..cos) for A..E (or OPTN → 4: Grab to point with arrows; OPTN ▼ → 3: $ for absolute $A$1; OPTN ▼ → 1–4 for Min/Max/Mean/Sum and ALPHA ∫□ for ':'), then press = (pp. 34–35)."
+            },
+            {
+              "type": "key",
+              "key_id": "EQ",
+              "lcd_preview": "   A   |   B   |   C\n1| 7   | 11    |\n2| 10  |       |\n",
+              "explain": "Press = to store and evaluate the cell formula (toggle Formula vs Value display in SHIFT MENU ▼ → 4: Spreadsheet; pp. 7, 34)."
+            }
+          ],
+          "result_state": {
+            "Cell": "Live formula auto-recalculating when referenced cells change"
+          },
+          "hidden_registers_used": [],
+          "notes": "Range colon ':' is ALPHA ∫□ — e.g. =Sum(A1:A10) (p. 35)."
+        },
+        {
+          "id": "fill_formula_copy",
+          "label": "Batch Fill Formula / Value & Copy-Paste (OPTN 1–3)",
+          "summary": "Fill an entire column range (e.g. B1:B10) in one shot with OPTN → 1: Fill Formula or 2: Fill Value.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "OPTN",
+              "lcd_preview": "1:Fill Formula\n2:Fill Value\n3:Edit Cell\n4:Free Space",
+              "explain": "Press OPTN: 1=Fill Formula, 2=Fill Value, 3=Edit Cell, 4=Free Space (press ▼ for Cut&Paste, Copy&Paste, Delete All, Recalculate; pp. 34–36)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_1",
+              "lcd_preview": "Fill Formula\nForm  =2A1-3\nRange :B1:B10\n",
+              "explain": "Press 1 (Fill Formula), type the formula for the first cell, press =, enter target Range (e.g. B1:B10), and press = twice to auto-fill with relative row increments! (p. 35)."
+            },
+            {
+              "type": "key",
+              "key_id": "EQ",
+              "lcd_preview": "   A   |   B   |   C\n1| 7   | 11    |\n2| 10  | 17    |\n3| 13  | 23    |",
+              "explain": "Press = to populate every cell in the range immediately (p. 35)."
+            }
+          ],
+          "result_state": {
+            "Spreadsheet": "Entire target range filled with automatically adjusted formulas"
+          },
+          "hidden_registers_used": [],
+          "notes": "Use OPTN → 4: Free Space to check remaining spreadsheet memory (1700 bytes total; p. 36)."
+        }
+      ]
+    },
+    {
+      "task_id": "trig.ratio_proportion",
+      "prerequisites": [
+        "Mode C (Ratio) solves proportions A : B = X : D or A : B = C : X for X directly (User's Guide, p. 30)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "MENU",
+          "lcd_preview": "9:Table   A:Equation/Func\nB:Inequality  C:Ratio\n",
+          "explain": "Press MENU, then press x⁻¹ for mode C (Ratio — single-key letter shortcut!; p. 30)."
+        },
+        {
+          "type": "key",
+          "key_id": "INV",
+          "shift": "alpha",
+          "function": "C",
+          "lcd_preview": "1:A:B=X:D\n2:A:B=C:X\n",
+          "explain": "Select template 1 (unknown in numerator X:D) or 2 (unknown in denominator C:X) (p. 30)."
+        }
+      ],
+      "branches": [
+        {
+          "id": "ratio_x_d",
+          "label": "Solve A : B = X : D (Key 1)",
+          "summary": "Find X = A·D / B given known terms A, B, and D.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "NUM_1",
+              "lcd_preview": "A:B = X:D\n3:8 = X:12\n",
+              "explain": "Press 1 (A:B=X:D), then enter A, B, and D pressing = after each (e.g. 3 = 8 = 12 =; p. 30)."
+            },
+            {
+              "type": "key",
+              "key_id": "EQ",
+              "lcd_preview": "X =\n9/2\n(S⇔D → 4.5)\n",
+              "explain": "Press = to solve for X (9/2; press S⇔D for decimal 4.5; p. 30)."
+            }
+          ],
+          "result_state": {
+            "X": "Exact fraction/decimal solution X = A·D / B"
+          },
+          "hidden_registers_used": [],
+          "notes": "Press OPTN → 1: Select Type anytime to switch between A:B=X:D and A:B=C:X (p. 30)."
+        },
+        {
+          "id": "ratio_c_x",
+          "label": "Solve A : B = C : X (Key 2)",
+          "summary": "Find X = B·C / A given known terms A, B, and C.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "NUM_2",
+              "lcd_preview": "A:B = C:X\n1:2 = 10:X\n",
+              "explain": "Press 2 (A:B=C:X), then enter A, B, and C pressing = after each (e.g. 1 = 2 = 10 =; p. 30)."
+            },
+            {
+              "type": "key",
+              "key_id": "EQ",
+              "lcd_preview": "X =\n20\n\n",
+              "explain": "Press = to solve for X (20; p. 30)."
+            }
+          ],
+          "result_state": {
+            "X": "Exact fraction/decimal solution X = B·C / A"
+          },
+          "hidden_registers_used": [],
+          "notes": "Single-key shortcut MENU x⁻¹ (C) jumps straight into Ratio mode."
+        }
+      ]
+    }
+  ]
+}

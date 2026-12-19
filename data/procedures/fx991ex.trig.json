@@ -1,0 +1,787 @@
+{
+  "pack_id": "fx991ex.trig",
+  "calculator_id": "fx991ex",
+  "topic": "Logs, Powers, Hyperbolics, DMS, Combinatorics, Fractions/FACT/Σ, Percentages & Constants/Metric Conversions (SHIFT 7/8)",
+  "manual_reference": "Casio fx-570EX / fx-991EX User's Guide (RJA532432-001V01), pp. 10–17, 37",
+  "procedures": [
+    {
+      "task_id": "trig.logs_powers_parts",
+      "prerequisites": [
+        "Calculate mode (MENU 1); Natural Textbook Display MathI/MathO (User's Guide, pp. 11–16)"
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "logs_exp",
+          "label": "Logs & Exponentials (ln / e□ / log□ / log / 10□)",
+          "summary": "Compute natural logs (ln), arbitrary-base logs (log□), base-10 log (SHIFT (−)), and e□ / 10□ exponentials.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "LOG_BASE",
+              "lcd_preview": "log_□(□)\n\n\n",
+              "explain": "Press log□ for any-base log template (e.g. 2 ► 16 = → 4), SHIFT log□ for 10□, ln for natural log, SHIFT ln for e□, or SHIFT (−) for base-10 log( (p. 14)."
+            },
+            {
+              "type": "input",
+              "label": "Type base 2, press ►, type 16",
+              "lcd_preview": "log_2(16)\n\n\n",
+              "explain": "Fill base and argument boxes with ► (p. 14)."
+            },
+            {
+              "type": "key",
+              "key_id": "EQ",
+              "lcd_preview": "log_2(16)\n4\n\n",
+              "explain": "Press = to evaluate."
+            }
+          ],
+          "result_state": {
+            "Display": "Exact or 10-digit decimal log/exponential value"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "On the fx-991EX, base-10 log( lives on SHIFT (−), whereas log□ (unshifted) always prompts for an explicit base (p. 14)."
+        },
+        {
+          "id": "powers_roots",
+          "label": "Powers, Roots & Reciprocal (x², x³, x□, √□, ³√□, ˣ√□, x⁻¹)",
+          "summary": "Evaluate squares, cubes, arbitrary powers, nth roots, and reciprocals directly from row 3–4 keys.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "explain": "Press SHIFT before x□ for ˣ√□ (nth root), before √□ for ³√□ (cube root), or before x² for x³ (p. 14)."
+            },
+            {
+              "type": "key",
+              "key_id": "POW",
+              "shift": "shift",
+              "function": "ˣ√□",
+              "lcd_preview": "□√(□)\n\n\n",
+              "explain": "Inserts nth-root template (type 5 ► 32 = → 2; unshifted x□ computes yˣ, x⁻¹ computes 1/x; pp. 14–15)."
+            },
+            {
+              "type": "input",
+              "label": "Type 5 ► 32",
+              "lcd_preview": "⁵√(32)\n\n\n",
+              "explain": "Enter root index and radicand."
+            },
+            {
+              "type": "key",
+              "key_id": "EQ",
+              "lcd_preview": "⁵√(32)\n2\n\n",
+              "explain": "Press = to evaluate."
+            }
+          ],
+          "result_state": {
+            "Display": "Exact surd/integer or decimal power/root result"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "Enclose negative bases in parentheses before x² (e.g. (−2)² = 4; −2² = −4 due to Casio priority rules; p. 9)."
+        },
+        {
+          "id": "abs_rnd_engsym",
+          "label": "Abs, Rnd & Engineering Symbols (SHIFT (, SHIFT 0, OPTN 3)",
+          "summary": "Compute |x| via SHIFT (, round internally to display digits via SHIFT 0 (Rnd), or type SI engineering prefixes via OPTN 3.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "explain": "Press SHIFT (gold)."
+            },
+            {
+              "type": "key",
+              "key_id": "LPAREN",
+              "shift": "shift",
+              "function": "Abs",
+              "lcd_preview": "|2−7|×2\n\n\n",
+              "explain": "SHIFT ( inserts |□| absolute value bars (type 2 − 7 ► × 2 = → 10; use SHIFT 0 for Rnd(x) rounding to current Fix/Sci/Norm; p. 16)."
+            },
+            {
+              "type": "key",
+              "key_id": "OPTN",
+              "lcd_preview": "1:Hyperbolic Func\n2:Angle Unit\n3:Engineer Symbol\n",
+              "explain": "In Calculate mode, OPTN → 3: Engineer Symbol lets you input 11 SI prefixes directly (m, μ, n, p, f, k, M, G, T, P, E — e.g. 500k + 25k; pp. 11–12)."
+            }
+          ],
+          "result_state": {
+            "Display": "|x|, rounded value Rnd(x), or SI-prefixed engineering value"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "Turn Engineer Symbol display ON in SHIFT MENU → 4: Engineer Symbol → 1: On to auto-format answers with m/μ/k/M prefixes (p. 11)."
+        }
+      ]
+    },
+    {
+      "task_id": "trig.hyperbolics",
+      "prerequisites": [
+        "Hyperbolic functions are unaffected by Degree/Radian/Gradian angle mode (User's Guide, p. 14)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "OPTN",
+          "lcd_preview": "1:Hyperbolic Func\n2:Angle Unit\n3:Engineer Symbol\n",
+          "explain": "Press the direct OPTN key in Calculate mode (p. 14)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_1",
+          "lcd_preview": "1:sinh    2:cosh\n3:tanh    4:sinh⁻¹\n5:cosh⁻¹  6:tanh⁻¹\n",
+          "explain": "Press 1 (Hyperbolic Func) to display all 6 hyperbolic functions on one screen (p. 14)."
+        }
+      ],
+      "branches": [
+        {
+          "id": "hyperbolic",
+          "label": "sinh / cosh / tanh (Keys 1–3)",
+          "summary": "Select 1 (sinh), 2 (cosh), or 3 (tanh), enter x, close ), and press =.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "NUM_1",
+              "lcd_preview": "sinh(\n\n\n",
+              "explain": "Press 1 for sinh(, 2 for cosh(, or 3 for tanh( (p. 14)."
+            },
+            {
+              "type": "input",
+              "label": "Enter x (e.g. 1.5) and press )",
+              "lcd_preview": "sinh(1.5)\n\n\n",
+              "explain": "Type the argument."
+            },
+            {
+              "type": "key",
+              "key_id": "EQ",
+              "lcd_preview": "sinh(1.5)\n2.129279455\n\n",
+              "explain": "Press = to evaluate."
+            }
+          ],
+          "result_state": {
+            "Display": "sinh(x), cosh(x), or tanh(x)"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "Unlike the older fx-991ES PLUS (which had a dedicated hyp key), the fx-991EX puts all hyperbolics under OPTN → 1 (just 2 keypresses; p. 14)."
+        },
+        {
+          "id": "inv_hyperbolic",
+          "label": "sinh⁻¹ / cosh⁻¹ / tanh⁻¹ (Keys 4–6)",
+          "summary": "Select 4 (sinh⁻¹), 5 (cosh⁻¹), or 6 (tanh⁻¹), enter x, and press =.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "NUM_4",
+              "lcd_preview": "sinh⁻¹(\n\n\n",
+              "explain": "Press 4 for sinh⁻¹(, 5 for cosh⁻¹(, or 6 for tanh⁻¹( (p. 14)."
+            },
+            {
+              "type": "input",
+              "label": "Enter x (e.g. 1.5) and press )",
+              "lcd_preview": "sinh⁻¹(1.5)\n\n\n",
+              "explain": "Type the argument (cosh⁻¹ requires x ≥ 1; tanh⁻¹ requires |x| < 1)."
+            },
+            {
+              "type": "key",
+              "key_id": "EQ",
+              "lcd_preview": "sinh⁻¹(1.5)\n1.194763217\n\n",
+              "explain": "Press = to evaluate."
+            }
+          ],
+          "result_state": {
+            "Display": "sinh⁻¹(x), cosh⁻¹(x), or tanh⁻¹(x)"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "In modes with extra OPTN items (like Complex or Matrix), press OPTN ▼ 1 for Hyperbolic Func (p. 14)."
+        }
+      ]
+    },
+    {
+      "task_id": "trig.hms_conversion",
+      "prerequisites": [
+        "Dedicated ° ′ ″ key handles DMS input and decimal ↔ DMS toggling in one keypress (User's Guide, pp. 11, 14)"
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "dms_entry_toggle",
+          "label": "DMS Entry & Decimal ↔ DMS Toggle (° ′ ″)",
+          "summary": "Enter sexagesimal values {d} ° ′ ″ {m} ° ′ ″ {s} ° ′ ″ and toggle results between D°M'S\" and decimal with ° ′ ″.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Enter 2 ° ′ ″ 20 ° ′ ″ 30 ° ′ ″ + 0 ° ′ ″ 9 ° ′ ″ 30 ° ′ ″",
+              "lcd_preview": "2°20°30°+0°9°30°\n\n\n",
+              "explain": "Press ° ′ ″ after degrees, minutes, and seconds (always enter 0 for empty degrees/minutes; p. 11)."
+            },
+            {
+              "type": "key",
+              "key_id": "EQ",
+              "lcd_preview": "2°20°30°+0°9°30°\n2°30'0\"\n\n",
+              "explain": "Press = to display the sexagesimal result 2°30'0\" (p. 11)."
+            },
+            {
+              "type": "key",
+              "key_id": "DMS",
+              "lcd_preview": "2°20°30°+0°9°30°\n2.5\n(° ′ ″ toggles ↔ DMS)\n",
+              "explain": "Press ° ′ ″ on any result to toggle instantly between 2°30'0\" and decimal 2.5 (p. 11)."
+            }
+          ],
+          "result_state": {
+            "Display": "Toggles between D°M'S\" sexagesimal and decimal degrees/hours"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "Much faster than the fx-9910CW: the fx-991EX has a dedicated unshifted ° ′ ″ key that both enters DMS and toggles decimal ↔ DMS."
+        },
+        {
+          "id": "angle_unit_override",
+          "label": "Angle Unit Conversion (OPTN → 2: °, r, g)",
+          "summary": "Convert an angle entered in °, rad (r), or grad (g) directly into the active Angle Unit mode.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Enter angle value (e.g. (SHIFT π ÷ 2) while in Degree mode)",
+              "lcd_preview": "(π÷2)\n\n\n",
+              "explain": "Type the angle value to convert into the active Angle Unit (p. 14)."
+            },
+            {
+              "type": "key",
+              "key_id": "OPTN",
+              "lcd_preview": "1:Hyperbolic Func\n2:Angle Unit\n3:Engineer Symbol\n",
+              "explain": "Press OPTN (p. 14)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_2",
+              "lcd_preview": "1:°   2:r   3:g\n\n\n",
+              "explain": "Press 2 (Angle Unit) to append ° (1), r (2, radians), or g (3, gradians) (p. 14)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_2",
+              "lcd_preview": "(π÷2)ʳ\n\n\n",
+              "explain": "Press 2 to tag the value as radians (ʳ)."
+            },
+            {
+              "type": "key",
+              "key_id": "EQ",
+              "lcd_preview": "(π÷2)ʳ\n90\n\n",
+              "explain": "Press = to convert π/2 radians directly into 90° (active Degree mode; p. 14)."
+            }
+          ],
+          "result_state": {
+            "Display": "Converted angle in active Angle Unit (D, R, or G)"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "Also works directly inside trig calls (e.g. sin(π/2 ʳ) = 1 even while in Degree mode; p. 14)."
+        }
+      ]
+    },
+    {
+      "task_id": "trig.combinatorics_random",
+      "prerequisites": [
+        "Dedicated SHIFT keys for x!, nPr, nCr, Ran# and ALPHA key for RanInt# (User's Guide, p. 16)"
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "factorial",
+          "label": "Factorial (SHIFT x⁻¹: x!)",
+          "summary": "Compute n! for non-negative integers up to 69!.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Enter n (e.g. (5+3))",
+              "lcd_preview": "(5+3)\n\n\n",
+              "explain": "Enter integer n (0 ≤ n ≤ 69; p. 16)."
+            },
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "explain": "Press SHIFT (gold)."
+            },
+            {
+              "type": "key",
+              "key_id": "INV",
+              "shift": "shift",
+              "function": "x!",
+              "lcd_preview": "(5+3)!\n\n\n",
+              "explain": "SHIFT x⁻¹ appends the factorial operator ! (p. 16)."
+            },
+            {
+              "type": "key",
+              "key_id": "EQ",
+              "lcd_preview": "(5+3)!\n40320\n\n",
+              "explain": "Press = to evaluate."
+            }
+          ],
+          "result_state": {
+            "Display": "n! (up to 69!)"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "Direct SHIFT key access on fx-991EX vs. navigating CATALOG → Probability on fx-9910CW!"
+        },
+        {
+          "id": "npr_ncr",
+          "label": "Permutations & Combinations (SHIFT × nPr / SHIFT ÷ nCr)",
+          "summary": "Compute nPr via SHIFT × or nCr via SHIFT ÷.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Enter n (e.g. 10)",
+              "lcd_preview": "10\n\n\n",
+              "explain": "Enter total count n first (p. 16)."
+            },
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "explain": "Press SHIFT (gold)."
+            },
+            {
+              "type": "key",
+              "key_id": "DIV",
+              "shift": "shift",
+              "function": "nCr",
+              "lcd_preview": "10C\n\n\n",
+              "explain": "Press SHIFT ÷ for nCr (C) or SHIFT × for nPr (P) (p. 16)."
+            },
+            {
+              "type": "input",
+              "label": "Enter r (e.g. 4)",
+              "lcd_preview": "10C4\n\n\n",
+              "explain": "Type selection count r."
+            },
+            {
+              "type": "key",
+              "key_id": "EQ",
+              "lcd_preview": "10C4\n210\n\n",
+              "explain": "Press = to compute C(10,4) = 210 (or 10P4 = 5040; p. 16)."
+            }
+          ],
+          "result_state": {
+            "Display": "P(n,r) or C(n,r)"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "nPr and nCr sit right above × and ÷ for instant 2-keystroke entry (p. 16)."
+        },
+        {
+          "id": "random_numbers",
+          "label": "Random Decimal & Integer (SHIFT . Ran# / ALPHA . RanInt#)",
+          "summary": "Generate a 3-digit random decimal in [0.000, 0.999] with SHIFT . or a random integer [a, b] with ALPHA . (RanInt#).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "ALPHA",
+              "explain": "Press ALPHA for RanInt#(a, b) (or SHIFT . for uniform Ran# in 0.000..0.999; p. 16)."
+            },
+            {
+              "type": "key",
+              "key_id": "DOT",
+              "shift": "alpha",
+              "function": "RanInt",
+              "lcd_preview": "RanInt#(\n\n\n",
+              "explain": "Inserts RanInt#( (enter lower, SHIFT ) comma, upper, ); p. 16)."
+            },
+            {
+              "type": "input",
+              "label": "Enter 1 SHIFT ) (,) 6 )",
+              "lcd_preview": "RanInt#(1,6)\n\n\n",
+              "explain": "Use SHIFT ) to insert the comma separator."
+            },
+            {
+              "type": "key",
+              "key_id": "EQ",
+              "lcd_preview": "RanInt#(1,6)\n4\n\n",
+              "explain": "Press = repeatedly to draw fresh random integers in [1, 6] (p. 16)."
+            }
+          ],
+          "result_state": {
+            "Display": "Pseudo-random decimal (Ran#) or integer in [a, b] (RanInt#)"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "In MathI/MathO mode, Ran# displays as a fraction like 459/1000 — press S⇔D (or multiply by 1000) for decimal."
+        }
+      ]
+    },
+    {
+      "task_id": "trig.fractions_pfactor_gcd",
+      "prerequisites": [
+        "Calculate mode (MENU 1) with MathI/MathO active (User's Guide, pp. 9–12, 15–16)"
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "fractions_mixed",
+          "label": "Stacked & Mixed Fractions (□/□, SHIFT □ □/□, SHIFT ab/c)",
+          "summary": "Enter improper or mixed fractions naturally and toggle between improper (d/c) and mixed (a b/c) with SHIFT S⇔D.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "FRAC",
+              "lcd_preview": "□/□\n\n\n",
+              "explain": "Press □/□ for a stacked fraction (or SHIFT □/□ for a mixed fraction template a b/c; fill boxes with ►; pp. 9–10)."
+            },
+            {
+              "type": "input",
+              "label": "Enter 2 ► 3 ► + SHIFT □/□ 1 ► 1 ► 2",
+              "lcd_preview": "2/3 + 1 1/2\n\n\n",
+              "explain": "Use ► (or SHIFT ► to jump immediately outside a template; p. 9)."
+            },
+            {
+              "type": "key",
+              "key_id": "EQ",
+              "lcd_preview": "2/3 + 1 1/2\n13/6\n\n",
+              "explain": "Press = for exact reduced improper fraction 13/6 (p. 10)."
+            },
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "explain": "Press SHIFT before S⇔D to toggle between improper (13/6) and mixed (2 1/6) fraction form (p. 11)."
+            },
+            {
+              "type": "key",
+              "key_id": "SD",
+              "shift": "shift",
+              "function": "ab/c",
+              "lcd_preview": "2/3 + 1 1/2\n2 1/6\n(SHIFT S⇔D: d/c ↔ ab/c)\n",
+              "explain": "SHIFT S⇔D toggles 13/6 ↔ 2 1/6; unshifted S⇔D toggles ↔ 2.166666667 (p. 11)."
+            }
+          ],
+          "result_state": {
+            "Display": "Reduced fraction (d/c), mixed number (a b/c), or decimal"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "Change default fraction display (a b/c vs d/c) in SHIFT MENU → ▼ → 1: Fraction Result (p. 7)."
+        },
+        {
+          "id": "prime_factor",
+          "label": "Prime Factorization (SHIFT ° ′ ″: FACT)",
+          "summary": "Factor any positive integer up to 10 digits into prime powers directly after pressing =.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Enter positive integer (e.g. 1014)",
+              "lcd_preview": "1014\n\n\n",
+              "explain": "Type the integer to factor (p. 12)."
+            },
+            {
+              "type": "key",
+              "key_id": "EQ",
+              "lcd_preview": "1014\n1014\n\n",
+              "explain": "You MUST press = first so the integer is on the result line (p. 12)."
+            },
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "explain": "Press SHIFT (gold)."
+            },
+            {
+              "type": "key",
+              "key_id": "DMS",
+              "shift": "shift",
+              "function": "FACT",
+              "lcd_preview": "1014\n2×3×13²\n\n",
+              "explain": "SHIFT ° ′ ″ (FACT) displays the prime factorization 2×3×13² (press SHIFT FACT or = again to restore 1014; p. 12)."
+            }
+          ],
+          "result_state": {
+            "Display": "Prime power factorization (unfactorable primes > 1,018,080 shown in parentheses)"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "Direct SHIFT FACT on the fx-991EX is far faster than FORMAT → Prime Factor on the fx-9910CW!"
+        },
+        {
+          "id": "sigma_sum",
+          "label": "Finite Series Summation (SHIFT x: Σ)",
+          "summary": "Evaluate finite sums Σ(x=a..b) f(x) in Natural Textbook Display using SHIFT x.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "explain": "Press SHIFT (gold)."
+            },
+            {
+              "type": "key",
+              "key_id": "VAR_X",
+              "shift": "shift",
+              "function": "Σ",
+              "lcd_preview": "Σ(□, x=□..□)\n\n\n",
+              "explain": "SHIFT x inserts the 2D textbook summation template Σ (pp. 15–16)."
+            },
+            {
+              "type": "input",
+              "label": "Enter integrand x+1, press ►, lower 1, press ►, upper 5",
+              "lcd_preview": "Σ(x+1, x=1..5)\n\n\n",
+              "explain": "Use the dedicated x key for the dummy variable and ► to advance between fields (p. 16)."
+            },
+            {
+              "type": "key",
+              "key_id": "EQ",
+              "lcd_preview": "Σ(x+1, x=1..5)\n20\n\n",
+              "explain": "Press = to compute the exact sum (20; p. 16)."
+            }
+          ],
+          "result_state": {
+            "Display": "Exact finite summation value Σ f(x)"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "Note: Unlike the TI-30X Pro, the Casio fx-991EX does not include built-in GCD/LCM functions, but excels at 1-key FACT and Σ."
+        }
+      ]
+    },
+    {
+      "task_id": "graphing.units_convert",
+      "prerequisites": [
+        "Direct SHIFT 7 (47 CODATA Scientific Constants) and SHIFT 8 (40 NIST Metric Conversions) menus (User's Guide, p. 37)"
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "metric_conversion",
+          "label": "Metric Unit Conversion (SHIFT 8: 40 CONV)",
+          "summary": "Convert values across 40 built-in Length, Area, Volume, Mass, Velocity, Pressure, Energy, Power & Temperature pairs.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Enter value to convert (e.g. 5 for 5 cm → in)",
+              "lcd_preview": "5\n\n\n",
+              "explain": "Type the numeric magnitude first (p. 37)."
+            },
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "explain": "Press SHIFT (gold)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_8",
+              "shift": "shift",
+              "function": "CONV",
+              "lcd_preview": "1:Length   2:Area\n3:Volume   4:Mass\n5:Velocity 6:Pressure\n7:Energy   8:Power",
+              "explain": "SHIFT 8 (CONV) opens the categorized Metric Conversion menu (press ▼ for 9:Temperature; p. 37)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_1",
+              "lcd_preview": "1:in▶cm   2:cm▶in\n3:ft▶m    4:m▶ft\n5:yd▶m    6:m▶yd\n7:mile▶km 8:km▶mile",
+              "explain": "Select category (e.g. 1: Length), then press 2 (cm▶in) to append the conversion operator (p. 37)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_2",
+              "lcd_preview": "5cm▶in\n\n\n",
+              "explain": "Appends cm▶in directly after 5."
+            },
+            {
+              "type": "key",
+              "key_id": "EQ",
+              "lcd_preview": "5cm▶in\n1.968503937\n\n",
+              "explain": "Press = to display the converted result (1.9685 in; p. 37)."
+            }
+          ],
+          "result_state": {
+            "Display": "Converted value in target unit"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "Unlike the older fx-991ES PLUS (which required memorizing 2-digit codes like 02), the fx-991EX shows clean named category menus!"
+        },
+        {
+          "id": "scientific_constants",
+          "label": "47 Scientific Constants (SHIFT 7: CONST)",
+          "summary": "Insert any of 47 CODATA physical constants (c₀, h, Nₐ, k, g, ε₀, μ₀, R, etc.) by category.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "explain": "Press SHIFT (gold)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_7",
+              "shift": "shift",
+              "function": "CONST",
+              "lcd_preview": "1:Universal\n2:Electromagnetic\n3:Atomic&Nuclear\n4:Physico-Chem",
+              "explain": "SHIFT 7 (CONST) opens the 47-constant CODATA menu (Universal, Electromagnetic, Atomic&Nuclear, Physico-Chem, Adopted Values; p. 37)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_1",
+              "lcd_preview": "1:h    2:ℏ    3:c₀\n4:ε₀   5:μ₀   6:Z₀\n7:G    8:lₚ   9:tₚ",
+              "explain": "Press 1 (Universal) then 3 (c₀) to insert the speed of light symbol c₀ directly into your expression (p. 37)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_3",
+              "lcd_preview": "c₀\n\n\n",
+              "explain": "Inserts symbolic constant c₀."
+            },
+            {
+              "type": "key",
+              "key_id": "EQ",
+              "lcd_preview": "c₀\n299792458\n\n",
+              "explain": "Press = to evaluate (299,792,458 m/s; constants are dimensionless SI values on Casio ClassWiz; p. 37)."
+            }
+          ],
+          "result_state": {
+            "Display": "Exact CODATA SI numeric value of selected physical constant"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "Dedicated SHIFT 7 (CONST) and SHIFT 8 (CONV) keys make the fx-991EX noticeably quicker than hunting in CATALOG on the fx-9910CW."
+        }
+      ]
+    },
+    {
+      "task_id": "finance.percent_change",
+      "prerequisites": [
+        "Calculate mode (MENU 1); SHIFT Ans inserts the % operator (divides preceding value by 100; User's Guide, p. 11)"
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "percent_of",
+          "label": "Percentage of Base (y × x SHIFT %)",
+          "summary": "Calculate x% of base y (e.g. 150 × 20% = 30).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Enter 150 × 20",
+              "lcd_preview": "150×20\n\n\n",
+              "explain": "Type base × rate (p. 11)."
+            },
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "explain": "Press SHIFT (gold)."
+            },
+            {
+              "type": "key",
+              "key_id": "ANS",
+              "shift": "shift",
+              "function": "%",
+              "lcd_preview": "150×20%\n\n\n",
+              "explain": "SHIFT Ans appends % (equivalent to ×0.01; p. 11)."
+            },
+            {
+              "type": "key",
+              "key_id": "EQ",
+              "lcd_preview": "150×20%\n30\n\n",
+              "explain": "Press = to get 30 (p. 11)."
+            }
+          ],
+          "result_state": {
+            "Display": "y × (x / 100)"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "On the fx-991EX, % strictly multiplies by 0.01 (unlike desktop adding machines, 3500 − 25% computes 3500 − 0.25, NOT a 25% discount! p. 11)."
+        },
+        {
+          "id": "percent_ratio",
+          "label": "Percent of Total (part ÷ total SHIFT %)",
+          "summary": "Find what percentage part is of total (e.g. 660 ÷ 880% = 75%).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Enter 660 ÷ 880",
+              "lcd_preview": "660÷880\n\n\n",
+              "explain": "Type part ÷ total (p. 11)."
+            },
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "explain": "Press SHIFT (gold)."
+            },
+            {
+              "type": "key",
+              "key_id": "ANS",
+              "shift": "shift",
+              "function": "%",
+              "lcd_preview": "660÷880%\n\n\n",
+              "explain": "Dividing by 880% (= 8.80) automatically scales the ratio by 100 (p. 11)."
+            },
+            {
+              "type": "key",
+              "key_id": "EQ",
+              "lcd_preview": "660÷880%\n75\n\n",
+              "explain": "Press = to get 75 (meaning 75%; p. 11)."
+            }
+          ],
+          "result_state": {
+            "Display": "100 × part / total"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "Direct SHIFT Ans (%) saves multiple menu layers compared to SHIFT CATALOG → 7 on the fx-9910CW."
+        },
+        {
+          "id": "markup_discount",
+          "label": "Markup / Discount (base ± base × rate%)",
+          "summary": "Discount or mark up a base value explicitly (e.g. 3500 − 3500 × 25% = 2625).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Enter 3500 − 3500 × 25",
+              "lcd_preview": "3500−3500×25\n\n\n",
+              "explain": "Write the explicit discount/markup formula (or 3500×(1−25%); p. 11)."
+            },
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "explain": "Press SHIFT (gold)."
+            },
+            {
+              "type": "key",
+              "key_id": "ANS",
+              "shift": "shift",
+              "function": "%",
+              "lcd_preview": "3500−3500×25%\n\n\n",
+              "explain": "SHIFT Ans appends %."
+            },
+            {
+              "type": "key",
+              "key_id": "EQ",
+              "lcd_preview": "3500−3500×25%\n2625\n\n",
+              "explain": "Press = to get 2625 (p. 11)."
+            }
+          ],
+          "result_state": {
+            "Display": "Discounted or marked-up final amount"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "Percent change between old and new: (new − old) ÷ old% = (p. 11)."
+        }
+      ]
+    }
+  ]
+}

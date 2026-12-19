@@ -1,0 +1,226 @@
+{
+  "pack_id": "fx991ex.complex",
+  "calculator_id": "fx991ex",
+  "topic": "Mode 2 (Complex): a+bi & r∠θ Entry, Arithmetic, Conjugate, Argument, Abs & Polar ↔ Rectangular Conversion",
+  "manual_reference": "Casio fx-570EX / fx-991EX User's Guide (RJA532432-001V01), pp. 7, 18",
+  "procedures": [
+    {
+      "task_id": "complex.enter_and_inspect",
+      "prerequisites": [
+        "Mode 2 (Complex); top bar displays i (for a+bi default) or ∠ (for r∠θ default; User's Guide, p. 18)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "MENU",
+          "lcd_preview": "1:Calculate  2:Complex\n3:Base-N     4:Matrix\n5:Vector     6:Statistics\n",
+          "explain": "Press MENU (p. 4)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_2",
+          "lcd_preview": "Complex Mode (i)\n\n\n",
+          "explain": "Press 2 to enter Complex mode — ENG key now inputs the imaginary unit i directly (purple legend; p. 18)."
+        }
+      ],
+      "branches": [
+        {
+          "id": "enter_complex",
+          "label": "Enter a + bi & Magnitude (ENG i / SHIFT ( Abs)",
+          "summary": "Enter rectangular complex numbers using ENG for i, or compute |z| using SHIFT ( (Abs).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Type 2 + 3 then press ENG (for i)",
+              "lcd_preview": "2+3i\n\n\n",
+              "explain": "Press ENG directly (no SHIFT needed!) in Complex mode to insert i (p. 18)."
+            },
+            {
+              "type": "key",
+              "key_id": "ENG",
+              "shift": "cmplx",
+              "function": "i",
+              "lcd_preview": "2+3i\n2+3i\n\n",
+              "explain": "Press = to store into Ans (to compute |1+i| = √2, press SHIFT ( (Abs) 1 + ENG =; p. 18)."
+            }
+          ],
+          "result_state": {
+            "Display": "Complex value a + bi (or |z| via SHIFT ( Abs)"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "On the fx-991EX, ENG inputs i in 1 unshifted keypress in Complex mode (vs. SHIFT 9 on the fx-9910CW)."
+        },
+        {
+          "id": "inspect_optn",
+          "label": "Inspect Arg, Conjg, ReP & ImP (OPTN 1–4)",
+          "summary": "Extract Argument (1), Conjugate (2), Real Part (3), or Imaginary Part (4) directly from OPTN.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "OPTN",
+              "lcd_preview": "1:Argument\n2:Conjugate\n3:Real Part\n4:Imaginary Part",
+              "explain": "Press OPTN in Complex mode for 1:arg(, 2:Conjg(, 3:ReP(, 4:ImP( (p. 18)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_2",
+              "lcd_preview": "Conjg(2+3i)\n\n\n",
+              "explain": "Select 2 (Conjg), 1 (arg), 3 (ReP), or 4 (ImP), enter z + ), and press = (p. 18)."
+            },
+            {
+              "type": "key",
+              "key_id": "EQ",
+              "lcd_preview": "Conjg(2+3i)\n2−3i\n\n",
+              "explain": "Press = to display the inspected result (2−3i; p. 18)."
+            }
+          ],
+          "result_state": {
+            "Display": "arg(z) ∈ (−180°, 180°], Conjg(z), ReP(z), or ImP(z)"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "CALC also works inside Complex mode for evaluating complex formulas like A + Bi across multiple inputs (p. 18)."
+        }
+      ]
+    },
+    {
+      "task_id": "complex.arithmetic",
+      "prerequisites": [
+        "Mode 2 (Complex) active (MENU 2); supports +, −, ×, ÷, reciprocals, and integer powers (a+bi)ⁿ for |n| < 10¹⁰ (User's Guide, p. 18)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "MENU",
+          "lcd_preview": "1:Calculate  2:Complex\n3:Base-N     4:Matrix\n",
+          "explain": "Ensure Mode 2 (Complex) is active (p. 18)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_2",
+          "lcd_preview": "Complex Mode (i)\n\n\n",
+          "explain": "Press 2 for Complex mode."
+        },
+        {
+          "type": "input",
+          "label": "Enter complex expression (e.g. (1+i)⁴ + (1−i)² using ENG for i)",
+          "lcd_preview": "(1+i)⁴+(1−i)²\n\n\n",
+          "explain": "Use standard +, −, ×, ÷, □/□ stacked fractions, x², x³, x□ (integer powers), and ENG for i (p. 18)."
+        },
+        {
+          "type": "key",
+          "key_id": "EQ",
+          "lcd_preview": "(1+i)⁴+(1−i)²\n−4−2i\n\n",
+          "explain": "Press = to evaluate (press S⇔D to toggle exact fraction/surd components ↔ decimal; p. 18)."
+        }
+      ],
+      "result_state": {
+        "Display": "Exact or decimal complex result in active Complex output format (a+bi or r∠θ)"
+      },
+      "hidden_registers_used": [
+        "Ans"
+      ],
+      "notes": "Mixed rectangular and polar operands (e.g. (3+4i) ÷ 2∠30) work seamlessly in the same expression (p. 18)."
+    },
+    {
+      "task_id": "complex.polar_rect",
+      "prerequisites": [
+        "Mode 2 (Complex) active (MENU 2); check Degree/Radian angle unit before using ∠ (User's Guide, pp. 7, 18)"
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "enter_polar_phasor",
+          "label": "Enter Polar Phasor r∠θ (SHIFT ENG: ∠)",
+          "summary": "Enter phasors directly using SHIFT ENG (∠) and auto-convert to a+bi (or r∠θ per SETUP).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Enter magnitude r (e.g. 2)",
+              "lcd_preview": "2\n\n\n",
+              "explain": "Type modulus r first (p. 18)."
+            },
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "explain": "Press SHIFT (gold)."
+            },
+            {
+              "type": "key",
+              "key_id": "ENG",
+              "shift": "shift",
+              "function": "← / ∠",
+              "lcd_preview": "2∠\n\n\n",
+              "explain": "SHIFT ENG inserts the polar angle symbol ∠ in Complex mode (p. 18)."
+            },
+            {
+              "type": "input",
+              "label": "Enter angle θ (e.g. 45 in Degree mode)",
+              "lcd_preview": "2∠45\n\n\n",
+              "explain": "Type phase angle θ."
+            },
+            {
+              "type": "key",
+              "key_id": "EQ",
+              "lcd_preview": "2∠45\n√(2)+√(2)i\n\n",
+              "explain": "Press = to display in rectangular form √2+√2i (press S⇔D for 1.4142+1.4142i; p. 18)."
+            }
+          ],
+          "result_state": {
+            "Display": "Converted complex number in active Complex format"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "Change the default Complex result display (a+bi vs r∠θ) via SHIFT MENU → ▼ → 2: Complex (p. 7)."
+        },
+        {
+          "id": "convert_output_optn",
+          "label": "One-Shot Convert (OPTN ▼ → 1: ▶r∠θ / 2: ▶a+bi)",
+          "summary": "Override output format for a single calculation by appending ▶r∠θ or ▶a+bi from OPTN ▼.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Enter complex value or Ans (e.g. √(2)►+√(2)►i)",
+              "lcd_preview": "√(2)+√(2)i\n\n\n",
+              "explain": "Type the complex number (or Ans) to convert (p. 18)."
+            },
+            {
+              "type": "key",
+              "key_id": "OPTN",
+              "explain": "Press OPTN then ▼ to reach the Complex format converters (p. 18)."
+            },
+            {
+              "type": "key",
+              "key_id": "DOWN",
+              "lcd_preview": "1:▶r∠θ\n2:▶a+bi\n",
+              "explain": "Press 1 (▶r∠θ) to convert rectangular → polar, or 2 (▶a+bi) to convert polar → rectangular (p. 18)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_1",
+              "lcd_preview": "√(2)+√(2)i▶r∠θ\n\n\n",
+              "explain": "Appends ▶r∠θ to force polar output."
+            },
+            {
+              "type": "key",
+              "key_id": "EQ",
+              "lcd_preview": "√(2)+√(2)i▶r∠θ\n2∠45\n\n",
+              "explain": "Press = to display 2∠45 (p. 18)."
+            }
+          ],
+          "result_state": {
+            "Display": "Explicitly converted r∠θ or a+bi complex result"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "OPTN ▼ → 1 / 2 lets you mix rectangular and polar outputs freely without touching SETUP (p. 18)."
+        }
+      ]
+    }
+  ]
+}

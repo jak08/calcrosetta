@@ -1,0 +1,445 @@
+{
+  "pack_id": "fx991ex.basics",
+  "calculator_id": "fx991ex",
+  "topic": "Mode 1 (Calculate): History/Replay, Display Formats (S⇔D / SETUP / ENG), Angle Modes & Persistent Variables (A–F, x, y, M)",
+  "manual_reference": "Casio fx-570EX / fx-991EX User's Guide (RJA532432-001V01), pp. 4–14",
+  "procedures": [
+    {
+      "task_id": "basics.stack_manipulation",
+      "prerequisites": [
+        "Calculate mode (MENU 1); algebraic Natural-VPAM calculator — uses multi-line Calculation History, Replay, Ans/PreAns, and UNDO instead of an RPN stack"
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "history_replay",
+          "label": "History & Expression Replay (▲/▼, ◄/►)",
+          "summary": "Scroll previous calculations with ▲/▼ or press ◄/► immediately after = to edit and re-run the last expression.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "UP",
+              "lcd_preview": "4×3+2\n14\n\n",
+              "explain": "Press ▲ or ▼ to scroll back through Calculation History (indicated by ▲/▼ annunciators at the top; pp. 12–13)."
+            },
+            {
+              "type": "key",
+              "key_id": "LEFT",
+              "lcd_preview": "4×3+2|\n\n\n",
+              "explain": "Press ◄ or ► to move the cursor into the displayed expression, edit with DEL / SHIFT INS, and press = to recompute (p. 12)."
+            },
+            {
+              "type": "key",
+              "key_id": "ALPHA",
+              "explain": "Press ALPHA (red) before DEL for UNDO (MathI/MathO or MathI/DecimalO only; press ALPHA DEL again to redo; p. 9)."
+            },
+            {
+              "type": "key",
+              "key_id": "DEL",
+              "shift": "alpha",
+              "function": "UNDO",
+              "lcd_preview": "4×3+2|\n(Last edit undone)\n\n",
+              "explain": "ALPHA DEL (UNDO) reverts accidental deletions or edits in Natural Textbook mode (p. 9)."
+            }
+          ],
+          "result_state": {
+            "History": "Previous expressions edited or restored via ▲/▼, ◄/►, and ALPHA UNDO"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "Unlike the newer fx-9910CW, the fx-991EX puts UNDO directly on ALPHA DEL and uses a single-key = execute button (p. 9)."
+        },
+        {
+          "id": "ans_preans",
+          "label": "Chain with Ans & PreAns (Last 2 Results)",
+          "summary": "Reference the previous result via Ans or the second-most-recent result via ALPHA Ans (PreAns) in Calculate mode.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "ANS",
+              "lcd_preview": "Ans+10\n\n\n",
+              "explain": "Press Ans to insert the most recent calculation result (or press +, −, ×, ÷ right after = to auto-prepend Ans; p. 13)."
+            },
+            {
+              "type": "key",
+              "key_id": "ALPHA",
+              "explain": "Press ALPHA (red) to access PreAns on the Ans key."
+            },
+            {
+              "type": "key",
+              "key_id": "ANS",
+              "shift": "alpha",
+              "function": "PreAns",
+              "lcd_preview": "Ans+PreAns\n(Fibonacci step!)\n\n",
+              "explain": "ALPHA Ans inserts PreAns (the result before Ans) — ideal for two-term recurrence relations like Ans + PreAns (Calculate mode; p. 13)."
+            },
+            {
+              "type": "key",
+              "key_id": "EQ",
+              "lcd_preview": "Ans+PreAns\n21\n\n",
+              "explain": "Press = repeatedly to iterate using live Ans and PreAns updates."
+            }
+          ],
+          "result_state": {
+            "Ans / PreAns": "Last two results automatically cascaded on each = press"
+          },
+          "hidden_registers_used": [
+            "Ans",
+            "PreAns"
+          ],
+          "notes": "PreAns is unique to the fx-991EX/570EX (removed on the newer fx-9910CW!) and makes Fibonacci and secant iterations effortless."
+        }
+      ]
+    },
+    {
+      "task_id": "basics.display_formats",
+      "prerequisites": [
+        "Default setup is MathI/MathO (exact fractions/√/π) and Norm 1 (User's Guide, pp. 5–11)"
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "sd_exact_decimal",
+          "label": "Exact ↔ Decimal Toggle (S⇔D & SHIFT ≈)",
+          "summary": "Instantly toggle any exact fraction, √, or π answer to decimal with one S⇔D press, or force decimal on evaluation via SHIFT = (≈).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "SD",
+              "lcd_preview": "π÷6\n0.5235987756\n(S⇔D ↔ π/6)\n",
+              "explain": "Press S⇔D after = to toggle immediately between exact textbook form (π/6, √2, 3/8) and decimal (p. 10)."
+            },
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "explain": "Or press SHIFT = (≈) instead of = to evaluate directly to decimal while staying in MathI/MathO mode (p. 10)."
+            },
+            {
+              "type": "key",
+              "key_id": "EQ",
+              "shift": "shift",
+              "function": "≈",
+              "lcd_preview": "√(2)\n1.414213562\n\n",
+              "explain": "SHIFT = (≈) evaluates straight to a decimal without changing global Input/Output settings (p. 10)."
+            }
+          ],
+          "result_state": {
+            "Display": "Exact symbolic radical/fraction/π ↔ decimal"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "Compared to the fx-9910CW's FORMAT menu, the fx-991EX's dedicated S⇔D key toggles exact ↔ decimal in a single keypress!"
+        },
+        {
+          "id": "setup_fix",
+          "label": "Fixed Decimals (SETUP → 3: Number Format → 1: Fix)",
+          "summary": "Round displayed results to a fixed number of decimal places (0–9).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "explain": "Press SHIFT (gold)."
+            },
+            {
+              "type": "key",
+              "key_id": "MENU",
+              "shift": "shift",
+              "function": "SETUP",
+              "lcd_preview": "1:Input/Output\n2:Angle Unit\n3:Number Format\n4:Engineer Symbol",
+              "explain": "SHIFT MENU opens SETUP (p. 6)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_3",
+              "lcd_preview": "Number Format\n1:Fix\n2:Sci\n3:Norm",
+              "explain": "Press 3 for Number Format (p. 6)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_1",
+              "lcd_preview": "Fix: Select 0~9?\n\n\n",
+              "explain": "Press 1 (Fix) then enter 0–9 decimal places (e.g. 3 for 14.286; FIX indicator lights up; p. 6)."
+            }
+          ],
+          "result_state": {
+            "Format": "FIX 0–9 active (internal precision remains 15 digits)"
+          },
+          "hidden_registers_used": [],
+          "notes": "Use SHIFT 0 (Rnd) to round the internal stored value to match the Fix display setting (p. 16)."
+        },
+        {
+          "id": "setup_sci",
+          "label": "Scientific Notation (SETUP → 3 → 2: Sci)",
+          "summary": "Display results with a fixed number of significant digits (1–10; enter 0 for 10).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "explain": "Press SHIFT (gold)."
+            },
+            {
+              "type": "key",
+              "key_id": "MENU",
+              "shift": "shift",
+              "function": "SETUP",
+              "lcd_preview": "1:Input/Output\n2:Angle Unit\n3:Number Format\n4:Engineer Symbol",
+              "explain": "SHIFT MENU opens SETUP (p. 6)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_3",
+              "lcd_preview": "Number Format\n1:Fix\n2:Sci\n3:Norm",
+              "explain": "Press 3 for Number Format."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_2",
+              "lcd_preview": "Sci: Select 0~9?\n(0 = 10 sig figs)\n\n",
+              "explain": "Press 2 (Sci) then enter 1–9 significant digits (or 0 for 10; SCI indicator lights up; pp. 6–7)."
+            }
+          ],
+          "result_state": {
+            "Format": "SCI active with specified significant figures"
+          },
+          "hidden_registers_used": [],
+          "notes": "Press SHIFT MENU → 3 → 3 (Norm) → 1 or 2 to return to normal floating notation."
+        },
+        {
+          "id": "eng_shift",
+          "label": "Engineering Exponent Shift (ENG / SHIFT ←) & Norm",
+          "summary": "Shift any displayed result across powers of 10³ (k, M, m, μ) with ENG / SHIFT ENG, or reset to Norm 1 / Norm 2.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "ENG",
+              "lcd_preview": "1234\n1.234×10³\n(ENG shifts ×10³ right)\n",
+              "explain": "Press ENG after = to step the exponent down by 3 (1.234×10³ → 1234×10⁰; or 1.234k when Engineer Symbol is On in SETUP 4; p. 11)."
+            },
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "explain": "Press SHIFT before ENG to shift the engineering exponent left (up by 3)."
+            },
+            {
+              "type": "key",
+              "key_id": "ENG",
+              "shift": "shift",
+              "function": "← / ∠",
+              "lcd_preview": "1234\n0.001234×10⁶\n(SHIFT ← shifts left)\n",
+              "explain": "SHIFT ENG (←) shifts the exponent up by 3 (e.g. 1.234×10³ → 0.001234×10⁶; use SHIFT MENU → 3 → 3 → 1/2 for Norm 1/Norm 2; pp. 7, 11)."
+            }
+          ],
+          "result_state": {
+            "Display": "Engineering multiple-of-3 exponent (or SI prefix when SETUP 4 Engineer Symbol = On)"
+          },
+          "hidden_registers_used": [],
+          "notes": "Dedicated ENG / SHIFT ← keys are a major workflow win on the fx-991EX vs. navigating FORMAT on the fx-9910CW!"
+        }
+      ]
+    },
+    {
+      "task_id": "basics.angle_modes",
+      "prerequisites": [
+        "Top status bar displays D (Degree), R (Radian), or G (Gradian) (User's Guide, p. 6)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "explain": "Press SHIFT (gold)."
+        },
+        {
+          "type": "key",
+          "key_id": "MENU",
+          "shift": "shift",
+          "function": "SETUP",
+          "lcd_preview": "1:Input/Output\n2:Angle Unit\n3:Number Format\n4:Engineer Symbol",
+          "explain": "SHIFT MENU opens SETUP (p. 6)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_2",
+          "lcd_preview": "Angle Unit\n1:Degree\n2:Radian\n3:Gradian",
+          "explain": "Press 2 for Angle Unit (p. 6)."
+        }
+      ],
+      "branches": [
+        {
+          "id": "deg_mode",
+          "label": "Degree (1: D)",
+          "summary": "Set default angle unit to decimal Degrees (360° per circle).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "NUM_1",
+              "lcd_preview": "Angle Unit: Degree\n(Top bar shows D)\n\n",
+              "explain": "Press 1 to activate Degree mode (D indicator appears in top bar; p. 6)."
+            }
+          ],
+          "result_state": {
+            "Status Bar": "D (Degree mode active)"
+          },
+          "hidden_registers_used": [],
+          "notes": "You can override any single input angle without changing global mode via OPTN → 2: Angle Unit (°, r, g; p. 14)."
+        },
+        {
+          "id": "rad_mode",
+          "label": "Radian (2: R)",
+          "summary": "Set default angle unit to Radians (2π per circle; required for calculus ∫ and d/dx of trig functions).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "NUM_2",
+              "lcd_preview": "Angle Unit: Radian\n(Top bar shows R)\n\n",
+              "explain": "Press 2 to activate Radian mode (R indicator appears in top bar; pp. 6, 15)."
+            }
+          ],
+          "result_state": {
+            "Status Bar": "R (Radian mode active)"
+          },
+          "hidden_registers_used": [],
+          "notes": "Always switch to Radian mode before computing numerical integrals (∫□) or derivatives (d/dx) of trig functions (p. 15)."
+        },
+        {
+          "id": "grad_mode",
+          "label": "Gradian (3: G)",
+          "summary": "Set default angle unit to Gradians (400 grad per circle).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "NUM_3",
+              "lcd_preview": "Angle Unit: Gradian\n(Top bar shows G)\n\n",
+              "explain": "Press 3 to activate Gradian mode (G indicator appears in top bar; p. 6)."
+            }
+          ],
+          "result_state": {
+            "Status Bar": "G (Gradian mode active)"
+          },
+          "hidden_registers_used": [],
+          "notes": "100 grad = 90° = π/2 rad."
+        }
+      ]
+    },
+    {
+      "task_id": "basics.storage_recall_arithmetic",
+      "prerequisites": [
+        "9 persistent memories: A–F (row 4), x ()), y (S⇔D), and independent accumulator M (M+); values persist across AC and power off (User's Guide, pp. 13–14)"
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "store_var",
+          "label": "Store into Variable (STO + A–F, x, y, M)",
+          "summary": "Store a number or expression directly into A–F, x, y, or M with just 2 keypresses (no ALPHA needed after STO!).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Enter expression or value (e.g. 3+5)",
+              "lcd_preview": "3+5\n\n\n",
+              "explain": "Type the value or expression to store (p. 13)."
+            },
+            {
+              "type": "key",
+              "key_id": "STO",
+              "lcd_preview": "3+5\n(STO indicator ON)\n\n",
+              "explain": "Press STO directly (unshifted!). The STO indicator lights up while waiting for a letter key (p. 13)."
+            },
+            {
+              "type": "key",
+              "key_id": "NEG",
+              "shift": "alpha",
+              "function": "A",
+              "lcd_preview": "3+5→A\n8\n\n",
+              "explain": "Press (−) for A (or ° ′ ″=B, x⁻¹=C, sin=D, cos=E, tan=F, )=x, S⇔D=y, M+=M) — NO ALPHA press needed after STO! (p. 13)."
+            }
+          ],
+          "result_state": {
+            "Variable A": "Stores evaluated value (8) and persists across mode switches"
+          },
+          "hidden_registers_used": [
+            "A",
+            "Ans"
+          ],
+          "notes": "Major speed upgrade vs. both fx-991ES PLUS and fx-9910CW: STO is unshifted and immediately accepts the letter key without pressing ALPHA!"
+        },
+        {
+          "id": "recall_table",
+          "label": "View All Variables (SHIFT STO: RECALL) or Use ALPHA",
+          "summary": "Inspect all 9 variables (A–F, x, y, M) at once on the RECALL summary screen, or insert a variable into a formula with ALPHA.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "explain": "Press SHIFT (gold)."
+            },
+            {
+              "type": "key",
+              "key_id": "STO",
+              "shift": "shift",
+              "function": "RECALL",
+              "lcd_preview": "A=8     B=0     C=0\nD=0     E=0     F=0\nx=0     y=0     M=0\n",
+              "explain": "SHIFT STO (RECALL) displays all 9 stored variables simultaneously! Press any variable key + = to recall it, or AC to close (p. 13)."
+            },
+            {
+              "type": "key",
+              "key_id": "ALPHA",
+              "explain": "To use variable A inside a formula, press ALPHA then (−) (or press the dedicated x key directly for x; p. 13)."
+            },
+            {
+              "type": "key",
+              "key_id": "NEG",
+              "shift": "alpha",
+              "function": "A",
+              "lcd_preview": "A×10\n80\n\n",
+              "explain": "ALPHA (−) inserts A into the calculation (press SHIFT 9 → 2: Memory → = to clear all memories at once; pp. 13–14)."
+            }
+          ],
+          "result_state": {
+            "Display": "All 9 variable values visible at a glance on RECALL screen"
+          },
+          "hidden_registers_used": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "x",
+            "y",
+            "M"
+          ],
+          "notes": "The dedicated x key (top-right below ON) inserts x in 1 keypress without pressing ALPHA."
+        },
+        {
+          "id": "memory_m_arith",
+          "label": "Independent Memory Accumulator (M+ / SHIFT M−)",
+          "summary": "Add or subtract expression results directly to/from independent memory M without overwriting Ans.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Enter value to add to M (e.g. 10×5)",
+              "lcd_preview": "10×5\n\n\n",
+              "explain": "Enter the expression whose result should be added to M (clear M first with 0 STO M+; p. 13)."
+            },
+            {
+              "type": "key",
+              "key_id": "MPLUS",
+              "lcd_preview": "10×5→M+\n50\n(M indicator ON)\n",
+              "explain": "Press M+ to evaluate and add to M (or press SHIFT M+ for M− to subtract from M; M annunciator lights whenever M ≠ 0; p. 13)."
+            }
+          ],
+          "result_state": {
+            "M": "M ← M + result (or M − result via SHIFT M−)"
+          },
+          "hidden_registers_used": [
+            "M",
+            "Ans"
+          ],
+          "notes": "Recall M via SHIFT STO M+ = or inside formulas via ALPHA M+; clear with 0 STO M+ (p. 13)."
+        }
+      ]
+    }
+  ]
+}

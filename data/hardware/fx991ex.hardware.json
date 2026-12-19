@@ -1,0 +1,666 @@
+{
+  "id": "fx991ex",
+  "name": "Casio fx-991EX",
+  "brand": "Casio",
+  "year": 2015,
+  "paradigm": "Natural-VPAM",
+  "summary": "ClassWiz 1st-Generation Natural Textbook Display scientific calculator (552 functions) with high-res 4-line dot-matrix LCD, 12 icon MENU modes (1–9, A–C), direct OPTN, CALC/SOLVE, ∫□, S⇔D, SHIFT 7 CONST / SHIFT 8 CONV, 4×4 matrices, 3D vectors, 45×5 spreadsheet, and SHIFT OPTN QR code generation.",
+  "dimensions": {
+    "orientation": "portrait",
+    "width_mm": 77,
+    "height_mm": 166,
+    "max_width_px": 380
+  },
+  "theme": {
+    "body_bg": "#1a1d24",
+    "bezel_bg": "#252a34",
+    "key_bg": "#12151c",
+    "key_text": "#f3f4f6",
+    "accent": "#eab308"
+  },
+  "display": {
+    "type": "dot-matrix",
+    "lines": 4,
+    "has_soft_menus": false,
+    "soft_menu_slots": 0,
+    "default_text": "0\n\n\n",
+    "bg_color": "#cfdbe0",
+    "text_color": "#111b24",
+    "font_style": "dot-matrix",
+    "text_align": "left",
+    "annunciators": [
+      "S",
+      "A",
+      "M",
+      "STO",
+      "D",
+      "R",
+      "G",
+      "Math",
+      "▼"
+    ]
+  },
+  "shift_layers": {
+    "shift": {
+      "label": "SHIFT",
+      "color": "#facc15",
+      "position": "above"
+    },
+    "alpha": {
+      "label": "ALPHA",
+      "color": "#fb7185",
+      "position": "above"
+    },
+    "base": {
+      "label": "BASE",
+      "color": "#38bdf8",
+      "position": "below"
+    },
+    "cmplx": {
+      "label": "CMPLX",
+      "color": "#c084fc",
+      "position": "below"
+    }
+  },
+  "grid": {
+    "columns": 30,
+    "row_height_px": 46
+  },
+  "register_map": [
+    {
+      "register": "A",
+      "meaning": "Persistent variable A",
+      "recall_hint": "STO (−) to store; ALPHA (−) or SHIFT STO (−) to recall"
+    },
+    {
+      "register": "B",
+      "meaning": "Persistent variable B",
+      "recall_hint": "STO ° ′ ″ to store; ALPHA ° ′ ″ to recall"
+    },
+    {
+      "register": "C",
+      "meaning": "Persistent variable C",
+      "recall_hint": "STO x⁻¹ to store; ALPHA x⁻¹ to recall"
+    },
+    {
+      "register": "D",
+      "meaning": "Persistent variable D",
+      "recall_hint": "STO sin to store; ALPHA sin to recall"
+    },
+    {
+      "register": "E",
+      "meaning": "Persistent variable E",
+      "recall_hint": "STO cos to store; ALPHA cos to recall"
+    },
+    {
+      "register": "F",
+      "meaning": "Persistent variable F",
+      "recall_hint": "STO tan to store; ALPHA tan to recall"
+    },
+    {
+      "register": "x",
+      "meaning": "Persistent variable x (also Pol r / Rec x result)",
+      "recall_hint": "x key, ALPHA ), or STO )"
+    },
+    {
+      "register": "y",
+      "meaning": "Persistent variable y (also Pol θ / Rec y result)",
+      "recall_hint": "ALPHA S⇔D or STO S⇔D"
+    },
+    {
+      "register": "M",
+      "meaning": "Independent memory M (accumulated by M+ / SHIFT M−)",
+      "recall_hint": "M+ / SHIFT M+, STO M+, ALPHA M+"
+    },
+    {
+      "register": "Ans",
+      "meaning": "Most recent calculation result",
+      "recall_hint": "Ans key"
+    },
+    {
+      "register": "PreAns",
+      "meaning": "Second-most-recent calculation result (Calculate mode)",
+      "recall_hint": "ALPHA Ans"
+    },
+    {
+      "register": "MatA",
+      "meaning": "Matrix variable A (up to 4×4)",
+      "recall_hint": "MENU 4 (Matrix) → OPTN → 3: MatA"
+    },
+    {
+      "register": "MatB",
+      "meaning": "Matrix variable B (up to 4×4)",
+      "recall_hint": "MENU 4 (Matrix) → OPTN → 4: MatB"
+    },
+    {
+      "register": "MatC",
+      "meaning": "Matrix variable C (up to 4×4)",
+      "recall_hint": "MENU 4 (Matrix) → OPTN → 5: MatC"
+    },
+    {
+      "register": "MatD",
+      "meaning": "Matrix variable D (up to 4×4)",
+      "recall_hint": "MENU 4 (Matrix) → OPTN → 6: MatD"
+    },
+    {
+      "register": "VctA",
+      "meaning": "Vector variable A (2D or 3D)",
+      "recall_hint": "MENU 5 (Vector) → OPTN → 3: VctA"
+    },
+    {
+      "register": "VctB",
+      "meaning": "Vector variable B (2D or 3D)",
+      "recall_hint": "MENU 5 (Vector) → OPTN → 4: VctB"
+    },
+    {
+      "register": "VctC",
+      "meaning": "Vector variable C (2D or 3D)",
+      "recall_hint": "MENU 5 (Vector) → OPTN → 5: VctC"
+    },
+    {
+      "register": "VctD",
+      "meaning": "Vector variable D (2D or 3D)",
+      "recall_hint": "MENU 5 (Vector) → OPTN → 6: VctD"
+    }
+  ],
+  "keys": [
+    {
+      "id": "SHIFT",
+      "label": "SHIFT",
+      "row": 1,
+      "col": 1,
+      "col_span": 5,
+      "is_shift": "shift",
+      "style": "shift-f"
+    },
+    {
+      "id": "ALPHA",
+      "label": "ALPHA",
+      "row": 1,
+      "col": 6,
+      "col_span": 5,
+      "is_shift": "alpha",
+      "style": "shift-orange"
+    },
+    {
+      "id": "UP",
+      "label": "▲",
+      "row": 1,
+      "col": 14,
+      "col_span": 4,
+      "style": "dark"
+    },
+    {
+      "id": "MENU",
+      "label": "MENU",
+      "row": 1,
+      "col": 21,
+      "col_span": 5,
+      "style": "dark",
+      "shifts": {
+        "shift": "SETUP"
+      }
+    },
+    {
+      "id": "ON",
+      "label": "ON",
+      "row": 1,
+      "col": 26,
+      "col_span": 5,
+      "style": "dark"
+    },
+    {
+      "id": "OPTN",
+      "label": "OPTN",
+      "row": 2,
+      "col": 1,
+      "col_span": 5,
+      "style": "dark",
+      "shifts": {
+        "shift": "QR"
+      }
+    },
+    {
+      "id": "CALC",
+      "label": "CALC",
+      "row": 2,
+      "col": 6,
+      "col_span": 5,
+      "style": "dark",
+      "shifts": {
+        "shift": "SOLVE",
+        "alpha": "="
+      }
+    },
+    {
+      "id": "LEFT",
+      "label": "◄",
+      "row": 2,
+      "col": 11,
+      "col_span": 3,
+      "style": "dark"
+    },
+    {
+      "id": "DOWN",
+      "label": "▼",
+      "row": 2,
+      "col": 14,
+      "col_span": 4,
+      "style": "dark"
+    },
+    {
+      "id": "RIGHT",
+      "label": "►",
+      "row": 2,
+      "col": 18,
+      "col_span": 3,
+      "style": "dark"
+    },
+    {
+      "id": "INT",
+      "label": "∫□",
+      "row": 2,
+      "col": 21,
+      "col_span": 5,
+      "style": "dark",
+      "shifts": {
+        "shift": "d/dx",
+        "alpha": ":"
+      }
+    },
+    {
+      "id": "VAR_X",
+      "label": "x",
+      "row": 2,
+      "col": 26,
+      "col_span": 5,
+      "style": "dark",
+      "shifts": {
+        "shift": "Σ"
+      }
+    },
+    {
+      "id": "FRAC",
+      "label": "□/□",
+      "row": 3,
+      "col": 1,
+      "col_span": 5,
+      "shifts": {
+        "shift": "□ □/□"
+      }
+    },
+    {
+      "id": "SQRT",
+      "label": "√□",
+      "row": 3,
+      "col": 6,
+      "col_span": 5,
+      "shifts": {
+        "shift": "³√□"
+      }
+    },
+    {
+      "id": "SQ",
+      "label": "x²",
+      "row": 3,
+      "col": 11,
+      "col_span": 5,
+      "shifts": {
+        "shift": "x³",
+        "base": "DEC"
+      }
+    },
+    {
+      "id": "POW",
+      "label": "x□",
+      "row": 3,
+      "col": 16,
+      "col_span": 5,
+      "shifts": {
+        "shift": "ˣ√□",
+        "base": "HEX"
+      }
+    },
+    {
+      "id": "LOG_BASE",
+      "label": "log□",
+      "row": 3,
+      "col": 21,
+      "col_span": 5,
+      "shifts": {
+        "shift": "10□",
+        "base": "BIN"
+      }
+    },
+    {
+      "id": "LN",
+      "label": "ln",
+      "row": 3,
+      "col": 26,
+      "col_span": 5,
+      "shifts": {
+        "shift": "e□",
+        "base": "OCT"
+      }
+    },
+    {
+      "id": "NEG",
+      "label": "(−)",
+      "row": 4,
+      "col": 1,
+      "col_span": 5,
+      "shifts": {
+        "shift": "log",
+        "alpha": "A"
+      }
+    },
+    {
+      "id": "DMS",
+      "label": "° ′ ″",
+      "row": 4,
+      "col": 6,
+      "col_span": 5,
+      "shifts": {
+        "shift": "FACT",
+        "alpha": "B"
+      }
+    },
+    {
+      "id": "INV",
+      "label": "x⁻¹",
+      "row": 4,
+      "col": 11,
+      "col_span": 5,
+      "shifts": {
+        "shift": "x!",
+        "alpha": "C"
+      }
+    },
+    {
+      "id": "SIN",
+      "label": "sin",
+      "row": 4,
+      "col": 16,
+      "col_span": 5,
+      "shifts": {
+        "shift": "sin⁻¹",
+        "alpha": "D"
+      }
+    },
+    {
+      "id": "COS",
+      "label": "cos",
+      "row": 4,
+      "col": 21,
+      "col_span": 5,
+      "shifts": {
+        "shift": "cos⁻¹",
+        "alpha": "E"
+      }
+    },
+    {
+      "id": "TAN",
+      "label": "tan",
+      "row": 4,
+      "col": 26,
+      "col_span": 5,
+      "shifts": {
+        "shift": "tan⁻¹",
+        "alpha": "F"
+      }
+    },
+    {
+      "id": "STO",
+      "label": "STO",
+      "row": 5,
+      "col": 1,
+      "col_span": 5,
+      "shifts": {
+        "shift": "RECALL"
+      }
+    },
+    {
+      "id": "ENG",
+      "label": "ENG",
+      "row": 5,
+      "col": 6,
+      "col_span": 5,
+      "shifts": {
+        "shift": "← / ∠",
+        "cmplx": "i"
+      }
+    },
+    {
+      "id": "LPAREN",
+      "label": "(",
+      "row": 5,
+      "col": 11,
+      "col_span": 5,
+      "shifts": {
+        "shift": "Abs"
+      }
+    },
+    {
+      "id": "RPAREN",
+      "label": ")",
+      "row": 5,
+      "col": 16,
+      "col_span": 5,
+      "shifts": {
+        "shift": ",",
+        "alpha": "x"
+      }
+    },
+    {
+      "id": "SD",
+      "label": "S⇔D",
+      "row": 5,
+      "col": 21,
+      "col_span": 5,
+      "shifts": {
+        "shift": "ab/c",
+        "alpha": "y"
+      }
+    },
+    {
+      "id": "MPLUS",
+      "label": "M+",
+      "row": 5,
+      "col": 26,
+      "col_span": 5,
+      "shifts": {
+        "shift": "M−",
+        "alpha": "M"
+      }
+    },
+    {
+      "id": "NUM_7",
+      "label": "7",
+      "row": 6,
+      "col": 1,
+      "col_span": 6,
+      "shifts": {
+        "shift": "CONST"
+      }
+    },
+    {
+      "id": "NUM_8",
+      "label": "8",
+      "row": 6,
+      "col": 7,
+      "col_span": 6,
+      "shifts": {
+        "shift": "CONV"
+      }
+    },
+    {
+      "id": "NUM_9",
+      "label": "9",
+      "row": 6,
+      "col": 13,
+      "col_span": 6,
+      "shifts": {
+        "shift": "RESET"
+      }
+    },
+    {
+      "id": "DEL",
+      "label": "DEL",
+      "row": 6,
+      "col": 19,
+      "col_span": 6,
+      "style": "shift-g",
+      "shifts": {
+        "shift": "INS",
+        "alpha": "UNDO"
+      }
+    },
+    {
+      "id": "AC",
+      "label": "AC",
+      "row": 6,
+      "col": 25,
+      "col_span": 6,
+      "style": "shift-g",
+      "shifts": {
+        "shift": "OFF"
+      }
+    },
+    {
+      "id": "NUM_4",
+      "label": "4",
+      "row": 7,
+      "col": 1,
+      "col_span": 6
+    },
+    {
+      "id": "NUM_5",
+      "label": "5",
+      "row": 7,
+      "col": 7,
+      "col_span": 6
+    },
+    {
+      "id": "NUM_6",
+      "label": "6",
+      "row": 7,
+      "col": 13,
+      "col_span": 6
+    },
+    {
+      "id": "MUL",
+      "label": "×",
+      "row": 7,
+      "col": 19,
+      "col_span": 6,
+      "shifts": {
+        "shift": "nPr"
+      }
+    },
+    {
+      "id": "DIV",
+      "label": "÷",
+      "row": 7,
+      "col": 25,
+      "col_span": 6,
+      "shifts": {
+        "shift": "nCr"
+      }
+    },
+    {
+      "id": "NUM_1",
+      "label": "1",
+      "row": 8,
+      "col": 1,
+      "col_span": 6
+    },
+    {
+      "id": "NUM_2",
+      "label": "2",
+      "row": 8,
+      "col": 7,
+      "col_span": 6
+    },
+    {
+      "id": "NUM_3",
+      "label": "3",
+      "row": 8,
+      "col": 13,
+      "col_span": 6
+    },
+    {
+      "id": "ADD",
+      "label": "+",
+      "row": 8,
+      "col": 19,
+      "col_span": 6,
+      "shifts": {
+        "shift": "Pol"
+      }
+    },
+    {
+      "id": "SUB",
+      "label": "−",
+      "row": 8,
+      "col": 25,
+      "col_span": 6,
+      "shifts": {
+        "shift": "Rec"
+      }
+    },
+    {
+      "id": "NUM_0",
+      "label": "0",
+      "row": 9,
+      "col": 1,
+      "col_span": 6,
+      "shifts": {
+        "shift": "Rnd"
+      }
+    },
+    {
+      "id": "DOT",
+      "label": ".",
+      "row": 9,
+      "col": 7,
+      "col_span": 6,
+      "shifts": {
+        "shift": "Ran#",
+        "alpha": "RanInt"
+      }
+    },
+    {
+      "id": "EXP10",
+      "label": "×10ˣ",
+      "row": 9,
+      "col": 13,
+      "col_span": 6,
+      "shifts": {
+        "shift": "π",
+        "alpha": "e"
+      }
+    },
+    {
+      "id": "ANS",
+      "label": "Ans",
+      "row": 9,
+      "col": 19,
+      "col_span": 6,
+      "shifts": {
+        "shift": "%",
+        "alpha": "PreAns"
+      }
+    },
+    {
+      "id": "EQ",
+      "label": "=",
+      "row": 9,
+      "col": 25,
+      "col_span": 6,
+      "style": "enter",
+      "shifts": {
+        "shift": "≈"
+      }
+    }
+  ]
+}

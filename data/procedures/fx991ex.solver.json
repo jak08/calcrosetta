@@ -1,0 +1,268 @@
+{
+  "pack_id": "fx991ex.solver",
+  "calculator_id": "fx991ex",
+  "topic": "Direct CALC Formula Evaluation, SHIFT SOLVE (Newton-Raphson), Mode A Polynomials, Mode B Inequalities & Direct ∫□ / d/dx Calculus",
+  "manual_reference": "Casio fx-570EX / fx-991EX User's Guide (RJA532432-001V01), pp. 15–16, 18–20, 24, 29",
+  "procedures": [
+    {
+      "task_id": "solver.find_root",
+      "prerequisites": [
+        "Use SHIFT CALC (SOLVE) in Calculate mode for arbitrary nonlinear equations f(x)=0, OR MENU A → 2: Polynomial for exact 2nd–4th degree roots + extrema (User's Guide, pp. 19–20, 24)"
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "newton_solve",
+          "label": "Numerical Equation Solver (SHIFT CALC: SOLVE)",
+          "summary": "Solve any arbitrary equation in x (with optional parameter variables A–F, y) via Newton's method directly in Mode 1.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Type equation using x and ALPHA CALC (=) (e.g. x² + B = 0)",
+              "lcd_preview": "x²+B=0\n\n\n",
+              "explain": "Use dedicated x key and ALPHA CALC for the equation '=' sign (omitting '=' solves expr = 0 automatically; p. 19)."
+            },
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "explain": "Press SHIFT (gold)."
+            },
+            {
+              "type": "key",
+              "key_id": "CALC",
+              "shift": "shift",
+              "function": "SOLVE",
+              "lcd_preview": "x²+B=0\nx = 1\nB = -2\n(Highlight target var)",
+              "explain": "SHIFT CALC (SOLVE) prompts for initial guess x and any parameter values (e.g. 1 =, −2 =; highlight the variable you want to solve for with ▲/▼; p. 19)."
+            },
+            {
+              "type": "key",
+              "key_id": "EQ",
+              "lcd_preview": "x²+B=0\nx = 1.414213562\nL−R = 0\n",
+              "explain": "Press = on the highlighted variable to solve! Verify L−R ≈ 0 for high accuracy; press = again to try another initial guess (pp. 19–20)."
+            }
+          ],
+          "result_state": {
+            "x": "Converged numeric root (stored into variable x)",
+            "L−R": "Residual (Left − Right; 0 confirms exact convergence)"
+          },
+          "hidden_registers_used": [
+            "x",
+            "B"
+          ],
+          "notes": "Direct SHIFT CALC (SOLVE) in Calculate mode is a fan-favorite fx-991EX feature (no app switching needed, unlike the fx-9910CW!)."
+        },
+        {
+          "id": "poly_solver",
+          "label": "Polynomial Root Solver (MENU A → 2: Degree 2–4)",
+          "summary": "Find ALL real & complex roots of quadratic, cubic, or quartic polynomials (plus quadratic vertex min/max!).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "MENU",
+              "lcd_preview": "9:Table   A:Equation/Func\nB:Inequality  C:Ratio\n",
+              "explain": "Press MENU then (−) (mode A: Equation/Func; p. 24)."
+            },
+            {
+              "type": "key",
+              "key_id": "NEG",
+              "shift": "alpha",
+              "function": "A",
+              "lcd_preview": "1:Simul Equation\n2:Polynomial\n",
+              "explain": "Press 2 (Polynomial) (p. 24)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_2",
+              "lcd_preview": "Polynomial\nDegree?\nSelect 2~4\n",
+              "explain": "Press 2 (quadratic), 3 (cubic), or 4 (quartic) (p. 24)."
+            },
+            {
+              "type": "input",
+              "label": "Enter coefficients a, b, c (, d, e) pressing = after each",
+              "lcd_preview": "1x²−5x+6 = 0\n\n\n",
+              "explain": "Fill polynomial coefficients in descending order and press = (p. 24)."
+            },
+            {
+              "type": "key",
+              "key_id": "EQ",
+              "lcd_preview": "x₁ = 3\n(▼ for x₂ = 2,\nMin x=5/2, y=−1/4)\n",
+              "explain": "Press = or ▼ to cycle all exact roots (including complex conjugate roots when SETUP Equation/Func = On) and the parabola vertex Min/Max! (pp. 7, 24)."
+            }
+          ],
+          "result_state": {
+            "Roots": "All real/complex roots x₁..xₙ plus quadratic vertex extrema"
+          },
+          "hidden_registers_used": [],
+          "notes": "Press SHIFT OPTN (QR) on the polynomial solution screen to plot the curve and roots online (p. 17)."
+        }
+      ]
+    },
+    {
+      "task_id": "solver.numerical_integration",
+      "prerequisites": [
+        "Calculate mode (MENU 1); switch to Radian mode (SHIFT MENU → 2 → 2) for trig integrands or derivatives (User's Guide, pp. 15–16)"
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "definite_integral",
+          "label": "Definite Integral (Direct ∫□ Key — Gauss-Kronrod)",
+          "summary": "Evaluate ∫_a^b f(x) dx numerically using the dedicated top-cluster ∫□ key.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "INT",
+              "lcd_preview": "∫_□^□ (□) dx\n\n\n",
+              "explain": "Press the dedicated ∫□ key directly (no menu needed!) to insert the textbook integral template (p. 15)."
+            },
+            {
+              "type": "input",
+              "label": "Enter integrand ln(x), press ►, lower 1, press ►, upper ALPHA e",
+              "lcd_preview": "∫_1^e (ln(x)) dx\n\n\n",
+              "explain": "Use the dedicated x key for the integration variable and ► to move between integrand, lower bound, and upper bound (p. 15)."
+            },
+            {
+              "type": "key",
+              "key_id": "EQ",
+              "lcd_preview": "∫_1^e (ln(x)) dx\n1\n\n",
+              "explain": "Press = to run Gauss-Kronrod numerical quadrature (default tol = 1×10⁻⁵; press AC anytime to cancel a slow integral; p. 15)."
+            }
+          ],
+          "result_state": {
+            "Display": "Definite numerical integral ∫_a^b f(x) dx (stored in Ans)"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "A dedicated ∫□ key on the front face is one of the biggest workflow advantages of the fx-991EX over the fx-9910CW!"
+        },
+        {
+          "id": "numerical_derivative",
+          "label": "Numerical Derivative (SHIFT ∫□: d/dx at x = a)",
+          "summary": "Approximate f'(a) via central difference using SHIFT ∫□.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "explain": "Press SHIFT (gold)."
+            },
+            {
+              "type": "key",
+              "key_id": "INT",
+              "shift": "shift",
+              "function": "d/dx",
+              "lcd_preview": "d/dx(□)|x=□\n\n\n",
+              "explain": "SHIFT ∫□ inserts the derivative template d/dx(□)|x=□ (p. 15)."
+            },
+            {
+              "type": "input",
+              "label": "Enter sin(x), press ►, enter evaluation point π/2 (Radian mode)",
+              "lcd_preview": "d/dx(sin(x))|x=π/2\n\n\n",
+              "explain": "Use dedicated x key and ► to jump to x=□ (p. 15)."
+            },
+            {
+              "type": "key",
+              "key_id": "EQ",
+              "lcd_preview": "d/dx(sin(x))|x=π/2\n0\n\n",
+              "explain": "Press = to compute the numerical derivative at x = a (default tol = 1×10⁻¹⁰; p. 15)."
+            }
+          ],
+          "result_state": {
+            "Display": "Numerical derivative f'(a) (stored in Ans)"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "In LineI/LineO mode, you can pass a custom 4th tolerance argument: d/dx(f(x), a, tol) (p. 15)."
+        }
+      ]
+    },
+    {
+      "task_id": "solver.expr_eval",
+      "prerequisites": [
+        "Direct CALC key works in Mode 1 (Calculate) and Mode 2 (Complex) — lets you evaluate multi-variable formulas and multi-statement ':' sequences repeatedly! (User's Guide, pp. 18–19)"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Enter a formula containing variables A–F, x, y, M (e.g. 3A + B)",
+          "lcd_preview": "3A+B\n\n\n",
+          "explain": "Type any algebraic or complex expression (even multi-statement formulas separated by ALPHA ∫□ ':' like x+y : x(x+y); p. 18)."
+        },
+        {
+          "type": "key",
+          "key_id": "CALC",
+          "lcd_preview": "A?\n[0]\n\n",
+          "explain": "Press the dedicated CALC key — the calculator prompts sequentially for every variable in the formula (pp. 18–19)."
+        },
+        {
+          "type": "input",
+          "label": "Type each prompted value + = (e.g. 5 = for A, 10 = for B)",
+          "lcd_preview": "B?\n[10]\n\n",
+          "explain": "Entering each value updates that persistent variable automatically; press = without typing to keep the current stored value (p. 19)."
+        },
+        {
+          "type": "key",
+          "key_id": "EQ",
+          "lcd_preview": "3A+B\n25\n(Press = or CALC again!)\n",
+          "explain": "Press = to display the result (25); press = or CALC again immediately to test another set of inputs, or AC to exit CALC (p. 19)."
+        }
+      ],
+      "result_state": {
+        "Display": "Evaluated formula result; all prompted variable values saved in A–F, x, y, M"
+      },
+      "hidden_registers_used": [
+        "A",
+        "B",
+        "Ans"
+      ],
+      "notes": "CALC is one of the most beloved fx-991EX keys (dropped on the fx-9910CW in favor of f(x)/g(x)) — instant multi-variable what-if evaluation with zero setup!"
+    },
+    {
+      "task_id": "solver.inequalities",
+      "prerequisites": [
+        "Mode B (Inequality) solves 2nd, 3rd, and 4th degree polynomial inequalities (>0, <0, ≥0, ≤0; User's Guide, p. 29)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "MENU",
+          "lcd_preview": "9:Table   A:Equation/Func\nB:Inequality  C:Ratio\n",
+          "explain": "Press MENU, then press ° ′ ″ for mode B (Inequality — single-key shortcut!; p. 29)."
+        },
+        {
+          "type": "key",
+          "key_id": "DMS",
+          "shift": "alpha",
+          "function": "B",
+          "lcd_preview": "Inequality\nPolynomial Degree?\nSelect 2~4\n",
+          "explain": "Select polynomial degree 2, 3, or 4 (p. 29)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_2",
+          "lcd_preview": "1:ax²+bx+c>0\n2:ax²+bx+c<0\n3:ax²+bx+c≥0\n4:ax²+bx+c≤0",
+          "explain": "Choose inequality sign: 1 (>0), 2 (<0), 3 (≥0), or 4 (≤0) (p. 29)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_3",
+          "lcd_preview": "1x²+0x−4 ≥ 0\n\n\n",
+          "explain": "Enter coefficients a, b, c (, d, e) pressing = after each (p. 29)."
+        },
+        {
+          "type": "key",
+          "key_id": "EQ",
+          "lcd_preview": "x ≤ −2,  2 ≤ x\n\n\n",
+          "explain": "Press = to display exact solution intervals (or 'All Real Numbers' / 'No Solution'; press S⇔D to toggle exact radicals ↔ decimals; p. 29)."
+        }
+      ],
+      "result_state": {
+        "Display": "Exact real solution interval(s), All Real Numbers, or No Solution"
+      },
+      "hidden_registers_used": [],
+      "notes": "Press SHIFT OPTN (QR) on the solution screen to view the shaded number-line/curve graph online (p. 17)."
+    }
+  ]
+}

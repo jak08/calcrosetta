@@ -1,0 +1,281 @@
+{
+  "calculator_id": "fx991ex",
+  "manual_title": "Casio fx-570EX / fx-991EX User's Guide (RJA532432-001V01)",
+  "total_manual_pages": 46,
+  "not_supported_tasks": [
+    "basics.memory_allocation",
+    "basics.stored_operations",
+    "stats.list_formulas",
+    "stats.math_box_qr",
+    "matrices.complex_matrices",
+    "matrices.lu_norms_residuals",
+    "matrices.eigenvalues",
+    "solver.nonlinear_systems",
+    "solver.double_integration",
+    "programming.mode_and_labels",
+    "programming.run_and_call",
+    "programming.single_step",
+    "programming.conditionals_and_flags",
+    "programming.indirect_addressing",
+    "programming.custom_menus",
+    "programming.print_graphics",
+    "finance.tvm_clear",
+    "finance.tvm_payment",
+    "finance.tvm_pv_fv",
+    "finance.tvm_n_and_i",
+    "finance.tvm_beg_end",
+    "finance.amortization",
+    "finance.simple_interest",
+    "finance.odd_period_tvm",
+    "finance.cashflow_npv_irr",
+    "finance.cashflow_review_edit",
+    "finance.depreciation",
+    "finance.bond_price_yield",
+    "finance.date_math",
+    "finance.apr_with_fees",
+    "finance.balloon_and_deferred",
+    "finance.mirr_after_tax",
+    "finance.leasing_advance",
+    "finance.rate_conversion",
+    "finance.bonds_30_360",
+    "base_n.word_size_sign",
+    "base_n.bit_shift_rotate",
+    "base_n.bit_manipulation",
+    "base_n.bit_masks",
+    "base_n.window_scroll",
+    "base_n.double_math_remainder",
+    "base_n.float_switch",
+    "base_n.status_flags",
+    "base_n.float_math",
+    "base_n.multiword_math",
+    "base_n.checksum_loop",
+    "base_n.ieee754_to_float",
+    "base_n.float_to_ieee754",
+    "cas.symbolic_diff_int",
+    "cas.simplify_expand_factor",
+    "cas.equation_writer",
+    "graphing.plot_2d",
+    "trig.physical_constants",
+    "cas.trig_exp_rewrite",
+    "cas.polynomial_arithmetic",
+    "graphing.polar_parametric_conic",
+    "graphing.plot_3d",
+    "cas.limits_series_sums",
+    "cas.odes_laplace_fft",
+    "solver.equation_library"
+  ],
+  "chapters": [
+    {
+      "chapter": "Mode 1 (Calculate): Setup, Display Formats, History/Replay & Variables (pp. 4–13)",
+      "tier": 1,
+      "planned_tasks": [
+        {
+          "title": "Calculation History, Replay, Ans, PreAns & UNDO (▲/▼, ◄/►, ALPHA DEL)",
+          "task_id": "basics.stack_manipulation"
+        },
+        {
+          "title": "Display Formats (S⇔D, SHIFT ≈, SETUP Fix/Sci/Norm, ENG / SHIFT ←)",
+          "task_id": "basics.display_formats"
+        },
+        {
+          "title": "Angle Unit Modes (SHIFT MENU → 2: Degree / Radian / Gradian)",
+          "task_id": "basics.angle_modes"
+        },
+        {
+          "title": "Variables (A–F, x, y, M), STO / SHIFT RECALL & Independent Memory (M+/M−)",
+          "task_id": "basics.storage_recall_arithmetic"
+        }
+      ]
+    },
+    {
+      "chapter": "Function Calculations, Scientific Constants (SHIFT 7) & Conversions (SHIFT 8) (pp. 10–17, 37)",
+      "tier": 1,
+      "planned_tasks": [
+        {
+          "title": "Fractions (□/□, SHIFT ab/c), Prime Factorization (SHIFT FACT) & Σ Summation",
+          "task_id": "trig.fractions_pfactor_gcd"
+        },
+        {
+          "title": "Logs, Powers, Roots, Abs, Rnd & Engineering Symbols (OPTN 3)",
+          "task_id": "trig.logs_powers_parts"
+        },
+        {
+          "title": "Sexagesimal DMS (° ′ ″) & Angle Unit Overrides (OPTN 2: °, r, g)",
+          "task_id": "trig.hms_conversion"
+        },
+        {
+          "title": "Hyperbolic & Inverse Hyperbolic Functions (OPTN 1: sinh..tanh⁻¹)",
+          "task_id": "trig.hyperbolics"
+        },
+        {
+          "title": "Percentages (SHIFT Ans %: Percentage, Ratio, Markup/Discount)",
+          "task_id": "finance.percent_change"
+        },
+        {
+          "title": "Combinatorics (x!, nPr, nCr) & Random Numbers (Ran#, RanInt#)",
+          "task_id": "trig.combinatorics_random"
+        },
+        {
+          "title": "Polar ↔ Rectangular Conversions (SHIFT + Pol / SHIFT − Rec)",
+          "task_id": "vectors.polar_to_rect"
+        },
+        {
+          "title": "Numerical Integration (∫□) & Derivative (SHIFT d/dx)",
+          "task_id": "solver.numerical_integration"
+        },
+        {
+          "title": "Scientific Constants (SHIFT 7: 47 CONST) & Metric Conversions (SHIFT 8: 40 CONV)",
+          "task_id": "graphing.units_convert"
+        }
+      ]
+    },
+    {
+      "chapter": "Mode 2 (Complex): a+bi, r∠θ & OPTN Complex Tools (p. 18)",
+      "tier": 2,
+      "planned_tasks": [
+        {
+          "title": "Complex Entry & Inspection (ENG i, Abs, OPTN Arg/Conjg/ReP/ImP)",
+          "task_id": "complex.enter_and_inspect"
+        },
+        {
+          "title": "Complex Arithmetic (+, −, ×, ÷ & Integer Powers)",
+          "task_id": "complex.arithmetic"
+        },
+        {
+          "title": "Complex Polar ↔ Rectangular (SHIFT ENG ∠, OPTN ▼ ▶r∠θ / ▶a+bi)",
+          "task_id": "complex.polar_rect"
+        }
+      ]
+    },
+    {
+      "chapter": "CALC, SOLVE, Mode A (Equation/Func) & Mode B (Inequality) (pp. 18–20, 24, 29)",
+      "tier": 2,
+      "planned_tasks": [
+        {
+          "title": "Prompted Formula Evaluation (Direct CALC Key)",
+          "task_id": "solver.expr_eval"
+        },
+        {
+          "title": "Newton-Raphson SOLVE (SHIFT CALC) & Polynomial Solver (MENU A → 2)",
+          "task_id": "solver.find_root"
+        },
+        {
+          "title": "Polynomial Inequality Solver (MENU B: 2nd–4th Degree)",
+          "task_id": "solver.inequalities"
+        }
+      ]
+    },
+    {
+      "chapter": "Mode 6 (Statistics): 1-Var / 2-Var Editor, Regressions & Forecasting (pp. 20–22)",
+      "tier": 1,
+      "planned_tasks": [
+        {
+          "title": "Clear Statistics Editor Data (OPTN → Editor → Delete All)",
+          "task_id": "summation.clear"
+        },
+        {
+          "title": "Enter Data Pairs in Statistics Editor (MENU 6 → 2: y=a+bx)",
+          "task_id": "summation.add_pair"
+        },
+        {
+          "title": "Edit / Delete / Insert Rows in Statistics Editor (DEL / OPTN Editor)",
+          "task_id": "summation.undo_pair"
+        },
+        {
+          "title": "1-Var / 2-Var Mean (OPTN → 1-Variable / 2-Variable Calc: x̄, ȳ)",
+          "task_id": "stats.mean"
+        },
+        {
+          "title": "Standard Deviation (sx, σx, sy, σy)",
+          "task_id": "stats.sdev"
+        },
+        {
+          "title": "Linear & Curve Regression (OPTN → 3: Regression Calc: a, b, r)",
+          "task_id": "stats.linear_regression"
+        },
+        {
+          "title": "Regression Forecasting (OPTN ▼ → 4: Regression → x̂, ŷ)",
+          "task_id": "stats.forecast_y"
+        },
+        {
+          "title": "Root Mean Square (RMS) via 1-Var Summation (OPTN ▼ → 1: Σx², n)",
+          "task_id": "engineering.rms"
+        },
+        {
+          "title": "Weighted Mean via Freq Column (SHIFT MENU ▼ 3: Statistics → Freq On)",
+          "task_id": "engineering.weighted_mean"
+        }
+      ]
+    },
+    {
+      "chapter": "Mode 3 (Base-N): DEC/HEX/BIN/OCT & Bitwise Logic (p. 23)",
+      "tier": 2,
+      "planned_tasks": [
+        {
+          "title": "Base-N Mode Switching, Hex A–F & Prefixes (DEC/HEX/BIN/OCT)",
+          "task_id": "base_n.mode_convert"
+        },
+        {
+          "title": "Base-N Bitwise Logic (OPTN: Neg, Not, and, or, xor, xnor)",
+          "task_id": "base_n.bitwise_logic"
+        }
+      ]
+    },
+    {
+      "chapter": "Mode 4 (Matrix) & Mode 5 (Vector) (pp. 25–26, 28)",
+      "tier": 2,
+      "planned_tasks": [
+        {
+          "title": "Define Matrix Dimensions (MENU 4: MatA–MatD up to 4×4)",
+          "task_id": "matrices.dimension"
+        },
+        {
+          "title": "Enter & Edit Matrix Elements (OPTN → 2: Edit Matrix)",
+          "task_id": "matrices.enter_elements"
+        },
+        {
+          "title": "Matrix Determinant (OPTN ▼ → 2: Determinant)",
+          "task_id": "matrices.determinant"
+        },
+        {
+          "title": "Matrix Inverse (MatA⁻¹ via x⁻¹), Transpose & Identity",
+          "task_id": "matrices.inverse"
+        },
+        {
+          "title": "Solve Linear System Ax = b (MENU A → 1: Simul Equation or MatA⁻¹×MatB)",
+          "task_id": "matrices.solve_linear_system"
+        },
+        {
+          "title": "Vector Addition & Resultant (MENU 5: VctA + VctB & Abs)",
+          "task_id": "vectors.sum_resultant"
+        },
+        {
+          "title": "Vector Dot Product, Cross Product, Angle & Unit Vector (OPTN ▼)",
+          "task_id": "engineering.dot_product"
+        }
+      ]
+    },
+    {
+      "chapter": "Modes 7, 8, 9, C & QR Code: Distribution, Spreadsheet, Table, Ratio (pp. 17, 27, 30–36)",
+      "tier": 3,
+      "planned_tasks": [
+        {
+          "title": "Number Table (MENU 9: f(x), g(x)) & QR Code Online Graphing (SHIFT OPTN)",
+          "task_id": "solver.function_table"
+        },
+        {
+          "title": "Ratio & Proportion Solver (MENU C: A:B=X:D & A:B=C:X)",
+          "task_id": "trig.ratio_proportion"
+        },
+        {
+          "title": "Probability Distributions (MENU 7: Normal PD/CD, InvNorm, Binomial, Poisson)",
+          "task_id": "stats.distributions"
+        },
+        {
+          "title": "2D Spreadsheet (MENU 8: 45×5 Grid, Formulas, Fill, $ Refs & Ranges)",
+          "task_id": "stats.spreadsheet"
+        }
+      ]
+    }
+  ]
+}

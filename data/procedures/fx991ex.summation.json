@@ -1,0 +1,162 @@
+{
+  "pack_id": "fx991ex.summation",
+  "calculator_id": "fx991ex",
+  "topic": "Mode 6 (Statistics): Clearing, Entering & Editing Data in the Statistics Editor",
+  "manual_reference": "Casio fx-570EX / fx-991EX User's Guide (RJA532432-001V01), pp. 20–22",
+  "procedures": [
+    {
+      "task_id": "summation.clear",
+      "prerequisites": [
+        "Statistics mode (MENU 6); switching modes or selecting a new type between 1-Var and 2-Var also wipes the editor (User's Guide, pp. 20–21)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "MENU",
+          "lcd_preview": "1:Calculate  2:Complex\n3:Base-N     4:Matrix\n5:Vector     6:Statistics\n",
+          "explain": "Press MENU to open the 12-icon Main Menu (p. 4)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_6",
+          "lcd_preview": "1:1-Variable\n2:y=a+bx\n3:y=a+bx+cx²\n4:y=a+b·ln(x)",
+          "explain": "Press 6 to enter Statistics mode (selecting 1 or 2 starts a fresh empty Statistics Editor; p. 20)."
+        },
+        {
+          "type": "key",
+          "key_id": "OPTN",
+          "lcd_preview": "1:Select Type\n2:Editor\n3:2-Variable Calc\n4:Regression Calc",
+          "explain": "While inside the Statistics Editor, press OPTN to clear existing rows without leaving the mode (p. 21)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_2",
+          "lcd_preview": "Editor\n1:Insert Row\n2:Delete All\n",
+          "explain": "Press 2 (Editor), then press 2 (Delete All) to wipe every x/y/Freq row cleanly (p. 21)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_2",
+          "lcd_preview": "   x     |   y\n1|       |\n2|       |\n",
+          "explain": "Press 2 (Delete All) to clear the entire Statistics Editor."
+        }
+      ],
+      "result_state": {
+        "Statistics Editor": "All x, y, and Freq rows cleared"
+      },
+      "hidden_registers_used": [],
+      "notes": "Exiting Statistics mode or toggling Freq On/Off in SHIFT MENU → ▼ → 3: Statistics also clears the table (p. 21)."
+    },
+    {
+      "task_id": "summation.add_pair",
+      "prerequisites": [
+        "Statistics mode (MENU 6); supports up to 160 rows (1-col), 80 rows (2-col x, y), or 53 rows (3-col x, y, Freq; User's Guide, pp. 20–21)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "MENU",
+          "lcd_preview": "1:Calculate  2:Complex\n3:Base-N     4:Matrix\n5:Vector     6:Statistics\n",
+          "explain": "Press MENU (p. 20)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_6",
+          "lcd_preview": "1:1-Variable\n2:y=a+bx\n3:y=a+bx+cx²\n4:y=a+b·ln(x)",
+          "explain": "Press 6 for Statistics mode (p. 20)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_2",
+          "lcd_preview": "   x     |   y\n1| _     |\n2|       |\n",
+          "explain": "Press 2 (y=a+bx) for paired (x, y) data (or press 1 for 1-Variable x data; p. 20)."
+        },
+        {
+          "type": "input",
+          "label": "Enter x values down column 1 pressing = after each (e.g. 170 = 173 = 179 =)",
+          "lcd_preview": "   x     |   y\n1| 170   | 0\n2| 173   | 0\n3| 179   | 0",
+          "explain": "Press = after each x value; cursor advances down automatically (pp. 20–21)."
+        },
+        {
+          "type": "key",
+          "key_id": "DOWN",
+          "explain": "Press ▼ (wraps to top row 1) then ► to move into the y column (p. 21)."
+        },
+        {
+          "type": "key",
+          "key_id": "RIGHT",
+          "lcd_preview": "   x     |   y\n1| 170   | 66\n2| 173   | 68\n3| 179   | 75",
+          "explain": "Enter corresponding y values pressing = after each (e.g. 66 = 68 = 75 =; press AC when done to reach the calculation screen; pp. 20–21)."
+        }
+      ],
+      "result_state": {
+        "Statistics Editor": "Paired (x, y) dataset populated and ready for OPTN statistics/regression"
+      },
+      "hidden_registers_used": [],
+      "notes": "Press AC from the editor to enter the Statistics calculation screen; return to the editor anytime via OPTN → 4: Data (2-Var) or OPTN → 3: Data (1-Var; p. 20)."
+    },
+    {
+      "task_id": "summation.undo_pair",
+      "prerequisites": [
+        "Statistics Editor open in MENU 6 (from calculation screen, press OPTN → 4: Data for 2-Var or OPTN → 3: Data for 1-Var; User's Guide, p. 21)"
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "delete_row",
+          "label": "Delete Mistaken Row (DEL)",
+          "summary": "Move cursor onto the unwanted row in the Statistics Editor and press DEL to remove it cleanly.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Use ▲/▼/◄/► to highlight the row to remove",
+              "lcd_preview": "   x     |   y\n1| 170   | 66\n2| [999] | 68\n3| 179   | 75",
+              "explain": "Navigate to any cell in the erroneous row (p. 21)."
+            },
+            {
+              "type": "key",
+              "key_id": "DEL",
+              "lcd_preview": "   x     |   y\n1| 170   | 66\n2| 179   | 75\n",
+              "explain": "Press DEL to delete the entire row and shift subsequent rows up (or type a corrected number + = to overwrite a single cell; p. 21)."
+            }
+          ],
+          "result_state": {
+            "Statistics Editor": "Selected row removed cleanly without affecting other entries"
+          },
+          "hidden_registers_used": [],
+          "notes": "Overwriting a single cell simply takes typing the new value + = (no delete needed)."
+        },
+        {
+          "id": "insert_row",
+          "label": "Insert Missing Row (OPTN → 2: Editor → 1: Insert Row)",
+          "summary": "Insert a blank row above the highlighted line to add a forgotten observation.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "OPTN",
+              "lcd_preview": "1:Select Type\n2:Editor\n3:2-Variable Calc\n4:Regression Calc",
+              "explain": "Press OPTN inside the Statistics Editor (p. 21)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_2",
+              "lcd_preview": "Editor\n1:Insert Row\n2:Delete All\n",
+              "explain": "Press 2 (Editor), then 1 (Insert Row) (p. 21)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_1",
+              "lcd_preview": "   x     |   y\n1| 170   | 66\n2| 0     | 0\n3| 179   | 75",
+              "explain": "Inserts a blank row above the cursor ready for entry (p. 21)."
+            }
+          ],
+          "result_state": {
+            "Statistics Editor": "New row inserted at cursor position"
+          },
+          "hidden_registers_used": [],
+          "notes": "All statistics (x̄, sx, regression a/b/r) recalculate automatically from the edited table."
+        }
+      ]
+    }
+  ]
+}

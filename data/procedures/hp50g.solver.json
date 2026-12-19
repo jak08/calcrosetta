@@ -9,59 +9,119 @@
       "prerequisites": [
         "HP 50g provides BOTH a guided Numerical Solver (↱ NUM.SLV using EQ) AND an analytic Symbolic Solver (↰ S.SLV → SOLVE / ISOL; User's Guide, Ch. 6, pp. 6-1 to 6-5, 6-13 to 6-26)"
       ],
-      "steps": [
+      "steps": [],
+      "branches": [
         {
-          "type": "key",
-          "key_id": "RS",
-          "explain": "Press orange Right-Shift (↱) to launch the Numerical Solver menu."
+          "id": "num_slv",
+          "label": "Numeric Solver (↱ NUM.SLV)",
+          "summary": "Solve any equation numerically for any variable, plus simultaneous linear systems, polynomials, and ODEs.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "RS",
+              "explain": "Press orange right-shift (↱) (User's Guide, Ch. 6, pp. 6-1 to 6-8)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_7",
+              "shift": "right",
+              "function": "NUM.SLV",
+              "lcd_preview": "SOLVE\n1. Solve equation..\n2. Solve diff eq..\n3. Solve poly..",
+              "explain": "Opens NUM.SLV (1:Equation, 2:Diff Eq, 3:Polynomial, 4:Linear System, 5:Finance TVM; p. 6-1)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F6",
+              "menu_label": "OK",
+              "menu_row": [
+                "",
+                "",
+                "",
+                "",
+                "CANCL",
+                "OK"
+              ],
+              "menu_index": 5,
+              "lcd_preview": "SOLVE EQUATION\nEq: 'X^2-2=0'\nX: 1.",
+              "explain": "Press OK on 1. Solve equation, enter Eq (stored in EQ), enter known variables and an initial guess for the unknown (p. 6-3)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F6",
+              "menu_label": "SOLVE",
+              "menu_row": [
+                "EDIT",
+                "EXPR=",
+                "INFO",
+                "CALC",
+                "CANCL",
+                "SOLVE"
+              ],
+              "menu_index": 5,
+              "lcd_preview": "SOLVE EQUATION\nEq: 'X^2-2=0'\nX: 1.41421356237",
+              "explain": "Highlight the unknown variable and press F6 (SOLVE) to find the numeric root (p. 6-4)."
+            }
+          ],
+          "result_state": {
+            "Variable & Level 1": "Numeric root (equation stored in EQ)"
+          },
+          "hidden_registers_used": [
+            "EQ"
+          ],
+          "notes": "Press F3 (INFO) after solving to inspect convergence status (Zero, Sign Reversal, or Extremum; p. 6-5)."
         },
         {
-          "type": "key",
-          "key_id": "NUM_7",
-          "shift": "right",
-          "function": "NUM.SLV",
-          "lcd_preview": "NUMERICAL SOLVER\n1. Solve equation..\n2. Solve diff eq..\n3. Solve poly..\n4. Solve lin sys..\n5. Finance..",
-          "menu_row": ["", "", "", "", "CANCL", "OK"],
-          "explain": "Opens the NUMERICAL SOLVER chooser with 1. Solve equation, 2. Solve diff eq, 3. Solve poly, 4. Solve lin sys, and 5. Finance (p. 6-5)."
-        },
-        {
-          "type": "menu_select",
-          "key_id": "F6",
-          "menu_index": 5,
-          "menu_label": "OK",
-          "menu_row": ["", "", "", "", "CANCL", "OK"],
-          "lcd_preview": "SOLVE EQUATION\nEq: 'X^3-2*X-5=0'\nX:  2.",
-          "explain": "Press OK (F6) on '1. Solve equation..' (stores the equation in the system variable EQ). Type your equation on the Eq: line and press ENTER (pp. 6-13 to 6-15)."
-        },
-        {
-          "type": "input",
-          "label": "Highlight unknown variable (e.g. X), type an initial guess (e.g. 2) and press ENTER",
-          "lcd_preview": "SOLVE EQUATION\nEq: 'X^3-2*X-5=0'\n>X: 2.",
-          "menu_row": ["EDIT", "CHOOS", "EXPR=", "INFO", "SOLVE", ""],
-          "explain": "Supplying an initial guess (or bracket list {a b}) guides the numerical root finder to the desired root (pp. 6-15 to 6-18)."
-        },
-        {
-          "type": "menu_select",
-          "key_id": "F5",
-          "menu_index": 4,
-          "menu_label": "SOLVE",
-          "menu_row": ["EDIT", "CHOOS", "EXPR=", "INFO", "SOLVE", ""],
-          "lcd_preview": "SOLVE EQUATION\nZero: 2.09455148154\nEq: 'X^3-2*X-5=0'\n>X: 2.09455148154",
-          "explain": "Press SOLVE (F5) to converge numerically to X ≈ 2.09455148 (press INFO on F4 to verify 'Zero' vs 'Sign Reversal' or 'Extremum'; p. 6-16)."
-        },
-        {
-          "type": "key",
-          "key_id": "LS",
-          "explain": "For exact analytic symbolic roots on the stack instead, press white Left-Shift (↰) + 7 (S.SLV)."
-        },
-        {
-          "type": "key",
-          "key_id": "NUM_7",
-          "shift": "left",
-          "function": "S.SLV",
-          "lcd_preview": "S.SLV Menu\n2: 'X^2-5*X+6=0'\n1: 'X'",
-          "menu_row": ["SOLVE", "SOLVX", "ZEROS", "ISOL", "LINSO", "DESOL"],
-          "explain": "With an equation in Level 2 and variable 'X' in Level 1, press SOLVE (F1) for exact symbolic solutions { X=2 X=3 } (pp. 6-1 to 6-4)."
+          "id": "symbolic_slv",
+          "label": "Symbolic CAS Solver (↰ S.SLV → SOLVE / SOLVEX)",
+          "summary": "Find exact closed-form symbolic solutions (all roots, including complex roots if enabled).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Push symbolic equation onto Level 1 (e.g. 'X^2-5*X+6=0')",
+              "lcd_preview": "RAD XYZ DEC R= 'X'\n1: 'X^2-5*X+6=0'",
+              "explain": "Enter the quoted equation on Level 1 (Ch. 6, p. 6-15)."
+            },
+            {
+              "type": "key",
+              "key_id": "LS",
+              "explain": "Press white left-shift (↰)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_7",
+              "shift": "left",
+              "function": "S.SLV",
+              "menu_row": [
+                "SOLVE",
+                "SOLVX",
+                "ZEROS",
+                "ISOL",
+                "LINSO",
+                "DESOL"
+              ],
+              "explain": "Opens the symbolic CAS solver menu S.SLV (p. 6-15)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F2",
+              "menu_label": "SOLVX",
+              "menu_row": [
+                "SOLVE",
+                "SOLVX",
+                "ZEROS",
+                "ISOL",
+                "LINSO",
+                "DESOL"
+              ],
+              "menu_index": 1,
+              "lcd_preview": "RAD XYZ DEC R= 'X'\n1: { 'X=2' 'X=3' }",
+              "explain": "Select F2 (SOLVX) to solve symbolically for X (or F1 SOLVE with a target variable on Level 1; F6 DESOL solves symbolic ODEs; pp. 6-15 to 6-18)."
+            }
+          ],
+          "result_state": {
+            "Level 1": "Exact symbolic solution list (e.g. { 'X=2' 'X=3' })"
+          },
+          "notes": "F3 (ZEROS) returns a clean list of roots { 2 3 } without 'X=' prefixes (p. 6-16)."
         }
       ],
       "result_state": {
@@ -137,14 +197,28 @@
           "shift": "left",
           "function": "FINANCE",
           "lcd_preview": "TIME VALUE OF MONEY\nN: 360     I%YR: 6.5\nPV: 250000 PMT: -1580\nFV: 0      P/YR: 12",
-          "menu_row": ["EDIT", "AMORT", "SOLVE", "", "CANCL", "OK"],
+          "menu_row": [
+            "EDIT",
+            "AMORT",
+            "SOLVE",
+            "",
+            "CANCL",
+            "OK"
+          ],
           "explain": "Opens the TIME VALUE OF MONEY form (select 1. Time Value of Money if the Finance chooser appears; p. 6-9)."
         },
         {
           "type": "key",
           "key_id": "ON",
           "lcd_preview": "RAD XYZ DEC R= 'X'\n1:",
-          "menu_row": ["N", "I%YR", "PV", "PMT", "FV", "P/YR"],
+          "menu_row": [
+            "N",
+            "I%YR",
+            "PV",
+            "PMT",
+            "FV",
+            "P/YR"
+          ],
           "explain": "To clear all TVM variables back to defaults, exit to the stack (ON/CANCL), press VAR to see N, I%YR, PV, PMT, FV, P/YR, or purge them as a list { N I%YR PV PMT FV P/YR } PURGE (pp. 6-12 to 6-13)."
         }
       ],
@@ -173,14 +247,28 @@
           "shift": "left",
           "function": "FINANCE",
           "lcd_preview": "TIME VALUE OF MONEY\nN: 360     I%YR: 6.5\nPV: 250000 PMT: _\nFV: 0      P/YR: 12",
-          "menu_row": ["EDIT", "AMORT", "SOLVE", "", "CANCL", "OK"],
+          "menu_row": [
+            "EDIT",
+            "AMORT",
+            "SOLVE",
+            "",
+            "CANCL",
+            "OK"
+          ],
           "explain": "Opens TIME VALUE OF MONEY. Use the arrow keys to enter total periods N (e.g. 360), annual interest I%YR (6.5), loan amount PV (250000), ending balance FV (0), and P/YR (12) (pp. 6-9 to 6-10)."
         },
         {
           "type": "input",
           "label": "Move cursor onto the PMT: field",
           "lcd_preview": "TIME VALUE OF MONEY\nN: 360     I%YR: 6.5\nPV: 250000 >PMT: 0\nFV: 0      P/YR: 12",
-          "menu_row": ["EDIT", "AMORT", "SOLVE", "", "CANCL", "OK"],
+          "menu_row": [
+            "EDIT",
+            "AMORT",
+            "SOLVE",
+            "",
+            "CANCL",
+            "OK"
+          ],
           "explain": "Highlight the unknown PMT field using ▼ and ▶."
         },
         {
@@ -188,7 +276,14 @@
           "key_id": "F3",
           "menu_index": 2,
           "menu_label": "SOLVE",
-          "menu_row": ["EDIT", "AMORT", "SOLVE", "", "CANCL", "OK"],
+          "menu_row": [
+            "EDIT",
+            "AMORT",
+            "SOLVE",
+            "",
+            "CANCL",
+            "OK"
+          ],
           "lcd_preview": "TIME VALUE OF MONEY\nN: 360     I%YR: 6.5\nPV: 250000 >PMT: -1580.17\nFV: 0      P/YR: 12",
           "explain": "Press SOLVE (F3) to compute the exact periodic payment (negative because it is a cash outflow) and also push the solved PMT onto the RPN stack (pp. 6-10 to 6-11)."
         }
@@ -218,7 +313,14 @@
           "shift": "left",
           "function": "FINANCE",
           "lcd_preview": "TIME VALUE OF MONEY\nN: 120     I%YR: 7\nPV: -10000 PMT: -200\n>FV: 0     P/YR: 12",
-          "menu_row": ["EDIT", "AMORT", "SOLVE", "", "CANCL", "OK"],
+          "menu_row": [
+            "EDIT",
+            "AMORT",
+            "SOLVE",
+            "",
+            "CANCL",
+            "OK"
+          ],
           "explain": "Enter known values (e.g. N = 120, I%YR = 7, PV = −10000, PMT = −200, P/YR = 12) using the arrow keys and ENTER, then highlight FV (or PV) (p. 6-10)."
         },
         {
@@ -226,7 +328,14 @@
           "key_id": "F3",
           "menu_index": 2,
           "menu_label": "SOLVE",
-          "menu_row": ["EDIT", "AMORT", "SOLVE", "", "CANCL", "OK"],
+          "menu_row": [
+            "EDIT",
+            "AMORT",
+            "SOLVE",
+            "",
+            "CANCL",
+            "OK"
+          ],
           "lcd_preview": "TIME VALUE OF MONEY\n>FV: 54713.59\n(pushed to stack)",
           "explain": "Press SOLVE (F3) to calculate the unknown Future Value (or Present Value; p. 6-11)."
         }
@@ -248,25 +357,71 @@
         {
           "type": "key",
           "key_id": "LS",
-          "explain": "Press white Left-Shift (↰) to open FINANCE."
+          "explain": "Press white left-shift (↰) (User's Guide, Ch. 6, p. 6-26)."
         },
         {
           "type": "key",
           "key_id": "NUM_9",
           "shift": "left",
           "function": "FINANCE",
-          "lcd_preview": "TIME VALUE OF MONEY\nFV: 0      P/YR: 12\n>End",
-          "menu_row": ["CHOOS", "AMORT", "SOLVE", "", "CANCL", "OK"],
-          "explain": "Navigate down to the bottom payment-timing field (End vs Beg) using ▼ (p. 6-10)."
+          "lcd_preview": "TIME VALUE OF MONEY\nN: 360  I%YR: 6\nPV: 200000  PMT: 0\nP/YR: 12    [End]",
+          "explain": "Opens the TVM Finance input form and scroll to the End/Beg field at bottom-right (p. 6-26)."
+        }
+      ],
+      "branches": [
+        {
+          "id": "end_mode",
+          "label": "End of Period (End)",
+          "summary": "Ordinary annuity — payments at end of each period (standard mortgages & loans).",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "F2",
+              "menu_label": "CHOOS",
+              "menu_row": [
+                "EDIT",
+                "CHOOS",
+                "AMORT",
+                "",
+                "SOLVE",
+                ""
+              ],
+              "menu_index": 1,
+              "lcd_preview": "PAYMENTS\n1. End\n2. Beginning",
+              "explain": "Select 1. End and press OK (default for standard loans and mortgages; p. 6-26)."
+            }
+          ],
+          "result_state": {
+            "TVM Form": "End (payments at end of period)"
+          },
+          "notes": "Always verify P/YR (payments per year, e.g. 12 for monthly) alongside End/Beg (p. 6-26)."
         },
         {
-          "type": "menu_select",
-          "key_id": "F1",
-          "menu_index": 0,
-          "menu_label": "CHOOS",
-          "menu_row": ["CHOOS", "AMORT", "SOLVE", "", "CANCL", "OK"],
-          "lcd_preview": "PAYMENT MODE\n1. End (ordinary)\n2. Begin (due)",
-          "explain": "Press CHOOS (F1) or +/- to toggle between End (ordinary annuity, payments in arrears) and Begin (annuity due, payments in advance; p. 6-10)."
+          "id": "beg_mode",
+          "label": "Beginning of Period (Beg)",
+          "summary": "Annuity due — payments at start of each period (leases, rent, savings deposits).",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "F2",
+              "menu_label": "CHOOS",
+              "menu_row": [
+                "EDIT",
+                "CHOOS",
+                "AMORT",
+                "",
+                "SOLVE",
+                ""
+              ],
+              "menu_index": 1,
+              "lcd_preview": "PAYMENTS\n1. End\n2. Beginning",
+              "explain": "Select 2. Beginning and press OK to switch to annuity-due timing (p. 6-26)."
+            }
+          ],
+          "result_state": {
+            "TVM Form": "Beg (payments at start of period)"
+          },
+          "notes": "Press F3 (AMORT) on the same TVM form to view principal/interest amortization schedules (p. 6-28)."
         }
       ],
       "result_state": {
@@ -292,7 +447,14 @@
           "shift": "left",
           "function": "FINANCE",
           "lcd_preview": "TIME VALUE OF MONEY\nN: 360     I%YR: 6.5\nPV: 250000 PMT: -1580.17\nFV: 0      P/YR: 12",
-          "menu_row": ["EDIT", "AMORT", "SOLVE", "", "CANCL", "OK"],
+          "menu_row": [
+            "EDIT",
+            "AMORT",
+            "SOLVE",
+            "",
+            "CANCL",
+            "OK"
+          ],
           "explain": "With all loan parameters set, press AMORT (F2) to open the Amortization sub-screen (p. 6-11)."
         },
         {
@@ -300,7 +462,14 @@
           "key_id": "F2",
           "menu_index": 1,
           "menu_label": "AMORT",
-          "menu_row": ["EDIT", "AMORT", "SOLVE", "", "CANCL", "OK"],
+          "menu_row": [
+            "EDIT",
+            "AMORT",
+            "SOLVE",
+            "",
+            "CANCL",
+            "OK"
+          ],
           "lcd_preview": "AMORTIZATION\nPayments: 12\nPrincipal: _\nInterest:  _\nBalance:   _",
           "explain": "Enter the number of consecutive payments to amortize (e.g. 12 for Year 1) and press ENTER (p. 6-11)."
         },
@@ -309,7 +478,14 @@
           "key_id": "F2",
           "menu_index": 1,
           "menu_label": "AMORT",
-          "menu_row": ["EDIT", "AMORT", "NEXT", "", "CANCL", "OK"],
+          "menu_row": [
+            "EDIT",
+            "AMORT",
+            "NEXT",
+            "",
+            "CANCL",
+            "OK"
+          ],
           "lcd_preview": "AMORTIZATION (12 pmts)\nPrincipal: -2794.94\nInterest: -16167.10\nBalance:  247205.06",
           "explain": "Press AMORT (F2) to calculate Principal paid, Interest paid, and remaining Balance. Press NEXT (F3) to step immediately to the next block of payments (e.g. Year 2; pp. 6-11 to 6-12)."
         }

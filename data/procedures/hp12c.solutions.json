@@ -265,64 +265,103 @@
       "prerequisites": [
         "Two classic HP-12C methods: TVM registers for finite compounding (m periods/year) and g eˣ + Δ% for continuous compounding (User's Guide, Sec. 15, pp. 160–162)"
       ],
-      "steps": [
+      "steps": [],
+      "branches": [
         {
-          "type": "key",
-          "key_id": "F",
-          "lcd_preview": "0.00",
-          "explain": "Finite Compounding (Nominal → Effective): clear financial registers with f FIN and set g END (p. 160)."
+          "id": "nominal_to_effective",
+          "label": "Nominal → Effective Annual Rate",
+          "summary": "Convert an annual nominal rate compounded m times/year into the true Effective Annual Rate (EAR).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "F",
+              "explain": "Press gold prefix key (f) to clear financial registers first (Section 12, p. 142)."
+            },
+            {
+              "type": "key",
+              "key_id": "XY",
+              "shift": "f",
+              "function": "FIN",
+              "lcd_preview": "0.00",
+              "explain": "Clears TVM registers."
+            },
+            {
+              "type": "input",
+              "label": "Enter m → n, nominal/m → i, 100 CHS → PV (e.g. 12 n, 0.75 i, -100 PV)",
+              "lcd_preview": "-100.00",
+              "explain": "Store compounding periods per year m in n, periodic rate r/m in i, and −100 in PV (p. 142)."
+            },
+            {
+              "type": "key",
+              "key_id": "FV",
+              "lcd_preview": "109.38",
+              "explain": "Solves for 1-year future value of $100 (e.g. 109.38)."
+            },
+            {
+              "type": "key",
+              "key_id": "RCL",
+              "explain": "Press RCL PV then + (adds −100) to subtract the 100 principal cleanly."
+            },
+            {
+              "type": "key",
+              "key_id": "PV",
+              "lcd_preview": "-100.00",
+              "explain": "Recalls −100."
+            },
+            {
+              "type": "key",
+              "key_id": "ADD",
+              "lcd_preview": "9.38",
+              "explain": "Leaves Effective Annual Rate (EAR = 9.38%) directly in X (p. 142)."
+            }
+          ],
+          "result_state": {
+            "X": "Effective Annual Rate EAR (%)"
+          },
+          "hidden_registers_used": [
+            "n",
+            "i",
+            "PV",
+            "FV"
+          ],
+          "notes": "Reverse (Effective → Nominal): enter m → n, −100 → PV, 100+EAR → FV, solve i, then × m (p. 143)."
         },
         {
-          "type": "key",
-          "key_id": "XY",
-          "shift": "f",
-          "function": "FIN",
-          "lcd_preview": "0.00",
-          "explain": "Clears TVM registers."
-        },
-        {
-          "type": "input",
-          "label": "Enter annual nominal rate (5.25 ENTER), compounding periods/yr m (4 n ÷ i), and −100 PV (100 CHS ENTER PV)",
-          "lcd_preview": "-100.00",
-          "explain": "Sets n = 4, i = 5.25/4 = 1.3125%, PV = −100 (and preserves −100 in Y; p. 160)."
-        },
-        {
-          "type": "key",
-          "key_id": "FV",
-          "lcd_preview": "105.35",
-          "explain": "Compounds $100 for 1 full year → $105.35 (p. 160)."
-        },
-        {
-          "type": "key",
-          "key_id": "ADD",
-          "lcd_preview": "5.35",
-          "explain": "Press + (adds −100 from Y) to display exact Effective Annual Rate = 5.35%! (To convert Effective → Nominal: store m n, −100 PV, (100+eff) FV, press i RCL n ×; pp. 160–162)."
-        },
-        {
-          "type": "input",
-          "label": "Continuous Compounding: key 1 ENTER nominal_rate % (e.g. 1 ENTER 5.25 %)",
-          "lcd_preview": "0.05",
-          "explain": "Converts nominal rate 5.25% into decimal 0.0525 while leaving 1 in Y (p. 162)."
-        },
-        {
-          "type": "key",
-          "key_id": "G",
-          "lcd_preview": "0.05",
-          "explain": "Press blue prefix key (g) for eˣ."
-        },
-        {
-          "type": "key",
-          "key_id": "RECIP",
-          "shift": "g",
-          "function": "eˣ",
-          "lcd_preview": "1.05",
-          "explain": "Computes e^(0.0525) = 1.0539 while keeping 1 in Y (p. 162)."
-        },
-        {
-          "type": "key",
-          "key_id": "DELTA_PCT",
-          "lcd_preview": "5.39",
-          "explain": "Press Δ% to convert (1 → 1.0539) directly into Continuous Effective Annual Rate = 5.39%! (Reverse: 100 + 100 ÷ g LN 100 ×; p. 162)."
+          "id": "continuous_compounding",
+          "label": "Continuous Compounding (g eˣ)",
+          "summary": "Convert a continuous nominal rate r% into Effective Annual Rate via (e^(r/100) − 1) × 100.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Enter continuous rate as decimal (e.g. 0.09 for 9%)",
+              "lcd_preview": "0.09",
+              "explain": "Enter r/100 into X (Section 12, p. 143)."
+            },
+            {
+              "type": "key",
+              "key_id": "G",
+              "lcd_preview": "0.09 g",
+              "explain": "Press blue prefix key (g)."
+            },
+            {
+              "type": "key",
+              "key_id": "RECIP",
+              "shift": "g",
+              "function": "eˣ",
+              "lcd_preview": "1.09",
+              "explain": "Computes e^r (growth factor; push 1 ENTER before eˣ or compute (e^r − 1)×100; p. 143)."
+            },
+            {
+              "type": "input",
+              "label": "Subtract 1 and multiply by 100 (1 − 100 ×)",
+              "lcd_preview": "9.42",
+              "explain": "Returns Effective Annual Rate under continuous compounding (e.g. 9% continuous → 9.42% EAR; p. 143)."
+            }
+          ],
+          "result_state": {
+            "X": "Continuous-compounding Effective Annual Rate (%)"
+          },
+          "notes": "Reverse (EAR → continuous rate): compute (1 + EAR/100) g LN × 100 (p. 143)."
         }
       ],
       "result_state": {

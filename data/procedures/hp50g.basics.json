@@ -9,53 +9,102 @@
       "prerequisites": [
         "RPN operating mode active (MODE → Operating Mode: RPN); HP 50g has an infinite-depth RPL stack limited only by RAM (User's Guide, Ch. 2, pp. 2-20 to 2-26)"
       ],
-      "steps": [
+      "steps": [],
+      "branches": [
         {
-          "type": "key",
-          "key_id": "ENTER",
-          "lcd_preview": "RAD XYZ DEC R= 'X'\n3:\n2:          42.\n1:          42.",
-          "explain": "Pressing ENTER with an empty command line duplicates Level 1 onto Level 2 (DUP). Typing a number and pressing ENTER pushes it onto Level 1 (Ch. 2, p. 2-21)."
+          "id": "dup_swap_drop",
+          "label": "DUP / SWAP / DROP (ENTER / ▶ / ←)",
+          "summary": "Infinite RPL stack basics: ENTER duplicates Level 1, ▶ swaps Levels 1↔2, ← drops Level 1.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "lcd_preview": "RAD XYZ DEC R= 'X'\n3:\n2:          42.\n1:          42.",
+              "explain": "On an empty edit line, ENTER duplicates Level 1 (DUP; User's Guide, Ch. 2, p. 2-2)."
+            },
+            {
+              "type": "key",
+              "key_id": "RIGHT",
+              "lcd_preview": "RAD XYZ DEC R= 'X'\n3:\n2:          10.\n1:          42.",
+              "explain": "Press ▶ (no edit line) to swap Level 1 and Level 2 (SWAP; p. 2-3)."
+            },
+            {
+              "type": "key",
+              "key_id": "BKSP",
+              "lcd_preview": "RAD XYZ DEC R= 'X'\n3:\n2:\n1:          10.",
+              "explain": "Press ← (BKSP) to DROP Level 1 (press ↱ CLEAR to drop the entire stack; p. 2-3)."
+            }
+          ],
+          "result_state": {
+            "Stack": "Infinite RPL stack (limited only by RAM)"
+          },
+          "hidden_registers_used": [
+            "Stack Levels 1..N"
+          ],
+          "notes": "HP 50g has an unlimited stack — no 4-level T-register overflow like Voyager/Pioneer models (Ch. 2, p. 2-1)."
         },
         {
-          "type": "key",
-          "key_id": "RIGHT",
-          "lcd_preview": "RAD XYZ DEC R= 'X'\n3:\n2:          10.\n1:          42.",
-          "explain": "Pressing ▶ (RIGHT arrow) with no command line swaps Level 1 and Level 2 (SWAP—equivalent to x≷y on classic HP RPN calculators; p. 2-22)."
+          "id": "interactive_stack",
+          "label": "Interactive Stack (▲ → ROLL / PICK / DUPN)",
+          "summary": "Highlight any deep stack level with ▲ and run ROLL, ROLLD, PICK, KEEP, or VIEW.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "UP",
+              "lcd_preview": "STACK (Interactive)\n3:          99.\n2:          42.\n1: >        10.",
+              "explain": "Press ▲ from the stack to enter Interactive Stack mode; highlight level N with ▲/▼ (Ch. 2, p. 2-4)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F5",
+              "menu_label": "ROLL",
+              "menu_row": [
+                "ECHO",
+                "VIEW",
+                "PICK",
+                "ROLL",
+                "ROLLD",
+                "LIST"
+              ],
+              "menu_index": 3,
+              "lcd_preview": "RAD XYZ DEC R= 'X'\n3:          42.\n2:          10.\n1:          99.",
+              "explain": "Select ROLL (brings highlighted level to Level 1), PICK (copies it to Level 1), or ROLLD (sends Level 1 to highlighted level; p. 2-5)."
+            }
+          ],
+          "result_state": {
+            "Stack": "Reordered or copied directly from any level N"
+          },
+          "hidden_registers_used": [
+            "Stack Levels 1..N"
+          ],
+          "notes": "Press ENTER in Interactive Stack mode to exit back to normal RPN stack (p. 2-5)."
         },
         {
-          "type": "key",
-          "key_id": "BKSP",
-          "lcd_preview": "RAD XYZ DEC R= 'X'\n3:\n2:\n1:          10.",
-          "explain": "Pressing ← (backspace) with no command line deletes Level 1 (DROP). Press ↱ CLEAR (on ←) to erase the entire stack (p. 2-22)."
-        },
-        {
-          "type": "key",
-          "key_id": "UP",
-          "lcd_preview": "STACK (Interactive)\n3:          99.\n2:          42.\n1: >        10.",
-          "menu_row": ["ECHO", "VIEW", "PICK", "ROLL", "ROLLD", "DROP"],
-          "explain": "Pressing ▲ (UP arrow) opens the Interactive Stack editor where you can scroll to any level N and use soft keys PICK, ROLL, ROLLD, DUPN, or DROPN (pp. 2-23 to 2-26)."
-        },
-        {
-          "type": "menu_select",
-          "key_id": "F4",
-          "menu_index": 3,
-          "menu_label": "ROLL",
-          "menu_row": ["ECHO", "VIEW", "PICK", "ROLL", "ROLLD", "DROP"],
-          "lcd_preview": "RAD XYZ DEC R= 'X'\n3:          42.\n2:          10.\n1:          99.",
-          "explain": "Rolls the highlighted stack level down to Level 1 (or ROLLD to roll Level 1 up to the highlighted level). Press ON or ENTER to exit Interactive Stack (p. 2-24)."
-        },
-        {
-          "type": "key",
-          "key_id": "RS",
-          "explain": "Press orange Right-Shift (↱) to undo a mistaken operation."
-        },
-        {
-          "type": "key",
-          "key_id": "HIST",
-          "shift": "right",
-          "function": "UNDO",
-          "lcd_preview": "RAD XYZ DEC R= 'X'\n3:          99.\n2:          42.\n1:          10.",
-          "explain": "↱ UNDO restores the entire previous stack (when Last Stack is enabled in MODE → FLAGS). Press ↰ CMD (on HIST) to recall the last 4 command lines (p. 1-24)."
+          "id": "undo_lastarg",
+          "label": "UNDO & LAST ARG (↱ UNDO / ↰ ANS)",
+          "summary": "Restore the entire previous stack state via ↱ UNDO (HIST key) or recall last result via ↰ ANS.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "RS",
+              "explain": "Press orange right-shift (↱) (Ch. 2, p. 2-6)."
+            },
+            {
+              "type": "key",
+              "key_id": "HIST",
+              "shift": "right",
+              "function": "UNDO",
+              "lcd_preview": "RAD XYZ DEC R= 'X'\n3:          99.\n2:          42.\n1:          10.",
+              "explain": "↱ UNDO restores the entire stack to its exact state before the last command (use ↰ CMD on HIST to recall recent command lines, or ↰ ANS on ENTER for last arguments; p. 2-6)."
+            }
+          ],
+          "result_state": {
+            "Stack": "Previous stack snapshot fully restored"
+          },
+          "hidden_registers_used": [
+            "Stack Levels 1..N"
+          ],
+          "notes": "HP 50g keeps a multi-level command and stack undo history (p. 2-6)."
         }
       ],
       "result_state": {
@@ -76,43 +125,129 @@
         {
           "type": "key",
           "key_id": "MODE",
-          "lcd_preview": "CALCULATOR MODES\nOperating Mode: RPN\nNumber Format:  Std\nAngle Measure:  Deg",
-          "menu_row": ["CHOOS", "FLAGS", "DISP", "CAS", "CANCL", "OK"],
-          "explain": "Opens the CALCULATOR MODES form. On line 1 (Operating Mode), press CHOOS (F1) or +/- to switch between RPN and Algebraic modes (pp. 1-11 to 1-14)."
+          "lcd_preview": "CALCULATOR MODES\nOperating Mode: RPN\nNumber Format: Std\nAngle Measure: Deg",
+          "explain": "Press MODE to open the Calculator Modes input form (User's Guide, Ch. 1, pp. 1-14 to 1-18)."
         },
         {
           "type": "key",
           "key_id": "DOWN",
-          "lcd_preview": "CALCULATOR MODES\nOperating Mode: RPN\n>Number Format: Fix 4\nAngle Measure:  Deg",
-          "menu_row": ["CHOOS", "FLAGS", "DISP", "CAS", "CANCL", "OK"],
-          "explain": "Move down to Number Format and press CHOOS (F1) to select Standard (Std), Fixed (Fix 0–11), Scientific (Sci), or Engineering (Eng) notation (pp. 1-14 to 1-18)."
+          "lcd_preview": "Number Format: [Std]\nAngle Measure: Deg\nCoord System: Rect",
+          "explain": "Press ▼ to highlight Number Format (press F2 CHOOS to pick Std, Fix, Sci, or Eng; p. 1-16)."
+        }
+      ],
+      "branches": [
+        {
+          "id": "std",
+          "label": "Std (Standard Adaptive)",
+          "summary": "Show full significant digits (up to 12) without trailing zeros.",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "F2",
+              "menu_label": "CHOOS",
+              "menu_row": [
+                "",
+                "CHOOS",
+                "",
+                "",
+                "CANCL",
+                "OK"
+              ],
+              "menu_index": 1,
+              "lcd_preview": "NUMBER FORMAT\n1. Std\n2. Fix\n3. Sci   4. Eng",
+              "explain": "Select 1. Std and press F6 (OK) twice to apply Standard adaptive display (p. 1-16)."
+            }
+          ],
+          "result_state": {
+            "Display": "Standard adaptive precision (up to 12 digits)"
+          },
+          "notes": "Quick RPN command alternative: type STD ENTER from the stack (p. 1-17)."
         },
         {
-          "type": "menu_select",
-          "key_id": "F2",
-          "menu_index": 1,
-          "menu_label": "FLAGS",
-          "menu_row": ["CHOOS", "FLAGS", "DISP", "CAS", "CANCL", "OK"],
-          "lcd_preview": "SYSTEM FLAGS\n117 SOFT menu\n118 (not set)\n119 (not set)",
-          "explain": "Opens SYSTEM FLAGS. Scroll to Flag 117 and press CHK (F3) to switch between classic 6-slot SOFT menus (recommended for RPN speed) and numbered CHOOSE boxes (Ch. 1, p. 1-5)."
+          "id": "fix_sci_eng",
+          "label": "Fix / Sci / Eng (0–11 Digits)",
+          "summary": "Choose Fix (fixed decimals), Sci (scientific), or Eng (exponent multiple of 3) and set digit count 0–11.",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "F2",
+              "menu_label": "CHOOS",
+              "menu_row": [
+                "",
+                "CHOOS",
+                "",
+                "",
+                "CANCL",
+                "OK"
+              ],
+              "menu_index": 1,
+              "lcd_preview": "NUMBER FORMAT\n2. Fix\n3. Sci\n4. Eng",
+              "explain": "Pick Fix, Sci, or Eng, press ► to enter digit count 0–11, then press F6 (OK) (p. 1-16)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F6",
+              "menu_label": "OK",
+              "menu_row": [
+                "",
+                "CHOOS",
+                "",
+                "",
+                "CANCL",
+                "OK"
+              ],
+              "menu_index": 5,
+              "lcd_preview": "4:\n3:\n2:\n1: 3.1416",
+              "explain": "Applies the chosen Fix/Sci/Eng format (or run e.g. 4 FIX / 3 ENG directly from the stack; p. 1-17)."
+            }
+          ],
+          "result_state": {
+            "Display": "Fix, Sci, or Eng with 0–11 digits"
+          },
+          "notes": "RPN stack shortcuts: 4 FIX, 3 SCI, 3 ENG, or STD directly without opening MODE (p. 1-17)."
         },
         {
-          "type": "menu_select",
-          "key_id": "F3",
-          "menu_index": 2,
-          "menu_label": "CHK",
-          "menu_row": ["", "", "CHK", "", "CANCL", "OK"],
-          "lcd_preview": "SYSTEM FLAGS\n117 ✓ SOFT menu\n(6-key soft menus ON)",
-          "explain": "Checks Flag 117 so menus (MTH, STAT, BASE, UNITS, SOLVE) open directly along the bottom F1–F6 soft-menu bar (p. 1-5)."
-        },
-        {
-          "type": "menu_select",
-          "key_id": "F6",
-          "menu_index": 5,
-          "menu_label": "OK",
-          "menu_row": ["CHOOS", "FLAGS", "DISP", "CAS", "CANCL", "OK"],
-          "lcd_preview": "DEG XYZ DEC R= 'X'\n4:\n3:\n1:          0.0000",
-          "explain": "Press OK (F6) twice to save flags and return to the stack. You can also press DISP (F3) inside MODE to toggle textbook display, stack font size, and clock (pp. 1-24 to 1-28)."
+          "id": "soft_menus_flag117",
+          "label": "Soft Menus vs. Choose Boxes (Flag 117)",
+          "summary": "Toggle classic 6-slot HP 48-style soft menus (Flag 117 SET) vs. pop-up Choose Boxes (Flag 117 CLEAR).",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "F3",
+              "menu_label": "FLAGS",
+              "menu_row": [
+                "DISP",
+                "CAS",
+                "FLAGS",
+                "RESET",
+                "CANCL",
+                "OK"
+              ],
+              "menu_index": 2,
+              "lcd_preview": "SYSTEM FLAGS\n117: [✓] Soft menu\n     Choose boxes",
+              "explain": "From MODE press F3 (FLAGS), scroll to Flag 117, and press F3 (CHK) to check 'Soft menu' (p. 1-18)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F6",
+              "menu_label": "OK",
+              "menu_row": [
+                "",
+                "",
+                "CHK",
+                "",
+                "CANCL",
+                "OK"
+              ],
+              "menu_index": 5,
+              "lcd_preview": "4:\n3:\n2:\n1: 0.",
+              "explain": "Press F6 (OK) twice: MTH, BASE, CAS, and VAR now open classic 6-slot soft menus directly above F1–F6 (p. 1-18)!"
+            }
+          ],
+          "result_state": {
+            "Flag 117": "Set = Classic Soft Menus; Clear = Pop-up Choose Boxes"
+          },
+          "notes": "Setting Flag 117 unlocks the fastest 6-slot soft-menu workflow across all HP 50g menus (p. 1-18)."
         }
       ],
       "result_state": {
@@ -131,34 +266,96 @@
         {
           "type": "key",
           "key_id": "MODE",
-          "lcd_preview": "CALCULATOR MODES\nOperating Mode: RPN\nNumber Format:  Std\nAngle Measure:  Deg",
-          "menu_row": ["CHOOS", "FLAGS", "DISP", "CAS", "CANCL", "OK"],
-          "explain": "Opens the CALCULATOR MODES dialog (p. 1-19)."
+          "lcd_preview": "CALCULATOR MODES\nOperating Mode: RPN\nNumber Format: Std\nAngle Measure: Deg",
+          "explain": "Press MODE to open Calculator Modes (User's Guide, Ch. 1, p. 1-17)."
         },
         {
           "type": "key",
           "key_id": "DOWN",
-          "lcd_preview": "CALCULATOR MODES\nOperating Mode: RPN\nNumber Format:  Std\n>Angle Measure: Deg",
-          "menu_row": ["CHOOS", "FLAGS", "DISP", "CAS", "CANCL", "OK"],
-          "explain": "Press ▼ twice to highlight Angle Measure (p. 1-19)."
+          "explain": "Press ▼ twice to highlight Angle Measure (p. 1-17)."
+        }
+      ],
+      "branches": [
+        {
+          "id": "deg",
+          "label": "Degrees (DEG)",
+          "summary": "360° per circle (shows DEG in top header; quick command: DEG).",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "F2",
+              "menu_label": "CHOOS",
+              "menu_row": [
+                "",
+                "CHOOS",
+                "",
+                "",
+                "CANCL",
+                "OK"
+              ],
+              "menu_index": 1,
+              "lcd_preview": "ANGLE MEASURE\n1. Degrees\n2. Radians\n3. Grads",
+              "explain": "Select 1. Degrees and press F6 (OK) twice (or hold ↰ + MODE to toggle RAD/DEG directly; p. 1-17)."
+            }
+          ],
+          "result_state": {
+            "Header": "DEG"
+          },
+          "notes": "Quick RPN shortcut: hold ↰ and press MODE to toggle RAD ↔ DEG immediately (p. 1-17)."
         },
         {
-          "type": "menu_select",
-          "key_id": "F1",
-          "menu_index": 0,
-          "menu_label": "CHOOS",
-          "menu_row": ["CHOOS", "FLAGS", "DISP", "CAS", "CANCL", "OK"],
-          "lcd_preview": "ANGLE MEASURE\n1. Degrees\n2. Radians\n3. Grads",
-          "explain": "Opens the Angle Measure chooser. Select Degrees, Radians (recommended for symbolic CAS calculus), or Grads, then press OK (F6) (pp. 1-19 to 1-20)."
+          "id": "rad",
+          "label": "Radians (RAD)",
+          "summary": "2π radians per circle (required by CAS calculus; lights RAD in header).",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "F2",
+              "menu_label": "CHOOS",
+              "menu_row": [
+                "",
+                "CHOOS",
+                "",
+                "",
+                "CANCL",
+                "OK"
+              ],
+              "menu_index": 1,
+              "lcd_preview": "ANGLE MEASURE\n1. Degrees\n2. Radians\n3. Grads",
+              "explain": "Select 2. Radians and press F6 (OK) twice (CAS symbolic differentiation/integration defaults to RAD; p. 1-17)."
+            }
+          ],
+          "result_state": {
+            "Header": "RAD"
+          },
+          "notes": "Quick RPN command: type RAD ENTER (p. 1-17)."
         },
         {
-          "type": "menu_select",
-          "key_id": "F6",
-          "menu_index": 5,
-          "menu_label": "OK",
-          "menu_row": ["CHOOS", "FLAGS", "DISP", "CAS", "CANCL", "OK"],
-          "lcd_preview": "RAD XYZ DEC R= 'X'\n4:\n3:\n1:          0.",
-          "explain": "Confirms the angle mode and returns to the stack. Shortcut: hold ↰ + MODE or run DEG / RAD / GRAD directly from the command line (p. 1-20)."
+          "id": "grad",
+          "label": "Gradians (GRAD)",
+          "summary": "400 grads per circle (shows GRAD in header).",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "F2",
+              "menu_label": "CHOOS",
+              "menu_row": [
+                "",
+                "CHOOS",
+                "",
+                "",
+                "CANCL",
+                "OK"
+              ],
+              "menu_index": 1,
+              "lcd_preview": "ANGLE MEASURE\n1. Degrees\n2. Radians\n3. Grads",
+              "explain": "Select 3. Grads and press F6 (OK) twice (p. 1-17)."
+            }
+          ],
+          "result_state": {
+            "Header": "GRAD"
+          },
+          "notes": "100 grads = 90° = π/2 rad."
         }
       ],
       "result_state": {
@@ -173,52 +370,71 @@
       "prerequisites": [
         "HP 50g stores ANY object (numbers, matrices, equations, units, programs) in named variables inside hierarchical directories under HOME (User's Guide, Ch. 2, pp. 2-26 to 2-32; Ch. 26, pp. 26-1 to 26-4)"
       ],
-      "steps": [
+      "steps": [],
+      "branches": [
         {
-          "type": "input",
-          "label": "Enter value/object onto Level 1 (e.g. 9.80665)",
-          "lcd_preview": "RAD XYZ DEC R= 'X'\n2:\n1:       9.80665",
-          "explain": "Place the number, matrix, equation, or program to store into Level 1."
+          "id": "store",
+          "label": "Store Variable (val 'NAME' STO)",
+          "summary": "Store any object (number, matrix, list, equation, program) into a named variable in the current directory.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Enter value or object into Level 1 (e.g. 42)",
+              "lcd_preview": "2:\n1:          42.",
+              "explain": "Place the object to store on Level 1 (Ch. 2, p. 2-12)."
+            },
+            {
+              "type": "key",
+              "key_id": "TICK",
+              "lcd_preview": "2:          42.\n1: ''",
+              "explain": "Press ' (tick) to start a quoted variable name (p. 2-12)."
+            },
+            {
+              "type": "input",
+              "label": "Type variable name via ALPHA (e.g. K) and press ENTER",
+              "lcd_preview": "2:          42.\n1:         'K'",
+              "explain": "Push the quoted name 'K' onto Level 1 (above the value 42 on Level 2; p. 2-12)."
+            },
+            {
+              "type": "key",
+              "key_id": "STO",
+              "lcd_preview": "2:\n1:",
+              "explain": "Press STO▸ to store 42 into variable K in the current directory (use STO+, STO−, STO×, STO÷ via CAT for in-place variable arithmetic; p. 2-13)."
+            }
+          ],
+          "result_state": {
+            "Variable 'K'": "Created/updated in current directory (visible in VAR menu)"
+          },
+          "hidden_registers_used": [
+            "HOME"
+          ],
+          "notes": "In Algebraic mode, store with value STO▸ variable name (p. 2-13)."
         },
         {
-          "type": "key",
-          "key_id": "TICK",
-          "lcd_preview": "2:       9.80665\n1: ''",
-          "explain": "Press ' (tick) to quote a variable name without evaluating it (e.g. 'G' via ALPHA APPS; p. 2-27)."
-        },
-        {
-          "type": "input",
-          "label": "Type variable name (e.g. G via ALPHA) and press ENTER",
-          "lcd_preview": "2:       9.80665\n1:           'G'",
-          "explain": "Level 2 holds the value and Level 1 holds the quoted variable name 'G'."
-        },
-        {
-          "type": "key",
-          "key_id": "STO",
-          "lcd_preview": "RAD XYZ DEC R= 'X'\n2:\n1:",
-          "menu_row": ["G", "EQ", "PPAR", "ΣDAT", "", ""],
-          "explain": "STO▸ stores Level 2 into the variable named in Level 1. Press VAR to display all variables in the current directory along F1–F6 (pp. 2-27 to 2-28)."
-        },
-        {
-          "type": "key",
-          "key_id": "VAR",
-          "lcd_preview": "{ HOME }\n2:\n1:",
-          "menu_row": ["G", "EQ", "PPAR", "ΣDAT", "", ""],
-          "explain": "Opens the VAR soft menu showing all variables and subdirectories in the current directory. Press F1 (G) to evaluate/recall it, ↰ F1 to overwrite/store into G, or ↱ F1 to recall without executing a program (p. 2-28)."
-        },
-        {
-          "type": "key",
-          "key_id": "LS",
-          "explain": "Press white Left-Shift (↰) to climb up the directory tree toward HOME (or press ↰ STO for RCL, ↰ BKSP for PURGE/DEL)."
-        },
-        {
-          "type": "key",
-          "key_id": "VAR",
-          "shift": "left",
-          "function": "UPDIR",
-          "lcd_preview": "{ HOME }\n2:\n1:       9.80665",
-          "menu_row": ["G", "EQ", "PPAR", "ΣDAT", "", ""],
-          "explain": "↰ UPDIR moves up one directory level; HOLD ↰ UPDIR to jump straight to the root HOME directory (Ch. 26, p. 26-2). For register arithmetic, use STO+ / STO− / STO* / STO/ from the CAT catalog!"
+          "id": "recall_var",
+          "label": "Recall Variable (VAR Soft Menu / ↰ RCL)",
+          "summary": "Press VAR and tap a variable's F1–F6 soft key to recall its value (or ↰ soft key to store!).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "VAR",
+              "lcd_preview": "2:\n1:          42.",
+              "explain": "Press VAR to display all variables and subdirectories in the current directory on F1–F6 (press NXT for more pages; Ch. 2, p. 2-14)."
+            },
+            {
+              "type": "note",
+              "label": "Fast Soft-Key Shortcuts in VAR",
+              "lcd_preview": "F1 = Recall/Eval\n↰ F1 = STO into var\n↱ F1 = RCL without eval",
+              "explain": "Tap F1–F6 to evaluate/recall a variable; press ↰ + F1–F6 to store Level 1 directly into that variable; press ↱ + F1–F6 to recall a program/algebraic without running it (p. 2-14)!"
+            }
+          ],
+          "result_state": {
+            "Level 1": "Recalled variable contents"
+          },
+          "hidden_registers_used": [
+            "HOME"
+          ],
+          "notes": "Press ↰ UPDIR (on VAR) to move up one directory, or hold ↰ UPDIR to jump straight to HOME (p. 2-16)."
         }
       ],
       "result_state": {

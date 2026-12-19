@@ -40,7 +40,14 @@
           "shift": "left",
           "function": "MTH",
           "lcd_preview": "MTH Menu\n1:        (3.,4.)",
-          "menu_row": ["VECTR", "MATR", "LIST", "HYP", "REAL", "BASE"],
+          "menu_row": [
+            "VECTR",
+            "MATR",
+            "LIST",
+            "HYP",
+            "REAL",
+            "BASE"
+          ],
           "explain": "Press NXT to reach page 2 of MTH (where CMPLX lives), or press the dedicated ↱ CMPLX shortcut (on key 1; pp. 4-6 to 4-7)."
         },
         {
@@ -54,7 +61,14 @@
           "shift": "right",
           "function": "CMPLX",
           "lcd_preview": "CMPLX Menu\n1:        (3.,4.)",
-          "menu_row": ["RE", "IM", "CONJ", "ABS", "ARG", "SIGN"],
+          "menu_row": [
+            "RE",
+            "IM",
+            "CONJ",
+            "ABS",
+            "ARG",
+            "SIGN"
+          ],
           "explain": "Opens the CMPLX menu: RE (F1) extracts real part 3, IM (F2) extracts imaginary part 4, CONJ (F3) gives (3, −4), ABS (F4) gives |z| = 5, ARG (F5) gives phase angle (pp. 4-6 to 4-7)."
         },
         {
@@ -62,7 +76,14 @@
           "key_id": "F3",
           "menu_index": 2,
           "menu_label": "CONJ",
-          "menu_row": ["RE", "IM", "CONJ", "ABS", "ARG", "SIGN"],
+          "menu_row": [
+            "RE",
+            "IM",
+            "CONJ",
+            "ABS",
+            "ARG",
+            "SIGN"
+          ],
           "lcd_preview": "Complex Conjugate:\n1:       (3.,-4.)",
           "explain": "Returns the complex conjugate z* = (3, −4). Press NXT in MTH → CMPLX for C→R (splits (a, b) into two real levels) and R→C (joins two reals into (a, b); p. 4-6)."
         }
@@ -120,52 +141,70 @@
       "prerequisites": [
         "Complex number on Level 1; polar entry uses (r, ∠θ) with ∠ = ALPHA ↱ 6 (User's Guide, Ch. 4, pp. 4-3, 4-6 to 4-7)"
       ],
-      "steps": [
+      "steps": [],
+      "branches": [
         {
-          "type": "input",
-          "label": "Enter complex number in rect (3, 4) or polar (5, ∠53.13) and press ENTER",
-          "lcd_preview": "DEG XYZ DEC R= 'X'\n1:        (3.,4.)",
-          "explain": "Place z on Level 1. In DEG mode, entering (5, ∠53.13) automatically stores the equivalent complex value (p. 4-3)."
+          "id": "abs_arg",
+          "label": "Extract Magnitude & Angle (↰ ABS / ↱ ARG)",
+          "summary": "Compute modulus |z| and phase arg(z) of any complex pair (a, b) directly from the ÷ key.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Push complex number (a, b) on Level 1 (e.g. (3, 4))",
+              "lcd_preview": "2:\n1:         (3.,4.)",
+              "explain": "Enter ordered complex pair via ↰ ( ) (Ch. 4, p. 4-3)."
+            },
+            {
+              "type": "key",
+              "key_id": "LS",
+              "explain": "Press white left-shift (↰) for ABS (or orange ↱ for ARG on the same ÷ key; p. 4-4)."
+            },
+            {
+              "type": "key",
+              "key_id": "DIV",
+              "shift": "left",
+              "function": "ABS",
+              "lcd_preview": "2:\n1:             5.",
+              "explain": "↰ ABS computes |z| = 5; ↱ ARG on ÷ computes angle θ in active DEG/RAD/GRAD mode (p. 4-4)."
+            }
+          ],
+          "result_state": {
+            "Level 1": "Real scalar |z| (↰ ABS) or angle θ (↱ ARG)"
+          },
+          "notes": "Push ENTER before ↰ ABS if you want to keep a copy of z on Level 2 to also extract ↱ ARG (p. 4-4)."
         },
         {
-          "type": "key",
-          "key_id": "LS",
-          "explain": "Press white Left-Shift (↰) to extract magnitude |z| directly from the keyboard."
-        },
-        {
-          "type": "key",
-          "key_id": "DIV",
-          "shift": "left",
-          "function": "ABS",
-          "lcd_preview": "|z| = r =\n1:            5.",
-          "explain": "↰ ABS computes the modulus r = √(a² + b²) = 5 (press ↱ UNDO to recover z if you also want ARG; p. 4-7)."
-        },
-        {
-          "type": "key",
-          "key_id": "RS",
-          "explain": "Press orange Right-Shift (↱) to extract phase angle θ directly from the keyboard."
-        },
-        {
-          "type": "key",
-          "key_id": "DIV",
-          "shift": "right",
-          "function": "ARG",
-          "lcd_preview": "∠z = θ (DEG) =\n1:     53.130102",
-          "explain": "↱ ARG computes the principal argument θ in the active angle mode (DEG/RAD/GRD; p. 4-7)."
-        },
-        {
-          "type": "key",
-          "key_id": "LS",
-          "explain": "To display ALL complex numbers on the stack in polar form (r, ∠θ) automatically, switch coordinate mode to CYLIN via MTH → VECTR → NXT → CYLIN."
-        },
-        {
-          "type": "key",
-          "key_id": "SYMB",
-          "shift": "left",
-          "function": "MTH",
-          "lcd_preview": "MTH → VECTR → NXT\n1:  (5.,∠53.1301)",
-          "menu_row": ["RECT", "CYLIN", "SPHER", "", "", ""],
-          "explain": "Selecting CYLIN displays every complex object as (r, ∠θ); selecting RECT switches back to (a, b) instantaneously (pp. 4-3, 9-13)."
+          "id": "coord_mode",
+          "label": "Switch Polar ↔ Rectangular Display (MODE)",
+          "summary": "Toggle CYLIN/SPHER (Polar r ∠θ) vs. RECT (a, b) display for all complex objects on the stack.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "MODE",
+              "lcd_preview": "CALCULATOR MODES\nCoord System: [Rect]\nPolar / Cylindrical",
+              "explain": "Press MODE and scroll ▼ to Coord System (or press ↰ MTH → VECTR → CYLIN / RECT; Ch. 4, p. 4-5)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F2",
+              "menu_label": "CHOOS",
+              "menu_row": [
+                "",
+                "CHOOS",
+                "",
+                "",
+                "CANCL",
+                "OK"
+              ],
+              "menu_index": 1,
+              "lcd_preview": "2:\n1: (5.,∠53.1301)",
+              "explain": "Select Polar (Cylindrical) to display complex numbers as (r, ∠θ) or Rectangular for (a, b), then press F6 (OK) twice (p. 4-5)."
+            }
+          ],
+          "result_state": {
+            "Display": "Polar (r, ∠θ) or Rectangular (a, b) across the entire stack"
+          },
+          "notes": "Regardless of display mode, you can enter polar pairs anytime using ↰ ( ) with ↱ ∠ (e.g. (5, ∠30); p. 4-5)."
         }
       ],
       "result_state": {

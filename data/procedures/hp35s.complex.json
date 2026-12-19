@@ -131,14 +131,9 @@
       ],
       "steps": [
         {
-          "type": "input",
-          "label": "Enter z (a i b or r ↱θ θ)",
-          "explain": "Have a complex number in X (you can key in either a i b or r ↱θ θ in any mode, Ch. 4, p. 4-11)."
-        },
-        {
           "type": "key",
           "key_id": "L_SHIFT",
-          "explain": "Press orange left-shift key (↰)."
+          "explain": "Press orange left-shift key (↰) (Ch. 9, p. 9-2)."
         },
         {
           "type": "key",
@@ -146,36 +141,48 @@
           "shift": "left",
           "function": "DISP",
           "lcd_preview": "9xiy  .0rθa\n",
-          "explain": "Opens the DISPLAY menu where complex display format lives (Ch. 1, p. 1-24; Ch. 4, p. 4-11)."
+          "explain": "Opens DISPLAY menu (options 9 and .0 control complex format; p. 9-2)."
+        }
+      ],
+      "branches": [
+        {
+          "id": "polar_rta",
+          "label": "Polar Display (rθa: . 0)",
+          "summary": "Display all complex numbers as magnitude θ angle (rθa).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "DOT",
+              "explain": "Press . for two-key menu option .0 (p. 9-2)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_0",
+              "lcd_preview": "0.0000\n5.0000θ53.1301",
+              "explain": "Selects .0 (rθa): immediately displays complex X in polar form rθa using active DEG/RAD/GRAD units (p. 9-2)."
+            }
+          ],
+          "result_state": {
+            "Display": "Polar complex format rθa"
+          },
+          "notes": "Regardless of display mode, you can ALWAYS enter either a i b (using i) or r θ a (using ↱ θ) directly (p. 9-3)."
         },
         {
-          "type": "key",
-          "key_id": "DOT",
-          "explain": "Press . then 0 to select option 10 (rθa polar display)."
-        },
-        {
-          "type": "key",
-          "key_id": "NUM_0",
-          "lcd_preview": "0.0000\n5.0000θ36.8699",
-          "explain": "Immediately displays z in polar/phasor form r θ angle (using current DEG/RAD/GRAD unit, p. 1-24)."
-        },
-        {
-          "type": "key",
-          "key_id": "L_SHIFT",
-          "explain": "Press orange left-shift key (↰) to switch back to rectangular display."
-        },
-        {
-          "type": "key",
-          "key_id": "LEFT",
-          "shift": "left",
-          "function": "DISP",
-          "explain": "Re-open DISPLAY menu."
-        },
-        {
-          "type": "key",
-          "key_id": "NUM_9",
-          "lcd_preview": "0.0000\n4.0000i3.0000",
-          "explain": "Selects option 9 (xiy) to display z in rectangular form x i y (p. 4-11)."
+          "id": "rect_xiy",
+          "label": "Rectangular Display (xiy: 9)",
+          "summary": "Display all complex numbers as real i imaginary (xiy).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "NUM_9",
+              "lcd_preview": "0.0000\n3.0000i4.0000",
+              "explain": "Selects 9 (xiy): immediately displays complex X in rectangular form x i y (p. 9-2)."
+            }
+          ],
+          "result_state": {
+            "Display": "Rectangular complex format x i y"
+          },
+          "notes": "Use ↱ ABS (on 0? No — ↰ INTG 5:ABS) for |z| and ↱ ARG (on i) for angle θ as plain real numbers (p. 9-4)."
         }
       ],
       "result_state": {

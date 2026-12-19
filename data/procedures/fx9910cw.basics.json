@@ -9,36 +9,74 @@
       "prerequisites": [
         "Open Calculate app: press HOME then 1 (2nd Ed. numbered app shortcut; User's Guide, p. 19)"
       ],
-      "steps": [
+      "steps": [],
+      "branches": [
         {
-          "type": "key",
-          "key_id": "ANS",
-          "lcd_preview": "√□  D\nAns×2\n\n              10",
-          "explain": "Casio fx-9910CW is Natural-VPAM algebraic (no RPN stack). Press Ans to insert the previous calculation result into a new expression (or press +, −, ×, ÷ immediately after EXE to auto-prepend Ans; p. 41)."
+          "id": "ans_key",
+          "label": "Previous Answer (Ans)",
+          "summary": "Recall the last evaluated result (full 15-digit internal precision) via the dedicated Ans key.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "ANS",
+              "lcd_preview": "√□  D\nAns×2\n\n              10",
+              "explain": "Press Ans (or press +, −, ×, ÷ directly after a result to auto-insert Ans; User's Guide, p. 36)."
+            }
+          ],
+          "result_state": {
+            "Ans": "Previous calculation result (persists until next EXE)"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "Ans is updated automatically after every EXE in Calculate, Complex, Base-N, Matrix, and Vector apps (p. 36)."
         },
         {
-          "type": "key",
-          "key_id": "UP",
-          "lcd_preview": "√□  D      ▲\n3+2\n\n               5",
-          "explain": "Press ▲ / ▼ to browse the multi-step Calculation History; press ◄ / ► (or BACK) to re-edit any historical expression (p. 40)."
+          "id": "history_scroll",
+          "label": "Scroll & Edit History (▲ / ▼)",
+          "summary": "Browse prior expressions with ▲/▼ and press ◄/► to edit and re-evaluate.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "UP",
+              "lcd_preview": "√□  D      ▲\n3+2\n\n               5",
+              "explain": "Press ▲/▼ to recall prior calculations from multi-replay history (p. 24)."
+            },
+            {
+              "type": "key",
+              "key_id": "LEFT",
+              "lcd_preview": "√□  D\n3+2|",
+              "explain": "Press ◄ or ► to place the edit cursor inside the recalled expression and modify it (p. 24)."
+            }
+          ],
+          "result_state": {
+            "Edit Line": "Editable historical expression"
+          },
+          "notes": "History clears if you switch apps via HOME or press SHIFT SETTINGS Reset (p. 24)."
         },
         {
-          "type": "key",
-          "key_id": "BACK",
-          "lcd_preview": "√□  D\n3+2|",
-          "explain": "Press ↩ (BACK) after a result to jump straight back to editing the previous expression, or press BACK to step up one level in any menu (pp. 16, 40–41)."
-        },
-        {
-          "type": "key",
-          "key_id": "TOOLS",
-          "lcd_preview": "TOOLS\n1:Undo",
-          "explain": "Press TOOLS → 1:Undo (2nd Ed. shortcut: 1) to undo—or repeat to redo—your last key operation (pp. 30, 33)."
-        },
-        {
-          "type": "note",
-          "label": "2nd Edition Quick-Access Shortcut: SHIFT + CATALOG (≡)",
-          "lcd_preview": "1:d/dx( 2:∫( 3:Σ(\n4:logab 5:log 6:ln\n7:% 8:! 9:P 0:C\n+:Ran# ×:Abs ÷:Rnd",
-          "explain": "New in the fx-9910CW 2nd Edition: press SHIFT then CAT (≡) to open the 15-item CATALOG List and trigger functions in one keypress using 1–9, 0, +, −, ×, ÷, and . (p. 28)."
+          "id": "undo_quick_cat",
+          "label": "Undo & 2nd Ed. Quick Catalog (TOOLS / SHIFT CAT)",
+          "summary": "Undo an accidental deletion via TOOLS → 1:Undo, or launch the 15-item 2nd Ed. shortcut sheet via SHIFT CAT (≡).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "TOOLS",
+              "lcd_preview": "TOOLS\n1:Undo",
+              "explain": "Press TOOLS → 1:Undo to restore an expression erased by AC or DEL (p. 23)."
+            },
+            {
+              "type": "note",
+              "label": "2nd Edition Quick-Catalog (SHIFT CAT ≡)",
+              "lcd_preview": "1:d/dx( 2:∫( 3:Σ(\n4:logab 5:log 6:ln\n7:% 8:! 9:P 0:C\n+:Ran# ×:Abs ÷:Rnd",
+              "explain": "On the 2nd Edition fx-9910CW, SHIFT + CAT (≡) opens 15 frequent calculus, log, probability, and rounding shortcuts mapped directly to single keys (p. 28)."
+            }
+          ],
+          "result_state": {
+            "TOOLS → Undo": "Restores cleared entry",
+            "SHIFT CAT": "15 one-key shortcuts"
+          },
+          "notes": "Press BACK (↩) anytime to step back one level out of any menu (p. 11)."
         }
       ],
       "result_state": {
@@ -55,43 +93,66 @@
       "prerequisites": [
         "Open Calculate app (HOME → 1); Show Option Num is On by default in 2nd Ed. (User's Guide, pp. 22–27, 45–46)"
       ],
-      "steps": [
+      "steps": [],
+      "branches": [
         {
-          "type": "key",
-          "key_id": "SETTINGS",
-          "lcd_preview": "1:Calc Settings ►\n2:System Settings►\n3:Reset         ►\n4:Get Started   ►",
-          "explain": "Open SETTINGS. In 2nd Edition you can press the numbered shortcut keys directly (no arrow scrolling needed; pp. 16, 22)."
+          "id": "fix_sci_norm",
+          "label": "Fix / Sci / Norm (SETTINGS)",
+          "summary": "Set fixed decimals (Fix 0–9), scientific (Sci 1–10), or normal (Norm 1/2) in Calc Settings.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "SETTINGS",
+              "lcd_preview": "SETTINGS\n1:Calc Settings\n2:System Settings\n3:Reset",
+              "explain": "Press SETTINGS (SET; User's Guide, pp. 13–14)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_1",
+              "lcd_preview": "Calc Settings\n1:Input/Output\n2:Angle Unit\n3:Number Format",
+              "explain": "Select 1:Calc Settings (p. 14)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_3",
+              "lcd_preview": "Number Format\n1:Fix (0–9)\n2:Sci (1–10)\n3:Norm (1 or 2)",
+              "explain": "Select 3:Number Format, then choose 1:Fix (0–9 decimals), 2:Sci (1–10 sig figs), or 3:Norm (Norm 1 switches to Sci below 10⁻²; Norm 2 below 10⁻⁹; p. 15)."
+            }
+          ],
+          "result_state": {
+            "Display": "Configured Fix, Sci, or Norm format"
+          },
+          "notes": "Use 1:Input/Output in Calc Settings to switch MathI/MathO (exact radicals/fractions) vs MathI/DecimalO (always decimal; p. 14)."
         },
         {
-          "type": "key",
-          "key_id": "NUM_1",
-          "lcd_preview": "1:Input/Output  ►\n2:Angle Unit    ►\n3:Number Format ►\n4:Engineer Symb ►",
-          "explain": "Press 1 (or OK) for Calc Settings (p. 22)."
-        },
-        {
-          "type": "key",
-          "key_id": "NUM_3",
-          "lcd_preview": "Number Format\n1:Fix (0–9)\n2:Sci (1–10)\n3:Norm (Norm 1/2)",
-          "explain": "Press 3 for Number Format: choose 1:Fix (0–9 decimal places), 2:Sci (1–10 sig figs), or 3:Norm (Norm 1 / Norm 2), then confirm with OK and press AC (pp. 23–24)."
-        },
-        {
-          "type": "key",
-          "key_id": "FORMAT",
-          "lcd_preview": "2×√2\n      2.828427125",
-          "explain": "2nd Edition default: pressing FORMAT directly toggles the displayed result between exact Standard (fraction/π/√) and Decimal (restoring classic S↔D behavior; pp. 26, 45)."
-        },
-        {
-          "type": "key",
-          "key_id": "SHIFT",
-          "explain": "Press gold SHIFT key to access the full FORMAT menu."
-        },
-        {
-          "type": "key",
-          "key_id": "FORMAT",
-          "shift": "shift",
-          "function": "⟳",
-          "lcd_preview": "1:Standard\n2:Decimal\n3:Improper Frac\n4:Mixed Number",
-          "explain": "Opens the FORMAT menu (Standard, Decimal, Prime Factor, Rect/Polar Coord, Improper/Mixed Fraction, ENG Notation, Sexagesimal). For one-shot decimal evaluation, press SHIFT EXE (≈) (pp. 45–47)."
+          "id": "format_toggle",
+          "label": "Exact ↔ Decimal & ENG (FORMAT Key)",
+          "summary": "Convert the displayed result between Standard (exact), Decimal, Improper/Mixed, ENG, and Sexagesimal.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "FORMAT",
+              "lcd_preview": "FORMAT\n1:Standard  2:Decimal\n3:Improper  4:Mixed\n5:ENG Notation",
+              "explain": "Press FORMAT to pick Standard, Decimal, Improper, Mixed, ENG Notation, Sexagesimal, or Prime Factor (pp. 26–27)."
+            },
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "explain": "Or use the fast 1-step toggle: press SHIFT + FORMAT (⟳) to cycle Standard ↔ Decimal directly (or SHIFT + EXE ≈ before evaluating; pp. 25–26)."
+            },
+            {
+              "type": "key",
+              "key_id": "FORMAT",
+              "shift": "shift",
+              "function": "⟳",
+              "lcd_preview": "√(8)\n      2.828427125",
+              "explain": "Toggles exact symbolic output (2√2) to decimal approximation immediately (p. 26)."
+            }
+          ],
+          "result_state": {
+            "Display": "Converted between exact symbolic, decimal, fraction, or ENG"
+          },
+          "notes": "In ENG Notation mode, press ◄/► to shift the engineering exponent by ±3 (k ↔ M ↔ m ↔ μ; p. 27)."
         }
       ],
       "result_state": {
@@ -110,32 +171,73 @@
         {
           "type": "key",
           "key_id": "SETTINGS",
-          "lcd_preview": "1:Calc Settings ►\n2:System Settings►\n3:Reset         ►\n4:Get Started   ►",
-          "explain": "Open the SETTINGS menu (p. 22)."
+          "lcd_preview": "SETTINGS\n1:Calc Settings\n2:System Settings\n3:Reset",
+          "explain": "Press SETTINGS (SET; User's Guide, p. 14)."
         },
         {
           "type": "key",
           "key_id": "NUM_1",
-          "lcd_preview": "1:Input/Output  ►\n2:Angle Unit    ►\n3:Number Format ►\n4:Engineer Symb ►",
-          "explain": "Press 1 (2nd Ed. shortcut) to open Calc Settings (p. 22)."
+          "lcd_preview": "Calc Settings\n1:Input/Output\n2:Angle Unit\n3:Number Format",
+          "explain": "Select 1:Calc Settings (p. 14)."
         },
         {
           "type": "key",
           "key_id": "NUM_2",
-          "lcd_preview": "Angle Unit\n1:Degree  (D)\n2:Radian  (R)\n3:Gradian (G)",
-          "explain": "Press 2 to open Angle Unit (p. 23)."
+          "lcd_preview": "Angle Unit\n1:Degree\n2:Radian\n3:Gradian",
+          "explain": "Select 2:Angle Unit (p. 14)."
+        }
+      ],
+      "branches": [
+        {
+          "id": "degree",
+          "label": "Degree (1:Degree → D)",
+          "summary": "360° per circle (lights D annunciator at top of LCD).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "NUM_1",
+              "lcd_preview": "0\n\n\n",
+              "explain": "Select 1:Degree (lights D indicator in the top status bar; press AC to exit; p. 14)."
+            }
+          ],
+          "result_state": {
+            "Annunciator": "D (Degree)"
+          },
+          "notes": "Override angle unit inline on any single value via CAT → 4:Angle/Coord/Sexa → 1:Angle Unit (°, r, g; p. 46)."
         },
         {
-          "type": "key",
-          "key_id": "NUM_2",
-          "lcd_preview": "√□  R\n\n\n0",
-          "explain": "Press 1 for Degree (D), 2 for Radian (R), or 3 for Gradian (G), then press AC to return to your calculation (p. 23)."
+          "id": "radian",
+          "label": "Radian (2:Radian → R)",
+          "summary": "2π radians per circle (lights R annunciator; required for calculus).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "NUM_2",
+              "lcd_preview": "√□  R\n\n\n0",
+              "explain": "Select 2:Radian (lights R indicator in the top status bar; press AC to exit; p. 14)."
+            }
+          ],
+          "result_state": {
+            "Annunciator": "R (Radian)"
+          },
+          "notes": "Use Radian mode for derivatives (d/dx) and integrals (∫) of trig functions (p. 14)."
         },
         {
-          "type": "note",
-          "label": "Inline Angle Override via CATALOG",
-          "lcd_preview": "CATALOG → 4:\nAngle/Coord/Sexa\n → ° / r / g",
-          "explain": "To enter a single value in a different angle unit without changing global SETTINGS, press CAT → 4 (Angle/Coord/Sexa) and append °, r, or g (p. 61)."
+          "id": "gradian",
+          "label": "Gradian (3:Gradian → G)",
+          "summary": "400 gradians per circle (lights G annunciator).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "NUM_3",
+              "lcd_preview": "√□  G\n\n\n0",
+              "explain": "Select 3:Gradian (lights G indicator in the top status bar; press AC to exit; p. 14)."
+            }
+          ],
+          "result_state": {
+            "Annunciator": "G (Gradian)"
+          },
+          "notes": "100 grad = 90° = π/2 rad (p. 14)."
         }
       ],
       "result_state": {
@@ -149,42 +251,67 @@
       "prerequisites": [
         "9 persistent variables (A–F, x, y, z) retain values across apps and power-off (User's Guide, pp. 41–44)"
       ],
-      "steps": [
+      "steps": [],
+      "branches": [
         {
-          "type": "input",
-          "label": "Evaluate value to store (e.g. 3 + 5 then EXE)",
-          "explain": "Compute or enter the value you want to store (p. 42)."
+          "id": "store",
+          "label": "Store Variable (VAR → Store)",
+          "summary": "Store the current answer into any of 9 persistent variables (A–F, x, y, z).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Evaluate value to store (e.g. 42 EXE)",
+              "lcd_preview": "42\n              42",
+              "explain": "Evaluate the expression first so it sits in Ans (User's Guide, pp. 37–38)."
+            },
+            {
+              "type": "key",
+              "key_id": "VARIABLE",
+              "lcd_preview": "A=0    B=0    C=0\nD=0    E=0    F=0\nx=0    y=0    z=0",
+              "explain": "Press VAR to open the 9-variable grid; highlight target (e.g. A) with arrows (p. 37)."
+            },
+            {
+              "type": "key",
+              "key_id": "OK",
+              "lcd_preview": "A=0\n1:Store\n2:Recall",
+              "explain": "Press OK and select 1:Store to save Ans into A (or highlight A and press =/EXE directly; p. 38)."
+            }
+          ],
+          "result_state": {
+            "A–F, x, y, z": "Value stored persistently across apps"
+          },
+          "hidden_registers_used": [
+            "A",
+            "Ans"
+          ],
+          "notes": "To update a variable in place (like STO+), evaluate A + 5 EXE, then VAR → A → Store (p. 38)."
         },
         {
-          "type": "key",
-          "key_id": "VARIABLE",
-          "lcd_preview": "A=0        B=0\nC=0        D=0\nE=0        F=0\nx=0   y=0  z=0",
-          "explain": "Press VAR to open the Variable List Screen showing all 9 persistent variables simultaneously (pp. 41–42)."
-        },
-        {
-          "type": "key",
-          "key_id": "OK",
-          "lcd_preview": "A=\n1:Store\n2:Recall\n3:Edit",
-          "explain": "Highlight the target variable (e.g. A=) with ▲ ▼ ◄ ► and press OK, then select 1:Store (or 3:Edit to type a new value directly) and press OK (p. 42)."
-        },
-        {
-          "type": "key",
-          "key_id": "SHIFT",
-          "explain": "To recall a variable quickly in any expression without opening VAR, press gold SHIFT."
-        },
-        {
-          "type": "key",
-          "key_id": "NUM_4",
-          "shift": "shift",
-          "function": "A",
-          "lcd_preview": "A×10\n              80",
-          "explain": "Press SHIFT + 4 (A) [or 5=B, 6=C, 1=D, 2=E, 3=F, 0=x, .=y, ×10ˣ=z; dedicated x key also enters x], complete the expression, and press EXE (p. 43)."
-        },
-        {
-          "type": "note",
-          "label": "Updating a Variable In-Place & Clearing All Memory",
-          "lcd_preview": "A+5 → EXE → VAR → A → Store\nSET → 3:Reset → 2:Var Mem",
-          "explain": "For register arithmetic (e.g. A ← A + 5), compute A + 5 → EXE, then press VAR → A → Store. To clear all variables, press SET → 3:Reset → Variable Memory → Yes (p. 44)."
+          "id": "recall",
+          "label": "Recall Variable (SHIFT A–F or VAR)",
+          "summary": "Type A–F directly via SHIFT + 4..9 (or pick any of A–F, x, y, z from VAR → Recall).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "explain": "Press gold SHIFT key for direct letter input A–F (or press VAR → highlight variable → 2:Recall; pp. 37–38)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_4",
+              "shift": "shift",
+              "function": "A",
+              "lcd_preview": "A_",
+              "explain": "Inserts variable A into the current expression (SHIFT 4=A, 5=B, 6=C, 1=D, 2=E, 3=F; dedicated x key for x; p. 38)."
+            }
+          ],
+          "result_state": {
+            "Edit Line": "Variable symbol inserted into expression"
+          },
+          "hidden_registers_used": [
+            "A"
+          ],
+          "notes": "Press VAR anytime to view all 9 variable values side-by-side without losing your current expression (p. 37)."
         }
       ],
       "result_state": {

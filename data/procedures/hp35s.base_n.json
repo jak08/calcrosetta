@@ -11,14 +11,9 @@
       ],
       "steps": [
         {
-          "type": "input",
-          "label": "Enter a decimal integer (e.g. 125)",
-          "explain": "Key in a number in DEC mode (fractional parts are hidden in non-decimal bases unless arithmetic truncates them; p. 11-2)."
-        },
-        {
           "type": "key",
           "key_id": "R_SHIFT",
-          "explain": "Press blue right-shift key (↱)."
+          "explain": "Press blue right-shift key (↱) (User's Guide, Ch. 11, pp. 11-1 to 11-3)."
         },
         {
           "type": "key",
@@ -26,25 +21,49 @@
           "shift": "right",
           "function": "BASE",
           "lcd_preview": "1DEC 2HEX 3OCT\n4BIN 5d 6h 7o 8b",
-          "explain": "Opens the BASE menu: 1 DEC, 2 HEX, 3 OCT, 4 BIN change the active display base; 5 d, 6 h, 7 o, 8 b append explicit base suffixes to literals (pp. 11-1–11-3)."
+          "explain": "Opens the 8-item BASE menu: 1–4 switch display base; 5–8 append base suffixes to literals (p. 11-1)."
+        }
+      ],
+      "branches": [
+        {
+          "id": "switch_mode",
+          "label": "Switch Display Base (1DEC..4BIN)",
+          "summary": "Convert X and switch display mode to DEC (1), HEX (2), OCT (3), or BIN (4) across 36-bit signed words.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "NUM_2",
+              "lcd_preview": "HEX\n7Dh",
+              "explain": "Press 1 (DEC), 2 (HEX), 3 (OCT), or 4 (BIN) to switch active base and convert X immediately (in HEX/OCT/BIN, use ◄/► to pan long binary windows; pp. 11-1 to 11-3)."
+            }
+          ],
+          "result_state": {
+            "X": "36-bit two's-complement integer in selected base (trailing h/o/b)"
+          },
+          "notes": "In HEX mode, top keys A–F enter hex digits automatically; return to floating-point via ↱ BASE 1 (DEC; p. 11-2)."
         },
         {
-          "type": "key",
-          "key_id": "NUM_2",
-          "lcd_preview": "HEX\n7Dh",
-          "explain": "Converts 125 to 7Dh and lights the HEX annunciator (3 OCT → 175o; 4 BIN → 1111101b; 1 DEC restores decimal; p. 11-2)."
-        },
-        {
-          "type": "key",
-          "key_id": "INV",
-          "lcd_preview": "HEX\n24FFh",
-          "explain": "Entering hex digits A–F in RPN HEX mode: the 6 keys on row 3 (SIN=A, COS=B, TAN=C, √x=D, yˣ=E, 1/x=F) act as direct A–F shortcuts! Always terminate non-decimal literals with ↱ BASE 6 (h), 7 (o), or 8 (b) (pp. 11-1–11-2, 11-5)."
-        },
-        {
-          "type": "note",
-          "label": "Mixed-Base Expressions & 2's Complement Negatives",
-          "lcd_preview": "12Fh + E9Ah = FC9h\n-546 = FFFFFFDDEh",
-          "explain": "You can mix bases by tagging each operand with ↱ BASE 5(d)/6(h)/7(o)/8(b) (numbers without a suffix are treated as decimal). Negative integers use 36-bit two's complement; values exceeding ±34.35B display TOO BIG (pp. 11-3, 11-5–11-7)."
+          "id": "tag_literal",
+          "label": "Enter Base-Tagged Literal (5d / 6h / 7o / 8b)",
+          "summary": "Tag any number with d, h, o, or b suffix so you can mix bases in one calculation without switching modes.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Type digits before opening ↱ BASE (e.g. 12F)",
+              "lcd_preview": "12F_",
+              "explain": "Type the hex, octal, or binary digits first (p. 11-2)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_6",
+              "lcd_preview": "12Fh",
+              "explain": "Press 5 (d), 6 (h), 7 (o), or 8 (b) to tag the literal's base, then press ENTER to convert to the active display base (p. 11-2)."
+            }
+          ],
+          "result_state": {
+            "X": "Tagged literal converted into active base (e.g. 12Fh + E9Ah = FC9h)"
+          },
+          "notes": "Suffixes 5d/6h/7o/8b are required when entering non-decimal literals while in DEC mode (p. 11-2)."
         }
       ],
       "result_state": {

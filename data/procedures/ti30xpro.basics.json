@@ -9,37 +9,74 @@
       "prerequisites": [
         "Home Screen active (Algebraic EOS uses scrollable calculation history + Ans instead of a 4-level RPN stack)"
       ],
-      "steps": [
+      "steps": [],
+      "branches": [
         {
-          "type": "key",
-          "key_id": "UP",
-          "lcd_preview": "DEG  MATHPRINT\n7²-4(3)(1)    37\n▲ highlighted",
-          "explain": "Press ▲ from the edit line to scroll upward into previous Home Screen expressions and results (Guidebook, p. 6)."
+          "id": "recall_history",
+          "label": "Recall & Edit History (▲ / ▼ + enter)",
+          "summary": "Scroll up through previous expressions and answers, paste one onto the edit line, and modify it.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "UP",
+              "lcd_preview": "DEG  MATHPRINT\n7²-4(3)(1)    37\n▲ highlighted",
+              "explain": "Press ▲ (repeatedly) to highlight any previous entry or result in the multi-line history (Guidebook, p. 6)."
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "lcd_preview": "DEG  MATHPRINT\n7²-4(3)(1)_",
+              "explain": "Pastes the highlighted expression or answer onto the active edit line for editing or re-evaluation (p. 6)."
+            }
+          ],
+          "result_state": {
+            "Edit Line": "Pasted historical expression/result ready to edit"
+          },
+          "notes": "Algebraic MathPrint equivalent of RPN stack recall — press clear twice to wipe Home screen history (p. 6)."
         },
         {
-          "type": "key",
-          "key_id": "ENTER",
-          "lcd_preview": "DEG  MATHPRINT\n7²-4(3)(1)\n(pasted to edit line)",
-          "explain": "Press enter on any highlighted history entry or answer to paste it directly onto the current edit line for reuse or editing (p. 6)."
+          "id": "prev_ans",
+          "label": "Previous Answer (2nd ans)",
+          "summary": "Insert the last evaluated result (Ans) into a new calculation (analogous to RPN X / LASTx).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "SECOND",
+              "explain": "Press blue 2nd shift key (Guidebook, p. 10)."
+            },
+            {
+              "type": "key",
+              "key_id": "NEG",
+              "shift": "2nd",
+              "function": "ans",
+              "lcd_preview": "DEG  MATHPRINT\nans_",
+              "explain": "Inserts Ans (or simply press +, −, ×, ÷ on a blank line to start with Ans automatically; p. 10)."
+            }
+          ],
+          "result_state": {
+            "Edit Line": "ans (retains full 13-digit internal precision)"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "Pressing any binary operator (+, −, ×, ÷, x□) at the start of a blank line auto-inserts ans (p. 10)."
         },
         {
-          "type": "key",
-          "key_id": "SECOND",
-          "explain": "Press blue 2nd shift key to recall the previous result (Ans)."
-        },
-        {
-          "type": "key",
-          "key_id": "NEG",
-          "shift": "2nd",
-          "function": "ans",
-          "lcd_preview": "DEG  MATHPRINT\nans_",
-          "explain": "Inserts ans (full 13-digit last result, retained across power-off; or simply press +, −, ×, ÷ first to auto-insert ans, p. 7)."
-        },
-        {
-          "type": "key",
-          "key_id": "TOGGLE",
-          "lcd_preview": "DEG  MATHPRINT\n√(8)         2√2\n      2.828427125",
-          "explain": "Press ◂▸ ≈ (Answer Toggle) to switch results between exact MathPrint forms (fractions, radicals, π) and decimal approximations (p. 6)."
+          "id": "exact_decimal",
+          "label": "Exact ↔ Decimal Toggle (◄►)",
+          "summary": "Instantly convert an exact fraction, radical, or π multiple (e.g. 2√2) to decimal and back.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "TOGGLE",
+              "lcd_preview": "DEG  MATHPRINT\n√(8)         2√2\n      2.828427125",
+              "explain": "Press ◄► (above enter) to toggle the last answer between exact symbolic form (2√2, π/2, 3/4) and decimal (Guidebook, p. 11)."
+            }
+          ],
+          "result_state": {
+            "Display": "Toggled between exact MathPrint and decimal approximation"
+          },
+          "notes": "Works on fractions, square roots, and π multiples (p. 11)."
         }
       ],
       "result_state": {
@@ -60,38 +97,126 @@
         {
           "type": "key",
           "key_id": "MODE",
-          "lcd_preview": "DEG  RAD  GRAD\nNORM  SCI  ENG\nFLOAT 0123456789\nREAL  a+bi  r∠θ",
-          "explain": "Open the MODE screen (Guidebook, pp. 2–3)."
+          "lcd_preview": "DEG  RAD  GRAD\n[NORM] SCI  ENG\n[FLOAT] 0123456789",
+          "explain": "Press mode to open the full-screen setup menu (Guidebook, pp. 3–4)."
+        }
+      ],
+      "branches": [
+        {
+          "id": "float",
+          "label": "NORM / FLOAT (Adaptive)",
+          "summary": "Default floating-point display with automatic scientific notation only for very large/small numbers.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "DOWN",
+              "lcd_preview": "DEG  RAD  GRAD\n[NORM] SCI  ENG\n[FLOAT] 0123456789",
+              "explain": "Highlight NORM on Row 2 and press enter, then ▼ to Row 3, highlight FLOAT, and press enter (p. 3)."
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Confirms NORM / FLOAT."
+            },
+            {
+              "type": "key",
+              "key_id": "SECOND",
+              "explain": "Press 2nd then mode (quit) to return to the Home screen."
+            },
+            {
+              "type": "key",
+              "key_id": "MODE",
+              "shift": "2nd",
+              "function": "quit",
+              "lcd_preview": "0\n\n\n",
+              "explain": "Exits MODE with adaptive floating decimal display active."
+            }
+          ],
+          "result_state": {
+            "Display": "NORM / FLOAT (up to 10 display digits; 13 kept internally)"
+          },
+          "notes": "Press the ◄► toggle key above enter anytime to switch an exact fraction/radical result to decimal and back (p. 11)."
         },
         {
-          "type": "key",
-          "key_id": "DOWN",
-          "lcd_preview": "DEG  RAD  GRAD\n[NORM] SCI  ENG\nFLOAT 0123456789\nREAL  a+bi  r∠θ",
-          "explain": "Move down to row 2 (NORM, SCI, ENG); press ► once for SCI or twice for ENG, then enter to select (p. 3)."
+          "id": "sci_eng",
+          "label": "SCI / ENG (Scientific & Engineering)",
+          "summary": "Force Scientific (1.23×10⁴) or Engineering (exponent multiple of 3) notation on Row 2 of MODE.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "DOWN",
+              "lcd_preview": "DEG  RAD  GRAD\nNORM [SCI] ENG\nFLOAT 0123456789",
+              "explain": "Press ▼ to Row 2, then ► to highlight SCI (or ►► for ENG; p. 3)."
+            },
+            {
+              "type": "key",
+              "key_id": "RIGHT",
+              "explain": "Move cursor onto SCI (or press ► again for ENG)."
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Confirms SCI or ENG notation."
+            },
+            {
+              "type": "key",
+              "key_id": "SECOND",
+              "explain": "Press 2nd quit to exit MODE."
+            },
+            {
+              "type": "key",
+              "key_id": "MODE",
+              "shift": "2nd",
+              "function": "quit",
+              "lcd_preview": "1.23456789×10⁴\n\n\n",
+              "explain": "All decimal outputs now render in SCI or ENG notation (p. 3)."
+            }
+          ],
+          "result_state": {
+            "Display": "Scientific (SCI) or Engineering (ENG) notation"
+          },
+          "notes": "Combine SCI/ENG on Row 2 with 0–9 on Row 3 to control significant digits (p. 3)."
         },
         {
-          "type": "key",
-          "key_id": "DOWN",
-          "lcd_preview": "DEG  RAD  GRAD\nNORM  SCI  ENG\n[FLOAT] 0123456789\nREAL  a+bi  r∠θ",
-          "explain": "Move down to row 3 (FLOAT or fixed decimal places 0–9); use ◄/► to highlight FLOAT or a digit 0–9 and press enter (p. 3)."
-        },
-        {
-          "type": "key",
-          "key_id": "ENTER",
-          "explain": "Confirm the highlighted numeric notation or fixed-decimal setting."
-        },
-        {
-          "type": "key",
-          "key_id": "SECOND",
-          "explain": "Press blue 2nd shift key."
-        },
-        {
-          "type": "key",
-          "key_id": "MODE",
-          "shift": "2nd",
-          "function": "quit",
-          "lcd_preview": "DEG  FIX  MATHPRINT\n\n\n0.00",
-          "explain": "Press 2nd quit (or clear) to return to the Home Screen with the chosen format active (p. 2)."
+          "id": "fix",
+          "label": "FIX (0–9 Fixed Decimals)",
+          "summary": "Lock decimal places to 0–9 on Row 3 of MODE (lights the FIX annunciator).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "DOWN",
+              "explain": "Press ▼ to Row 2."
+            },
+            {
+              "type": "key",
+              "key_id": "DOWN",
+              "lcd_preview": "DEG  RAD  GRAD\nNORM  SCI  ENG\nFLOAT 01[2]3456789",
+              "explain": "Press ▼ to Row 3 (FLOAT 0–9), use ► to highlight desired decimal count (e.g. 2), and press enter (p. 3)."
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Confirms fixed decimal places (FIX annunciator lights)."
+            },
+            {
+              "type": "key",
+              "key_id": "SECOND",
+              "explain": "Press 2nd quit to exit MODE."
+            },
+            {
+              "type": "key",
+              "key_id": "MODE",
+              "shift": "2nd",
+              "function": "quit",
+              "lcd_preview": "DEG  FIX  MATHPRINT\n\n\n0.00",
+              "explain": "Exits MODE with FIX decimal display active (p. 3)."
+            }
+          ],
+          "result_state": {
+            "Annunciator": "FIX",
+            "Display": "Fixed 0–9 decimal places"
+          },
+          "notes": "Row 6 of MODE toggles MATHPRINT (stacked fractions/radicals) vs CLASSIC (single-line; p. 4)."
         }
       ],
       "result_state": {
@@ -110,32 +235,114 @@
         {
           "type": "key",
           "key_id": "MODE",
-          "lcd_preview": "[DEG] RAD  GRAD\nNORM  SCI  ENG\nFLOAT 0123456789\nREAL  a+bi  r∠θ",
-          "explain": "Open the MODE screen; row 1 controls angle units (DEGREE, RADIAN, GRADIAN; Guidebook, pp. 2–3)."
+          "lcd_preview": "[DEG] RAD  GRAD\nNORM  SCI  ENG\nFLOAT 0123456789",
+          "explain": "Press mode — Angle Unit is immediately on Row 1 (Guidebook, p. 3)."
+        }
+      ],
+      "branches": [
+        {
+          "id": "deg",
+          "label": "Degrees (DEG)",
+          "summary": "360° per circle (lights DEG annunciator).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Confirm [DEG] on Row 1 (use ◄ if RAD/GRAD was selected; p. 3)."
+            },
+            {
+              "type": "key",
+              "key_id": "SECOND",
+              "explain": "Press 2nd quit to exit MODE."
+            },
+            {
+              "type": "key",
+              "key_id": "MODE",
+              "shift": "2nd",
+              "function": "quit",
+              "lcd_preview": "0\n\n\n",
+              "explain": "Returns to Home screen in DEG mode."
+            }
+          ],
+          "result_state": {
+            "Annunciator": "DEG"
+          },
+          "notes": "Override angle unit inline for a single input via math ►► DMS → 1:°, 4:r, or 5:g (p. 18)."
         },
         {
-          "type": "key",
-          "key_id": "RIGHT",
-          "lcd_preview": "DEG  [RAD] GRAD\nNORM  SCI  ENG\nFLOAT 0123456789\nREAL  a+bi  r∠θ",
-          "explain": "Press ► once for RADIAN (or twice for GRADIAN; ◄ returns to DEGREE)."
+          "id": "rad",
+          "label": "Radians (RAD)",
+          "summary": "2π radians per circle (lights RAD annunciator; required for calculus).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "RIGHT",
+              "lcd_preview": "DEG  [RAD] GRAD\nNORM  SCI  ENG\nFLOAT 0123456789",
+              "explain": "Highlight RAD on Row 1 (p. 3)."
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Confirm RAD."
+            },
+            {
+              "type": "key",
+              "key_id": "SECOND",
+              "explain": "Press 2nd quit to exit MODE."
+            },
+            {
+              "type": "key",
+              "key_id": "MODE",
+              "shift": "2nd",
+              "function": "quit",
+              "lcd_preview": "RAD  MATHPRINT\n\n\n0",
+              "explain": "Returns to Home screen with RAD active."
+            }
+          ],
+          "result_state": {
+            "Annunciator": "RAD"
+          },
+          "notes": "Numerical derivatives (2nd d/dx) and integrals (2nd ∫dx) of trig functions require RAD mode (p. 3)."
         },
         {
-          "type": "key",
-          "key_id": "ENTER",
-          "explain": "Confirm the selected angle mode."
-        },
-        {
-          "type": "key",
-          "key_id": "SECOND",
-          "explain": "Press blue 2nd shift key."
-        },
-        {
-          "type": "key",
-          "key_id": "MODE",
-          "shift": "2nd",
-          "function": "quit",
-          "lcd_preview": "RAD  MATHPRINT\n\n\n0",
-          "explain": "Return to the Home Screen (DEG, RAD, or GRAD annunciator appears at top; p. 2)."
+          "id": "grad",
+          "label": "Gradians (GRAD)",
+          "summary": "400 grads per circle (lights GRAD annunciator).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "RIGHT",
+              "explain": "Move right to RAD."
+            },
+            {
+              "type": "key",
+              "key_id": "RIGHT",
+              "lcd_preview": "DEG  RAD  [GRAD]\nNORM  SCI  ENG\nFLOAT 0123456789",
+              "explain": "Highlight GRAD on Row 1 (p. 3)."
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Confirm GRAD."
+            },
+            {
+              "type": "key",
+              "key_id": "SECOND",
+              "explain": "Press 2nd quit to exit MODE."
+            },
+            {
+              "type": "key",
+              "key_id": "MODE",
+              "shift": "2nd",
+              "function": "quit",
+              "lcd_preview": "GRAD  MATHPRINT\n\n\n0",
+              "explain": "Returns to Home screen with GRAD active."
+            }
+          ],
+          "result_state": {
+            "Annunciator": "GRAD"
+          },
+          "notes": "100 grads = 90° = π/2 rad."
         }
       ],
       "result_state": {
@@ -150,73 +357,108 @@
       "prerequisites": [
         "8 memory variables available: x, y, z, t, a, b, c, d (clear all to 0 via 2nd clear var → 1:Yes, Guidebook p. 10)"
       ],
-      "steps": [
+      "steps": [],
+      "branches": [
         {
-          "type": "input",
-          "label": "Key in initial value (e.g. 15)",
-          "explain": "Enter a number or expression to store (Guidebook, pp. 10–11)."
+          "id": "store",
+          "label": "Store Variable (sto→ x..d)",
+          "summary": "Store a number or expression into any of 8 persistent variables (x, y, z, t, a, b, c, d).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Key in value or expression (e.g. 12.5)",
+              "lcd_preview": "12.5_",
+              "explain": "Type the value to store (Guidebook, p. 20)."
+            },
+            {
+              "type": "key",
+              "key_id": "STO",
+              "lcd_preview": "12.5→_",
+              "explain": "Inserts the store arrow → (p. 20)."
+            },
+            {
+              "type": "key",
+              "key_id": "VAR",
+              "lcd_preview": "12.5→x",
+              "explain": "Multi-tap the x y z t a b c d key to cycle through all 8 variables (1×=x, 2×=y, 3×=z, 4×=t, 5×=a, 6×=b, 7×=c, 8×=d; p. 20)."
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "lcd_preview": "12.5→x\n            12.5",
+              "explain": "Stores the value into x (persists across power-off; p. 20)."
+            }
+          ],
+          "result_state": {
+            "Variable x..d": "Stores value persistently"
+          },
+          "hidden_registers_used": [
+            "x"
+          ],
+          "notes": "To accumulate into a variable (like STO+), evaluate x + 5 → x (p. 20)."
         },
         {
-          "type": "key",
-          "key_id": "STO",
-          "lcd_preview": "15→_",
-          "explain": "Press sto→ to display the store arrow (→)."
+          "id": "recall",
+          "label": "Recall / Inspect All Variables (2nd recall)",
+          "summary": "Preview all 8 variables (x..d) with their live values and paste one into the expression.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "SECOND",
+              "explain": "Press blue 2nd shift key (Guidebook, p. 20)."
+            },
+            {
+              "type": "key",
+              "key_id": "STO",
+              "shift": "2nd",
+              "function": "recall",
+              "lcd_preview": "x=12.5\ny=0\nz=0\nt=0",
+              "explain": "Opens the live variable list showing every variable's stored value (scroll ▼ for a, b, c, d; p. 20)."
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "lcd_preview": "12.5_",
+              "explain": "Pastes the numeric value of the selected variable into your active line (or simply multi-tap x y z t a b c d to insert the variable symbol itself; p. 20)."
+            }
+          ],
+          "result_state": {
+            "Edit Line": "Pasted stored value (2nd recall) or variable symbol (x y z t)"
+          },
+          "hidden_registers_used": [
+            "x"
+          ],
+          "notes": "2nd recall pastes the numeric VALUE; the x y z t key inserts the symbolic VARIABLE name (p. 20)."
         },
         {
-          "type": "key",
-          "key_id": "VAR",
-          "lcd_preview": "15→x",
-          "explain": "Multi-tap x y z t to choose a variable: 1 tap = x, 2 taps = y, 3 = z, 4 = t, 5 = a, 6 = b, 7 = c, 8 = d (p. 10)."
-        },
-        {
-          "type": "key",
-          "key_id": "ENTER",
-          "lcd_preview": "15→x          15",
-          "explain": "Stores the value into x (p. 11)."
-        },
-        {
-          "type": "key",
-          "key_id": "VAR",
-          "explain": "To perform update arithmetic (x + 5 → x), tap x y z t to insert x."
-        },
-        {
-          "type": "key",
-          "key_id": "ADD",
-          "explain": "Enter the arithmetic operator (+, −, ×, or ÷)."
-        },
-        {
-          "type": "input",
-          "label": "Key in operand (e.g. 5)",
-          "explain": "Enter the second operand."
-        },
-        {
-          "type": "key",
-          "key_id": "STO",
-          "explain": "Press sto→ to store the new sum back into x."
-        },
-        {
-          "type": "key",
-          "key_id": "VAR",
-          "explain": "Tap x y z t to select x as the destination."
-        },
-        {
-          "type": "key",
-          "key_id": "ENTER",
-          "lcd_preview": "x+5→x         20",
-          "explain": "Evaluates x + 5 and updates x in place."
-        },
-        {
-          "type": "key",
-          "key_id": "SECOND",
-          "explain": "Press blue 2nd shift key to inspect or paste stored values."
-        },
-        {
-          "type": "key",
-          "key_id": "STO",
-          "shift": "2nd",
-          "function": "recall",
-          "lcd_preview": "RECALL VAR\n1:x = 20\n2:y = 0\n3:z = 0",
-          "explain": "Opens RECALL VAR showing all 8 variables and their current values; press 1–8 (or ▼ + enter) to paste a value directly into an expression (pp. 5, 10)."
+          "id": "clear_vars",
+          "label": "Clear All Variables (2nd clear var)",
+          "summary": "Reset all 8 memory variables (x..d) back to 0 at once.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "SECOND",
+              "explain": "Press blue 2nd shift key (Guidebook, p. 21)."
+            },
+            {
+              "type": "key",
+              "key_id": "VAR",
+              "shift": "2nd",
+              "function": "clear var",
+              "lcd_preview": "Clear Var?\n1:No\n2:Yes",
+              "explain": "Opens the Clear Var confirmation prompt (p. 21)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_2",
+              "lcd_preview": "Variables\nCleared",
+              "explain": "Select 2:Yes to reset x, y, z, t, a, b, c, and d to 0 (p. 21)."
+            }
+          ],
+          "result_state": {
+            "x, y, z, t, a, b, c, d": "All reset to 0"
+          },
+          "notes": "Data lists L1–L3 are cleared separately via data → data → 4:Clear ALL (p. 34)."
         }
       ],
       "result_state": {
@@ -233,77 +475,73 @@
       "prerequisites": [
         "Home Screen active; press clear inside 2nd set op if a previous stored operation is already defined (Guidebook, pp. 43–44)"
       ],
-      "steps": [
+      "steps": [],
+      "branches": [
         {
-          "type": "key",
-          "key_id": "SECOND",
-          "explain": "Press blue 2nd shift key."
+          "id": "define_op",
+          "label": "Define Operation (2nd set op)",
+          "summary": "Record a repeatable algebraic formula (e.g. ×2 + 3) for one-key iteration.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "SECOND",
+              "explain": "Press blue 2nd shift key (Guidebook, p. 21)."
+            },
+            {
+              "type": "key",
+              "key_id": "MUL",
+              "shift": "2nd",
+              "function": "set op",
+              "lcd_preview": "OP=_",
+              "explain": "Opens the stored-operation editor (p. 21)."
+            },
+            {
+              "type": "input",
+              "label": "Type repeatable steps (e.g. × 2 + 3)",
+              "lcd_preview": "OP=×2+3",
+              "explain": "Enter up to 14 keystrokes starting with an operator (+, −, ×, ÷, x², etc.; p. 21)."
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "lcd_preview": "OP=×2+3\n(saved)",
+              "explain": "Saves the operation into OP (p. 21)."
+            }
+          ],
+          "result_state": {
+            "OP": "Stored repeatable formula (e.g. ×2+3)"
+          },
+          "notes": "Useful for iterative sequences, unit scaling, or repetitive tax/markup adjustments without programming (p. 21)."
         },
         {
-          "type": "key",
-          "key_id": "MUL",
-          "shift": "2nd",
-          "function": "set op",
-          "lcd_preview": "DEG  MATHPRINT\nSET OP\nop = _",
-          "explain": "Opens the Stored Operation editor (2nd set op on ×) to define a repeating operation fragment (p. 43)."
-        },
-        {
-          "type": "key",
-          "key_id": "MUL",
-          "explain": "Start the operation fragment with an operator or function (example: × 2 + 3; p. 43)."
-        },
-        {
-          "type": "key",
-          "key_id": "NUM_2",
-          "explain": "Enter 2."
-        },
-        {
-          "type": "key",
-          "key_id": "ADD",
-          "explain": "Enter +."
-        },
-        {
-          "type": "key",
-          "key_id": "NUM_3",
-          "lcd_preview": "DEG  MATHPRINT\nSET OP\nop = ×2+3_",
-          "explain": "Enter 3 to complete the stored operation ×2+3 (p. 43)."
-        },
-        {
-          "type": "key",
-          "key_id": "ENTER",
-          "lcd_preview": "Operation set!\n[2nd] [op] pastes\nto Home Screen.",
-          "explain": "Saves the operation into memory and displays confirmation (press any key or enter a starting value; pp. 43, 73)."
-        },
-        {
-          "type": "input",
-          "label": "Enter starting value on Home Screen (e.g. 4)",
-          "explain": "Key in the initial value to feed into the stored operation (p. 43)."
-        },
-        {
-          "type": "key",
-          "key_id": "SECOND",
-          "explain": "Press blue 2nd shift key."
-        },
-        {
-          "type": "key",
-          "key_id": "RPAREN",
-          "shift": "2nd",
-          "function": "op",
-          "lcd_preview": "DEG  MATHPRINT\n4×2+3         11\nn=1",
-          "explain": "Applies the stored operation immediately and displays iteration count n=1 (p. 43)."
-        },
-        {
-          "type": "key",
-          "key_id": "SECOND",
-          "explain": "Press blue 2nd shift key to iterate again."
-        },
-        {
-          "type": "key",
-          "key_id": "RPAREN",
-          "shift": "2nd",
-          "function": "op",
-          "lcd_preview": "DEG  MATHPRINT\n4×2+3         11\n11×2+3        25\nn=2",
-          "explain": "Applying 2nd op directly to a previous 2nd op result feeds Ans back in and increments the iteration counter (n=2, n=3, …; pp. 43–44)."
+          "id": "apply_op",
+          "label": "Apply / Iterate Operation (2nd op)",
+          "summary": "Run the saved OP on any starting value and press 2nd op repeatedly to iterate (with automatic counter n=1, 2, 3…).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Enter starting value (e.g. 5)",
+              "lcd_preview": "5_",
+              "explain": "Type the seed value (Guidebook, p. 21)."
+            },
+            {
+              "type": "key",
+              "key_id": "SECOND",
+              "explain": "Press blue 2nd shift key."
+            },
+            {
+              "type": "key",
+              "key_id": "RPAREN",
+              "shift": "2nd",
+              "function": "op",
+              "lcd_preview": "n=1   5×2+3\n              13",
+              "explain": "Applies OP once and displays iteration counter n=1 (press 2nd op again for n=2 → 29, n=3 → 61, …; p. 21)."
+            }
+          ],
+          "result_state": {
+            "Display": "Iteration count n and updated result"
+          },
+          "notes": "Great for compound-growth iteration or fixed-point convergence checks (p. 21)."
         }
       ],
       "result_state": {

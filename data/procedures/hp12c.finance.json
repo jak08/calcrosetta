@@ -225,32 +225,59 @@
       "prerequisites": [
         "Set payment timing BEFORE solving TVM problems involving periodic PMT (leases/rent = BEGIN; mortgages/loans = END; User's Guide, pp. 37–38)"
       ],
-      "steps": [
+      "steps": [],
+      "branches": [
         {
-          "type": "key",
-          "key_id": "G",
-          "explain": "Press blue prefix key (g)."
+          "id": "beg_mode",
+          "label": "Beginning of Period (g BEG)",
+          "summary": "Annuity due — payments occur at the start of each period (leases, rent, savings deposits). Lights BEGIN annunciator.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "G",
+              "lcd_preview": "0.00 g",
+              "explain": "Press blue prefix key (g) (Owner's Handbook, Section 3, p. 36)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_7",
+              "shift": "g",
+              "function": "BEG",
+              "lcd_preview": "0.00 BEGIN",
+              "explain": "Activates Beginning-of-Period mode (BEGIN annunciator stays lit on the LCD; p. 36)."
+            }
+          ],
+          "result_state": {
+            "Annunciator": "BEGIN lit",
+            "Mode": "Annuity Due (payments at start of each period)"
+          },
+          "notes": "Remember to switch back to g END before solving standard mortgages or car loans (p. 36)."
         },
         {
-          "type": "key",
-          "key_id": "NUM_7",
-          "shift": "g",
-          "function": "BEG",
-          "lcd_preview": "0.00  BEGIN",
-          "explain": "Activates Beginning-of-Period mode (Annuity Due / payments in advance, such as leases or savings deposited on day 1). The BEGIN status indicator lights up (p. 37)."
-        },
-        {
-          "type": "key",
-          "key_id": "G",
-          "explain": "Press blue prefix key (g) to return to End-of-Period mode."
-        },
-        {
-          "type": "key",
-          "key_id": "NUM_8",
-          "shift": "g",
-          "function": "END",
-          "lcd_preview": "0.00",
-          "explain": "Activates End-of-Period mode (Ordinary Annuity / payments in arrears, standard for mortgages and car loans). The BEGIN indicator turns off (p. 37)."
+          "id": "end_mode",
+          "label": "End of Period (g END)",
+          "summary": "Ordinary annuity — payments occur at the end of each period (mortgages, auto loans, bonds). Clears BEGIN.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "G",
+              "lcd_preview": "0.00 BEGIN g",
+              "explain": "Press blue prefix key (g) (Section 3, p. 36)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_8",
+              "shift": "g",
+              "function": "END",
+              "lcd_preview": "0.00",
+              "explain": "Restores End-of-Period mode (BEGIN annunciator turns off; p. 36)."
+            }
+          ],
+          "result_state": {
+            "Annunciator": "Blank (END)",
+            "Mode": "Ordinary Annuity (payments at end of each period)"
+          },
+          "notes": "END mode is the power-up default for standard loans and mortgages (p. 36)."
         }
       ],
       "result_state": {
@@ -454,71 +481,161 @@
       "steps": [
         {
           "type": "input",
-          "label": "Key in original asset cost (e.g. 10000) and press PV",
-          "explain": "Enter acquisition cost of the asset into PV (p. 68)."
+          "label": "Key in original cost (e.g. 10000)",
+          "lcd_preview": "10,000.00",
+          "explain": "Enter asset cost into PV (Owner's Handbook, Section 4, p. 65)."
         },
         {
           "type": "key",
           "key_id": "PV",
-          "lcd_preview": "10,000.00",
           "explain": "Stores original cost in PV."
         },
         {
           "type": "input",
-          "label": "Key in salvage value (e.g. 500; or 0 if none) and press FV",
-          "explain": "Enter estimated salvage value into FV (p. 68)."
+          "label": "Key in salvage value (e.g. 1000)",
+          "lcd_preview": "1,000.00",
+          "explain": "Enter salvage value at end of life (0 if fully depreciated; p. 65)."
         },
         {
           "type": "key",
           "key_id": "FV",
-          "lcd_preview": "500.00",
           "explain": "Stores salvage value in FV."
         },
         {
           "type": "input",
-          "label": "Key in useful life in years (e.g. 5) and press n",
-          "explain": "Enter asset useful life in years into n (p. 68)."
+          "label": "Key in useful life in years (e.g. 5)",
+          "lcd_preview": "5.00",
+          "explain": "Enter depreciable life in years into n (p. 65)."
         },
         {
           "type": "key",
           "key_id": "N",
-          "lcd_preview": "5.00",
           "explain": "Stores useful life in n."
+        }
+      ],
+      "branches": [
+        {
+          "id": "straight_line",
+          "label": "Straight-Line (f SL)",
+          "summary": "Equal annual depreciation over useful life: (Cost − Salvage) / n.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Key in target year j (1..n, e.g. 1)",
+              "lcd_preview": "1.00",
+              "explain": "Enter depreciation year number j into X (p. 65)."
+            },
+            {
+              "type": "key",
+              "key_id": "F",
+              "lcd_preview": "1.00 f",
+              "explain": "Press gold prefix key (f)."
+            },
+            {
+              "type": "key",
+              "key_id": "PCT_T",
+              "shift": "f",
+              "function": "SL",
+              "lcd_preview": "1,800.00",
+              "explain": "f SL computes year-j straight-line depreciation in X and remaining depreciable value in Y (press x≷y to view Y; p. 65)."
+            }
+          ],
+          "result_state": {
+            "X": "Year j depreciation (SL)",
+            "Y": "Remaining depreciable value (Cost − Salvage − cum. dep.)"
+          },
+          "hidden_registers_used": [
+            "PV",
+            "FV",
+            "n"
+          ],
+          "notes": "Press x≷y after f SL to read remaining depreciable value in Y (p. 65)."
         },
         {
-          "type": "input",
-          "label": "For Declining-Balance only: key in DB factor % (e.g. 200 for DDB) and press i",
-          "explain": "Skip for SL or SOYD; for Declining Balance enter factor % (e.g. 200 for double-declining, 150 for 150% DB) into i (pp. 68–69)."
+          "id": "soyd",
+          "label": "Sum-of-Years'-Digits (f SOYD)",
+          "summary": "Accelerated depreciation weighted by remaining years of life.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Key in target year j (1..n, e.g. 1)",
+              "lcd_preview": "1.00",
+              "explain": "Enter year number j into X (p. 66)."
+            },
+            {
+              "type": "key",
+              "key_id": "F",
+              "lcd_preview": "1.00 f",
+              "explain": "Press gold prefix key (f)."
+            },
+            {
+              "type": "key",
+              "key_id": "DELTA_PCT",
+              "shift": "f",
+              "function": "SOYD",
+              "lcd_preview": "3,000.00",
+              "explain": "f SOYD computes year-j Sum-of-Years'-Digits depreciation in X and remaining depreciable value in Y (press x≷y to inspect Y; p. 66)."
+            }
+          ],
+          "result_state": {
+            "X": "Year j depreciation (SOYD)",
+            "Y": "Remaining depreciable value"
+          },
+          "hidden_registers_used": [
+            "PV",
+            "FV",
+            "n"
+          ],
+          "notes": "Does not require i; enter each year 1, 2, …, n followed by f SOYD to build a full schedule (p. 66)."
         },
         {
-          "type": "key",
-          "key_id": "I",
-          "lcd_preview": "200.00",
-          "explain": "Stores DB factor in i."
-        },
-        {
-          "type": "input",
-          "label": "Key in depreciation year number (e.g. 1, 2, 3…)",
-          "explain": "Enter the target year index (1 through n) into X (p. 69)."
-        },
-        {
-          "type": "key",
-          "key_id": "F",
-          "explain": "Press gold prefix key (f)."
-        },
-        {
-          "type": "key",
-          "key_id": "PCT",
-          "shift": "f",
-          "function": "DB",
-          "lcd_preview": "4,000.00",
-          "explain": "Press f SL (on %T) for Straight-Line, f SOYD (on Δ%) for Sum-of-the-Years-Digits, or f DB (on %) for Declining-Balance. Displays that year's depreciation in X (pp. 68–69)."
-        },
-        {
-          "type": "key",
-          "key_id": "XY",
-          "lcd_preview": "5,500.00",
-          "explain": "Swaps X and Y to show Remaining Depreciable Value (book value minus salvage value; p. 69)."
+          "id": "declining_balance",
+          "label": "Declining Balance (f DB)",
+          "summary": "Accelerated depreciation at a fixed factor % of straight-line (e.g. 200% for double-declining balance stored in i).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Key in declining-balance factor % (e.g. 200 for DDB)",
+              "lcd_preview": "200.00",
+              "explain": "Enter DB percentage factor (200 = double-declining, 150 = 150% DB; p. 66)."
+            },
+            {
+              "type": "key",
+              "key_id": "I",
+              "explain": "Stores DB factor in i."
+            },
+            {
+              "type": "input",
+              "label": "Key in target year j (1..n, e.g. 1)",
+              "lcd_preview": "1.00",
+              "explain": "Enter depreciation year j into X."
+            },
+            {
+              "type": "key",
+              "key_id": "F",
+              "lcd_preview": "1.00 f",
+              "explain": "Press gold prefix key (f)."
+            },
+            {
+              "type": "key",
+              "key_id": "PCT",
+              "shift": "f",
+              "function": "DB",
+              "lcd_preview": "4,000.00",
+              "explain": "f DB computes year-j Declining-Balance depreciation in X and remaining depreciable value in Y (press x≷y to read Y; p. 66)."
+            }
+          ],
+          "result_state": {
+            "X": "Year j depreciation (DB)",
+            "Y": "Remaining depreciable value"
+          },
+          "hidden_registers_used": [
+            "PV",
+            "FV",
+            "n",
+            "i"
+          ],
+          "notes": "HP-12C automatically stops depreciating once book value reaches salvage value FV (p. 66)."
         }
       ],
       "result_state": {
@@ -538,63 +655,124 @@
       "prerequisites": [
         "Set date format via g M.DY (MM.DDYYYY) or g D.MY (DD.MMYYYY); built-in bond functions use Actual/Actual semiannual coupon convention (User's Guide, pp. 66–68)"
       ],
-      "steps": [
+      "steps": [],
+      "branches": [
         {
-          "type": "input",
-          "label": "Key in desired annual yield % (e.g. 8.15) and press i",
-          "explain": "For Bond Price: enter desired yield to maturity into i (for Bond Yield instead, enter quoted clean price per 100 into PV; pp. 67–68)."
+          "id": "bond_price",
+          "label": "Bond Price & Accrued Interest (f PRICE)",
+          "summary": "Compute clean bond price (% of par) in X and accrued interest in Y from yield, coupon, settlement, and maturity dates.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Key in desired annual yield % (e.g. 8.25) → i",
+              "lcd_preview": "8.25",
+              "explain": "Enter annual yield to maturity into i (Section 4, p. 62)."
+            },
+            {
+              "type": "key",
+              "key_id": "I",
+              "explain": "Stores yield in i."
+            },
+            {
+              "type": "input",
+              "label": "Key in annual coupon rate % (e.g. 6.75) → PMT",
+              "lcd_preview": "6.75",
+              "explain": "Enter annual coupon rate (% of par) into PMT (p. 62)."
+            },
+            {
+              "type": "key",
+              "key_id": "PMT",
+              "explain": "Stores annual coupon rate in PMT."
+            },
+            {
+              "type": "input",
+              "label": "Enter settlement date, ENTER, maturity date (e.g. 4.281994 ENTER 6.042008)",
+              "lcd_preview": "6.0420",
+              "explain": "Place settlement date in Y and maturity date in X (check M.DY vs D.MY date format first; p. 62)."
+            },
+            {
+              "type": "key",
+              "key_id": "F",
+              "lcd_preview": "6.0420 f",
+              "explain": "Press gold prefix key (f)."
+            },
+            {
+              "type": "key",
+              "key_id": "YX",
+              "shift": "f",
+              "function": "PRICE",
+              "lcd_preview": "87.84",
+              "explain": "f PRICE returns clean bond price (% of par) in X and accrued interest in Y — press + to get dirty/total invoice price (p. 63)."
+            }
+          ],
+          "result_state": {
+            "X": "Clean bond price (% of par)",
+            "Y": "Accrued interest (press + for total invoice price)"
+          },
+          "hidden_registers_used": [
+            "i",
+            "PMT",
+            "PV"
+          ],
+          "notes": "Assumes semi-annual coupons and Actual/Actual day count (US Treasury standard; p. 62)."
         },
         {
-          "type": "key",
-          "key_id": "I",
-          "lcd_preview": "8.15",
-          "explain": "Stores desired annual YTM in i."
-        },
-        {
-          "type": "input",
-          "label": "Key in annual coupon rate % (e.g. 6.75) and press PMT",
-          "explain": "Enter annual coupon percentage into PMT (p. 67)."
-        },
-        {
-          "type": "key",
-          "key_id": "PMT",
-          "lcd_preview": "6.75",
-          "explain": "Stores annual coupon rate in PMT."
-        },
-        {
-          "type": "input",
-          "label": "Key in settlement (purchase) date (e.g. 4.282004 in M.DY)",
-          "explain": "Enter settlement date in active M.DY or D.MY format (pp. 29–30, 67)."
-        },
-        {
-          "type": "key",
-          "key_id": "ENTER",
-          "lcd_preview": "4.28",
-          "explain": "Pushes settlement date into Y."
-        },
-        {
-          "type": "input",
-          "label": "Key in maturity (redemption) date (e.g. 6.042018)",
-          "explain": "Enter maturity date into X (p. 67)."
-        },
-        {
-          "type": "key",
-          "key_id": "F",
-          "explain": "Press gold prefix key (f)."
-        },
-        {
-          "type": "key",
-          "key_id": "YX",
-          "shift": "f",
-          "function": "PRICE",
-          "lcd_preview": "88.38",
-          "explain": "Computes clean bond price (% of par) in X and stores it in PV; accrued interest is placed in Y (press x≷y to view accrued interest, or press + for full/dirty price; p. 67)."
-        },
-        {
-          "type": "note",
-          "label": "Solving for Yield to Maturity (f YTM)",
-          "lcd_preview": "price PV → coupon PMT → settle ENTER mat → f YTM",
-          "explain": "To find Yield to Maturity from a quoted clean price: store price in PV, coupon rate in PMT, push settlement ENTER maturity, and press f YTM (on 1/x; result stored in X and i; pp. 67–68)."
+          "id": "bond_ytm",
+          "label": "Yield to Maturity (f YTM)",
+          "summary": "Solve for annual Yield to Maturity % given clean bond price (PV), coupon (PMT), and settlement/maturity dates.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Key in clean bond price % of par (e.g. 87.84) → PV",
+              "lcd_preview": "87.84",
+              "explain": "Enter clean bond price (positive!) into PV (Section 4, p. 64)."
+            },
+            {
+              "type": "key",
+              "key_id": "PV",
+              "explain": "Stores clean price in PV."
+            },
+            {
+              "type": "input",
+              "label": "Key in annual coupon rate % (e.g. 6.75) → PMT",
+              "lcd_preview": "6.75",
+              "explain": "Enter annual coupon rate into PMT (p. 64)."
+            },
+            {
+              "type": "key",
+              "key_id": "PMT",
+              "explain": "Stores coupon rate in PMT."
+            },
+            {
+              "type": "input",
+              "label": "Enter settlement date, ENTER, maturity date",
+              "lcd_preview": "6.0420",
+              "explain": "Place settlement date in Y and maturity date in X (matching M.DY or D.MY mode; p. 64)."
+            },
+            {
+              "type": "key",
+              "key_id": "F",
+              "lcd_preview": "6.0420 f",
+              "explain": "Press gold prefix key (f)."
+            },
+            {
+              "type": "key",
+              "key_id": "RECIP",
+              "shift": "f",
+              "function": "YTM",
+              "lcd_preview": "8.25",
+              "explain": "f YTM iteratively solves for annual Yield to Maturity % in X (and stores it in i; p. 64)."
+            }
+          ],
+          "result_state": {
+            "X & i": "Annual Yield to Maturity (%)"
+          },
+          "hidden_registers_used": [
+            "PV",
+            "PMT",
+            "i"
+          ],
+          "notes": "Unlike TVM loans, bond PRICE entered into PV is always POSITIVE (p. 64)."
         }
       ],
       "result_state": {
@@ -617,7 +795,7 @@
         {
           "type": "key",
           "key_id": "G",
-          "explain": "Press blue prefix key (g)."
+          "explain": "Press blue prefix key (g) to verify date format (g M.DY on 5 for US MM.DDYYYY, or g D.MY on 4 for DD.MMYYYY; p. 29)."
         },
         {
           "type": "key",
@@ -625,42 +803,89 @@
           "shift": "g",
           "function": "M.DY",
           "lcd_preview": "0.00",
-          "explain": "Sets Month.DayYear format (MM.DDYYYY; clears D.MY annunciator). Press g D.MY (on 4) for Day.MonthYear (DD.MMYYYY; lights D.MY; pp. 29–30)."
+          "explain": "Sets US MM.DDYYYY format (press g D.MY on 4 for European DD.MMYYYY; lights D.MY annunciator; p. 29)."
+        }
+      ],
+      "branches": [
+        {
+          "id": "days_between",
+          "label": "Days Between Dates (g ΔDYS)",
+          "summary": "Compute exact calendar days in X and 30/360 commercial days in Y between two dates.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Key in start date (e.g. 1.152025 for Jan 15, 2025)",
+              "lcd_preview": "1.15",
+              "explain": "Enter start date using 4-digit year (p. 30)."
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Lift start date into Y."
+            },
+            {
+              "type": "input",
+              "label": "Key in end date (e.g. 7.042025 for Jul 4, 2025)",
+              "lcd_preview": "7.04",
+              "explain": "Enter end date into X."
+            },
+            {
+              "type": "key",
+              "key_id": "G",
+              "lcd_preview": "7.04 g",
+              "explain": "Press blue prefix key (g)."
+            },
+            {
+              "type": "key",
+              "key_id": "EEX",
+              "shift": "g",
+              "function": "ΔDYS",
+              "lcd_preview": "170.00",
+              "explain": "g ΔDYS returns exact actual days in X and 30/360-day basis count in Y (press x≷y to read 30/360 days; p. 30)."
+            }
+          ],
+          "result_state": {
+            "X": "Actual calendar days between dates",
+            "Y": "30/360 commercial days (via x≷y)"
+          },
+          "notes": "Handles leap years accurately from Oct 15, 1582 through Nov 25, 4046 (p. 30)."
         },
         {
-          "type": "input",
-          "label": "Key in start date (e.g. 5.142004 for May 14, 2004)",
-          "explain": "Always enter 2 digits for the middle field and 4 digits for the year (pp. 29–30)."
-        },
-        {
-          "type": "key",
-          "key_id": "ENTER",
-          "lcd_preview": "5.14",
-          "explain": "Pushes the start date into Y."
-        },
-        {
-          "type": "input",
-          "label": "Key in end date (e.g. 9.112004) for ΔDYS, OR day offset (e.g. 120) for DATE",
-          "explain": "Enter second date for day count, or signed integer days (use CHS for past dates) for target date (pp. 30–31)."
-        },
-        {
-          "type": "key",
-          "key_id": "G",
-          "explain": "Press blue prefix key (g)."
-        },
-        {
-          "type": "key",
-          "key_id": "EEX",
-          "shift": "g",
-          "function": "ΔDYS",
-          "lcd_preview": "120.00",
-          "explain": "Computes ACTUAL calendar days between the two dates in X (including leap days). Press x≷y to view the 30/360-basis day count held in Y (p. 31)."
-        },
-        {
-          "type": "note",
-          "label": "Future or Past Date & Day of Week (g DATE)",
-          "lcd_preview": "start ENTER 120 [CHS] g DATE\n→ 9,11,2004 6 (Sat)",
-          "explain": "Key start date ENTER, key number of days (press CHS for past date), then press g DATE (on CHS). The trailing digit 1–7 gives the weekday (1 = Monday … 7 = Sunday; pp. 30–31)."
+          "id": "future_past_date",
+          "label": "Future / Past Date & Day of Week (g DATE)",
+          "summary": "Add or subtract N days from a start date and return the new date plus day-of-week digit (1=Mon .. 7=Sun).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Key in start date (e.g. 1.152025), press ENTER",
+              "lcd_preview": "1.15",
+              "explain": "Place start date in Y (p. 31)."
+            },
+            {
+              "type": "input",
+              "label": "Key in number of days N (press CHS for past date, e.g. 90)",
+              "lcd_preview": "90.00",
+              "explain": "Enter day offset into X (positive = future, negative via CHS = past; p. 31)."
+            },
+            {
+              "type": "key",
+              "key_id": "G",
+              "lcd_preview": "90.00 g",
+              "explain": "Press blue prefix key (g)."
+            },
+            {
+              "type": "key",
+              "key_id": "CHS",
+              "shift": "g",
+              "function": "DATE",
+              "lcd_preview": "4.152025  2",
+              "explain": "g DATE displays the resulting date and trailing day-of-week digit (1=Mon, 2=Tue, …, 7=Sun; p. 31)."
+            }
+          ],
+          "result_state": {
+            "X": "Resulting date + trailing day-of-week code (1=Mon .. 7=Sun)"
+          },
+          "notes": "Enter 0 ENTER date → 0 g DATE on any date to look up its day of the week (p. 31)."
         }
       ],
       "result_state": {

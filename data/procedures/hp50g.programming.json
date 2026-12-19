@@ -39,7 +39,14 @@
           "type": "key",
           "key_id": "STO",
           "lcd_preview": "{ HOME }\n1:",
-          "menu_row": ["MYFN", "EQ", "PPAR", "ΣDAT", "", ""],
+          "menu_row": [
+            "MYFN",
+            "EQ",
+            "PPAR",
+            "ΣDAT",
+            "",
+            ""
+          ],
           "explain": "STO▸ saves the program under variable MYFN so it appears as a soft-menu button under VAR (p. 21-2)."
         }
       ],
@@ -67,7 +74,14 @@
           "type": "key",
           "key_id": "VAR",
           "lcd_preview": "{ HOME }\n1:            5.",
-          "menu_row": ["MYFN", "EQ", "PPAR", "ΣDAT", "", ""],
+          "menu_row": [
+            "MYFN",
+            "EQ",
+            "PPAR",
+            "ΣDAT",
+            "",
+            ""
+          ],
           "explain": "Opens the VAR soft menu listing your stored programs and variables (p. 21-2)."
         },
         {
@@ -75,7 +89,14 @@
           "key_id": "F1",
           "menu_index": 0,
           "menu_label": "MYFN",
-          "menu_row": ["MYFN", "EQ", "PPAR", "ΣDAT", "", ""],
+          "menu_row": [
+            "MYFN",
+            "EQ",
+            "PPAR",
+            "ΣDAT",
+            "",
+            ""
+          ],
           "lcd_preview": "Program result:\n1:           35.",
           "explain": "Pressing the program's soft key runs it immediately and leaves its output on the stack! Press ON (CANCEL) anytime to abort an infinite loop, or ↰ CONT (on ON) to resume after HALT (pp. 21-2, 21-21)."
         }
@@ -112,14 +133,28 @@
           "shift": "left",
           "function": "PRG",
           "lcd_preview": "PRG Menu (p.1)\n2:            5.\n1:        'MYFN'",
-          "menu_row": ["STACK", "MEM", "BRCH", "TEST", "TYPE", "LIST"],
+          "menu_row": [
+            "STACK",
+            "MEM",
+            "BRCH",
+            "TEST",
+            "TYPE",
+            "LIST"
+          ],
           "explain": "Press NXT to reach page 2 of PRG (GROB, PICT, CHARS, MODES, IN, OUT, RUN; p. 21-7)."
         },
         {
           "type": "key",
           "key_id": "NXT",
           "lcd_preview": "PRG Menu (p.2)\n2:            5.\n1:        'MYFN'",
-          "menu_row": ["GROB", "PICT", "CHARS", "MODES", "IN", "RUN"],
+          "menu_row": [
+            "GROB",
+            "PICT",
+            "CHARS",
+            "MODES",
+            "IN",
+            "RUN"
+          ],
           "explain": "Select RUN (F6) for the built-in RPL debugger commands (DBUG, SST, SST↓, NEXT, HALT, KILL; p. 21-8)."
         },
         {
@@ -127,7 +162,14 @@
           "key_id": "F6",
           "menu_index": 5,
           "menu_label": "RUN",
-          "menu_row": ["GROB", "PICT", "CHARS", "MODES", "IN", "RUN"],
+          "menu_row": [
+            "GROB",
+            "PICT",
+            "CHARS",
+            "MODES",
+            "IN",
+            "RUN"
+          ],
           "lcd_preview": "PRG → RUN\n2:            5.\n1:        'MYFN'",
           "explain": "Opens the RUN debugger menu (p. 21-8)."
         },
@@ -136,7 +178,14 @@
           "key_id": "F1",
           "menu_index": 0,
           "menu_label": "DBUG",
-          "menu_row": ["DBUG", "SST", "SST↓", "NEXT", "HALT", "KILL"],
+          "menu_row": [
+            "DBUG",
+            "SST",
+            "SST↓",
+            "NEXT",
+            "HALT",
+            "KILL"
+          ],
           "lcd_preview": "HALTED: MYFN\nNext: DUP\n1:            5.",
           "explain": "DBUG suspends execution at the first instruction. Press SST (F2) to step over one command, SST↓ (F3) to step INTO subprograms, NEXT (F4) to peek at the next 2 commands, or KILL (F6) to abort debugging (p. 21-8)."
         }
@@ -159,48 +208,93 @@
         {
           "type": "key",
           "key_id": "LS",
-          "explain": "Press white Left-Shift (↰) to open PRG (on EVAL) for branching, test, and flag menus."
+          "explain": "Press white left-shift (↰) (User's Guide, Ch. 21, pp. 21-15 to 21-24)."
         },
         {
           "type": "key",
           "key_id": "EVAL",
           "shift": "left",
           "function": "PRG",
-          "lcd_preview": "PRG Menu\n1: « _ »",
-          "menu_row": ["STACK", "MEM", "BRCH", "TEST", "TYPE", "LIST"],
-          "explain": "Select BRCH (F3) for structured branches/loops or TEST (F4) for comparisons and flag ops (pp. 21-43 to 21-47)."
+          "menu_row": [
+            "STACK",
+            "MEM",
+            "BRCH",
+            "TEST",
+            "TYPE",
+            "LIST"
+          ],
+          "explain": "Opens the UserRPL PRG programming menu (p. 21-15)."
+        }
+      ],
+      "branches": [
+        {
+          "id": "if_branch",
+          "label": "IF…THEN…ELSE…END (PRG → BRCH)",
+          "summary": "Structured UserRPL conditional branching (no line numbers or skip-1 rules!).",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "F3",
+              "menu_label": "BRCH",
+              "menu_row": [
+                "STACK",
+                "MEM",
+                "BRCH",
+                "TEST",
+                "TYPE",
+                "LIST"
+              ],
+              "menu_index": 2,
+              "explain": "Opens BRCH: IF, CASE, START, FOR, DO, WHILE (p. 21-17)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F1",
+              "menu_label": "IF",
+              "menu_row": [
+                "IF",
+                "CASE",
+                "START",
+                "FOR",
+                "DO",
+                "WHILE"
+              ],
+              "menu_index": 0,
+              "lcd_preview": "« IF test THEN\n    true_branch\n  ELSE false_branch\n  END »",
+              "explain": "Select IF to insert structured IF…THEN…ELSE…END (or FOR/START for counted loops; pp. 21-17 to 21-22)."
+            }
+          ],
+          "result_state": {
+            "Edit Line": "Structured UserRPL IF/THEN/ELSE/END block"
+          },
+          "notes": "Inside « … », UserRPL evaluates the test expression (returning 1 for True, 0 for False) before THEN (p. 21-17)."
         },
         {
-          "type": "menu_select",
-          "key_id": "F3",
-          "menu_index": 2,
-          "menu_label": "BRCH",
-          "menu_row": ["STACK", "MEM", "BRCH", "TEST", "TYPE", "LIST"],
-          "lcd_preview": "PRG → BRCH\n« IF X 0 > THEN ... END »",
-          "explain": "BRCH provides IF, CASE, START, FOR, DO, and WHILE templates (each automatically inserts matching THEN/END or NEXT keywords; pp. 21-47 to 21-63)."
-        },
-        {
-          "type": "menu_select",
-          "key_id": "F1",
-          "menu_index": 0,
-          "menu_label": "IF",
-          "menu_row": ["IF", "CASE", "START", "FOR", "DO", "WHILE"],
-          "lcd_preview": "« IF ... THEN ... ELSE ... END »",
-          "explain": "Inserts IF…THEN…END (or IF…THEN…ELSE…END). Tests return 1 (true) or 0 (false) using ==, ≠, <, >, ≤, ≥, AND, OR, XOR, NOT from PRG → TEST (pp. 21-43 to 21-48)."
-        },
-        {
-          "type": "key",
-          "key_id": "LS",
-          "explain": "For user/system flags, open PRG → TEST → NXT (SF, CF, FS?, FC?, FS?C, FC?C; Ch. 24, pp. 24-3 to 24-5)."
-        },
-        {
-          "type": "menu_select",
-          "key_id": "F4",
-          "menu_index": 3,
-          "menu_label": "TEST",
-          "menu_row": ["STACK", "MEM", "BRCH", "TEST", "TYPE", "LIST"],
-          "lcd_preview": "PRG → TEST → NXT (Flags)\nSF / CF / FS? / FC?",
-          "explain": "Inside PRG → TEST (page 2), SF sets flag n, CF clears flag n, FS? tests if set, and FC? tests if clear (positive 1..64 = user flags; negative −1..−128 = system flags, e.g. −117 CF enables SOFT menus; Ch. 24, p. 24-3)."
+          "id": "tests_flags",
+          "label": "Comparison Tests & Flags (PRG → TEST)",
+          "summary": "Compare stack levels (==, ≠, <, >, ≤, ≥) or set/clear/test system (−1..−128) and user (1..64) flags.",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "F4",
+              "menu_label": "TEST",
+              "menu_row": [
+                "STACK",
+                "MEM",
+                "BRCH",
+                "TEST",
+                "TYPE",
+                "LIST"
+              ],
+              "menu_index": 3,
+              "lcd_preview": "TEST Menu:\n== ≠ < > ≤ ≥\nSF CF FS? FC?",
+              "explain": "Select F4 (TEST) for ==, ≠, <, >, ≤, ≥ (press NXT for SF, CF, FS?, FC?, FS?C, FC?C; negative flags = system, positive 1–64 = user; p. 21-16)."
+            }
+          ],
+          "result_state": {
+            "Level 1": "1. (True) or 0. (False)"
+          },
+          "notes": "Use == (two equals) for equality testing in RPL — single = creates a symbolic equation object (p. 21-16)!"
         }
       ],
       "result_state": {

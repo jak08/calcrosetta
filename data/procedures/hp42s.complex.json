@@ -173,46 +173,76 @@
             "RECT",
             "POLAR"
           ],
-          "lcd_preview": "x: -3.0000 i4.0000",
-          "explain": "Opens MODES Row 1 containing both angle modes and RECT/POLAR coordinate modes (Ch. 6, pp. 91–93; Menu Maps, p. 304)."
-        },
+          "lcd_preview": "x: 3.0000 i4.0000",
+          "explain": "Opens MODES Row 1 where RECT and POLAR live right next to DEG/RAD/GRAD (Ch. 6, p. 93; Menu Maps, p. 304)."
+        }
+      ],
+      "branches": [
         {
-          "type": "menu_select",
-          "key_id": "XEQ",
-          "menu_label": "POLAR",
-          "menu_row": [
-            "DEG",
-            "RAD",
-            "GRAD",
-            "",
-            "RECT",
-            "POLAR"
+          "id": "polar_mode",
+          "label": "Polar Mode (POLAR → r ∠θ)",
+          "summary": "Switch complex display and ■ COMPLEX entry to Polar (magnitude ∠ angle) immediately.",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "XEQ",
+              "menu_label": "POLAR",
+              "menu_row": [
+                "DEG",
+                "RAD",
+                "GRAD",
+                "",
+                "RECT",
+                "POLAR"
+              ],
+              "menu_index": 5,
+              "lcd_preview": "x: 5.0000 ∠53.1301",
+              "explain": "Select POLAR (6th soft key): converts displayed complex numbers on the stack immediately to r ∠θ and makes ■ COMPLEX expect θ in Y, r in X (p. 93)."
+            },
+            {
+              "type": "key",
+              "key_id": "EXIT",
+              "lcd_preview": "y: 0.0000\nx: 5.0000 ∠53.1301",
+              "explain": "Exit MODES back to the 2-line stack."
+            }
           ],
-          "menu_index": 5,
-          "lcd_preview": "x: 5.0000 ∠126.8699",
-          "explain": "Select POLAR (sets Flag 73): immediately re-displays z in X as r ∠θ using the active DEG/RAD/GRAD unit (pp. 92–93)."
+          "result_state": {
+            "Display & Entry": "Polar r ∠θ (uses active DEG/RAD/GRAD angle unit)"
+          },
+          "notes": "In POLAR mode, pressing ■ COMPLEX on a complex number splits it into θ in Y and r in X (p. 93)."
         },
         {
-          "type": "menu_select",
-          "key_id": "LN",
-          "menu_label": "RECT",
-          "menu_row": [
-            "DEG",
-            "RAD",
-            "GRAD",
-            "",
-            "RECT",
-            "POLAR"
+          "id": "rect_mode",
+          "label": "Rectangular Mode (RECT → a i b)",
+          "summary": "Switch complex display and ■ COMPLEX entry back to Rectangular (a + bi).",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "LN",
+              "menu_label": "RECT",
+              "menu_row": [
+                "DEG",
+                "RAD",
+                "GRAD",
+                "",
+                "RECT",
+                "POLAR"
+              ],
+              "menu_index": 4,
+              "lcd_preview": "x: 3.0000 i4.0000",
+              "explain": "Select RECT (5th soft key): displays complex numbers as a i b and makes ■ COMPLEX expect a in Y, b in X (p. 93)."
+            },
+            {
+              "type": "key",
+              "key_id": "EXIT",
+              "lcd_preview": "y: 0.0000\nx: 3.0000 i4.0000",
+              "explain": "Exit MODES back to the 2-line stack."
+            }
           ],
-          "menu_index": 4,
-          "lcd_preview": "x: -3.0000 i4.0000",
-          "explain": "Select RECT (clears Flag 73): immediately re-displays z in rectangular form a + ib (pp. 92–93)."
-        },
-        {
-          "type": "key",
-          "key_id": "EXIT",
-          "lcd_preview": "y: 0.0000\nx: -3.0000 i4.0000",
-          "explain": "Dismiss the MODES menu. To extract (r, θ) or (a, b) as two separate real numbers, press ■ COMPLEX in the desired mode (p. 92)."
+          "result_state": {
+            "Display & Entry": "Rectangular a i b"
+          },
+          "notes": "You can freely toggle POLAR ↔ RECT mid-calculation without losing precision (p. 93)."
         }
       ],
       "result_state": {

@@ -9,31 +9,66 @@
       "prerequisites": [
         "Values loaded in the 4-level RPN stack (2-line LCD always shows Y and X simultaneously)"
       ],
-      "steps": [
+      "steps": [],
+      "branches": [
         {
-          "type": "key",
-          "key_id": "XY",
-          "lcd_preview": "y: 4.0000\nx: 3.0000",
-          "explain": "Swap X and Y registers without affecting Z or T (Owner's Manual, Ch. 2, p. 44)."
+          "id": "swap_xy",
+          "label": "Swap (x≷y)",
+          "summary": "Exchange X and Y immediately (both visible simultaneously on the 2-line LCD).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "XY",
+              "lcd_preview": "y: 4.0000\nx: 3.0000",
+              "explain": "Swaps X and Y registers directly; Z and T are untouched (Ch. 2, p. 45)."
+            }
+          ],
+          "result_state": {
+            "X": "Old Y",
+            "Y": "Old X"
+          },
+          "notes": "Works identically on real numbers, complex objects, and matrices (p. 45)."
         },
         {
-          "type": "key",
-          "key_id": "RDOWN",
-          "lcd_preview": "y: 2.0000\nx: 4.0000",
-          "explain": "Roll the 4-level stack down one level (T→Z→Y→X→T) to review all registers with no data loss (p. 44)."
+          "id": "roll_down",
+          "label": "Roll Down (R↓)",
+          "summary": "Cycle all 4 stack levels downward (Y→X, Z→Y, T→Z, X→T); R↑ is in CATALOG → FCN.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "RDOWN",
+              "lcd_preview": "y: 2.0000\nx: 4.0000",
+              "explain": "Rolls the 4-level stack down one position (press 4 times to return to original state; R↑ is available via CATALOG → FCN; Ch. 2, p. 46)."
+            }
+          ],
+          "result_state": {
+            "X←Y, Y←Z, Z←T, T←X": "No data lost"
+          },
+          "notes": "Press ← (when no entry cursor is active) to execute CLx and zero X (p. 48)."
         },
         {
-          "type": "key",
-          "key_id": "SHIFT",
-          "explain": "Press orange shift key (■)."
-        },
-        {
-          "type": "key",
-          "key_id": "XY",
-          "shift": "shift",
-          "function": "LASTx",
-          "lcd_preview": "y: 4.0000\nx: 12.9000",
-          "explain": "Lift stack and recall the prior X operand from LAST X for error recovery or constant reuse (pp. 48–50)."
+          "id": "last_x",
+          "label": "Recall LASTx (■ LASTx)",
+          "summary": "Recover the previous X operand saved before the last math or matrix function.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "explain": "Press orange shift key (■) (Ch. 2, p. 49)."
+            },
+            {
+              "type": "key",
+              "key_id": "XY",
+              "shift": "shift",
+              "function": "LASTx",
+              "lcd_preview": "y: 4.0000\nx: 12.9000",
+              "explain": "Lifts the stack and recalls the previous X object (real, complex, or entire matrix!) from LAST X (p. 49)."
+            }
+          ],
+          "result_state": {
+            "X": "Prior X object (stack lifts)"
+          },
+          "notes": "HP-42S saves full matrices and complex objects in LAST X after INV, DET, TRAN, or arithmetic (p. 49)."
         }
       ],
       "result_state": {
@@ -67,64 +102,151 @@
             "RDX.",
             "RDX,"
           ],
-          "lcd_preview": "x: 123.4568",
-          "explain": "Opens the DISP soft menu (Owner's Manual, Ch. 1, p. 34; Menu Maps, p. 302)."
-        },
+          "lcd_preview": "x: 12345.6789",
+          "explain": "Opens the DISP soft menu (Owner's Manual, Ch. 2, pp. 34–36; Menu Maps, p. 302)."
+        }
+      ],
+      "branches": [
         {
-          "type": "menu_select",
-          "key_id": "SIGMA_PLUS",
-          "menu_label": "FIX",
-          "menu_row": [
-            "FIX",
-            "SCI",
-            "ENG",
-            "ALL",
-            "RDX.",
-            "RDX,"
+          "id": "fix",
+          "label": "FIX (Fixed Decimals)",
+          "summary": "Show a fixed number of decimal places (00–11).",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "SIGMA_PLUS",
+              "menu_label": "FIX",
+              "menu_row": [
+                "FIX",
+                "SCI",
+                "ENG",
+                "ALL",
+                "RDX.",
+                "RDX,"
+              ],
+              "menu_index": 0,
+              "lcd_preview": "FIX __",
+              "explain": "Select FIX (1st soft key); prompts for a 2-digit decimal count 00–11 (p. 34)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_0",
+              "explain": "Enter tens digit 0."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_4",
+              "lcd_preview": "y: 0.0000\nx: 12,345.6789",
+              "explain": "Sets FIX 04 (4 decimal places; internal 12-digit precision preserved; p. 34)."
+            }
           ],
-          "menu_index": 0,
-          "lcd_preview": "FIX __",
-          "explain": "Select FIX (or SCI at slot 2, ENG at slot 3) to prompt for a 2-digit decimal count 00–11 (p. 34)."
+          "result_state": {
+            "Display": "Fixed 00–11 decimal places"
+          },
+          "notes": "Press ■ SHOW (on .) anytime to inspect all 12 internal mantissa digits without changing DISP (p. 37)."
         },
         {
-          "type": "key",
-          "key_id": "NUM_0",
-          "explain": "Enter leading digit 0 for 2-digit parameter (00–11)."
-        },
-        {
-          "type": "key",
-          "key_id": "NUM_4",
-          "lcd_preview": "y: 0.0000\nx: 123.4568",
-          "explain": "Sets FIX 04 (power-up default; use SCI 04 or ENG 03 similarly, p. 34)."
-        },
-        {
-          "type": "menu_select",
-          "key_id": "LOG",
-          "menu_label": "ALL",
-          "menu_row": [
-            "FIX",
-            "SCI",
-            "ENG",
-            "ALL",
-            "RDX.",
-            "RDX,"
+          "id": "sci",
+          "label": "SCI (Scientific)",
+          "summary": "Display 1 digit before the decimal point plus exponent (00–11 decimal digits).",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "INV",
+              "menu_label": "SCI",
+              "menu_row": [
+                "FIX",
+                "SCI",
+                "ENG",
+                "ALL",
+                "RDX.",
+                "RDX,"
+              ],
+              "menu_index": 1,
+              "lcd_preview": "SCI __",
+              "explain": "Select SCI (2nd soft key); prompts for 2-digit precision 00–11 (p. 35)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_0",
+              "explain": "Enter tens digit 0."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_4",
+              "lcd_preview": "y: 0.0000E0\nx: 1.2346E4",
+              "explain": "Sets SCI 04 scientific notation (p. 35)."
+            }
           ],
-          "menu_index": 3,
-          "lcd_preview": "y: 0\nx: 123.4567895",
-          "explain": "Optional: ALL displays all significant digits up to 12 without trailing zeros (p. 34)."
+          "result_state": {
+            "Display": "Scientific notation with 00–11 decimal digits"
+          },
+          "notes": "Exponents range from E−499 to E+499 on the HP-42S (p. 35)."
         },
         {
-          "type": "key",
-          "key_id": "SHIFT",
-          "explain": "Press orange shift key (■)."
+          "id": "eng",
+          "label": "ENG (Engineering)",
+          "summary": "Lock exponents to multiples of 3 (kilo, mega, milli, micro) with 00–11 extra digits.",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "SQRT",
+              "menu_label": "ENG",
+              "menu_row": [
+                "FIX",
+                "SCI",
+                "ENG",
+                "ALL",
+                "RDX.",
+                "RDX,"
+              ],
+              "menu_index": 2,
+              "lcd_preview": "ENG __",
+              "explain": "Select ENG (3rd soft key); prompts for 2-digit extra significant digits 00–11 (p. 35)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_0",
+              "explain": "Enter tens digit 0."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_3",
+              "lcd_preview": "y: 0.000E0\nx: 12.35E3",
+              "explain": "Sets ENG 03 engineering notation (p. 35)."
+            }
+          ],
+          "result_state": {
+            "Display": "Engineering notation (exponent multiple of 3)"
+          },
+          "notes": "RDX. and RDX, in the same DISP menu switch between period and European comma decimal marks (p. 36)."
         },
         {
-          "type": "key",
-          "key_id": "DOT",
-          "shift": "shift",
-          "function": "SHOW",
-          "lcd_preview": "123.456789500",
-          "explain": "Hold ■ SHOW at any time to temporarily view all 12 internal digits of X (p. 36)."
+          "id": "all",
+          "label": "ALL (Full Adaptive Precision)",
+          "summary": "Show as many significant digits as exist (up to 12) without trailing zeroes.",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "LOG",
+              "menu_label": "ALL",
+              "menu_row": [
+                "FIX",
+                "SCI",
+                "ENG",
+                "ALL",
+                "RDX.",
+                "RDX,"
+              ],
+              "menu_index": 3,
+              "lcd_preview": "y: 0\nx: 12345.6789",
+              "explain": "Select ALL (4th soft key) to display full adaptive precision without trailing zeros (p. 36)."
+            }
+          ],
+          "result_state": {
+            "Display": "Adaptive full precision (up to 12 significant digits)"
+          },
+          "notes": "Hold ■ SHOW (on .) anytime to inspect full 12-digit precision regardless of FIX/SCI/ENG (p. 37)."
         }
       ],
       "result_state": {
@@ -159,61 +281,111 @@
             "POLAR"
           ],
           "lcd_preview": "x: 45.0000",
-          "explain": "Opens Row 1 of the MODES soft menu (Owner's Manual, Ch. 5, p. 80; Menu Maps, p. 304)."
-        },
+          "explain": "Opens Row 1 of the MODES soft menu (Ch. 5, p. 80; Menu Maps, p. 304)."
+        }
+      ],
+      "branches": [
         {
-          "type": "menu_select",
-          "key_id": "SIGMA_PLUS",
-          "menu_label": "DEG",
-          "menu_row": [
-            "DEG",
-            "RAD",
-            "GRAD",
-            "",
-            "RECT",
-            "POLAR"
+          "id": "deg",
+          "label": "Degrees (DEG)",
+          "summary": "360° per circle (default; no angle annunciator lit).",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "SIGMA_PLUS",
+              "menu_label": "DEG",
+              "menu_row": [
+                "DEG",
+                "RAD",
+                "GRAD",
+                "",
+                "RECT",
+                "POLAR"
+              ],
+              "menu_index": 0,
+              "lcd_preview": "x: 45.0000",
+              "explain": "Select DEG (1st soft key; active option marked with ■ in menu; p. 80)."
+            },
+            {
+              "type": "key",
+              "key_id": "EXIT",
+              "lcd_preview": "y: 0.0000\nx: 45.0000",
+              "explain": "Exit MODES back to the 2-line stack display."
+            }
           ],
-          "menu_index": 0,
-          "lcd_preview": "x: 45.0000",
-          "explain": "Select DEG (Degrees; no annunciator lit, p. 80)."
+          "result_state": {
+            "Annunciator": "Blank (DEG)",
+            "X": "Unchanged"
+          },
+          "notes": "Use ■ CONVERT → →DEG or →RAD to convert an actual angle value (p. 82)."
         },
         {
-          "type": "menu_select",
-          "key_id": "INV",
-          "menu_label": "RAD",
-          "menu_row": [
-            "DEG",
-            "RAD",
-            "GRAD",
-            "",
-            "RECT",
-            "POLAR"
+          "id": "rad",
+          "label": "Radians (RAD)",
+          "summary": "2π radians per circle (lights RAD annunciator).",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "INV",
+              "menu_label": "RAD",
+              "menu_row": [
+                "DEG",
+                "RAD",
+                "GRAD",
+                "",
+                "RECT",
+                "POLAR"
+              ],
+              "menu_index": 1,
+              "lcd_preview": "RAD  x: 0.7854",
+              "explain": "Select RAD (2nd soft key; lights RAD annunciator; p. 80)."
+            },
+            {
+              "type": "key",
+              "key_id": "EXIT",
+              "lcd_preview": "y: 0.0000\nx: 0.7854",
+              "explain": "Exit MODES back to the 2-line stack display."
+            }
           ],
-          "menu_index": 1,
-          "lcd_preview": "RAD  x: 0.7854",
-          "explain": "Select RAD (Radians; RAD annunciator lit, p. 80)."
+          "result_state": {
+            "Annunciator": "RAD",
+            "X": "Unchanged"
+          },
+          "notes": "Required for calculus and radian-based trig/polar evaluations (p. 80)."
         },
         {
-          "type": "menu_select",
-          "key_id": "SQRT",
-          "menu_label": "GRAD",
-          "menu_row": [
-            "DEG",
-            "RAD",
-            "GRAD",
-            "",
-            "RECT",
-            "POLAR"
+          "id": "grad",
+          "label": "Gradians (GRAD)",
+          "summary": "400 grads per circle (lights GRAD annunciator).",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "SQRT",
+              "menu_label": "GRAD",
+              "menu_row": [
+                "DEG",
+                "RAD",
+                "GRAD",
+                "",
+                "RECT",
+                "POLAR"
+              ],
+              "menu_index": 2,
+              "lcd_preview": "GRAD  x: 50.0000",
+              "explain": "Select GRAD (3rd soft key; lights GRAD annunciator; p. 80)."
+            },
+            {
+              "type": "key",
+              "key_id": "EXIT",
+              "lcd_preview": "y: 0.0000\nx: 50.0000",
+              "explain": "Exit MODES back to the 2-line stack display."
+            }
           ],
-          "menu_index": 2,
-          "lcd_preview": "GRAD  x: 50.0000",
-          "explain": "Select GRAD (Grads, 400 per circle; GRAD annunciator lit, p. 80)."
-        },
-        {
-          "type": "key",
-          "key_id": "EXIT",
-          "lcd_preview": "y: 0.0000\nx: 50.0000",
-          "explain": "Exit the MODES menu to return to the 2-line stack display."
+          "result_state": {
+            "Annunciator": "GRAD",
+            "X": "Unchanged"
+          },
+          "notes": "100 grads = 90° = π/2 rad (p. 80)."
         }
       ],
       "result_state": {
@@ -228,79 +400,110 @@
       "prerequisites": [
         "Numbered registers R00–R24 exist by default (resize via ■ MODES ▼ SIZE); named variables work identically"
       ],
-      "steps": [
+      "steps": [],
+      "branches": [
         {
-          "type": "input",
-          "label": "Key in initial value",
-          "explain": "Enter a starting number to store into register R00 (Owner's Manual, Ch. 3, pp. 56–57)."
+          "id": "store",
+          "label": "Store (STO nn / \"VAR\")",
+          "summary": "Store X into a 2-digit numbered register (00–99), named Alpha variable, or stack register (ST X..L).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Key in value to store (e.g. 10)",
+              "lcd_preview": "y: 0.0000\nx: 10.0000",
+              "explain": "Place the value (real, complex, or matrix) in X (Ch. 3, pp. 56–58)."
+            },
+            {
+              "type": "key",
+              "key_id": "STO",
+              "lcd_preview": "STO __",
+              "explain": "Prompts for a 2-digit register (00–99), named variable (via ■ ALPHA), or stack register (press . for ST X/Y/Z/T/L; p. 58)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_0",
+              "explain": "Enter tens digit 0."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_0",
+              "lcd_preview": "y: 0.0000\nx: 10.0000",
+              "explain": "Stores X into R00 (avoid R11–R16 if using default ΣREG for statistics; p. 57)."
+            }
+          ],
+          "result_state": {
+            "R00 (or named var)": "Copy of X (stack unchanged)"
+          },
+          "notes": "Named variables can hold real numbers, complex numbers, or entire matrices and appear automatically in the STO/RCL menu (p. 58)."
         },
         {
-          "type": "key",
-          "key_id": "STO",
-          "lcd_preview": "STO __",
-          "explain": "Start store operation (prompts for a 2-digit register 00–99, stack register via DOT, or named variable)."
+          "id": "recall",
+          "label": "Recall (RCL nn / \"VAR\")",
+          "summary": "Lift the stack and copy any numbered register or named variable into X.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "RCL",
+              "lcd_preview": "RCL __",
+              "explain": "Opens variable soft menu (if named variables exist) or accepts a 2-digit register 00–99 (Ch. 3, p. 57)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_0",
+              "explain": "Enter tens digit 0."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_0",
+              "lcd_preview": "y: 0.0000\nx: 10.0000",
+              "explain": "Lifts stack and copies R00 into X (R00 remains intact; p. 57)."
+            }
+          ],
+          "result_state": {
+            "X": "Value recalled from R00 or named variable"
+          },
+          "notes": "Browse all stored variables anytime via ■ CATALOG → REAL / CPX / MAT (p. 62)."
         },
         {
-          "type": "key",
-          "key_id": "NUM_0",
-          "explain": "Enter tens digit 0."
-        },
-        {
-          "type": "key",
-          "key_id": "NUM_0",
-          "lcd_preview": "y: 0.0000\nx: 10.0000",
-          "explain": "Stores X into R00 (avoid R11–R16 if using default ΣREG for statistics)."
-        },
-        {
-          "type": "input",
-          "label": "Key in operand x",
-          "explain": "Enter the value to add directly to R00."
-        },
-        {
-          "type": "key",
-          "key_id": "STO",
-          "lcd_preview": "STO __",
-          "explain": "Begin storage register arithmetic (Ch. 3, p. 61)."
-        },
-        {
-          "type": "key",
-          "key_id": "ADD",
-          "lcd_preview": "STO+ __",
-          "explain": "Choose +, −, ×, or ÷ to operate directly into the destination register or variable."
-        },
-        {
-          "type": "key",
-          "key_id": "NUM_0",
-          "explain": "Enter tens digit 0."
-        },
-        {
-          "type": "key",
-          "key_id": "NUM_0",
-          "lcd_preview": "y: 10.0000\nx: 5.0000",
-          "explain": "Updates R00 ← R00 + X in place without modifying the stack (p. 61)."
-        },
-        {
-          "type": "key",
-          "key_id": "RCL",
-          "lcd_preview": "RCL __",
-          "explain": "Begin recall arithmetic to compute into X without lifting the stack (p. 61)."
-        },
-        {
-          "type": "key",
-          "key_id": "MUL",
-          "lcd_preview": "RCL× __",
-          "explain": "Choose +, −, ×, or ÷ against the stored register or named variable."
-        },
-        {
-          "type": "key",
-          "key_id": "NUM_0",
-          "explain": "Enter tens digit 0."
-        },
-        {
-          "type": "key",
-          "key_id": "NUM_0",
-          "lcd_preview": "y: 10.0000\nx: 75.0000",
-          "explain": "Computes X ← X × R00 directly in X, saving prior X in LAST X and preserving Y, Z, and T (p. 61)."
+          "id": "sto_rcl_arith",
+          "label": "Register Arithmetic (STO / RCL + − × ÷)",
+          "summary": "Operate directly into a register/variable (STO op) or directly into X without lifting stack (RCL op).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Key in operand x (e.g. 5)",
+              "lcd_preview": "y: 10.0000\nx: 5.0000",
+              "explain": "Enter operand into X (Ch. 3, p. 61)."
+            },
+            {
+              "type": "key",
+              "key_id": "STO",
+              "lcd_preview": "STO __",
+              "explain": "Press STO to modify the register in place (or RCL to modify X in place without lifting Y/Z/T; p. 61)."
+            },
+            {
+              "type": "key",
+              "key_id": "ADD",
+              "lcd_preview": "STO+ __",
+              "explain": "Choose +, −, ×, or ÷."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_0",
+              "explain": "Enter tens digit 0 (or pick a named variable soft key)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_0",
+              "lcd_preview": "y: 10.0000\nx: 5.0000",
+              "explain": "STO+ 00 updates R00 ← R00 + X in place (RCL× 00 updates X ← X × R00 while preserving Y, Z, T; p. 61)."
+            }
+          ],
+          "result_state": {
+            "STO op 00": "R00 ← R00 op X",
+            "RCL op 00": "X ← X op R00 (Y, Z, T untouched)"
+          },
+          "notes": "Works on numbered registers, named variables, complex numbers, matrices, and stack registers ST X..L (p. 61)."
         }
       ],
       "result_state": {
@@ -315,147 +518,189 @@
       "prerequisites": [
         "HP-42S has ~7,200 bytes of unified continuous memory shared by programs, named variables, matrices, and the REGS matrix (default 25 registers R00–R24)"
       ],
-      "steps": [
+      "steps": [],
+      "branches": [
         {
-          "type": "key",
-          "key_id": "SHIFT",
-          "explain": "Press orange shift key (■)."
-        },
-        {
-          "type": "key",
-          "key_id": "ADD",
-          "shift": "shift",
-          "function": "CATALOG",
-          "menu_row": [
-            "FCN",
-            "PGM",
-            "REAL",
-            "CPX",
-            "MAT",
-            "MEM"
+          "id": "check_mem",
+          "label": "Check Free RAM (■ CATALOG → MEM)",
+          "summary": "View exact available continuous memory in bytes (~7,200 B total).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "explain": "Press orange shift key (■)."
+            },
+            {
+              "type": "key",
+              "key_id": "ADD",
+              "shift": "shift",
+              "function": "CATALOG",
+              "menu_row": [
+                "FCN",
+                "PGM",
+                "REAL",
+                "CPX",
+                "MAT",
+                "MEM"
+              ],
+              "explain": "Opens CATALOG (Ch. 3, p. 62; Menu Maps, p. 298)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "XEQ",
+              "menu_label": "MEM",
+              "menu_row": [
+                "FCN",
+                "PGM",
+                "REAL",
+                "CPX",
+                "MAT",
+                "MEM"
+              ],
+              "menu_index": 5,
+              "lcd_preview": "Available Memory:\n6968 Bytes",
+              "explain": "Select MEM (6th soft key) to display remaining free RAM in bytes without disturbing the stack (p. 62)."
+            }
           ],
-          "lcd_preview": "y: 0.0000\nx: 0.0000",
-          "explain": "Opens the CATALOG soft menu to inspect functions, programs, variables, matrices, and available memory (Owner's Manual, Ch. 3, p. 62; Menu Maps, p. 298)."
-        },
-        {
-          "type": "menu_select",
-          "key_id": "XEQ",
-          "menu_label": "MEM",
-          "menu_row": [
-            "FCN",
-            "PGM",
-            "REAL",
-            "CPX",
-            "MAT",
-            "MEM"
+          "result_state": {
+            "Display": "Remaining free RAM in bytes"
+          },
+          "hidden_registers_used": [
+            "REGS"
           ],
-          "menu_index": 5,
-          "lcd_preview": "Available Memory:\n6968 Bytes",
-          "explain": "Select MEM (6th soft key) to display remaining free RAM in bytes without disturbing the stack (Ch. 3, p. 62)."
+          "notes": "HP-42S shares unified RAM dynamically across programs, named variables, matrices, and REGS (p. 62)."
         },
         {
-          "type": "key",
-          "key_id": "SHIFT",
-          "explain": "Press orange shift key (■) to resize numbered storage registers."
-        },
-        {
-          "type": "key",
-          "key_id": "CHS",
-          "shift": "shift",
-          "function": "MODES",
-          "menu_row": [
-            "DEG",
-            "RAD",
-            "GRAD",
-            "",
-            "RECT",
-            "POLAR"
+          "id": "resize_regs",
+          "label": "Resize Registers (■ MODES ▼ SIZE)",
+          "summary": "Change the number of numbered storage registers R00–Rnn (stored in the special REGS matrix, 8 bytes each).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "explain": "Press orange shift key (■)."
+            },
+            {
+              "type": "key",
+              "key_id": "CHS",
+              "shift": "shift",
+              "function": "MODES",
+              "menu_row": [
+                "DEG",
+                "RAD",
+                "GRAD",
+                "",
+                "RECT",
+                "POLAR"
+              ],
+              "explain": "Opens MODES Row 1 (Menu Maps, p. 304)."
+            },
+            {
+              "type": "key",
+              "key_id": "DOWN",
+              "menu_row": [
+                "SIZE",
+                "QUIET",
+                "CRES",
+                "RRES",
+                "KEY",
+                "LCLBL"
+              ],
+              "explain": "Press ▼ for MODES Row 2 containing SIZE (Ch. 3, p. 64)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "SIGMA_PLUS",
+              "menu_label": "SIZE",
+              "menu_row": [
+                "SIZE",
+                "QUIET",
+                "CRES",
+                "RRES",
+                "KEY",
+                "LCLBL"
+              ],
+              "menu_index": 0,
+              "lcd_preview": "SIZE ____",
+              "explain": "Select SIZE (1st soft key); prompts for a 4-digit register count (default 0025 = R00–R24; p. 64)."
+            },
+            {
+              "type": "input",
+              "label": "Key in 4-digit count (e.g. 0050)",
+              "lcd_preview": "y: 0.0000\nx: 0.0000",
+              "explain": "Allocates R00–R49 (expanding zero-fills new registers; shrinking discards tail registers; p. 64)."
+            }
           ],
-          "explain": "Opens MODES Row 1 (Menu Maps, p. 304)."
-        },
-        {
-          "type": "key",
-          "key_id": "DOWN",
-          "menu_row": [
-            "SIZE",
-            "QUIET",
-            "CRES",
-            "RRES",
-            "KEY",
-            "LCLBL"
+          "result_state": {
+            "REGS Matrix": "Resized to requested count (8 bytes per real register)"
+          },
+          "hidden_registers_used": [
+            "REGS"
           ],
-          "explain": "Press ▼ to display MODES Row 2 containing SIZE (Ch. 3, p. 64; Menu Maps, p. 304)."
+          "notes": "You can inspect or edit REGS directly as a matrix in ■ CATALOG → MAT (p. 65)."
         },
         {
-          "type": "menu_select",
-          "key_id": "SIGMA_PLUS",
-          "menu_label": "SIZE",
-          "menu_row": [
-            "SIZE",
-            "QUIET",
-            "CRES",
-            "RRES",
-            "KEY",
-            "LCLBL"
+          "id": "clear_reclaim",
+          "label": "Clear & Reclaim Memory (■ CLEAR)",
+          "summary": "Zero all numbered registers (CLRG) or delete named variables (CLV) and programs (CLP).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "explain": "Press orange shift key (■)."
+            },
+            {
+              "type": "key",
+              "key_id": "BACKSPACE",
+              "shift": "shift",
+              "function": "CLEAR",
+              "menu_row": [
+                "CLΣ",
+                "CLP",
+                "CLV",
+                "CLST",
+                "CLA",
+                "CLX"
+              ],
+              "explain": "Row 1: CLV deletes a named variable/matrix, CLP deletes a program, CLST clears stack (Ch. 3, p. 62; Menu Maps, p. 299)."
+            },
+            {
+              "type": "key",
+              "key_id": "DOWN",
+              "menu_row": [
+                "CLRG",
+                "CLALL",
+                "CLKY",
+                "CLMN",
+                "CLLCD",
+                ""
+              ],
+              "explain": "Press ▼ for Row 2 containing CLRG (zero all R00–Rnn without resizing; p. 64)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "SIGMA_PLUS",
+              "menu_label": "CLRG",
+              "menu_row": [
+                "CLRG",
+                "CLALL",
+                "CLKY",
+                "CLMN",
+                "CLLCD",
+                ""
+              ],
+              "menu_index": 0,
+              "lcd_preview": "y: 0.0000\nx: 0.0000",
+              "explain": "Zeroes every numbered register in REGS while leaving named variables and programs untouched (p. 64)."
+            }
           ],
-          "menu_index": 0,
-          "lcd_preview": "SIZE ____",
-          "explain": "Select SIZE (1st soft key); prompts for a 4-digit count of numbered registers (each register uses 8 bytes inside the special REGS matrix, p. 64)."
-        },
-        {
-          "type": "input",
-          "label": "Key in 4-digit count (e.g. 0050)",
-          "lcd_preview": "y: 0.0000\nx: 0.0000",
-          "explain": "Enter 0050 to allocate R00–R49 (expanding fills new registers with 0; shrinking discards tail registers beyond the new limit, p. 64)."
-        },
-        {
-          "type": "key",
-          "key_id": "SHIFT",
-          "explain": "Press orange shift key (■) to access the CLEAR menu for reclaiming memory."
-        },
-        {
-          "type": "key",
-          "key_id": "BACKSPACE",
-          "shift": "shift",
-          "function": "CLEAR",
-          "menu_row": [
-            "CLΣ",
-            "CLP",
-            "CLV",
-            "CLST",
-            "CLA",
-            "CLX"
+          "result_state": {
+            "REGS": "All numbered registers zeroed (or deleted var/program RAM reclaimed via CLV/CLP)"
+          },
+          "hidden_registers_used": [
+            "REGS"
           ],
-          "explain": "Opens CLEAR Row 1: CLV deletes a named variable/matrix, CLP deletes a program (Ch. 3, p. 62; Menu Maps, p. 299)."
-        },
-        {
-          "type": "key",
-          "key_id": "DOWN",
-          "menu_row": [
-            "CLRG",
-            "CLALL",
-            "CLKY",
-            "CLMN",
-            "CLLCD",
-            ""
-          ],
-          "explain": "Press ▼ for CLEAR Row 2: CLRG zeroes all numbered registers R00–Rnn without changing SIZE (p. 64)."
-        },
-        {
-          "type": "menu_select",
-          "key_id": "SIGMA_PLUS",
-          "menu_label": "CLRG",
-          "menu_row": [
-            "CLRG",
-            "CLALL",
-            "CLKY",
-            "CLMN",
-            "CLLCD",
-            ""
-          ],
-          "menu_index": 0,
-          "lcd_preview": "y: 0.0000\nx: 0.0000",
-          "explain": "Zeroes every numbered register in REGS (named variables and programs remain untouched; p. 64)."
+          "notes": "CLALL (with YES confirmation) resets all memory back to factory state (p. 26)."
         }
       ],
       "result_state": {

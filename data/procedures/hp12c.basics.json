@@ -9,37 +9,84 @@
       "prerequisites": [
         "HP-12C uses a classic 4-level RPN stack (X, Y, Z, T) plus LAST X; note HP-12C has R↓ but no R↑ key (press R↓ three times to roll up; User's Guide, pp. 74, 170–176)"
       ],
-      "steps": [
+      "steps": [],
+      "branches": [
         {
-          "type": "key",
-          "key_id": "XY",
-          "lcd_preview": "Y ↔ X",
-          "explain": "Exchanges X and Y without affecting Z or T (essential for checking amortization principal, correlation r, accrued bond interest, and 30/360 days; pp. 74, 172)."
+          "id": "swap_xy",
+          "label": "Swap (x≷y)",
+          "summary": "Exchange X and Y registers without altering Z or T.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "XY",
+              "lcd_preview": "10.00",
+              "explain": "Swaps X and Y registers directly (Section 1, p. 22)."
+            }
+          ],
+          "result_state": {
+            "X": "Old Y",
+            "Y": "Old X"
+          },
+          "notes": "Useful after f AMORT or f INT to inspect the second returned value sitting in Y (pp. 44, 53)."
         },
         {
-          "type": "key",
-          "key_id": "RDOWN",
-          "lcd_preview": "T→Z→Y→X→T",
-          "explain": "Rolls the 4-level stack down by one position (X wraps to T) so you can inspect all four levels non-destructively (press 4 times to return to start; p. 172)."
+          "id": "roll_down",
+          "label": "Roll Down (R↓)",
+          "summary": "Cycle all 4 stack registers downward (Y→X, Z→Y, T→Z, X→T).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "RDOWN",
+              "lcd_preview": "20.00",
+              "explain": "Rolls the 4-level stack down one position; press 4 times to return to start (Section 1, p. 22)."
+            }
+          ],
+          "result_state": {
+            "X←Y, Y←Z, Z←T, T←X": "Stack cycled downward"
+          },
+          "notes": "HP-12C does not have R↑ — press R↓ three times to achieve a roll-up (p. 22)."
         },
         {
-          "type": "key",
-          "key_id": "CLX",
-          "lcd_preview": "0.00",
-          "explain": "Clears X to 0.00 and disables stack lift so the next number typed replaces X cleanly without pushing 0 into Y (pp. 18, 75)."
+          "id": "clear_x",
+          "label": "Clear X (CLx)",
+          "summary": "Zero X immediately and disable stack lift for the next number you type.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "CLX",
+              "lcd_preview": "0.00",
+              "explain": "Clears X to 0 without disturbing Y, Z, or T; the next number typed replaces 0 cleanly (p. 19)."
+            }
+          ],
+          "result_state": {
+            "X": "0.00 (Y, Z, T preserved; stack lift disabled)"
+          },
+          "notes": "On HP-12C, CLx has a dedicated unshifted key (p. 19)."
         },
         {
-          "type": "key",
-          "key_id": "G",
-          "explain": "Press blue prefix key (g) to recover the last X operand."
-        },
-        {
-          "type": "key",
-          "key_id": "ENTER",
-          "shift": "g",
-          "function": "LSTx",
-          "lcd_preview": "LAST X → X",
-          "explain": "Recalls the value that was in X before the last numeric operation—ideal for fixing typos or backing out a mistaken Σ+ via g LSTx g Σ− (pp. 74, 77, 176)."
+          "id": "last_x",
+          "label": "Recall LASTx (g LSTx)",
+          "summary": "Recover the previous X operand saved before the last calculation.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "G",
+              "lcd_preview": "100.00 g",
+              "explain": "Press blue prefix key (g) (Section 1, p. 23)."
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "shift": "g",
+              "function": "LSTx",
+              "lcd_preview": "15.00",
+              "explain": "Lifts stack and recalls the saved LASTx value into X (p. 23)."
+            }
+          ],
+          "result_state": {
+            "X": "Prior X before last operation"
+          },
+          "notes": "Ideal for fixing an accidental key press or reusing an operand (p. 23)."
         }
       ],
       "result_state": {
@@ -54,54 +101,103 @@
       "prerequisites": [
         "HP-12C defaults to 2 decimal places (f 2) and M.DY date format; all internal math uses full 10-digit precision (User's Guide, pp. 29–30, 71–73, 83)"
       ],
-      "steps": [
+      "steps": [],
+      "branches": [
         {
-          "type": "key",
-          "key_id": "F",
-          "explain": "Press gold prefix key (f)."
+          "id": "fix_digits",
+          "label": "Fixed Decimals (f 0–9)",
+          "summary": "Set 0–9 fixed decimal places (default f 2 for currency; full 10 digits kept internally).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "F",
+              "lcd_preview": "123.46 f",
+              "explain": "Press gold prefix key (f) (Owner's Handbook, Section 1, p. 17; Section 5, p. 71)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_2",
+              "lcd_preview": "123.46",
+              "explain": "Press 0–9 for decimal places (f 2 = currency cents, f 4 = interest rates; full 10 digits stay internal; p. 71)."
+            }
+          ],
+          "result_state": {
+            "Display": "Fixed 0–9 decimal places"
+          },
+          "notes": "Press f RND (on PMT) to permanently round internal precision to the displayed digits (p. 84)."
         },
         {
-          "type": "key",
-          "key_id": "NUM_2",
-          "lcd_preview": "14.87",
-          "explain": "Press f followed by any digit 0–9 to set fixed decimal places (e.g. f 2 for currency cents, f 4 for rates/factors; f 9 shows up to 8 decimals on the 10-digit display; pp. 71–72)."
+          "id": "sci",
+          "label": "Scientific Notation (f .)",
+          "summary": "Switch to scientific notation showing 7 mantissa digits + 2-digit exponent.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "F",
+              "lcd_preview": "123.46 f",
+              "explain": "Press gold prefix key (f) (Section 5, p. 71)."
+            },
+            {
+              "type": "key",
+              "key_id": "DOT",
+              "lcd_preview": "1.234568  02",
+              "explain": "f . displays X in scientific notation (return to fixed decimals via f 0–9; p. 71)."
+            }
+          ],
+          "result_state": {
+            "Display": "Scientific notation (7 sig figs + exponent)"
+          },
+          "notes": "HP-12C auto-switches to scientific notation whenever a number exceeds 10 digits (p. 71)."
         },
         {
-          "type": "key",
-          "key_id": "F",
-          "explain": "Press gold prefix key (f) for Scientific Notation."
+          "id": "mantissa",
+          "label": "Full 10-Digit Mantissa (f PREFIX)",
+          "summary": "Temporarily view all 10 internal mantissa digits without changing your decimal setting.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "F",
+              "lcd_preview": "123.46 f",
+              "explain": "Press gold prefix key (f) (Section 5, p. 72)."
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "shift": "f",
+              "function": "PREFIX",
+              "lcd_preview": "1234567890",
+              "explain": "HOLD f PREFIX (on ENTER) to inspect all 10 unrounded internal digits; release to return to normal display (p. 72)."
+            }
+          ],
+          "result_state": {
+            "Display (while held)": "All 10 internal mantissa digits"
+          },
+          "notes": "Also cancels an accidental f, g, STO, or RCL prefix when tapped briefly (p. 72)."
         },
         {
-          "type": "key",
-          "key_id": "DOT",
-          "lcd_preview": "1.487456 01",
-          "explain": "f . switches the display to Scientific Notation (7-digit mantissa + 2-digit exponent). Return to fixed decimals any time with f 0–9 (p. 72)."
-        },
-        {
-          "type": "key",
-          "key_id": "F",
-          "explain": "Press gold prefix key (f) to peek at all 10 internal mantissa digits or round internally."
-        },
-        {
-          "type": "key",
-          "key_id": "ENTER",
-          "shift": "f",
-          "function": "PREFIX",
-          "lcd_preview": "1487456320",
-          "explain": "Hold f PREFIX to view all 10 internal mantissa digits without changing display mode (also cancels any mistaken f, g, STO, RCL, or GTO prefix; pp. 17, 73). Press f RND (on PMT) to round internal X to the displayed decimals (p. 83)."
-        },
-        {
-          "type": "key",
-          "key_id": "G",
-          "explain": "Press blue prefix key (g) to switch calendar date format between European (D.MY) and U.S. (M.DY)."
-        },
-        {
-          "type": "key",
-          "key_id": "NUM_4",
-          "shift": "g",
-          "function": "D.MY",
-          "lcd_preview": "0.00  D.MY",
-          "explain": "g D.MY switches calendar and bond date format to Day.MonthYear (DD.MMYYYY) and lights the D.MY annunciator; press g M.DY (on 5) to return to Month.DayYear (MM.DDYYYY; pp. 29–30)."
+          "id": "date_format",
+          "label": "Date Format (g D.MY / g M.DY)",
+          "summary": "Switch between European Day.MonthYear (D.MY annunciator) and US Month.DayYear (default).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "G",
+              "lcd_preview": "0.00 g",
+              "explain": "Press blue prefix key (g) (Section 3, p. 29)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_4",
+              "shift": "g",
+              "function": "D.MY",
+              "lcd_preview": "0.00 D.MY",
+              "explain": "g D.MY (key 4) enables European DD.MMYYYY dates (lights D.MY); press g M.DY (key 5) for US MM.DDYYYY (p. 29)."
+            }
+          ],
+          "result_state": {
+            "Annunciator": "D.MY (key 4) or Blank for M.DY (key 5)"
+          },
+          "notes": "To swap decimal point and comma separators, hold ON and press . while turning the calculator on (p. 73)."
         }
       ],
       "result_state": {
@@ -116,54 +212,90 @@
       "prerequisites": [
         "HP-12C provides up to 20 storage registers: R0–R9 (STO 0..9) and R.0–R.9 (STO . 0..9, i.e. R10–R19); direct STO arithmetic works on R0–R4 ONLY (User's Guide, pp. 23–25)"
       ],
-      "steps": [
+      "steps": [],
+      "branches": [
         {
-          "type": "input",
-          "label": "Key in initial value (e.g. 58.33)",
-          "explain": "Enter the starting number into X (p. 25)."
+          "id": "store",
+          "label": "Store (STO 0–.9)",
+          "summary": "Store X into registers R0–R9 or R.0–R.9 (up to 20 registers; R1–R6 shared with Σ+).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Key in value to store (e.g. 500)",
+              "lcd_preview": "500.00",
+              "explain": "Enter value into X (Section 2, p. 29)."
+            },
+            {
+              "type": "key",
+              "key_id": "STO",
+              "explain": "Press STO (avoid R1–R6 if using Σ+ stats; R0–R.9 also hold CF0/CFj cash flows; p. 29)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_0",
+              "lcd_preview": "500.00",
+              "explain": "Stores X into R0 (press . then 0–9 for R.0–R.9; p. 29)."
+            }
+          ],
+          "result_state": {
+            "R0": "Copy of X (stack unchanged)"
+          },
+          "notes": "Clear all storage + financial registers at once with f CLEAR REG (on CLx; p. 30)."
         },
         {
-          "type": "key",
-          "key_id": "STO",
-          "explain": "Press STO to store X into a storage register (0–9 or .0–.9)."
+          "id": "recall",
+          "label": "Recall (RCL 0–.9)",
+          "summary": "Lift the stack and copy any storage register (or TVM register n, i, PV, PMT, FV) into X.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "RCL",
+              "explain": "Press RCL (works on R0–R.9 as well as n, i, PV, PMT, FV; p. 29)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_0",
+              "lcd_preview": "500.00",
+              "explain": "Lifts stack and copies R0 into X (R0 remains intact; p. 29)."
+            }
+          ],
+          "result_state": {
+            "X": "Value from R0 (or TVM register)"
+          },
+          "notes": "RCL PV / RCL PMT / RCL FV let you inspect financial registers anytime without solving (p. 34)."
         },
         {
-          "type": "key",
-          "key_id": "NUM_0",
-          "lcd_preview": "58.33",
-          "explain": "Stores 58.33 into R0 (p. 25)."
-        },
-        {
-          "type": "input",
-          "label": "Key in adjustment amount (e.g. 22.95)",
-          "explain": "Enter the number to add, subtract, multiply, or divide into R0–R4 (p. 25)."
-        },
-        {
-          "type": "key",
-          "key_id": "STO",
-          "explain": "Press STO to begin storage register arithmetic."
-        },
-        {
-          "type": "key",
-          "key_id": "SUB",
-          "explain": "Press +, −, ×, or ÷ (e.g. − to subtract a check from the balance in R0; p. 25)."
-        },
-        {
-          "type": "key",
-          "key_id": "NUM_0",
-          "lcd_preview": "22.95",
-          "explain": "Updates R0 ← R0 − X directly in place while X stays unchanged on the display (works only on registers R0 through R4; p. 25)."
-        },
-        {
-          "type": "key",
-          "key_id": "RCL",
-          "explain": "Press RCL to inspect the updated register balance."
-        },
-        {
-          "type": "key",
-          "key_id": "NUM_0",
-          "lcd_preview": "35.38",
-          "explain": "Recalls the new value from R0 onto the stack (press RCL . 0 through RCL . 9 for registers R10–R19, or RCL n/i/PV/PMT/FV for TVM registers; pp. 23–25, 32)."
+          "id": "sto_arith",
+          "label": "Storage Arithmetic (STO + − × ÷ 0–4)",
+          "summary": "Add, subtract, multiply, or divide directly into registers R0 through R4 without altering the stack.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Key in adjustment operand (e.g. 75)",
+              "lcd_preview": "75.00",
+              "explain": "Enter adjustment value into X (Section 2, p. 30)."
+            },
+            {
+              "type": "key",
+              "key_id": "STO",
+              "explain": "Press STO (note: HP-12C supports storage arithmetic ONLY on registers R0–R4, and has no RCL arithmetic; p. 30)."
+            },
+            {
+              "type": "key",
+              "key_id": "SUB",
+              "explain": "Choose +, −, ×, or ÷."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_0",
+              "lcd_preview": "75.00",
+              "explain": "Computes R0 ← R0 − X directly in R0 without touching the stack (p. 30)."
+            }
+          ],
+          "result_state": {
+            "R0": "R0 op X (R0–R4 only; stack unchanged)"
+          },
+          "notes": "Storage arithmetic on the HP-12C is restricted strictly to registers R0, R1, R2, R3, and R4 (p. 30)."
         }
       ],
       "result_state": {
@@ -180,40 +312,69 @@
       "prerequisites": [
         "HP-12C starts with 8 dedicated program lines (01–08) plus 20 data storage registers (R0–R9, R.0–R.9); keying past line 08 automatically converts registers from R.9 down to R7 into program lines, 7 lines per register (up to 99 lines & 7 registers; User's Guide, Sec. 8, pp. 94–96)"
       ],
-      "steps": [
+      "steps": [],
+      "branches": [
         {
-          "type": "key",
-          "key_id": "G",
-          "lcd_preview": "0.00",
-          "explain": "Press blue prefix key (g) in either Run or PRGM mode to inspect memory partitioning."
+          "id": "check_mem",
+          "label": "Check Memory (g MEM)",
+          "summary": "Read P-nn r-mm showing current program lines and remaining storage/cash-flow registers.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "G",
+              "lcd_preview": "0.00 g",
+              "explain": "Press blue prefix key (g) in Run or PRGM mode (Section 8, p. 95)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_9",
+              "shift": "g",
+              "function": "MEM",
+              "lcd_preview": "P-08  r-20",
+              "explain": "HOLD g MEM to read P-nn r-mm: allocated program lines (P-08 initially) and remaining storage registers (r-20 = R0..R.9; every 7 extra lines past 08 automatically converts 1 register from R.9 down to R7; pp. 94–95)."
+            }
+          ],
+          "result_state": {
+            "Display": "P-nn (program lines) r-mm (storage registers, 20 down to 7)"
+          },
+          "notes": "HP-12C reallocates registers automatically in 7-line blocks as programs grow (max P-99 r-07; p. 95)."
         },
         {
-          "type": "key",
-          "key_id": "NUM_9",
-          "shift": "g",
-          "function": "MEM",
-          "lcd_preview": "P-08  r-20",
-          "explain": "HOLD g MEM to read P-nn r-mm: currently allocated program lines (P-08 initially) and remaining available storage registers (r-20 = R0 through R.9; p. 95)."
-        },
-        {
-          "type": "note",
-          "label": "Automatic 7-Line-Per-Register Expansion (Lines 09–99)",
-          "lcd_preview": "P-15  r-19",
-          "explain": "Keying line 09 automatically converts R.9 (R19) into lines 09–15 (filling unused lines with g GTO 00). Every 7 additional lines (16, 23, 30, …, 93) converts the next highest register down to R7—leaving P-99 r-07 at max program size (pp. 94–95)."
-        },
-        {
-          "type": "key",
-          "key_id": "F",
-          "lcd_preview": "00-      PRGM",
-          "explain": "To reclaim converted registers back for storage or cash flows (CFj), switch to Program mode (f P/R) and press gold f."
-        },
-        {
-          "type": "key",
-          "key_id": "RDOWN",
-          "shift": "f",
-          "function": "PRGM",
-          "lcd_preview": "P-08  r-20",
-          "explain": "f CLEAR PRGM in Program mode erases all program lines and immediately restores all 20 storage registers (P-08 r-20; pp. 89, 95–96)."
+          "id": "reclaim_prgm",
+          "label": "Reclaim Registers (f P/R + f PRGM)",
+          "summary": "Clear program memory to restore all 20 storage/cash-flow registers (P-08 r-20).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "F",
+              "explain": "Press gold prefix key (f)."
+            },
+            {
+              "type": "key",
+              "key_id": "RS",
+              "shift": "f",
+              "function": "P/R",
+              "lcd_preview": "00-      PRGM",
+              "explain": "Switch into Program mode (f CLEAR PRGM only erases programs while in PRGM mode; p. 89)."
+            },
+            {
+              "type": "key",
+              "key_id": "F",
+              "explain": "Press gold prefix key (f)."
+            },
+            {
+              "type": "key",
+              "key_id": "RDOWN",
+              "shift": "f",
+              "function": "PRGM",
+              "lcd_preview": "00-      PRGM",
+              "explain": "Erases all program lines and immediately frees converted registers back to P-08 r-20 (press f P/R to exit PRGM; pp. 89, 95–96)."
+            }
+          ],
+          "result_state": {
+            "Memory": "Restored to P-08 r-20 (all 20 registers R0–R.9 available)"
+          },
+          "notes": "Pressing f PRGM in Run mode only resets the program pointer to line 00 without erasing program lines (p. 96)."
         }
       ],
       "result_state": {

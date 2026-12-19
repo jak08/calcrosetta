@@ -28,77 +28,115 @@
             "LOGIC"
           ],
           "lcd_preview": "x: 255.0000",
-          "explain": "Opens the BASE soft menu (Owner's Manual, Ch. 16, p. 245; Menu Maps, p. 297)."
-        },
+          "explain": "Opens the BASE soft menu (36-bit two's-complement integers; Owner's Manual, Ch. 16, p. 245; Menu Maps, p. 297)."
+        }
+      ],
+      "branches": [
         {
-          "type": "menu_select",
-          "key_id": "INV",
-          "menu_label": "HEXM",
-          "menu_row": [
-            "A...F",
-            "HEXM",
-            "DECM",
-            "OCTM",
-            "BINM",
-            "LOGIC"
+          "id": "hexm",
+          "label": "Hexadecimal (HEXM + A...F)",
+          "summary": "Convert X to Base-16 and open the [A, B, C, D, E, F] soft row for keying hex literals.",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "INV",
+              "menu_label": "HEXM",
+              "menu_row": [
+                "A...F",
+                "HEXM",
+                "DECM",
+                "OCTM",
+                "BINM",
+                "LOGIC"
+              ],
+              "menu_index": 1,
+              "lcd_preview": "x: FF",
+              "explain": "Select HEXM (slot 2) to convert X immediately to hexadecimal (p. 245)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "SIGMA_PLUS",
+              "menu_label": "A...F",
+              "menu_row": [
+                "A...F",
+                "HEXM",
+                "DECM",
+                "OCTM",
+                "BINM",
+                "LOGIC"
+              ],
+              "menu_index": 0,
+              "lcd_preview": "x: FF",
+              "explain": "Optional: select A...F (slot 1) to open hex digit soft keys [A, B, C, D, E, F] (press EXIT to return to BASE; p. 246)."
+            }
           ],
-          "menu_index": 1,
-          "lcd_preview": "x: FF",
-          "explain": "Select HEXM (Hexadecimal), DECM (Decimal), OCTM (Octal), or BINM (Binary) — the active base is marked with ■ in the menu and X converts immediately (pp. 245–246)."
+          "result_state": {
+            "X": "36-bit Hexadecimal representation"
+          },
+          "notes": "Range is −2³⁵ to 2³⁵ − 1 (−34,359,738,368 to +34,359,738,367; p. 246)."
         },
         {
-          "type": "menu_select",
-          "key_id": "SIGMA_PLUS",
-          "menu_label": "A...F",
-          "menu_row": [
-            "A...F",
-            "HEXM",
-            "DECM",
-            "OCTM",
-            "BINM",
-            "LOGIC"
+          "id": "binm_show",
+          "label": "Binary (BINM + ■ SHOW)",
+          "summary": "Convert X to Base-2 and view all 36 bits across both LCD lines with ■ SHOW.",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "LN",
+              "menu_label": "BINM",
+              "menu_row": [
+                "A...F",
+                "HEXM",
+                "DECM",
+                "OCTM",
+                "BINM",
+                "LOGIC"
+              ],
+              "menu_index": 4,
+              "lcd_preview": "x: 11111111",
+              "explain": "Select BINM (slot 5) to view X in binary (p. 246)."
+            },
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "explain": "For numbers wider than 12 bits, press ■ SHOW (on .) to view all 36 bits across two lines (p. 247)."
+            },
+            {
+              "type": "key",
+              "key_id": "DOT",
+              "shift": "shift",
+              "function": "SHOW",
+              "lcd_preview": "00000000000000000000\n0000000011111111",
+              "explain": "Displays the full 36-bit binary word (release/wait to return; p. 247)."
+            }
           ],
-          "menu_index": 0,
-          "lcd_preview": "x: FF",
-          "explain": "In HEXM mode, select A...F (slot 1) to open the hex digit soft row [A, B, C, D, E, F] for keying hexadecimal literals (press EXIT to return to BASE; p. 246)."
+          "result_state": {
+            "X": "36-bit Binary representation"
+          },
+          "notes": "Press OCTM (slot 4) for Octal or DECM (slot 3) to return to normal floating-point decimal (p. 245)."
         },
         {
-          "type": "menu_select",
-          "key_id": "LN",
-          "menu_label": "BINM",
-          "menu_row": [
-            "A...F",
-            "HEXM",
-            "DECM",
-            "OCTM",
-            "BINM",
-            "LOGIC"
+          "id": "base_arith",
+          "label": "36-Bit Base Arithmetic (+ / − / × / ÷ / +/−)",
+          "summary": "While the BASE menu is open, +, −, ×, ÷, and +/− execute integer 36-bit two's-complement math.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Push two integers (e.g. FF ENTER 1 in HEXM)",
+              "lcd_preview": "y: FF\nx: 1",
+              "explain": "Enter operands while BASE menu is active (Ch. 16, p. 249)."
+            },
+            {
+              "type": "key",
+              "key_id": "ADD",
+              "lcd_preview": "x: 100",
+              "explain": "Press +, −, ×, ÷, or +/− inside BASE to run BASE+, BASE−, BASE×, BASE÷ (integer quotient), or BASE+/− (36-bit 2's comp negation; p. 249)."
+            }
           ],
-          "menu_index": 4,
-          "lcd_preview": "x: 11111111",
-          "explain": "Select BINM to view X in binary (up to 36 bits; if wider than the display, press ■ SHOW to inspect all 36 bits across two LCD lines; pp. 246–247)."
-        },
-        {
-          "type": "key",
-          "key_id": "ADD",
-          "lcd_preview": "x: 100000000",
-          "explain": "While inside the BASE menu, +, −, ×, ÷, and +/− perform 36-bit two's-complement integer arithmetic (BASE+, BASE−, BASE×, BASE÷, BASE+/−; p. 249)."
-        },
-        {
-          "type": "menu_select",
-          "key_id": "SQRT",
-          "menu_label": "DECM",
-          "menu_row": [
-            "A...F",
-            "HEXM",
-            "DECM",
-            "OCTM",
-            "BINM",
-            "LOGIC"
-          ],
-          "menu_index": 2,
-          "lcd_preview": "x: 256.0000",
-          "explain": "Select DECM (and EXIT) to return to normal floating-point decimal display (pp. 245–246)."
+          "result_state": {
+            "X": "36-bit integer result (wraps modulo 2³⁶; press DECM + EXIT to resume floating-point)"
+          },
+          "notes": "Closing BASE (EXIT) returns +, −, ×, ÷ to floating-point even if HEXM/BINM display stays active (p. 249)."
         }
       ],
       "result_state": {

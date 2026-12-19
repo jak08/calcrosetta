@@ -6,7 +6,8 @@ You are contributing to **CalcRosetta**, a data-driven calculator learning engin
 1. **Do NOT hardcode calculator logic in `app.js`** unless explicitly asked to add a new engine capability (e.g., a new display type or step type).
 2. **Never invent `key_id` values.** Before writing any procedure pack, read `data/hardware/<calc_id>.hardware.json` and use ONLY the exact `id` strings defined in its `keys` array.
 3. **Never invent `task_id` values silently.** Reuse existing IDs from `data/tasks.json` whenever the mathematical task already exists. If a manual chapter introduces genuinely new operations, add them to `data/tasks.json` first.
-4. **Always run the gatekeeper before finishing:**
+4. **Never chain mutually exclusive modes or separate sub-functions end-to-end in a single `steps` array.** Always model distinct modes, methods, or sub-operations as selectable `branches`—putting shared menu-entry steps in top-level `steps` when applicable, or leaving `steps: []` when each branch starts from the home screen with different keys.
+5. **Always run the gatekeeper before finishing:**
    ```bash
    python3 scripts/validate.py
    python3 scripts/build_bundle.py

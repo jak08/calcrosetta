@@ -167,50 +167,71 @@
       "prerequisites": [
         "Complex mode active (C annunciator lit) and desired angle mode set (g DEG, g RAD, or g GRD)"
       ],
-      "steps": [
+      "steps": [],
+      "branches": [
         {
-          "type": "input",
-          "label": "Enter z = a + bi in X",
-          "explain": "Have rectangular complex number a + bi in the complex X-register (Re(X) = a, Im(X) = b)."
+          "id": "rect_to_polar",
+          "label": "Rectangular → Polar (g →P)",
+          "summary": "Convert complex z = a + bi in X into magnitude r (real X) and angle θ (imaginary X).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Enter z = a + bi (e.g. 3 ENTER 4 f I)",
+              "lcd_preview": "3.0000  C",
+              "explain": "Ensure Complex mode (C) is active with z = a + bi in X (Section 11, p. 127)."
+            },
+            {
+              "type": "key",
+              "key_id": "G_SHIFT",
+              "lcd_preview": "3.0000 C g",
+              "explain": "Activate blue shift layer (g)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_1",
+              "shift": "g",
+              "function": "→P",
+              "lcd_preview": "5.0000  C",
+              "explain": "g →P replaces real X with magnitude r = |z| (5.0000) and imaginary X with angle θ (53.13° — hold f (i) or press f Re≷Im to inspect θ; p. 127)."
+            }
+          ],
+          "result_state": {
+            "Re(X)": "Magnitude r = √(a² + b²)",
+            "Im(X)": "Angle θ in active DEG/RAD/GRD mode"
+          },
+          "notes": "Unlike real mode where g →P uses Y and X, in Complex mode g →P converts Re(X) and Im(X) in place (p. 127)!"
         },
         {
-          "type": "key",
-          "key_id": "G_SHIFT",
-          "explain": "Activate blue shift layer (g)."
-        },
-        {
-          "type": "key",
-          "key_id": "NUM_1",
-          "shift": "g",
-          "function": "→P",
-          "lcd_preview": "5.0000  C",
-          "explain": "Converts rectangular a + bi in complex X to polar magnitude r in Re(X) and angle θ in Im(X) (Owner's Handbook, Section 11, p. 134)."
-        },
-        {
-          "type": "key",
-          "key_id": "F_SHIFT",
-          "explain": "Activate gold shift layer (f) to inspect angle θ."
-        },
-        {
-          "type": "key",
-          "key_id": "COS",
-          "shift": "f",
-          "function": "(i)",
-          "lcd_preview": "36.8699  C",
-          "explain": "Hold f (i) to read the polar angle θ stored in Im(X) (in current DEG/RAD/GRD units)."
-        },
-        {
-          "type": "key",
-          "key_id": "F_SHIFT",
-          "explain": "Activate gold shift layer (f) to convert polar back to rectangular."
-        },
-        {
-          "type": "key",
-          "key_id": "NUM_1",
-          "shift": "f",
-          "function": "→R",
-          "lcd_preview": "4.0000  C",
-          "explain": "Converts polar (r in Re(X), θ in Im(X)) back to rectangular a in Re(X) and b in Im(X) (p. 134)."
+          "id": "polar_to_rect",
+          "label": "Polar → Rectangular (f →R)",
+          "summary": "Convert polar (r in real X, θ in imaginary X) back into rectangular a + bi.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Enter magnitude r ENTER angle θ f I (e.g. 5 ENTER 53.13 f I)",
+              "lcd_preview": "5.0000  C",
+              "explain": "Place r in Re(X) and θ in Im(X) (Section 11, p. 127)."
+            },
+            {
+              "type": "key",
+              "key_id": "F_SHIFT",
+              "lcd_preview": "5.0000 C f",
+              "explain": "Activate gold shift layer (f)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_1",
+              "shift": "f",
+              "function": "→R",
+              "lcd_preview": "3.0000  C",
+              "explain": "f →R replaces Re(X) with a = r·cos(θ) (3.0000) and Im(X) with b = r·sin(θ) (4.0000; press f Re≷Im to view b; p. 127)."
+            }
+          ],
+          "result_state": {
+            "Re(X)": "Real part a = r·cos(θ)",
+            "Im(X)": "Imaginary part b = r·sin(θ)"
+          },
+          "notes": "Remember to press f →R before doing complex addition/multiplication on polar inputs (p. 127)."
         }
       ],
       "result_state": {

@@ -9,44 +9,93 @@
       "prerequisites": [
         "Values loaded in the 4-level RPN operational stack (X, Y, Z, T)"
       ],
-      "steps": [
+      "steps": [],
+      "branches": [
         {
-          "type": "key",
-          "key_id": "XY",
-          "lcd_preview": "3.0000",
-          "explain": "Swap X and Y registers without disturbing Z or T (Owner's Handbook, p. 34)."
+          "id": "swap_xy",
+          "label": "Swap (x≷y)",
+          "summary": "Exchange the X and Y registers without disturbing Z or T (ideal for correcting subtraction/division order).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "XY",
+              "lcd_preview": "3.0000",
+              "explain": "Exchanges X and Y registers immediately; Z and T remain unchanged (Section 2, p. 29)."
+            }
+          ],
+          "result_state": {
+            "X": "Old Y",
+            "Y": "Old X",
+            "Z, T": "Unchanged"
+          },
+          "notes": "Also swaps imaginary stack X↔Y simultaneously when Complex mode is active (p. 122)."
         },
         {
-          "type": "key",
-          "key_id": "RDOWN",
-          "lcd_preview": "2.0000",
-          "explain": "Roll the stack down one level (T→Z→Y→X→T) so you can inspect all four registers with no data loss (p. 34)."
+          "id": "roll_down",
+          "label": "Roll Down (R↓)",
+          "summary": "Cycle all 4 stack registers downward (Y→X, Z→Y, T→Z, X→T) to inspect or discard X.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "RDOWN",
+              "lcd_preview": "4.0000",
+              "explain": "Rolls the 4-level stack down one position; press 4 times to return to the original order (Section 2, p. 29)."
+            }
+          ],
+          "result_state": {
+            "X←Y, Y←Z, Z←T, T←X": "No data is lost (4 presses restore stack)"
+          },
+          "notes": "Use g CLx (on ←) to zero X without lifting the next entry (p. 28)."
         },
         {
-          "type": "key",
-          "key_id": "G_SHIFT",
-          "explain": "Activate blue shift layer (g)."
+          "id": "roll_up",
+          "label": "Roll Up (g R↑)",
+          "summary": "Cycle all 4 stack registers upward (T→X, X→Y, Y→Z, Z→T) — inverse of R↓.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "G_SHIFT",
+              "lcd_preview": "4.0000 g",
+              "explain": "Activate blue shift layer (g) (Section 2, p. 30)."
+            },
+            {
+              "type": "key",
+              "key_id": "RDOWN",
+              "shift": "g",
+              "function": "R↑",
+              "lcd_preview": "3.0000",
+              "explain": "Rolls the 4-level stack upward one position (reverses R↓; p. 30)."
+            }
+          ],
+          "result_state": {
+            "X←T, Y←X, Z←Y, T←Z": "Stack cycled upward"
+          },
+          "notes": "Helpful for bringing the top T-register straight into X in one operation (p. 30)."
         },
         {
-          "type": "key",
-          "key_id": "RDOWN",
-          "shift": "g",
-          "function": "R↑",
-          "lcd_preview": "3.0000",
-          "explain": "Roll the stack up one level (X→Y→Z→T→X) to reverse R↓ (p. 34)."
-        },
-        {
-          "type": "key",
-          "key_id": "G_SHIFT",
-          "explain": "Activate blue shift layer (g)."
-        },
-        {
-          "type": "key",
-          "key_id": "ENTER",
-          "shift": "g",
-          "function": "LSTx",
-          "lcd_preview": "12.9000",
-          "explain": "Lift stack and recall the prior X operand from the separate LAST X register for reuse or error recovery (p. 35)."
+          "id": "last_x",
+          "label": "Recall LASTx (g LSTx)",
+          "summary": "Recover the previous X operand saved before the last arithmetic or math operation.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "G_SHIFT",
+              "lcd_preview": "12.0000 g",
+              "explain": "Activate blue shift layer (g) (Section 2, p. 30)."
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "shift": "g",
+              "function": "LSTx",
+              "lcd_preview": "3.0000",
+              "explain": "Lifts the stack and copies LAST X back into X to fix a mistake or reuse an argument (p. 30)."
+            }
+          ],
+          "result_state": {
+            "X": "Prior X before last math function (stack lifts)"
+          },
+          "notes": "Essential for undoing accidental +, −, ×, ÷, or reusing x in expressions like sin(x)/x (p. 30)."
         }
       ],
       "result_state": {
@@ -61,60 +110,97 @@
       "prerequisites": [
         "Calculator in Run mode; internal precision is always 10 digits regardless of display format"
       ],
-      "steps": [
+      "steps": [],
+      "branches": [
         {
-          "type": "key",
-          "key_id": "F_SHIFT",
-          "explain": "Activate gold shift layer (f)."
+          "id": "fix",
+          "label": "FIX (Fixed Decimals)",
+          "summary": "Show a fixed number of decimal places (0–9); full 10-digit precision stays internal.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "F_SHIFT",
+              "lcd_preview": "3.1416 f",
+              "explain": "Activate gold shift layer (f) (Owner's Handbook, Section 4, p. 56)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_7",
+              "shift": "f",
+              "function": "FIX",
+              "explain": "Select FIX display mode (p. 56)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_4",
+              "lcd_preview": "3.1416",
+              "explain": "Press 0–9 for decimal places (e.g. 4 for 4 decimals; auto-switches to SCI if value overflows display; p. 56)."
+            }
+          ],
+          "result_state": {
+            "Display": "Fixed 0–9 decimal places (internal 10 digits preserved)"
+          },
+          "notes": "Hold f PREFIX (on ←) briefly to inspect all 10 internal mantissa digits without changing FIX (p. 58)."
         },
         {
-          "type": "key",
-          "key_id": "NUM_7",
-          "shift": "f",
-          "function": "FIX",
-          "explain": "Select Fixed decimal display mode (Owner's Handbook, Section 5, p. 58)."
+          "id": "sci",
+          "label": "SCI (Scientific)",
+          "summary": "Show 1 digit before the decimal point plus a base-10 exponent (e.g. 1.2346 04).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "F_SHIFT",
+              "lcd_preview": "12345.6789 f",
+              "explain": "Activate gold shift layer (f) (Section 4, p. 57)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_8",
+              "shift": "f",
+              "function": "SCI",
+              "explain": "Select SCI (Scientific notation; p. 57)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_4",
+              "lcd_preview": "1.2346  04",
+              "explain": "Press 0–9 for significant digits after the decimal point (e.g. 4 → 5 sig figs; p. 57)."
+            }
+          ],
+          "result_state": {
+            "Display": "Scientific notation with 0–9 decimal digits + 2-digit exponent"
+          },
+          "notes": "Displays up to 7 mantissa digits alongside the exponent (p. 57)."
         },
         {
-          "type": "key",
-          "key_id": "NUM_4",
-          "lcd_preview": "123.4568",
-          "explain": "Specify n = 0..9 decimal places (f FIX 4 is the power-up default)."
-        },
-        {
-          "type": "key",
-          "key_id": "F_SHIFT",
-          "explain": "Activate gold shift layer (f) to switch to Scientific notation."
-        },
-        {
-          "type": "key",
-          "key_id": "NUM_8",
-          "shift": "f",
-          "function": "SCI",
-          "explain": "Select Scientific notation (one digit left of decimal plus exponent, pp. 58–59)."
-        },
-        {
-          "type": "key",
-          "key_id": "NUM_4",
-          "lcd_preview": "1.2346  02",
-          "explain": "Display 4 decimal places after the leading digit (up to 6 visible digits in SCI)."
-        },
-        {
-          "type": "key",
-          "key_id": "F_SHIFT",
-          "explain": "Activate gold shift layer (f) to switch to Engineering notation."
-        },
-        {
-          "type": "key",
-          "key_id": "NUM_9",
-          "shift": "f",
-          "function": "ENG",
-          "explain": "Select Engineering notation (exponents always multiples of 3, p. 59)."
-        },
-        {
-          "type": "key",
-          "key_id": "NUM_3",
-          "lcd_preview": "12.35  -03",
-          "explain": "Show 3 additional significant digits after the leading digit with a multiple-of-3 exponent."
+          "id": "eng",
+          "label": "ENG (Engineering)",
+          "summary": "Show exponents strictly as multiples of 3 (kilo, mega, milli, micro, nano).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "F_SHIFT",
+              "lcd_preview": "12345.6789 f",
+              "explain": "Activate gold shift layer (f) (Section 4, p. 58)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_9",
+              "shift": "f",
+              "function": "ENG",
+              "explain": "Select ENG (Engineering notation; p. 58)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_3",
+              "lcd_preview": "12.35  03",
+              "explain": "Press 0–9 for additional significant digits beyond the first digit (exponents lock to …, −6, −3, 0, +3, +6, …; p. 58)."
+            }
+          ],
+          "result_state": {
+            "Display": "Engineering notation (exponent multiple of 3)"
+          },
+          "notes": "To permanently round internal precision to match the displayed digits, press g RND (on x≷y; p. 32)."
         }
       ],
       "result_state": {
@@ -129,45 +215,85 @@
       "prerequisites": [
         "Power-up default is decimal Degrees (no annunciator shown)"
       ],
-      "steps": [
+      "steps": [],
+      "branches": [
         {
-          "type": "key",
-          "key_id": "G_SHIFT",
-          "explain": "Activate blue shift layer (g)."
+          "id": "deg",
+          "label": "Degrees (g DEG)",
+          "summary": "Set 360° per circle (power-up default; no angle annunciator shown).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "G_SHIFT",
+              "lcd_preview": "45.0000 g",
+              "explain": "Activate blue shift layer (g) (Section 3, p. 37)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_7",
+              "shift": "g",
+              "function": "DEG",
+              "lcd_preview": "45.0000",
+              "explain": "Select Degrees mode (neither RAD nor GRAD annunciator is lit; p. 37)."
+            }
+          ],
+          "result_state": {
+            "Annunciator": "Blank (DEG)",
+            "X": "Unchanged"
+          },
+          "notes": "Does not convert the number in X; use g →DEG (key 3) to convert a radian value to degrees (p. 37)."
         },
         {
-          "type": "key",
-          "key_id": "NUM_7",
-          "shift": "g",
-          "function": "DEG",
-          "lcd_preview": "45.0000",
-          "explain": "Set decimal Degrees mode (no annunciator lit; Owner's Handbook, Section 2, p. 26)."
+          "id": "rad",
+          "label": "Radians (g RAD)",
+          "summary": "Set 2π radians per circle (lights RAD annunciator; required for calculus & complex trig).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "G_SHIFT",
+              "lcd_preview": "0.7854 g",
+              "explain": "Activate blue shift layer (g) (Section 3, p. 37)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_8",
+              "shift": "g",
+              "function": "RAD",
+              "lcd_preview": "0.7854 RAD",
+              "explain": "Select Radians mode (RAD annunciator lights on the LCD; p. 37)."
+            }
+          ],
+          "result_state": {
+            "Annunciator": "RAD",
+            "X": "Unchanged"
+          },
+          "notes": "Use f →RAD (key 3) to convert a degree value in X into radians (p. 37)."
         },
         {
-          "type": "key",
-          "key_id": "G_SHIFT",
-          "explain": "Activate blue shift layer (g)."
-        },
-        {
-          "type": "key",
-          "key_id": "NUM_8",
-          "shift": "g",
-          "function": "RAD",
-          "lcd_preview": "0.7854 RAD",
-          "explain": "Set Radians mode (RAD annunciator lit; required for trig calculus/integration, p. 26)."
-        },
-        {
-          "type": "key",
-          "key_id": "G_SHIFT",
-          "explain": "Activate blue shift layer (g)."
-        },
-        {
-          "type": "key",
-          "key_id": "NUM_9",
-          "shift": "g",
-          "function": "GRD",
-          "lcd_preview": "50.0000 GRAD",
-          "explain": "Set Grads mode (400 grads per circle; GRAD annunciator lit, p. 26)."
+          "id": "grd",
+          "label": "Gradians (g GRD)",
+          "summary": "Set 400 grads per circle (lights GRAD annunciator; surveying/European engineering).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "G_SHIFT",
+              "lcd_preview": "50.0000 g",
+              "explain": "Activate blue shift layer (g) (Section 3, p. 37)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_9",
+              "shift": "g",
+              "function": "GRD",
+              "lcd_preview": "50.0000 GRAD",
+              "explain": "Select Grads mode (GRAD annunciator lights on the LCD; p. 37)."
+            }
+          ],
+          "result_state": {
+            "Annunciator": "GRAD",
+            "X": "Unchanged"
+          },
+          "notes": "100 grads = 90° = π/2 radians (p. 37)."
         }
       ],
       "result_state": {
@@ -182,59 +308,91 @@
       "prerequisites": [
         "Target storage register allocated (default R0–R9 and R.0–R.9; avoid R2–R7 if using Σ+)"
       ],
-      "steps": [
+      "steps": [],
+      "branches": [
         {
-          "type": "input",
-          "label": "Key in initial value",
-          "explain": "Enter a starting number to store in register R0."
+          "id": "store",
+          "label": "Store (STO 0–.9)",
+          "summary": "Copy X into any numbered register R0–R9 or R.0–R.9 without altering the stack.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Key in value to store (e.g. 25)",
+              "lcd_preview": "25.0000",
+              "explain": "Place the value in X (Section 4, p. 43)."
+            },
+            {
+              "type": "key",
+              "key_id": "STO",
+              "explain": "Press STO (avoid R2–R7 if using Σ statistics, and R0/R1 if indexing matrices; p. 43)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_0",
+              "lcd_preview": "25.0000",
+              "explain": "Stores X into R0 (press . then 0–9 for registers R.0–R.9; p. 43)."
+            }
+          ],
+          "result_state": {
+            "R0": "Copy of X (stack unchanged)"
+          },
+          "notes": "Register allocation is controlled by f DIM (i); default gives R0–R9 and R.0–R.9 (p. 43)."
         },
         {
-          "type": "key",
-          "key_id": "STO",
-          "explain": "Begin a store operation (Owner's Handbook, Section 3, p. 42)."
+          "id": "recall",
+          "label": "Recall (RCL 0–.9)",
+          "summary": "Lift the stack and copy any register R0–R.9 into X.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "RCL",
+              "explain": "Press RCL (Section 4, p. 44)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_0",
+              "lcd_preview": "25.0000",
+              "explain": "Lifts the stack and copies R0 into X (R0 remains intact; press . then 0–9 for R.0–R.9; p. 44)."
+            }
+          ],
+          "result_state": {
+            "X": "Value from R0 (stack lifted; R0 preserved)"
+          },
+          "notes": "Press f CLEAR REG (on x≷y) to zero all storage registers at once (p. 44)."
         },
         {
-          "type": "key",
-          "key_id": "NUM_0",
-          "lcd_preview": "10.0000",
-          "explain": "Store X into R0 (use . then 0–9 for registers R.0–R.9)."
-        },
-        {
-          "type": "input",
-          "label": "Key in operand x",
-          "explain": "Enter the value you want to add directly into R0."
-        },
-        {
-          "type": "key",
-          "key_id": "STO",
-          "explain": "Begin storage register arithmetic (STO +, −, ×, or ÷; pp. 43–44)."
-        },
-        {
-          "type": "key",
-          "key_id": "ADD",
-          "explain": "Select addition (use −, ×, or ÷ for subtraction, multiplication, or division)."
-        },
-        {
-          "type": "key",
-          "key_id": "NUM_0",
-          "lcd_preview": "5.0000",
-          "explain": "Updates R0 ← R0 + X in place while leaving the stack unchanged."
-        },
-        {
-          "type": "key",
-          "key_id": "RCL",
-          "explain": "Begin recall register arithmetic to operate on X without lifting the stack (p. 44)."
-        },
-        {
-          "type": "key",
-          "key_id": "MUL",
-          "explain": "Select multiplication (or +, −, ÷) against the stored register value."
-        },
-        {
-          "type": "key",
-          "key_id": "NUM_0",
-          "lcd_preview": "75.0000",
-          "explain": "Computes X ← X × R0 directly in X without modifying R0 or disturbing Y, Z, and T."
+          "id": "sto_rcl_arith",
+          "label": "Register Arithmetic (STO / RCL + − × ÷)",
+          "summary": "Add, subtract, multiply, or divide directly into a register (STO op n) or into X (RCL op n) without lifting the stack.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Key in operand x (e.g. 5)",
+              "lcd_preview": "5.0000",
+              "explain": "Enter operand into X (Section 4, pp. 45–46)."
+            },
+            {
+              "type": "key",
+              "key_id": "STO",
+              "explain": "Press STO to update register in place (or RCL to update X in place without lifting Y/Z/T; pp. 45–46)."
+            },
+            {
+              "type": "key",
+              "key_id": "ADD",
+              "explain": "Choose +, −, ×, or ÷."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_0",
+              "lcd_preview": "5.0000",
+              "explain": "STO + 0 computes R0 ← R0 + X without changing the stack (RCL × 0 computes X ← X × R0 without lifting Y/Z/T; pp. 45–46)."
+            }
+          ],
+          "result_state": {
+            "STO op 0": "R0 ← R0 op X (stack unchanged)",
+            "RCL op 0": "X ← X op R0 (Y, Z, T unchanged)"
+          },
+          "notes": "Recall arithmetic (RCL +/−/×/÷) is an HP-15C hallmark that preserves all four stack levels (p. 46)."
         }
       ],
       "result_state": {
@@ -249,48 +407,70 @@
       "prerequisites": [
         "HP-15C partitions memory into a Data Storage Pool (RI, R0, R1..Rdd) and a Common Pool (program lines, matrices, imaginary stack, SOLVE/∫y) via a movable boundary after Rdd (Owner's Handbook, App. C, pp. 213–216)"
       ],
-      "steps": [
+      "steps": [],
+      "branches": [
         {
-          "type": "key",
-          "key_id": "G_SHIFT",
-          "lcd_preview": "0.0000",
-          "explain": "Press blue prefix key (g) to inspect the live memory allocation."
+          "id": "check_mem",
+          "label": "Check Memory (g MEM)",
+          "summary": "Inspect how the 64 registers are currently split across data storage, pool, programs, and matrices.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "G_SHIFT",
+              "lcd_preview": "0.0000 g",
+              "explain": "Activate blue shift layer (g) (Section 15, p. 199)."
+            },
+            {
+              "type": "key",
+              "key_id": "RCL",
+              "shift": "g",
+              "function": "MEM",
+              "lcd_preview": "19 45  0  0",
+              "explain": "Hold g MEM to read 'r c p m': r = highest data register (R.9=19), c = uncommitted pool regs (×7 bytes), p = program regs, m = matrix/complex regs (p. 199)."
+            }
+          ],
+          "result_state": {
+            "Display (r c p m)": "Highest reg #, uncommitted pool, program regs, matrix/complex regs (sum = 64)"
+          },
+          "notes": "Total user RAM is 64 registers (448 bytes); Complex mode reserves 5 registers while Flag 8 is set (p. 199)."
         },
         {
-          "type": "key",
-          "key_id": "RCL",
-          "shift": "g",
-          "function": "MEM",
-          "lcd_preview": "19 78 00-0",
-          "explain": "HOLD g MEM to read dd uu pp-b: highest data register (dd = 19, i.e. R.9), uncommitted common-pool registers (uu = 78 on 15c CE / 46 on original 15C), program registers (pp), and spare bytes (b; p. 215)."
-        },
-        {
-          "type": "input",
-          "label": "Enter new highest data register dd (1 ≤ dd ≤ 97 on CE, 1 ≤ dd ≤ 65 on classic; e.g. 7 to keep only R0–R7)",
-          "lcd_preview": "7.0000",
-          "explain": "Lowering dd frees registers for larger matrices (up to 8×8) and longer programs; raising dd gives more numbered data registers (pp. 215–216)."
-        },
-        {
-          "type": "key",
-          "key_id": "F_SHIFT",
-          "lcd_preview": "7.0000",
-          "explain": "Press gold prefix key (f) to begin f DIM (i)."
-        },
-        {
-          "type": "key",
-          "key_id": "SIN",
-          "shift": "f",
-          "function": "DIM",
-          "lcd_preview": "7.0000",
-          "explain": "Press f DIM (on SIN)."
-        },
-        {
-          "type": "key",
-          "key_id": "COS",
-          "shift": "f",
-          "function": "(i)",
-          "lcd_preview": "7.0000",
-          "explain": "Press (i) (on COS—abbreviated prefix after f DIM) to move the partition boundary to R7! Verify anytime with RCL f DIM (i) or hold g MEM (07 90 00-0; p. 216)."
+          "id": "repartition",
+          "label": "Repartition Registers (f DIM (i))",
+          "summary": "Move registers between dedicated data storage (R0..Rn) and the shared program/matrix pool.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Enter new highest data register # (e.g. 9 for R0–R9, 0–64)",
+              "lcd_preview": "9.0000",
+              "explain": "Key in the highest register number to reserve for data storage (Section 15, p. 201)."
+            },
+            {
+              "type": "key",
+              "key_id": "F_SHIFT",
+              "lcd_preview": "9.0000 f",
+              "explain": "Activate gold shift layer (f)."
+            },
+            {
+              "type": "key",
+              "key_id": "SIN",
+              "shift": "f",
+              "function": "DIM",
+              "explain": "Invoke f DIM (on SIN; p. 201)."
+            },
+            {
+              "type": "key",
+              "key_id": "COS",
+              "shift": "f",
+              "function": "(i)",
+              "lcd_preview": "9.0000",
+              "explain": "Press (i) (on COS) to complete f DIM (i): reserves R0..R9 for data and frees R.0–R.9 into the common pool for programs and matrices (p. 201)."
+            }
+          ],
+          "result_state": {
+            "Partition": "R0..Rn reserved for data; remaining registers freed to common pool"
+          },
+          "notes": "Requires at least 2 storage registers (R0, R1) when using matrices or statistics (p. 201)."
         }
       ],
       "result_state": {

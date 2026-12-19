@@ -9,65 +9,79 @@
       "prerequisites": [
         "Home Screen active; note that Data Editor, Stats, Table, Matrices, Vectors, Solvers, and Conversions require DEC mode (Guidebook, pp. 3, 60–61, 70)"
       ],
-      "steps": [
+      "steps": [],
+      "branches": [
         {
-          "type": "key",
-          "key_id": "MODE",
-          "explain": "Open the MODE screen to switch the global base mode (or stay in DEC mode and use 2nd base-n conversion/type suffixes; pp. 3, 60)."
+          "id": "switch_mode",
+          "label": "Switch Base Mode (MODE)",
+          "summary": "Set global display/entry mode to DEC, HEX, BIN, or OCT in MODE (Row 5).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "MODE",
+              "lcd_preview": "REAL  a+bi  r∠θ\nDEC [HEX] BIN OCT\nMATHPRINT CLASSIC",
+              "explain": "Press mode, scroll ▼ to Row 5, highlight DEC, HEX, BIN, or OCT, and press enter (Guidebook, pp. 3, 60)."
+            },
+            {
+              "type": "key",
+              "key_id": "SECOND",
+              "explain": "Press 2nd quit to exit MODE."
+            },
+            {
+              "type": "key",
+              "key_id": "MODE",
+              "shift": "2nd",
+              "function": "quit",
+              "lcd_preview": "DEG  H  MATHPRINT\n0h\n\n",
+              "explain": "Returns to Home screen in selected base (in HEX mode, enter A–F via 2nd + 1..6; p. 60)."
+            }
+          ],
+          "result_state": {
+            "Mode": "32-bit signed two's-complement base mode (DEC/HEX/BIN/OCT)"
+          },
+          "notes": "Return to DEC mode in MODE before using fractions, trig, or statistics (p. 60)."
         },
         {
-          "type": "key",
-          "key_id": "DOWN",
-          "explain": "Scroll down 4 rows in MODE to the DEC HEX BIN OCT line (p. 3)."
-        },
-        {
-          "type": "key",
-          "key_id": "RIGHT",
-          "lcd_preview": "REAL  a+bi  r∠θ\nDEC [HEX] BIN OCT\nMATHPRINT CLASSIC",
-          "explain": "Highlight HEX (H), BIN (B), OCT (O), or DEC (blank indicator) and press enter, then 2nd quit (pp. 1, 3)."
-        },
-        {
-          "type": "input",
-          "label": "In DEC mode, enter a value to convert (e.g. 127)",
-          "explain": "You can also convert directly from DEC mode without changing MODE (example: 127 ►Hex; p. 61)."
-        },
-        {
-          "type": "key",
-          "key_id": "SECOND",
-          "explain": "Press blue 2nd shift key."
-        },
-        {
-          "type": "key",
-          "key_id": "NUM_9",
-          "shift": "2nd",
-          "function": "base-n",
-          "lcd_preview": "[CONVR] TYPE  LOGIC\n1:►Hex   2:►Bin\n3:►Dec   4:►Oct",
-          "explain": "Opens the base-n menu on the CONVR tab: 1:►Hex, 2:►Bin, 3:►Dec, 4:►Oct (pp. 60–61)."
-        },
-        {
-          "type": "key",
-          "key_id": "NUM_1",
-          "lcd_preview": "DEG  MATHPRINT\n127►Hex_",
-          "explain": "Selects 1:►Hex to append the base conversion operator (p. 61)."
-        },
-        {
-          "type": "key",
-          "key_id": "ENTER",
-          "lcd_preview": "DEG  MATHPRINT\n127►Hex\n             7Fh",
-          "explain": "Converts 127 decimal to 7Fh (p. 61)."
-        },
-        {
-          "type": "key",
-          "key_id": "SECOND",
-          "explain": "To enter a hex digit A–F (in any mode), press 2nd then 1 (A), 2 (B), 3 (C), 4 (D), 5 (E), or 6 (F) (pp. 3, 61)."
-        },
-        {
-          "type": "key",
-          "key_id": "NUM_6",
-          "shift": "2nd",
-          "function": "F",
-          "lcd_preview": "DEG  MATHPRINT\nFFh►Bin\n      11111111b",
-          "explain": "Press 2nd F twice for FF, tag its input base via 2nd base-n ► (TYPE tab: 1:h, 2:b, 3:d, 4:o), then append 2nd base-n 2:►Bin and enter → 11111111b (pp. 60–61)."
+          "id": "inline_convert",
+          "label": "Inline Conversion (2nd base-n → CONVR)",
+          "summary": "Convert any value directly to ►Hex, ►Bin, ►Dec, or ►Oct inline without changing MODE.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Enter value (e.g. 127 in DEC, or FFh with TYPE suffix)",
+              "lcd_preview": "127_",
+              "explain": "Type the value to convert (p. 60)."
+            },
+            {
+              "type": "key",
+              "key_id": "SECOND",
+              "explain": "Press blue 2nd shift key."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_9",
+              "shift": "2nd",
+              "function": "base-n",
+              "lcd_preview": "[CONVR] TYPE  LOGIC\n1:►Hex   2:►Bin\n3:►Dec   4:►Oct",
+              "explain": "Opens 2nd base-n on the CONVR tab (press ► for TYPE suffixes h/b/d/o; p. 60)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_1",
+              "lcd_preview": "127►Hex_",
+              "explain": "Select 1:►Hex, 2:►Bin, 3:►Dec, or 4:►Oct (p. 60)."
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "lcd_preview": "DEG  MATHPRINT\n127►Hex\n             7Fh",
+              "explain": "Evaluates and displays 7Fh inline while keeping your active MODE unchanged (p. 60)."
+            }
+          ],
+          "result_state": {
+            "Display": "Inline converted integer (e.g. 7Fh or 11111111b)"
+          },
+          "notes": "Use the TYPE tab (2nd base-n ►) to attach h, b, d, or o suffixes when mixing bases in one expression (p. 61)."
         }
       ],
       "result_state": {

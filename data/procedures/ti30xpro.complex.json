@@ -136,42 +136,91 @@
       "prerequisites": [
         "Set desired angle unit (DEGREE or RADIAN) in mode; Home Screen active (Guidebook, pp. 8, 67–68)"
       ],
-      "steps": [
+      "steps": [],
+      "branches": [
         {
-          "type": "input",
-          "label": "Key in rectangular z (e.g. 3 + 4i)",
-          "explain": "Enter a rectangular complex number (tap π e i 3 times for i; p. 68)."
+          "id": "rect_to_polar",
+          "label": "Rectangular → Polar (►r∠θ)",
+          "summary": "Convert a+bi into polar r∠θ inline via 2nd complex → 4:►r∠θ.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Key in rectangular z (e.g. 3+4i using 3× π e i key)",
+              "lcd_preview": "3+4i_",
+              "explain": "Enter rectangular complex number (Guidebook, pp. 47–48)."
+            },
+            {
+              "type": "key",
+              "key_id": "SECOND",
+              "explain": "Press blue 2nd shift key."
+            },
+            {
+              "type": "key",
+              "key_id": "PI_E_I",
+              "shift": "2nd",
+              "function": "complex",
+              "lcd_preview": "COMPLEX\n1:∠   2:conj(\n3:real( 4:►r∠θ",
+              "explain": "Opens the COMPLEX menu (p. 48)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_4",
+              "lcd_preview": "3+4i►r∠θ",
+              "explain": "Select 4:►r∠θ (p. 48)."
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "lcd_preview": "3+4i►r∠θ\n       5∠53.1301",
+              "explain": "Displays polar magnitude and angle in active DEG/RAD/GRAD unit (p. 48)."
+            }
+          ],
+          "result_state": {
+            "Ans": "Polar complex r∠θ"
+          },
+          "notes": "Set default output format to a+bi or r∠θ globally on Row 4 of MODE (p. 3)."
         },
         {
-          "type": "key",
-          "key_id": "SECOND",
-          "explain": "Press blue 2nd shift key."
-        },
-        {
-          "type": "key",
-          "key_id": "PI_E_I",
-          "shift": "2nd",
-          "function": "complex",
-          "lcd_preview": "COMPLEX\n1:∠  2:angle(\n3:abs(  4:►r∠θ\n5:►a+bi 6:conj(",
-          "explain": "Open the COMPLEX menu (p. 68)."
-        },
-        {
-          "type": "key",
-          "key_id": "NUM_4",
-          "lcd_preview": "3+4i►r∠θ",
-          "explain": "Select 4:►r∠θ to append the polar conversion operator to the end of the expression (p. 68)."
-        },
-        {
-          "type": "key",
-          "key_id": "ENTER",
-          "lcd_preview": "3+4i►r∠θ\n   5∠53.13010235",
-          "explain": "Converts rectangular a + bi to polar/phasor form r∠θ in current angle units (p. 68)."
-        },
-        {
-          "type": "note",
+          "id": "polar_to_rect",
           "label": "Polar → Rectangular (►a+bi)",
-          "lcd_preview": "5∠30►a+bi\n  4.3301+2.5i",
-          "explain": "To convert polar to rectangular: enter magnitude r, press 2nd complex → 1:∠, enter angle θ, press 2nd complex → 5:►a+bi, and press enter (p. 68)."
+          "summary": "Enter r∠θ via 2nd complex 1:∠ and convert to rectangular via 5:►a+bi.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Enter r, then 2nd complex → 1:∠, then θ (e.g. 5∠53.1301)",
+              "lcd_preview": "5∠53.1301_",
+              "explain": "Insert the polar angle symbol ∠ from 2nd complex → 1:∠ (Guidebook, p. 48)."
+            },
+            {
+              "type": "key",
+              "key_id": "SECOND",
+              "explain": "Press blue 2nd shift key."
+            },
+            {
+              "type": "key",
+              "key_id": "PI_E_I",
+              "shift": "2nd",
+              "function": "complex",
+              "lcd_preview": "COMPLEX\n4:►r∠θ  5:►a+bi\n6:imag( 7:abs(",
+              "explain": "Opens the COMPLEX menu (scroll ▼ for 5:►a+bi; p. 48)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_5",
+              "lcd_preview": "5∠53.1301►a+bi",
+              "explain": "Select 5:►a+bi (p. 48)."
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "lcd_preview": "5∠53.1301►a+bi\n            3+4i",
+              "explain": "Converts polar input into rectangular a + bi (p. 48)."
+            }
+          ],
+          "result_state": {
+            "Ans": "Rectangular complex a + bi"
+          },
+          "notes": "You can also extract real(, imag(, abs(, conj(, or angle( directly from the 2nd complex menu (p. 48)."
         }
       ],
       "result_state": {

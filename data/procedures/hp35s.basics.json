@@ -9,44 +9,90 @@
       "prerequisites": [
         "Calculator in RPN mode (MODE → 4 RPN); 2-line display shows Y above X"
       ],
-      "steps": [
+      "steps": [],
+      "branches": [
         {
-          "type": "key",
-          "key_id": "XY",
-          "lcd_preview": "4.0000\n3.0000",
-          "explain": "Swap X and Y registers without affecting Z or T (User's Guide, Ch. 2, p. 2-4)."
+          "id": "swap_xy",
+          "label": "Swap (x≷y)",
+          "summary": "Exchange X and Y registers (both visible on the 2-line display).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "XY",
+              "lcd_preview": "4.0000\n3.0000",
+              "explain": "Exchanges X and Y registers without altering Z or T (Ch. 1, p. 1-23)."
+            }
+          ],
+          "result_state": {
+            "X": "Old Y",
+            "Y": "Old X"
+          },
+          "notes": "Top line shows Y; bottom line shows X in RPN mode (p. 1-22)."
         },
         {
-          "type": "key",
-          "key_id": "RDOWN",
-          "lcd_preview": "2.0000\n4.0000",
-          "explain": "Roll the 4-level stack down one level (T→Z→Y→X→T) with zero data loss (p. 2-3)."
+          "id": "roll_down",
+          "label": "Roll Down (R↓)",
+          "summary": "Cycle all 4 stack levels downward (Y→X, Z→Y, T→Z, X→T).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "RDOWN",
+              "lcd_preview": "2.0000\n4.0000",
+              "explain": "Rolls the 4-level stack down one position (press 4 times to return to original stack; p. 1-23)."
+            }
+          ],
+          "result_state": {
+            "X←Y, Y←Z, Z←T, T←X": "No data lost"
+          },
+          "notes": "Press C (CLEAR_C) once to clear X to 0 without lifting the next entry (p. 1-19)."
         },
         {
-          "type": "key",
-          "key_id": "R_SHIFT",
-          "explain": "Press blue right-shift key (↱)."
+          "id": "roll_up",
+          "label": "Roll Up (↱ R↑)",
+          "summary": "Cycle all 4 stack levels upward (T→X, X→Y, Y→Z, Z→T).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "R_SHIFT",
+              "explain": "Press blue right-shift key (↱) (Ch. 1, p. 1-23)."
+            },
+            {
+              "type": "key",
+              "key_id": "RDOWN",
+              "shift": "right",
+              "function": "R↑",
+              "lcd_preview": "4.0000\n3.0000",
+              "explain": "Rolls the 4-level stack upward (inverse of R↓; p. 1-23)."
+            }
+          ],
+          "result_state": {
+            "X←T, Y←X, Z←Y, T←Z": "Stack cycled upward"
+          },
+          "notes": "Press ↰ UNDO (on ←) to undo an accidental clear or entry edit (p. 1-20)."
         },
         {
-          "type": "key",
-          "key_id": "RDOWN",
-          "shift": "right",
-          "function": "R↑",
-          "lcd_preview": "4.0000\n3.0000",
-          "explain": "Roll the 4-level stack up one level (X→Y→Z→T→X) — dedicated shifted key just like the HP-15C (p. 2-3)."
-        },
-        {
-          "type": "key",
-          "key_id": "R_SHIFT",
-          "explain": "Press blue right-shift key (↱)."
-        },
-        {
-          "type": "key",
-          "key_id": "ENTER",
-          "shift": "right",
-          "function": "LASTx",
-          "lcd_preview": "3.0000\n12.9000",
-          "explain": "Lift stack and recall the prior X operand from LAST X for error recovery or reuse (pp. 2-8–2-10)."
+          "id": "last_x",
+          "label": "Recall LASTx (↱ LASTx)",
+          "summary": "Recover the previous X operand saved before the last calculation.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "R_SHIFT",
+              "explain": "Press blue right-shift key (↱) (Ch. 1, p. 1-24)."
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "shift": "right",
+              "function": "LASTx",
+              "lcd_preview": "3.0000\n12.9000",
+              "explain": "Lifts the stack and places the saved LASTx value back into X (p. 1-24)."
+            }
+          ],
+          "result_state": {
+            "X": "Prior X value (stack lifts)"
+          },
+          "notes": "Works in both RPN and ALG modes (p. 1-24)."
         }
       ],
       "result_state": {
@@ -72,33 +118,96 @@
           "key_id": "LEFT",
           "shift": "left",
           "function": "DISP",
-          "lcd_preview": "1FIX 2SCI 3ENG\n4ALL 5.  6,",
-          "explain": "Opens the numbered DISPLAY menu (User's Guide, Ch. 1, pp. 1-21–1-24)."
+          "lcd_preview": "1FIX 2SCI 3ENG\n4ALL 5. 6,",
+          "explain": "Opens the DISPLAY menu (User's Guide, Ch. 2, pp. 2-1 to 2-4)."
+        }
+      ],
+      "branches": [
+        {
+          "id": "fix",
+          "label": "FIX (Fixed Decimals)",
+          "summary": "Show 0–11 fixed decimal places (press .0 for 10, .1 for 11).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "NUM_1",
+              "lcd_preview": "FIX _\n",
+              "explain": "Select 1:FIX (p. 2-2)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_4",
+              "lcd_preview": "0.0000\n3.1416",
+              "explain": "Press 0–9 (or .0=10, .1=11) for fixed decimal places (p. 2-2)."
+            }
+          ],
+          "result_state": {
+            "Display": "Fixed 0–11 decimal places (12 digits kept internally)"
+          },
+          "notes": "Press ↰ SHOW (on ENTER) to preview all 12 internal digits briefly without changing FIX (p. 2-5)."
         },
         {
-          "type": "key",
-          "key_id": "NUM_1",
-          "lcd_preview": "FIX _",
-          "explain": "Select 1 for FIX (or 2 for SCI, 3 for ENG, 4 for ALL full floating-point, p. 1-21)."
+          "id": "sci",
+          "label": "SCI (Scientific)",
+          "summary": "Display 1 digit before the decimal plus 0–11 decimal digits and exponent.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "NUM_2",
+              "lcd_preview": "SCI _\n",
+              "explain": "Select 2:SCI (p. 2-3)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_4",
+              "lcd_preview": "0.0000E0\n1.2346E4",
+              "explain": "Press 0–9 (or .0/.1) for digits after the decimal point (p. 2-3)."
+            }
+          ],
+          "result_state": {
+            "Display": "Scientific notation with 0–11 decimal digits"
+          },
+          "notes": "Exponents span E−499 to E+499 (p. 2-3)."
         },
         {
-          "type": "key",
-          "key_id": "NUM_4",
-          "lcd_preview": "0.0000\n123.4568",
-          "explain": "Enter 0–9 decimal places (use .0 or .1 for 10 or 11 decimal places, p. 1-21)."
+          "id": "eng",
+          "label": "ENG (Engineering)",
+          "summary": "Lock exponents to multiples of 3; shift displayed exponent anytime with ↰ ←ENG / ↰ ENG→.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "NUM_3",
+              "lcd_preview": "ENG _\n",
+              "explain": "Select 3:ENG (p. 2-3)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_3",
+              "lcd_preview": "0.000E0\n12.35E3",
+              "explain": "Press 0–9 for significant digits beyond the first digit (use ↰ ←ENG on E and ↰ ENG→ on () to shift exponents by ±3 on the fly; p. 2-4)."
+            }
+          ],
+          "result_state": {
+            "Display": "Engineering notation (exponent multiple of 3)"
+          },
+          "notes": "HP-35s features dedicated ↰ ←ENG and ↰ ENG→ shift keys to adjust prefixes like k ↔ M ↔ m interactively (p. 2-4)."
         },
         {
-          "type": "key",
-          "key_id": "L_SHIFT",
-          "explain": "Press orange left-shift key (↰) to inspect full precision."
-        },
-        {
-          "type": "key",
-          "key_id": "ENTER",
-          "shift": "left",
-          "function": "SHOW",
-          "lcd_preview": "1.23456789500E2",
-          "explain": "Hold ↰ SHOW to temporarily display all 12 internal digits of X (p. 1-25)."
+          "id": "all",
+          "label": "ALL (Full Adaptive Precision)",
+          "summary": "Show full significant digits (up to 12) without trailing zeros.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "NUM_4",
+              "lcd_preview": "0\n3.14159265359",
+              "explain": "Select 4:ALL to display full adaptive precision immediately (p. 2-4)."
+            }
+          ],
+          "result_state": {
+            "Display": "Adaptive full 12-digit precision"
+          },
+          "notes": "Options 5 (.) and 6 (,) in DISP switch radix mark; 7/8 toggle digit grouping; 9/.0 switch complex xiy/rθa (p. 2-5)."
         }
       ],
       "result_state": {
@@ -117,14 +226,61 @@
         {
           "type": "key",
           "key_id": "MODE",
-          "lcd_preview": "1DEG  2RAD  3GRAD\n4RPN  5ALG",
-          "explain": "Press unshifted MODE to open the angle and entry-logic menu (User's Guide, Ch. 4, p. 4-4)."
+          "lcd_preview": "1DEG 2RAD 3GRD\n4RPN 5ALG",
+          "explain": "Opens the MODE menu (Ch. 4, p. 4-2; also switches RPN vs ALG entry mode)."
+        }
+      ],
+      "branches": [
+        {
+          "id": "deg",
+          "label": "Degrees (1 DEG)",
+          "summary": "360° per circle (default; no angle annunciator lit).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "NUM_1",
+              "lcd_preview": "0.0000\n45.0000",
+              "explain": "Select 1 (DEG) for Degrees mode (p. 4-2)."
+            }
+          ],
+          "result_state": {
+            "Angle Mode": "Degrees (DEG)"
+          },
+          "notes": "Press MODE → 4 for RPN or 5 for Algebraic (ALG) entry mode (p. 1-14)."
         },
         {
-          "type": "key",
-          "key_id": "NUM_1",
-          "lcd_preview": "0.0000\n45.0000",
-          "explain": "Press 1 for DEG (decimal Degrees, no annunciator), 2 for RAD (RAD annunciator), or 3 for GRAD (GRAD annunciator; p. 4-4)."
+          "id": "rad",
+          "label": "Radians (2 RAD)",
+          "summary": "2π radians per circle (lights RAD annunciator).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "NUM_2",
+              "lcd_preview": "RAD\n0.7854",
+              "explain": "Select 2 (RAD) for Radians mode (RAD annunciator lights; p. 4-2)."
+            }
+          ],
+          "result_state": {
+            "Angle Mode": "Radians (RAD annunciator lit)"
+          },
+          "notes": "Use ↰ →RAD / ↱ →DEG on key 9 to convert values without changing angle mode (p. 4-3)."
+        },
+        {
+          "id": "grd",
+          "label": "Gradians (3 GRD)",
+          "summary": "400 grads per circle (lights GRAD annunciator).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "NUM_3",
+              "lcd_preview": "GRAD\n50.0000",
+              "explain": "Select 3 (GRD) for Gradians mode (GRAD annunciator lights; p. 4-2)."
+            }
+          ],
+          "result_state": {
+            "Angle Mode": "Gradians (GRAD annunciator lit)"
+          },
+          "notes": "100 grads = 90° = π/2 rad (p. 4-2)."
         }
       ],
       "result_state": {
@@ -139,78 +295,115 @@
       "prerequisites": [
         "26 direct letter variables A–Z (plus indirect registers via I and J)"
       ],
-      "steps": [
+      "steps": [],
+      "branches": [
         {
-          "type": "input",
-          "label": "Key in initial value",
-          "explain": "Enter a starting value to store in variable A (User's Guide, Ch. 3, p. 3-2)."
+          "id": "store",
+          "label": "Store (↱ STO A–Z)",
+          "summary": "Store X into any of 26 letter variables A–Z (plus indirect pointers I and J).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Key in value to store (e.g. 25)",
+              "lcd_preview": "0.0000\n25.0000",
+              "explain": "Enter value into X (Ch. 6, p. 6-1)."
+            },
+            {
+              "type": "key",
+              "key_id": "R_SHIFT",
+              "explain": "Press blue right-shift key (↱) (note: STO is shifted above RCL on HP-35s!)."
+            },
+            {
+              "type": "key",
+              "key_id": "RCL",
+              "shift": "right",
+              "function": "STO",
+              "lcd_preview": "STO _\n25.0000",
+              "explain": "Prompts for variable letter A–Z (no ALPHA key needed; p. 6-2)."
+            },
+            {
+              "type": "key",
+              "key_id": "RS",
+              "shift": "alpha",
+              "function": "A",
+              "lcd_preview": "0.0000\n25.0000",
+              "explain": "Stores X into variable A without altering the stack (p. 6-2)."
+            }
+          ],
+          "result_state": {
+            "A": "Copy of X (stack unchanged)"
+          },
+          "notes": "Letter keys A–Z are active automatically right after ↱ STO or RCL — no shift needed for the letter (p. 6-2)."
         },
         {
-          "type": "key",
-          "key_id": "R_SHIFT",
-          "explain": "Press blue right-shift key (↱)."
+          "id": "recall",
+          "label": "Recall (RCL A–Z)",
+          "summary": "Lift the stack and copy any variable A–Z into X.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "RCL",
+              "lcd_preview": "RCL _\n",
+              "explain": "Press unshifted RCL (Ch. 6, p. 6-2)."
+            },
+            {
+              "type": "key",
+              "key_id": "RS",
+              "shift": "alpha",
+              "function": "A",
+              "lcd_preview": "0.0000\n25.0000",
+              "explain": "Copies variable A into X while lifting the stack (variable A remains intact; p. 6-2)."
+            }
+          ],
+          "result_state": {
+            "X": "Value from variable A"
+          },
+          "notes": "Use ↰ x≷ (on RCL) to swap X directly with any variable A–Z (p. 6-4)."
         },
         {
-          "type": "key",
-          "key_id": "RCL",
-          "shift": "right",
-          "function": "STO",
-          "lcd_preview": "STO _",
-          "explain": "Begin store operation (STO is blue-shifted on the RCL key)."
-        },
-        {
-          "type": "key",
-          "key_id": "RS",
-          "lcd_preview": "0.0000\n10.0000",
-          "explain": "Press letter A (on R/S key) to store X into variable A (A–Z are printed in blue on key bottoms)."
-        },
-        {
-          "type": "input",
-          "label": "Key in operand x",
-          "explain": "Enter value to add directly into variable A."
-        },
-        {
-          "type": "key",
-          "key_id": "R_SHIFT",
-          "explain": "Press blue right-shift key (↱)."
-        },
-        {
-          "type": "key",
-          "key_id": "RCL",
-          "shift": "right",
-          "function": "STO",
-          "lcd_preview": "STO _",
-          "explain": "Start storage arithmetic (Ch. 3, p. 3-6)."
-        },
-        {
-          "type": "key",
-          "key_id": "ADD",
-          "lcd_preview": "STO+ _",
-          "explain": "Select +, −, ×, or ÷ to operate directly into the variable without changing the stack."
-        },
-        {
-          "type": "key",
-          "key_id": "RS",
-          "lcd_preview": "10.0000\n5.0000",
-          "explain": "Updates A ← A + X in place (p. 3-6)."
-        },
-        {
-          "type": "key",
-          "key_id": "RCL",
-          "lcd_preview": "RCL _",
-          "explain": "Start recall arithmetic to operate into X without lifting the stack (Ch. 3, p. 3-7)."
-        },
-        {
-          "type": "key",
-          "key_id": "MUL",
-          "lcd_preview": "RCL× _",
-          "explain": "Choose +, −, ×, or ÷ against the stored variable."
-        },
-        {
-          "type": "key",
-          "key_id": "RS",
-          "lcd_preview": "10.0000\n75.0000",
-          "explain": "Computes X ← X × A directly in X without modifying A or disturbing Y, Z, and T (p. 3-7)."
+          "id": "sto_rcl_arith",
+          "label": "Register Arithmetic (STO / RCL + − × ÷)",
+          "summary": "Operate directly into variable A–Z (↱ STO op) or into X without lifting stack (RCL op).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Key in operand x (e.g. 5)",
+              "lcd_preview": "0.0000\n5.0000",
+              "explain": "Enter operand into X (Ch. 6, pp. 6-5 to 6-6)."
+            },
+            {
+              "type": "key",
+              "key_id": "R_SHIFT",
+              "explain": "Press ↱ STO for storage arithmetic (or unshifted RCL for recall arithmetic into X)."
+            },
+            {
+              "type": "key",
+              "key_id": "RCL",
+              "shift": "right",
+              "function": "STO",
+              "lcd_preview": "STO _\n5.0000",
+              "explain": "Starts storage arithmetic."
+            },
+            {
+              "type": "key",
+              "key_id": "ADD",
+              "lcd_preview": "STO+ _\n5.0000",
+              "explain": "Press +, −, ×, or ÷."
+            },
+            {
+              "type": "key",
+              "key_id": "RS",
+              "shift": "alpha",
+              "function": "A",
+              "lcd_preview": "0.0000\n5.0000",
+              "explain": "STO+ A updates A ← A + X in place (RCL× A computes X ← X × A without lifting Y/Z/T; pp. 6-5 to 6-6)."
+            }
+          ],
+          "result_state": {
+            "STO op A": "A ← A op X",
+            "RCL op A": "X ← X op A (stack not lifted)"
+          },
+          "notes": "Storage and recall arithmetic also work on indirect registers (I) and (J) (p. 6-7)."
         }
       ],
       "result_state": {
@@ -229,40 +422,65 @@
         {
           "type": "key",
           "key_id": "L_SHIFT",
-          "explain": "Press orange left-shift key (↰)."
+          "explain": "Press orange left-shift key (↰) (Ch. 6, pp. 6-8 to 6-9)."
         },
         {
           "type": "key",
           "key_id": "DOWN",
           "shift": "left",
           "function": "MEM",
-          "lcd_preview": "1VAR  2PGM\n000   29,850",
-          "explain": "Opens the MEM catalog showing used indirect variable count (left) and remaining free bytes out of 30 KB (right; p. 1-28)."
+          "lcd_preview": "1MEM 2VARS 3PGM\n29840 BYTES FREE",
+          "explain": "Opens the 3-item MEM menu showing free RAM out of ~30 KB (p. 6-8)."
+        }
+      ],
+      "branches": [
+        {
+          "id": "check_mem",
+          "label": "Check Free RAM (1 MEM)",
+          "summary": "Display exact free memory in bytes (~30,000 bytes shared by variables, equations, and programs).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "NUM_1",
+              "lcd_preview": "29840 BYTES FREE\n",
+              "explain": "Select 1:MEM to display exact remaining free bytes (press C to exit; p. 6-8)."
+            }
+          ],
+          "result_state": {
+            "Display": "Remaining free bytes out of ~30 KB"
+          },
+          "notes": "HP-35s allocates RAM dynamically across A–Z, ~801 indirect registers, EQN list, and programs (p. 6-8)."
         },
         {
-          "type": "key",
-          "key_id": "NUM_2",
-          "lcd_preview": "LBL C\nLN=67",
-          "explain": "Press 1 for the Variable catalog (1VAR) or 2 for the Program catalog (2PGM); scroll entries with ▲ / ▼ (pp. 1-28, 13-22)."
-        },
-        {
-          "type": "key",
-          "key_id": "L_SHIFT",
-          "explain": "While viewing a program label in 2PGM, press orange left-shift (↰) then hold SHOW to inspect its 4-hex-digit checksum."
-        },
-        {
-          "type": "key",
-          "key_id": "ENTER",
-          "shift": "left",
-          "function": "SHOW",
-          "lcd_preview": "CK=97C3\nLN=67",
-          "explain": "Holding ↰ SHOW displays the program's unique hexadecimal checksum (CK=) and byte length (LN=) for entry verification (p. 13-23)."
-        },
-        {
-          "type": "key",
-          "key_id": "CLEAR_C",
-          "lcd_preview": "0.0000\n0.0000",
-          "explain": "Press C to exit the MEM catalog (or press ↱ CLEAR while highlighting an item in 1VAR/2PGM to delete that specific variable or program; pp. 1-28, 13-23)."
+          "id": "inspect_clear_vars_pgm",
+          "label": "Inspect Variables & Programs (2 VARS / 3 PGM)",
+          "summary": "Browse non-zero variables (2 VARS) or program byte lengths and 4-hex checksums (3 PGM), and delete items with ←.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "NUM_2",
+              "lcd_preview": "A=25.0000\nB=10.0000",
+              "explain": "Select 2:VARS to scroll stored variables (or 3:PGM to inspect program labels, byte counts, and ↰ SHOW 4-hex checksums; pp. 6-9, 13-14)."
+            },
+            {
+              "type": "key",
+              "key_id": "L_SHIFT",
+              "explain": "Optional in 3:PGM: press ↰ SHOW (on ENTER) to inspect the highlighted program's checksum & length, or ← to clear a variable/program (p. 6-9)."
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "shift": "left",
+              "function": "SHOW",
+              "lcd_preview": "CK=A4F2 LN=48\n",
+              "explain": "Displays 4-digit hex checksum (CK) and byte length (LN) for verifying typed programs (press C to exit; p. 13-14)."
+            }
+          ],
+          "result_state": {
+            "2 VARS": "Scrollable variable list (← zeroes selected)",
+            "3 PGM": "Program labels, byte lengths, and checksums"
+          },
+          "notes": "Use ↱ CLEAR (on ←) → 1:x, 2:VARS, 3:ALL, 4:Σ to bulk-clear variables or statistics (p. 6-3)."
         }
       ],
       "result_state": {

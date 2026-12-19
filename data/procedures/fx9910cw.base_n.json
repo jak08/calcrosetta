@@ -13,50 +13,68 @@
         {
           "type": "key",
           "key_id": "HOME",
-          "lcd_preview": "HOME\nComplex  [Base-N]\nMatrix   Vector",
-          "explain": "Open HOME, select the Base-N app icon, and press OK (launches in Decimal mode by default; pp. 20, 118)."
+          "lcd_preview": "7:Ineq  8:Cmpx  9:Base\n0:Mat   +:Vect  -:Ratio",
+          "explain": "Open HOME screen (User's Guide, p. 19)."
         },
         {
           "type": "key",
-          "key_id": "OK",
+          "key_id": "NUM_9",
           "lcd_preview": "Dec\n\n               0",
-          "explain": "Enters the Base-N app in [Decimal] mode (p. 118)."
+          "explain": "Press 9 (2nd Ed. shortcut) to launch the 32-bit Base-N app (pp. 20, 118)."
+        }
+      ],
+      "branches": [
+        {
+          "id": "switch_format",
+          "label": "Switch Base Display (FORMAT)",
+          "summary": "Press FORMAT to cycle between Dec, Hex, Bin, and Oct — converts the last result immediately.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Evaluate value (e.g. 15×37 EXE = 555 in Dec)",
+              "lcd_preview": "Dec\n15×37\n             555",
+              "explain": "Evaluate the integer or expression first (p. 118)."
+            },
+            {
+              "type": "key",
+              "key_id": "FORMAT",
+              "lcd_preview": "Hex\n15×37\n        0000022B",
+              "explain": "Press FORMAT (or SHIFT FORMAT) to switch between Dec, Hex (SHIFT 4..9/1..3 for A–F), Bin, and Oct immediately (pp. 118–119)."
+            }
+          ],
+          "result_state": {
+            "Display": "32-bit signed value in Dec, Hex, Bin, or Oct"
+          },
+          "notes": "Hex digits A–F use SHIFT + 4(A), 5(B), 6(C), 1(D), 2(E), 3(F) (p. 119)."
         },
         {
-          "type": "input",
-          "label": "Enter calculation in active base (e.g. 15 × 37)",
-          "explain": "Key in an integer expression in Decimal (example: 15 × 37 = 555; p. 120)."
-        },
-        {
-          "type": "key",
-          "key_id": "EXE",
-          "lcd_preview": "Dec\n15×37\n             555",
-          "explain": "Evaluates 15 × 37 = 555 in Decimal mode (p. 120)."
-        },
-        {
-          "type": "key",
-          "key_id": "FORMAT",
-          "lcd_preview": "Hex\n15×37\n        0000022B",
-          "explain": "In the Base-N app, each press of FORMAT cycles the active base and immediately converts the displayed result: [Decimal] → [Hexadecimal] → [Binary] → [Octal] (pp. 118, 120–121)."
-        },
-        {
-          "type": "key",
-          "key_id": "SHIFT",
-          "explain": "To enter hex digits A–F in Hex mode, use SHIFT + 4(A), 5(B), 6(C), 1(D), 2(E), 3(F) (or CAT → Hex Value; p. 119)."
-        },
-        {
-          "type": "key",
-          "key_id": "NUM_3",
-          "shift": "shift",
-          "function": "F",
-          "lcd_preview": "Hex\n1F+1\n        00000020",
-          "explain": "Inputs hex digit F (example: 1F₁₆ + 1₁₆ = 20₁₆). Note: recalling A–F via the VAR key inserts the stored variable instead of a hex digit (p. 119)."
-        },
-        {
-          "type": "note",
-          "label": "Mixed-Base Input Prefixes (CATALOG → Base Prefix)",
-          "lcd_preview": "Dec\nd10+h10+b10+o10\n              36",
-          "explain": "To mix bases inside one expression, press CAT → [Base Prefix] and choose Decimal(d), Hexadecimal(h), Binary(b), or Octal(o) immediately before each literal (p. 120)."
+          "id": "mixed_prefix",
+          "label": "Mixed-Base Prefix (CAT → Base Prefix)",
+          "summary": "Mix decimal (d), hex (h), binary (b), and octal (o) numbers inside a single expression.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "CATALOG",
+              "lcd_preview": "Base-N CATALOG\n1:Logic Operation ►\n2:Base Prefix     ►",
+              "explain": "Press CAT and select 2:Base Prefix (p. 120)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_2",
+              "lcd_preview": "Base Prefix\n1:d  2:h\n3:b  4:o",
+              "explain": "Choose 1:d, 2:h, 3:b, or 4:o before each literal (e.g. d10+h10+b10+o10; p. 120)."
+            },
+            {
+              "type": "key",
+              "key_id": "EXE",
+              "lcd_preview": "Dec\nd10+h10+b10+o10\n              36",
+              "explain": "Evaluates the mixed-base expression into the active base (10 + 16 + 2 + 8 = 36; p. 120)."
+            }
+          ],
+          "result_state": {
+            "Ans": "Evaluated mixed-base integer in active display base"
+          },
+          "notes": "Base prefixes work inside any active Base-N mode (Dec, Hex, Bin, or Oct; p. 120)."
         }
       ],
       "result_state": {

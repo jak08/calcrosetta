@@ -127,42 +127,59 @@
       "prerequisites": [
         "Complex app active (HOME → 8) and desired Angle Unit (D or R) set in SETTINGS (User's Guide, pp. 49, 116, 118)"
       ],
-      "steps": [
+      "steps": [],
+      "branches": [
         {
-          "type": "input",
-          "label": "Enter rectangular z (e.g. √2 + √2 SHIFT 9 (i))",
-          "explain": "Type a rectangular complex number a + bi (p. 118)."
+          "id": "rect_to_polar",
+          "label": "Rectangular → Polar (FORMAT / CAT)",
+          "summary": "Evaluate a+bi in the Complex app (HOME → 8) and convert to r∠θ via FORMAT → Polar Coord.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Enter z = a+bi (e.g. 3+4i via SHIFT 9) and press EXE",
+              "lcd_preview": "3+4i\n            3+4i",
+              "explain": "Inside the Complex app (HOME → 8), evaluate the rectangular complex number (User's Guide, pp. 113–115)."
+            },
+            {
+              "type": "key",
+              "key_id": "FORMAT",
+              "lcd_preview": "FORMAT\n... Polar Coord\n... Rect Coord",
+              "explain": "Press FORMAT and choose Polar Coord (or append CAT → Complex → ►r∠θ directly to the expression; p. 115)."
+            },
+            {
+              "type": "key",
+              "key_id": "OK",
+              "lcd_preview": "3+4i\n       5∠53.1301",
+              "explain": "Displays polar magnitude and angle in active Angle Unit (p. 115)."
+            }
+          ],
+          "result_state": {
+            "Display": "Polar r∠θ"
+          },
+          "notes": "Set default Complex Result (a+bi vs r∠θ) globally in SETTINGS → Calc Settings → Complex Result (p. 15)."
         },
         {
-          "type": "key",
-          "key_id": "EXE",
-          "lcd_preview": "√2+√2i\n         √2+√2i",
-          "explain": "Evaluates and displays the complex result (p. 118)."
-        },
-        {
-          "type": "key",
-          "key_id": "SHIFT",
-          "explain": "Press gold SHIFT key to open the FORMAT menu (in 2nd Ed., unshifted FORMAT toggles exact ↔ decimal; p. 46)."
-        },
-        {
-          "type": "key",
-          "key_id": "FORMAT",
-          "shift": "shift",
-          "function": "⟳",
-          "lcd_preview": "FORMAT\n1:Standard  2:Decimal\n3:Rectangular Coord\n4:Polar Coord",
-          "explain": "Select Polar Coord and press OK to convert the displayed result to polar form r∠θ (pp. 46, 49, 118)."
-        },
-        {
-          "type": "key",
-          "key_id": "OK",
-          "lcd_preview": "√2+√2i\n            2∠45",
-          "explain": "Displays exact polar magnitude and principal angle (−180° < θ ≤ 180°; pp. 116, 118)."
-        },
-        {
-          "type": "note",
-          "label": "Polar → Rectangular Input & Conversion",
-          "lcd_preview": "5∠30 → EXE\nSHIFT FORMAT → Rect Coord",
-          "explain": "To input polar form directly: enter magnitude r, press CAT → Complex → ∠, enter angle θ, press EXE, then press SHIFT FORMAT → Rectangular Coord (pp. 116, 118)."
+          "id": "polar_to_rect",
+          "label": "Polar → Rectangular (CAT → ∠ & FORMAT)",
+          "summary": "Enter r∠θ using CAT → Complex → ∠ (or SHIFT −? No, CAT → Angle/Complex → ∠) and convert via FORMAT → Rect Coord.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Enter r, insert ∠ from CAT → Complex → ∠, then enter θ (e.g. 5∠53.1301)",
+              "lcd_preview": "5∠53.1301",
+              "explain": "Insert the ∠ separator from CAT inside the Complex app (User's Guide, p. 114)."
+            },
+            {
+              "type": "key",
+              "key_id": "EXE",
+              "lcd_preview": "5∠53.1301\n            3+4i",
+              "explain": "Evaluates immediately into Rectangular a+bi (if Complex Result is set to a+bi), or press FORMAT → Rect Coord to switch (pp. 114–115)."
+            }
+          ],
+          "result_state": {
+            "Display": "Rectangular a + bi"
+          },
+          "notes": "CAT → Complex also gives Argument, Conjugate, Real Part, and Imaginary Part functions (p. 115)."
         }
       ],
       "result_state": {

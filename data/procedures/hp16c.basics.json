@@ -9,57 +9,92 @@
       "prerequisites": [
         "HP-16C uses a 4-level RPN stack (X, Y, Z, T) plus LAST X; unlike the HP-12C/15C, the HP-16C includes BOTH R↓ and blue-shifted g R↑ (Handbook, Sec. 2, pp. 18–25)"
       ],
-      "steps": [
+      "steps": [],
+      "branches": [
         {
-          "type": "key",
-          "key_id": "XY",
-          "lcd_preview": "Y ↔ X",
-          "explain": "Exchanges X and Y without disturbing Z or T—essential for inspecting the low-order word after g DBL× or swapping mantissa/exponent after float→integer conversion (p. 21)."
+          "id": "swap_xy",
+          "label": "Swap (x≷y)",
+          "summary": "Exchange X and Y registers without affecting Z or T.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "XY",
+              "lcd_preview": "000A h",
+              "explain": "Exchanges X and Y directly (Section 1, p. 20)."
+            }
+          ],
+          "result_state": {
+            "X": "Old Y",
+            "Y": "Old X"
+          },
+          "notes": "Also works identically in Floating-Point mode (p. 20)."
         },
         {
-          "type": "key",
-          "key_id": "RDOWN",
-          "lcd_preview": "T→Z→Y→X→T",
-          "explain": "Rolls the 4-level stack down one position (X wraps to T) to inspect all four registers non-destructively (p. 21)."
+          "id": "roll_down",
+          "label": "Roll Down (R↓)",
+          "summary": "Cycle all 4 stack levels downward (Y→X, Z→Y, T→Z, X→T).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "RDOWN",
+              "lcd_preview": "000B h",
+              "explain": "Rolls the 4-level stack down one position; 4 presses restore the original stack (Section 1, p. 20)."
+            }
+          ],
+          "result_state": {
+            "X←Y, Y←Z, Z←T, T←X": "No data lost"
+          },
+          "notes": "Press g CLx (on BSP) to zero X without lifting the next typed entry (p. 19)."
         },
         {
-          "type": "key",
-          "key_id": "G",
-          "explain": "Press blue prefix key (g) to roll the stack upward."
+          "id": "roll_up",
+          "label": "Roll Up (g R↑)",
+          "summary": "Cycle all 4 stack levels upward (T→X, X→Y, Y→Z, Z→T).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "G",
+              "lcd_preview": "000B h  g",
+              "explain": "Press blue prefix key (g) (Section 1, p. 20)."
+            },
+            {
+              "type": "key",
+              "key_id": "RDOWN",
+              "shift": "g",
+              "function": "R↑",
+              "lcd_preview": "000A h",
+              "explain": "Rolls stack upward (reverses R↓; p. 20)."
+            }
+          ],
+          "result_state": {
+            "X←T, Y←X, Z←Y, T←Z": "Stack cycled upward"
+          },
+          "notes": "Single-step inverse of R↓ (p. 20)."
         },
         {
-          "type": "key",
-          "key_id": "RDOWN",
-          "shift": "g",
-          "function": "R↑",
-          "lcd_preview": "X→Y→Z→T→X",
-          "explain": "g R↑ rolls the stack upward by one position (T wraps into X), reversing R↓ in a single shifted keystroke (p. 21)."
-        },
-        {
-          "type": "key",
-          "key_id": "G",
-          "explain": "Press blue prefix key (g) to clear X or recover LAST X."
-        },
-        {
-          "type": "key",
-          "key_id": "BSP",
-          "shift": "g",
-          "function": "CLx",
-          "lcd_preview": "0 h",
-          "explain": "g CLx clears X to 0 and disables stack lift so the next number typed overwrites X cleanly (unshifted BSP erases the last digit typed or clears X if digit entry is finished; pp. 16, 20)."
-        },
-        {
-          "type": "key",
-          "key_id": "G",
-          "explain": "Press blue prefix key (g) to recover the prior X operand."
-        },
-        {
-          "type": "key",
-          "key_id": "ENTER",
-          "shift": "g",
-          "function": "LSTx",
-          "lcd_preview": "LAST X → X",
-          "explain": "g LSTx lifts the stack and recalls the value that was in X before the last arithmetic, bitwise, or shift operation (p. 22)."
+          "id": "last_x",
+          "label": "Recall LASTx (g LSTx)",
+          "summary": "Recover the previous X operand saved before the last arithmetic or bitwise operation.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "G",
+              "lcd_preview": "00FF h  g",
+              "explain": "Press blue prefix key (g) (Section 1, p. 21)."
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "shift": "g",
+              "function": "LSTx",
+              "lcd_preview": "000F h",
+              "explain": "Lifts stack and recalls LASTx into X (saved across bitwise AND/OR/XOR, shifts, and #B too; p. 21)."
+            }
+          ],
+          "result_state": {
+            "X": "Prior X value (stack lifts)"
+          },
+          "notes": "Preserves the original bit pattern even after g #B (popcount) or f NOT (p. 52)."
         }
       ],
       "result_state": {
@@ -74,45 +109,92 @@
       "prerequisites": [
         "Display formatting differs between Integer mode (base suffix + optional leading zeros via Flag 3) and Floating-Point mode (f FLOAT 0–9 or f FLOAT . for scientific; Handbook, pp. 35–37, 56–58)"
       ],
-      "steps": [
+      "steps": [],
+      "branches": [
         {
-          "type": "key",
-          "key_id": "G",
-          "explain": "In Integer mode, press blue prefix key (g) to toggle leading zeros across the full word size."
+          "id": "leading_zeros",
+          "label": "Leading Zeros Toggle (g SF 3 / g CF 3)",
+          "summary": "Show full padded bit-width leading zeros (Flag 3 set) or suppress them (Flag 3 clear).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "G",
+              "lcd_preview": "0F h  g",
+              "explain": "Press blue prefix key (g) (Owner's Handbook, Section 2, p. 32)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_4",
+              "shift": "g",
+              "function": "SF",
+              "explain": "g SF 3 enables leading zeros (e.g. 000F h in 16-bit mode); g CF 3 (on 5) suppresses leading zeros (p. 32)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_3",
+              "lcd_preview": "000F h",
+              "explain": "Leading zeros now fill the full active WSIZE display width (p. 32)."
+            }
+          ],
+          "result_state": {
+            "Flag 3": "Set = leading zeros shown; Clear = leading zeros suppressed"
+          },
+          "notes": "Leading zeros make 8/16/32-bit binary and hex bit positions effortless to align visually (p. 32)."
         },
         {
-          "type": "key",
-          "key_id": "NUM_4",
-          "shift": "g",
-          "function": "SF",
-          "lcd_preview": "00FF h",
-          "explain": "Press g SF 3 to show all leading zeros up to WSIZE (ideal for visualizing full 8/16-bit registers); press g CF 3 (on 5) to suppress leading zeros (pp. 35–36)."
+          "id": "float_decimals",
+          "label": "Float Decimals & Scientific (f FLOAT 0–9 / .)",
+          "summary": "Switch into IEEE-like Decimal Floating-Point mode with 0–9 fixed decimals or scientific notation (f FLOAT .).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "F",
+              "lcd_preview": "0 h  f",
+              "explain": "Press gold prefix key (f) (Section 4, p. 59)."
+            },
+            {
+              "type": "key",
+              "key_id": "RCL",
+              "shift": "f",
+              "function": "FLOAT",
+              "explain": "Invoke f FLOAT (on RCL; p. 59)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_4",
+              "lcd_preview": "0.0000",
+              "explain": "Press 0–9 for fixed decimal places, or press . (f FLOAT .) for scientific notation (return to integer mode via HEX/DEC/OCT/BIN; p. 59)."
+            }
+          ],
+          "result_state": {
+            "Mode": "Floating-Point mode (unlocks √x, 1/x, EEX; disables bitwise keys)"
+          },
+          "notes": "Float mode uses 64-bit internal representation and disables base-N/bitwise functions until you press HEX/DEC/OCT/BIN (p. 59)."
         },
         {
-          "type": "key",
-          "key_id": "F",
-          "explain": "Press gold prefix key (f) to enter Floating-Point Decimal mode with fixed decimal places or scientific notation."
-        },
-        {
-          "type": "key",
-          "key_id": "RCL",
-          "shift": "f",
-          "function": "FLOAT",
-          "lcd_preview": "3.1416",
-          "explain": "Press f FLOAT followed by 0–9 for fixed decimal places (e.g. f FLOAT 4), or f FLOAT . for Scientific Notation (e.g. 3.141593 00). If already in Float mode, no stack conversion occurs (pp. 56–58)."
-        },
-        {
-          "type": "key",
-          "key_id": "F",
-          "explain": "Press gold prefix key (f) to inspect the complete status display or cancel a prefix."
-        },
-        {
-          "type": "key",
-          "key_id": "DOT",
-          "shift": "f",
-          "function": "STATUS",
-          "lcd_preview": "2-16-1000",
-          "explain": "Hold f STATUS to see c-ww-ffff (complement mode, decimal word size, and Flags 3–2–1–0; p. 37). In Float mode, hold f PREFIX (on BSP) to peek at all 10 mantissa digits (p. 58)."
+          "id": "status_view",
+          "label": "Inspect Mode Status (f STATUS)",
+          "summary": "View complement mode, word size (WSIZE), and flags 3–0 at a glance.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "F",
+              "lcd_preview": "000F h  f",
+              "explain": "Press gold prefix key (f) (Section 2, p. 33)."
+            },
+            {
+              "type": "key",
+              "key_id": "DOT",
+              "shift": "f",
+              "function": "STATUS",
+              "lcd_preview": "2-16-1000",
+              "explain": "HOLD f STATUS (on .) to read 'c-ww-ffff': c = comp mode (0=UNSGN, 1=1's, 2=2's), ww = WSIZE (01–64), ffff = Flags 3, 2, 1, 0 (p. 33)."
+            }
+          ],
+          "result_state": {
+            "Display (while held)": "c-ww-ffff (complement mode, word size, Flags 3..0)"
+          },
+          "notes": "Flags 4 (C) and 5 (G) are shown permanently as bottom LCD annunciators (p. 33)."
         }
       ],
       "result_state": {
@@ -129,55 +211,95 @@
       "prerequisites": [
         "HP-16C dynamically allocates storage registers from a shared 203-byte memory pool based on WSIZE (e.g. up to 101 registers at 16-bit, 32 directly addressable as 0–9, A–F, .0–.9, .A–.F, plus R32+ via indirect f (i); Handbook, Sec. 6, pp. 62–69)"
       ],
-      "steps": [
+      "steps": [],
+      "branches": [
         {
-          "type": "key",
-          "key_id": "F",
-          "explain": "Press gold prefix key (f) to inspect available memory and register count."
+          "id": "store",
+          "label": "Store (STO 0–F / .0–.F)",
+          "summary": "Store X into dynamically allocated registers (register count scales with active WSIZE; hex-indexed 0–F, .0–.F!).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Key in value to store (e.g. CAFE in HEX)",
+              "lcd_preview": "CAFE h",
+              "explain": "Enter value into X (Section 5, p. 66)."
+            },
+            {
+              "type": "key",
+              "key_id": "STO",
+              "explain": "Press STO (note: HP-16C has NO STO+/RCL+ arithmetic; perform arithmetic on the stack then STO; p. 66)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_0",
+              "lcd_preview": "CAFE h",
+              "explain": "Stores X into R0 (supports 0–9, A–F, and .0–.F depending on WSIZE; p. 66)."
+            }
+          ],
+          "result_state": {
+            "R0": "Copy of X (stack unchanged)"
+          },
+          "hidden_registers_used": [
+            "R0–R9 / R.0–R.9"
+          ],
+          "notes": "HP-16C allocates 203 bytes of RAM across storage registers according to WSIZE (e.g., 101 regs at 16-bit, 50 at 32-bit, 25 at 64-bit; p. 67)."
         },
         {
-          "type": "key",
-          "key_id": "NUM_0",
-          "shift": "f",
-          "function": "MEM",
-          "lcd_preview": "P-000 r-101",
-          "explain": "Hold f MEM to view remaining program bytes (P-nnn) and allocated data registers (r-nnn) at the current WSIZE (p. 64)."
+          "id": "recall",
+          "label": "Recall (RCL 0–F / .0–.F)",
+          "summary": "Lift the stack and copy any storage register back into X.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "RCL",
+              "explain": "Press RCL (Section 5, p. 66)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_0",
+              "lcd_preview": "CAFE h",
+              "explain": "Lifts stack and copies R0 into X (R0 stays intact; p. 66)."
+            }
+          ],
+          "result_state": {
+            "X": "Value recalled from R0"
+          },
+          "hidden_registers_used": [
+            "R0–R9 / R.0–R.9"
+          ],
+          "notes": "Changing WSIZE later does NOT erase data, but re-maps register byte boundaries — check f MEM first (p. 68)."
         },
         {
-          "type": "key",
-          "key_id": "STO",
-          "lcd_preview": "00FF h",
-          "explain": "Press STO followed by 0–9, A–F (registers R0–R15) or . 0–. F (registers R16–R31) to store X without lifting the stack (p. 62)."
-        },
-        {
-          "type": "key",
-          "key_id": "RCL",
-          "lcd_preview": "00FF h",
-          "explain": "Press RCL followed by 0–9, A–F, or . 0–. F to lift the stack and copy that register into X (p. 62)."
-        },
-        {
-          "type": "key",
-          "key_id": "STO",
-          "explain": "To use indirect addressing (or loop counters), store a register index into the 68-bit Index register I via STO f I (on SST)."
-        },
-        {
-          "type": "key",
-          "key_id": "F",
-          "explain": "Press gold prefix key (f) after STO or RCL to address I or (i)."
-        },
-        {
-          "type": "key",
-          "key_id": "RS",
-          "shift": "f",
-          "function": "(i)",
-          "lcd_preview": "00FF h",
-          "explain": "STO f (i) / RCL f (i) indirectly reads or writes register R_n where n = |RI| (allowing array indexing past R31). You can also swap directly via f x≷I (on GTO) or f x≷(i) (on GSB; pp. 66–69)."
-        },
-        {
-          "type": "note",
-          "label": "No Direct STO + / − / × / ÷ Register Arithmetic",
-          "lcd_preview": "RCL n → op → STO n",
-          "explain": "Unlike the HP-15C and HP-12C, the HP-16C does NOT have direct storage register arithmetic (STO + n). To accumulate into R_n, recall R_n, perform the operation on the stack (+, −, AND, OR, etc.), and store back with STO n (p. 62)."
+          "id": "index_reg",
+          "label": "Index Register (STO f I / RCL f I)",
+          "summary": "Use the dedicated 68-bit Index register I (always available regardless of WSIZE) for loops and indirect (i) access.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "STO",
+              "explain": "Press STO (or RCL to read RI; Section 5, p. 69)."
+            },
+            {
+              "type": "key",
+              "key_id": "F",
+              "explain": "Press gold prefix key (f)."
+            },
+            {
+              "type": "key",
+              "key_id": "SST",
+              "shift": "f",
+              "function": "I",
+              "lcd_preview": "000A h",
+              "explain": "STO f I stores X into Index register RI (then STO f (i) / RCL f (i) on R/S access register R[RI] indirectly; pp. 69–71)."
+            }
+          ],
+          "result_state": {
+            "I": "Pointer/counter register (also used by g DSZ / g ISZ)"
+          },
+          "hidden_registers_used": [
+            "I / (i)"
+          ],
+          "notes": "Use f x≷I (on GTO) or f x≷(i) (on GSB) to swap X directly with I or register R[I] (p. 70)."
         }
       ],
       "result_state": {
@@ -194,40 +316,68 @@
       "prerequisites": [
         "HP-16C shares a 203-byte memory pool between storage registers and program lines (7 bytes = 7 program lines); the number of available storage registers scales dynamically with WSIZE (e.g. 101 at 16-bit, 203 at 8-bit, 25 at 64-bit, 28 in 56-bit Float; Handbook, Sec. 6, pp. 62–66)"
       ],
-      "steps": [
+      "steps": [],
+      "branches": [
         {
-          "type": "key",
-          "key_id": "F",
-          "lcd_preview": "0000 h",
-          "explain": "Press gold prefix key (f) to inspect the live 203-byte memory partition."
+          "id": "check_mem",
+          "label": "Check Memory (f MEM)",
+          "summary": "Display remaining free bytes out of 203 user bytes shared by programs and storage registers.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "F",
+              "lcd_preview": "0 h  f",
+              "explain": "Press gold prefix key (f) (Section 5, p. 67)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_0",
+              "shift": "f",
+              "function": "MEM",
+              "lcd_preview": "P-000 r-101",
+              "explain": "HOLD f MEM to view 'P-nnn r-mmm': available program lines (up to 203) and available storage registers at current WSIZE (p. 67)."
+            }
+          ],
+          "result_state": {
+            "Display (while held)": "P-nnn (free program bytes) r-mmm (available registers at current WSIZE)"
+          },
+          "hidden_registers_used": [
+            "WSIZE"
+          ],
+          "notes": "At 16-bit WSIZE, each register uses 2 bytes (max 101 regs); at 64-bit, 8 bytes (max 25 regs; p. 67)."
         },
         {
-          "type": "key",
-          "key_id": "NUM_0",
-          "shift": "f",
-          "function": "MEM",
-          "lcd_preview": "P-0 r-101",
-          "explain": "HOLD f MEM to read P-B r-RRR: B (0–6) is spare program bytes left in the current 7-byte block before taking another 7 bytes from storage; RRR (0–406, always decimal) is total whole storage registers available at current WSIZE (p. 65)."
-        },
-        {
-          "type": "input",
-          "label": "Change WSIZE to see register count scale dynamically (e.g. 8 f WSIZE → 203 registers; 64 f WSIZE → 25 registers)",
-          "lcd_preview": "00 h",
-          "explain": "Each storage register takes ceil(WSIZE/8) bytes (or exact 4-bit nibbles when WSIZE ≤ 4, allowing up to 406 registers at 1–4 bits; pp. 64–66)."
-        },
-        {
-          "type": "key",
-          "key_id": "G",
-          "lcd_preview": "000-     PRGM",
-          "explain": "To reclaim program lines back into data storage registers (in 7-byte blocks), switch to Program mode (g P/R) and clear program memory."
-        },
-        {
-          "type": "key",
-          "key_id": "RDOWN",
-          "shift": "f",
-          "function": "PRGM",
-          "lcd_preview": "P-0 r-203",
-          "explain": "Press f PRGM in Program mode (or delete lines with BSP) to release program memory in 7-byte increments back to data registers—registers are allocated/reclaimed from highest-numbered downward (pp. 62–63)."
+          "id": "reallocate_reclaim",
+          "label": "Reallocate via WSIZE / Clear PRGM",
+          "summary": "Adjust WSIZE to change register byte size, or clear program memory in PRGM mode to reclaim bytes.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "To change register width: enter bit width (1–64) and press f WSIZE",
+              "lcd_preview": "16 d",
+              "explain": "Smaller WSIZE yields more registers from the 203-byte pool (e.g. 8-bit → 203 regs; 32-bit → 50 regs; p. 67)."
+            },
+            {
+              "type": "key",
+              "key_id": "G",
+              "explain": "To erase programs and reclaim program bytes, enter PRGM mode via g P/R (on R/S)."
+            },
+            {
+              "type": "key",
+              "key_id": "RS",
+              "shift": "g",
+              "function": "P/R",
+              "lcd_preview": "000-     PRGM",
+              "explain": "Inside PRGM mode, press f PRGM (on R↓) to erase all program steps and free their bytes back to the storage pool (p. 78)."
+            }
+          ],
+          "result_state": {
+            "Memory Pool": "Reclaimed bytes immediately available as storage registers"
+          },
+          "hidden_registers_used": [
+            "WSIZE"
+          ],
+          "notes": "f CLEAR REG (on x≷y) zeroes all allocated storage registers without erasing programs (p. 67)."
         }
       ],
       "result_state": {

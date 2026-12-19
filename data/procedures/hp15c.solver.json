@@ -253,6 +253,139 @@
       },
       "hidden_registers_used": [],
       "notes": "Remember to set g RAD for trigonometric integrands (p. 196). The display setting (FIX/SCI/ENG n) directly controls the Romberg termination accuracy and runtime (p. 200 & Appendix E, p. 245)."
+    },
+    {
+      "task_id": "solver.nonlinear_systems",
+      "prerequisites": [
+        "Two methods from the Advanced Functions Handbook: (1) Nested f SOLVE for 2 equations (AFH Sec. 1, p. 15), or (2) Multivariable Newton-Raphson with finite-difference Jacobian matrix J in A and residual vector F in B (AFH Sec. 4, pp. 122–127)"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Dimension n×1 initial guess vector X in C, n×n Jacobian in A, and n×1 residual F(X) in B (e.g. 2×1 & 2×2)",
+          "lcd_preview": "C   2  1",
+          "explain": "For an n-variable nonlinear system F(x) = 0, store initial guess x₀ in column matrix C (n×1; AFH pp. 122–124)."
+        },
+        {
+          "type": "key",
+          "key_id": "G_SHIFT",
+          "lcd_preview": "000-  PRGM",
+          "explain": "Enter Program mode (g P/R) to write the residual routine LBL 0 (evaluates F(x) from C into B) and Newton step LBL A (AFH p. 124)."
+        },
+        {
+          "type": "key",
+          "key_id": "RS",
+          "shift": "g",
+          "function": "P/R",
+          "lcd_preview": "001-42,21, 0",
+          "explain": "Inside LBL A, perturb each component cⱼ by δ = 10⁻⁴ to build Jacobian columns Jᵢⱼ ≈ (Fᵢ(x+δeⱼ) − Fᵢ(x))/δ into matrix A (AFH pp. 123–125)."
+        },
+        {
+          "type": "key",
+          "key_id": "F_SHIFT",
+          "lcd_preview": "b   2  1",
+          "explain": "Designate correction matrix D (f RESULT D), recall −F (B) into Y and Jacobian J (A) into X, then press ÷ to solve J·Δx = −F!"
+        },
+        {
+          "type": "key",
+          "key_id": "DIV",
+          "lcd_preview": "d   2  1",
+          "explain": "Press ÷ to solve the linear Newton step Δx = −J⁻¹·F into matrix D via LU decomposition, then update C ← C + D (AFH p. 124)."
+        },
+        {
+          "type": "key",
+          "key_id": "F_SHIFT",
+          "lcd_preview": "1.20  -09",
+          "explain": "Check convergence with f MATRIX 8 (Frobenius norm ||Δx||F or ||F||F); repeat until ||Δx||F < tolerance. For 2 equations where y can be solved for x, you can alternatively nest one f SOLVE inside another (AFH Sec. 1, p. 15)!"
+        },
+        {
+          "type": "key",
+          "key_id": "CHS",
+          "shift": "f",
+          "function": "MATRIX",
+          "lcd_preview": "1.20  -09",
+          "explain": "Press f MATRIX 8 to check ||F(x*)||F ≈ 0, then inspect solved unknowns x₁..xₙ in matrix C via RCL C in USER mode (AFH pp. 125–127)."
+        }
+      ],
+      "result_state": {
+        "Matrix C": "Converged solution vector x* satisfying F(x*) ≈ 0",
+        "f MATRIX 8 on B": "Residual norm ||F(x*)||F confirming convergence"
+      },
+      "hidden_registers_used": [
+        "R0",
+        "R1"
+      ],
+      "notes": "HP-15C allows f SOLVE to be nested up to 2 levels deep (requires 2×5 = 10 free common-pool registers), making 2-variable coupled equations solvable directly without matrices (AFH p. 15)."
+    },
+    {
+      "task_id": "solver.double_integration",
+      "prerequisites": [
+        "HP-15C permits f ∫y to be nested 2 levels deep (outer integral calling an inner f ∫y subroutine); set f SCI 2 or f FIX 3 first to keep nested quadrature fast (AFH Sec. 2, pp. 50–62)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "G_SHIFT",
+          "lcd_preview": "000-  PRGM",
+          "explain": "Enter Program mode (g P/R) to define BOTH the outer integrand LBL A (x-variable) and inner integrand LBL 1 (y-variable) (AFH Sec. 2, pp. 55–62)."
+        },
+        {
+          "type": "key",
+          "key_id": "RS",
+          "shift": "g",
+          "function": "P/R",
+          "lcd_preview": "001-42,21,11",
+          "explain": "In LBL A: store outer variable x into R0 (STO 0), compute lower y-limit c(x), ENTER, upper y-limit d(x), then invoke f ∫y 1 and g RTN! In LBL 1: recall R0 for x, evaluate f(x, y), and g RTN."
+        },
+        {
+          "type": "key",
+          "key_id": "G_SHIFT",
+          "lcd_preview": "0.0000",
+          "explain": "Exit Program mode (g P/R) back to Run mode."
+        },
+        {
+          "type": "key",
+          "key_id": "F_SHIFT",
+          "lcd_preview": "0.0000",
+          "explain": "Set moderate display precision (e.g. f SCI 2) BEFORE running nested f ∫y—higher digits multiply inner×outer samples quadratically (AFH pp. 49–50)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_8",
+          "shift": "f",
+          "function": "SCI",
+          "lcd_preview": "0.00   00",
+          "explain": "Press f SCI 2 (3 significant digits) for fast, reliable double quadrature (AFH p. 49)."
+        },
+        {
+          "type": "input",
+          "label": "Enter outer limits a ENTER b (e.g. 0 ENTER 1)",
+          "lcd_preview": "1.00   00",
+          "explain": "Place lower x-limit a in Y and upper x-limit b in X."
+        },
+        {
+          "type": "key",
+          "key_id": "F_SHIFT",
+          "lcd_preview": "1.00   00",
+          "explain": "Press gold prefix key (f) to launch the outer integral."
+        },
+        {
+          "type": "key",
+          "key_id": "MUL",
+          "shift": "f",
+          "function": "∫y",
+          "lcd_preview": "4.17  -01",
+          "explain": "Press f ∫y A (SQRT key) to compute ∬ f(x,y) dy dx! For improper integrals ∫_a^∞ f(x) dx or endpoint singularities, split intervals or substitute u = 1/x (or x = tan u) so limits become finite (AFH pp. 50–59)."
+        }
+      ],
+      "result_state": {
+        "X": "Double integral approximation ∬ f(x, y) dy dx",
+        "Y": "Outer uncertainty bound ΔI (inspect with x≷y)"
+      },
+      "hidden_registers_used": [
+        "R0"
+      ],
+      "notes": "Because f ∫y never evaluates the integrand directly at endpoints a or b (open Romberg quadrature), mild integrable endpoint singularities like ∫₀¹ 1/√x dx converge cleanly without divide-by-zero! (AFH pp. 45, 55–56)."
     }
   ]
 }

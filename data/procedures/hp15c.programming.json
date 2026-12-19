@@ -278,6 +278,72 @@
       },
       "hidden_registers_used": [],
       "notes": "For counted loops, see f ISG (increment and skip if greater) and f DSE (decrement and skip if less or equal) in Section 10 (pp. 109–110). Four tests (x=0, TEST 0 x≠0, TEST 5 x=y, TEST 6 x≠y) also work on complex values (p. 132)."
+    },
+    {
+      "task_id": "programming.indirect_addressing",
+      "prerequisites": [
+        "Index register RI holds a register number (0–9, 10–19 for R.0–R.9, 20+ if allocated via f DIM (i)), flag number, label number, or loop counter ccccc.fffii (Owner's Handbook, Sec. 10, pp. 106–117)"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Enter target register index into X (e.g. 12 to address R.2)",
+          "lcd_preview": "12.0000",
+          "explain": "Integer part of |RI| selects the target register (0–9 = R0–R9; 10–19 = R.0–R.9; 20..dd = extended registers; p. 108)."
+        },
+        {
+          "type": "key",
+          "key_id": "STO",
+          "lcd_preview": "12.0000",
+          "explain": "Begin storing the index into permanent Index register I (p. 106)."
+        },
+        {
+          "type": "key",
+          "key_id": "TAN",
+          "shift": "f",
+          "function": "I",
+          "lcd_preview": "12.0000",
+          "explain": "STO I (abbreviated prefix—no f needed after STO/RCL) loads 12 into RI (recall anytime with RCL I; p. 106)."
+        },
+        {
+          "type": "input",
+          "label": "Enter data value to store indirectly into R12 (e.g. 3.1416)",
+          "lcd_preview": "3.1416",
+          "explain": "Place the value to store into X."
+        },
+        {
+          "type": "key",
+          "key_id": "STO",
+          "lcd_preview": "3.1416",
+          "explain": "Begin indirect store via (i) (also supports STO +, −, ×, ÷ (i) and RCL +, −, ×, ÷ (i); p. 108)."
+        },
+        {
+          "type": "key",
+          "key_id": "COS",
+          "shift": "f",
+          "function": "(i)",
+          "lcd_preview": "3.1416",
+          "explain": "STO (i) stores 3.1416 into R12 (R.2) because |INT(RI)| = 12! Press RCL (i) to recall R12, or f x≷ (i) (on 4) to swap X with R12 (pp. 108–109)."
+        },
+        {
+          "type": "key",
+          "key_id": "GTO",
+          "lcd_preview": "015-  22 25",
+          "explain": "Indirect branching: GTO I (or GSB I) jumps to label 0–9, .0–.9, or A–E (encoded as 0..24) or directly to line number −nnn when RI < 0! Also works with g SF I, g CF I, g F? I, f FIX I, and f SOLVE I (pp. 111–116)."
+        },
+        {
+          "type": "key",
+          "key_id": "F_SHIFT",
+          "lcd_preview": "016-42, 6,25",
+          "explain": "Pair RI with f ISG I (on 6) or f DSE I (on 5) using loop format ccccc.fffii (start.final_step) to walk arrays stored across consecutive registers automatically (pp. 109–111)."
+        }
+      ],
+      "result_state": {
+        "STO/RCL I": "Direct access to Index register RI",
+        "STO/RCL (i) & GTO/GSB I": "Dynamic array indexing, indirect flags/display/labels, and ISG/DSE array loops"
+      },
+      "hidden_registers_used": [],
+      "notes": "Storing a matrix descriptor in RI lets you index matrix elements indirectly with STO/RCL (i) using row/col pointers R0 and R1, enabling generic matrix subroutines (Sec. 12, p. 151)."
     }
   ]
 }

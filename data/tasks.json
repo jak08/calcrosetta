@@ -124,6 +124,21 @@
       ]
     },
     {
+      "id": "basics.memory_allocation",
+      "category": "basics",
+      "title": "Memory Status & Register/Program Partitioning",
+      "summary": "Inspect available register and program memory and reallocate the movable boundary between data storage and program/matrix pools.",
+      "formula": "MEM → dd uu pp-b;  dd → DIM (i)",
+      "tags": [
+        "memory",
+        "mem",
+        "allocation",
+        "registers",
+        "partition",
+        "dim"
+      ]
+    },
+    {
       "id": "graphing.units_convert",
       "category": "trig",
       "title": "Attach & Convert Physical Units",
@@ -136,6 +151,71 @@
         "imperial",
         "physics",
         "engineering"
+      ]
+    },
+    {
+      "id": "trig.logs_powers_parts",
+      "category": "trig",
+      "title": "Logarithms, Exponentials, Powers & Number Parts",
+      "summary": "Compute natural/common logs and antilogs (eˣ, LN, 10ˣ, LOG), powers/roots (yˣ, √x, x², 1/x), and magnitude/rounding parts (ABS, INT, FRAC, RND).",
+      "formula": "eˣ, ln(x), 10ˣ, log(x), yˣ, |x|, INT, FRAC, RND",
+      "tags": [
+        "log",
+        "ln",
+        "exp",
+        "power",
+        "sqrt",
+        "abs",
+        "int",
+        "frac",
+        "round"
+      ]
+    },
+    {
+      "id": "trig.hyperbolics",
+      "category": "trig",
+      "title": "Hyperbolic & Inverse Hyperbolic Functions",
+      "summary": "Evaluate hyperbolic sine, cosine, tangent (sinh, cosh, tanh) and their inverses (sinh⁻¹, cosh⁻¹, tanh⁻¹).",
+      "formula": "sinh x, cosh x, tanh x;  sinh⁻¹ x, cosh⁻¹ x, tanh⁻¹ x",
+      "tags": [
+        "hyperbolic",
+        "hyp",
+        "sinh",
+        "cosh",
+        "tanh",
+        "trig"
+      ]
+    },
+    {
+      "id": "trig.hms_conversion",
+      "category": "trig",
+      "title": "HMS ↔ Decimal Hours & Angle Unit Conversions",
+      "summary": "Convert between Hours/Degrees-Minutes-Seconds (H.MMSSss) and decimal hours/degrees, and convert angle values between degrees and radians.",
+      "formula": "H.MMSSss ↔ H.hhhh;  DEG ↔ RAD",
+      "tags": [
+        "hms",
+        "dms",
+        "hours",
+        "minutes",
+        "seconds",
+        "rad",
+        "deg",
+        "convert"
+      ]
+    },
+    {
+      "id": "trig.combinatorics_random",
+      "category": "trig",
+      "title": "Combinatorics (nPr, nCr, n!) & Random Numbers",
+      "summary": "Calculate permutations, combinations, and factorials (including Gamma extension), and generate or seed pseudo-random numbers in [0, 1).",
+      "formula": "P(n,r),  C(n,r),  n!,  RAN# ∈ [0,1)",
+      "tags": [
+        "probability",
+        "permutations",
+        "combinations",
+        "factorial",
+        "random",
+        "seed"
       ]
     },
     {
@@ -358,6 +438,51 @@
       ]
     },
     {
+      "id": "matrices.complex_matrices",
+      "category": "matrices",
+      "title": "Complex Matrices (Partitioned & Real-Block Transforms)",
+      "summary": "Store, transform, invert, multiply, and solve linear systems involving complex-valued matrices Z = X + iY.",
+      "formula": "Zᶜ (m×2n) ↔ Zᵖ (2m×n) ↔ Z̃ (2m×2n)",
+      "tags": [
+        "complex",
+        "matrix",
+        "partitioned",
+        "inverse",
+        "linear system"
+      ]
+    },
+    {
+      "id": "matrices.lu_norms_residuals",
+      "category": "matrices",
+      "title": "Matrix Transpose, LU Decomposition, Norms & Residuals",
+      "summary": "Compute matrix transpose (Aᵀ), transpose products (AᵀB), LU form, row/Frobenius norms, and linear-system residuals (R − YX).",
+      "formula": "Aᵀ,  AᵀB,  R − YX,  ‖A‖∞,  ‖A‖F",
+      "tags": [
+        "matrix",
+        "transpose",
+        "lu",
+        "norm",
+        "frobenius",
+        "residual",
+        "refinement"
+      ]
+    },
+    {
+      "id": "matrices.eigenvalues",
+      "category": "matrices",
+      "title": "Eigenvalues & Eigenvectors of a Symmetric Matrix",
+      "summary": "Compute real eigenvalues and orthonormal eigenvectors of a symmetric matrix via iterative similarity/Jacobi rotations or matrix decompositions.",
+      "formula": "A v = λ v  (A = Aᵀ,  Qᵀ A Q = Λ)",
+      "tags": [
+        "eigenvalue",
+        "eigenvector",
+        "symmetric",
+        "jacobi",
+        "matrix",
+        "linear algebra"
+      ]
+    },
+    {
       "id": "solver.find_root",
       "category": "solver",
       "title": "Numerical Root Finding (SOLVE f(x) = 0)",
@@ -383,6 +508,36 @@
         "calculus",
         "numerical",
         "uncertainty"
+      ]
+    },
+    {
+      "id": "solver.nonlinear_systems",
+      "category": "solver",
+      "title": "Solving Systems of Nonlinear Equations",
+      "summary": "Solve coupled nonlinear systems F(x) = 0 via nested SOLVE routines or Newton-Raphson iterations using Jacobian linear solves J·Δx = −F.",
+      "formula": "F(x) = 0;  J(xₖ) Δx = −F(xₖ)",
+      "tags": [
+        "nonlinear",
+        "system",
+        "newton",
+        "jacobian",
+        "solve",
+        "roots"
+      ]
+    },
+    {
+      "id": "solver.double_integration",
+      "category": "solver",
+      "title": "Nested / Double Integration & Improper Integrals",
+      "summary": "Evaluate double integrals via nested numerical integration calls and handle improper or singular integrands via interval splitting and change of variables.",
+      "formula": "∬ f(x,y) dy dx;  ∫_a^∞ f(x) dx",
+      "tags": [
+        "integration",
+        "double integral",
+        "nested",
+        "improper",
+        "calculus",
+        "quadrature"
       ]
     },
     {
@@ -811,6 +966,21 @@
         "test",
         "flags",
         "loop"
+      ]
+    },
+    {
+      "id": "programming.indirect_addressing",
+      "category": "programming",
+      "title": "Indirect Addressing via Index Register (I / (i))",
+      "summary": "Use the Index register I and indirect reference (i) to index storage registers, matrix descriptors, and computed GTO/GSB branches dynamically.",
+      "formula": "STO (i), RCL (i), x≷(i), GTO I, GSB I",
+      "tags": [
+        "indirect",
+        "index",
+        "register",
+        "array",
+        "pointer",
+        "programming"
       ]
     },
     {

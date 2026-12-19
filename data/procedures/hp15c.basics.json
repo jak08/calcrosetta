@@ -243,6 +243,62 @@
       },
       "hidden_registers_used": [],
       "notes": "Recall arithmetic (RCL +, −, ×, ÷) is unique among many RPN models because it preserves Y, Z, and T without triggering a stack lift. Clear all data registers to 0 with f CLEAR REG (p. 43)."
+    },
+    {
+      "task_id": "basics.memory_allocation",
+      "prerequisites": [
+        "HP-15C partitions memory into a Data Storage Pool (RI, R0, R1..Rdd) and a Common Pool (program lines, matrices, imaginary stack, SOLVE/∫y) via a movable boundary after Rdd (Owner's Handbook, App. C, pp. 213–216)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "G_SHIFT",
+          "lcd_preview": "0.0000",
+          "explain": "Press blue prefix key (g) to inspect the live memory allocation."
+        },
+        {
+          "type": "key",
+          "key_id": "RCL",
+          "shift": "g",
+          "function": "MEM",
+          "lcd_preview": "19 78 00-0",
+          "explain": "HOLD g MEM to read dd uu pp-b: highest data register (dd = 19, i.e. R.9), uncommitted common-pool registers (uu = 78 on 15c CE / 46 on original 15C), program registers (pp), and spare bytes (b; p. 215)."
+        },
+        {
+          "type": "input",
+          "label": "Enter new highest data register dd (1 ≤ dd ≤ 97 on CE, 1 ≤ dd ≤ 65 on classic; e.g. 7 to keep only R0–R7)",
+          "lcd_preview": "7.0000",
+          "explain": "Lowering dd frees registers for larger matrices (up to 8×8) and longer programs; raising dd gives more numbered data registers (pp. 215–216)."
+        },
+        {
+          "type": "key",
+          "key_id": "F_SHIFT",
+          "lcd_preview": "7.0000",
+          "explain": "Press gold prefix key (f) to begin f DIM (i)."
+        },
+        {
+          "type": "key",
+          "key_id": "SIN",
+          "shift": "f",
+          "function": "DIM",
+          "lcd_preview": "7.0000",
+          "explain": "Press f DIM (on SIN)."
+        },
+        {
+          "type": "key",
+          "key_id": "COS",
+          "shift": "f",
+          "function": "(i)",
+          "lcd_preview": "7.0000",
+          "explain": "Press (i) (on COS—abbreviated prefix after f DIM) to move the partition boundary to R7! Verify anytime with RCL f DIM (i) or hold g MEM (07 90 00-0; p. 216)."
+        }
+      ],
+      "result_state": {
+        "g MEM (hold)": "Shows dd uu pp-b (highest data reg, uncommitted regs, program regs, spare bytes)",
+        "dd f DIM (i)": "Moves boundary between Data Storage Pool and Common Pool (matrices/programs/complex)"
+      },
+      "hidden_registers_used": [],
+      "notes": "Keep dd ≥ 7 if you plan to use Σ+ statistics (which require R2–R7). Deallocating registers clears their contents only when shrinking below them (App. C, pp. 215–218)."
     }
   ]
 }

@@ -12,7 +12,6 @@
     "finance.depreciation",
     "finance.bond_price_yield",
     "finance.date_math",
-    "finance.percent_change",
     "base_n.mode_convert",
     "base_n.word_size_sign",
     "base_n.bitwise_logic",
@@ -42,11 +41,13 @@
       "chapter": "Sec. 2: Numeric, Trig, Log & Coordinate Functions",
       "tier": 1,
       "planned_tasks": [
+        { "title": "Logarithms, Exponentials, Powers & Number Parts (LN, LOG, yˣ, INT, FRAC, RND)", "task_id": "trig.logs_powers_parts" },
         { "title": "Polar ↔ Rectangular Coordinate Conversion", "task_id": "vectors.polar_to_rect" },
         { "title": "Sum Multiple Vectors (Resultant)", "task_id": "vectors.sum_resultant" },
-        { "title": "Hyperbolic & Inverse Hyperbolic Functions (HYP)", "task_id": null },
-        { "title": "HMS ↔ Decimal Hours & Percentage (% / Δ%)", "task_id": null },
-        { "title": "Combinatorics (Py,x, Cy,x, x!) & Random Numbers", "task_id": null }
+        { "title": "Hyperbolic & Inverse Hyperbolic Functions (HYP)", "task_id": "trig.hyperbolics" },
+        { "title": "HMS ↔ Decimal Hours & Angle Unit Conversions (→H.MS, →H, →RAD, →DEG)", "task_id": "trig.hms_conversion" },
+        { "title": "Percentage & Percent Change (g %, g Δ%)", "task_id": "finance.percent_change" },
+        { "title": "Combinatorics (Py,x, Cy,x, x!) & Random Numbers (RAN#)", "task_id": "trig.combinatorics_random" }
       ]
     },
     {
@@ -81,7 +82,7 @@
         { "title": "Run & Call Subroutines (GSB, R/S, g RTN)", "task_id": "programming.run_and_call" },
         { "title": "Single-Stepping & Editing (SST, g BST, GTO)", "task_id": "programming.single_step" },
         { "title": "Conditionals, Flags (0–9) & Loop Counters (ISG/DSE)", "task_id": "programming.conditionals_and_flags" },
-        { "title": "Indirect Addressing via Index Register I / (i)", "task_id": null }
+        { "title": "Indirect Addressing via Index Register I / (i)", "task_id": "programming.indirect_addressing" }
       ]
     },
     {
@@ -102,8 +103,8 @@
         { "title": "Matrix Determinant (f MATRIX 9)", "task_id": "matrices.determinant" },
         { "title": "Matrix Inverse (1/x on Descriptor)", "task_id": "matrices.inverse" },
         { "title": "Solve Linear Systems Ax = b (÷ on Descriptors)", "task_id": "matrices.solve_linear_system" },
-        { "title": "Complex Matrices (f Py,x / f Cy,x Real-Complex Transforms)", "task_id": null },
-        { "title": "LU Decomposition, Row/Frobenius Norms & Residuals", "task_id": null }
+        { "title": "Complex Matrices (f Py,x / g Cy,x / f MATRIX 2–3)", "task_id": "matrices.complex_matrices" },
+        { "title": "LU Decomposition, Transpose, Row/Frobenius Norms & Residuals", "task_id": "matrices.lu_norms_residuals" }
       ]
     },
     {
@@ -118,10 +119,10 @@
       "chapter": "App. C–E & AFH: Memory Partitioning, Advanced SOLVE/∫ & Eigenvalues",
       "tier": 3,
       "planned_tasks": [
-        { "title": "Reallocating Register/Program Memory (f DIM (i))", "task_id": null },
-        { "title": "Solving Systems of Nonlinear Equations (AFH)", "task_id": null },
-        { "title": "Nested / Double Integration & Improper Integrals (AFH)", "task_id": null },
-        { "title": "Eigenvalues & Eigenvectors Program (AFH)", "task_id": null }
+        { "title": "Reallocating Register/Program Memory (g MEM & f DIM (i))", "task_id": "basics.memory_allocation" },
+        { "title": "Solving Systems of Nonlinear Equations (AFH)", "task_id": "solver.nonlinear_systems" },
+        { "title": "Nested / Double Integration & Improper Integrals (AFH)", "task_id": "solver.double_integration" },
+        { "title": "Eigenvalues & Eigenvectors Program (AFH)", "task_id": "matrices.eigenvalues" }
       ]
     }
   ]

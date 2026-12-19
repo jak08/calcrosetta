@@ -1,0 +1,318 @@
+{
+  "pack_id": "hp15c.trig",
+  "calculator_id": "hp15c",
+  "topic": "Logs, Powers & Number Parts, Hyperbolics, HMS & Angle Conversions, Percentages, Combinatorics & Random Numbers",
+  "manual_reference": "HP 15c Collector's Edition Owner's Handbook: Numeric Functions (Sec. 2, pp. 21–31), Probability & Random Numbers (Sec. 4, pp. 47–49)",
+  "procedures": [
+    {
+      "task_id": "trig.logs_powers_parts",
+      "prerequisites": [
+        "Standard Run mode; unary functions replace X (saving prior X in LAST X), and yˣ operates on Y (base) and X (exponent) (Owner's Handbook, Sec. 2, pp. 21–29)"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Enter positive value x (e.g. 45)",
+          "lcd_preview": "45.0000",
+          "explain": "Key in the argument into X."
+        },
+        {
+          "type": "key",
+          "key_id": "G_SHIFT",
+          "lcd_preview": "45.0000",
+          "explain": "Press blue prefix key (g) for logarithms, x², ABS, INT, or RND."
+        },
+        {
+          "type": "key",
+          "key_id": "EX",
+          "shift": "g",
+          "function": "LN",
+          "lcd_preview": "3.8067",
+          "explain": "g LN computes natural logarithm ln(45) = 3.8067 (press unshifted eˣ for antilog eˣ; press g LOG / 10ˣ for base-10 log/antilog; p. 28)."
+        },
+        {
+          "type": "input",
+          "label": "For powers yˣ: enter base y, press ENTER, enter exponent x (e.g. 2 ENTER 10)",
+          "lcd_preview": "10.0000",
+          "explain": "Place base in Y and exponent in X (p. 29)."
+        },
+        {
+          "type": "key",
+          "key_id": "YX",
+          "lcd_preview": "1,024.0000",
+          "explain": "Computes yˣ (e.g. 2¹⁰ = 1024; for x-th root y^(1/x), press 1/x then yˣ; pp. 22, 29)."
+        },
+        {
+          "type": "key",
+          "key_id": "G_SHIFT",
+          "lcd_preview": "-12.3456",
+          "explain": "Press blue prefix key (g) to take absolute value (g ABS on CHS), integer part (g INT on STO), or round internally to displayed digits (g RND on x≷y; pp. 22–23)."
+        },
+        {
+          "type": "key",
+          "key_id": "STO",
+          "shift": "g",
+          "function": "INT",
+          "lcd_preview": "-12.0000",
+          "explain": "g INT truncates the fractional part toward zero (leaving −12). Press f FRAC (on STO) instead to extract only the fractional part (−0.3456; p. 23)."
+        }
+      ],
+      "result_state": {
+        "Logs / Antilogs": "g LN / eˣ (base e), g LOG / 10ˣ (base 10)",
+        "Parts & Rounding": "g ABS (|x|), g INT (integer part), f FRAC (fractional part), g RND (internal round)"
+      },
+      "hidden_registers_used": [],
+      "notes": "All logarithmic, exponential, and power keys automatically extend to Complex mode when Flag 8 (C annunciator) is active (Sec. 11, p. 129)."
+    },
+    {
+      "task_id": "trig.hyperbolics",
+      "prerequisites": [
+        "Hyperbolic functions are independent of DEG/RAD/GRAD angle mode (Owner's Handbook, Sec. 2, p. 28)"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Enter argument x (e.g. 1.5)",
+          "lcd_preview": "1.5000",
+          "explain": "Place x into the X-register."
+        },
+        {
+          "type": "key",
+          "key_id": "F_SHIFT",
+          "lcd_preview": "1.5000",
+          "explain": "Press gold prefix key (f) to select forward hyperbolic functions."
+        },
+        {
+          "type": "key",
+          "key_id": "GTO",
+          "shift": "f",
+          "function": "HYP",
+          "lcd_preview": "1.5000",
+          "explain": "Press f HYP followed immediately by SIN, COS, or TAN (p. 28)."
+        },
+        {
+          "type": "key",
+          "key_id": "SIN",
+          "lcd_preview": "2.1293",
+          "explain": "Computes sinh(1.5) = 2.1293 (COS computes cosh x; TAN computes tanh x; p. 28)."
+        },
+        {
+          "type": "key",
+          "key_id": "G_SHIFT",
+          "lcd_preview": "2.1293",
+          "explain": "Press blue prefix key (g) for inverse hyperbolic functions."
+        },
+        {
+          "type": "key",
+          "key_id": "GTO",
+          "shift": "g",
+          "function": "HYP⁻¹",
+          "lcd_preview": "2.1293",
+          "explain": "Press g HYP⁻¹ followed by SIN, COS, or TAN (p. 28)."
+        },
+        {
+          "type": "key",
+          "key_id": "SIN",
+          "lcd_preview": "1.5000",
+          "explain": "Computes sinh⁻¹(2.1293) = 1.5000 (cosh⁻¹ requires x ≥ 1; tanh⁻¹ requires |x| < 1 in real mode; p. 28)."
+        }
+      ],
+      "result_state": {
+        "f HYP {SIN|COS|TAN}": "sinh x, cosh x, tanh x",
+        "g HYP⁻¹ {SIN|COS|TAN}": "sinh⁻¹ x, cosh⁻¹ x, tanh⁻¹ x"
+      },
+      "hidden_registers_used": [],
+      "notes": "In Complex mode (C annunciator lit), f HYP and g HYP⁻¹ evaluate full complex hyperbolic functions without domain restrictions (Sec. 11, p. 129)."
+    },
+    {
+      "task_id": "trig.hms_conversion",
+      "prerequisites": [
+        "HMS format packs Hours (or Degrees), Minutes, and Seconds as H.MMSSss (e.g. 1.14042 = 1h 14m 04.2s; Owner's Handbook, Sec. 2, pp. 25–27)"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Enter decimal hours or degrees (e.g. 1.2345)",
+          "lcd_preview": "1.2345",
+          "explain": "Key in the decimal value into X (p. 26)."
+        },
+        {
+          "type": "key",
+          "key_id": "F_SHIFT",
+          "lcd_preview": "1.2345",
+          "explain": "Press gold prefix key (f) to convert decimal hours/degrees → H.MMSSss."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_2",
+          "shift": "f",
+          "function": "→H.MS",
+          "lcd_preview": "1.1404",
+          "explain": "f →H.MS converts 1.2345 hr → 1h 14m 04.2s (displayed as 1.1404 in FIX 4; hold f PREFIX to inspect all digits 1140420000; p. 26)."
+        },
+        {
+          "type": "key",
+          "key_id": "G_SHIFT",
+          "lcd_preview": "1.1404",
+          "explain": "Press blue prefix key (g) to convert H.MMSSss back to decimal hours/degrees (required before adding/subtracting times or taking trig functions; p. 26)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_2",
+          "shift": "g",
+          "function": "→H",
+          "lcd_preview": "1.2345",
+          "explain": "g →H converts 1.14042 → 1.2345 decimal hours/degrees (p. 26)."
+        },
+        {
+          "type": "key",
+          "key_id": "F_SHIFT",
+          "lcd_preview": "45.0000",
+          "explain": "To convert an angle value directly between degrees and radians (independent of active trig mode), press f →RAD or g →DEG on key 3 (p. 25)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_3",
+          "shift": "f",
+          "function": "→RAD",
+          "lcd_preview": "0.7854",
+          "explain": "f →RAD converts 45° → 0.7854 rad (π/4); press g →DEG (on 3) to convert radians back to degrees (p. 25)."
+        }
+      ],
+      "result_state": {
+        "f →H.MS / g →H": "Decimal hours/degrees ↔ H.MMSSss",
+        "f →RAD / g →DEG": "Degrees ↔ Radians angle conversion"
+      },
+      "hidden_registers_used": [],
+      "notes": "To add or subtract two H.MMSSss times/angles, convert both with g →H, press + or −, then convert the result back with f →H.MS (p. 26)."
+    },
+    {
+      "task_id": "finance.percent_change",
+      "prerequisites": [
+        "HP-15C preserves the base value in Y during g % and g Δ% so markup/discount net totals require only a single + or − keystroke (Owner's Handbook, Sec. 2, pp. 29–31)"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Enter base value y (e.g. 250) and press ENTER",
+          "lcd_preview": "250.0000",
+          "explain": "Place base amount into Y."
+        },
+        {
+          "type": "input",
+          "label": "Enter percentage rate x (e.g. 8.5 for 8.5%)",
+          "lcd_preview": "8.5000",
+          "explain": "Key percentage rate into X."
+        },
+        {
+          "type": "key",
+          "key_id": "G_SHIFT",
+          "lcd_preview": "8.5000",
+          "explain": "Press blue prefix key (g) for percentage calculation."
+        },
+        {
+          "type": "key",
+          "key_id": "YX",
+          "shift": "g",
+          "function": "%",
+          "lcd_preview": "21.2500",
+          "explain": "g % computes x% of y = 21.2500 WITHOUT dropping Y! Press + immediately for net markup (271.25) or − for net discount (228.75; p. 30)."
+        },
+        {
+          "type": "input",
+          "label": "For percent change Δ%: enter old value y, ENTER, new value x (e.g. 80 ENTER 92)",
+          "lcd_preview": "92.0000",
+          "explain": "Place old/reference value in Y and new value in X (p. 30)."
+        },
+        {
+          "type": "key",
+          "key_id": "G_SHIFT",
+          "lcd_preview": "92.0000",
+          "explain": "Press blue prefix key (g) for percent difference Δ%."
+        },
+        {
+          "type": "key",
+          "key_id": "INV",
+          "shift": "g",
+          "function": "Δ%",
+          "lcd_preview": "15.0000",
+          "explain": "g Δ% computes 100·(x − y)/y = +15.0000% while preserving old value y in Y (p. 30). For % of total (%T, not a dedicated key on HP-15C), compute part ÷ total × 100."
+        }
+      ],
+      "result_state": {
+        "g %": "X = y·(x/100), Y = original base y (ready for + or −)",
+        "g Δ%": "X = 100·(x − y)/y, Y = original reference y"
+      },
+      "hidden_registers_used": [],
+      "notes": "Because g % leaves base y in Y, chaining tax or markup takes just two steps: base ENTER rate g % + (p. 30)."
+    },
+    {
+      "task_id": "trig.combinatorics_random",
+      "prerequisites": [
+        "For Py,x and Cy,x enter total items n into Y first, then selection size r into X; f x! also evaluates Γ(x+1) for non-integers! (Owner's Handbook, Sec. 2 p. 23 & Sec. 4 pp. 47–49)"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Enter n into Y (e.g. 52 ENTER) and r into X (e.g. 4)",
+          "lcd_preview": "4.0000",
+          "explain": "Place pool size y = 52 in Y and sample size x = 4 in X (p. 48)."
+        },
+        {
+          "type": "key",
+          "key_id": "G_SHIFT",
+          "lcd_preview": "4.0000",
+          "explain": "Press blue prefix key (g) for combinations Cy,x (or gold f for ordered permutations Py,x on +)."
+        },
+        {
+          "type": "key",
+          "key_id": "ADD",
+          "shift": "g",
+          "function": "Cy,x",
+          "lcd_preview": "270,725.0000",
+          "explain": "g Cy,x computes C(52, 4) = 270,725 four-card hands (press f Py,x on + for ordered permutations P(y, x); pp. 47–48)."
+        },
+        {
+          "type": "input",
+          "label": "For factorial / Gamma: enter x (e.g. 6, or 0.5 for Γ(1.5) = √π/2)",
+          "lcd_preview": "6.0000",
+          "explain": "Enter any nonnegative integer up to 69—or any non-integer > −1 for the Gamma function Γ(x + 1) (p. 23)."
+        },
+        {
+          "type": "key",
+          "key_id": "F_SHIFT",
+          "lcd_preview": "6.0000",
+          "explain": "Press gold prefix key (f)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_0",
+          "shift": "f",
+          "function": "x!",
+          "lcd_preview": "720.0000",
+          "explain": "f x! returns 6! = 720 (or Γ(x + 1) for fractional inputs; p. 23)."
+        },
+        {
+          "type": "key",
+          "key_id": "F_SHIFT",
+          "lcd_preview": "720.0000",
+          "explain": "Press gold prefix key (f) to generate a uniform pseudo-random number in [0, 1)."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "shift": "f",
+          "function": "RAN#",
+          "lcd_preview": "0.2386",
+          "explain": "f RAN# lifts the stack and returns a pseudo-random r ∈ [0, 1). To set a reproducible seed s, enter s and press STO f RAN# (recall current seed via RCL f RAN#; pp. 48–49)."
+        }
+      ],
+      "result_state": {
+        "f Py,x / g Cy,x": "Permutations P(y,x) and Combinations C(y,x)",
+        "f x! / f RAN#": "Factorial / Γ(x+1) and seedable uniform random number [0, 1)"
+      },
+      "hidden_registers_used": [],
+      "notes": "In Matrix mode, f Py,x and g Cy,x double as the complex matrix transforms Zᶜ ↔ Zᵖ when X holds a matrix descriptor (Sec. 12, p. 163)."
+    }
+  ]
+}

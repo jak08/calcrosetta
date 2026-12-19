@@ -357,6 +357,225 @@
         "R1"
       ],
       "notes": "Because ÷ converts A into its LU form, A cannot be the result matrix (p. 156). You can solve multiple right-hand-side columns simultaneously by making B an n × k matrix (pp. 156–158)."
+    },
+    {
+      "task_id": "matrices.complex_matrices",
+      "prerequisites": [
+        "Complex mode (Flag 8) does NOT need to be active! HP-15C represents an m×n complex matrix Z = X + iY using real matrices in Complex form Zᶜ (m×2n interleaved Re,Im), Partitioned form Zᵖ (2m×n stacked X over Y), or Block form Z̃ (2m×2n) (Owner's Handbook, Sec. 12, pp. 161–169)"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Dimension m×2n matrix A (e.g. 2 ENTER 4 f DIM A) and enter interleaved [Re, Im] elements (Zᶜ) in USER mode",
+          "lcd_preview": "A   2  4",
+          "explain": "For a 2×2 complex matrix Z = [[4+3i, 7−2i], [1+5i, 3+8i]], store [4, 3, 7, −2; 1, 5, 3, 8] in A (2×4) and recall descriptor RCL MATRIX A (pp. 162–163)."
+        },
+        {
+          "type": "key",
+          "key_id": "F_SHIFT",
+          "lcd_preview": "A   2  4",
+          "explain": "Press gold prefix key (f) to transform Zᶜ (m×2n) → Partitioned form Zᵖ (2m×n, real block X over imaginary block Y)."
+        },
+        {
+          "type": "key",
+          "key_id": "ADD",
+          "shift": "f",
+          "function": "Py,x",
+          "lcd_preview": "A   4  2",
+          "explain": "f Py,x transforms A from Zᶜ (2×4) into Zᵖ (4×2) in place! (Press g Cy,x on + anytime to transform Zᵖ back to Zᶜ; pp. 163–164)."
+        },
+        {
+          "type": "key",
+          "key_id": "F_SHIFT",
+          "lcd_preview": "A   4  2",
+          "explain": "Press gold prefix key (f) to expand Zᵖ (2m×n) into real-block form Z̃ (2m×2n = [[X, −Y], [Y, X]]) required for inversion, multiplication, or solving Z·W = B."
+        },
+        {
+          "type": "key",
+          "key_id": "CHS",
+          "shift": "f",
+          "function": "MATRIX",
+          "explain": "Invoke f MATRIX 2 (Zᵖ → Z̃; p. 165)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_2",
+          "lcd_preview": "A   4  4",
+          "explain": "A is now Z̃ (4×4). Designate result matrix B (f RESULT B) and press 1/x to compute (Z̃)⁻¹ = (Z⁻¹)~ into B (or recall Bᵖ in Y, Ã in X, and press ÷ to solve Z·W = B; pp. 165–168)."
+        },
+        {
+          "type": "key",
+          "key_id": "INV",
+          "lcd_preview": "b   4  4",
+          "explain": "Computes (Z⁻¹)~ into result matrix B (4×4; p. 166)."
+        },
+        {
+          "type": "key",
+          "key_id": "F_SHIFT",
+          "lcd_preview": "b   4  4",
+          "explain": "Convert the 4×4 result matrix B back from Z̃ form to compact Partitioned form Zᵖ (4×2) using f MATRIX 3."
+        },
+        {
+          "type": "key",
+          "key_id": "CHS",
+          "shift": "f",
+          "function": "MATRIX",
+          "explain": "Invoke f MATRIX 3 (Z̃ → Zᵖ; p. 166)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_3",
+          "lcd_preview": "b   4  2",
+          "explain": "Result matrix B now holds Re(Z⁻¹) in rows 1–2 and Im(Z⁻¹) in rows 3–4 (press g Cy,x if you prefer interleaved Zᶜ form; p. 166)."
+        }
+      ],
+      "result_state": {
+        "f Py,x / g Cy,x": "Transforms between interleaved Zᶜ (m×2n) and partitioned Zᵖ (2m×n)",
+        "f MATRIX 2 / 3": "Transforms between Zᵖ (2m×n) and block-real Z̃ (2m×2n) for 1/x, ×, and ÷"
+      },
+      "hidden_registers_used": [],
+      "notes": "For complex determinant det(Z): transform to Z̃ (f MATRIX 2), run f MATRIX 9 to get |det(Z)|² or use the AFH Sec. 4 complex LU routine (pp. 128–130)."
+    },
+    {
+      "task_id": "matrices.lu_norms_residuals",
+      "prerequisites": [
+        "Matrices dimensioned and populated in A–E; recall matrix descriptors into X (and Y) via RCL MATRIX A..E (Owner's Handbook, Sec. 12, pp. 151–160)"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Recall descriptor of matrix A into X (RCL MATRIX A)",
+          "lcd_preview": "A   2  3",
+          "explain": "Place the target matrix descriptor in X (p. 151)."
+        },
+        {
+          "type": "key",
+          "key_id": "F_SHIFT",
+          "lcd_preview": "A   2  3",
+          "explain": "Press gold prefix key (f) to access the f MATRIX 4–9 linear-algebra operations."
+        },
+        {
+          "type": "key",
+          "key_id": "CHS",
+          "shift": "f",
+          "function": "MATRIX",
+          "explain": "Invoke f MATRIX 4 to transpose A in place (or f MATRIX 5 with Y and X descriptors to compute Yᵀ·X → RESULT; pp. 151, 155)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_4",
+          "lcd_preview": "A   3  2",
+          "explain": "f MATRIX 4 transposes A in place (2×3 → 3×2). Press f MATRIX 7 for Row Norm ||A||∞ (max absolute row sum) or f MATRIX 8 for Frobenius/Euclidean Norm ||A||F = √(Σaᵢⱼ²) (pp. 152–153)."
+        },
+        {
+          "type": "key",
+          "key_id": "F_SHIFT",
+          "lcd_preview": "A   3  2",
+          "explain": "Compute Frobenius norm ||A||F via f MATRIX 8 (useful for checking condition number κ = ||A||·||A⁻¹||; AFH p. 98)."
+        },
+        {
+          "type": "key",
+          "key_id": "CHS",
+          "shift": "f",
+          "function": "MATRIX",
+          "explain": "Invoke f MATRIX 8 (Frobenius norm)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_8",
+          "lcd_preview": "11.1803",
+          "explain": "Returns scalar Frobenius norm ||A||F in X without altering matrix A (p. 153)."
+        },
+        {
+          "type": "key",
+          "key_id": "F_SHIFT",
+          "lcd_preview": "C   2  1",
+          "explain": "Residual & Iterative Refinement (p. 159 & AFH p. 119): put copy of B in RESULT matrix (f RESULT B), put A in Y and candidate solution X̂ in X, then press f MATRIX 6!"
+        },
+        {
+          "type": "key",
+          "key_id": "CHS",
+          "shift": "f",
+          "function": "MATRIX",
+          "explain": "Invoke f MATRIX 6 (Residual = R − Y·X computed with extra internal guard digits!)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_6",
+          "lcd_preview": "b   2  1",
+          "explain": "f MATRIX 6 overwrites RESULT with residual R = B − A·X̂ (using 13-digit internal accumulation!). Solve A·ΔX = R using LU matrix A-- (÷) and add ΔX to X̂ for full 10-digit accuracy (OH p. 159; AFH pp. 119–121)."
+        }
+      ],
+      "result_state": {
+        "f MATRIX 4 / 5": "In-place transpose Aᵀ and transpose product Yᵀ·X → RESULT",
+        "f MATRIX 6 / 7 / 8": "Residual R − Y·X (13-digit internal), Row Norm ||A||∞, Frobenius Norm ||A||F"
+      },
+      "hidden_registers_used": [],
+      "notes": "After ÷ or f MATRIX 9, matrix A displays with dashes (A--) indicating LU form; reuse A-- directly with ÷ or 1/x without re-factoring (OH p. 160; AFH p. 96)."
+    },
+    {
+      "task_id": "matrices.eigenvalues",
+      "prerequisites": [
+        "Symmetric real n×n matrix A (A = Aᵀ) stored in matrix A (requires allocating memory via f DIM (i) for n > 4; HP-15C Advanced Functions Handbook, Sec. 4, pp. 148–159)"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Dimension & enter symmetric n×n matrix A (e.g. 3×3) via f DIM A and USER mode",
+          "lcd_preview": "A   3  3",
+          "explain": "Store symmetric real matrix A in matrix A (verify A = Aᵀ; AFH p. 148)."
+        },
+        {
+          "type": "key",
+          "key_id": "F_SHIFT",
+          "lcd_preview": "A   3  3",
+          "explain": "For eigenvectors, initialize an n×n identity matrix in B (set diagonal bᵢᵢ = 1, off-diagonals = 0; AFH pp. 119, 154)."
+        },
+        {
+          "type": "key",
+          "key_id": "SIN",
+          "shift": "f",
+          "function": "DIM",
+          "explain": "Dimension eigenvector accumulator matrix B to n×n (f DIM B) and initialize B = I."
+        },
+        {
+          "type": "key",
+          "key_id": "G_SHIFT",
+          "lcd_preview": "000-  PRGM",
+          "explain": "Enter Program mode (g P/R) to key in the AFH Cyclic Jacobi Similarity Rotation routine (AFH pp. 148–157)."
+        },
+        {
+          "type": "key",
+          "key_id": "RS",
+          "shift": "g",
+          "function": "P/R",
+          "lcd_preview": "001-42,21,11",
+          "explain": "Each Jacobi sweep scans off-diagonal elements aₚq (p < q), computes rotation angle θ = ½ arctan(2aₚq / (aₚₚ − aqq)) via g →P, applies orthogonal similarity A ← Gᵀ A G in place, and accumulates Q ← Q·G in B (AFH pp. 149–156)."
+        },
+        {
+          "type": "key",
+          "key_id": "F_SHIFT",
+          "lcd_preview": "3.0000  USER",
+          "explain": "Switch back to Run mode (g P/R), enable f USER, and press A (SQRT key) to run sweeps until off-diagonal norm vanishes."
+        },
+        {
+          "type": "key",
+          "key_id": "RCL",
+          "shift": "f",
+          "function": "USER",
+          "lcd_preview": "A   3  3  USER",
+          "explain": "When converged, the diagonal entries a₁₁, a₂₂, …, aₙₙ of A are the exact real eigenvalues λ₁..λₙ, and the columns of B are the corresponding orthonormal eigenvectors! Check residuals via f MATRIX 6 (AFH pp. 152, 157)."
+        }
+      ],
+      "result_state": {
+        "Diagonal of A": "Real eigenvalues λ₁, λ₂, …, λₙ of symmetric matrix A",
+        "Columns of B": "Orthonormal eigenvectors v₁, v₂, …, vₙ (A·vᵢ = λᵢ·vᵢ)"
+      },
+      "hidden_registers_used": [
+        "R0",
+        "R1"
+      ],
+      "notes": "For a quick 2×2 or 3×3 characteristic polynomial check without the full Jacobi program, evaluate det(A − λI) = 0 using f MATRIX 9 inside a short f SOLVE subroutine! (AFH Sec. 4, pp. 148–159)."
     }
   ]
 }

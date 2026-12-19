@@ -1,0 +1,164 @@
+{
+  "version": "1.0.0",
+  "track": "algebra",
+  "lessons": [
+    {
+      "id": "logarithms-ph-decibels",
+      "title": "Logarithms, pH & Decibels",
+      "track": "algebra",
+      "tier": "Core",
+      "order": 1,
+      "tags": ["chemistry", "physics"],
+      "category": "Algebra & Functions",
+      "difficulty": "Beginner",
+      "scenario": "Base-10 logarithms (log₁₀), natural logarithms (ln), and exponential powers govern chemistry acidity scales, audio/RF decibels, and radioactive decay. Practice all three log/exponential workflows on your calculator.",
+      "steps": [
+        {
+          "prompt": "An aqueous buffer solution has a hydronium ion concentration of [H⁺] = 3.4 × 10⁻⁵ M. Compute its acidity pH = −log₁₀([H⁺]).",
+          "task_ids": ["trig.logs_powers_parts"],
+          "expected_answer": 4.47,
+          "tolerance": 0.02,
+          "unit": "pH",
+          "answer_format": "number",
+          "hint": "Use base-10 LOG (not natural LN!) on 3.4E-5 and negate the sign: −log₁₀(3.4×10⁻⁵) ≈ 4.4685."
+        },
+        {
+          "prompt": "An RF amplifier boosts an input signal of P_in = 2.5 mW to P_out = 80.0 mW. Compute the power gain in decibels: G = 10 · log₁₀(P_out / P_in).",
+          "task_ids": ["trig.logs_powers_parts"],
+          "expected_answer": 15.05,
+          "tolerance": 0.03,
+          "unit": "dB",
+          "answer_format": "number",
+          "hint": "First divide 80 ÷ 2.5 = 32, take LOG (base 10), then multiply by 10 → 15.0515 dB."
+        },
+        {
+          "prompt": "A medical radioisotope starts at N₀ = 500 mg with a half-life of T½ = 6.0 hours. How many milligrams remain after t = 14.0 hours? Use N(t) = N₀ · (0.5)^(t / T½).",
+          "task_ids": ["trig.logs_powers_parts"],
+          "expected_answer": 99.21,
+          "tolerance": 0.05,
+          "unit": "mg",
+          "answer_format": "number",
+          "hint": "Compute the exponent 14 ÷ 6 ≈ 2.3333 first (or wrap in parentheses), raise 0.5 to that power using yˣ / xʸ, and multiply by 500 → 99.21 mg."
+        }
+      ]
+    },
+    {
+      "id": "evaluating-formulas-function-tables",
+      "title": "Evaluating Formulas & Function Tables",
+      "track": "algebra",
+      "tier": "Core",
+      "order": 2,
+      "tags": ["physics", "data"],
+      "category": "Algebra & Functions",
+      "difficulty": "Beginner",
+      "scenario": "When checking the same physical formula across multiple test inputs or scanning a polynomial for zero crossings, your calculator's expression evaluator (CALC / expr-eval / EQN / Solve) and Function Table generator save massive time and prevent typos.",
+      "steps": [
+        {
+          "prompt": "Evaluate the vertical projectile height formula y(t) = y₀ + v₀·t − 0.5·g·t² at y₀ = 1.8 m, v₀ = 22.0 m/s, g = 9.81 m/s², and time t = 1.5 s.",
+          "task_ids": ["solver.expr_eval"],
+          "expected_answer": 23.76,
+          "tolerance": 0.03,
+          "unit": "m",
+          "answer_format": "number",
+          "hint": "Substitute y₀ = 1.8, v₀ = 22, g = 9.81, t = 1.5 into your calculator's expression evaluator or directly: 1.8 + 22(1.5) − 0.5(9.81)(2.25) = 23.76375 m."
+        },
+        {
+          "prompt": "Generate a function table for f(x) = x³ − 4x² + x + 6 from x = 0 to x = 4 in steps of 0.5 (you'll spot zero crossings at x = 2 and x = 3!). Read the table value f(2.5).",
+          "task_ids": ["solver.function_table", "solver.expr_eval"],
+          "expected_answer": -0.875,
+          "tolerance": 0.01,
+          "answer_format": "number",
+          "hint": "Enter f(x) = x³ − 4x² + x + 6 in Table mode (Start 0, End 4, Step 0.5) and scroll to x = 2.5 → 15.625 − 25 + 2.5 + 6 = −0.875."
+        }
+      ]
+    },
+    {
+      "id": "quadratic-polynomial-roots",
+      "title": "Quadratic & Polynomial Roots",
+      "track": "algebra",
+      "tier": "Core",
+      "order": 3,
+      "tags": ["physics"],
+      "category": "Algebra & Functions",
+      "difficulty": "Intermediate",
+      "scenario": "Finding exact landing times of projectiles and real roots of higher-degree equations is where polynomial and numerical root solvers (SOLVE / Poly-Solv / Equation app) shine over hand factoring.",
+      "steps": [
+        {
+          "prompt": "A ball launched from 1.8 m height follows y(t) = −4.905·t² + 22.0·t + 1.8. Use your calculator's root solver (or polynomial solver) to find the positive flight time t when the ball hits the ground (y = 0).",
+          "task_ids": ["solver.find_root"],
+          "expected_answer": 4.57,
+          "tolerance": 0.02,
+          "unit": "s",
+          "answer_format": "number",
+          "hint": "Solve −4.905t² + 22t + 1.8 = 0 with a positive initial guess (e.g., t = 4 or 5) to avoid the negative root (−0.08 s) → t ≈ 4.5656 s."
+        },
+        {
+          "prompt": "Solve Wallis's classic cubic equation x³ − 2x − 5 = 0 for its unique real root using SOLVE or your cubic polynomial solver.",
+          "task_ids": ["solver.find_root"],
+          "expected_answer": 2.0946,
+          "tolerance": 0.005,
+          "answer_format": "number",
+          "hint": "At x = 2, 2³ − 4 − 5 = −1; at x = 3, 27 − 6 − 5 = +16. Seed SOLVE near x = 2 (or enter coefficients 1, 0, −2, −5 in Poly-Solv) → 2.09455."
+        }
+      ]
+    },
+    {
+      "id": "solving-2x2-nonlinear-systems",
+      "title": "Solving 2×2 & Nonlinear Systems",
+      "track": "algebra",
+      "tier": "Applied",
+      "order": 4,
+      "tags": ["physics", "finance"],
+      "category": "Algebra & Functions",
+      "difficulty": "Intermediate",
+      "scenario": "Balancing supply mixtures requires solving 2×2 linear systems, while finding where a linear trajectory crosses a circular boundary requires a nonlinear system solver (or algebraic substitution into SOLVE).",
+      "steps": [
+        {
+          "prompt": "Solve the 2×2 linear system representing two production batches: 3x + 2y = 46 and 5x − 2y = 34. Enter the value of x.",
+          "task_ids": ["matrices.solve_linear_system"],
+          "expected_answer": 10,
+          "tolerance": 0.01,
+          "answer_format": "number",
+          "hint": "Use your 2×2 Simultaneous Equation / Linear Solver with [[3, 2], [5, −2]] and [46, 34] (notice adding the two equations directly gives 8x = 80 → x = 10, y = 8)."
+        },
+        {
+          "prompt": "Find the first-quadrant (x > 0, y > 0) intersection of the circle x² + y² = 16 and the line x − y = 1. Enter the x-coordinate of the intersection.",
+          "task_ids": ["solver.nonlinear_systems", "solver.find_root"],
+          "expected_answer": 3.284,
+          "tolerance": 0.01,
+          "answer_format": "number",
+          "hint": "Enter both equations in a multi-equation solver (seed x = 3, y = 2), or substitute y = x − 1 to solve 2x² − 2x − 15 = 0 → x = (1 + √31)/2 ≈ 3.2839."
+        }
+      ]
+    },
+    {
+      "id": "inequalities-symbolic-simplification",
+      "title": "Inequalities & Symbolic Simplification",
+      "track": "algebra",
+      "tier": "Applied",
+      "order": 5,
+      "tags": ["data"],
+      "category": "Algebra & Functions",
+      "difficulty": "Intermediate",
+      "scenario": "Operating envelopes and stability regions are defined by polynomial inequalities, while factored/expanded algebraic forms let you check equivalence quickly on both scientific inequality solvers and CAS machines.",
+      "steps": [
+        {
+          "prompt": "Solve the quadratic inequality x² − 5x + 3 < 0 (valid over the open interval a < x < b). Enter the upper boundary root b.",
+          "task_ids": ["solver.inequalities", "solver.find_root"],
+          "expected_answer": 4.303,
+          "tolerance": 0.01,
+          "answer_format": "number",
+          "hint": "Use your Inequality Solver (or find the roots of x² − 5x + 3 = 0): the interval is (5 − √13)/2 < x < (5 + √13)/2 ≈ 0.697 < x < 4.3028."
+        },
+        {
+          "prompt": "Expand the product P(x) = (2x − 3)(x² + 4x − 1) (to 2x³ + 5x² − 14x + 3) and evaluate P(2.5) to confirm numerical equivalence.",
+          "task_ids": ["cas.simplify_expand_factor", "solver.expr_eval"],
+          "expected_answer": 30.5,
+          "tolerance": 0.02,
+          "answer_format": "number",
+          "hint": "At x = 2.5, (5 − 3)(6.25 + 10 − 1) = 2 × 15.25 = 30.5; check the expanded form 2(15.625) + 5(6.25) − 14(2.5) + 3 = 31.25 + 31.25 − 35 + 3 = 30.5."
+        }
+      ]
+    }
+  ]
+}

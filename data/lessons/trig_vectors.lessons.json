@@ -3,11 +3,73 @@
   "track": "trig_vectors",
   "lessons": [
     {
+      "id": "right-triangle-oblique-surveying",
+      "title": "Right-Triangle & Oblique Surveying",
+      "track": "trig_vectors",
+      "tier": "Foundations",
+      "order": 1,
+      "tags": ["physics"],
+      "category": "Trig, Vectors & Complex",
+      "difficulty": "Beginner",
+      "scenario": "A field surveyor measures a horizontal baseline of 85.0 m from the base of a radio mast and sights the top at an elevation angle of 28° 42′ 18″. Meanwhile, a 110.0 m guy wire is anchored 64.0 m from the mast's base. Use Degrees mode, DMS entry, and inverse trig to verify both geometry measurements.",
+      "steps": [
+        {
+          "prompt": "Ensure your calculator is in Degrees mode, convert 28° 42′ 18″ (28.705°) as needed, and compute the mast height h = 85.0 · tan(28° 42′ 18″).",
+          "task_ids": ["basics.angle_modes", "trig.hms_conversion"],
+          "expected_answer": 46.55,
+          "tolerance": 0.05,
+          "unit": "m",
+          "answer_format": "number",
+          "hint": "First confirm DEG mode! Convert 28° 42′ 18″ → 28.705°, then compute 85 × tan(28.705°) ≈ 46.546 m."
+        },
+        {
+          "prompt": "A 110.0 m guy wire runs straight from the ground anchor (64.0 m horizontally from the base) to the mast. Use inverse cosine arccos(64 / 110) to find the angle the guy wire makes with the horizontal ground (in degrees).",
+          "task_ids": ["basics.angle_modes"],
+          "expected_answer": 54.42,
+          "tolerance": 0.05,
+          "unit": "°",
+          "answer_format": "number",
+          "hint": "In Degrees mode, compute cos⁻¹(64 ÷ 110) ≈ 54.421°."
+        }
+      ]
+    },
+    {
+      "id": "polar-rectangular-decomposition",
+      "title": "Polar ↔ Rectangular Decomposition",
+      "track": "trig_vectors",
+      "tier": "Core",
+      "order": 2,
+      "tags": ["physics", "circuits"],
+      "category": "Trig, Vectors & Complex",
+      "difficulty": "Beginner",
+      "scenario": "Built-in Polar ↔ Rectangular conversion functions (→R / →P, Rec / Pol, or phasor ∠) compute both vector components simultaneously and automatically resolve the correct quadrant (unlike naive arctan(y/x)).",
+      "steps": [
+        {
+          "prompt": "A projectile is launched at speed v = 36.0 m/s at an elevation angle of 52.0° (Degrees mode). Decompose it into rectangular components (v_x, v_y) and enter the vertical component v_y.",
+          "task_ids": ["vectors.polar_to_rect"],
+          "expected_answer": 28.37,
+          "tolerance": 0.05,
+          "unit": "m/s",
+          "answer_format": "number",
+          "hint": "Run Polar → Rectangular on (36, 52°): horizontal v_x = 36 cos 52° ≈ 22.16 m/s and vertical v_y = 36 sin 52° ≈ 28.368 m/s."
+        },
+        {
+          "prompt": "A drone moves to rectangular offset (x = −9.5 m, y = +14.2 m) in Quadrant II. Convert (−9.5, 14.2) to polar coordinates (r, θ) and enter the true heading angle θ in degrees (0° to 180°).",
+          "task_ids": ["vectors.polar_to_rect"],
+          "expected_answer": 123.78,
+          "tolerance": 0.08,
+          "unit": "°",
+          "answer_format": "number",
+          "hint": "Magnitude is r ≈ 17.08 m. Using Rectangular → Polar (→P / Pol / ARG) automatically yields Quadrant II angle +123.78° instead of −56.22°!"
+        }
+      ]
+    },
+    {
       "id": "force-vector-resultant",
       "title": "2D Force Vector Resultant",
       "track": "trig_vectors",
       "tier": "Core",
-      "order": 1,
+      "order": 3,
       "tags": ["physics"],
       "category": "Trig, Vectors & Complex",
       "difficulty": "Beginner",
@@ -37,6 +99,77 @@
           "unit": "°",
           "answer_format": "number",
           "hint": "Convert your rectangular resultant (Rx, Ry) back to polar coordinates (→P / ARG / atan2) to read θ = arctan(Ry / Rx) in Degrees."
+        }
+      ]
+    },
+    {
+      "id": "hyperbolic-functions-catenary-cables",
+      "title": "Hyperbolic Functions & Catenary Cables",
+      "track": "trig_vectors",
+      "tier": "Applied",
+      "order": 4,
+      "tags": ["physics"],
+      "category": "Trig, Vectors & Complex",
+      "difficulty": "Intermediate",
+      "scenario": "A suspended power transmission line between two equal-height towers hangs in a catenary curve y(x) = a · cosh(x / a), with catenary parameter a = 120.0 m and half-span x = 45.0 m (90 m total span). Use your calculator's hyperbolic functions (cosh and sinh — note they are angle-mode independent!) to find the cable sag and total wire length.",
+      "steps": [
+        {
+          "prompt": "Compute the mid-span vertical sag S = a · (cosh(x / a) − 1) for a = 120.0 m and x = 45.0 m.",
+          "task_ids": ["trig.hyperbolics"],
+          "expected_answer": 8.54,
+          "tolerance": 0.03,
+          "unit": "m",
+          "answer_format": "number",
+          "hint": "Compute x / a = 45 ÷ 120 = 0.375, take cosh(0.375) ≈ 1.07114, subtract 1, and multiply by 120 → 8.537 m."
+        },
+        {
+          "prompt": "Compute the total suspended cable arc length across the full 90 m span using L = 2 · a · sinh(x / a).",
+          "task_ids": ["trig.hyperbolics"],
+          "expected_answer": 92.12,
+          "tolerance": 0.05,
+          "unit": "m",
+          "answer_format": "number",
+          "hint": "Evaluate sinh(0.375) ≈ 0.38385, then multiply by 2 × 120 (= 240) → 92.124 m (just over 2.1 m longer than the flat 90 m span)."
+        }
+      ]
+    },
+    {
+      "id": "ac-circuit-impedance-complex-phasors",
+      "title": "AC Circuit Impedance & Complex Phasors",
+      "track": "trig_vectors",
+      "tier": "Applied",
+      "order": 5,
+      "tags": ["circuits", "physics"],
+      "category": "Trig, Vectors & Complex",
+      "difficulty": "Intermediate",
+      "scenario": "In an AC steady-state network driven by a 120 V (0°) RMS source, a series resistor R_s = 15 Ω feeds two parallel branches: Z₁ = 60 + 40j Ω (inductive) and Z₂ = 30 − 50j Ω (capacitive). Use your calculator's Complex mode to compute total impedance Z_tot = 15 + (Z₁·Z₂)/(Z₁+Z₂), its phase angle, and the supply current.",
+      "steps": [
+        {
+          "prompt": "Enter Z₁ = 60 + 40i and Z₂ = 30 − 50i in Complex mode, compute Z_tot = 15 + (Z₁ · Z₂) / (Z₁ + Z₂) (which equals 58.90 − 15.12i Ω), and find the total impedance magnitude |Z_tot|.",
+          "task_ids": ["complex.enter_and_inspect", "complex.arithmetic", "complex.polar_rect"],
+          "expected_answer": 60.81,
+          "tolerance": 0.08,
+          "unit": "Ω",
+          "answer_format": "number",
+          "hint": "Compute Z_parallel = (Z₁⁻¹ + Z₂⁻¹)⁻¹ ≈ 43.902 − 15.122i Ω, add 15 Ω → 58.902 − 15.122i Ω, then convert to polar (or take ABS) → |Z| ≈ 60.813 Ω."
+        },
+        {
+          "prompt": "Enter the impedance phase angle ∠Z_tot in degrees (include the minus sign since the net circuit is slightly capacitive).",
+          "task_ids": ["complex.polar_rect"],
+          "expected_answer": -14.4,
+          "tolerance": 0.1,
+          "unit": "°",
+          "answer_format": "number",
+          "hint": "Read the angle θ from polar conversion (or ARG(Z_tot) in Degrees mode): arctan(−15.122 / 58.902) ≈ −14.40°."
+        },
+        {
+          "prompt": "Compute the supply current phasor I = 120 / Z_tot and enter the RMS current magnitude |I| in amperes.",
+          "task_ids": ["complex.arithmetic", "complex.polar_rect"],
+          "expected_answer": 1.97,
+          "tolerance": 0.02,
+          "unit": "A",
+          "answer_format": "number",
+          "hint": "Divide 120 by Z_tot (or simply 120 ÷ 60.813 Ω) → |I| ≈ 1.973 A (leading the voltage by +14.4°)."
         }
       ]
     }

@@ -3,6 +3,7 @@
   "tasks_file": "data/tasks.json",
   "lesson_files": [
     "data/lessons/foundations.lessons.json",
+    "data/lessons/algebra.lessons.json",
     "data/lessons/trig_vectors.lessons.json",
     "data/lessons/stats_prob.lessons.json",
     "data/lessons/finance.lessons.json",

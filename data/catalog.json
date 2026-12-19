@@ -118,6 +118,7 @@
         "data/procedures/hp50g.solver.json",
         "data/procedures/hp50g.base_n.json",
         "data/procedures/hp50g.cas.json",
+        "data/procedures/hp50g.graphing.json",
         "data/procedures/hp50g.programming.json"
       ]
     }

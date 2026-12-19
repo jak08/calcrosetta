@@ -1437,6 +1437,137 @@
         "frequency",
         "statistics"
       ]
+    },
+    {
+      "id": "trig.physical_constants",
+      "category": "trig",
+      "title": "Unit-Attached Physical Constants Library (CONLIB / CONST)",
+      "summary": "Browse the built-in SI/English physical constants library (c, h, k, Nₐ, g, R, ε₀) and push exact values with physical units or symbolic names onto the stack.",
+      "formula": "CONLIB → SI / ENG → VALUE / SYMB",
+      "tags": [
+        "constants",
+        "conlib",
+        "const",
+        "physics",
+        "units",
+        "si",
+        "imperial"
+      ]
+    },
+    {
+      "id": "cas.trig_exp_rewrite",
+      "category": "cas",
+      "title": "Trig & Log/Exp Symbolic Rewriting (TRIG / EXP&LN)",
+      "summary": "Expand, linearize, collect, and rewrite symbolic trigonometric, exponential, and logarithmic expressions using CAS identity transformations.",
+      "formula": "TEXPAND, TCOLLECT, TLIN, LNCOLLECT, EXP2POW",
+      "tags": [
+        "cas",
+        "trig",
+        "identities",
+        "texpand",
+        "tcollect",
+        "lncollect",
+        "rewrite"
+      ]
+    },
+    {
+      "id": "cas.polynomial_arithmetic",
+      "category": "cas",
+      "title": "Polynomial Roots, Division & Taylor Shift (PROOT / QUOT / PTAYL)",
+      "summary": "Compute all real and complex polynomial roots, construct polynomials from roots, perform Euclidean polynomial division, and re-center polynomials around x = a.",
+      "formula": "P(x) = Q(x)·D(x) + R(x); PROOT, PCOEF, PTAYL",
+      "tags": [
+        "cas",
+        "polynomial",
+        "proot",
+        "pcoef",
+        "quot",
+        "remainder",
+        "ptayl",
+        "peval"
+      ]
+    },
+    {
+      "id": "graphing.polar_parametric_conic",
+      "category": "cas",
+      "title": "Polar, Parametric & Conic 2D Plots (2D/3D Plot Types)",
+      "summary": "Switch 2D plot types to graph polar curves r(θ), parametric trajectories (x(t), y(t)), conic sections, and slope/truth plots.",
+      "formula": "r = f(θ), (x(t), y(t)), Ax²+Bxy+Cy²+Dx+Ey+F=0",
+      "tags": [
+        "graphing",
+        "polar",
+        "parametric",
+        "conic",
+        "truth plot",
+        "2d",
+        "ppar"
+      ]
+    },
+    {
+      "id": "graphing.plot_3d",
+      "category": "cas",
+      "title": "3D Surface Plotting (Fast3D / Wireframe / Ps-Contour)",
+      "summary": "Plot 3D surfaces z = f(x, y) using interactive Fast3D rotation, Wireframe meshes, Pseudo-Contour maps, and VPAR viewing parameters.",
+      "formula": "z = f(x, y) over [Xmin, Xmax] × [Ymin, Ymax]",
+      "tags": [
+        "graphing",
+        "3d",
+        "fast3d",
+        "wireframe",
+        "contour",
+        "surface",
+        "vpar"
+      ]
+    },
+    {
+      "id": "cas.limits_series_sums",
+      "category": "cas",
+      "title": "Symbolic Limits, Taylor Series & Infinite Sums (lim / TAYLR / Σ)",
+      "summary": "Evaluate one-sided and two-sided symbolic limits, expand Taylor/Maclaurin series with remainder terms, and compute closed-form symbolic sums.",
+      "formula": "lim_{x→a} f(x), Σ cₙ(x−a)ⁿ, Σ_{k=a}^b f(k)",
+      "tags": [
+        "cas",
+        "calculus",
+        "limits",
+        "taylor",
+        "series",
+        "maclaurin",
+        "infinite sum"
+      ]
+    },
+    {
+      "id": "cas.odes_laplace_fft",
+      "category": "cas",
+      "title": "Differential Equations, Laplace & Fourier Transforms (DESOLVE / LAP / FFT)",
+      "summary": "Solve symbolic ordinary differential equations (DESOLVE, LDEC), compute forward and inverse Laplace transforms (LAP, ILAP), and run discrete Fast Fourier Transforms (FFT).",
+      "formula": "y'' + ay' + by = f(x); L{f(t)} = F(s); FFT(x)",
+      "tags": [
+        "cas",
+        "ode",
+        "desolve",
+        "ldec",
+        "laplace",
+        "ilap",
+        "fft",
+        "fourier",
+        "differential equations"
+      ]
+    },
+    {
+      "id": "solver.equation_library",
+      "category": "solver",
+      "title": "Built-In Physics & Engineering Equation Library (EQNLIB)",
+      "summary": "Browse 300+ built-in engineering and physics equations across 15 subjects with diagrams, variable descriptions, SI/English units, and integrated multi-equation solving.",
+      "formula": "EQNLIB → Subject → EQN / VARS / PIC / SOLV",
+      "tags": [
+        "equation library",
+        "eqnlib",
+        "physics",
+        "engineering",
+        "solver",
+        "mes",
+        "units"
+      ]
     }
   ]
 }

@@ -56,7 +56,15 @@
     "graphing.plot_2d",
     "graphing.units_convert",
     "programming.custom_menus",
-    "programming.print_graphics"
+    "programming.print_graphics",
+    "trig.physical_constants",
+    "cas.trig_exp_rewrite",
+    "cas.polynomial_arithmetic",
+    "graphing.polar_parametric_conic",
+    "graphing.plot_3d",
+    "cas.limits_series_sums",
+    "cas.odes_laplace_fft",
+    "solver.equation_library"
   ],
   "chapters": [
     {

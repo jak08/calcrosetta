@@ -903,6 +903,120 @@
           "notes": "All three HP financial percentage functions (%, %CH, %T) are built right into MTH → REAL Page 1 (p. 3-11)."
         }
       ]
+    },
+    {
+      "task_id": "trig.physical_constants",
+      "prerequisites": [
+        "RPN mode; CONLIB opens the built-in 40+ Physical Constants Library with SI or English units (User's Guide, Ch. 3, pp. 3-20 to 3-22)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "RS",
+          "explain": "Press orange right-shift (↱) to open CAT (or type CONLIB directly via ALPHA; Ch. 3, p. 3-20)."
+        },
+        {
+          "type": "key",
+          "key_id": "SYMB",
+          "shift": "right",
+          "function": "CAT",
+          "lcd_preview": "CONSTANTS LIBRARY\nNA   Avogadro  6.022E23\nk    Boltzmann 1.381E-23\nc    Speed of  2.998E8",
+          "menu_row": [
+            "SI",
+            "ENGL",
+            "UNIT",
+            "VALUE",
+            "→STK",
+            "QUIT"
+          ],
+          "explain": "Run CONLIB from CAT (or ↱ LIB → 226 CONLIB) to open the scrollable Physical Constants Library browser (pp. 3-20 to 3-21)."
+        }
+      ],
+      "branches": [
+        {
+          "id": "conlib_with_units",
+          "label": "Insert Constant with SI/English Units (SI / ENGL / UNIT →STK)",
+          "summary": "Pick SI or English units and push a unit-attached constant (e.g. 2.99792458E8_m/s) onto the stack.",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "F1",
+              "menu_label": "SI",
+              "menu_row": [
+                "SI",
+                "ENGL",
+                "UNIT",
+                "VALUE",
+                "→STK",
+                "QUIT"
+              ],
+              "menu_index": 0,
+              "lcd_preview": "CONSTANTS LIBRARY [SI]\n>c   Speed of  2.998E8\n g   Std grav  9.80665\n h   Planck    6.626E-34",
+              "explain": "Toggle F1 (SI) or F2 (ENGL) for the unit system and ensure F3 (UNIT) has its indicator dot active to attach physical units (p. 3-21)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F5",
+              "menu_label": "→STK",
+              "menu_row": [
+                "SI",
+                "ENGL",
+                "UNIT",
+                "VALUE",
+                "→STK",
+                "QUIT"
+              ],
+              "menu_index": 4,
+              "lcd_preview": "RAD XYZ DEC R= 'X'\n2:\n1: 2.99792458E8_m/s",
+              "explain": "Highlight the constant (e.g. c) with ▲/▼, press F5 (→STK) to copy it to Level 1, and press F6 (QUIT) to return to the stack (pp. 3-21 to 3-22)."
+            }
+          ],
+          "result_state": {
+            "Level 1": "Unit-attached constant (e.g. 2.99792458E8_m/s or 9.80665_m/s^2)"
+          },
+          "hidden_registers_used": [
+            "Stack Levels 1..N"
+          ],
+          "notes": "Toggle F3 (UNIT) off to push only the dimensionless numeric value without attached units (p. 3-21)."
+        },
+        {
+          "id": "const_command_symb",
+          "label": "Programmatic Lookup & Symbolic Mode (CONST / SYMB)",
+          "summary": "Retrieve any constant directly on the stack via 'name' CONST, or toggle F4 (VALUE/SYMB) inside CONLIB.",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "F4",
+              "menu_label": "VALUE",
+              "menu_row": [
+                "SI",
+                "ENGL",
+                "UNIT",
+                "VALUE",
+                "→STK",
+                "QUIT"
+              ],
+              "menu_index": 3,
+              "lcd_preview": "CONSTANTS LIBRARY\n>c   Speed of  'c'\n→STK copies symbol or\nrun 'c' CONST on stack",
+              "explain": "Press F4 (VALUE) to toggle between numeric value and symbolic identifier (or outside CONLIB, push 'c' and execute CONST for instant programmatic lookup; p. 3-22)."
+            }
+          ],
+          "result_state": {
+            "Level 1": "Numeric constant (with or without units) or symbolic name via CONST"
+          },
+          "hidden_registers_used": [
+            "Stack Levels 1..N"
+          ],
+          "notes": "Programmatic syntax: 'g' CONST returns 9.80665_m/s^2 in SI mode (or 32.174_ft/s^2 in English mode; Ch. 3, p. 3-22)."
+        }
+      ],
+      "result_state": {
+        "CONLIB / CONST": "40+ physical constants in SI or English units, with optional unit attachment"
+      },
+      "hidden_registers_used": [
+        "Stack Levels 1..N"
+      ],
+      "notes": "CONLIB shares SI/English unit settings with the built-in Equation Library (EQNLIB; Ch. 27, p. 27-4)."
     }
   ]
 }

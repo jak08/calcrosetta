@@ -51,105 +51,245 @@
     "base_n.multiword_math",
     "base_n.checksum_loop",
     "base_n.ieee754_to_float",
-    "base_n.float_to_ieee754"
+    "base_n.float_to_ieee754",
+    "trig.physical_constants",
+    "cas.trig_exp_rewrite",
+    "cas.polynomial_arithmetic",
+    "graphing.polar_parametric_conic",
+    "graphing.plot_3d",
+    "cas.limits_series_sums",
+    "cas.odes_laplace_fft",
+    "solver.equation_library"
   ],
   "chapters": [
     {
       "chapter": "Ch. 1–4: Basic Operation, RPN Stack, Modes, Memory & Named Variables",
       "tier": 1,
       "planned_tasks": [
-        { "title": "Stack Manipulation (x≷y, R↓, R↑, CLx, LASTx)", "task_id": "basics.stack_manipulation" },
-        { "title": "Display Formats (DISP: FIX, SCI, ENG, ALL)", "task_id": "basics.display_formats" },
-        { "title": "Angle Modes (MODES: DEG, RAD, GRAD)", "task_id": "basics.angle_modes" },
-        { "title": "Storage & Recall Arithmetic (Numbered & Named Variables)", "task_id": "basics.storage_recall_arithmetic" },
-        { "title": "Memory Status & Register Sizing (CATALOG → MEM, MODES → SIZE, REGS)", "task_id": "basics.memory_allocation" }
+        {
+          "title": "Stack Manipulation (x≷y, R↓, R↑, CLx, LASTx)",
+          "task_id": "basics.stack_manipulation"
+        },
+        {
+          "title": "Display Formats (DISP: FIX, SCI, ENG, ALL)",
+          "task_id": "basics.display_formats"
+        },
+        {
+          "title": "Angle Modes (MODES: DEG, RAD, GRAD)",
+          "task_id": "basics.angle_modes"
+        },
+        {
+          "title": "Storage & Recall Arithmetic (Numbered & Named Variables)",
+          "task_id": "basics.storage_recall_arithmetic"
+        },
+        {
+          "title": "Memory Status & Register Sizing (CATALOG → MEM, MODES → SIZE, REGS)",
+          "task_id": "basics.memory_allocation"
+        }
       ]
     },
     {
       "chapter": "Ch. 5–6: Real-Number, Trig, Conversions, Probability & Percentages",
       "tier": 1,
       "planned_tasks": [
-        { "title": "Powers, Logs & Number Parts (yˣ, LN, LOG, IP, FP, RND, ABS, MOD)", "task_id": "trig.logs_powers_parts" },
-        { "title": "Hyperbolic & Inverse Hyperbolic Functions (CATALOG → FCN)", "task_id": "trig.hyperbolics" },
-        { "title": "HMS / Time Conversions & Arithmetic (CONVERT → →HR/→HMS, HMS+/HMS−)", "task_id": "trig.hms_conversion" },
-        { "title": "Probability Menu (COMB, PERM, N!, GAM, RAN, SEED)", "task_id": "trig.combinatorics_random" },
-        { "title": "Percentages & Percent Change (■ % and %CH)", "task_id": "finance.percent_change" },
-        { "title": "Polar ↔ Rectangular Conversion (CONVERT → →REC / →POL)", "task_id": "vectors.polar_to_rect" },
-        { "title": "Sum Multiple Vectors (Resultant)", "task_id": "vectors.sum_resultant" }
+        {
+          "title": "Powers, Logs & Number Parts (yˣ, LN, LOG, IP, FP, RND, ABS, MOD)",
+          "task_id": "trig.logs_powers_parts"
+        },
+        {
+          "title": "Hyperbolic & Inverse Hyperbolic Functions (CATALOG → FCN)",
+          "task_id": "trig.hyperbolics"
+        },
+        {
+          "title": "HMS / Time Conversions & Arithmetic (CONVERT → →HR/→HMS, HMS+/HMS−)",
+          "task_id": "trig.hms_conversion"
+        },
+        {
+          "title": "Probability Menu (COMB, PERM, N!, GAM, RAN, SEED)",
+          "task_id": "trig.combinatorics_random"
+        },
+        {
+          "title": "Percentages & Percent Change (■ % and %CH)",
+          "task_id": "finance.percent_change"
+        },
+        {
+          "title": "Polar ↔ Rectangular Conversion (CONVERT → →REC / →POL)",
+          "task_id": "vectors.polar_to_rect"
+        },
+        {
+          "title": "Sum Multiple Vectors (Resultant)",
+          "task_id": "vectors.sum_resultant"
+        }
       ]
     },
     {
       "chapter": "Ch. 6 (Sec. 6): Complex Numbers (Native Complex Stack Objects)",
       "tier": 2,
       "planned_tasks": [
-        { "title": "Enter & Inspect Complex Objects (COMPLEX key)", "task_id": "complex.enter_and_inspect" },
-        { "title": "Complex Arithmetic & Transcendentals", "task_id": "complex.arithmetic" },
-        { "title": "Complex Polar ↔ Rectangular Modes (MODES: POLAR/RECT)", "task_id": "complex.polar_rect" }
+        {
+          "title": "Enter & Inspect Complex Objects (COMPLEX key)",
+          "task_id": "complex.enter_and_inspect"
+        },
+        {
+          "title": "Complex Arithmetic & Transcendentals",
+          "task_id": "complex.arithmetic"
+        },
+        {
+          "title": "Complex Polar ↔ Rectangular Modes (MODES: POLAR/RECT)",
+          "task_id": "complex.polar_rect"
+        }
       ]
     },
     {
       "chapter": "Ch. 8–11: Keystroke Programming, Indirect Addressing & Custom Soft Menus",
       "tier": 2,
       "planned_tasks": [
-        { "title": "Program Mode & Global/Local Labels (PRGM, LBL, END)", "task_id": "programming.mode_and_labels" },
-        { "title": "Execute & Call Subroutines (XEQ, R/S, RTN)", "task_id": "programming.run_and_call" },
-        { "title": "Single-Step, Back-Step & Catalog Editing (SST/BST/GTO)", "task_id": "programming.single_step" },
-        { "title": "Conditionals, Flags (00–99) & Loop Control (ISG/DSE)", "task_id": "programming.conditionals_and_flags" },
-        { "title": "Indirect Addressing (IND via Registers, Named Variables & Stack)", "task_id": "programming.indirect_addressing" },
-        { "title": "Custom & Programmable Soft Menus (ASSIGN/CUSTOM, VARMENU/KEYG/KEYX)", "task_id": "programming.custom_menus" }
+        {
+          "title": "Program Mode & Global/Local Labels (PRGM, LBL, END)",
+          "task_id": "programming.mode_and_labels"
+        },
+        {
+          "title": "Execute & Call Subroutines (XEQ, R/S, RTN)",
+          "task_id": "programming.run_and_call"
+        },
+        {
+          "title": "Single-Step, Back-Step & Catalog Editing (SST/BST/GTO)",
+          "task_id": "programming.single_step"
+        },
+        {
+          "title": "Conditionals, Flags (00–99) & Loop Control (ISG/DSE)",
+          "task_id": "programming.conditionals_and_flags"
+        },
+        {
+          "title": "Indirect Addressing (IND via Registers, Named Variables & Stack)",
+          "task_id": "programming.indirect_addressing"
+        },
+        {
+          "title": "Custom & Programmable Soft Menus (ASSIGN/CUSTOM, VARMENU/KEYG/KEYX)",
+          "task_id": "programming.custom_menus"
+        }
       ]
     },
     {
       "chapter": "Ch. 12–13: The Solver (SOLVER) & Numerical Integration (∫f(x))",
       "tier": 2,
       "planned_tasks": [
-        { "title": "Multi-Variable Solver (MVAR & SOLVER Menu)", "task_id": "solver.find_root" },
-        { "title": "Numerical Integration (∫f(x) Soft Menu)", "task_id": "solver.numerical_integration" }
+        {
+          "title": "Multi-Variable Solver (MVAR & SOLVER Menu)",
+          "task_id": "solver.find_root"
+        },
+        {
+          "title": "Numerical Integration (∫f(x) Soft Menu)",
+          "task_id": "solver.numerical_integration"
+        }
       ]
     },
     {
       "chapter": "Ch. 14: Matrices in the HP-42S (MATRIX, SIMQ & Complex Matrices)",
       "tier": 2,
       "planned_tasks": [
-        { "title": "Create & Dimension Matrices (NEW / DIM)", "task_id": "matrices.dimension" },
-        { "title": "Enter & Edit Matrix Elements (EDIT / EDITN)", "task_id": "matrices.enter_elements" },
-        { "title": "Matrix Determinant (MATRIX → DET)", "task_id": "matrices.determinant" },
-        { "title": "Matrix Inverse (MATRIX → INV)", "task_id": "matrices.inverse" },
-        { "title": "Solve Linear Systems (SIMQ & ÷ on Matrices)", "task_id": "matrices.solve_linear_system" },
-        { "title": "Vector DOT & CROSS Products (MATRIX → DOT/CROSS)", "task_id": "engineering.dot_product" },
-        { "title": "Complex Matrices (■ COMPLEX on Matrices)", "task_id": "matrices.complex_matrices" },
-        { "title": "Transpose, Matrix Norms, Row Sums & Submatrices (TRAN, FNRM, RNRM, PUTM/GETM)", "task_id": "matrices.lu_norms_residuals" }
+        {
+          "title": "Create & Dimension Matrices (NEW / DIM)",
+          "task_id": "matrices.dimension"
+        },
+        {
+          "title": "Enter & Edit Matrix Elements (EDIT / EDITN)",
+          "task_id": "matrices.enter_elements"
+        },
+        {
+          "title": "Matrix Determinant (MATRIX → DET)",
+          "task_id": "matrices.determinant"
+        },
+        {
+          "title": "Matrix Inverse (MATRIX → INV)",
+          "task_id": "matrices.inverse"
+        },
+        {
+          "title": "Solve Linear Systems (SIMQ & ÷ on Matrices)",
+          "task_id": "matrices.solve_linear_system"
+        },
+        {
+          "title": "Vector DOT & CROSS Products (MATRIX → DOT/CROSS)",
+          "task_id": "engineering.dot_product"
+        },
+        {
+          "title": "Complex Matrices (■ COMPLEX on Matrices)",
+          "task_id": "matrices.complex_matrices"
+        },
+        {
+          "title": "Transpose, Matrix Norms, Row Sums & Submatrices (TRAN, FNRM, RNRM, PUTM/GETM)",
+          "task_id": "matrices.lu_norms_residuals"
+        }
       ]
     },
     {
       "chapter": "Ch. 15: Statistics, Summation & Curve Fitting (STAT)",
       "tier": 1,
       "planned_tasks": [
-        { "title": "Clear Summation Registers (CLΣ)", "task_id": "summation.clear" },
-        { "title": "Accumulate Observations (Σ+)", "task_id": "summation.add_pair" },
-        { "title": "Correct Mistake (Σ−)", "task_id": "summation.undo_pair" },
-        { "title": "Mean (STAT → MEAN)", "task_id": "stats.mean" },
-        { "title": "Standard Deviation (STAT → SDEV)", "task_id": "stats.sdev" },
-        { "title": "Curve Fitting (CFIT: LINF, LOGF, EXPF, PWRF, BEST)", "task_id": "stats.linear_regression" },
-        { "title": "Forecasting (FCSTY / FCSTX)", "task_id": "stats.forecast_y" },
-        { "title": "Weighted Mean (STAT → WMN)", "task_id": "engineering.weighted_mean" },
-        { "title": "Root Mean Square (RMS) from Σ Registers", "task_id": "engineering.rms" }
+        {
+          "title": "Clear Summation Registers (CLΣ)",
+          "task_id": "summation.clear"
+        },
+        {
+          "title": "Accumulate Observations (Σ+)",
+          "task_id": "summation.add_pair"
+        },
+        {
+          "title": "Correct Mistake (Σ−)",
+          "task_id": "summation.undo_pair"
+        },
+        {
+          "title": "Mean (STAT → MEAN)",
+          "task_id": "stats.mean"
+        },
+        {
+          "title": "Standard Deviation (STAT → SDEV)",
+          "task_id": "stats.sdev"
+        },
+        {
+          "title": "Curve Fitting (CFIT: LINF, LOGF, EXPF, PWRF, BEST)",
+          "task_id": "stats.linear_regression"
+        },
+        {
+          "title": "Forecasting (FCSTY / FCSTX)",
+          "task_id": "stats.forecast_y"
+        },
+        {
+          "title": "Weighted Mean (STAT → WMN)",
+          "task_id": "engineering.weighted_mean"
+        },
+        {
+          "title": "Root Mean Square (RMS) from Σ Registers",
+          "task_id": "engineering.rms"
+        }
       ]
     },
     {
       "chapter": "Ch. 16: Base Operations (BASE: HEXM/DECM/OCTM/BINM & LOGIC)",
       "tier": 2,
       "planned_tasks": [
-        { "title": "Base Conversions & 36-Bit Arithmetic (HEXM, DECM, OCTM, BINM)", "task_id": "base_n.mode_convert" },
-        { "title": "Bitwise Logic Functions (AND, OR, XOR, NOT, BIT?)", "task_id": "base_n.bitwise_logic" },
-        { "title": "36-Bit Circular Bit Rotation (LOGIC → ROTXY)", "task_id": "base_n.bit_shift_rotate" }
+        {
+          "title": "Base Conversions & 36-Bit Arithmetic (HEXM, DECM, OCTM, BINM)",
+          "task_id": "base_n.mode_convert"
+        },
+        {
+          "title": "Bitwise Logic Functions (AND, OR, XOR, NOT, BIT?)",
+          "task_id": "base_n.bitwise_logic"
+        },
+        {
+          "title": "36-Bit Circular Bit Rotation (LOGIC → ROTXY)",
+          "task_id": "base_n.bit_shift_rotate"
+        }
       ]
     },
     {
       "chapter": "Ch. 7, Ch. 9 & App. B–D: Infrared Printing, Pixel Graphics & System Flags",
       "tier": 3,
       "planned_tasks": [
-        { "title": "IR Printing, Pixel Graphics & System Flags (PRINT, PIXEL, AGRAPH, Flags 11–80)", "task_id": "programming.print_graphics" }
+        {
+          "title": "IR Printing, Pixel Graphics & System Flags (PRINT, PIXEL, AGRAPH, Flags 11–80)",
+          "task_id": "programming.print_graphics"
+        }
       ]
     }
   ]

@@ -700,6 +700,566 @@
           "notes": "↱ TIME → 1. Set alarm.. lets you schedule appointment reminders or auto-executing UserRPL control alarms (p. 25-5)."
         }
       ]
+    },
+    {
+      "task_id": "solver.expr_eval",
+      "prerequisites": [
+        "RPN mode; evaluate multi-variable expressions numerically via NUM.SLV (EQ) or symbolically via SUBST / ↱ | (Where) (User's Guide, Ch. 5, pp. 5-5 to 5-6; Ch. 6, pp. 6-3 to 6-4)"
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "numslv_expr_eval",
+          "label": "Prompted Evaluation (↱ NUM.SLV → CALC / EXPR=)",
+          "summary": "Enter any multi-variable formula in Solve Equation, fill all variables, and press EXPR= to evaluate without solving.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "RS",
+              "explain": "Press orange right-shift (↱) to open NUM.SLV (User's Guide, Ch. 6, pp. 6-3 to 6-4)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_7",
+              "shift": "right",
+              "function": "NUM.SLV",
+              "lcd_preview": "SOLVE\n1. Solve equation..\n2. Solve diff eq..\n3. Solve poly..",
+              "explain": "Choose 1. Solve equation.. and press OK."
+            },
+            {
+              "type": "input",
+              "label": "Enter expression in Eq (e.g. 'M*V^2/2'), then fill M and V in the prompted fields",
+              "lcd_preview": "SOLVE EQUATION\nEq: 'M*V^2/2'\nM: 10.     V: 4.",
+              "menu_row": [
+                "EDIT",
+                "EXPR=",
+                "INFO",
+                "CALC",
+                "CANCL",
+                "SOLVE"
+              ],
+              "explain": "Typing an expression (no '=' sign) automatically generates prompted input fields for every variable (pp. 6-3 to 6-4)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F2",
+              "menu_label": "EXPR=",
+              "menu_row": [
+                "EDIT",
+                "EXPR=",
+                "INFO",
+                "CALC",
+                "CANCL",
+                "SOLVE"
+              ],
+              "menu_index": 1,
+              "lcd_preview": "SOLVE EQUATION\nExpr: 80.\n(also pushed to Level 1)",
+              "explain": "Press F2 (EXPR=) to evaluate the expression immediately for the current variable values (or store variables in HOME and run EVAL / ↱ →NUM on Level 1; p. 6-4)."
+            }
+          ],
+          "result_state": {
+            "Level 1": "Evaluated numeric value of Eq using prompted variable inputs"
+          },
+          "hidden_registers_used": [
+            "EQ",
+            "Stack Levels 1..N"
+          ],
+          "notes": "Variables filled inside NUM.SLV are saved in your current directory so you can change one input and press EXPR= again immediately (p. 6-4)."
+        },
+        {
+          "id": "subst_where_operator",
+          "label": "Symbolic Substitution (SUBST & ↱ | Where Operator)",
+          "summary": "Substitute numeric values or symbolic sub-expressions directly on the stack without creating directory variables.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Push expression on Level 2 (e.g. 'X^2+3*Y') and list of substitutions on Level 1 (e.g. { 'X=2' 'Y=5' })",
+              "lcd_preview": "2:    'X^2+3*Y'\n1: { 'X=2' 'Y=5' }",
+              "explain": "Place the formula on Level 2 and either a single 'X=2' or a list { 'X=2' 'Y=5' } on Level 1 (Ch. 5, pp. 5-5 to 5-6)."
+            },
+            {
+              "type": "key",
+              "key_id": "RS",
+              "explain": "Press orange right-shift (↱) for the Where operator '|' (on TOOL; or open ↱ ALG → SUBST)."
+            },
+            {
+              "type": "key",
+              "key_id": "TOOL",
+              "shift": "right",
+              "function": "|",
+              "lcd_preview": "RAD XYZ DEC R= 'X'\n2:\n1:           19",
+              "explain": "↱ | (Where) substitutes every binding cleanly without cluttering HOME with temporary variables X or Y (press ↱ →NUM for decimal output if exact; pp. 5-5 to 5-6)."
+            }
+          ],
+          "result_state": {
+            "Level 1": "Expression evaluated with local substitutions (directory variables untouched)"
+          },
+          "hidden_registers_used": [
+            "Stack Levels 1..N"
+          ],
+          "notes": "↱ | also supports symbolic replacements like 'SIN(X)^2' { 'X=2*T' } | → 'SIN(2*T)^2' (Ch. 5, p. 5-6)."
+        }
+      ],
+      "result_state": {
+        "EXPR= / |": "Numeric or symbolic expression evaluation with clean variable binding"
+      },
+      "hidden_registers_used": [
+        "EQ",
+        "Stack Levels 1..N"
+      ],
+      "notes": "For repeated interactive prompts on a soft-menu row (HP-48/42S style), use 74 MENU → SOLVR with EQ stored (Ch. 6, p. 6-26)."
+    },
+    {
+      "task_id": "solver.inequalities",
+      "prerequisites": [
+        "Exact CAS mode recommended; inequality operators ≤, <, ≥, > live on ↰/↱ of X (VAR_X) and 1/X (INV) (User's Guide, Ch. 6, pp. 6-15 to 6-17; Ch. 12, p. 12-24)"
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "symbolic_inequality",
+          "label": "Symbolic Inequality Solver (↰ S.SLV → SOLVE / SOLVX)",
+          "summary": "Solve linear, polynomial, or rational inequalities symbolically to obtain exact solution intervals.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Push quoted inequality onto Level 1 (e.g. 'X^2-4<=0' using ↰ ≤ on VAR_X)",
+              "lcd_preview": "RAD XYZ DEC R= 'X'\n2:\n1:    'X^2-4≤0'",
+              "explain": "Type ' (TICK), enter the inequality using ↰ ≤ / ↱ < (on VAR_X) or ↰ ≥ / ↱ > (on INV), and press ENTER (Ch. 6, pp. 6-15 to 6-17)."
+            },
+            {
+              "type": "key",
+              "key_id": "LS",
+              "explain": "Press white left-shift (↰) to open S.SLV (on key 7)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_7",
+              "shift": "left",
+              "function": "S.SLV",
+              "menu_row": [
+                "SOLVE",
+                "SOLVX",
+                "ZEROS",
+                "ISOL",
+                "LINSO",
+                "DESOL"
+              ],
+              "explain": "Opens the symbolic CAS solver soft menu S.SLV (p. 6-15)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F2",
+              "menu_label": "SOLVX",
+              "menu_row": [
+                "SOLVE",
+                "SOLVX",
+                "ZEROS",
+                "ISOL",
+                "LINSO",
+                "DESOL"
+              ],
+              "menu_index": 1,
+              "lcd_preview": "RAD XYZ DEC R= 'X'\n1: { 'X≥-2 AND X≤2' }",
+              "explain": "Select F2 (SOLVX) to solve for default variable X (or push variable name 'T' on Level 1 and select F1 SOLVE; returns exact compound intervals; pp. 6-16 to 6-17)."
+            }
+          ],
+          "result_state": {
+            "Level 1": "Exact symbolic solution interval(s) (e.g. { 'X≥-2 AND X≤2' })"
+          },
+          "hidden_registers_used": [
+            "Stack Levels 1..N"
+          ],
+          "notes": "Ensure CAS Real mode (Complex unchecked in MODE → CAS) when solving real-number inequalities (p. 6-16)."
+        },
+        {
+          "id": "truth_plot_inequality",
+          "label": "2D Inequality Shading (Hold ↰ + F4: 2D/3D → Truth)",
+          "summary": "Graph 2D inequality regions like 'Y>=X^2-2 AND Y<X+1' using the HP 50g's built-in Truth Plot mode.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "LS",
+              "explain": "HOLD white left-shift (↰) while pressing F4 (2D/3D) to open PLOT SETUP (Ch. 12, p. 12-24)."
+            },
+            {
+              "type": "key",
+              "key_id": "F4",
+              "shift": "left",
+              "function": "2D/3D",
+              "lcd_preview": "PLOT SETUP\nType: Truth\nEq:   'Y>=X^2-2'\nIndep: X  Depend: Y",
+              "menu_row": [
+                "EDIT",
+                "CHOOS",
+                "RESET",
+                "ERASE",
+                "DRAW",
+                "OK"
+              ],
+              "explain": "Choose Type: Truth and enter a 2D inequality in X and Y (compound inequalities with AND / OR are supported; p. 12-24)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F5",
+              "menu_label": "DRAW",
+              "menu_row": [
+                "EDIT",
+                "CHOOS",
+                "RESET",
+                "ERASE",
+                "DRAW",
+                "OK"
+              ],
+              "menu_index": 4,
+              "lcd_preview": "Truth Plot: Y>=X^2-2\n   ████████████\n    ██████████\n──────██████───",
+              "explain": "Press F4 (ERASE) then F5 (DRAW) to shade every pixel in the viewing window where the inequality is True (p. 12-24)."
+            }
+          ],
+          "result_state": {
+            "PICT / PPAR": "Shaded 2D feasible region plotted on PICT"
+          },
+          "hidden_registers_used": [
+            "EQ",
+            "PPAR"
+          ],
+          "notes": "Truth plots make visualizing systems of linear programming constraints effortless (combine conditions with AND; p. 12-24)."
+        }
+      ],
+      "result_state": {
+        "SOLVX / Truth Plot": "Exact 1D inequality intervals or shaded 2D feasible regions"
+      },
+      "hidden_registers_used": [
+        "EQ",
+        "PPAR",
+        "Stack Levels 1..N"
+      ],
+      "notes": "Polynomial degree is not capped at 4 — CAS SOLVX handles arbitrary factorable polynomial and rational inequalities."
+    },
+    {
+      "task_id": "solver.nonlinear_systems",
+      "prerequisites": [
+        "HP 50g offers BOTH numeric simultaneous nonlinear solving (MSLV via ↱ NUM.SLV → 6. MSLV) AND the classic Multiple Equation Solver (MES / MINIT / MSOLVR) (User's Guide, Ch. 7, pp. 7-4 to 7-17)"
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "mslv_nonlinear",
+          "label": "Simultaneous Nonlinear System (↱ NUM.SLV → 6. MSLV)",
+          "summary": "Numerically solve coupled nonlinear equations [f₁(x,y)=0, f₂(x,y)=0, …] from initial guesses.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Push equation vector [ 'X^2+Y^2=25' 'Y=X+1' ] (L3), variables [ 'X' 'Y' ] (L2), and guesses [ 2. 3. ] (L1)",
+              "lcd_preview": "3: [ 'X^2+Y^2=25' 'Y=X+1' ]\n2: [ 'X' 'Y' ]\n1: [ 2. 3. ]",
+              "explain": "Build three 1D vectors using ↰ [ ] (on ×): equations on Level 3, unknowns on Level 2, and initial guesses on Level 1 (Ch. 7, pp. 7-15 to 7-17)."
+            },
+            {
+              "type": "key",
+              "key_id": "RS",
+              "explain": "Press orange right-shift (↱) to open NUM.SLV (or run MSLV directly via CAT; p. 7-15)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_7",
+              "shift": "right",
+              "function": "NUM.SLV",
+              "lcd_preview": "SOLVE\n4. Solve lin sys..\n5. Finance..\n6. MSLV",
+              "explain": "Select 6. MSLV (or type MSLV on the stack) to run the multi-dimensional damped Newton-Raphson solver (pp. 7-15 to 7-17)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_6",
+              "lcd_preview": "RAD XYZ DEC R= 'X'\n2:\n1: [ 3. 4. ]",
+              "explain": "MSLV converges to the root vector [ 3. 4. ] (change the initial guess vector, e.g. [ -4. -3. ], to find the second intersection [ -4. -3. ]; pp. 7-16 to 7-17)."
+            }
+          ],
+          "result_state": {
+            "Level 1": "Solution vector [ x₁ x₂ … ] satisfying all nonlinear equations"
+          },
+          "hidden_registers_used": [
+            "Stack Levels 1..N"
+          ],
+          "notes": "MSLV temporarily displays iteration progress in the top header; press ON to abort if an initial guess diverges (p. 7-16)."
+        },
+        {
+          "id": "mes_multiple_equations",
+          "label": "Multiple Equation Solver (MES: MINIT / MSOLVR)",
+          "summary": "Link a list of related engineering equations in EQ and solve across all of them automatically with soft keys.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Store list of related equations into EQ: { 'V=I*R' 'P=V*I' } 'EQ' STO",
+              "lcd_preview": "2: { 'V=I*R' 'P=V*I' }\n1: 'EQ'",
+              "explain": "MES accepts any list of interdependent equations stored in EQ (Ch. 7, pp. 7-4 to 7-9)."
+            },
+            {
+              "type": "key",
+              "key_id": "STO",
+              "explain": "Stores the equation list into reserved variable EQ (p. 7-5)."
+            },
+            {
+              "type": "input",
+              "label": "Push { 'V' 'I' 'R' 'P' } MITM (optional order), then run MINIT and MSOLVR (via ↱ CAT)",
+              "lcd_preview": "MES Active (EQ linked)\nEnter knowns, ↰ key to\nsolve or F6 ALL!",
+              "menu_row": [
+                "V",
+                "I",
+                "R",
+                "P",
+                "MUSER",
+                "ALL"
+              ],
+              "explain": "MINIT initializes the MES variable table and MSOLVR builds a live soft-menu bar with every variable! Press value + soft key to enter a known (e.g. 12 V, 4 R), then press ↰ + unknown soft key (or ALL) to chain-solve all equations (pp. 7-6 to 7-9)."
+            }
+          ],
+          "result_state": {
+            "MES Variables": "All linked unknowns solved sequentially across the equation list in EQ"
+          },
+          "hidden_registers_used": [
+            "EQ",
+            "HOME",
+            "Stack Levels 1..N"
+          ],
+          "notes": "MES is the exact same engine that powers the HP 50g's built-in Physics & Engineering Equation Library (EQNLIB; Ch. 7, p. 7-4)."
+        }
+      ],
+      "result_state": {
+        "MSLV / MES": "Coupled nonlinear roots or chained multi-equation engineering solutions"
+      },
+      "hidden_registers_used": [
+        "EQ",
+        "HOME",
+        "Stack Levels 1..N"
+      ],
+      "notes": "For exact symbolic polynomial systems (like circle-line intersections), you can also pass a list of equations and variables directly to ↰ S.SLV → SOLVE!"
+    },
+    {
+      "task_id": "solver.double_integration",
+      "prerequisites": [
+        "RAD mode for trig integrands; HP 50g evaluates nested multiple integrals and improper (±∞) integrals both symbolically and numerically (User's Guide, Ch. 13, pp. 13-16 to 13-22; Ch. 14, pp. 14-10 to 14-14)"
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "nested_double_integral",
+          "label": "Nested Double Integral (↱ EQW + ↱ ∫ / INTVX)",
+          "summary": "Build nested textbook integrals ∫_a^b (∫_c(x)^d(x) f(x,y) dy) dx in EQW and evaluate symbolically or via ↱ →NUM.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "RS",
+              "explain": "Press orange right-shift (↱) to launch the 2D Equation Writer (on ' TICK; Ch. 14, pp. 14-10 to 14-12)."
+            },
+            {
+              "type": "key",
+              "key_id": "TICK",
+              "shift": "right",
+              "function": "EQW",
+              "lcd_preview": "EQW\n  _",
+              "menu_row": [
+                "EDIT",
+                "CURS",
+                "BIG",
+                "EVAL",
+                "FACTO",
+                "SIMP"
+              ],
+              "explain": "Opens EQW; press ↱ ∫ (on TAN) for the outer integral, fill outer limits (e.g. 0 to 1), then press ↱ ∫ again inside the integrand for the inner integral (p. 14-10)."
+            },
+            {
+              "type": "key",
+              "key_id": "RS",
+              "explain": "Press ↱ ∫ (TAN) twice in EQW to nest inner and outer integral templates."
+            },
+            {
+              "type": "key",
+              "key_id": "TAN",
+              "shift": "right",
+              "function": "∫",
+              "lcd_preview": "EQW\n  1   X\n ∫ ( ∫ (X*Y) dY ) dX\n  0   0",
+              "menu_row": [
+                "EDIT",
+                "CURS",
+                "BIG",
+                "EVAL",
+                "FACTO",
+                "SIMP"
+              ],
+              "explain": "Fill inner limits (can depend on X, e.g. 0 to X!), integrand X*Y, inner variable Y, and outer variable X; press ENTER to push onto the stack (pp. 14-10 to 14-12)."
+            },
+            {
+              "type": "key",
+              "key_id": "EVAL",
+              "lcd_preview": "RAD XYZ DEC R= 'X'\n2:\n1:        '1/8'",
+              "explain": "Press EVAL for exact symbolic evaluation ('1/8'), or press ↱ →NUM (on ENTER) to run nested Romberg quadrature for non-elementary integrands (set FIX 4 first for speed; pp. 14-11 to 14-13)."
+            }
+          ],
+          "result_state": {
+            "Level 1": "Exact symbolic ('1/8') or numerical value of the double/triple integral"
+          },
+          "hidden_registers_used": [
+            "Stack Levels 1..N"
+          ],
+          "notes": "Inner limits may be symbolic functions of outer variables (e.g. y from 0 to √(1−x²)); triple integrals nest identically (p. 14-12)."
+        },
+        {
+          "id": "improper_infinity_integral",
+          "label": "Improper Integrals with ∞ (↰ ∞ + ↱ ∫)",
+          "summary": "Evaluate infinite-horizon integrals such as ∫₀^∞ e^(−x) dx or ∫₋∞^∞ 1/(1+x²) dx using the ↰ ∞ key.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Push lower limit 0 (L4), upper limit +∞ via ↰ ∞ on 0 (L3), 'EXP(-X)' (L2), and 'X' (L1)",
+              "lcd_preview": "4:            0\n3:            ∞\n2:    'EXP(-X)'\n1:          'X'",
+              "explain": "Insert ∞ using ↰ ∞ (on key 0; press +/- after ↰ ∞ for −∞) as an integration bound (Ch. 13, pp. 13-16 to 13-18)."
+            },
+            {
+              "type": "key",
+              "key_id": "RS",
+              "explain": "Press orange right-shift (↱) to apply ∫ (on TAN)."
+            },
+            {
+              "type": "key",
+              "key_id": "TAN",
+              "shift": "right",
+              "function": "∫",
+              "lcd_preview": "RAD XYZ DEC R= 'X'\n2:\n1:            1",
+              "explain": "CAS evaluates the improper limit lim(b→∞) ∫₀^b e^(−x) dx = 1 exactly (or returns an exact expression like 'π' for ∫₋∞^∞ 1/(1+X^2) dX; pp. 13-17 to 13-18)."
+            }
+          ],
+          "result_state": {
+            "Level 1": "Exact improper integral value (or symbolic divergence indicator ±∞)"
+          },
+          "hidden_registers_used": [
+            "Stack Levels 1..N"
+          ],
+          "notes": "Verify CAS Exact mode is active (hold ↱ + ENTER) so CAS computes symbolic limits at ±∞ rather than attempting finite Romberg quadrature (p. 13-17)."
+        }
+      ],
+      "result_state": {
+        "Level 1": "Exact symbolic or numeric multiple / improper integral"
+      },
+      "hidden_registers_used": [
+        "Stack Levels 1..N"
+      ],
+      "notes": "For purely numeric double integrals, reduce display digits to FIX 3 or FIX 4 before ↱ →NUM so nested Romberg quadrature converges in seconds (Ch. 14, p. 14-13)."
+    },
+    {
+      "task_id": "solver.equation_library",
+      "prerequisites": [
+        "Built-in HP 50g Equation Library (EQNLIB) ships with 300+ physics, electricity, fluids, mechanics, thermodynamics, and solid-state equations with diagrams and automatic unit handling (User's Guide, Ch. 27, pp. 27-1 to 27-6)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "APPS",
+          "lcd_preview": "APPS\n1. Equation Library\n2. Finance\n3. I/O functions..",
+          "explain": "Press APPS and select 1. Equation Library → 1. Equation Library.. (or press ↱ LIB on key 2 → 226 EQNLIB; Ch. 27, pp. 27-1 to 27-2)."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "lcd_preview": "EQUATION LIBRARY\n>Columns and Buckling\n Electricity\n Fluids\n Forces and Energy",
+          "menu_row": [
+            "SI",
+            "ENGL",
+            "UNIT",
+            "EQN",
+            "PIC",
+            "SOLV"
+          ],
+          "explain": "Scroll to a discipline (e.g. Electricity, Mechanics, Fluids, Thermodynamics, Optics) and press ENTER to pick a specific equation set (pp. 27-2 to 27-3)."
+        }
+      ],
+      "branches": [
+        {
+          "id": "eqnlib_inspect",
+          "label": "Browse Equations, Variables & Diagrams (EQN / VARS / PIC)",
+          "summary": "Inspect every linked equation in textbook view, read variable definitions with units, and view the built-in schematic diagram.",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "F4",
+              "menu_label": "EQN",
+              "menu_row": [
+                "SI",
+                "ENGL",
+                "UNIT",
+                "EQN",
+                "PIC",
+                "SOLV"
+              ],
+              "menu_index": 3,
+              "lcd_preview": "EQUATION: Projectile\nx = x₀ + v₀·cos(θ₀)·t\ny = y₀ + v₀·sin(θ₀)·t\n    − ½·g·t²",
+              "explain": "Press F4 (EQN) to browse all coupled equations in the set, press NXT → VARS to read every variable description and expected unit, or press F5 (PIC) to inspect the labeled schematic diagram! (pp. 27-3 to 27-4)."
+            }
+          ],
+          "result_state": {
+            "Screen": "Textbook equations, variable legend, or labeled engineering schematic (PIC)"
+          },
+          "hidden_registers_used": [
+            "EQ"
+          ],
+          "notes": "Press →STK inside EQN view to copy the equation list directly onto the stack for symbolic CAS manipulation (p. 27-4)."
+        },
+        {
+          "id": "eqnlib_solve_units",
+          "label": "Solve Multi-Equation Set with SI/English Units (SOLV)",
+          "summary": "Choose SI or English units, launch the linked MES solver directly on F1–F6, enter knowns, and solve any unknown automatically.",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "F1",
+              "menu_label": "SI",
+              "menu_row": [
+                "SI",
+                "ENGL",
+                "UNIT",
+                "EQN",
+                "PIC",
+                "SOLV"
+              ],
+              "menu_index": 0,
+              "lcd_preview": "EQUATION LIBRARY [SI]\n>Ohm's Law & Power\nUnits: ON (SI)",
+              "explain": "Set F1 (SI) or F2 (ENGL) and ensure F3 (UNIT) is checked if you want automatic unit conversion and checking (p. 27-4)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F6",
+              "menu_label": "SOLV",
+              "menu_row": [
+                "SI",
+                "ENGL",
+                "UNIT",
+                "EQN",
+                "PIC",
+                "SOLV"
+              ],
+              "menu_index": 5,
+              "lcd_preview": "EQNLIB MES Active\n1:     3._A  (I)\nPress ↰ + soft key\nto solve any unknown!",
+              "explain": "Press F6 (SOLV) to open the linked Multiple Equation Solver (MES): enter each known value + its soft key (units attach automatically!), then press ↰ + the unknown soft key (or ALL) to solve across all coupled equations (pp. 27-4 to 27-6)."
+            }
+          ],
+          "result_state": {
+            "Level 1 & Directory": "Solved engineering variable(s) with automatic SI/English physical units"
+          },
+          "hidden_registers_used": [
+            "EQ",
+            "HOME",
+            "Stack Levels 1..N"
+          ],
+          "notes": "You can enter a known in ANY compatible unit (e.g. 500_mA instead of 0.5_A) — EQNLIB converts it seamlessly into the active unit system (p. 27-5)!"
+        }
+      ],
+      "result_state": {
+        "EQNLIB": "Interactive 300+ equation engineering library with diagrams, units, and multi-equation solver"
+      },
+      "hidden_registers_used": [
+        "EQ",
+        "HOME",
+        "Stack Levels 1..N"
+      ],
+      "notes": "EQNLIB also includes the built-in Periodic Table (APPS → Equation Library → Periodic Table; Ch. 27, p. 27-6)."
     }
   ]
 }

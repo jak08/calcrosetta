@@ -469,6 +469,670 @@
         "Stack Levels 1..N"
       ],
       "notes": "Arithmetic (+, −, ×, ÷) on unit objects automatically reconciles compatible dimensions and alerts you on dimensional mismatch (pp. 3-20 to 3-22)."
+    },
+    {
+      "task_id": "cas.trig_exp_rewrite",
+      "prerequisites": [
+        "RAD angle mode and Exact CAS mode active; trigonometric and exp/log CAS menus live directly on key 8 (↱ TRIG and ↰ EXP&LN) (User's Guide, Ch. 5, pp. 5-14 to 5-18)"
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "trig_identities",
+          "label": "Trig Identities (↱ TRIG: TEXPAND / TCOLLECT / TLIN / HALFTAN)",
+          "summary": "Expand compound trig angles (TEXPAND), convert products to sums (TLIN), collect harmonics (TCOLLECT), or rewrite in sin/cos/tan.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Push trig expression onto Level 1 (e.g. 'SIN(2*X)' or 'SIN(X)*COS(Y)')",
+              "lcd_preview": "RAD XYZ DEC R= 'X'\n2:\n1:    'SIN(2*X)'",
+              "explain": "Enter quoted trig expression on Level 1 (Ch. 5, pp. 5-17 to 5-18)."
+            },
+            {
+              "type": "key",
+              "key_id": "RS",
+              "explain": "Press orange right-shift (↱) to open the CAS TRIG menu (on key 8)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_8",
+              "shift": "right",
+              "function": "TRIG",
+              "menu_row": [
+                "ACOS2",
+                "ASIN2",
+                "ATAN2",
+                "HALFT",
+                "SINCO",
+                "TCOL"
+              ],
+              "explain": "Opens ↱ TRIG (press NXT for TEXPAND, TLIN, TRIG, TRIGCOS, TRIGSIN, TRIGTAN; pp. 5-17 to 5-18)."
+            },
+            {
+              "type": "key",
+              "key_id": "NXT",
+              "menu_row": [
+                "TEXPA",
+                "TLIN",
+                "TRIG",
+                "TRIGC",
+                "TRIGS",
+                "TRIGT"
+              ],
+              "explain": "Page 2 of TRIG exposes TEXPAND (expand sin/cos(A+B)), TLIN (linearize products to sums), and TRIGCOS/TRIGSIN/TRIGTAN (rewrite in one trig family; p. 5-18)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F1",
+              "menu_label": "TEXPA",
+              "menu_row": [
+                "TEXPA",
+                "TLIN",
+                "TRIG",
+                "TRIGC",
+                "TRIGS",
+                "TRIGT"
+              ],
+              "menu_index": 0,
+              "lcd_preview": "RAD XYZ DEC R= 'X'\n2:\n1: '2*SIN(X)*COS(X)'",
+              "explain": "Select F1 (TEXPAND) to expand 'SIN(2*X)' → '2*SIN(X)*COS(X)' (or F2 TLIN for product-to-sum, F4 TRIGCOS to replace sin² with 1−cos²; p. 5-18)."
+            }
+          ],
+          "result_state": {
+            "Level 1": "Symbolically rewritten trigonometric identity"
+          },
+          "hidden_registers_used": [
+            "Stack Levels 1..N"
+          ],
+          "notes": "HALFTAN rewrites sin/cos/tan in terms of t = tan(x/2) — great for simplifying trig integrals; ↰ CONVERT → REWRITE also collects trig/exp conversions (p. 5-17)."
+        },
+        {
+          "id": "exp_ln_rewrite",
+          "label": "Exponential & Log Rewriting (↰ EXP&LN: LNCOLLECT / EXP2POW / LIN)",
+          "summary": "Combine log sums (LNCOLLECT), linearize exponential products (LIN), or convert between trig and complex exponentials (EXPLN / SINCOS).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Push exp/log expression onto Level 1 (e.g. 'LN(X)+LN(Y)' or 'EXP(X)*EXP(Y)')",
+              "lcd_preview": "RAD XYZ DEC R= 'X'\n2:\n1: 'LN(X)+LN(Y)'",
+              "explain": "Enter quoted log or exponential expression on Level 1 (Ch. 5, pp. 5-14 to 5-16)."
+            },
+            {
+              "type": "key",
+              "key_id": "LS",
+              "explain": "Press white left-shift (↰) to open EXP&LN (on key 8)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_8",
+              "shift": "left",
+              "function": "EXP&LN",
+              "menu_row": [
+                "EXP2P",
+                "EXPLN",
+                "LIN",
+                "LNCOL",
+                "POWEX",
+                "TSIMP"
+              ],
+              "explain": "Opens ↰ EXP&LN: EXP2POW, EXPLN (trig → complex exp/ln), LIN (linearize exp products), LNCOLLECT (combine logs), POWEXPAND, TSIMP (pp. 5-14 to 5-16)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F4",
+              "menu_label": "LNCOL",
+              "menu_row": [
+                "EXP2P",
+                "EXPLN",
+                "LIN",
+                "LNCOL",
+                "POWEX",
+                "TSIMP"
+              ],
+              "menu_index": 3,
+              "lcd_preview": "RAD XYZ DEC R= 'X'\n2:\n1:     'LN(X*Y)'",
+              "explain": "Select F4 (LNCOLLECT) to combine 'LN(X)+LN(Y)' → 'LN(X*Y)' (or F3 LIN to rewrite e^x·e^y → e^(x+y), F2 EXPLN for Euler form; p. 5-15)."
+            }
+          ],
+          "result_state": {
+            "Level 1": "Simplified or rewritten exponential/logarithmic expression"
+          },
+          "hidden_registers_used": [
+            "Stack Levels 1..N"
+          ],
+          "notes": "TSIMP simplifies transcendental expressions combining logs, exponentials, and powers simultaneously (p. 5-16)."
+        }
+      ],
+      "result_state": {
+        "Level 1": "Equivalent trigonometric, exponential, or logarithmic symbolic form"
+      },
+      "hidden_registers_used": [
+        "Stack Levels 1..N"
+      ],
+      "notes": "Remember the key-8 pair: ↱ TRIG (orange) handles trig rewrites and ↰ EXP&LN (white) handles exponential/log rewrites!"
+    },
+    {
+      "task_id": "cas.polynomial_arithmetic",
+      "prerequisites": [
+        "Exact CAS mode recommended; polynomials can be entered either as coefficient vectors [ 1 -3 2 ] or symbolic expressions 'X^2-3*X+2' (User's Guide, Ch. 5, pp. 5-20 to 5-24)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "LS",
+          "explain": "Press white left-shift (↰) to open ARITH (on key 1; Ch. 5, p. 5-20)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_1",
+          "shift": "left",
+          "function": "ARITH",
+          "menu_row": [
+            "INTEG",
+            "POLY",
+            "MODUL",
+            "PERM",
+            "DIVIS",
+            "FACTO"
+          ],
+          "explain": "Opens CAS ARITH; select F2 (POLY) for polynomial arithmetic commands (p. 5-20)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F2",
+          "menu_label": "POLY",
+          "menu_row": [
+            "INTEG",
+            "POLY",
+            "MODUL",
+            "PERM",
+            "DIVIS",
+            "FACTO"
+          ],
+          "menu_index": 1,
+          "explain": "Opens ARITH → POLY (Page 1: ABCUV, CHINREM, CYCLOT, EGCD, FACTOR, GCD; NXT → HERMI, HORNE, LAGR, LCM, LEGEN, PCOEF; NXT → PEVAL, PROOT, PTAYL, QUOT, REMAI, TCHEB; pp. 5-20 to 5-24)."
+        }
+      ],
+      "branches": [
+        {
+          "id": "proot_pcoef",
+          "label": "Roots & Construction (PROOT / PCOEF)",
+          "summary": "Find all real & complex roots of a polynomial from its coefficient vector (PROOT), or build a polynomial from its roots (PCOEF).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Push coefficient vector [ 1 -6 11 -6 ] (for x³−6x²+11x−6) onto Level 1",
+              "lcd_preview": "RAD XYZ DEC R= 'X'\n2:\n1: [ 1 -6 11 -6 ]",
+              "explain": "Enter descending coefficients from highest degree down to constant term inside [ ] (↰ [ ] on ×; Ch. 5, p. 5-22)."
+            },
+            {
+              "type": "key",
+              "key_id": "NXT",
+              "explain": "Press NXT twice inside ARITH → POLY to reach [PEVAL, PROOT, PTAYL, QUOT, REMAI, TCHEB] (p. 5-22)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F2",
+              "menu_label": "PROOT",
+              "menu_row": [
+                "PEVAL",
+                "PROOT",
+                "PTAYL",
+                "QUOT",
+                "REMAI",
+                "TCHEB"
+              ],
+              "menu_index": 1,
+              "lcd_preview": "RAD XYZ DEC R= 'X'\n2:\n1: [ 1. 2. 3. ]",
+              "explain": "Select F2 (PROOT) to compute all roots (real and complex); conversely, push a vector of roots [ 1 2 3 ] and run PCOEF to reconstruct [ 1 -6 11 -6 ]! (pp. 5-21 to 5-22)."
+            }
+          ],
+          "result_state": {
+            "Level 1": "Vector of all polynomial roots (PROOT) or expanded coefficients (PCOEF)"
+          },
+          "hidden_registers_used": [
+            "Stack Levels 1..N"
+          ],
+          "notes": "PROOT works for arbitrary polynomial degrees (not limited to degree 4) and returns complex conjugate pairs automatically (p. 5-22)."
+        },
+        {
+          "id": "quot_remainder",
+          "label": "Euclidean Division (QUOT / REMAINDER / DIV2)",
+          "summary": "Divide polynomial P(x) by D(x) to get exact symbolic quotient Q(x) and remainder R(x).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Push dividend 'X^3-2*X+5' (Level 2) and divisor 'X-2' (Level 1)",
+              "lcd_preview": "2:  'X^3-2*X+5'\n1:        'X-2'",
+              "explain": "Enter dividend P(X) on Level 2 and divisor D(X) on Level 1 (Ch. 5, p. 5-23)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F4",
+              "menu_label": "QUOT",
+              "menu_row": [
+                "PEVAL",
+                "PROOT",
+                "PTAYL",
+                "QUOT",
+                "REMAI",
+                "TCHEB"
+              ],
+              "menu_index": 3,
+              "lcd_preview": "RAD XYZ DEC R= 'X'\n2:\n1: 'X^2+2*X+2'",
+              "explain": "Select F4 (QUOT) for quotient Q(X) = X²+2X+2, or F5 (REMAI / REMAINDER) for remainder R(X) = 9 (use DIV2 in ARITH for both Q and R in one step; p. 5-23)."
+            }
+          ],
+          "result_state": {
+            "Level 1": "Exact polynomial quotient Q(X) or remainder R(X)"
+          },
+          "hidden_registers_used": [
+            "Stack Levels 1..N"
+          ],
+          "notes": "ARITH → POLY also includes GCD, LCM, EGCD (extended Euclidean), and LAGRANGE (interpolating polynomial through points; pp. 5-20 to 5-21)."
+        },
+        {
+          "id": "ptayl_peval",
+          "label": "Taylor Shift & Horner Eval (PTAYL / PEVAL / HORNER)",
+          "summary": "Re-center a polynomial about x = a (PTAYL) or evaluate P(x₀) rapidly via Horner's method (PEVAL / HORNER).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Push polynomial 'X^3-2*X+5' (Level 2) and center/value 2 (Level 1)",
+              "lcd_preview": "2:  'X^3-2*X+5'\n1:            2",
+              "explain": "Enter polynomial (expression or coefficient vector) on Level 2 and shift/evaluation point a on Level 1 (Ch. 5, pp. 5-22 to 5-23)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F3",
+              "menu_label": "PTAYL",
+              "menu_row": [
+                "PEVAL",
+                "PROOT",
+                "PTAYL",
+                "QUOT",
+                "REMAI",
+                "TCHEB"
+              ],
+              "menu_index": 2,
+              "lcd_preview": "RAD XYZ DEC R= 'X'\n1: 'X^3+6*X^2+10*X+9'",
+              "explain": "Select F3 (PTAYL) to express P(X+a) in shifted coordinates, or F1 (PEVAL) with a coefficient vector to compute P(a) by Horner's rule (p. 5-23)."
+            }
+          ],
+          "result_state": {
+            "Level 1": "Shifted Taylor polynomial P(X+a) (PTAYL) or scalar value P(a) (PEVAL)"
+          },
+          "hidden_registers_used": [
+            "Stack Levels 1..N"
+          ],
+          "notes": "HORNER (Page 2 of POLY) returns { quotient, center, remainder } all at once for synthetic division (p. 5-21)."
+        }
+      ],
+      "result_state": {
+        "Level 1": "Exact polynomial roots, quotient/remainder, Taylor shift, or Horner value"
+      },
+      "hidden_registers_used": [
+        "Stack Levels 1..N"
+      ],
+      "notes": "Special orthogonal polynomials LEGENDRE, HERMITE, and TCHEBYCHEFF also live in ARITH → POLY (p. 5-24)."
+    },
+    {
+      "task_id": "cas.limits_series_sums",
+      "prerequisites": [
+        "RAD mode and Exact CAS mode active; CALC soft menu lives on ↰ CALC (key 4) and summation Σ lives on ↱ Σ (SIN) (User's Guide, Ch. 13, pp. 13-12 to 13-24)"
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "symbolic_limits",
+          "label": "Symbolic Limits (↰ CALC → LIM: Two-Sided, One-Sided & ∞)",
+          "summary": "Compute exact limits lim(x→a) f(x), one-sided limits a+0 / a−0, and limits at ±∞.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Push expression 'SIN(X)/X' (Level 2) and target 'X=0' (Level 1; use 'X=0+0' for right-hand or 'X=∞' via ↰ ∞)",
+              "lcd_preview": "2:  'SIN(X)/X'\n1:       'X=0'",
+              "explain": "Place f(X) on Level 2 and limit point 'X=a' (or 'X=a+0' / 'X=a-0' for one-sided limits, 'X=∞' via ↰ ∞ on 0) on Level 1 (Ch. 13, pp. 13-12 to 13-13)."
+            },
+            {
+              "type": "key",
+              "key_id": "LS",
+              "explain": "Press white left-shift (↰) to open CALC (on key 4)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_4",
+              "shift": "left",
+              "function": "CALC",
+              "menu_row": [
+                "DERVX",
+                "INTVX",
+                "LIM",
+                "SERIE",
+                "TAYLR",
+                "RISCH"
+              ],
+              "explain": "Opens CAS CALC soft menu (p. 13-12)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F3",
+              "menu_label": "LIM",
+              "menu_row": [
+                "DERVX",
+                "INTVX",
+                "LIM",
+                "SERIE",
+                "TAYLR",
+                "RISCH"
+              ],
+              "menu_index": 2,
+              "lcd_preview": "RAD XYZ DEC R= 'X'\n2:\n1:            1",
+              "explain": "Select F3 (LIM) to evaluate the exact limit (resolves 0/0, ∞/∞, and 1^∞ indeterminate forms automatically; pp. 13-12 to 13-13)."
+            }
+          ],
+          "result_state": {
+            "Level 1": "Exact symbolic limit value (number, expression, ±∞, or ? if limit does not exist)"
+          },
+          "hidden_registers_used": [
+            "Stack Levels 1..N"
+          ],
+          "notes": "For one-sided limits like 1/X as X→0⁺, push 'X=0+0' to get +∞ or 'X=0-0' to get −∞ (Ch. 13, p. 13-13)."
+        },
+        {
+          "id": "taylor_laurent_series",
+          "label": "Taylor & Laurent Series (↰ CALC → TAYLR / SERIES)",
+          "summary": "Expand f(x) around x = 0 (TAYLR) or any point x = a with Big-O remainder term (SERIES).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Push 'EXP(X)' (L3), 'X' (L2), order 5 (L1) for TAYLR — or 'SIN(X)' (L3), 'X=0' (L2), 5 (L1) for SERIES",
+              "lcd_preview": "3:    'SIN(X)'\n2:         'X'\n1:           5",
+              "explain": "TAYLR takes expression, variable, and order n (centered at 0); SERIES takes expression, 'X=a' (any center a, including poles for Laurent series!), and order n (Ch. 13, pp. 13-21 to 13-24)."
+            },
+            {
+              "type": "key",
+              "key_id": "LS",
+              "explain": "Press white left-shift (↰) to open CALC (on key 4)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_4",
+              "shift": "left",
+              "function": "CALC",
+              "menu_row": [
+                "DERVX",
+                "INTVX",
+                "LIM",
+                "SERIE",
+                "TAYLR",
+                "RISCH"
+              ],
+              "explain": "Opens CAS CALC menu (p. 13-21)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F5",
+              "menu_label": "TAYLR",
+              "menu_row": [
+                "DERVX",
+                "INTVX",
+                "LIM",
+                "SERIE",
+                "TAYLR",
+                "RISCH"
+              ],
+              "menu_index": 4,
+              "lcd_preview": "RAD XYZ DEC R= 'X'\n1: 'X-X^3/6+X^5/120'",
+              "explain": "Select F5 (TAYLR) for the clean Maclaurin polynomial, or F4 (SERIE / SERIES) for expansion around any point 'X=a' with exact remainder term (pp. 13-21 to 13-24)."
+            }
+          ],
+          "result_state": {
+            "Level 1": "Exact symbolic Taylor polynomial (TAYLR) or list with remainder (SERIES)"
+          },
+          "hidden_registers_used": [
+            "Stack Levels 1..N"
+          ],
+          "notes": "TAYLOR0 (in CALC → DERIV&INTEG or CAT) is a 1-argument shortcut that expands any expression in X to degree 5 around 0 (p. 13-21)."
+        },
+        {
+          "id": "symbolic_infinite_sums",
+          "label": "Symbolic & Infinite Sums (↱ Σ on SIN)",
+          "summary": "Compute closed-form finite sums Σ(k=1..N, k²) or convergent infinite series Σ(k=1..∞, 1/k²) = π²/6.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Push index 'K' (L4), lower 1 (L3), upper 'N' or ∞ (L2), and term '1/K^2' (L1)",
+              "lcd_preview": "4:         'K'\n3:           1\n2:           ∞\n1:     '1/K^2'",
+              "explain": "Push index variable, start, stop (symbolic 'N' or ↰ ∞ on 0), and summand — or build Σ visually in ↱ EQW using ↱ Σ (on SIN; Ch. 13, pp. 13-19 to 13-20)."
+            },
+            {
+              "type": "key",
+              "key_id": "RS",
+              "explain": "Press orange right-shift (↱) to apply summation Σ (on SIN)."
+            },
+            {
+              "type": "key",
+              "key_id": "SIN",
+              "shift": "right",
+              "function": "Σ",
+              "lcd_preview": "RAD XYZ DEC R= 'X'\n2:\n1:      'π^2/6'",
+              "explain": "↱ Σ evaluates closed-form symbolic sums (e.g. Σ(K=1..∞, 1/K²) → 'π^2/6', or Σ(K=1..N, K²) → 'N*(N+1)*(2*N+1)/6'; pp. 13-19 to 13-20)."
+            }
+          ],
+          "result_state": {
+            "Level 1": "Exact closed-form symbolic sum or convergent infinite series value"
+          },
+          "hidden_registers_used": [
+            "Stack Levels 1..N"
+          ],
+          "notes": "For numerical series sums without a closed form, press ↱ →NUM (on ENTER) after building a finite Σ object."
+        }
+      ],
+      "result_state": {
+        "Level 1": "Exact limit, Taylor/Laurent series, or closed-form finite/infinite sum"
+      },
+      "hidden_registers_used": [
+        "Stack Levels 1..N"
+      ],
+      "notes": "Keep Exact CAS mode ON (hold ↱ + ENTER) for all three operations so results stay symbolic."
+    },
+    {
+      "task_id": "cas.odes_laplace_fft",
+      "prerequisites": [
+        "RAD mode and Exact CAS mode active; symbolic ODEs live in ↰ S.SLV (DESOL / LDEC), Laplace transforms in ↰ CALC (DIFF → LAP / ILAP), and FFT in ↰ MTH → NXT → FFT (User's Guide, Ch. 16, pp. 16-4 to 16-14, 16-47 to 16-50)"
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "symbolic_odes",
+          "label": "Symbolic Differential Equations (↰ S.SLV → DESOL / LDEC)",
+          "summary": "Solve 1st/2nd-order ODEs symbolically with DESOLVE (using d1Y, d2Y) or constant-coefficient linear ODEs with LDEC.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Push ODE 'd1Y(X)+2*Y(X)=EXP(-X)' (Level 2) and unknown function 'Y(X)' (Level 1)",
+              "lcd_preview": "2: 'd1Y(X)+2*Y(X)=EXP(-X)'\n1:                'Y(X)'",
+              "explain": "Write y' as d1Y(X) and y'' as d2Y(X) (include initial conditions as a vector [ 'd1Y(X)+2*Y(X)=0' 'Y(0)=5' ] on Level 2; Ch. 16, pp. 16-4 to 16-8)."
+            },
+            {
+              "type": "key",
+              "key_id": "LS",
+              "explain": "Press white left-shift (↰) to open S.SLV (on key 7)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_7",
+              "shift": "left",
+              "function": "S.SLV",
+              "menu_row": [
+                "SOLVE",
+                "SOLVX",
+                "ZEROS",
+                "ISOL",
+                "LINSO",
+                "DESOL"
+              ],
+              "explain": "Opens S.SLV containing F6 (DESOL / DESOLVE) (p. 16-5)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F6",
+              "menu_label": "DESOL",
+              "menu_row": [
+                "SOLVE",
+                "SOLVX",
+                "ZEROS",
+                "ISOL",
+                "LINSO",
+                "DESOL"
+              ],
+              "menu_index": 5,
+              "lcd_preview": "1: { 'Y(X)=EXP(-X)+\n      cC0*EXP(-2*X)' }",
+              "explain": "Select F6 (DESOL) for general or initial-value symbolic ODE solutions with integration constants cC0, cC1 (for linear constant-coeff ODEs, LDEC takes RHS and characteristic poly; pp. 16-5 to 16-8)."
+            }
+          ],
+          "result_state": {
+            "Level 1": "Exact general or particular symbolic ODE solution"
+          },
+          "hidden_registers_used": [
+            "Stack Levels 1..N"
+          ],
+          "notes": "For numeric ODE integration (Runge-Kutta-Fehlberg), use ↱ NUM.SLV → 2. Solve diff eq.. (Ch. 16, p. 16-19)."
+        },
+        {
+          "id": "laplace_ilap",
+          "label": "Laplace & Inverse Laplace (↰ CALC → DIFF: LAP / ILAP)",
+          "summary": "Transform time-domain functions f(X) ↔ s-domain F(X) symbolically using LAP and ILAP (in CAS variable X).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Push expression in CAS variable X onto Level 1 (e.g. 'EXP(-3*X)*SIN(2*X)' for LAP, or '2/((X+3)^2+4)' for ILAP)",
+              "lcd_preview": "RAD XYZ DEC R= 'X'\n1: 'EXP(-3*X)*SIN(2*X)'",
+              "explain": "HP 50g's LAP and ILAP both use the active CAS independent variable VX (default 'X') for both t and s (Ch. 16, pp. 16-10 to 16-13)."
+            },
+            {
+              "type": "key",
+              "key_id": "LS",
+              "explain": "Press white left-shift (↰) to open CALC (on key 4), or run LAP / ILAP directly from ↱ CAT (p. 16-10)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_4",
+              "shift": "left",
+              "function": "CALC",
+              "menu_row": [
+                "DERIV",
+                "LIMIT",
+                "DIFF",
+                "INT",
+                "LAP",
+                "ILAP"
+              ],
+              "explain": "In CHOOSE mode, open 3. DIFF → LAP / ILAP (in SOFT mode, run LAP or ILAP via ↱ CAT or ↰ CALC → NXT; pp. 16-10 to 16-12)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F5",
+              "menu_label": "LAP",
+              "menu_row": [
+                "DERIV",
+                "LIMIT",
+                "DIFF",
+                "INT",
+                "LAP",
+                "ILAP"
+              ],
+              "menu_index": 4,
+              "lcd_preview": "RAD XYZ DEC R= 'X'\n1: '2/(X^2+6*X+13)'",
+              "explain": "Execute LAP for forward Laplace transform (or F6 ILAP to invert back to 'EXP(-3*X)*SIN(2*X)' automatically using partial fractions; pp. 16-11 to 16-13)."
+            }
+          ],
+          "result_state": {
+            "Level 1": "Exact symbolic Laplace transform (LAP) or time-domain inverse (ILAP)"
+          },
+          "hidden_registers_used": [
+            "Stack Levels 1..N"
+          ],
+          "notes": "ILAP automatically decomposes rational s-domain transfer functions into exponentials, damped sinusoids, and polynomial ramps (p. 16-12)!"
+        },
+        {
+          "id": "fft_ifft_fourier",
+          "label": "Fast Fourier Transform (↰ MTH → NXT → FFT / IFFT)",
+          "summary": "Compute the forward Discrete Fast Fourier Transform (FFT) or inverse (IFFT) of a 2ⁿ-length sample vector.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Push 2ⁿ-length data vector onto Level 1 (e.g. [ 1 2 1 0 1 2 1 0 ], length 8 = 2³)",
+              "lcd_preview": "RAD XYZ DEC R= 'X'\n1: [ 1 2 1 0 1 2 1 0 ]",
+              "explain": "FFT requires a 1D vector (or 2D array) whose length is a power of 2 (2, 4, 8, 16, 32, …; Ch. 16, pp. 16-47 to 16-49)."
+            },
+            {
+              "type": "key",
+              "key_id": "LS",
+              "explain": "Press white left-shift (↰) to open MTH (on SYMB)."
+            },
+            {
+              "type": "key",
+              "key_id": "SYMB",
+              "shift": "left",
+              "function": "MTH",
+              "menu_row": [
+                "VECTR",
+                "MATR",
+                "LIST",
+                "HYP",
+                "REAL",
+                "BASE"
+              ],
+              "explain": "Opens MTH Page 1; press NXT for Page 2 containing FFT (p. 16-47)."
+            },
+            {
+              "type": "key",
+              "key_id": "NXT",
+              "menu_row": [
+                "PROB",
+                "FFT",
+                "CMPL",
+                "CONST",
+                "SPEC",
+                ""
+              ],
+              "explain": "Press NXT to display F2 (FFT) on MTH Page 2."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F2",
+              "menu_label": "FFT",
+              "menu_row": [
+                "PROB",
+                "FFT",
+                "CMPL",
+                "CONST",
+                "SPEC",
+                ""
+              ],
+              "menu_index": 1,
+              "lcd_preview": "1: [ (8.,0.) (0.,0.)\n     (0.,-4.) (0.,0.) ... ]",
+              "explain": "Select F2 (FFT) to compute the complex frequency spectrum (use IFFT via ↱ CAT to invert back to time domain; for symbolic Fourier series coefficients, use FOURIER in CAT; pp. 16-47 to 16-50)."
+            }
+          ],
+          "result_state": {
+            "Level 1": "Complex spectrum vector (FFT) or reconstructed signal vector (IFFT)"
+          },
+          "hidden_registers_used": [
+            "Stack Levels 1..N"
+          ],
+          "notes": "Apply ABS to the FFT result vector to obtain the magnitude spectrum, or ARG for the phase spectrum (p. 16-48)."
+        }
+      ],
+      "result_state": {
+        "Level 1": "Symbolic ODE solution, Laplace/Inverse Laplace transform, or complex FFT spectrum"
+      },
+      "hidden_registers_used": [
+        "Stack Levels 1..N"
+      ],
+      "notes": "Together, DESOLVE, LAP/ILAP, and FFT cover the full core of undergraduate signals, systems, and differential equations on the HP 50g (Ch. 16)."
     }
   ]
 }

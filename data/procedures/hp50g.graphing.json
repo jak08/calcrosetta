@@ -1,0 +1,491 @@
+{
+  "pack_id": "hp50g.graphing",
+  "calculator_id": "hp50g",
+  "topic": "Function Tables (TBLSET / TABLE), Polar / Parametric / Conic / DiffEq 2D Plots & 3D Surface Plotting (Fast3D / Wireframe / Ps-Contour / VPAR)",
+  "manual_reference": "HP 50g User's Guide: Ch. 12 — Graphics & Function Tables (pp. 12-12 to 12-42)",
+  "procedures": [
+    {
+      "task_id": "solver.function_table",
+      "prerequisites": [
+        "One or more functions stored in Y1(X), Y2(X) via Hold ↰ + F1 (Y=); in RPN mode, HOLD white Left-Shift (↰) while pressing F5 (TBLSET) or F6 (TABLE) (User's Guide, Ch. 12, pp. 12-12 to 12-16, 12-25)"
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "tblset_config",
+          "label": "Configure Table Start & Step (Hold ↰ + F5: TBLSET)",
+          "summary": "Set starting X value, step increment, and optional zoom factor in TABLE SETUP.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "LS",
+              "explain": "In RPN mode, HOLD white Left-Shift (↰) while pressing F5 (TBLSET) (Ch. 12, p. 12-13)."
+            },
+            {
+              "type": "key",
+              "key_id": "F5",
+              "shift": "left",
+              "function": "TBLSET",
+              "lcd_preview": "TABLE SETUP\nStart: 0\nStep:  0.5\nZoom Factor: 2",
+              "menu_row": [
+                "EDIT",
+                "RESET",
+                "",
+                "",
+                "CANCL",
+                "OK"
+              ],
+              "explain": "Enter Start (initial X), Step (ΔX increment), and Zoom Factor (used when zooming in/out inside TABLE; p. 12-13)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F6",
+              "menu_label": "OK",
+              "menu_row": [
+                "EDIT",
+                "RESET",
+                "",
+                "",
+                "CANCL",
+                "OK"
+              ],
+              "menu_index": 5,
+              "lcd_preview": "TABLE SETUP saved\nStart: 0  Step: 0.5",
+              "explain": "Press F6 (OK) to save table setup parameters into reserved variable TPAR (p. 12-13)."
+            }
+          ],
+          "result_state": {
+            "TPAR": "Table Start, Step, and Zoom Factor configured"
+          },
+          "hidden_registers_used": [
+            "EQ"
+          ],
+          "notes": "Press F2 (RESET) inside TABLE SETUP to restore default Start = 0, Step = 1 (p. 12-13)."
+        },
+        {
+          "id": "table_browse_build",
+          "label": "Browse Auto Table or Build Custom X Values (Hold ↰ + F6: TABLE)",
+          "summary": "Scroll evaluated (X, Y1, Y2) rows, zoom in around a root, or switch to BUILD mode to type arbitrary X values.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "LS",
+              "explain": "HOLD white Left-Shift (↰) while pressing F6 (TABLE) to generate the function table (Ch. 12, pp. 12-13 to 12-15)."
+            },
+            {
+              "type": "key",
+              "key_id": "F6",
+              "shift": "left",
+              "function": "TABLE",
+              "lcd_preview": "  X     Y1(X)   Y2(X)\n 0.0   0.000   1.000\n 0.5   0.479   0.878\n 1.0   0.841   0.540",
+              "menu_row": [
+                "ZOOM",
+                "BIG",
+                "DEFN",
+                "GOTO",
+                "BUILD",
+                "EQ"
+              ],
+              "explain": "Scroll with ▲/▼/◀/▶; press F1 (ZOOM) to refine Step around the highlighted X, F3 (DEFN) to inspect the formula, or F4 (GOTO) to jump directly to any X (pp. 12-14 to 12-15)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F5",
+              "menu_label": "BUILD",
+              "menu_row": [
+                "ZOOM",
+                "BIG",
+                "DEFN",
+                "GOTO",
+                "BUILD",
+                "EQ"
+              ],
+              "menu_index": 4,
+              "lcd_preview": "TABLE (BUILD Mode)\n  X     Y1(X)\n 2.5   0.59847\n _",
+              "explain": "Press F5 (BUILD) to toggle on-demand table entry: type any X and press ENTER to evaluate Y1(X) immediately (press F5 AUTO to return to automatic spacing; p. 12-15)."
+            }
+          ],
+          "result_state": {
+            "TABLE View": "Live multi-function evaluation table (Auto or custom Build mode)"
+          },
+          "hidden_registers_used": [
+            "EQ"
+          ],
+          "notes": "Pressing ENTER on any highlighted cell copies that value to the bottom status line at full 12-digit precision (p. 12-14)."
+        }
+      ],
+      "result_state": {
+        "TPAR / TABLE": "Configurable auto-increment or custom-input function table for all checked Y=(X) equations"
+      },
+      "hidden_registers_used": [
+        "EQ"
+      ],
+      "notes": "Multiple functions checked in ↰ Y= appear side-by-side as columns Y1, Y2, Y3… in TABLE (Ch. 12, p. 12-14)."
+    },
+    {
+      "task_id": "graphing.polar_parametric_conic",
+      "prerequisites": [
+        "In RPN mode, HOLD white Left-Shift (↰) + F4 (2D/3D) to open the PLOT SETUP form and switch Plot Type (User's Guide, Ch. 12, pp. 12-18 to 12-28)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "LS",
+          "explain": "HOLD white Left-Shift (↰) while pressing F4 (2D/3D) to open PLOT SETUP (Ch. 12, p. 12-18)."
+        },
+        {
+          "type": "key",
+          "key_id": "F4",
+          "shift": "left",
+          "function": "2D/3D",
+          "lcd_preview": "PLOT SETUP\nType: [Function]\nEq:   'SIN(X)'\nIndep: X   Angle: Rad",
+          "menu_row": [
+            "EDIT",
+            "CHOOS",
+            "RESET",
+            "ERASE",
+            "DRAW",
+            "OK"
+          ],
+          "explain": "Highlight Type: and press F2 (CHOOS) to pick Polar, Parametric, Conic, Truth, or Diff Eq (pp. 12-18 to 12-28)."
+        }
+      ],
+      "branches": [
+        {
+          "id": "polar_plot",
+          "label": "Polar Plot r(θ)",
+          "summary": "Graph radial curves such as rose curves r = 2·cos(3θ) or cardioids r = 1 + sin(θ).",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "F2",
+              "menu_label": "CHOOS",
+              "menu_row": [
+                "EDIT",
+                "CHOOS",
+                "RESET",
+                "ERASE",
+                "DRAW",
+                "OK"
+              ],
+              "menu_index": 1,
+              "lcd_preview": "PLOT SETUP\nType: Polar\nEq:   '2*COS(3*θ)'\nIndep: θ  (0 .. 2π)",
+              "explain": "Choose Polar, enter r(θ) in Eq (use ↰ ALPHA or ↱ CHARS for θ, or simply X), and set θ Low/High range in ↰ WIN (pp. 12-18 to 12-20)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F5",
+              "menu_label": "DRAW",
+              "menu_row": [
+                "EDIT",
+                "CHOOS",
+                "RESET",
+                "ERASE",
+                "DRAW",
+                "OK"
+              ],
+              "menu_index": 4,
+              "lcd_preview": "Polar Plot: 2*COS(3*θ)\n    (3-petal rose)\nTRACE shows (X,Y) & θ",
+              "explain": "Press F4 (ERASE) then F5 (DRAW); inside the graph, press TRACE and (X,Y) to read polar coordinates along the curve (p. 12-20)."
+            }
+          ],
+          "result_state": {
+            "EQ & PPAR": "Polar curve plotted with PPAR type = POLAR"
+          },
+          "hidden_registers_used": [
+            "EQ",
+            "PPAR"
+          ],
+          "notes": "Verify Angle mode (Rad vs Deg) inside PLOT SETUP—it controls whether θ runs 0..2π or 0..360 (p. 12-19)."
+        },
+        {
+          "id": "parametric_plot",
+          "label": "Parametric Plot (x(t), y(t))",
+          "summary": "Plot parametric trajectories entered as complex pairs '(x(t), y(t))' or x(t) + i·y(t).",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "F2",
+              "menu_label": "CHOOS",
+              "menu_row": [
+                "EDIT",
+                "CHOOS",
+                "RESET",
+                "ERASE",
+                "DRAW",
+                "OK"
+              ],
+              "menu_index": 1,
+              "lcd_preview": "PLOT SETUP\nType: Parametric\nEq: 'COS(3*T)+i*SIN(2*T)'\nIndep: T  (0 .. 2π)",
+              "explain": "Choose Parametric, enter the parametric curve as 'x(T)+i*y(T)' (using ↰ i on TOOL), and set T Low/High and Step in ↰ WIN (pp. 12-20 to 12-22)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F5",
+              "menu_label": "DRAW",
+              "menu_row": [
+                "EDIT",
+                "CHOOS",
+                "RESET",
+                "ERASE",
+                "DRAW",
+                "OK"
+              ],
+              "menu_index": 4,
+              "lcd_preview": "Parametric Plot\n  Lissajous Curve\nT: 1.57  (0.0, 0.0)",
+              "explain": "Press F4 (ERASE) then F5 (DRAW) to render the parametric trajectory and trace T, X, and Y live (p. 12-22)."
+            }
+          ],
+          "result_state": {
+            "EQ & PPAR": "Parametric trajectory plotted with PPAR type = PARAMETRIC"
+          },
+          "hidden_registers_used": [
+            "EQ",
+            "PPAR"
+          ],
+          "notes": "Decreasing Step in ↰ WIN smooths sharp parametric loops at the cost of slightly longer draw time (p. 12-21)."
+        },
+        {
+          "id": "conic_diffeq_plot",
+          "label": "Conic & Diff Eq Plots",
+          "summary": "Plot implicit quadratic conics Ax²+Bxy+Cy²+Dx+Ey+F=0 or numerically integrated ODE solutions y'(t)=f(t,y).",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "F2",
+              "menu_label": "CHOOS",
+              "menu_row": [
+                "EDIT",
+                "CHOOS",
+                "RESET",
+                "ERASE",
+                "DRAW",
+                "OK"
+              ],
+              "menu_index": 1,
+              "lcd_preview": "PLOT SETUP\nType: Conic (or Diff Eq)\nEq: 'X^2/9+Y^2/4=1'\nIndep: X  Depend: Y",
+              "explain": "Choose Conic for implicit equations in X and Y (or Diff Eq for dy/dt = F(t,y) with initial condition Init in ↰ WIN; pp. 12-22 to 12-28)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F5",
+              "menu_label": "DRAW",
+              "menu_row": [
+                "EDIT",
+                "CHOOS",
+                "RESET",
+                "ERASE",
+                "DRAW",
+                "OK"
+              ],
+              "menu_index": 4,
+              "lcd_preview": "Conic / Diff Eq Plot\n(Ellipse or ODE curve\n drawn on PICT)",
+              "explain": "Press F4 (ERASE) then F5 (DRAW); for Diff Eq plots, the HP 50g integrates with Runge-Kutta-Fehlberg (RKF) directly onto the axes (pp. 12-23, 12-26)."
+            }
+          ],
+          "result_state": {
+            "EQ & PPAR": "Implicit conic or numeric ODE phase/solution curve rendered on PICT"
+          },
+          "hidden_registers_used": [
+            "EQ",
+            "PPAR"
+          ],
+          "notes": "Truth plots (also in Type:) shade every (X,Y) region where an inequality like 'Y>=X^2-1' evaluates True (Ch. 12, p. 12-24)."
+        }
+      ],
+      "result_state": {
+        "PPAR / EQ": "Active 2D plot mode switched to Polar, Parametric, Conic, Truth, or Diff Eq"
+      },
+      "hidden_registers_used": [
+        "EQ",
+        "PPAR"
+      ],
+      "notes": "Remember to switch Type back to Function when returning to standard Y(X) plots."
+    },
+    {
+      "task_id": "graphing.plot_3d",
+      "prerequisites": [
+        "In RPN mode, HOLD white Left-Shift (↰) + F4 (2D/3D) to open PLOT SETUP; 3D viewing angles and bounds are stored in VPAR (User's Guide, Ch. 12, pp. 12-34 to 12-42)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "LS",
+          "explain": "HOLD white Left-Shift (↰) while pressing F4 (2D/3D) to open PLOT SETUP (Ch. 12, p. 12-34)."
+        },
+        {
+          "type": "key",
+          "key_id": "F4",
+          "shift": "left",
+          "function": "2D/3D",
+          "lcd_preview": "PLOT SETUP\nType: [Fast3D]\nEq:   'X^2-Y^2'\nIndep: X  Y",
+          "menu_row": [
+            "EDIT",
+            "CHOOS",
+            "RESET",
+            "ERASE",
+            "DRAW",
+            "OK"
+          ],
+          "explain": "Press F2 (CHOOS) on Type: to select a 3D surface mode: Fast3D, Wireframe, Ps-Contour, Y-Slice, Gridmap, or Pr-Surface (p. 12-34)."
+        }
+      ],
+      "branches": [
+        {
+          "id": "fast3d_interactive",
+          "label": "Fast3D Interactive Surface (Real-Time Rotation)",
+          "summary": "Plot z = f(x, y) as an interactive 3D mesh you can spin live with the arrow keys!",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "F2",
+              "menu_label": "CHOOS",
+              "menu_row": [
+                "EDIT",
+                "CHOOS",
+                "RESET",
+                "ERASE",
+                "DRAW",
+                "OK"
+              ],
+              "menu_index": 1,
+              "lcd_preview": "PLOT SETUP\nType: Fast3D\nEq:   'X^2-Y^2'\nIndep: X   Y",
+              "explain": "Select Fast3D, enter z(X,Y) in Eq (e.g. 'X^2-Y^2' or 'SIN(X)*COS(Y)'), and optionally tune X/Y/Z bounds and Grid density in ↰ WIN (pp. 12-35 to 12-37)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F5",
+              "menu_label": "DRAW",
+              "menu_row": [
+                "EDIT",
+                "CHOOS",
+                "RESET",
+                "ERASE",
+                "DRAW",
+                "OK"
+              ],
+              "menu_index": 4,
+              "lcd_preview": "Fast3D: X^2 - Y^2\n   /\\__/\\   (Rotate\n  /      \\   live w/\n  \\__  __/  ◀▶▲▼!)",
+              "explain": "Press F4 (ERASE) then F5 (DRAW). Once rendered, press ◀, ▶, ▲, ▼ to rotate the 3D saddle surface smoothly in real time, and press ON to exit (pp. 12-36 to 12-37)."
+            }
+          ],
+          "result_state": {
+            "PICT / VPAR": "Interactive rotatable Fast3D surface plotted"
+          },
+          "hidden_registers_used": [
+            "EQ",
+            "PPAR"
+          ],
+          "notes": "In ↰ WIN → Step/Grid, smaller grid counts (e.g. 10×10) rotate faster while larger grids (15×15) show finer surface detail (p. 12-36)."
+        },
+        {
+          "id": "wireframe_mesh",
+          "label": "Wireframe & Parametric Surface (Wireframe / Pr-Surface)",
+          "summary": "Render classic hidden-line Wireframe surfaces or parametric 3D surfaces f(u,v) with customizable eye position.",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "F2",
+              "menu_label": "CHOOS",
+              "menu_row": [
+                "EDIT",
+                "CHOOS",
+                "RESET",
+                "ERASE",
+                "DRAW",
+                "OK"
+              ],
+              "menu_index": 1,
+              "lcd_preview": "PLOT SETUP\nType: Wireframe\nEq:   'SIN(X^2+Y^2)'\nIndep: X   Y",
+              "explain": "Select Wireframe (for z = f(X,Y)) or Pr-Surface (for parametric 3D surfaces) and configure X/Y/Z volume and eyepoint in ↰ WIN (VPAR; pp. 12-37 to 12-39)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F5",
+              "menu_label": "DRAW",
+              "menu_row": [
+                "EDIT",
+                "CHOOS",
+                "RESET",
+                "ERASE",
+                "DRAW",
+                "OK"
+              ],
+              "menu_index": 4,
+              "lcd_preview": "Wireframe 3D Mesh\n(Rendered with VPAR\n eyepoint & Z-box)",
+              "explain": "Press F4 (ERASE) then F5 (DRAW) to render the Wireframe surface onto PICT (pp. 12-38 to 12-39)."
+            }
+          ],
+          "result_state": {
+            "PICT / VPAR": "Wireframe or Parametric 3D surface rendered using VPAR bounds"
+          },
+          "hidden_registers_used": [
+            "EQ",
+            "PPAR"
+          ],
+          "notes": "Wireframe stores its static rendering in PICT so you can save it as a GROB via PICT RCL (p. 12-38)."
+        },
+        {
+          "id": "contour_yslice_vpar",
+          "label": "Pseudo-Contour, Y-Slice & VPAR Window",
+          "summary": "Visualize z = f(x,y) as shaded elevation contours (Ps-Contour) or an animated cross-section sweep (Y-Slice).",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "F2",
+              "menu_label": "CHOOS",
+              "menu_row": [
+                "EDIT",
+                "CHOOS",
+                "RESET",
+                "ERASE",
+                "DRAW",
+                "OK"
+              ],
+              "menu_index": 1,
+              "lcd_preview": "PLOT SETUP\nType: Ps-Contour\n(or Y-Slice / Gridmap)\nEq:   'X^2-Y^2'",
+              "explain": "Choose Ps-Contour for top-down elevation bands, Y-Slice for animated 2D cross-sections along Y, or Gridmap for complex conformal mappings w = f(z) (pp. 12-39 to 12-42)."
+            },
+            {
+              "type": "key",
+              "key_id": "LS",
+              "explain": "Hold ↰ + F2 (WIN) to inspect/edit the 3D Volume Parameters (VPAR: X/Y/Z Left/Right/Near/Far/Low/High, Eyepoint, Grid)."
+            },
+            {
+              "type": "key",
+              "key_id": "F2",
+              "shift": "left",
+              "function": "WIN",
+              "lcd_preview": "PLOT WINDOW - 3D (VPAR)\nX-Left:-1  X-Right:1\nY-Near:-1  Y-Far:  1\nZ-Low: -1  Z-High: 1",
+              "menu_row": [
+                "EDIT",
+                "RESET",
+                "",
+                "ERASE",
+                "DRAW",
+                "OK"
+              ],
+              "explain": "Adjust VPAR bounds (or press F2 RESET) and press F4 (ERASE) then F5 (DRAW) to render the contour or animated Y-Slice (pp. 12-39 to 12-42)."
+            }
+          ],
+          "result_state": {
+            "PICT / VPAR": "Contour map, animated Y-Slice, or complex Gridmap rendered"
+          },
+          "hidden_registers_used": [
+            "EQ",
+            "PPAR"
+          ],
+          "notes": "Gridmap visualizes complex functions like 'Z^2' or 'SIN(Z)' by showing how an orthogonal grid warps in the complex plane (p. 12-41)."
+        }
+      ],
+      "result_state": {
+        "VPAR / PICT": "3D surface, wireframe, contour, or animated slice rendered"
+      },
+      "hidden_registers_used": [
+        "EQ",
+        "PPAR"
+      ],
+      "notes": "3D plot settings live in VPAR while 2D settings live in PPAR, so configuring a 3D plot preserves your 2D window (Ch. 12, p. 12-35)."
+    }
+  ]
+}

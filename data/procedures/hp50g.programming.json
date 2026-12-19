@@ -419,6 +419,166 @@
           "notes": "RCLKEYS returns a list of all active user key assignments so you can back them up or edit them in bulk with STOKEYS (p. 20-6)."
         }
       ]
+    },
+    {
+      "task_id": "programming.print_graphics",
+      "prerequisites": [
+        "HP 50g renders custom dot-matrix graphics onto the global PICT canvas (131×64 px default) using GROB objects and prints via IrDA/USB/Serial (User's Guide, Ch. 12, pp. 12-43 to 12-46; Ch. 22, pp. 22-19 to 22-24)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "LS",
+          "explain": "Press white left-shift (↰) to open the PRG soft menu (on EVAL; Ch. 22, p. 22-19)."
+        },
+        {
+          "type": "key",
+          "key_id": "EVAL",
+          "shift": "left",
+          "function": "PRG",
+          "menu_row": [
+            "STACK",
+            "MEM",
+            "BRCH",
+            "TEST",
+            "TYPE",
+            "LIST"
+          ],
+          "explain": "Opens PRG Page 1; press NXT for GROB, PICT, and OUT/PRINT tools."
+        },
+        {
+          "type": "key",
+          "key_id": "NXT",
+          "menu_row": [
+            "GROB",
+            "PICT",
+            "CHARS",
+            "MODES",
+            "IN",
+            "RUN"
+          ],
+          "explain": "PRG Page 2 exposes F1 (GROB) and F2 (PICT) for graphics programming (Ch. 22, p. 22-20)."
+        }
+      ],
+      "branches": [
+        {
+          "id": "pict_primitives",
+          "label": "Draw Primitives on PICT (LINE / BOX / ARC / PIXON)",
+          "summary": "Clear PICT with ERASE, draw lines/boxes/circles/pixels in user or pixel coordinates, and display with { } PVIEW.",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "F2",
+              "menu_label": "PICT",
+              "menu_row": [
+                "GROB",
+                "PICT",
+                "CHARS",
+                "MODES",
+                "IN",
+                "RUN"
+              ],
+              "menu_index": 1,
+              "lcd_preview": "PRG → PICT\nERASE PVIEW PIXON\nLINE TLINE BOX ARC",
+              "explain": "Opens PICT commands (ERASE, PVIEW, PDIM, LINE, TLINE, BOX, ARC, PIXON, PIXOFF, PIX?; Ch. 22, pp. 22-20 to 22-22)."
+            },
+            {
+              "type": "input",
+              "label": "Run ERASE (-5,-2) (5,2) BOX { #0d #0d } PVIEW (or pixel coords { #10d #10d } { #120d #50d } LINE)",
+              "lcd_preview": "PICT (131×64 LCD)\n  ┌───────────────┐\n  │   LINE / BOX  │\n  └───────────────┘",
+              "explain": "Complex pairs (x,y) draw in user PPAR coordinates; 2-element lists of binary integers { #col #row } draw in exact pixel coordinates. Press ON to exit PVIEW (pp. 22-21 to 22-22)."
+            }
+          ],
+          "result_state": {
+            "PICT": "Rendered graphics canvas displayed fullscreen via PVIEW"
+          },
+          "hidden_registers_used": [
+            "PPAR",
+            "Stack Levels 1..N"
+          ],
+          "notes": "TLINE toggles pixels along a line (drawing twice erases it cleanly without disturbing background art; p. 22-21)."
+        },
+        {
+          "id": "grobs_animate",
+          "label": "GROB Bitmaps & Animation (→GROB / GOR / ANIMATE)",
+          "summary": "Convert any stack object or formula into a bitmap GROB, composite with GOR/GXOR/REPL, or flip frames with ANIMATE.",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "F1",
+              "menu_label": "GROB",
+              "menu_row": [
+                "GROB",
+                "PICT",
+                "CHARS",
+                "MODES",
+                "IN",
+                "RUN"
+              ],
+              "menu_index": 0,
+              "lcd_preview": "PRG → GROB\n→GROB BLANK GOR\nGXOR SUB REPL ANIMA",
+              "explain": "Opens GROB commands: →GROB (render text/equation at font size 0–3), BLANK (empty w×h GROB), GOR/GXOR/REPL (blit onto PICT), and ANIMATE (Ch. 12, p. 12-44; Ch. 22, p. 22-23)."
+            },
+            {
+              "type": "input",
+              "label": "Push N frames (GROBs), count N, and { #0d #0d delay repeats } then run ANIMATE",
+              "lcd_preview": "1: Graphic 131 x 64\n(ANIMATE cycles GROB\n frames on LCD)",
+              "explain": "ANIMATE rapidly cycles a stack of GROB frames for smooth 2D/3D animations; press ON to stop (Ch. 12, pp. 12-44 to 12-46)."
+            }
+          ],
+          "result_state": {
+            "Level 1 / LCD": "Graphic w x h (GROB) object or live frame-by-frame LCD animation"
+          },
+          "hidden_registers_used": [
+            "Stack Levels 1..N"
+          ],
+          "notes": "PICT RCL captures the current plot screen directly onto Level 1 as a reusable Graphic 131 x 64 GROB (p. 22-23)."
+        },
+        {
+          "id": "print_lcd_stack",
+          "label": "Print Stack & LCD (PR1 / PRST / PRLCD / PRVAR)",
+          "summary": "Send Level 1, the entire stack, a variable, or a full bitmap screenshot (PRLCD) to an HP 82240B IR printer or serial/USB port.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "RS",
+              "explain": "Press orange right-shift (↱) to open CAT (or run 82 MENU for the PRINT soft menu; Ch. 26, p. 26-1)."
+            },
+            {
+              "type": "key",
+              "key_id": "SYMB",
+              "shift": "right",
+              "function": "CAT",
+              "menu_row": [
+                "PR1",
+                "PRST",
+                "PRVAR",
+                "PRSTC",
+                "PRLCD",
+                "CR"
+              ],
+              "lcd_preview": "PRINT (via IR / Wire)\nPR1   -> Level 1\nPRST  -> Full Stack\nPRLCD -> Screen GROB",
+              "explain": "Execute PR1 (print Level 1), PRST (print full stack), PRVAR (print named variable), or PRLCD (print exact 131×64 LCD screenshot); configure IR vs. Wire and baud rate in APPS → I/O functions → Print (Ch. 26, pp. 26-1 to 26-3)."
+            }
+          ],
+          "result_state": {
+            "IR / Serial Output": "Formatted text or pixel-exact LCD graphic transmitted to printer"
+          },
+          "hidden_registers_used": [
+            "Stack Levels 1..N"
+          ],
+          "notes": "System flag −34 selects Wire (set) vs. IR 82240B printer (clear); PRTPAR stores delay, line length, and double-space settings (Ch. 26, p. 26-2)."
+        }
+      ],
+      "result_state": {
+        "PICT / GROB": "Programmatic pixel/vector drawing and multi-frame LCD animations",
+        "PR1 / PRLCD": "Stack, variable, and bitmap LCD printing over IR or Wire"
+      },
+      "hidden_registers_used": [
+        "PPAR",
+        "Stack Levels 1..N"
+      ],
+      "notes": "PICT drawings persist until ERASE or a new plot overwrites them; use PICT RCL → STO to save diagrams as GROB variables."
     }
   ]
 }

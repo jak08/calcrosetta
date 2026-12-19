@@ -3,12 +3,53 @@
   "track": "finance",
   "lessons": [
     {
+      "id": "compound-savings-beg-vs-end",
+      "title": "Compound Savings & Annuity Due (BEG vs. END)",
+      "track": "finance",
+      "tier": "Foundations",
+      "order": 1,
+      "tags": [
+        "finance"
+      ],
+      "category": "Finance & Time Value",
+      "difficulty": "Beginner",
+      "scenario": "You open a retirement savings account with an initial deposit of $5,000 and contribute $300 every month for 20 years (240 months) at 7.2% nominal annual interest compounded monthly (0.6% per month). Compare how much your account grows when deposits happen at the end of each month (END mode) versus the beginning of each month (BEG mode).",
+      "steps": [
+        {
+          "prompt": "Clear TVM registers, verify END mode, enter N = 240, annual rate = 7.2% (0.6%/month), PV = −5000, PMT = −300, and solve for the Future Value FV in END mode.",
+          "task_ids": [
+            "finance.tvm_clear",
+            "finance.tvm_pv_fv"
+          ],
+          "expected_answer": 181141.57,
+          "tolerance": 0.5,
+          "unit": "$",
+          "answer_format": "number",
+          "hint": "Both the initial deposit (PV = −5000) and monthly contributions (PMT = −300) are cash outflows (negative), so FV returns positive; on HP-12C enter periodic rate i = 7.2 ÷ 12 = 0.6."
+        },
+        {
+          "prompt": "Switch annuity timing from END to BEGIN (BEG) mode without changing N, I, PV, or PMT, and re-solve for FV to see the extra compounding from Annuity Due deposits.",
+          "task_ids": [
+            "finance.tvm_beg_end",
+            "finance.tvm_pv_fv"
+          ],
+          "expected_answer": 182102.34,
+          "tolerance": 0.5,
+          "unit": "$",
+          "answer_format": "number",
+          "hint": "Toggle BEGIN mode so each $300 deposit earns one extra month of interest, then press FV again (remember to switch back to END mode when finished)."
+        }
+      ]
+    },
+    {
       "id": "fixed-mortgage-analysis",
       "title": "30-Year Fixed Mortgage Analysis",
       "track": "finance",
       "tier": "Applied",
-      "order": 1,
-      "tags": ["finance"],
+      "order": 2,
+      "tags": [
+        "finance"
+      ],
       "category": "Finance & Time Value",
       "difficulty": "Intermediate",
       "scenario": "A homebuyer takes out a $350,000 fixed-rate mortgage for 30 years (360 monthly payments) at 6.0% nominal annual interest (compounded monthly, ordinary End-of-period annuity). Use your calculator's TVM and amortization tools to verify the monthly payment and remaining balance after 5 years.",
@@ -35,6 +76,154 @@
           "unit": "$",
           "answer_format": "number",
           "hint": "Run Amortization for 60 payments (or set N = 60 while keeping PMT = −2098.43 and solve for FV) to read the remaining principal balance."
+        }
+      ]
+    },
+    {
+      "id": "payoff-time-rate-balloon",
+      "title": "Solving for Payoff Time (N), Rate (I%) & Balloon Balance",
+      "track": "finance",
+      "tier": "Core",
+      "order": 3,
+      "tags": [
+        "finance"
+      ],
+      "category": "Finance & Time Value",
+      "difficulty": "Intermediate",
+      "scenario": "TVM solvers work in any direction—not just for payments. Solve three practical financing questions: how many months it takes to pay off a $28,000 car loan at $657.60/month (6.0% APR), what annual growth rate turns $10,000 into $18,000 in 8 years, and what balloon balance remains at Year 5 on a $250,000 commercial note.",
+      "steps": [
+        {
+          "prompt": "Clear TVM registers (END mode), enter annual rate = 6.0% (0.5%/month), PV = 28,000, PMT = −657.60, FV = 0, and solve for N (number of monthly payments to pay off the car loan).",
+          "task_ids": [
+            "finance.tvm_clear",
+            "finance.tvm_n_and_i"
+          ],
+          "expected_answer": 48,
+          "tolerance": 0.05,
+          "unit": "months",
+          "answer_format": "number",
+          "hint": "Keep PV (+28000) and PMT (−657.60) with opposite signs; solving for N gives 48 months (4.0 years)."
+        },
+        {
+          "prompt": "Clear TVM registers and find the annual compound growth rate (I/YR, in %) required for a single $10,000 deposit (PV = −10000, PMT = 0) to grow to FV = 18,000 over N = 8 years compounded annually.",
+          "task_ids": [
+            "finance.tvm_clear",
+            "finance.tvm_n_and_i"
+          ],
+          "expected_answer": 7.62,
+          "tolerance": 0.03,
+          "unit": "%",
+          "answer_format": "number",
+          "hint": "Set P/YR = 1 (or 1 period/year), enter N = 8, PV = −10000, PMT = 0, FV = 18000, and solve for I (equivalently (1.8^(1/8) − 1) × 100%)."
+        },
+        {
+          "prompt": "A $250,000 commercial note is amortized over 20 years (240 months) at 7.5% APR (0.625%/month, END mode) with monthly payments of $2,013.98, and a balloon payoff due at Month 60 (Year 5). Solve for the remaining balloon balance magnitude (positive dollar amount).",
+          "task_ids": [
+            "finance.tvm_clear",
+            "finance.balloon_and_deferred"
+          ],
+          "expected_answer": 217255.46,
+          "tolerance": 1.0,
+          "unit": "$",
+          "answer_format": "number",
+          "hint": "Enter N = 60, annual rate = 7.5% (0.625%/month), PV = 250000, PMT = −2013.98 in END mode, and solve for FV (enter its positive magnitude)."
+        }
+      ]
+    },
+    {
+      "id": "project-cashflows-npv-irr",
+      "title": "Project Cashflows: NPV, IRR & Cashflow Editing",
+      "track": "finance",
+      "tier": "Applied",
+      "order": 4,
+      "tags": [
+        "finance"
+      ],
+      "category": "Finance & Time Value",
+      "difficulty": "Intermediate",
+      "scenario": "An engineering firm evaluates a $100,000 automated test rig (CF₀ = −$100,000) projected to generate annual net cash inflows of $28,000 (Year 1), $34,000 (Year 2), $38,000 (Year 3), and $42,000 (Year 4) at a 10% annual hurdle rate. After reviewing maintenance quotes, Year 3's cashflow must be revised down to $32,000.",
+      "steps": [
+        {
+          "prompt": "Enter CF₀ = −100,000 followed by CF₁ = 28,000, CF₂ = 34,000, CF₃ = 38,000, and CF₄ = 42,000, then compute the initial Net Present Value (NPV) at a 10% discount rate.",
+          "task_ids": [
+            "finance.cashflow_npv_irr"
+          ],
+          "expected_answer": 10790.25,
+          "tolerance": 0.5,
+          "unit": "$",
+          "answer_format": "number",
+          "hint": "Be sure CF₀ is negative (−100,000) while inflows CF₁–CF₄ are positive, set discount rate I = 10%, and compute NPV = CF₀ + Σ CFⱼ / (1.10)ʲ."
+        },
+        {
+          "prompt": "Without clearing the cashflow series, compute the project's initial Internal Rate of Return (IRR, in %).",
+          "task_ids": [
+            "finance.cashflow_npv_irr"
+          ],
+          "expected_answer": 14.56,
+          "tolerance": 0.05,
+          "unit": "%",
+          "answer_format": "number",
+          "hint": "IRR is the discount rate that drives NPV to exactly zero; because initial NPV > 0 at 10%, IRR must exceed 10%."
+        },
+        {
+          "prompt": "Edit CF₃ in place from 38,000 down to 32,000 (without re-entering the entire series) and recompute the revised NPV at 10%.",
+          "task_ids": [
+            "finance.cashflow_review_edit",
+            "finance.cashflow_npv_irr"
+          ],
+          "expected_answer": 6282.36,
+          "tolerance": 0.5,
+          "unit": "$",
+          "answer_format": "number",
+          "hint": "Modify entry 3 in your cashflow list (on HP-12C store 32000 into R3 or index j = 3) and re-run NPV at 10% — reducing CF₃ by $6,000 lowers NPV by 6000 / 1.10³ ≈ $4,507.89."
+        }
+      ]
+    },
+    {
+      "id": "effective-rates-dates-depreciation",
+      "title": "Effective Rates, Date Math & Depreciation",
+      "track": "finance",
+      "tier": "Applied",
+      "order": 5,
+      "tags": [
+        "finance"
+      ],
+      "category": "Finance & Time Value",
+      "difficulty": "Intermediate",
+      "scenario": "A corporate treasury analyst runs three rapid capital-budget checks: converting a 6.5% nominal APR (compounded monthly) into its Effective Annual Rate (EFF%), counting exact calendar days between March 15, 2025 and November 20, 2025, and computing Year-1 Double-Declining Balance (DB, 200% factor) depreciation on a $50,000 CNC mill ($5,000 salvage, 5-year life).",
+      "steps": [
+        {
+          "prompt": "Convert a nominal annual rate of 6.5% compounded monthly (m = 12) into its Effective Annual Rate (EFF%, in %).",
+          "task_ids": [
+            "finance.rate_conversion"
+          ],
+          "expected_answer": 6.7,
+          "tolerance": 0.02,
+          "unit": "%",
+          "answer_format": "number",
+          "hint": "Use your calculator's NOM→EFF conversion or evaluate ((1 + 0.065 / 12)¹² − 1) × 100%."
+        },
+        {
+          "prompt": "Compute the exact actual number of calendar days (ΔDYS / DDAYS) between March 15, 2025 and November 20, 2025.",
+          "task_ids": [
+            "finance.date_math"
+          ],
+          "expected_answer": 250,
+          "tolerance": 0.01,
+          "unit": "days",
+          "answer_format": "number",
+          "hint": "Check whether your calculator is in M.DY (3.152025 and 11.202025) or D.MY (15.032025 and 20.112025) format and read the Actual day count (not 30/360)."
+        },
+        {
+          "prompt": "Compute Year-1 Double-Declining Balance (DB, 200% factor) depreciation expense for a $50,000 CNC mill with a $5,000 salvage value and a 5-year useful life.",
+          "task_ids": [
+            "finance.depreciation"
+          ],
+          "expected_answer": 20000,
+          "tolerance": 0.5,
+          "unit": "$",
+          "answer_format": "number",
+          "hint": "Enter Cost = 50,000, Salvage = 5,000, Life = 5, DB factor = 200%, and Year = 1; Year-1 DDB ignores salvage initially and equals Cost × (2 / Life) = 50,000 × 0.40."
         }
       ]
     }

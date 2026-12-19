@@ -3,12 +3,103 @@
   "track": "stats_prob",
   "lessons": [
     {
+      "id": "one-var-stats-fix-entry",
+      "title": "1-Variable Stats & Fixing a Bad Entry",
+      "track": "stats_prob",
+      "tier": "Foundations",
+      "order": 1,
+      "tags": [
+        "data"
+      ],
+      "category": "Statistics & Probability",
+      "difficulty": "Beginner",
+      "scenario": "A quality-control technician measures the resistance of six 100 Ω precision resistors: 100.4, 99.8, 101.2, 100.1, 99.5, and accidentally keys 109.9 instead of 100.8. Rather than wiping the whole dataset and re-entering every reading, remove the erroneous 109.9 entry using Σ− (or the Data Editor), enter 100.8, and verify the corrected sample mean and standard deviation.",
+      "steps": [
+        {
+          "prompt": "Clear statistics memory, enter 100.4, 99.8, 101.2, 100.1, 99.5, and the typo 109.9. Then remove 109.9 using Σ− (or edit the cell), add 100.8, and compute the corrected sample mean x̄.",
+          "task_ids": [
+            "summation.clear",
+            "summation.add_pair",
+            "summation.undo_pair",
+            "stats.mean"
+          ],
+          "expected_answer": 100.3,
+          "tolerance": 0.02,
+          "unit": "Ω",
+          "answer_format": "number",
+          "hint": "Remove 109.9 with your calculator's Σ− undo key (or overwrite 109.9 with 100.8 in the data list), confirm n = 6, then compute x̄ = Σx / 6."
+        },
+        {
+          "prompt": "From the same corrected 6-resistor dataset, compute the sample standard deviation sₓ (using the n − 1 denominator, rounded to 4 decimal places).",
+          "task_ids": [
+            "stats.sdev"
+          ],
+          "expected_answer": 0.6325,
+          "tolerance": 0.005,
+          "unit": "Ω",
+          "answer_format": "number",
+          "hint": "Read the sample standard deviation sₓ (with denominator n − 1 = 5), not the population standard deviation σₓ."
+        }
+      ]
+    },
+    {
+      "id": "combinatorics-perm-comb-fact",
+      "title": "Combinatorics: Permutations, Combinations & Factorials",
+      "track": "stats_prob",
+      "tier": "Core",
+      "order": 2,
+      "tags": [
+        "data",
+        "cs"
+      ],
+      "category": "Statistics & Probability",
+      "difficulty": "Beginner",
+      "scenario": "A university engineering department is hosting a robotics showcase with 12 candidate projects and an 8-sensor test bench. Use your calculator's combinatorics functions (nCr, nPr, and n!) to count unordered finalist committees, ordered trophy podiums, and an exact factorial probability.",
+      "steps": [
+        {
+          "prompt": "How many distinct 4-project finalist committees can be selected from 12 candidate projects when selection order does not matter (₁₂C₄)?",
+          "task_ids": [
+            "trig.combinatorics_random"
+          ],
+          "expected_answer": 495,
+          "tolerance": 0.01,
+          "unit": "committees",
+          "answer_format": "number",
+          "hint": "Use combinations nCr = n! / [r!(n − r)!] with n = 12 and r = 4 because committee order does not matter."
+        },
+        {
+          "prompt": "How many ordered 1st-, 2nd-, and 3rd-place podium rankings can be awarded among the 12 candidate projects (₁₂P₃)?",
+          "task_ids": [
+            "trig.combinatorics_random"
+          ],
+          "expected_answer": 1320,
+          "tolerance": 0.01,
+          "unit": "rankings",
+          "answer_format": "number",
+          "hint": "Use permutations nPr = n! / (n − r)! with n = 12 and r = 3 because 1st, 2nd, and 3rd places are distinct."
+        },
+        {
+          "prompt": "Eight numbered sensor cards (3 calibration + 5 field) are shuffled at random. Using factorials, compute the probability (3! · 5!) / 8! that all 3 calibration cards land in the first three slots (as a decimal to 4 places).",
+          "task_ids": [
+            "trig.combinatorics_random"
+          ],
+          "expected_answer": 0.0179,
+          "tolerance": 0.0005,
+          "answer_format": "number",
+          "hint": "Evaluate (3! × 5!) ÷ 8! = (6 × 120) / 40,320 = 1 / 56 ≈ 0.0179."
+        }
+      ]
+    },
+    {
       "id": "sensor-calibration-forecast",
       "title": "Sensor Calibration & Forecasting",
       "track": "stats_prob",
       "tier": "Core",
-      "order": 1,
-      "tags": ["data", "physics"],
+      "order": 3,
+      "tags": [
+        "data",
+        "physics"
+      ],
       "category": "Statistics & Probability",
       "difficulty": "Beginner",
       "scenario": "You are calibrating a linear analog temperature transducer in the lab. Four benchmark measurements of output voltage x (V) vs. reference temperature y (°C) are recorded: (1.0 V, 22.4 °C), (2.0 V, 41.8 °C), (3.5 V, 72.1 °C), and (5.0 V, 101.7 °C). Fit a least-squares linear calibration curve y = m·x + b and forecast the temperature at 4.2 V.",
@@ -44,8 +135,11 @@
       "title": "Off-Label Σ+ Engineering: AC RMS & 1D Centroid",
       "track": "stats_prob",
       "tier": "Applied",
-      "order": 2,
-      "tags": ["circuits", "physics"],
+      "order": 4,
+      "tags": [
+        "circuits",
+        "physics"
+      ],
       "category": "Statistics & Probability",
       "difficulty": "Intermediate",
       "scenario": "Even classic scientific calculators without dedicated DSP or statics menus can compute Root Mean Square (RMS) voltage and center of mass directly using their summation / frequency registers. Practice both engineering workflows on your desk calculator.",
@@ -74,6 +168,93 @@
           "unit": "m",
           "answer_format": "number",
           "hint": "Treat positions xᵢ as values and masses wᵢ as frequencies (or enter pairs (x, w) and compute Σ(x·w) / Σw = 45 / 12)."
+        }
+      ]
+    },
+    {
+      "id": "normal-binomial-distributions",
+      "title": "Normal & Binomial Probability Distributions",
+      "track": "stats_prob",
+      "tier": "Applied",
+      "order": 5,
+      "tags": [
+        "data",
+        "physics"
+      ],
+      "category": "Statistics & Probability",
+      "difficulty": "Intermediate",
+      "scenario": "A CNC machining line produces precision steel shafts whose diameters follow a Normal distribution with mean μ = 25.00 mm and standard deviation σ = 0.04 mm. Meanwhile, an optical scanner inspects batches of n = 15 shafts where each shaft independently has a p = 0.08 probability of a surface blemish.",
+      "steps": [
+        {
+          "prompt": "Using Normal CDF with μ = 25.00 mm and σ = 0.04 mm, compute the probability P(24.94 ≤ X ≤ 25.06) that a shaft falls within the ±0.06 mm tolerance band (as a decimal to 4 places).",
+          "task_ids": [
+            "stats.distributions"
+          ],
+          "expected_answer": 0.8664,
+          "tolerance": 0.001,
+          "answer_format": "number",
+          "hint": "Evaluate NormalCDF(lower = 24.94, upper = 25.06, μ = 25.00, σ = 0.04) — equivalently the probability within ±1.5 standard deviations of the mean."
+        },
+        {
+          "prompt": "Using Binomial PDF with n = 15 trials and p = 0.08, compute the exact probability P(X = 2) that a batch has exactly 2 blemished shafts (as a decimal to 4 places).",
+          "task_ids": [
+            "stats.distributions"
+          ],
+          "expected_answer": 0.2273,
+          "tolerance": 0.001,
+          "answer_format": "number",
+          "hint": "Evaluate BinomialPDF(k = 2, n = 15, p = 0.08), which equals ₁₅C₂ · (0.08)² · (0.92)¹³."
+        },
+        {
+          "prompt": "Using Binomial CDF with n = 15 and p = 0.08, compute the cumulative probability P(X ≤ 2) that a batch has at most 2 blemished shafts (as a decimal to 4 places).",
+          "task_ids": [
+            "stats.distributions"
+          ],
+          "expected_answer": 0.887,
+          "tolerance": 0.001,
+          "answer_format": "number",
+          "hint": "Evaluate BinomialCDF(k = 2, n = 15, p = 0.08), which sums P(X = 0) + P(X = 1) + P(X = 2)."
+        }
+      ]
+    },
+    {
+      "id": "list-formulas-spreadsheet-summaries",
+      "title": "List Formulas & Spreadsheet Summaries",
+      "track": "stats_prob",
+      "tier": "Applied",
+      "order": 6,
+      "tags": [
+        "data",
+        "finance"
+      ],
+      "category": "Statistics & Probability",
+      "difficulty": "Intermediate",
+      "scenario": "A fabrication shop logs 5 daily production batch sizes in a list/column: {12, 18, 25, 30, 15}. Each unit costs $4.50 in raw material plus a fixed $20 setup charge per batch, giving a batch cost formula Cᵢ = 4.50·xᵢ + 20. Use your calculator's Data List formulas or Spreadsheet app to transform the column and compute its summary totals.",
+      "steps": [
+        {
+          "prompt": "Enter {12, 18, 25, 30, 15} into L1 (or cells A1:A5), apply the formula L2 = 4.5·L1 + 20 (or =4.5*A1+20 filled down B1:B5), and compute the total cost ΣCᵢ across all 5 batches.",
+          "task_ids": [
+            "stats.list_formulas",
+            "stats.spreadsheet"
+          ],
+          "expected_answer": 550,
+          "tolerance": 0.05,
+          "unit": "$",
+          "answer_format": "number",
+          "hint": "Transforming each batch count gives {74, 101, 132.5, 155, 87.5}; use Sum List / =Sum(B1:B5) to add all 5 values."
+        },
+        {
+          "prompt": "Compute the average (mean) batch cost C̄ across the 5 transformed cost entries in L2 (or B1:B5).",
+          "task_ids": [
+            "stats.list_formulas",
+            "stats.spreadsheet",
+            "stats.mean"
+          ],
+          "expected_answer": 110,
+          "tolerance": 0.05,
+          "unit": "$",
+          "answer_format": "number",
+          "hint": "Use =Mean(B1:B5) in the Spreadsheet app, or run 1-Var Stats on L2 (equivalently ΣCᵢ / 5 = 550 / 5)."
         }
       ]
     }

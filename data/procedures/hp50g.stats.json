@@ -21,7 +21,14 @@
           "shift": "right",
           "function": "STAT",
           "lcd_preview": "RAD XYZ DEC R= 'X'\n2:\n1:",
-          "menu_row": ["DATA", "ΣPAR", "1VAR", "PLOT", "FIT", "SUMS"],
+          "menu_row": [
+            "DATA",
+            "ΣPAR",
+            "1VAR",
+            "PLOT",
+            "FIT",
+            "SUMS"
+          ],
           "explain": "Opens the STAT soft menu with 6 sub-menus: DATA, ΣPAR, 1VAR, PLOT, FIT, and SUMS (p. 18-15)."
         },
         {
@@ -29,7 +36,14 @@
           "key_id": "F1",
           "menu_index": 0,
           "menu_label": "DATA",
-          "menu_row": ["DATA", "ΣPAR", "1VAR", "PLOT", "FIT", "SUMS"],
+          "menu_row": [
+            "DATA",
+            "ΣPAR",
+            "1VAR",
+            "PLOT",
+            "FIT",
+            "SUMS"
+          ],
           "lcd_preview": "STAT → DATA\n2:\n1:",
           "explain": "Opens the DATA sub-menu for manipulating ΣDAT (p. 18-16)."
         },
@@ -38,7 +52,14 @@
           "key_id": "F3",
           "menu_index": 2,
           "menu_label": "CLΣ",
-          "menu_row": ["Σ+", "Σ-", "CLΣ", "ΣDAT", "STOΣ", "RCLΣ"],
+          "menu_row": [
+            "Σ+",
+            "Σ-",
+            "CLΣ",
+            "ΣDAT",
+            "STOΣ",
+            "RCLΣ"
+          ],
           "lcd_preview": "ΣDAT purged\n2:\n1:",
           "explain": "CLΣ purges the current ΣDAT matrix so a fresh dataset can be accumulated cleanly (p. 18-16)."
         }
@@ -68,14 +89,28 @@
           "shift": "left",
           "function": "[ ]",
           "lcd_preview": "1: [ ]",
-          "menu_row": ["Σ+", "Σ-", "CLΣ", "ΣDAT", "STOΣ", "RCLΣ"],
+          "menu_row": [
+            "Σ+",
+            "Σ-",
+            "CLΣ",
+            "ΣDAT",
+            "STOΣ",
+            "RCLΣ"
+          ],
           "explain": "Opens vector brackets [ ]. Type x, press SPC, type y (e.g. [ 1 2.4 ]), then press ENTER (p. 18-19)."
         },
         {
           "type": "input",
           "label": "Enter x SPC y inside brackets and press ENTER",
           "lcd_preview": "1:     [ 1. 2.4 ]",
-          "menu_row": ["Σ+", "Σ-", "CLΣ", "ΣDAT", "STOΣ", "RCLΣ"],
+          "menu_row": [
+            "Σ+",
+            "Σ-",
+            "CLΣ",
+            "ΣDAT",
+            "STOΣ",
+            "RCLΣ"
+          ],
           "explain": "Places the 2-element row vector [x y] on Level 1."
         },
         {
@@ -83,7 +118,14 @@
           "key_id": "F1",
           "menu_index": 0,
           "menu_label": "Σ+",
-          "menu_row": ["Σ+", "Σ-", "CLΣ", "ΣDAT", "STOΣ", "RCLΣ"],
+          "menu_row": [
+            "Σ+",
+            "Σ-",
+            "CLΣ",
+            "ΣDAT",
+            "STOΣ",
+            "RCLΣ"
+          ],
           "lcd_preview": "Row appended to ΣDAT\n1:",
           "explain": "Appends the observation to the bottom of the ΣDAT matrix (creates ΣDAT automatically if purged; p. 18-16)."
         }
@@ -113,7 +155,14 @@
           "shift": "right",
           "function": "STAT",
           "lcd_preview": "STAT Menu\n1:",
-          "menu_row": ["DATA", "ΣPAR", "1VAR", "PLOT", "FIT", "SUMS"],
+          "menu_row": [
+            "DATA",
+            "ΣPAR",
+            "1VAR",
+            "PLOT",
+            "FIT",
+            "SUMS"
+          ],
           "explain": "Opens the STAT soft menu."
         },
         {
@@ -121,7 +170,14 @@
           "key_id": "F1",
           "menu_index": 0,
           "menu_label": "DATA",
-          "menu_row": ["DATA", "ΣPAR", "1VAR", "PLOT", "FIT", "SUMS"],
+          "menu_row": [
+            "DATA",
+            "ΣPAR",
+            "1VAR",
+            "PLOT",
+            "FIT",
+            "SUMS"
+          ],
           "lcd_preview": "STAT → DATA\n1:",
           "explain": "Opens the DATA sub-menu."
         },
@@ -130,7 +186,14 @@
           "key_id": "F2",
           "menu_index": 1,
           "menu_label": "Σ-",
-          "menu_row": ["Σ+", "Σ-", "CLΣ", "ΣDAT", "STOΣ", "RCLΣ"],
+          "menu_row": [
+            "Σ+",
+            "Σ-",
+            "CLΣ",
+            "ΣDAT",
+            "STOΣ",
+            "RCLΣ"
+          ],
           "lcd_preview": "Last row removed:\n1:     [ 1. 2.4 ]",
           "explain": "Σ− deletes the last row of ΣDAT and pushes that removed row onto Level 1 so you can inspect or edit it before re-adding with Σ+ (p. 18-16)."
         }
@@ -149,6 +212,10 @@
       "prerequisites": [
         "Data matrix stored in ΣDAT (1 column for 1-var or 2+ columns for multi-var; User's Guide, Ch. 18, pp. 18-2 to 18-4, 18-17)"
       ],
+      "prerequisite_task_ids": [
+        "summation.clear",
+        "summation.add_pair"
+      ],
       "steps": [
         {
           "type": "key",
@@ -161,7 +228,14 @@
           "shift": "right",
           "function": "STAT",
           "lcd_preview": "STAT Menu\n1:",
-          "menu_row": ["DATA", "ΣPAR", "1VAR", "PLOT", "FIT", "SUMS"],
+          "menu_row": [
+            "DATA",
+            "ΣPAR",
+            "1VAR",
+            "PLOT",
+            "FIT",
+            "SUMS"
+          ],
           "explain": "Opens the STAT soft menu (p. 18-15)."
         },
         {
@@ -169,7 +243,14 @@
           "key_id": "F3",
           "menu_index": 2,
           "menu_label": "1VAR",
-          "menu_row": ["DATA", "ΣPAR", "1VAR", "PLOT", "FIT", "SUMS"],
+          "menu_row": [
+            "DATA",
+            "ΣPAR",
+            "1VAR",
+            "PLOT",
+            "FIT",
+            "SUMS"
+          ],
           "lcd_preview": "STAT → 1VAR\n1:",
           "explain": "Opens the 1-Variable statistics sub-menu (p. 18-17)."
         },
@@ -178,7 +259,14 @@
           "key_id": "F2",
           "menu_index": 1,
           "menu_label": "MEAN",
-          "menu_row": ["TOT", "MEAN", "SDEV", "VAR", "MAXΣ", "MINΣ"],
+          "menu_row": [
+            "TOT",
+            "MEAN",
+            "SDEV",
+            "VAR",
+            "MAXΣ",
+            "MINΣ"
+          ],
           "lcd_preview": "2:\n1:   [ 3.5  12.4 ]",
           "explain": "MEAN computes the arithmetic mean x̄ (returns a single scalar for 1-column ΣDAT or a vector of column means for multi-column ΣDAT; p. 18-17)."
         }
@@ -196,6 +284,10 @@
       "prerequisites": [
         "At least 2 observations stored in ΣDAT (User's Guide, Ch. 18, pp. 18-3, 18-17)"
       ],
+      "prerequisite_task_ids": [
+        "summation.clear",
+        "summation.add_pair"
+      ],
       "steps": [
         {
           "type": "key",
@@ -208,7 +300,14 @@
           "shift": "right",
           "function": "STAT",
           "lcd_preview": "STAT Menu\n1:",
-          "menu_row": ["DATA", "ΣPAR", "1VAR", "PLOT", "FIT", "SUMS"],
+          "menu_row": [
+            "DATA",
+            "ΣPAR",
+            "1VAR",
+            "PLOT",
+            "FIT",
+            "SUMS"
+          ],
           "explain": "Opens the STAT soft menu."
         },
         {
@@ -216,7 +315,14 @@
           "key_id": "F3",
           "menu_index": 2,
           "menu_label": "1VAR",
-          "menu_row": ["DATA", "ΣPAR", "1VAR", "PLOT", "FIT", "SUMS"],
+          "menu_row": [
+            "DATA",
+            "ΣPAR",
+            "1VAR",
+            "PLOT",
+            "FIT",
+            "SUMS"
+          ],
           "lcd_preview": "STAT → 1VAR\n1:",
           "explain": "Opens the 1VAR statistics sub-menu (p. 18-17)."
         },
@@ -225,7 +331,14 @@
           "key_id": "F3",
           "menu_index": 2,
           "menu_label": "SDEV",
-          "menu_row": ["TOT", "MEAN", "SDEV", "VAR", "MAXΣ", "MINΣ"],
+          "menu_row": [
+            "TOT",
+            "MEAN",
+            "SDEV",
+            "VAR",
+            "MAXΣ",
+            "MINΣ"
+          ],
           "lcd_preview": "Sample Std Dev (n-1)\n1:       1.581139",
           "explain": "SDEV computes the sample standard deviation (divisor n−1) for each column of ΣDAT. Press NXT for PSDEV (population σ, divisor n) and PVAR (p. 18-17)."
         }
@@ -244,6 +357,10 @@
       "prerequisites": [
         "At least 2 (x, y) rows in ΣDAT; default Xcol = 1, Ycol = 2, Model = Linear (User's Guide, Ch. 18, pp. 18-10 to 18-12, 18-18)"
       ],
+      "prerequisite_task_ids": [
+        "summation.clear",
+        "summation.add_pair"
+      ],
       "steps": [
         {
           "type": "key",
@@ -256,7 +373,14 @@
           "shift": "right",
           "function": "STAT",
           "lcd_preview": "STAT Menu\n1:",
-          "menu_row": ["DATA", "ΣPAR", "1VAR", "PLOT", "FIT", "SUMS"],
+          "menu_row": [
+            "DATA",
+            "ΣPAR",
+            "1VAR",
+            "PLOT",
+            "FIT",
+            "SUMS"
+          ],
           "explain": "Opens the STAT soft menu."
         },
         {
@@ -264,7 +388,14 @@
           "key_id": "F5",
           "menu_index": 4,
           "menu_label": "FIT",
-          "menu_row": ["DATA", "ΣPAR", "1VAR", "PLOT", "FIT", "SUMS"],
+          "menu_row": [
+            "DATA",
+            "ΣPAR",
+            "1VAR",
+            "PLOT",
+            "FIT",
+            "SUMS"
+          ],
           "lcd_preview": "STAT → FIT\n1:",
           "explain": "Opens the FIT sub-menu (LR, PREDV, CORR, COV, LINFIT, LOGFIT; NXT → EXPFIT, PWRFIT, BESTFIT; p. 18-18)."
         },
@@ -273,7 +404,14 @@
           "key_id": "F1",
           "menu_index": 0,
           "menu_label": "LR",
-          "menu_row": ["LR", "PREDV", "CORR", "COV", "LINFIT", "LOGFIT"],
+          "menu_row": [
+            "LR",
+            "PREDV",
+            "CORR",
+            "COV",
+            "LINFIT",
+            "LOGFIT"
+          ],
           "lcd_preview": "2: Intercept:  0.40\n1: Slope:      2.05",
           "explain": "LR computes the linear regression y = Intercept + Slope·x, pushing Intercept onto Level 2 and Slope onto Level 1 (p. 18-18)."
         },
@@ -282,7 +420,14 @@
           "key_id": "F3",
           "menu_index": 2,
           "menu_label": "CORR",
-          "menu_row": ["LR", "PREDV", "CORR", "COV", "LINFIT", "LOGFIT"],
+          "menu_row": [
+            "LR",
+            "PREDV",
+            "CORR",
+            "COV",
+            "LINFIT",
+            "LOGFIT"
+          ],
           "lcd_preview": "3: Intercept:  0.40\n2: Slope:      2.05\n1:        0.9982",
           "explain": "CORR computes Pearson's correlation coefficient r (and COV computes sample covariance; p. 18-18)."
         }
@@ -300,6 +445,10 @@
       "task_id": "stats.forecast_y",
       "prerequisites": [
         "ΣDAT populated with (x, y) pairs and linear fit active (STAT → FIT; User's Guide, Ch. 18, pp. 18-12, 18-18)"
+      ],
+      "prerequisite_task_ids": [
+        "summation.clear",
+        "summation.add_pair"
       ],
       "steps": [
         {
@@ -319,7 +468,14 @@
           "shift": "right",
           "function": "STAT",
           "lcd_preview": "1:           5.5",
-          "menu_row": ["DATA", "ΣPAR", "1VAR", "PLOT", "FIT", "SUMS"],
+          "menu_row": [
+            "DATA",
+            "ΣPAR",
+            "1VAR",
+            "PLOT",
+            "FIT",
+            "SUMS"
+          ],
           "explain": "Opens the STAT soft menu."
         },
         {
@@ -327,7 +483,14 @@
           "key_id": "F5",
           "menu_index": 4,
           "menu_label": "FIT",
-          "menu_row": ["DATA", "ΣPAR", "1VAR", "PLOT", "FIT", "SUMS"],
+          "menu_row": [
+            "DATA",
+            "ΣPAR",
+            "1VAR",
+            "PLOT",
+            "FIT",
+            "SUMS"
+          ],
           "lcd_preview": "STAT → FIT\n1:           5.5",
           "explain": "Opens the regression FIT sub-menu (p. 18-18)."
         },
@@ -336,7 +499,14 @@
           "key_id": "F2",
           "menu_index": 1,
           "menu_label": "PREDV",
-          "menu_row": ["LR", "PREDV", "CORR", "COV", "LINFIT", "LOGFIT"],
+          "menu_row": [
+            "LR",
+            "PREDV",
+            "CORR",
+            "COV",
+            "LINFIT",
+            "LOGFIT"
+          ],
           "lcd_preview": "Predicted ŷ(5.5):\n1:        11.675",
           "explain": "PREDV (or PREDY in APPS → Stat → Fit data → PRED) evaluates the fitted model at x₀ and returns ŷ on Level 1 (pp. 18-12, 18-18)."
         }
@@ -354,6 +524,10 @@
       "prerequisites": [
         "Sample values stored in ΣDAT (single column) via Σ+ or Matrix Writer (User's Guide, Ch. 18, p. 18-18)"
       ],
+      "prerequisite_task_ids": [
+        "summation.clear",
+        "summation.add_pair"
+      ],
       "steps": [
         {
           "type": "key",
@@ -366,7 +540,14 @@
           "shift": "right",
           "function": "STAT",
           "lcd_preview": "STAT Menu\n1:",
-          "menu_row": ["DATA", "ΣPAR", "1VAR", "PLOT", "FIT", "SUMS"],
+          "menu_row": [
+            "DATA",
+            "ΣPAR",
+            "1VAR",
+            "PLOT",
+            "FIT",
+            "SUMS"
+          ],
           "explain": "Opens the STAT soft menu."
         },
         {
@@ -374,7 +555,14 @@
           "key_id": "F6",
           "menu_index": 5,
           "menu_label": "SUMS",
-          "menu_row": ["DATA", "ΣPAR", "1VAR", "PLOT", "FIT", "SUMS"],
+          "menu_row": [
+            "DATA",
+            "ΣPAR",
+            "1VAR",
+            "PLOT",
+            "FIT",
+            "SUMS"
+          ],
           "lcd_preview": "STAT → SUMS\n1:",
           "explain": "Opens the SUMS sub-menu giving direct access to ΣX, ΣY, ΣX2, ΣY2, ΣXY, and NΣ (p. 18-18)."
         },
@@ -383,7 +571,14 @@
           "key_id": "F3",
           "menu_index": 2,
           "menu_label": "ΣX2",
-          "menu_row": ["ΣX", "ΣY", "ΣX2", "ΣY2", "ΣXY", "NΣ"],
+          "menu_row": [
+            "ΣX",
+            "ΣY",
+            "ΣX2",
+            "ΣY2",
+            "ΣXY",
+            "NΣ"
+          ],
           "lcd_preview": "1:          140.",
           "explain": "Pushes Σx² onto Level 1 (p. 18-18)."
         },
@@ -392,7 +587,14 @@
           "key_id": "F6",
           "menu_index": 5,
           "menu_label": "NΣ",
-          "menu_row": ["ΣX", "ΣY", "ΣX2", "ΣY2", "ΣXY", "NΣ"],
+          "menu_row": [
+            "ΣX",
+            "ΣY",
+            "ΣX2",
+            "ΣY2",
+            "ΣXY",
+            "NΣ"
+          ],
           "lcd_preview": "2:          140.\n1:            5.",
           "explain": "Pushes sample count n onto Level 1 (p. 18-18)."
         },
@@ -421,6 +623,10 @@
       "task_id": "engineering.weighted_mean",
       "prerequisites": [
         "Two equal-length lists of weights {w₁ w₂ …} and values {x₁ x₂ …} (or 2-column ΣDAT with col 1 = w, col 2 = x; User's Guide, Ch. 8, p. 8-17; Ch. 18, p. 18-18)"
+      ],
+      "prerequisite_task_ids": [
+        "summation.clear",
+        "summation.add_pair"
       ],
       "steps": [
         {
@@ -458,7 +664,14 @@
           "shift": "left",
           "function": "MTH",
           "lcd_preview": "MTH Menu\n2:  { 3. 4. 3. }\n1: { 255. 368. 234. }",
-          "menu_row": ["VECTR", "MATR", "LIST", "HYP", "REAL", "BASE"],
+          "menu_row": [
+            "VECTR",
+            "MATR",
+            "LIST",
+            "HYP",
+            "REAL",
+            "BASE"
+          ],
           "explain": "Opens the MTH soft menu (p. 8-8)."
         },
         {
@@ -466,7 +679,14 @@
           "key_id": "F3",
           "menu_index": 2,
           "menu_label": "LIST",
-          "menu_row": ["VECTR", "MATR", "LIST", "HYP", "REAL", "BASE"],
+          "menu_row": [
+            "VECTR",
+            "MATR",
+            "LIST",
+            "HYP",
+            "REAL",
+            "BASE"
+          ],
           "lcd_preview": "MTH → LIST\n1: { 255. 368. 234. }",
           "explain": "Opens the LIST operations sub-menu (p. 8-8)."
         },
@@ -475,7 +695,14 @@
           "key_id": "F2",
           "menu_index": 1,
           "menu_label": "ΣLIST",
-          "menu_row": ["ΔLIST", "ΣLIST", "ΠLIST", "SORT", "REVLI", "ADD"],
+          "menu_row": [
+            "ΔLIST",
+            "ΣLIST",
+            "ΠLIST",
+            "SORT",
+            "REVLI",
+            "ADD"
+          ],
           "lcd_preview": "2:  { 3. 4. 3. }\n1:          857.",
           "explain": "ΣLIST sums {wᵢ·xᵢ} = 857. Press ▶ (SWAP), press ΣLIST again (gives Σw = 10), press ▶ (SWAP), then press ÷ to get x̄_w = 85.7 (p. 8-17)."
         },

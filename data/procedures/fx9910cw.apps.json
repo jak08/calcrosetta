@@ -14,30 +14,78 @@
           "type": "key",
           "key_id": "HOME",
           "lcd_preview": "HOME\nCalculate Statistics\n[Distribution] Sheet",
-          "explain": "Press HOME, highlight the Distribution app icon (shortcut 3), and press OK (pp. 19, 91)."
+          "explain": "Press HOME, highlight the Distribution app (shortcut 3), and press OK (User's Guide, pp. 19, 91)."
         },
         {
           "type": "key",
           "key_id": "OK",
           "lcd_preview": "1:Normal PD\n2:Normal CD\n3:Inverse Normal\n4:Binomial PD/CD",
-          "explain": "Select a distribution: Normal PD, Normal CD, Inverse Normal (left-tail xInv from Area), Binomial PD/CD, or Poisson PD/CD (pp. 90–91)."
+          "explain": "Opens the Distribution selection list (pp. 90–91)."
+        }
+      ],
+      "branches": [
+        {
+          "id": "normal_dist",
+          "label": "Normal (PD / CD / Inverse Normal)",
+          "summary": "Compute Normal PD (1), Normal CD (2), or left-tail Inverse Normal (3) with single-variable parameters.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "NUM_2",
+              "lcd_preview": "Normal CD\nLower: -1\nUpper: 1\nσ: 1  μ: 0",
+              "explain": "Select 1:Normal PD (x, σ, μ), 2:Normal CD (Lower, Upper, σ, μ), or 3:Inverse Normal (Area, σ, μ; p. 91)."
+            },
+            {
+              "type": "input",
+              "label": "Enter parameters (e.g. Lower=-1, Upper=1, σ=1, μ=0) with EXE after each",
+              "explain": "Parameters persist across distribution runs so you can tweak one value quickly (p. 91)."
+            },
+            {
+              "type": "key",
+              "key_id": "EXE",
+              "lcd_preview": "Normal CD\np =\n       0.682689",
+              "explain": "Highlight [Execute] and press EXE/OK to compute p (or xInv); result is saved to Ans (up to 6 sig figs; pp. 91–93)."
+            }
+          ],
+          "result_state": {
+            "Ans": "Normal probability p (or left-tail xInv), accurate to 6 significant digits"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "Inside Statistics (1-Variable), you can also compute standard normal P(t), Q(t), R(t) via CAT → Statistics → Norm Dist (pp. 85–86)."
         },
         {
-          "type": "key",
-          "key_id": "OK",
-          "lcd_preview": "Binomial CD\n1:List (up to 45 x)\n2:Variable (single x)",
-          "explain": "For Binomial and Poisson, choose [List] (enter up to 45 x values, then EXE to enter N/p or λ) or [Variable] (single x; Normal PD/CD/InvNormal go straight to Variable parameters; pp. 91–92)."
-        },
-        {
-          "type": "input",
-          "label": "Enter parameters (e.g. Normal PD: x=36, μ=35, σ=2; or Binomial CD List {2,3,4,5}, N=5, p=0.5)",
-          "explain": "Key in each parameter followed by EXE/OK (p. 91, 94)."
-        },
-        {
-          "type": "key",
-          "key_id": "EXE",
-          "lcd_preview": "Binomial CD\nx     P\n2   0.5\n3   0.8125",
-          "explain": "Highlight [Execute] and press EXE/OK to compute probabilities (List mode populates the P column; Variable mode saves the result to Ans; press VAR → A= → Store to save any cell; pp. 91–94)."
+          "id": "binomial_poisson",
+          "label": "Binomial & Poisson (List / Variable)",
+          "summary": "Compute Binomial PD/CD or Poisson PD/CD for a single x or a table of up to 45 x values.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "NUM_4",
+              "lcd_preview": "Binomial CD\n1:List (up to 45 x)\n2:Variable (single x)",
+              "explain": "Select Binomial PD/CD or Poisson PD/CD, then pick 1:List (enter up to 45 x values, then EXE for N/p or λ) or 2:Variable (single x; pp. 91–92)."
+            },
+            {
+              "type": "input",
+              "label": "Enter x list (e.g. {2,3,4,5}) and N=5, p=0.5 (or λ for Poisson)",
+              "explain": "Key in each value followed by EXE (pp. 92–94)."
+            },
+            {
+              "type": "key",
+              "key_id": "EXE",
+              "lcd_preview": "Binomial CD\nx     P\n2   0.5\n3   0.8125",
+              "explain": "Highlight [Execute] and press EXE/OK: populates the (x, P) probability table (press VAR → A= → Store to save any cell; pp. 92–94)."
+            }
+          ],
+          "result_state": {
+            "List mode": "Table of up to 45 (x, P) pairs",
+            "Variable mode": "Single probability saved to Ans"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "Edit or delete rows in List mode with DEL or TOOLS → Edit (p. 93)."
         }
       ],
       "result_state": {

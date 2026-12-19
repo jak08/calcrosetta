@@ -113,80 +113,213 @@
       "prerequisites": [
         "Integer operands y (in Y) and x (in X) on the stack (works in HEXM, DECM, OCTM, or BINM)"
       ],
-      "steps": [
+      "steps": [],
+      "branches": [
         {
-          "type": "input",
-          "label": "Push operands y ENTER x (e.g. FF ENTER 0F in HEXM)",
-          "lcd_preview": "y: FF\nx: F",
-          "explain": "Enter both integers onto the stack (for unary NOT, enter x only; for BIT?, Y is the target integer and X is bit position 0–35; Ch. 16, pp. 249–250)."
-        },
-        {
-          "type": "key",
-          "key_id": "SHIFT",
-          "explain": "Press orange shift key (■)."
-        },
-        {
-          "type": "key",
-          "key_id": "NUM_4",
-          "shift": "shift",
-          "function": "BASE",
-          "menu_row": [
-            "A...F",
-            "HEXM",
-            "DECM",
-            "OCTM",
-            "BINM",
-            "LOGIC"
+          "id": "binary_logic",
+          "label": "Binary Logic (AND / OR / XOR)",
+          "summary": "Compute 36-bit bitwise AND, OR, or XOR of Y and X via ■ BASE → LOGIC.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Push operands y ENTER x (e.g. FF ENTER 0F in HEXM)",
+              "lcd_preview": "y: FF\nx: F",
+              "explain": "Enter both integer operands onto the stack (Ch. 16, p. 250)."
+            },
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "explain": "Press orange shift key (■)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_4",
+              "shift": "shift",
+              "function": "BASE",
+              "menu_row": [
+                "A...F",
+                "HEXM",
+                "DECM",
+                "OCTM",
+                "BINM",
+                "LOGIC"
+              ],
+              "explain": "Opens the BASE menu (Menu Maps, p. 297)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "XEQ",
+              "menu_label": "LOGIC",
+              "menu_row": [
+                "A...F",
+                "HEXM",
+                "DECM",
+                "OCTM",
+                "BINM",
+                "LOGIC"
+              ],
+              "menu_index": 5,
+              "lcd_preview": "x: F",
+              "explain": "Select LOGIC (6th soft key) to open [AND, OR, XOR, NOT, BIT?, ROTXY] (p. 250)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "SIGMA_PLUS",
+              "menu_label": "AND",
+              "menu_row": [
+                "AND",
+                "OR",
+                "XOR",
+                "NOT",
+                "BIT?",
+                "ROTXY"
+              ],
+              "menu_index": 0,
+              "lcd_preview": "x: F",
+              "explain": "Select AND (slot 1), OR (slot 2), or XOR (slot 3) to compute the 36-bit logical result (p. 250)."
+            }
           ],
-          "explain": "Opens the BASE menu (Menu Maps, p. 297)."
+          "result_state": {
+            "X": "36-bit bitwise AND, OR, or XOR result"
+          },
+          "notes": "Works seamlessly in HEXM, DECM, OCTM, or BINM (Ch. 16, p. 250)."
         },
         {
-          "type": "menu_select",
-          "key_id": "XEQ",
-          "menu_label": "LOGIC",
-          "menu_row": [
-            "A...F",
-            "HEXM",
-            "DECM",
-            "OCTM",
-            "BINM",
-            "LOGIC"
+          "id": "unary_not",
+          "label": "Unary NOT (36-Bit 1's Comp)",
+          "summary": "Flip all 36 bits of X via ■ BASE → LOGIC → NOT.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Enter integer in X (e.g. F in HEXM)",
+              "lcd_preview": "y: 0\nx: F",
+              "explain": "Enter the value to invert in X (Ch. 16, p. 250)."
+            },
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "explain": "Press orange shift key (■)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_4",
+              "shift": "shift",
+              "function": "BASE",
+              "menu_row": [
+                "A...F",
+                "HEXM",
+                "DECM",
+                "OCTM",
+                "BINM",
+                "LOGIC"
+              ],
+              "explain": "Opens the BASE menu."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "XEQ",
+              "menu_label": "LOGIC",
+              "menu_row": [
+                "A...F",
+                "HEXM",
+                "DECM",
+                "OCTM",
+                "BINM",
+                "LOGIC"
+              ],
+              "menu_index": 5,
+              "explain": "Opens the LOGIC submenu."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "LOG",
+              "menu_label": "NOT",
+              "menu_row": [
+                "AND",
+                "OR",
+                "XOR",
+                "NOT",
+                "BIT?",
+                "ROTXY"
+              ],
+              "menu_index": 3,
+              "lcd_preview": "x: FFFFFFFF0",
+              "explain": "Select NOT (slot 4) to flip all 36 bits (one's complement; equivalent to −x − 1 in 2's complement; p. 250)."
+            }
           ],
-          "menu_index": 5,
-          "lcd_preview": "x: F",
-          "explain": "Select LOGIC (6th soft key) to open the bitwise logic submenu [AND, OR, XOR, NOT, BIT?, ROTXY] (Ch. 16, p. 250)."
+          "result_state": {
+            "X": "36-bit one's complement ~X"
+          },
+          "notes": "For 2's complement negation (−x), press +/− while inside the BASE menu (BASE+/−; p. 249)."
         },
         {
-          "type": "menu_select",
-          "key_id": "SIGMA_PLUS",
-          "menu_label": "AND",
-          "menu_row": [
-            "AND",
-            "OR",
-            "XOR",
-            "NOT",
-            "BIT?",
-            "ROTXY"
+          "id": "bit_test",
+          "label": "Test Bit (LOGIC → BIT?)",
+          "summary": "Test bit position X (0 = LSB .. 35 = sign bit) of integer Y.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Push word y ENTER bit position x (0–35)",
+              "lcd_preview": "y: FF\nx: 3",
+              "explain": "Place target integer in Y and bit index (0..35) in X (Ch. 16, p. 250)."
+            },
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "explain": "Press orange shift key (■)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_4",
+              "shift": "shift",
+              "function": "BASE",
+              "menu_row": [
+                "A...F",
+                "HEXM",
+                "DECM",
+                "OCTM",
+                "BINM",
+                "LOGIC"
+              ],
+              "explain": "Opens the BASE menu."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "XEQ",
+              "menu_label": "LOGIC",
+              "menu_row": [
+                "A...F",
+                "HEXM",
+                "DECM",
+                "OCTM",
+                "BINM",
+                "LOGIC"
+              ],
+              "menu_index": 5,
+              "explain": "Opens the LOGIC submenu."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "LN",
+              "menu_label": "BIT?",
+              "menu_row": [
+                "AND",
+                "OR",
+                "XOR",
+                "NOT",
+                "BIT?",
+                "ROTXY"
+              ],
+              "menu_index": 4,
+              "lcd_preview": "Yes",
+              "explain": "Select BIT? (slot 5): displays Yes/No interactively or follows the Do-if-True skip rule in a program (p. 250)."
+            }
           ],
-          "menu_index": 0,
-          "lcd_preview": "x: F",
-          "explain": "Select AND (slot 1), OR (slot 2), XOR (slot 3), or NOT (slot 4, 36-bit one's complement) to perform bit-by-bit logic (p. 250)."
-        },
-        {
-          "type": "menu_select",
-          "key_id": "LN",
-          "menu_label": "BIT?",
-          "menu_row": [
-            "AND",
-            "OR",
-            "XOR",
-            "NOT",
-            "BIT?",
-            "ROTXY"
-          ],
-          "menu_index": 4,
-          "lcd_preview": "Yes",
-          "explain": "Use BIT? (slot 5) to test bit X (0 = LSB .. 35 = sign bit) of Y: displays Yes/No interactively or follows the Do-if-True skip rule in a program (p. 250)."
+          "result_state": {
+            "Display": "Yes (bit = 1) or No (bit = 0)",
+            "Stack": "Unchanged"
+          },
+          "notes": "Bit 0 is the rightmost LSB; bit 35 is the leftmost sign bit (Ch. 16, p. 250)."
         }
       ],
       "result_state": {
@@ -201,63 +334,151 @@
       "prerequisites": [
         "36-bit integer value y in Y-register and rotation bit count x (−36 to +36) in X-register"
       ],
-      "steps": [
+      "steps": [],
+      "branches": [
         {
-          "type": "input",
-          "label": "Key in integer y, press ENTER, then bit count x",
-          "lcd_preview": "y: F0\nx: 4",
-          "explain": "Enter the value to rotate in Y and the shift/rotate count in X: positive X rotates RIGHT by X bits; negative X (via +/−) rotates LEFT by |X| bits (Ch. 16, pp. 250–251)."
-        },
-        {
-          "type": "key",
-          "key_id": "SHIFT",
-          "explain": "Press orange shift key (■)."
-        },
-        {
-          "type": "key",
-          "key_id": "NUM_4",
-          "shift": "shift",
-          "function": "BASE",
-          "menu_row": [
-            "A...F",
-            "HEXM",
-            "DECM",
-            "OCTM",
-            "BINM",
-            "LOGIC"
+          "id": "rotate_right",
+          "label": "Rotate Right (ROTXY, X > 0)",
+          "summary": "Circularly rotate all 36 bits of Y right by +X bit positions.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Key in integer y, ENTER, positive bit count +x (e.g. F0 ENTER 4)",
+              "lcd_preview": "y: F0\nx: 4",
+              "explain": "Enter target word in Y and positive right-shift count (1..36) in X (Ch. 16, pp. 250–251)."
+            },
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "explain": "Press orange shift key (■)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_4",
+              "shift": "shift",
+              "function": "BASE",
+              "menu_row": [
+                "A...F",
+                "HEXM",
+                "DECM",
+                "OCTM",
+                "BINM",
+                "LOGIC"
+              ],
+              "explain": "Opens the BASE menu."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "XEQ",
+              "menu_label": "LOGIC",
+              "menu_row": [
+                "A...F",
+                "HEXM",
+                "DECM",
+                "OCTM",
+                "BINM",
+                "LOGIC"
+              ],
+              "menu_index": 5,
+              "explain": "Opens LOGIC submenu."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "XEQ",
+              "menu_label": "ROTXY",
+              "menu_row": [
+                "AND",
+                "OR",
+                "XOR",
+                "NOT",
+                "BIT?",
+                "ROTXY"
+              ],
+              "menu_index": 5,
+              "lcd_preview": "x: F",
+              "explain": "Select ROTXY (6th soft key) to rotate Y right by X bits (bits shifted out bit 0 wrap into bit 35; pp. 250–251)."
+            }
           ],
-          "explain": "Opens the BASE menu (Menu Maps, p. 297)."
+          "result_state": {
+            "X": "36-bit word rotated right by X bits",
+            "LAST X": "Bit count x"
+          },
+          "notes": "For a zero-filled logical shift right, follow ROTXY with an AND mask to clear wrapped top bits (p. 251)."
         },
         {
-          "type": "menu_select",
-          "key_id": "XEQ",
-          "menu_label": "LOGIC",
-          "menu_row": [
-            "A...F",
-            "HEXM",
-            "DECM",
-            "OCTM",
-            "BINM",
-            "LOGIC"
+          "id": "rotate_left",
+          "label": "Rotate Left (ROTXY, X < 0 via +/−)",
+          "summary": "Circularly rotate all 36 bits of Y left by entering a negative count (−X via +/−).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Key in integer y, ENTER, bit count x (e.g. F ENTER 4)",
+              "lcd_preview": "y: F\nx: 4",
+              "explain": "Place target word in Y and bit count in X (Ch. 16, p. 251)."
+            },
+            {
+              "type": "key",
+              "key_id": "CHS",
+              "lcd_preview": "y: F\nx: FFFFFFFFC",
+              "explain": "Press +/− to negate X (negative bit count rotates LEFT; displays in 2's complement if in HEXM/BINM; p. 251)."
+            },
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "explain": "Press orange shift key (■)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_4",
+              "shift": "shift",
+              "function": "BASE",
+              "menu_row": [
+                "A...F",
+                "HEXM",
+                "DECM",
+                "OCTM",
+                "BINM",
+                "LOGIC"
+              ],
+              "explain": "Opens the BASE menu."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "XEQ",
+              "menu_label": "LOGIC",
+              "menu_row": [
+                "A...F",
+                "HEXM",
+                "DECM",
+                "OCTM",
+                "BINM",
+                "LOGIC"
+              ],
+              "menu_index": 5,
+              "explain": "Opens LOGIC submenu."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "XEQ",
+              "menu_label": "ROTXY",
+              "menu_row": [
+                "AND",
+                "OR",
+                "XOR",
+                "NOT",
+                "BIT?",
+                "ROTXY"
+              ],
+              "menu_index": 5,
+              "lcd_preview": "x: F0",
+              "explain": "Select ROTXY (6th soft key) to rotate Y left by |X| bits (bits shifted out bit 35 wrap into bit 0; p. 251)."
+            }
           ],
-          "menu_index": 5,
-          "explain": "Select LOGIC (6th soft key) to open [AND, OR, XOR, NOT, BIT?, ROTXY] (Ch. 16, p. 250)."
-        },
-        {
-          "type": "menu_select",
-          "key_id": "XEQ",
-          "menu_label": "ROTXY",
-          "menu_row": [
-            "AND",
-            "OR",
-            "XOR",
-            "NOT",
-            "BIT?",
-            "ROTXY"
-          ],
-          "menu_index": 5,
-          "lcd_preview": "x: F",
-          "explain": "Select ROTXY (6th soft key) to circularly rotate all 36 bits of Y right by X bits (or left when X < 0; bits shifted out one end wrap around to the opposite end; pp. 250–251)."
+          "result_state": {
+            "X": "36-bit word rotated left by |X| bits",
+            "LAST X": "Negative bit count −x"
+          },
+          "notes": "Mask off wrapped low bits with AND (e.g. AND FFFFFFFF0) when you want a zero-filled logical left shift (p. 251)."
         }
       ],
       "result_state": {

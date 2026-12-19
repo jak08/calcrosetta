@@ -145,6 +145,15 @@
             "type": "string"
           },
           "description": "Machine-authentic LCD status/shift annunciator labels."
+        },
+        "text_align": {
+          "type": "string",
+          "enum": [
+            "right",
+            "left",
+            "stack"
+          ],
+          "description": "Horizontal text alignment for LCD display lines ('right' for 7-segment Voyagers, 'left' for multi-line dot-matrix input/menus, 'stack' for labeled stack displays)."
         }
       }
     },

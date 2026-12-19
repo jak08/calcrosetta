@@ -169,51 +169,100 @@
       "prerequisites": [
         "Program mode active (g P/R); HP-16C offers 8 numeric tests, bit test f B?, flag test g F? 0–5, and Index-register loop counters g DSZ / g ISZ (Handbook, Sec. 9, pp. 86–92)"
       ],
-      "steps": [
+      "steps": [],
+      "branches": [
         {
-          "type": "key",
-          "key_id": "G",
-          "explain": "Press blue prefix key (g) for any of the 8 numeric comparison tests on the bottom-right keypad."
+          "id": "numeric_tests",
+          "label": "Numeric Comparisons (g x≤y .. g x=0)",
+          "summary": "8 direct comparison keys on the bottom-right keypad (Do-if-True rule).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "G",
+              "explain": "Press blue prefix key (g) inside PRGM mode (Section 6, pp. 86–88)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_1",
+              "shift": "g",
+              "function": "x≤y",
+              "lcd_preview": "007-   43 31",
+              "explain": "Records g x≤y (all 8 tests: g x≤y [1], g x<0 [2], g x>y [3], g x>0 [−], g x≠y [0], g x≠0 [.], g x=y [CHS], g x=0 [+]; pp. 86–88)."
+            },
+            {
+              "type": "key",
+              "key_id": "GTO",
+              "lcd_preview": "008-    22 A",
+              "explain": "Follow with GTO label: executes if test is True, skips 1 line if False (p. 87)."
+            }
+          ],
+          "result_state": {
+            "If True": "Executes next line",
+            "If False": "Skips 1 line"
+          },
+          "notes": "Comparisons respect the current complement mode (1's, 2's, or UNSGN; p. 88)."
         },
         {
-          "type": "key",
-          "key_id": "NUM_1",
-          "shift": "g",
-          "function": "x≤y",
-          "lcd_preview": "007-   43 31",
-          "explain": "Records g x≤y (full set: g x≤y [1], g x<0 [2], g x>y [3], g x>0 [−], g x≠y [0], g x≠0 [.], g x=y [CHS], g x=0 [+]). All 8 follow Do-if-True: execute next line if TRUE, skip 1 line if FALSE (pp. 86–88)."
+          "id": "bit_and_flag_tests",
+          "label": "Bit & Flag Tests (f B? / g SF / CF / F?)",
+          "summary": "Branch on individual word bits (f B?) or status/user flags 0–5 (Carry = 4, Out-of-Range = 5).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "F",
+              "explain": "Press gold f for f B? (bit test on 6), or blue g for g SF [4] / g CF [5] / g F? [6] (flags 0–5; Section 6, p. 89)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_6",
+              "shift": "f",
+              "function": "B?",
+              "lcd_preview": "008-   42 26",
+              "explain": "f B? tests whether bit X of Y equals 1 (Do-if-True, stack untouched); g F? 4 tests Carry (C), g F? 5 tests Overflow (G), g F? 0–2 test user flags, g F? 3 tests Leading Zeros (p. 89)."
+            }
+          ],
+          "result_state": {
+            "If Bit=1 / Flag Set": "Executes next instruction",
+            "If Bit=0 / Flag Clear": "Skips 1 instruction"
+          },
+          "notes": "g F? 4 and g F? 5 let programs handle hardware Carry and Overflow cleanly without halting (p. 89)."
         },
         {
-          "type": "key",
-          "key_id": "F",
-          "explain": "Press gold prefix key (f) for bit testing (f B? on 6), or blue (g) for flag testing (g F? 0..5 on 6)."
-        },
-        {
-          "type": "key",
-          "key_id": "NUM_6",
-          "shift": "f",
-          "function": "B?",
-          "lcd_preview": "008-   42 26",
-          "explain": "f B? tests whether bit X of Y is 1 (Do-if-True). Similarly, g F? 4 tests Carry (C), g F? 5 tests Overflow (G), and g F? 0–2 test user flags (set/clear via g SF / g CF; p. 89)."
-        },
-        {
-          "type": "key",
-          "key_id": "G",
-          "explain": "Press blue prefix key (g) for automatic loop counting using the Index register RI."
-        },
-        {
-          "type": "key",
-          "key_id": "HEX",
-          "shift": "g",
-          "function": "DSZ",
-          "lcd_preview": "009-   43 23",
-          "explain": "g DSZ decrements Index register RI by 1 and SKIPS the next line if RI = 0 (g ISZ on DEC increments RI and skips if 0). Place GTO loop_label on the very next line to exit cleanly when RI hits 0 (pp. 90–91)."
-        },
-        {
-          "type": "key",
-          "key_id": "GTO",
-          "lcd_preview": "010-    22 A",
-          "explain": "Example counted loop: store count N into RI (STO f I), start loop with g LBL A, perform body, end with g DSZ followed by GTO A—when RI reaches 0, GTO A is skipped and execution exits the loop (p. 90)."
+          "id": "counted_loops",
+          "label": "Counted Loops (g DSZ / g ISZ)",
+          "summary": "Decrement-and-skip-if-zero (g DSZ) or Increment-and-skip-if-zero (g ISZ) using Index register I.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Preload loop count N into Index register I (N STO f I)",
+              "lcd_preview": "10 d",
+              "explain": "Store iteration count in RI before entering the loop (Section 6, pp. 90–91)."
+            },
+            {
+              "type": "key",
+              "key_id": "G",
+              "explain": "Press blue prefix key (g) at the end of the loop body."
+            },
+            {
+              "type": "key",
+              "key_id": "HEX",
+              "shift": "g",
+              "function": "DSZ",
+              "lcd_preview": "009-   43 23",
+              "explain": "g DSZ (on HEX) decrements RI by 1 and SKIPS the next line when RI hits 0 (g ISZ on DEC increments RI and skips at 0; pp. 90–91)."
+            },
+            {
+              "type": "key",
+              "key_id": "GTO",
+              "lcd_preview": "010-    22 A",
+              "explain": "Place GTO loop_label on the very next line: loops back N times, then skips GTO A when RI reaches 0 (p. 90)."
+            }
+          ],
+          "result_state": {
+            "RI": "Decremented by 1 (DSZ) or incremented by 1 (ISZ)",
+            "When RI = 0": "Skips GTO A and exits loop"
+          },
+          "notes": "Unlike HP-15C's packed ccccccc.fffii counter, HP-16C DSZ/ISZ operates directly on the integer Index register RI (p. 90)."
         }
       ],
       "result_state": {

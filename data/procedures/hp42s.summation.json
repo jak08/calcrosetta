@@ -63,27 +63,138 @@
       "prerequisites": [
         "Clear Σ registers via ■ CLEAR → CLΣ"
       ],
-      "steps": [
+      "steps": [],
+      "branches": [
         {
-          "type": "input",
-          "label": "Key in y-value",
-          "explain": "Enter y first."
+          "id": "point_by_point",
+          "label": "Point-by-Point (Σ+)",
+          "summary": "Standard RPN entry for entering observations interactively one pair at a time.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Key in y",
+              "explain": "Enter y-value first so it lands in Y."
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Lift y into the Y-register."
+            },
+            {
+              "type": "input",
+              "label": "Key in x",
+              "explain": "Enter x-value into X."
+            },
+            {
+              "type": "key",
+              "key_id": "SIGMA_PLUS",
+              "lcd_preview": "y: y_val\nx: 1.0000",
+              "explain": "Updates R11–R16 (or R11–R23 in ALLΣ mode) and displays running count n in X (Ch. 15, p. 228)."
+            }
+          ],
+          "result_state": {
+            "X": "n (running count)",
+            "R11..R16": "Updated running sums"
+          },
+          "hidden_registers_used": [
+            "R11",
+            "R12",
+            "R13",
+            "R14",
+            "R15",
+            "R16"
+          ],
+          "notes": "Repeat y ENTER x Σ+ for every observation pair (for 1-variable data, just key x Σ+)."
         },
         {
-          "type": "key",
-          "key_id": "ENTER",
-          "explain": "Lift y into the Y register."
-        },
-        {
-          "type": "input",
-          "label": "Key in x-value",
-          "explain": "Enter x into the X register."
-        },
-        {
-          "type": "key",
-          "key_id": "SIGMA_PLUS",
-          "lcd_preview": "y: y_val\nx: 1.0000",
-          "explain": "Updates R11–R16 (or R11–R23 in ALLΣ mode) and displays n in X."
+          "id": "bulk_matrix",
+          "label": "Bulk n×2 Matrix → Σ+",
+          "summary": "HP-42S exclusive: store all (x, y) pairs in an n×2 matrix and accumulate the entire dataset in one Σ+ press.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "explain": "Press orange shift key (■)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_9",
+              "shift": "shift",
+              "function": "MATRIX",
+              "menu_row": [
+                "NEW",
+                "INV",
+                "DET",
+                "TRAN",
+                "SIMQ",
+                "EDIT"
+              ],
+              "explain": "Opens MATRIX Menu Row 1 (Ch. 15, p. 231)."
+            },
+            {
+              "type": "input",
+              "label": "Key in n, ENTER, 2",
+              "lcd_preview": "y: 4.0000\nx: 2.0000",
+              "explain": "Enter number of data pairs n in Y and 2 columns (col 1 = x, col 2 = y) in X."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "SIGMA_PLUS",
+              "menu_label": "NEW",
+              "menu_row": [
+                "NEW",
+                "INV",
+                "DET",
+                "TRAN",
+                "SIMQ",
+                "EDIT"
+              ],
+              "menu_index": 0,
+              "lcd_preview": "x: [ 4x2 Matrix ]",
+              "explain": "Creates an n×2 matrix on the stack."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "XEQ",
+              "menu_label": "EDIT",
+              "menu_row": [
+                "NEW",
+                "INV",
+                "DET",
+                "TRAN",
+                "SIMQ",
+                "EDIT"
+              ],
+              "menu_index": 5,
+              "lcd_preview": "1:1=10.0000",
+              "explain": "Enter x₁ in col 1 and y₁ in col 2 for each row using →, then press EXIT (p. 231)."
+            },
+            {
+              "type": "key",
+              "key_id": "EXIT",
+              "lcd_preview": "x: [ 4x2 Matrix ]",
+              "explain": "Exits the Matrix Editor with the populated n×2 matrix in X (press EXIT again to close MATRIX menu)."
+            },
+            {
+              "type": "key",
+              "key_id": "SIGMA_PLUS",
+              "lcd_preview": "y: 0.0000\nx: 4.0000",
+              "explain": "Press Σ+ once with the n×2 matrix in X: accumulates every row into R11–R16 (or R11–R23 in ALLΣ) in one shot (p. 231)!"
+            }
+          ],
+          "result_state": {
+            "X": "Total accumulated count n",
+            "LAST X": "Original n×2 data matrix (preserved for reuse or editing)"
+          },
+          "hidden_registers_used": [
+            "R11",
+            "R12",
+            "R13",
+            "R14",
+            "R15",
+            "R16"
+          ],
+          "notes": "Pressing ■ Σ− with the same n×2 matrix in X removes the entire batch in one keystroke (Ch. 15, p. 231)."
         }
       ],
       "result_state": {
@@ -148,6 +259,10 @@
       "prerequisites": [
         "At least 1 data point entered via Σ+"
       ],
+      "prerequisite_task_ids": [
+        "summation.clear",
+        "summation.add_pair"
+      ],
       "steps": [
         {
           "type": "key",
@@ -195,6 +310,10 @@
       "prerequisites": [
         "At least 2 data points entered via Σ+"
       ],
+      "prerequisite_task_ids": [
+        "summation.clear",
+        "summation.add_pair"
+      ],
       "steps": [
         {
           "type": "key",
@@ -241,6 +360,10 @@
       "task_id": "stats.linear_regression",
       "prerequisites": [
         "At least 2 (x, y) pairs entered via Σ+"
+      ],
+      "prerequisite_task_ids": [
+        "summation.clear",
+        "summation.add_pair"
       ],
       "steps": [
         {
@@ -318,6 +441,10 @@
       "task_id": "stats.forecast_y",
       "prerequisites": [
         "(x, y) pairs loaded via Σ+"
+      ],
+      "prerequisite_task_ids": [
+        "summation.clear",
+        "summation.add_pair"
       ],
       "steps": [
         {
@@ -448,71 +575,196 @@
       "prerequisites": [
         "Each vector converted via →REC and summed with Σ+"
       ],
-      "steps": [
+      "prerequisite_task_ids": [
+        "summation.clear",
+        "summation.add_pair"
+      ],
+      "steps": [],
+      "branches": [
         {
-          "type": "key",
-          "key_id": "RCL",
-          "explain": "Recall Σy from default register R13."
-        },
-        {
-          "type": "key",
-          "key_id": "NUM_1",
-          "explain": "First digit of 13."
-        },
-        {
-          "type": "key",
-          "key_id": "NUM_3",
-          "explain": "RCL 13 pulls Σy into X."
-        },
-        {
-          "type": "key",
-          "key_id": "RCL",
-          "explain": "Recall Σx from default register R11."
-        },
-        {
-          "type": "key",
-          "key_id": "NUM_1",
-          "explain": "First digit of 11."
-        },
-        {
-          "type": "key",
-          "key_id": "NUM_1",
-          "explain": "RCL 11 pulls Σx into X (lifting Σy to Y)."
-        },
-        {
-          "type": "key",
-          "key_id": "SHIFT",
-          "explain": "Press orange shift key (■)."
-        },
-        {
-          "type": "key",
-          "key_id": "NUM_5",
-          "shift": "shift",
-          "function": "CONVERT",
-          "menu_row": [
-            "→DEG",
-            "→RAD",
-            "→HR",
-            "→HMS",
-            "→REC",
-            "→POL"
+          "id": "via_stat_sum",
+          "label": "Via STAT → SUM",
+          "summary": "Fastest and works regardless of where ΣREG points — no register numbers to memorize.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "explain": "Press orange shift key (■)."
+            },
+            {
+              "type": "key",
+              "key_id": "DIV",
+              "shift": "shift",
+              "function": "STAT",
+              "menu_row": [
+                "CLΣ",
+                "Σ+",
+                "Σ-",
+                "MEAN",
+                "SDEV",
+                "CFIT"
+              ],
+              "explain": "Opens STAT Menu Row 1 (Owner's Manual, Ch. 15, p. 228)."
+            },
+            {
+              "type": "key",
+              "key_id": "DOWN",
+              "menu_row": [
+                "SUM",
+                "WMN",
+                "ΣREG",
+                "ALLΣ",
+                "LINΣ",
+                ""
+              ],
+              "explain": "Press ▼ to reach STAT Menu Row 2 containing SUM (p. 229)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "SIGMA_PLUS",
+              "menu_label": "SUM",
+              "menu_row": [
+                "SUM",
+                "WMN",
+                "ΣREG",
+                "ALLΣ",
+                "LINΣ",
+                ""
+              ],
+              "menu_index": 0,
+              "lcd_preview": "y: 12.5000\nx: 21.6506",
+              "explain": "Selects SUM (1st soft key): places Σx directly in X and Σy in Y automatically (p. 229)."
+            },
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "explain": "Press orange shift key (■)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_5",
+              "shift": "shift",
+              "function": "CONVERT",
+              "menu_row": [
+                "→DEG",
+                "→RAD",
+                "→HR",
+                "→HMS",
+                "→REC",
+                "→POL"
+              ],
+              "explain": "Opens CONVERT menu."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "XEQ",
+              "menu_label": "→POL",
+              "menu_row": [
+                "→DEG",
+                "→RAD",
+                "→HR",
+                "→HMS",
+                "→REC",
+                "→POL"
+              ],
+              "menu_index": 5,
+              "lcd_preview": "y: 30.0000\nx: 25.0000",
+              "explain": "Selects →POL (6th soft key) to return resultant magnitude R in X and angle θ in Y."
+            }
           ],
-          "explain": "Opens CONVERT menu."
+          "result_state": {
+            "X": "Resultant magnitude R = √(Σx² + Σy²)",
+            "Y": "Resultant angle θ = atan2(Σy, Σx)"
+          },
+          "hidden_registers_used": [
+            "R11",
+            "R13"
+          ],
+          "notes": "■ STAT ▼ SUM works even if you relocated the summation block with ΣREG (Ch. 15, pp. 229–230)."
         },
         {
-          "type": "menu_select",
-          "key_id": "XEQ",
-          "menu_label": "→POL",
-          "menu_row": [
-            "→DEG",
-            "→RAD",
-            "→HR",
-            "→HMS",
-            "→REC",
-            "→POL"
+          "id": "via_rcl_13_11",
+          "label": "Via RCL 13 / RCL 11",
+          "summary": "Direct register recall matching classic HP-15C/41C workflows when default ΣREG = 11 is active.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "RCL",
+              "explain": "Recall Σy from default register R13."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_1",
+              "explain": "First digit of 13."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_3",
+              "lcd_preview": "y: 0.0000\nx: 12.5000",
+              "explain": "RCL 13 pulls Σy into X."
+            },
+            {
+              "type": "key",
+              "key_id": "RCL",
+              "explain": "Recall Σx from default register R11."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_1",
+              "explain": "First digit of 11."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_1",
+              "lcd_preview": "y: 12.5000\nx: 21.6506",
+              "explain": "RCL 11 pulls Σx into X (lifting Σy to Y)."
+            },
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "explain": "Press orange shift key (■)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_5",
+              "shift": "shift",
+              "function": "CONVERT",
+              "menu_row": [
+                "→DEG",
+                "→RAD",
+                "→HR",
+                "→HMS",
+                "→REC",
+                "→POL"
+              ],
+              "explain": "Opens CONVERT menu."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "XEQ",
+              "menu_label": "→POL",
+              "menu_row": [
+                "→DEG",
+                "→RAD",
+                "→HR",
+                "→HMS",
+                "→REC",
+                "→POL"
+              ],
+              "menu_index": 5,
+              "lcd_preview": "y: 30.0000\nx: 25.0000",
+              "explain": "Selects →POL (6th soft key) to get resultant magnitude R in X and angle θ in Y."
+            }
           ],
-          "menu_index": 5,
-          "explain": "Selects →POL (6th soft key) to get resultant magnitude R in X and angle θ in Y."
+          "result_state": {
+            "X": "Resultant magnitude R",
+            "Y": "Resultant angle θ"
+          },
+          "hidden_registers_used": [
+            "R13",
+            "R11"
+          ],
+          "notes": "Requires default ΣREG = 11 (R11 = Σx, R13 = Σy). Switch to 'Via STAT → SUM' if ΣREG was relocated."
         }
       ],
       "result_state": {
@@ -529,6 +781,10 @@
       "task_id": "engineering.dot_product",
       "prerequisites": [
         "■ CLEAR → CLΣ, then enter each component pair as bᵢ ENTER aᵢ Σ+"
+      ],
+      "prerequisite_task_ids": [
+        "summation.clear",
+        "summation.add_pair"
       ],
       "steps": [
         {
@@ -558,6 +814,10 @@
       "task_id": "engineering.rms",
       "prerequisites": [
         "■ CLEAR → CLΣ, then enter each reading as xᵢ Σ+"
+      ],
+      "prerequisite_task_ids": [
+        "summation.clear",
+        "summation.add_pair"
       ],
       "steps": [
         {
@@ -613,6 +873,10 @@
       "task_id": "engineering.weighted_mean",
       "prerequisites": [
         "■ CLEAR → CLΣ, then enter each item as value ENTER weight Σ+"
+      ],
+      "prerequisite_task_ids": [
+        "summation.clear",
+        "summation.add_pair"
       ],
       "steps": [
         {

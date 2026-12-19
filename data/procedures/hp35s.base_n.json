@@ -43,7 +43,7 @@
         {
           "type": "note",
           "label": "Mixed-Base Expressions & 2's Complement Negatives",
-          "lcd_preview": "HEX: 12Fh ENTER E9Ah +\n  → FC9h\n-546 → FFFFFFDDEh",
+          "lcd_preview": "12Fh + E9Ah = FC9h\n-546 = FFFFFFDDEh",
           "explain": "You can mix bases by tagging each operand with ↱ BASE 5(d)/6(h)/7(o)/8(b) (numbers without a suffix are treated as decimal). Negative integers use 36-bit two's complement; values exceeding ±34.35B display TOO BIG (pp. 11-3, 11-5–11-7)."
         }
       ],
@@ -59,35 +59,85 @@
       "prerequisites": [
         "Set desired base via ↱ BASE (e.g. 4 BIN or 2 HEX); fractions, complex numbers, and vectors raise INVALID DATA in LOGIC functions (User's Guide, Ch. 11, p. 11-4)"
       ],
-      "steps": [
+      "steps": [],
+      "branches": [
         {
-          "type": "input",
-          "label": "Enter first integer with base suffix (e.g. 1100 ↱ BASE 8 (b) ENTER)",
-          "explain": "Place the first integer operand in Y (example: 1100b AND 1010b; p. 11-4)."
+          "id": "binary_logic",
+          "label": "Binary Logic (AND / XOR / OR / NAND / NOR)",
+          "summary": "Perform 36-bit two-operand bitwise logic from the ↰ LOGIC menu.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Enter first integer with base suffix (e.g. 1100 ↱ BASE 8 ENTER)",
+              "lcd_preview": "BIN\n1100b",
+              "explain": "Place first integer operand in Y (User's Guide, Ch. 11, p. 11-4)."
+            },
+            {
+              "type": "input",
+              "label": "Enter second integer with base suffix (e.g. 1010 ↱ BASE 8)",
+              "lcd_preview": "1100b\n1010b",
+              "explain": "Place second integer operand in X (p. 11-4)."
+            },
+            {
+              "type": "key",
+              "key_id": "L_SHIFT",
+              "explain": "Press orange left-shift key (↰)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_1",
+              "shift": "left",
+              "function": "LOGIC",
+              "lcd_preview": "1AND 2XOR 3OR\n4NOT 5NAND 6NOR",
+              "explain": "Opens the 6-function LOGIC menu (p. 11-4)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_1",
+              "lcd_preview": "BIN\n1000b",
+              "explain": "Press 1:AND, 2:XOR, 3:OR, 5:NAND, or 6:NOR (1100b AND 1010b = 1000b; p. 11-4)."
+            }
+          ],
+          "result_state": {
+            "X": "36-bit bitwise result (AND, XOR, OR, NAND, or NOR)"
+          },
+          "notes": "All LOGIC operations work in any active base mode (HEX, DEC, OCT, BIN) across 36-bit signed words (p. 11-4)."
         },
         {
-          "type": "input",
-          "label": "Enter second integer with base suffix (e.g. 1010 ↱ BASE 8 (b))",
-          "explain": "Place the second integer operand in X (for unary NOT, only X is needed; p. 11-4)."
-        },
-        {
-          "type": "key",
-          "key_id": "L_SHIFT",
-          "explain": "Press orange left-shift key (↰)."
-        },
-        {
-          "type": "key",
-          "key_id": "NUM_1",
-          "shift": "left",
-          "function": "LOGIC",
-          "lcd_preview": "1AND 2XOR 3OR\n4NOT 5NAND 6NOR",
-          "explain": "Opens the 6-function LOGIC menu: 1 AND, 2 XOR, 3 OR, 4 NOT (36-bit 1's complement), 5 NAND, 6 NOR (p. 11-4)."
-        },
-        {
-          "type": "key",
-          "key_id": "NUM_1",
-          "lcd_preview": "BIN\n1000b",
-          "explain": "Executes bitwise AND: 1100b AND 1010b = 1000b (OR → 1110b; XOR → 110b; NOT(1011b) → 36-bit 111...110100b; p. 11-4)."
+          "id": "unary_not",
+          "label": "Unary Bitwise NOT (↰ LOGIC 4)",
+          "summary": "Invert all 36 bits of X (one's complement).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Enter integer in X (e.g. 1011 ↱ BASE 8)",
+              "lcd_preview": "BIN\n1011b",
+              "explain": "Place target integer in X (Ch. 11, p. 11-4)."
+            },
+            {
+              "type": "key",
+              "key_id": "L_SHIFT",
+              "explain": "Press orange left-shift key (↰)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_1",
+              "shift": "left",
+              "function": "LOGIC",
+              "lcd_preview": "1AND 2XOR 3OR\n4NOT 5NAND 6NOR",
+              "explain": "Opens the LOGIC menu (p. 11-4)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_4",
+              "lcd_preview": "BIN\n111...110100b",
+              "explain": "Select 4:NOT to flip all 36 bits (equivalent to −x − 1 in 2's complement; use ↰/↱ arrow keys to scroll long binary results; p. 11-4)."
+            }
+          ],
+          "result_state": {
+            "X": "36-bit bitwise complement ~X"
+          },
+          "notes": "Press ◄ or ► to pan across multi-window 36-bit binary outputs (p. 11-3)."
         }
       ],
       "result_state": {

@@ -9,48 +9,100 @@
       "prerequisites": [
         "Home Screen active in DEC mode (Guidebook, pp. 16–20, 26–27)"
       ],
-      "steps": [
+      "steps": [],
+      "branches": [
         {
-          "type": "key",
-          "key_id": "LN_LOG",
-          "lcd_preview": "DEG  MATHPRINT\nln(_)",
-          "explain": "Multi-tap ln log: ×1 pastes ln( ), ×2 pastes log( ) (base 10), ×3 pastes the MathPrint logBASE template log_□(□) (p. 26)."
+          "id": "logs_exp",
+          "label": "Logs & Exponentials (Multi-Tap)",
+          "summary": "Multi-tap ln/log/logBase( and eˣ/10ˣ keys for natural, common, or arbitrary-base logs.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "LN_LOG",
+              "lcd_preview": "ln(_",
+              "explain": "Multi-tap key: 1× = ln(, 2× = log(, 3× = log□(□) arbitrary-base template (Guidebook, pp. 13–14)."
+            },
+            {
+              "type": "key",
+              "key_id": "EXP_TEN",
+              "lcd_preview": "e^(_",
+              "explain": "Adjacent multi-tap key: 1× = e^□, 2× = 10^□ (press ◄► after enter to toggle exact vs. decimal; p. 13)."
+            },
+            {
+              "type": "key",
+              "key_id": "PI_E_I",
+              "lcd_preview": "π",
+              "explain": "Multi-tap π/e/i key: 1× = π, 2× = e, 3× = i (p. 13)."
+            }
+          ],
+          "result_state": {
+            "Display": "Exact symbolic result (e.g. ln(e²) = 2) or decimal via ◄►"
+          },
+          "notes": "TI-30X Pro puts ln / log / logBase on one multi-tap key and eˣ / 10ˣ right beneath it (pp. 13–14)."
         },
         {
-          "type": "key",
-          "key_id": "EXP_TEN",
-          "lcd_preview": "DEG  MATHPRINT\ne^□",
-          "explain": "Multi-tap eˣ 10ˣ: ×1 pastes e^□, ×2 pastes 10^□; press ► to exit the exponent box in MathPrint mode (pp. 26–27)."
+          "id": "powers_roots",
+          "label": "Powers & Roots (x□ / x² / √ / ˣ√)",
+          "summary": "Enter arbitrary exponents, squares, square roots, and nth roots in MathPrint templates.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Enter base (e.g. 2)",
+              "lcd_preview": "2_",
+              "explain": "Type the base value first (Guidebook, p. 13)."
+            },
+            {
+              "type": "key",
+              "key_id": "POWER",
+              "lcd_preview": "2^□",
+              "explain": "Press x□ for arbitrary exponent (or x² for square, 2nd √ for square root, 2nd ˣ√ for nth root; p. 13)."
+            },
+            {
+              "type": "input",
+              "label": "Enter exponent (e.g. 10) and press ► to exit box",
+              "lcd_preview": "2^10",
+              "explain": "Type the exponent and press ► to move out of the superscript box (p. 13)."
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "lcd_preview": "2^10\n            1024",
+              "explain": "Evaluates the power or root (press ◄► to toggle exact radical vs. decimal; p. 13)."
+            }
+          ],
+          "result_state": {
+            "Ans": "Evaluated power or root (exact radical when possible in MathPrint)"
+          },
+          "notes": "Use 2nd ˣ√ (on x□) to enter nth roots like ³√(27) directly in a MathPrint template (p. 13)."
         },
         {
-          "type": "key",
-          "key_id": "POWER",
-          "lcd_preview": "DEG  MATHPRINT\n2^□",
-          "explain": "Raises a base to any power (x□); press 2nd ˣ√ (on x□) for the x-th root, x² / 2nd √ for squares/square roots, 2nd x⁻¹ (on n/d) for reciprocal, and EE for scientific E-notation (pp. 16–17)."
-        },
-        {
-          "type": "key",
-          "key_id": "PI_E_I",
-          "lcd_preview": "DEG  MATHPRINT\nπ  →  e  →  i",
-          "explain": "Multi-tap π e i: ×1 pastes π (13-digit internal accuracy), ×2 pastes e, ×3 pastes imaginary unit i; press ◂▸ ≈ after enter to toggle exact π vs decimal (pp. 17–18)."
-        },
-        {
-          "type": "key",
-          "key_id": "MATH",
-          "lcd_preview": "MATH  NUM  DMS  R◄►P\n1:►n/d◄►Un/d\n2:lcm(\n3:gcd(",
-          "explain": "Press math to open the 4-tab Math menu (MATH, NUM, DMS, R◄►P; pp. 18–19)."
-        },
-        {
-          "type": "key",
-          "key_id": "RIGHT",
-          "lcd_preview": "MATH  [NUM]  DMS  R◄►P\n1:abs(   2:round(\n3:iPart( 4:fPart(\n5:int(   8:mod(",
-          "explain": "Press ► to open the NUM tab: 1:abs(, 2:round(val,n), 3:iPart( (truncates toward 0), 4:fPart(, 5:int( (floor ≤ x), 6:min(a,b), 7:max(a,b), 8:mod(a,b) (pp. 19–20)."
-        },
-        {
-          "type": "key",
-          "key_id": "NUM_2",
-          "lcd_preview": "DEG  MATHPRINT\nround(1.245,1)\n             1.2",
-          "explain": "Example: select 2:round(, enter 1.245, press 2nd , (on . ) to insert a comma, enter 1 ) and press enter (p. 20)."
+          "id": "parts_rounding",
+          "label": "Parts & Rounding (MATH → NUM)",
+          "summary": "Access abs(, round(, iPart(, fPart(, int(, min(, max(, and mod( via MATH ► NUM.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "MATH",
+              "lcd_preview": "[MATH] NUM DMS\n1:►n/d◄►Un/d\n2:►F◄►D\n3:►Dec",
+              "explain": "Opens the MATH menu (Guidebook, p. 25)."
+            },
+            {
+              "type": "key",
+              "key_id": "RIGHT",
+              "lcd_preview": "MATH [NUM] DMS\n1:abs(\n2:round(\n3:iPart(",
+              "explain": "Press ► to switch to the NUM tab: 1:abs(, 2:round(val,dec), 3:iPart(, 4:fPart(, 5:int(floor), 6:min(, 7:max(, 8:mod( (p. 25)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_3",
+              "lcd_preview": "iPart(_",
+              "explain": "Select 3:iPart( (or 1:abs(, 2:round(, 4:fPart(, 5:int(, 8:mod( ), enter argument(s), and press enter (p. 25)."
+            }
+          ],
+          "result_state": {
+            "Ans": "abs, round(x,n), iPart, fPart, int (floor), min, max, or mod"
+          },
+          "notes": "Note: iPart(−3.7) = −3 (truncates toward zero), while int(−3.7) = −4 (greatest integer / floor; p. 25)."
         }
       ],
       "result_state": {
@@ -67,40 +119,77 @@
       "prerequisites": [
         "Angle mode (DEG/RAD/GRAD) does NOT affect hyperbolic functions (Guidebook, p. 26)"
       ],
-      "steps": [
+      "steps": [],
+      "branches": [
         {
-          "type": "key",
-          "key_id": "SIN",
-          "lcd_preview": "DEG  MATHPRINT\nsin(_",
-          "explain": "Tap 1 on sin enters sin( (Tap 2 enters sin⁻¹(; pp. 4, 24)."
+          "id": "hyperbolic",
+          "label": "Hyperbolic (3× Multi-Tap SIN/COS/TAN)",
+          "summary": "Tap sin, cos, or tan three times to insert sinh(, cosh(, or tanh(.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "SIN",
+              "lcd_preview": "sin(_",
+              "explain": "1st tap inserts sin( (Guidebook, p. 17)."
+            },
+            {
+              "type": "key",
+              "key_id": "SIN",
+              "lcd_preview": "sin⁻¹(_",
+              "explain": "2nd tap cycles to sin⁻¹(."
+            },
+            {
+              "type": "key",
+              "key_id": "SIN",
+              "lcd_preview": "sinh(_",
+              "explain": "3rd tap cycles to sinh( (same 3-tap pattern on cos → cosh( and tan → tanh(; p. 17)."
+            },
+            {
+              "type": "input",
+              "label": "Enter argument (e.g. 1.5 ) )",
+              "lcd_preview": "sinh(1.5)",
+              "explain": "Type argument and close parenthesis."
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "lcd_preview": "sinh(1.5)\n      2.129279455",
+              "explain": "Evaluates sinh(1.5) (unaffected by DEG/RAD/GRAD mode; p. 17)."
+            }
+          ],
+          "result_state": {
+            "Ans": "sinh(x), cosh(x), or tanh(x)"
+          },
+          "notes": "Multi-tap cycle on sin/cos/tan: 1× trig → 2× inv trig → 3× hyp → 4× inv hyp (p. 17)."
         },
         {
-          "type": "key",
-          "key_id": "SIN",
-          "explain": "Tap 2 cycles to sin⁻¹(."
-        },
-        {
-          "type": "key",
-          "key_id": "SIN",
-          "lcd_preview": "DEG  MATHPRINT\nsinh(_",
-          "explain": "Tap 3 on sin enters sinh( (similarly, tap cos ×3 for cosh( and tan ×3 for tanh(; p. 26)."
-        },
-        {
-          "type": "input",
-          "label": "Enter argument (e.g. 5 ) + 2)",
-          "explain": "Key in the hyperbolic argument and close parentheses (p. 26)."
-        },
-        {
-          "type": "key",
-          "key_id": "ENTER",
-          "lcd_preview": "DEG  MATHPRINT\nsinh(5)+2\n      76.20321058",
-          "explain": "Evaluates sinh(5) + 2 = 76.20321058 (p. 26)."
-        },
-        {
-          "type": "key",
-          "key_id": "SIN",
-          "lcd_preview": "DEG  MATHPRINT\nsinh⁻¹(5)+2\n      4.312438341",
-          "explain": "For inverse hyperbolics, tap sin ×4 for sinh⁻¹(, cos ×4 for cosh⁻¹(, or tan ×4 for tanh⁻¹( (press ► to stop multi-tap if needed; pp. 4, 26)."
+          "id": "inv_hyperbolic",
+          "label": "Inverse Hyperbolic (4× Multi-Tap)",
+          "summary": "Tap sin, cos, or tan four times to insert sinh⁻¹(, cosh⁻¹(, or tanh⁻¹(.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "SIN",
+              "lcd_preview": "sinh⁻¹(_",
+              "explain": "Tap sin (or cos / tan) 4 times rapidly: sin( → sin⁻¹( → sinh( → sinh⁻¹( (Guidebook, p. 17)."
+            },
+            {
+              "type": "input",
+              "label": "Enter argument (e.g. 2.1293 ) )",
+              "lcd_preview": "sinh⁻¹(2.1293)",
+              "explain": "Type argument and close parenthesis."
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "lcd_preview": "sinh⁻¹(2.1293)\n      1.500008749",
+              "explain": "Evaluates the inverse hyperbolic function (p. 17)."
+            }
+          ],
+          "result_state": {
+            "Ans": "sinh⁻¹(x), cosh⁻¹(x), or tanh⁻¹(x)"
+          },
+          "notes": "No shift key required — all four trig/hyperbolic variants cycle on the same key (p. 17)."
         }
       ],
       "result_state": {
@@ -116,65 +205,98 @@
       "prerequisites": [
         "Check DEG/RAD/GRAD status bar; DMS menu modifiers override the current angle mode for individual entries (Guidebook, pp. 21–22)"
       ],
-      "steps": [
+      "steps": [],
+      "branches": [
         {
-          "type": "input",
-          "label": "Enter degrees (e.g. 12)",
-          "explain": "Key in the degree part of a DMS angle (example: 12°31'45\" + 26°54'38\"; p. 22)."
+          "id": "enter_dms_to_dec",
+          "label": "Enter DMS → Decimal",
+          "summary": "Enter degrees, minutes, and seconds using MATH ►► DMS symbols and evaluate to decimal.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Enter degrees (e.g. 12)",
+              "lcd_preview": "12_",
+              "explain": "Type the degrees/hours integer part (Guidebook, p. 18)."
+            },
+            {
+              "type": "key",
+              "key_id": "MATH",
+              "lcd_preview": "[MATH] NUM DMS\n1:►n/d◄►Un/d\n2:►F◄►D\n3:►Dec",
+              "explain": "Open MATH menu."
+            },
+            {
+              "type": "key",
+              "key_id": "RIGHT",
+              "explain": "Move right to NUM tab."
+            },
+            {
+              "type": "key",
+              "key_id": "RIGHT",
+              "lcd_preview": "MATH NUM [DMS]\n1:°  2:'  3:\"\n4:r  5:g  6:►DMS",
+              "explain": "Move right to the DMS tab (p. 18)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_1",
+              "lcd_preview": "12°_",
+              "explain": "Select 1:°; repeat with minutes + 2:' and seconds + 3:\" (e.g. 12°31'45\")."
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "lcd_preview": "12°31'45\"\n      12.52916667",
+              "explain": "Evaluates the DMS expression directly to decimal degrees (p. 18)."
+            }
+          ],
+          "result_state": {
+            "Ans": "Decimal degrees/hours"
+          },
+          "notes": "You can also add/subtract two DMS expressions directly like 12°31'45\" + 2°15'20\" ►DMS (p. 18)."
         },
         {
-          "type": "key",
-          "key_id": "MATH",
-          "explain": "Open the math menu."
-        },
-        {
-          "type": "key",
-          "key_id": "RIGHT",
-          "explain": "Move right to NUM tab."
-        },
-        {
-          "type": "key",
-          "key_id": "RIGHT",
-          "lcd_preview": "MATH  NUM  [DMS] R◄►P\n1:°  2:'  3:\"\n4:r  5:g  6:►DMS",
-          "explain": "Move right again to the DMS tab: 1:° (deg), 2:' (min), 3:\" (sec), 4:r (radian override), 5:g (grad override), 6:►DMS (decimal to DMS; p. 21)."
-        },
-        {
-          "type": "key",
-          "key_id": "NUM_1",
-          "lcd_preview": "DEG  MATHPRINT\n12°_",
-          "explain": "Selects 1:° to attach the degree symbol; repeat math ► ► 2:' after minutes (31) and 3:\" after seconds (45) (p. 22)."
-        },
-        {
-          "type": "input",
-          "label": "Finish entry (e.g. 31'45\" + 26°54'38\") and press enter",
-          "explain": "Press enter to evaluate the angle sum in decimal degrees (39.43972222°; p. 22)."
-        },
-        {
-          "type": "key",
-          "key_id": "MATH",
-          "explain": "With the decimal degree result in Ans, press math to convert back to DMS."
-        },
-        {
-          "type": "key",
-          "key_id": "RIGHT",
-          "explain": "Move to NUM."
-        },
-        {
-          "type": "key",
-          "key_id": "RIGHT",
-          "explain": "Move to DMS."
-        },
-        {
-          "type": "key",
-          "key_id": "NUM_6",
-          "lcd_preview": "DEG  MATHPRINT\nans►DMS_",
-          "explain": "Selects 6:►DMS (valid at the end of a Home Screen expression; pp. 8, 21–22)."
-        },
-        {
-          "type": "key",
-          "key_id": "ENTER",
-          "lcd_preview": "DEG  MATHPRINT\nans►DMS\n      39°26'23\"",
-          "explain": "Displays the angle in Degrees, Minutes, and Seconds (39°26'23\"; p. 22)."
+          "id": "dec_to_dms",
+          "label": "Decimal → DMS (►DMS)",
+          "summary": "Convert a decimal angle or Ans into degrees° minutes' seconds\" using MATH ►► DMS → 6:►DMS.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Enter decimal degrees (or leave Ans)",
+              "lcd_preview": "12.52916667_",
+              "explain": "Type the decimal value to convert (Guidebook, p. 18)."
+            },
+            {
+              "type": "key",
+              "key_id": "MATH",
+              "explain": "Open MATH menu."
+            },
+            {
+              "type": "key",
+              "key_id": "RIGHT",
+              "explain": "Move to NUM tab."
+            },
+            {
+              "type": "key",
+              "key_id": "RIGHT",
+              "lcd_preview": "MATH NUM [DMS]\n1:°  2:'  3:\"\n4:r  5:g  6:►DMS",
+              "explain": "Open DMS tab (p. 18)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_6",
+              "lcd_preview": "12.52916667►DMS",
+              "explain": "Select 6:►DMS (p. 18)."
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "lcd_preview": "12.52916667►DMS\n      12°31'45\"",
+              "explain": "Displays the angle in D°M'S\" format (p. 18)."
+            }
+          ],
+          "result_state": {
+            "Display": "D°M'S\" formatted angle"
+          },
+          "notes": "Items 4:r (radians) and 5:g (gradians) on the same DMS tab let you override the active angle mode for a single expression (p. 18)."
         }
       ],
       "result_state": {
@@ -191,53 +313,78 @@
       "prerequisites": [
         "DEC mode active; for n!, n must be an integer 0 ≤ n ≤ 69 (Guidebook, pp. 40–42)"
       ],
-      "steps": [
+      "steps": [],
+      "branches": [
         {
-          "type": "input",
-          "label": "Enter n (e.g. 52 for 52 nCr 5)",
-          "explain": "Key in the total count n before pressing the multi-tap ! nCr key (p. 41)."
+          "id": "prob_key",
+          "label": "nCr, nPr & Factorial (PROB Key)",
+          "summary": "Multi-tap the ! nCr key: 1× = nPr, 2× = nCr, 3× = ! (factorial).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Enter n (e.g. 52)",
+              "lcd_preview": "52_",
+              "explain": "Type total items n first (Guidebook, p. 22)."
+            },
+            {
+              "type": "key",
+              "key_id": "PROB",
+              "lcd_preview": "52 nPr _",
+              "explain": "1st tap inserts nPr (3rd tap inserts ! for factorial; p. 22)."
+            },
+            {
+              "type": "key",
+              "key_id": "PROB",
+              "lcd_preview": "52 nCr _",
+              "explain": "2nd tap cycles to nCr."
+            },
+            {
+              "type": "input",
+              "label": "Enter r (e.g. 5)",
+              "lcd_preview": "52 nCr 5",
+              "explain": "Type selection count r."
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "lcd_preview": "52 nCr 5\n         2598960",
+              "explain": "Computes C(52, 5) = 2,598,960 (p. 22)."
+            }
+          ],
+          "result_state": {
+            "Ans": "nPr, nCr, or n! (exact integer up to 69!)"
+          },
+          "notes": "Multi-tap cycle on ! nCr: 1× nPr → 2× nCr → 3× ! (p. 22)."
         },
         {
-          "type": "key",
-          "key_id": "PROB",
-          "lcd_preview": "DEG  MATHPRINT\n52!_",
-          "explain": "Tap 1 on ! nCr enters factorial (!) (p. 41)."
-        },
-        {
-          "type": "key",
-          "key_id": "PROB",
-          "lcd_preview": "DEG  MATHPRINT\n52 nCr _",
-          "explain": "Tap 2 cycles to nCr (combinations); tap 3 cycles to nPr (permutations; p. 41)."
-        },
-        {
-          "type": "input",
-          "label": "Enter r (e.g. 5)",
-          "explain": "Key in the selection size r."
-        },
-        {
-          "type": "key",
-          "key_id": "ENTER",
-          "lcd_preview": "DEG  MATHPRINT\n52 nCr 5\n         2598960",
-          "explain": "Computes C(52, 5) = 2,598,960 (p. 41)."
-        },
-        {
-          "type": "key",
-          "key_id": "SECOND",
-          "explain": "Press blue 2nd shift key to generate random numbers or set a seed."
-        },
-        {
-          "type": "key",
-          "key_id": "PROB",
-          "shift": "2nd",
-          "function": "random",
-          "lcd_preview": "RANDOM\n1:rand\n2:randint(",
-          "explain": "Opens the RANDOM menu: 1:rand (uniform real in [0,1)) and 2:randint(A,B) (random integer A ≤ k ≤ B; p. 41)."
-        },
-        {
-          "type": "key",
-          "key_id": "NUM_2",
-          "lcd_preview": "DEG  MATHPRINT\nrandint(3,5)\n               4",
-          "explain": "Selects 2:randint(, enter lower bound (3), press 2nd , (on . ), enter upper bound (5) ) and enter. To seed rand reproducibly, run: seed sto→ 2nd random 1 enter (pp. 41–42)."
+          "id": "random_seed",
+          "label": "Random Numbers & Seed (2nd random)",
+          "summary": "Generate uniform floats (rand), random integers (randint(a,b)), or seed via value → sto→ rand.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "SECOND",
+              "explain": "Press blue 2nd shift key."
+            },
+            {
+              "type": "key",
+              "key_id": "PROB",
+              "shift": "2nd",
+              "function": "random",
+              "lcd_preview": "RAND\n1:rand\n2:randint(",
+              "explain": "Opens the RAND menu (Guidebook, p. 22)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_2",
+              "lcd_preview": "randint(1,6)",
+              "explain": "Select 1:rand for [0, 1) or 2:randint(low,high) for random integers (e.g. 1,6 for a die roll), then press enter (seed via 42 sto→ rand; p. 22)."
+            }
+          ],
+          "result_state": {
+            "Ans": "Random float in [0, 1) or integer in [low, high]"
+          },
+          "notes": "Store any integer into rand (e.g. 42 sto→ 2nd random 1 enter) to reproduce the same random sequence (p. 22)."
         }
       ],
       "result_state": {
@@ -254,63 +401,112 @@
       "prerequisites": [
         "MathPrint mode active for 2D stacked fraction templates; avoid decimal digits inside fractions to keep exact rational output (Guidebook, pp. 13–14, 18–19)"
       ],
-      "steps": [
+      "steps": [],
+      "branches": [
         {
-          "type": "key",
-          "key_id": "FRAC",
-          "lcd_preview": "DEG  MATHPRINT\n□/□",
-          "explain": "Press n/d to insert a stacked fraction template (use ▼/▲ between numerator and denominator, ► to exit). Use 2nd U n/d (on 7) for mixed numbers (pp. 13–14)."
+          "id": "fractions_mixed",
+          "label": "Fractions & Mixed Numbers (n/d)",
+          "summary": "Enter fractions via n/d and convert between improper (n/d), mixed (Un/d), and decimal (◄►).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "FRAC",
+              "lcd_preview": "□/□",
+              "explain": "Inserts stacked fraction template (or press 2nd n/d on the × key / MATH for mixed U n/d; Guidebook, pp. 11–12)."
+            },
+            {
+              "type": "input",
+              "label": "Enter 9 ▼ 2 ► to form 9/2",
+              "lcd_preview": "9/2",
+              "explain": "Type numerator, press ▼ for denominator, press ► to exit fraction."
+            },
+            {
+              "type": "key",
+              "key_id": "MATH",
+              "lcd_preview": "[MATH] NUM DMS\n1:►n/d◄►Un/d\n2:►F◄►D\n3:►Dec",
+              "explain": "Opens MATH conversion menu (p. 25)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_1",
+              "lcd_preview": "9/2►n/d◄►Un/d",
+              "explain": "Select 1:►n/d◄►Un/d to toggle improper ↔ mixed (or press ◄► on the keypad for fraction ↔ decimal; pp. 11–12)."
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "lcd_preview": "9/2►n/d◄►Un/d\n           4 1/2",
+              "explain": "Converts 9/2 into mixed number 4 1/2 (p. 12)."
+            }
+          ],
+          "result_state": {
+            "Ans": "Simplified improper fraction, mixed number, or decimal via ◄►"
+          },
+          "notes": "The dedicated ◄► toggle key above enter instantly switches any fraction/radical result to decimal and back (p. 11)."
         },
         {
-          "type": "input",
-          "label": "Enter 9 ▼ 2 ► to form 9/2",
-          "explain": "Key in numerator 9, press ▼, key in denominator 2, then press ► to exit the fraction (p. 14)."
+          "id": "prime_factor",
+          "label": "Prime Factorization (MATH → Pfactor)",
+          "summary": "Factor any integer into its prime power decomposition.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Enter integer to factor (e.g. 360)",
+              "lcd_preview": "360_",
+              "explain": "Type a positive integer up to 10¹⁰ (Guidebook, p. 25)."
+            },
+            {
+              "type": "key",
+              "key_id": "MATH",
+              "lcd_preview": "[MATH] NUM DMS\n1:►n/d◄►Un/d\n4:►Pfactor\n5:lcm(  6:gcd(",
+              "explain": "Opens the MATH menu (p. 25)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_4",
+              "lcd_preview": "360►Pfactor",
+              "explain": "Select 4:►Pfactor (p. 25)."
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "lcd_preview": "360►Pfactor\n        2³×3²×5",
+              "explain": "Displays exact prime factorization 2³ × 3² × 5 (p. 25)."
+            }
+          ],
+          "result_state": {
+            "Display": "Prime-power factorization (e.g. 2³×3²×5)"
+          },
+          "notes": "Works on integers up to 10¹⁰; prime numbers remain unchanged (p. 25)."
         },
         {
-          "type": "key",
-          "key_id": "MATH",
-          "lcd_preview": "[MATH] NUM  DMS  R◄►P\n1:►n/d◄►Un/d\n2:lcm(   3:gcd(\n4:►Pfactor 5:sum(",
-          "explain": "Opens the MATH tab: 1:►n/d◄►Un/d (improper ↔ mixed), 2:lcm(a,b), 3:gcd(a,b), 4:►Pfactor, 5:sum(, 6:prod( (pp. 18–19)."
-        },
-        {
-          "type": "key",
-          "key_id": "NUM_1",
-          "lcd_preview": "DEG  MATHPRINT\n9/2►n/d◄►Un/d",
-          "explain": "Appends ►n/d◄►Un/d to convert improper fractions to mixed numbers (p. 14)."
-        },
-        {
-          "type": "key",
-          "key_id": "ENTER",
-          "lcd_preview": "DEG  MATHPRINT\n9/2►n/d◄►Un/d\n           4 1/2",
-          "explain": "Displays 4 1/2. Press 2nd f◂▸d (on ◂▸ ≈) or ◂▸ ≈ to convert between fraction and decimal (pp. 13–14)."
-        },
-        {
-          "type": "input",
-          "label": "Enter an integer to prime-factor (e.g. 253)",
-          "explain": "Type a positive integer on the Home Screen (p. 19)."
-        },
-        {
-          "type": "key",
-          "key_id": "MATH",
-          "explain": "Open MATH tab."
-        },
-        {
-          "type": "key",
-          "key_id": "NUM_4",
-          "lcd_preview": "DEG  MATHPRINT\n253►Pfactor",
-          "explain": "Selects 4:►Pfactor (end-of-expression prime factorization operator; p. 19)."
-        },
-        {
-          "type": "key",
-          "key_id": "ENTER",
-          "lcd_preview": "DEG  MATHPRINT\n253►Pfactor\n           11×23",
-          "explain": "Returns the prime factorization 11×23 (p. 19)."
-        },
-        {
-          "type": "note",
-          "label": "LCM, GCD, Finite Sum (Σ) & Product (Π)",
-          "lcd_preview": "math 2:lcm(6,9) → 18\nmath 3:gcd(18,33) → 3\nmath 5:Σ(x=1..4) 2x → 20\nmath 6:Π(x=1..5) 1/x → 1/120",
-          "explain": "Use 2nd , (on . ) to separate arguments in lcm(a,b) and gcd(a,b). math 5:sum( and 6:prod( paste 2D Σ and Π MathPrint templates (use ► between lower bound, upper bound, and body; p. 19)."
+          "id": "gcd_lcm_sum",
+          "label": "GCD, LCM & Finite Sum Σ",
+          "summary": "Compute lcm(a,b), gcd(a,b), finite summation Σ, or finite product Π from the MATH tab.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "MATH",
+              "lcd_preview": "[MATH] NUM DMS\n5:lcm(   6:gcd(\n7:Σ(     8:Π(",
+              "explain": "Opens the MATH menu: scroll ▼ to 5:lcm(, 6:gcd(, 7:Σ( finite sum, and 8:Π( finite product (Guidebook, pp. 25–26)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_6",
+              "lcd_preview": "gcd(24,36)",
+              "explain": "Select 6:gcd( (or 5:lcm(, 7:Σ(, 8:Π( ), separate arguments with 2nd , (comma on .), and close )."
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "lcd_preview": "gcd(24,36)\n              12",
+              "explain": "Evaluates gcd(24, 36) = 12 (or finite sum/product in MathPrint template; pp. 25–26)."
+            }
+          ],
+          "result_state": {
+            "Ans": "gcd(a,b), lcm(a,b), Σ, or Π"
+          },
+          "notes": "MATH 7:Σ( and 8:Π( give interactive MathPrint sigma and pi templates for any expression in x (p. 26)."
         }
       ],
       "result_state": {
@@ -402,46 +598,72 @@
       "prerequisites": [
         "Home Screen active in DEC mode (Guidebook, pp. 15–16)"
       ],
-      "steps": [
+      "steps": [],
+      "branches": [
         {
-          "type": "input",
-          "label": "Enter percentage rate (e.g. 3 for 3%)",
-          "explain": "Key in the numeric percentage value before pressing 2nd % (example: 3% × 5000; p. 15)."
+          "id": "percent_of",
+          "label": "Percentage (2nd %)",
+          "summary": "Divide a number by 100 inline via 2nd % (on ÷) for fast algebraic percentage calculations.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Enter rate (e.g. 15)",
+              "lcd_preview": "15_",
+              "explain": "Type the percentage rate first (Guidebook, p. 11)."
+            },
+            {
+              "type": "key",
+              "key_id": "SECOND",
+              "explain": "Press blue 2nd shift key."
+            },
+            {
+              "type": "key",
+              "key_id": "DIV",
+              "shift": "2nd",
+              "function": "%",
+              "lcd_preview": "15%_",
+              "explain": "Inserts the % operator (divides 15 by 100; p. 11)."
+            },
+            {
+              "type": "key",
+              "key_id": "MUL",
+              "lcd_preview": "15%×_",
+              "explain": "Press × and enter the base amount (e.g. 500)."
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "lcd_preview": "15%×500\n              75",
+              "explain": "Evaluates 15% × 500 = 75 (p. 11)."
+            }
+          ],
+          "result_state": {
+            "Ans": "Percentage amount (15% × 500 = 75)"
+          },
+          "notes": "Use 2nd ►% (in MATH or via ×100) to convert a decimal ratio back to percent (p. 11)."
         },
         {
-          "type": "key",
-          "key_id": "SECOND",
-          "explain": "Press blue 2nd shift key."
-        },
-        {
-          "type": "key",
-          "key_id": "DIV",
-          "shift": "2nd",
-          "function": "%",
-          "lcd_preview": "DEG  MATHPRINT\n3%_",
-          "explain": "Inserts the % operator (divides the preceding number by 100; p. 15)."
-        },
-        {
-          "type": "key",
-          "key_id": "MUL",
-          "explain": "Press × to multiply by the base amount."
-        },
-        {
-          "type": "input",
-          "label": "Enter base amount (e.g. 5000)",
-          "explain": "Key in the base quantity (5000 tonnes of ore; p. 15)."
-        },
-        {
-          "type": "key",
-          "key_id": "ENTER",
-          "lcd_preview": "DEG  MATHPRINT\n3%×5000      150",
-          "explain": "Computes 3% of 5000 = 150. Chain + 2.3% × 7300 enter directly (auto-inserts ans) to accumulate 317.9 (p. 15)."
-        },
-        {
-          "type": "note",
-          "label": "Markup/Discount, % Change & % of Total",
-          "lcd_preview": "Markup: base×(1+p%)\nΔ%: (new−old)÷old×100\n%T: part÷total×100",
-          "explain": "Because 2nd % simply scales by 0.01 (unlike HP-12C's Δ% and %T keys), compute net markup/discount as base×(1±p%), percent change as (new−old)÷old×100, and share of total as part÷total×100 (p. 15)."
+          "id": "markup_change",
+          "label": "Markup, Discount & % Change",
+          "summary": "Evaluate markup (base×(1+r%)), discount (base×(1−r%)), or percent change ((new−old)/old×100).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Type 500×(1+15 2nd %) or (575-500)÷500×100",
+              "lcd_preview": "500×(1+15%)",
+              "explain": "In Algebraic/MathPrint mode, multiply by (1 ± rate%) for markup/discount, or compute (new − old) ÷ old × 100 for % change (Guidebook, p. 11)."
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "lcd_preview": "500×(1+15%)\n             575",
+              "explain": "Evaluates the net price or percentage change directly (p. 11)."
+            }
+          ],
+          "result_state": {
+            "Ans": "Markup/discount total or % change"
+          },
+          "notes": "Use the fraction key (n/d) for ((new − old) / old) × 100 so you never miss parentheses."
         }
       ],
       "result_state": {

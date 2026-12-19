@@ -270,95 +270,176 @@
       "prerequisites": [
         "Linear system A·X = B with n equations and n unknowns (or stack matrices B in Y and A in X for direct ÷)"
       ],
-      "steps": [
+      "steps": [],
+      "branches": [
         {
-          "type": "key",
-          "key_id": "SHIFT",
-          "explain": "Press orange shift key (■)."
-        },
-        {
-          "type": "key",
-          "key_id": "NUM_9",
-          "shift": "shift",
-          "function": "MATRIX",
-          "menu_row": [
-            "NEW",
-            "INV",
-            "DET",
-            "TRAN",
-            "SIMQ",
-            "EDIT"
+          "id": "simq_menu",
+          "label": "SIMQ Guided Menu",
+          "summary": "Interactive named-matrix workflow (MATA, MATB, MATX) — ideal for standard n×n systems.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "explain": "Press orange shift key (■)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_9",
+              "shift": "shift",
+              "function": "MATRIX",
+              "menu_row": [
+                "NEW",
+                "INV",
+                "DET",
+                "TRAN",
+                "SIMQ",
+                "EDIT"
+              ],
+              "explain": "Opens MATRIX Menu Row 1 (Owner's Manual, Ch. 14, p. 221; Menu Maps, p. 303)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "LN",
+              "menu_label": "SIMQ",
+              "menu_row": [
+                "NEW",
+                "INV",
+                "DET",
+                "TRAN",
+                "SIMQ",
+                "EDIT"
+              ],
+              "menu_index": 4,
+              "lcd_preview": "SIMQ __",
+              "explain": "Select SIMQ (Simultaneous Linear Equations solver; prompts for 2-digit number of unknowns, p. 221)."
+            },
+            {
+              "type": "input",
+              "label": "Key in # unknowns (nn)",
+              "explain": "Enter 2-digit unknown count (e.g. 03 for 3×3 system); automatically creates MATA, MATB, and MATX (p. 221)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "SIGMA_PLUS",
+              "menu_label": "MATA",
+              "menu_row": [
+                "MATA",
+                "MATB",
+                "MATX",
+                "",
+                "",
+                ""
+              ],
+              "menu_index": 0,
+              "lcd_preview": "1:1=0.0000",
+              "explain": "Select MATA to open coefficient matrix A in the Matrix Editor; enter elements with →, then press EXIT (pp. 221–222)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "INV",
+              "menu_label": "MATB",
+              "menu_row": [
+                "MATA",
+                "MATB",
+                "MATX",
+                "",
+                "",
+                ""
+              ],
+              "menu_index": 1,
+              "lcd_preview": "1:1=0.0000",
+              "explain": "Select MATB to open the n×1 constant vector B in the Matrix Editor; enter constants with →, then press EXIT (p. 222)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "SQRT",
+              "menu_label": "MATX",
+              "menu_row": [
+                "MATA",
+                "MATB",
+                "MATX",
+                "",
+                "",
+                ""
+              ],
+              "menu_index": 2,
+              "lcd_preview": "1:1=4.0000",
+              "explain": "Select MATX to solve A·X = B and open the solved unknowns directly in the Matrix Editor; press ↓ or → to read x₁, x₂, …, xₙ (p. 222)."
+            }
           ],
-          "explain": "Opens MATRIX Menu Row 1 (Owner's Manual, Ch. 14, p. 221; Menu Maps, p. 303)."
+          "result_state": {
+            "MATX": "Solution column vector X = A⁻¹B (saved as named variable MATX)",
+            "MATA / MATB": "Preserved intact (unlike HP-15C ÷ which overwrites A with LU form)"
+          },
+          "hidden_registers_used": [],
+          "notes": "SIMQ works with complex coefficients too if you enter complex numbers into MATA/MATB (Ch. 14, pp. 221–222)."
         },
         {
-          "type": "menu_select",
-          "key_id": "LN",
-          "menu_label": "SIMQ",
-          "menu_row": [
-            "NEW",
-            "INV",
-            "DET",
-            "TRAN",
-            "SIMQ",
-            "EDIT"
+          "id": "direct_matrix_div",
+          "label": "Direct Stack ÷ (B ENTER A ÷)",
+          "summary": "Fast RPN stack method — supports multi-column right-hand sides B (n×k) and programmable pipelines.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Recall or push RHS matrix B (n×k) into Y",
+              "lcd_preview": "y: [ 3x1 Matrix ]\nx: [ 3x1 Matrix ]",
+              "explain": "Place the constant matrix B (n×1 vector or n×k multiple right-hand sides) in the Y-register (Ch. 14, p. 219)."
+            },
+            {
+              "type": "input",
+              "label": "Recall or push square matrix A (n×n) into X",
+              "lcd_preview": "y: [ 3x1 Matrix ]\nx: [ 3x3 Matrix ]",
+              "explain": "Place the n×n coefficient matrix A in the X-register (note: B goes in Y, A goes in X for X = A⁻¹B; p. 219)."
+            },
+            {
+              "type": "key",
+              "key_id": "DIV",
+              "lcd_preview": "y: 0.0000\nx: [ 3x1 Matrix ]",
+              "explain": "Press ÷ directly to compute A⁻¹B via internal LU decomposition without needing SIMQ or forming A⁻¹ explicitly (p. 219)."
+            },
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "explain": "Optional: press orange shift (■) + MATRIX → EDIT to inspect the solved vector elements."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_9",
+              "shift": "shift",
+              "function": "MATRIX",
+              "menu_row": [
+                "NEW",
+                "INV",
+                "DET",
+                "TRAN",
+                "SIMQ",
+                "EDIT"
+              ],
+              "explain": "Opens MATRIX Menu Row 1."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "XEQ",
+              "menu_label": "EDIT",
+              "menu_row": [
+                "NEW",
+                "INV",
+                "DET",
+                "TRAN",
+                "SIMQ",
+                "EDIT"
+              ],
+              "menu_index": 5,
+              "lcd_preview": "1:1=4.0000",
+              "explain": "Inspects the solution entries x₁, x₂, …, xₙ in the Matrix Editor (p. 206)."
+            }
           ],
-          "menu_index": 4,
-          "lcd_preview": "SIMQ __",
-          "explain": "Select SIMQ (Simultaneous Linear Equations solver; prompts for 2-digit number of unknowns, p. 221)."
-        },
-        {
-          "type": "input",
-          "label": "Key in # unknowns (nn)",
-          "explain": "Enter 2-digit unknown count (e.g. 03 for 3×3 system); automatically creates MATA, MATB, and MATX (p. 221)."
-        },
-        {
-          "type": "menu_select",
-          "key_id": "SIGMA_PLUS",
-          "menu_label": "MATA",
-          "menu_row": [
-            "MATA",
-            "MATB",
-            "MATX",
-            "",
-            "",
-            ""
-          ],
-          "menu_index": 0,
-          "lcd_preview": "1:1=0.0000",
-          "explain": "Select MATA to open coefficient matrix A in the Matrix Editor; enter elements with →, then press EXIT (pp. 221–222)."
-        },
-        {
-          "type": "menu_select",
-          "key_id": "INV",
-          "menu_label": "MATB",
-          "menu_row": [
-            "MATA",
-            "MATB",
-            "MATX",
-            "",
-            "",
-            ""
-          ],
-          "menu_index": 1,
-          "lcd_preview": "1:1=0.0000",
-          "explain": "Select MATB to open the n×1 constant vector B in the Matrix Editor; enter constants with →, then press EXIT (p. 222)."
-        },
-        {
-          "type": "menu_select",
-          "key_id": "SQRT",
-          "menu_label": "MATX",
-          "menu_row": [
-            "MATA",
-            "MATB",
-            "MATX",
-            "",
-            "",
-            ""
-          ],
-          "menu_index": 2,
-          "lcd_preview": "1:1=4.0000",
-          "explain": "Select MATX to solve A·X = B and open the solved unknowns directly in the Matrix Editor; press ↓ or → to read x₁, x₂, …, xₙ (p. 222)."
+          "result_state": {
+            "X": "Solution matrix [ n×k Matrix ] = A⁻¹B",
+            "LAST X": "Original matrix A (preserved intact)"
+          },
+          "hidden_registers_used": [],
+          "notes": "Direct stack ÷ solves A·X = B for any number of right-hand-side columns k at once and handles complex matrices natively (Ch. 14, p. 219)."
         }
       ],
       "result_state": {
@@ -464,105 +545,162 @@
       "prerequisites": [
         "Matrix A in the X-register (or named matrix indexed via INDEX for PUTM/GETM submatrices)"
       ],
-      "steps": [
+      "steps": [],
+      "branches": [
         {
-          "type": "key",
-          "key_id": "SHIFT",
-          "explain": "Press orange shift key (■)."
-        },
-        {
-          "type": "key",
-          "key_id": "NUM_9",
-          "shift": "shift",
-          "function": "MATRIX",
-          "menu_row": [
-            "NEW",
-            "INV",
-            "DET",
-            "TRAN",
-            "SIMQ",
-            "EDIT"
+          "id": "transpose",
+          "label": "Transpose (MATRIX → TRAN)",
+          "summary": "Transpose any real or complex matrix in X via MATRIX Menu Row 1.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "explain": "Press orange shift key (■)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_9",
+              "shift": "shift",
+              "function": "MATRIX",
+              "menu_row": [
+                "NEW",
+                "INV",
+                "DET",
+                "TRAN",
+                "SIMQ",
+                "EDIT"
+              ],
+              "lcd_preview": "x: [ 2x3 Matrix ]",
+              "explain": "Opens MATRIX Menu Row 1 (Owner's Manual, Ch. 14, p. 220; Menu Maps, p. 303)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "LOG",
+              "menu_label": "TRAN",
+              "menu_row": [
+                "NEW",
+                "INV",
+                "DET",
+                "TRAN",
+                "SIMQ",
+                "EDIT"
+              ],
+              "menu_index": 3,
+              "lcd_preview": "x: [ 3x2 Matrix ]",
+              "explain": "Select TRAN (slot 4) to transpose the matrix in X (swaps rows and columns; original saved in LAST X; p. 220)."
+            }
           ],
-          "lcd_preview": "x: [ 3x3 Matrix ]",
-          "explain": "Opens MATRIX Menu Row 1 (Owner's Manual, Ch. 14, pp. 217–220; Menu Maps, p. 303)."
+          "result_state": {
+            "X": "Transposed matrix Aᵀ",
+            "LAST X": "Original matrix A"
+          },
+          "notes": "Works natively on both real and complex matrices (Ch. 14, p. 220)."
         },
         {
-          "type": "menu_select",
-          "key_id": "LOG",
-          "menu_label": "TRAN",
-          "menu_row": [
-            "NEW",
-            "INV",
-            "DET",
-            "TRAN",
-            "SIMQ",
-            "EDIT"
+          "id": "norms_rsum_dim",
+          "label": "Norms, Row Sums & Dim (FNRM / RNRM / RSUM / DIM?)",
+          "summary": "Compute Frobenius norm, Row norm, row sums, or query matrix dimensions via CATALOG → FCN.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "explain": "Press orange shift key (■)."
+            },
+            {
+              "type": "key",
+              "key_id": "ADD",
+              "shift": "shift",
+              "function": "CATALOG",
+              "menu_row": [
+                "FCN",
+                "PGM",
+                "REAL",
+                "CPX",
+                "MAT",
+                "MEM"
+              ],
+              "explain": "Opens CATALOG (or press XEQ and type FNRM, RNRM, RSUM, or DIM?; Ch. 14, pp. 217–220)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "SIGMA_PLUS",
+              "menu_label": "FCN",
+              "menu_row": [
+                "FCN",
+                "PGM",
+                "REAL",
+                "CPX",
+                "MAT",
+                "MEM"
+              ],
+              "menu_index": 0,
+              "lcd_preview": "FNRM → ‖A‖_F\nRNRM → max Σ|a_ij|",
+              "explain": "Select FNRM (√Σ|aᵢⱼ|²), RNRM (∞-norm max row sum), RSUM (column vector of row sums), or DIM? (rows in Y, cols in X; pp. 217–220)."
+            }
           ],
-          "menu_index": 3,
-          "lcd_preview": "x: [ 3x3 Matrix ]",
-          "explain": "Select TRAN (slot 4) to transpose the matrix in X (swaps rows and columns; p. 220)."
+          "result_state": {
+            "X (FNRM / RNRM)": "Frobenius norm or Row (∞) norm",
+            "Y, X (DIM?)": "Row count m in Y, column count n in X"
+          },
+          "notes": "Pin FNRM / RNRM / DIM? to ■ CUSTOM via ■ ASSIGN if you use them regularly (Ch. 4, p. 68)."
         },
         {
-          "type": "key",
-          "key_id": "DOWN",
-          "menu_row": [
-            "DOT",
-            "CROSS",
-            "UVEC",
-            "DIM",
-            "INDEX",
-            "EDITN"
+          "id": "submatrices_pointers",
+          "label": "Submatrices & Pointers (INDEX / PUTM / GETM)",
+          "summary": "Extract or insert submatrices and programmatically step element pointers via MATRIX Rows 2–3.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "explain": "Press orange shift key (■)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_9",
+              "shift": "shift",
+              "function": "MATRIX",
+              "menu_row": [
+                "NEW",
+                "INV",
+                "DET",
+                "TRAN",
+                "SIMQ",
+                "EDIT"
+              ],
+              "explain": "Opens MATRIX Menu Row 1 (Menu Maps, p. 303)."
+            },
+            {
+              "type": "key",
+              "key_id": "DOWN",
+              "menu_row": [
+                "DOT",
+                "CROSS",
+                "UVEC",
+                "DIM",
+                "INDEX",
+                "EDITN"
+              ],
+              "explain": "Row 2: select INDEX (slot 5) to choose a named matrix as the active indexed matrix (p. 225)."
+            },
+            {
+              "type": "key",
+              "key_id": "DOWN",
+              "menu_row": [
+                "STOIJ",
+                "RCLIJ",
+                "STOEL",
+                "RCLEL",
+                "PUTM",
+                "GETM"
+              ],
+              "explain": "Row 3: set pointer with STOIJ (row in Y, col in X), read/write single elements via RCLEL/STOEL, or copy submatrices via GETM (rows in Y, cols in X) and PUTM (pp. 225–227)."
+            }
           ],
-          "explain": "Press ▼ for MATRIX Row 2: DOT, CROSS, UVEC (unit vector), DIM (resize), INDEX (select indexed matrix for element/submatrix ops), and EDITN (p. 303)."
-        },
-        {
-          "type": "key",
-          "key_id": "DOWN",
-          "menu_row": [
-            "STOIJ",
-            "RCLIJ",
-            "STOEL",
-            "RCLEL",
-            "PUTM",
-            "GETM"
-          ],
-          "explain": "Press ▼ again (or ▲ from Row 1) for MATRIX Row 3: pointer ops STOIJ/RCLIJ, element ops STOEL/RCLEL, and submatrix copy PUTM/GETM (pp. 225–227, 303)."
-        },
-        {
-          "type": "key",
-          "key_id": "SHIFT",
-          "explain": "Press orange shift key (■) to access matrix norms and row-sum utilities in CATALOG → FCN."
-        },
-        {
-          "type": "key",
-          "key_id": "ADD",
-          "shift": "shift",
-          "function": "CATALOG",
-          "menu_row": [
-            "FCN",
-            "PGM",
-            "REAL",
-            "CPX",
-            "MAT",
-            "MEM"
-          ],
-          "explain": "Opens CATALOG to access FNRM (Frobenius norm), RNRM (row norm), RSUM (row sums), DIM? (query dimensions), and R<>R (swap rows; Ch. 14, pp. 217–220)."
-        },
-        {
-          "type": "menu_select",
-          "key_id": "SIGMA_PLUS",
-          "menu_label": "FCN",
-          "menu_row": [
-            "FCN",
-            "PGM",
-            "REAL",
-            "CPX",
-            "MAT",
-            "MEM"
-          ],
-          "menu_index": 0,
-          "lcd_preview": "FNRM → ‖A‖_F\nRNRM → max Σ|a_ij|",
-          "explain": "Select FCN and execute FNRM (Frobenius/Euclidean norm √Σ|aᵢⱼ|²), RNRM (∞-norm max row sum), RSUM (column vector of row sums), or DIM? (returns rows in Y, cols in X; pp. 217–220)."
+          "result_state": {
+            "GETM": "Extracts an r×c submatrix starting at (I, J)",
+            "PUTM": "Writes submatrix in X into indexed matrix at (I, J)"
+          },
+          "notes": "Inside MATRIX EDIT, press ▼ for Row 2 ([INSR, , DELR, , WRAP, GROW]) to insert/delete rows or auto-expand matrices (pp. 213–214)."
         }
       ],
       "result_state": {

@@ -184,45 +184,100 @@
       "prerequisites": [
         "HP-35s uses the classic RPN 'Do if True' rule: if a test is TRUE, execute the next line; if FALSE, skip the next line (User's Guide, Ch. 14, pp. 14-6–14-20)"
       ],
-      "steps": [
+      "steps": [],
+      "branches": [
         {
-          "type": "key",
-          "key_id": "L_SHIFT",
-          "explain": "Press orange left-shift (↰) for x?y comparisons (or blue ↱ for x?0 comparisons against zero; p. 14-7)."
+          "id": "comparisons",
+          "label": "Comparison Menus (↰ x?y / ↱ x?0)",
+          "summary": "All 12 comparisons against Y (↰ MODE) or zero (↱ MODE); prints YES/NO interactively or Do-if-True in programs.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "L_SHIFT",
+              "explain": "Press orange ↰ for x?y comparisons (or blue ↱ for x?0 comparisons against 0; Ch. 14, p. 14-7)."
+            },
+            {
+              "type": "key",
+              "key_id": "MODE",
+              "shift": "left",
+              "function": "x?y",
+              "lcd_preview": "≠  ≤  <  >  ≥  =\nx?y",
+              "explain": "Opens the 6-comparison menu (≠, ≤, <, >, ≥, =); highlight with ◄/► and press ENTER (pp. 14-7 to 14-8)."
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "lcd_preview": "PRGM\nL003 x≤y?",
+              "explain": "Records the test (Do-if-True: runs next line if true, skips 1 line if false; p. 14-8)."
+            }
+          ],
+          "result_state": {
+            "Interactive": "Displays YES or NO",
+            "Program": "Executes next line if True, skips 1 line if False"
+          },
+          "notes": "x?y compares stack registers X and Y (NOT letter variables X and Y; p. 14-7)."
         },
         {
-          "type": "key",
-          "key_id": "MODE",
-          "shift": "left",
-          "function": "x?y",
-          "lcd_preview": "≠  ≤  <  >  ≥  =\nx?y",
-          "explain": "Opens the 6-comparison x?y menu (≠, ≤, <, >, ≥, =); highlight with ◄/► and press ENTER. Executed from the keyboard, prints YES or NO (pp. 14-7–14-8)."
+          "id": "flags",
+          "label": "Flags 0–11 (↰ FLAGS: SF / CF / FS?)",
+          "summary": "Set (1 SF), clear (2 CF), or test (3 FS?) user flags 0–4 and system flags 5–11.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "L_SHIFT",
+              "explain": "Press orange left-shift key (↰) (Ch. 14, pp. 14-9 to 14-12)."
+            },
+            {
+              "type": "key",
+              "key_id": "UP",
+              "shift": "left",
+              "function": "FLAGS",
+              "lcd_preview": "1SF  2CF  3FS?\n",
+              "explain": "Opens FLAGS menu: 1:SF (set), 2:CF (clear), 3:FS? (test if set; p. 14-12)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_1",
+              "lcd_preview": "SF _\n",
+              "explain": "Press 1 (SF), 2 (CF), or 3 (FS?), then key 0–9 (or .0 for Flag 10 EQN message, .1 for Flag 11 prompt; p. 14-12)."
+            }
+          ],
+          "result_state": {
+            "Flags 0–4": "User flags (light top LCD annunciators)",
+            "Flags 5–11": "Overflow (5–6), Fractions (7–9), EQN (10), Prompt (11)"
+          },
+          "notes": "HP-35s has FS? (test if set) only — invert logic via GTO placement when checking if a flag is clear (p. 14-12)."
         },
         {
-          "type": "key",
-          "key_id": "L_SHIFT",
-          "explain": "Press orange left-shift (↰) to access Flags 0–11 (F0–F4 user flags with annunciators; F5/F6 overflow; F7–F9 fractions; F10 EQN message; F11 prompt; pp. 14-9–14-12)."
-        },
-        {
-          "type": "key",
-          "key_id": "UP",
-          "shift": "left",
-          "function": "FLAGS",
-          "lcd_preview": "1SF  2CF  3FS?\n",
-          "explain": "Opens FLAGS menu: 1 SF (set), 2 CF (clear), 3 FS? (test if set). Enter 0–9, or .0 for Flag 10 and .1 for Flag 11 (p. 14-12)."
-        },
-        {
-          "type": "key",
-          "key_id": "L_SHIFT",
-          "explain": "For counted loops (FOR–NEXT style), store ±ccccccc.fffii in a variable and use ↰ ISG or ↱ DSE (on GTO; pp. 14-18–14-19)."
-        },
-        {
-          "type": "key",
-          "key_id": "GTO",
-          "shift": "left",
-          "function": "ISG",
-          "lcd_preview": "PRGM\nL004 ISG Z",
-          "explain": "ISG increments counter by ii and skips next line when current > fff (e.g. 1.010 STO Z loops 10 times: ISG Z / GTO L004). ↱ DSE decrements and skips when current ≤ fff (pp. 14-18–14-20)."
+          "id": "counted_loops",
+          "label": "Counted Loops (↰ ISG / ↱ DSE)",
+          "summary": "Increment-skip-greater (↰ GTO) or decrement-skip-equal/less (↱ GTO) on any variable A–Z or (I)/(J).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Store loop descriptor ±ccccccc.fffii into variable (e.g. 1.010 STO Z)",
+              "lcd_preview": "0.0000\n1.0100",
+              "explain": "Format is current.final_step (1.010 loops from 1 to 10 by step 1; Ch. 14, pp. 14-18 to 14-19)."
+            },
+            {
+              "type": "key",
+              "key_id": "L_SHIFT",
+              "explain": "Press ↰ for ISG (or ↱ for DSE) on the GTO key."
+            },
+            {
+              "type": "key",
+              "key_id": "GTO",
+              "shift": "left",
+              "function": "ISG",
+              "lcd_preview": "PRGM\nL004 ISG Z",
+              "explain": "Specify counter variable (e.g. Z): increments by ii and skips the next line (GTO loop_start) when current > fff (pp. 14-18 to 14-20)."
+            }
+          ],
+          "result_state": {
+            "Counter Variable": "Incremented (ISG) or decremented (DSE)",
+            "Loop Exit": "Skips following GTO when limit is crossed"
+          },
+          "notes": "ISG and DSE work on any named variable A–Z as well as indirect (I) and (J) (p. 14-18)."
         }
       ],
       "result_state": {

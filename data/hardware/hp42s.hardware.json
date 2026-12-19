@@ -33,7 +33,8 @@
       "GRAD",
       "G",
       "PRGM"
-    ]
+    ],
+    "text_align": "stack"
   },
   "shift_layers": {
     "shift": {

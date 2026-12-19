@@ -132,6 +132,10 @@
       "prerequisites": [
         "At least one data point accumulated via Σ+ (User's Guide, pp. 77–78)"
       ],
+      "prerequisite_task_ids": [
+        "summation.clear",
+        "summation.add_pair"
+      ],
       "steps": [
         {
           "type": "key",
@@ -168,6 +172,10 @@
       "task_id": "stats.sdev",
       "prerequisites": [
         "At least two data points (n ≥ 2) accumulated via Σ+ (User's Guide, p. 79)"
+      ],
+      "prerequisite_task_ids": [
+        "summation.clear",
+        "summation.add_pair"
       ],
       "steps": [
         {
@@ -207,6 +215,10 @@
       "task_id": "stats.linear_regression",
       "prerequisites": [
         "At least two distinct (x, y) pairs accumulated via y ENTER x Σ+; HP-12C has no dedicated L.R. key so intercept and slope are obtained from g ŷ,r (User's Guide, p. 81)"
+      ],
+      "prerequisite_task_ids": [
+        "summation.clear",
+        "summation.add_pair"
       ],
       "steps": [
         {
@@ -288,6 +300,10 @@
       "prerequisites": [
         "At least two (x, y) pairs accumulated via y ENTER x Σ+ (User's Guide, p. 80)"
       ],
+      "prerequisite_task_ids": [
+        "summation.clear",
+        "summation.add_pair"
+      ],
       "steps": [
         {
           "type": "input",
@@ -339,6 +355,10 @@
       "prerequisites": [
         "Press f CLEAR Σ first, then enter each vector component pair via aᵢ ENTER bᵢ Σ+ (User's Guide, pp. 76–77)"
       ],
+      "prerequisite_task_ids": [
+        "summation.clear",
+        "summation.add_pair"
+      ],
       "steps": [
         {
           "type": "key",
@@ -382,6 +402,10 @@
       "task_id": "engineering.rms",
       "prerequisites": [
         "Press f CLEAR Σ, then enter every sample reading xᵢ via xᵢ Σ+ (User's Guide, pp. 76–77, 83)"
+      ],
+      "prerequisite_task_ids": [
+        "summation.clear",
+        "summation.add_pair"
       ],
       "steps": [
         {
@@ -439,6 +463,10 @@
       "task_id": "engineering.weighted_mean",
       "prerequisites": [
         "HP-12C includes a native built-in Weighted Mean key (g x̄w on 6)! Clear R1–R6 first via f CLEAR Σ (User's Guide, pp. 81–82)"
+      ],
+      "prerequisite_task_ids": [
+        "summation.clear",
+        "summation.add_pair"
       ],
       "steps": [
         {

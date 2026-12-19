@@ -129,6 +129,10 @@
       "prerequisites": [
         "Data entered into L1 (and L2 for two-variable data) via data"
       ],
+      "prerequisite_task_ids": [
+        "summation.clear",
+        "summation.add_pair"
+      ],
       "steps": [
         {
           "type": "key",
@@ -142,23 +146,73 @@
           "function": "stat-reg",
           "lcd_preview": "[STAT-REG] DISTR\n1:StatVars\n2:1-VAR STATS\n3:2-VAR STATS",
           "explain": "Opens the STAT-REG / DISTR menu (Guidebook, pp. 30–31)."
+        }
+      ],
+      "branches": [
+        {
+          "id": "two_var",
+          "label": "2-Var Stats (Paired L1, L2)",
+          "summary": "Use for paired (x, y) datasets — returns both x̄ and ȳ alongside full linear regression parameters.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "NUM_3",
+              "lcd_preview": "2-VAR STATS\nxDATA: L1 L2 L3\nyDATA: L1 L2 L3\nFRQ: ONE L1 L2 L3",
+              "explain": "Select 3:2-VAR STATS for paired (x, y) data (pp. 30–31, 35)."
+            },
+            {
+              "type": "key",
+              "key_id": "DOWN",
+              "explain": "Verify xDATA=L1, yDATA=L2, FRQ=ONE using ◄/► + enter, then scroll down to highlight CALC (pp. 34–35)."
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "lcd_preview": "2-VAR: L1,L2,ONE\n1:n = 2\n2:x̄ = 50\n3:Sx = 7.0710678",
+              "explain": "Runs the calculation and displays the scrollable results list: read x̄ immediately, and scroll down (▼) for ȳ (pp. 33–35)."
+            }
+          ],
+          "result_state": {
+            "Results List": "n, x̄, Sx, σx, ȳ, Sy, σy, Σx, Σx², Σy, Σy², Σxy, a, b, r², r",
+            "Reuse on Home Screen": "Press 2nd quit, then 2nd stat-reg → 1:StatVars to paste x̄ or ȳ (p. 30)"
+          },
+          "hidden_registers_used": [
+            "L1",
+            "L2"
+          ],
+          "notes": "2-VAR STATS automatically computes linear regression (a, b, r², r) as well and saves every variable in 1:StatVars (p. 31)."
         },
         {
-          "type": "key",
-          "key_id": "NUM_3",
-          "lcd_preview": "2-VAR STATS\nxDATA: L1 L2 L3\nyDATA: L1 L2 L3\nFRQ: ONE L1 L2 L3",
-          "explain": "Select 3:2-VAR STATS for paired (x, y) data (or press 2 for 1-VAR STATS on a single list; pp. 30–31, 35)."
-        },
-        {
-          "type": "key",
-          "key_id": "DOWN",
-          "explain": "Verify xDATA=L1, yDATA=L2, FRQ=ONE using ◄/► + enter, then scroll down to highlight CALC (pp. 34–35)."
-        },
-        {
-          "type": "key",
-          "key_id": "ENTER",
-          "lcd_preview": "2-VAR: L1,L2,ONE\n1:n = 2\n2:x̄ = 50\n3:Sx = 7.0710678",
-          "explain": "Runs the calculation and displays the scrollable results list: read x̄ immediately, and scroll down (▼) for ȳ (pp. 33–35)."
+          "id": "one_var",
+          "label": "1-Var Stats (Single List L1)",
+          "summary": "Use for single-variable lists (with optional frequency list L2) — also computes min, Q1, Median, Q3, and max.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "NUM_2",
+              "lcd_preview": "1-VAR STATS\nDATA: L1 L2 L3\nFRQ: ONE L1 L2 L3\nCALC",
+              "explain": "Select 2:1-VAR STATS for a single dataset in L1 (optionally choose L2 for FRQ weights/counts; pp. 30, 33–34)."
+            },
+            {
+              "type": "key",
+              "key_id": "DOWN",
+              "explain": "Highlight DATA=L1 and FRQ=ONE (or L2), then scroll down to CALC."
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "lcd_preview": "1-VAR: L1,ONE\n1:n = 5\n2:x̄ = 12.4\n3:Sx = 3.2093613",
+              "explain": "Displays 1-variable summary including x̄, Sx, σx, Σx, Σx², minX, Q1, Med, Q3, and maxX (pp. 33–34)."
+            }
+          ],
+          "result_state": {
+            "Results List": "n, x̄, Sx, σx, Σx, Σx², minX, Q1, Med, Q3, maxX",
+            "Frequency Support": "Set FRQ=L2 to compute weighted/grouped 1-Var stats in one pass"
+          },
+          "hidden_registers_used": [
+            "L1"
+          ],
+          "notes": "Only 1-VAR STATS computes median and quartiles (minX, Q1, Med, Q3, maxX); use 2-VAR STATS when you need ȳ or regression (pp. 33–35)."
         }
       ],
       "result_state": {
@@ -175,6 +229,10 @@
       "task_id": "stats.sdev",
       "prerequisites": [
         "At least 2 data points entered in L1 (and L2 for 2-Var) via data"
+      ],
+      "prerequisite_task_ids": [
+        "summation.clear",
+        "summation.add_pair"
       ],
       "steps": [
         {
@@ -223,6 +281,10 @@
       "prerequisites": [
         "At least 2 paired (x, y) points entered in L1 and L2 via data"
       ],
+      "prerequisite_task_ids": [
+        "summation.clear",
+        "summation.add_pair"
+      ],
       "steps": [
         {
           "type": "key",
@@ -270,6 +332,10 @@
       "prerequisites": [
         "Run 3:2-VAR STATS or 4:LinReg ax+b on L1/L2 first so StatVars is populated (Guidebook, pp. 33, 35)"
       ],
+      "prerequisite_task_ids": [
+        "summation.clear",
+        "summation.add_pair"
+      ],
       "steps": [
         {
           "type": "key",
@@ -281,7 +347,7 @@
           "key_id": "MODE",
           "shift": "2nd",
           "function": "quit",
-          "lcd_preview": "DEG  MATHPRINT\n\n\n",
+          "lcd_preview": "DEG  MATHPRINT\n_\n\n",
           "explain": "Return to the Home Screen (p. 35)."
         },
         {
@@ -358,36 +424,114 @@
           "key_id": "DATA",
           "shift": "2nd",
           "function": "stat-reg",
-          "explain": "Opens the STAT-REG / DISTR menu (2nd stat-reg on data; p. 30)."
+          "explain": "Opens the STAT-REG / DISTR menu (Guidebook, p. 30)."
         },
         {
           "type": "key",
           "key_id": "RIGHT",
           "lcd_preview": "STAT-REG  [DISTR]\n1:Normalpdf\n2:Normalcdf\n3:invNormal",
-          "explain": "Press ► to switch to the DISTR tab: 1:Normalpdf, 2:Normalcdf, 3:invNormal, 4:Binomialpdf, 5:Binomialcdf, 6:Poissonpdf, 7:Poissoncdf (pp. 32–33)."
+          "explain": "Press ► to switch to the DISTR tab (pp. 32–33)."
+        }
+      ],
+      "branches": [
+        {
+          "id": "normal_dist",
+          "label": "Normal (PDF / CDF / invNormal)",
+          "summary": "Compute Normal density (1), interval probability (2), or left-tail quantile invNormal (3).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "NUM_2",
+              "lcd_preview": "Normalcdf\nmu=0  sigma=1\nLOWER=-1E99\nUPPER=1E99",
+              "explain": "Select 2:Normalcdf (or 1:Normalpdf / 3:invNormal with 0 ≤ area ≤ 1; p. 32)."
+            },
+            {
+              "type": "input",
+              "label": "Enter mu, sigma, LOWERbnd, UPPERbnd (▼ between fields) and highlight CALC",
+              "explain": "Overwrite defaults (press clear to edit a field) and highlight CALC (p. 32)."
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "lcd_preview": "Normalcdf(0,1,-1,1)\n     0.682689492",
+              "explain": "Displays the probability and offers to store the result to a variable (x..d) or Ans (p. 32)."
+            }
+          ],
+          "result_state": {
+            "Result": "Normal probability (or left-tail x for invNormal); storable to x..d or Ans"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "In 3:invNormal, area is always the left-tail cumulative probability P(X ≤ x) (p. 32)."
         },
         {
-          "type": "key",
-          "key_id": "NUM_2",
-          "lcd_preview": "Normalcdf\nmu=0  sigma=1\nLOWER=-1E99\nUPPER=1E99",
-          "explain": "Example (Normal): select 2:Normalcdf (or 1:Normalpdf / 3:invNormal with 0 ≤ area ≤ 1). Defaults are μ=0, σ=1, LOWER=−1E99, UPPER=1E99 (p. 32)."
+          "id": "binomial_dist",
+          "label": "Binomial (SINGLE / LIST / ALL)",
+          "summary": "Compute exact Binomialpdf (4) or cumulative Binomialcdf (5) for one x, a list L1, or full 0..n table.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "NUM_4",
+              "lcd_preview": "DISTR 4:Binomialpdf\n[SINGLE] LIST  ALL\nTRIALS=20  p=0.6\nDATA:L1  STORE:L2",
+              "explain": "Select 4:Binomialpdf or 5:Binomialcdf; choose SINGLE (one x), LIST (L1 → L2), or ALL (0..n for n ≤ 49; pp. 32–33, 40)."
+            },
+            {
+              "type": "input",
+              "label": "Enter TRIALS (n), p, and x (or DATA/STORE lists) then highlight CALC",
+              "explain": "Fill n and success probability p (0 ≤ p ≤ 1; p. 33)."
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "lcd_preview": "Binomialpdf(20,0.6,12)\n     0.179705788",
+              "explain": "Evaluates the Binomial probability (in LIST/ALL mode, populates L2 in Data Editor; pp. 33, 40)."
+            }
+          ],
+          "result_state": {
+            "SINGLE": "Probability stored in Ans",
+            "LIST / ALL": "Populates target list (e.g. L2); sum via data ◄ 4:Sum List"
+          },
+          "hidden_registers_used": [
+            "L1",
+            "L2",
+            "Ans"
+          ],
+          "notes": "ALL mode generates the complete probability table x = 0..n into the Data Editor for n ≤ 49 (pp. 40, 73)."
         },
         {
-          "type": "input",
-          "label": "Enter mu, sigma, LOWERbnd, UPPERbnd (▼ between fields) and highlight CALC",
-          "explain": "Fill in the distribution parameters (press clear to overwrite any default) and press enter on CALC (p. 32)."
-        },
-        {
-          "type": "key",
-          "key_id": "ENTER",
-          "lcd_preview": "Normalcdf(0,1,-1,1)\n     0.682689492",
-          "explain": "Displays the probability and offers to store the result to a variable (x..d) or paste directly to Ans (pp. 10, 32)."
-        },
-        {
-          "type": "note",
-          "label": "Binomial & Poisson (SINGLE, LIST, or ALL Modes)",
-          "lcd_preview": "DISTR 4:Binomialpdf\n[SINGLE] LIST  ALL\nTRIALS=20  p=0.6\nDATA:L1  STORE:L2",
-          "explain": "For Binomialpdf/cdf (items 4–5) choose SINGLE (one x), LIST (compute for each x in L1 and store into L2), or ALL (full table 0..n for n ≤ 49). Poissonpdf/cdf (items 6–7) support SINGLE or LIST with μ > 0 (pp. 32–33, 40, 73)."
+          "id": "poisson_dist",
+          "label": "Poisson (SINGLE / LIST)",
+          "summary": "Compute Poissonpdf (6) or cumulative Poissoncdf (7) for mean rate μ > 0.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "NUM_6",
+              "lcd_preview": "DISTR 6:Poissonpdf\n[SINGLE] LIST\nmu=4  x=3\nCALC",
+              "explain": "Select 6:Poissonpdf or 7:Poissoncdf; choose SINGLE (one x) or LIST (compute for each x in L1 → L2; p. 33)."
+            },
+            {
+              "type": "input",
+              "label": "Enter mean rate mu (> 0) and x (or DATA/STORE lists), highlight CALC",
+              "explain": "Fill rate μ and event count x (p. 33)."
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "lcd_preview": "Poissonpdf(4,3)\n     0.195366815",
+              "explain": "Computes P(X = 3) or P(X ≤ 3) and offers variable storage (p. 33)."
+            }
+          ],
+          "result_state": {
+            "SINGLE": "Poisson probability in Ans",
+            "LIST": "Populates target list (e.g. L2)"
+          },
+          "hidden_registers_used": [
+            "L1",
+            "L2",
+            "Ans"
+          ],
+          "notes": "Poisson requires mean rate μ > 0 and non-negative integer x (p. 33)."
         }
       ],
       "result_state": {

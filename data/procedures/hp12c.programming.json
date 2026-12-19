@@ -169,45 +169,83 @@
       "prerequisites": [
         "Program mode active (f P/R); HP-12C provides two conditional tests (g x≤y and g x=0) and no user flags (User's Guide, pp. 103–112)"
       ],
-      "steps": [
+      "steps": [],
+      "branches": [
         {
-          "type": "key",
-          "key_id": "G",
-          "explain": "Press blue prefix key (g) to record a comparison test."
+          "id": "compare_xy",
+          "label": "Compare X ≤ Y (g x≤y + g GTO)",
+          "summary": "Branch when X ≤ Y under the HP Do-if-True rule (HP-12C uses line numbers, no labels or flags).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "G",
+              "explain": "Press blue prefix key (g) inside PRGM mode (Owner's Handbook, Section 10, pp. 107–108)."
+            },
+            {
+              "type": "key",
+              "key_id": "XY",
+              "shift": "g",
+              "function": "x≤y",
+              "lcd_preview": "08- 43 34",
+              "explain": "Records g x≤y: if X ≤ Y is TRUE, executes the next line; if FALSE, skips 1 line (pp. 107–108)."
+            },
+            {
+              "type": "key",
+              "key_id": "G",
+              "explain": "Place a branch (g GTO nn) or halt (R/S) immediately after the test."
+            },
+            {
+              "type": "key",
+              "key_id": "RDOWN",
+              "shift": "g",
+              "function": "GTO",
+              "lcd_preview": "09- 43,33 15",
+              "explain": "Enter 2-digit target line number (e.g. 15): jumps to line 15 if X ≤ Y, otherwise skips to line 10 (p. 108)."
+            }
+          ],
+          "result_state": {
+            "If X ≤ Y": "Executes g GTO nn",
+            "If X > Y": "Skips g GTO nn and continues at line + 2"
+          },
+          "notes": "To test X > Y, place the jump on the line AFTER the skipped line (or swap with x≷y before g x≤y; p. 108)."
         },
         {
-          "type": "key",
-          "key_id": "XY",
-          "shift": "g",
-          "function": "x≤y",
-          "lcd_preview": "08- 43 34",
-          "explain": "Records g x≤y (tests whether X ≤ Y). Follows the HP Do-if-True rule: if TRUE, executes the immediately following line; if FALSE, skips 1 line (pp. 107–108)."
-        },
-        {
-          "type": "key",
-          "key_id": "G",
-          "explain": "Or press g x=0 (on CLx) to test whether X equals zero (ideal for countdown loop counters; p. 107)."
-        },
-        {
-          "type": "key",
-          "key_id": "CLX",
-          "shift": "g",
-          "function": "x=0",
-          "lcd_preview": "09- 43 35",
-          "explain": "Records g x=0 (tests X = 0 under the same Do-if-True / Skip-if-False rule; p. 107)."
-        },
-        {
-          "type": "key",
-          "key_id": "G",
-          "explain": "Immediately after a conditional test, place a branch instruction (g GTO nn) or R/S halt."
-        },
-        {
-          "type": "key",
-          "key_id": "RDOWN",
-          "shift": "g",
-          "function": "GTO",
-          "lcd_preview": "10- 43,33 02",
-          "explain": "Example loop pattern: decrement counter in R0 (1 STO − 0, RCL 0), test g x=0, next line g GTO 00 (exit when 0), following line g GTO 02 (repeat loop body; pp. 104–108)."
+          "id": "zero_countdown",
+          "label": "Zero Test & Countdown Loop (g x=0 + g GTO)",
+          "summary": "Standard HP-12C counted loop: decrement a register, test g x=0, exit via g GTO 00, or loop back.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "G",
+              "explain": "Press blue prefix key (g) after recalling your decremented loop counter into X (e.g. 1 STO − 0, RCL 0; pp. 104–107)."
+            },
+            {
+              "type": "key",
+              "key_id": "CLX",
+              "shift": "g",
+              "function": "x=0",
+              "lcd_preview": "09- 43 35",
+              "explain": "Records g x=0 (on CLx): executes next line if X = 0, skips 1 line if X ≠ 0 (p. 107)."
+            },
+            {
+              "type": "key",
+              "key_id": "G",
+              "explain": "Immediately place the exit instruction (g GTO 00 or R/S) on line 10, and the loop-back jump (g GTO 02) on line 11."
+            },
+            {
+              "type": "key",
+              "key_id": "RDOWN",
+              "shift": "g",
+              "function": "GTO",
+              "lcd_preview": "10- 43,33 00",
+              "explain": "When counter hits 0, g GTO 00 runs and terminates cleanly; while counter > 0, line 10 is skipped and line 11 jumps back to the top of the loop (pp. 104–108)."
+            }
+          ],
+          "result_state": {
+            "X = 0": "Executes exit line (g GTO 00)",
+            "X ≠ 0": "Skips exit line and loops back"
+          },
+          "notes": "HP-12C has only two conditional tests (g x≤y and g x=0) and zero user flags, yet they cover every branching/looping need (p. 107)."
         }
       ],
       "result_state": {

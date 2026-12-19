@@ -78,35 +78,85 @@
           "type": "key",
           "key_id": "FORMAT",
           "lcd_preview": "Bin\n\n               0",
-          "explain": "Press FORMAT twice from Decimal to enter [Binary] mode (or once for Hexadecimal; p. 118)."
+          "explain": "Inside the Base-N app (HOME → 9), press FORMAT to cycle to [Bin] (or [Hex]/[Oct]/[Dec]; User's Guide, p. 118)."
+        }
+      ],
+      "branches": [
+        {
+          "id": "binary_logic",
+          "label": "Binary Logic (and / or / xor / xnor)",
+          "summary": "Combine two 32-bit integers via CAT → 1:Logic Operation → and / or / xor / xnor.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Enter first operand (e.g. 1010 in Bin)",
+              "lcd_preview": "Bin\n1010_",
+              "explain": "Type the left operand (p. 121)."
+            },
+            {
+              "type": "key",
+              "key_id": "CATALOG",
+              "lcd_preview": "Base-N CATALOG\n1:Logic Operation ►\n2:Base Prefix     ►",
+              "explain": "Press CAT and select 1:Logic Operation (p. 121)."
+            },
+            {
+              "type": "key",
+              "key_id": "OK",
+              "lcd_preview": "Logic Operation\n1:Neg  2:Not  3:and\n4:or   5:xor  6:xnor",
+              "explain": "Select 3:and, 4:or, 5:xor, or 6:xnor and press OK (p. 121)."
+            },
+            {
+              "type": "input",
+              "label": "Enter second operand (e.g. 1100)",
+              "lcd_preview": "Bin\n1010 and 1100",
+              "explain": "Type the right operand."
+            },
+            {
+              "type": "key",
+              "key_id": "EXE",
+              "lcd_preview": "Bin\n1010 and 1100\n            1000",
+              "explain": "Evaluates 1010₂ AND 1100₂ = 1000₂ (p. 121)."
+            }
+          ],
+          "result_state": {
+            "Ans": "32-bit bitwise logical result"
+          },
+          "notes": "You can mix bases in one expression using CAT → 2:Base Prefix (d, h, b, o; p. 120)."
         },
         {
-          "type": "input",
-          "label": "Enter first binary operand (e.g. 1010)",
-          "explain": "Key in the first operand (example: 1010₂ and 1100₂; p. 121)."
-        },
-        {
-          "type": "key",
-          "key_id": "CATALOG",
-          "lcd_preview": "Base-N CATALOG\n1:Logic Operation ►\n2:Base Prefix     ►",
-          "explain": "Press CAT and select [Logic Operation] (p. 121)."
-        },
-        {
-          "type": "key",
-          "key_id": "OK",
-          "lcd_preview": "Logic Operation\n1:Neg  2:Not  3:and\n4:or   5:xor  6:xnor",
-          "explain": "Choose 1:Neg (two's complement negation), 2:Not (bitwise complement), 3:and, 4:or, 5:xor, or 6:xnor and press OK (p. 121)."
-        },
-        {
-          "type": "input",
-          "label": "Enter second binary operand (e.g. 1100)",
-          "explain": "Key in the right operand for binary operators (for Not/Neg, select the unary command first, then enter 1010; p. 121)."
-        },
-        {
-          "type": "key",
-          "key_id": "EXE",
-          "lcd_preview": "Bin\n1010 and 1100\n            1000",
-          "explain": "Evaluates 1010₂ AND 1100₂ = 1000₂ (Not(1010₂) returns 32-bit two's complement 1111...110101; p. 121)."
+          "id": "unary_not_neg",
+          "label": "Unary Not & Neg (2's Complement)",
+          "summary": "Compute 32-bit bitwise complement Not(x) or two's complement negation Neg(x).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "CATALOG",
+              "lcd_preview": "Base-N CATALOG\n1:Logic Operation ►\n2:Base Prefix     ►",
+              "explain": "Press CAT and open 1:Logic Operation BEFORE typing the operand (p. 121)."
+            },
+            {
+              "type": "key",
+              "key_id": "OK",
+              "lcd_preview": "Logic Operation\n1:Neg  2:Not  3:and\n4:or   5:xor  6:xnor",
+              "explain": "Choose 1:Neg (two's complement negation) or 2:Not (bitwise inversion) (p. 121)."
+            },
+            {
+              "type": "input",
+              "label": "Enter operand and ) (e.g. 1010 ) )",
+              "lcd_preview": "Bin\nNot(1010)",
+              "explain": "Type the operand and close parenthesis."
+            },
+            {
+              "type": "key",
+              "key_id": "EXE",
+              "lcd_preview": "Bin\nNot(1010)\n1111111111110101",
+              "explain": "Returns the 32-bit one's complement (Not) or two's complement (Neg; p. 121)."
+            }
+          ],
+          "result_state": {
+            "Ans": "32-bit bitwise Not(x) or two's complement Neg(x)"
+          },
+          "notes": "In Binary mode, the display shows up to 16 bits at a time; press ◄/► to view upper/lower 16-bit halves (p. 119)."
         }
       ],
       "result_state": {

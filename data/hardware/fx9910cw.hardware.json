@@ -23,7 +23,7 @@
     "lines": 4,
     "has_soft_menus": false,
     "soft_menu_slots": 0,
-    "default_text": "√□  D\n\n\n0",
+    "default_text": "0\n\n\n",
     "bg_color": "#d1dce0",
     "text_color": "#101b24",
     "font_style": "dot-matrix",
@@ -33,7 +33,8 @@
       "R",
       "Math",
       "M"
-    ]
+    ],
+    "text_align": "left"
   },
   "shift_layers": {
     "shift": {

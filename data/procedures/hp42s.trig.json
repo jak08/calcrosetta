@@ -8,80 +8,129 @@
       "prerequisites": [
         "Operand(s) entered on the RPN stack (for yˣ or MOD, key y ENTER x)"
       ],
-      "steps": [
+      "steps": [],
+      "branches": [
         {
-          "type": "input",
-          "label": "Key in base y, press ENTER, then exponent x",
-          "lcd_preview": "y: 2.0000\nx: 10.0000",
-          "explain": "Enter base y into Y and exponent x into X (for single-argument functions like √x, LN, LOG, eˣ, 10ˣ, x², 1/x, enter x only; Ch. 5, pp. 78, 86)."
-        },
-        {
-          "type": "key",
-          "key_id": "SHIFT",
-          "explain": "Press orange shift key (■)."
-        },
-        {
-          "type": "key",
-          "key_id": "INV",
-          "shift": "shift",
-          "function": "yˣ",
-          "lcd_preview": "y: 0.0000\nx: 1,024.0000",
-          "explain": "Computes yˣ (unshifted key is 1/x; top row also provides √x / ■ x², LOG / ■ 10ˣ, and LN / ■ eˣ; p. 78)."
-        },
-        {
-          "type": "key",
-          "key_id": "SHIFT",
-          "explain": "Press orange shift key (■) to access integer/fractional part, rounding, and modulo functions."
-        },
-        {
-          "type": "key",
-          "key_id": "NUM_5",
-          "shift": "shift",
-          "function": "CONVERT",
-          "menu_row": [
-            "→DEG",
-            "→RAD",
-            "→HR",
-            "→HMS",
-            "→REC",
-            "→POL"
+          "id": "logs_exp",
+          "label": "Logs & Exponentials (LN / LOG / eˣ / 10ˣ)",
+          "summary": "Direct top-row keys for LOG, LN, ■ 10ˣ, and ■ eˣ (works on real and complex numbers).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Key in positive argument x (e.g. 20)",
+              "lcd_preview": "y: 0.0000\nx: 20.0000",
+              "explain": "Enter x into X (Owner's Manual, Ch. 5, p. 78)."
+            },
+            {
+              "type": "key",
+              "key_id": "LN",
+              "lcd_preview": "y: 0.0000\nx: 2.9957",
+              "explain": "Press LN for ln(x) or LOG for log₁₀(x); press ■ LN for eˣ or ■ LOG for 10ˣ (p. 78)."
+            }
           ],
-          "explain": "Opens CONVERT Menu Row 1 (Ch. 5, p. 86; Menu Maps, p. 300)."
+          "result_state": {
+            "X": "ln(x), log₁₀(x), eˣ, or 10ˣ",
+            "LAST X": "Original x"
+          },
+          "notes": "LN/eˣ and LOG/10ˣ sit directly on Row 1 keys 4 and 5 and support complex arguments natively (p. 78)."
         },
         {
-          "type": "key",
-          "key_id": "DOWN",
-          "menu_row": [
-            "IP",
-            "FP",
-            "RND",
-            "ABS",
-            "SIGN",
-            "MOD"
+          "id": "powers_roots",
+          "label": "Powers & Roots (yˣ / √x / x² / 1/x)",
+          "summary": "Compute yˣ (■ 1/x), √x, ■ x², or 1/x directly on Row 1.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Key in base y, ENTER, exponent x (e.g. 2 ENTER 10)",
+              "lcd_preview": "y: 2.0000\nx: 10.0000",
+              "explain": "Push base y into Y and exponent x into X (for nth root, press 1/x before ■ yˣ; Ch. 5, p. 78)."
+            },
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "explain": "Press orange shift key (■)."
+            },
+            {
+              "type": "key",
+              "key_id": "INV",
+              "shift": "shift",
+              "function": "yˣ",
+              "lcd_preview": "y: 0.0000\nx: 1,024.0000",
+              "explain": "Computes yˣ (unshifted key is 1/x; adjacent key provides √x and ■ x²; p. 78)."
+            }
           ],
-          "explain": "Press ▼ to view CONVERT Menu Row 2: IP (integer part), FP (fractional part), RND (round to current DISP setting), ABS (|x|), SIGN, and MOD (y mod x; pp. 86–87)."
+          "result_state": {
+            "X": "yˣ (or √x / x² / 1/x)",
+            "LAST X": "Exponent x"
+          },
+          "notes": "In CPXRES mode (■ MODES ▼ CRES), √x and yˣ return complex roots automatically for negative bases (p. 94)."
         },
         {
-          "type": "menu_select",
-          "key_id": "SIGMA_PLUS",
-          "menu_label": "IP",
-          "menu_row": [
-            "IP",
-            "FP",
-            "RND",
-            "ABS",
-            "SIGN",
-            "MOD"
+          "id": "parts_rounding",
+          "label": "Parts & Rounding (CONVERT ▼ IP / FP / RND / MOD)",
+          "summary": "Use CONVERT Row 2 for integer/fractional parts, rounding, |x|, sign, and modulo y mod x.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Key in value x (or y ENTER x for MOD)",
+              "lcd_preview": "y: 0.0000\nx: 3.1416",
+              "explain": "Enter operand(s) on the stack (Ch. 5, pp. 86–87)."
+            },
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "explain": "Press orange shift key (■)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_5",
+              "shift": "shift",
+              "function": "CONVERT",
+              "menu_row": [
+                "→DEG",
+                "→RAD",
+                "→HR",
+                "→HMS",
+                "→REC",
+                "→POL"
+              ],
+              "explain": "Opens CONVERT Row 1 (Menu Maps, p. 300)."
+            },
+            {
+              "type": "key",
+              "key_id": "DOWN",
+              "menu_row": [
+                "IP",
+                "FP",
+                "RND",
+                "ABS",
+                "SIGN",
+                "MOD"
+              ],
+              "explain": "Press ▼ to view CONVERT Row 2: IP, FP, RND, ABS, SIGN, and MOD (pp. 86–87)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "SIGMA_PLUS",
+              "menu_label": "IP",
+              "menu_row": [
+                "IP",
+                "FP",
+                "RND",
+                "ABS",
+                "SIGN",
+                "MOD"
+              ],
+              "menu_index": 0,
+              "lcd_preview": "x: 3.0000",
+              "explain": "Select IP (slot 1), FP (slot 2), RND (slot 3), ABS (slot 4), SIGN (slot 5), or MOD (slot 6; pp. 86–87)."
+            }
           ],
-          "menu_index": 0,
-          "lcd_preview": "x: 1,024.0000",
-          "explain": "Select IP (or FP / RND / ABS / SIGN / MOD) to apply the number-alteration function directly to X (pp. 86–87)."
-        },
-        {
-          "type": "key",
-          "key_id": "EXIT",
-          "lcd_preview": "y: 0.0000\nx: 1,024.0000",
-          "explain": "Exit CONVERT menu back to the 2-line stack display."
+          "result_state": {
+            "X": "IP, FP, RND, ABS, SIGN, or y mod x",
+            "LAST X": "Prior X value"
+          },
+          "notes": "RND rounds internal 12-digit precision to match your active DISP setting; MOD returns y − x·floor(y/x) (pp. 86–87)."
         }
       ],
       "result_state": {
@@ -99,74 +148,112 @@
       "steps": [
         {
           "type": "input",
-          "label": "Key in argument x (e.g. 1.5)",
+          "label": "Key in real or complex argument x (e.g. 1.5)",
           "lcd_preview": "y: 0.0000\nx: 1.5000",
-          "explain": "Enter x onto the stack (hyperbolics work identically on both real and complex numbers; Ch. 5, p. 89)."
-        },
+          "explain": "Enter x onto the stack (hyperbolics work identically on real and complex numbers; Ch. 5, p. 89)."
+        }
+      ],
+      "branches": [
         {
-          "type": "key",
-          "key_id": "SHIFT",
-          "explain": "Press orange shift key (■)."
-        },
-        {
-          "type": "key",
-          "key_id": "ADD",
-          "shift": "shift",
-          "function": "CATALOG",
-          "menu_row": [
-            "FCN",
-            "PGM",
-            "REAL",
-            "CPX",
-            "MAT",
-            "MEM"
+          "id": "via_catalog_fcn",
+          "label": "Via CATALOG → FCN",
+          "summary": "Browse all 6 hyperbolic and inverse hyperbolic functions alphabetically in the Function Catalog.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "explain": "Press orange shift key (■)."
+            },
+            {
+              "type": "key",
+              "key_id": "ADD",
+              "shift": "shift",
+              "function": "CATALOG",
+              "menu_row": [
+                "FCN",
+                "PGM",
+                "REAL",
+                "CPX",
+                "MAT",
+                "MEM"
+              ],
+              "explain": "Opens CATALOG (Ch. 4, pp. 67–68)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "SIGMA_PLUS",
+              "menu_label": "FCN",
+              "menu_row": [
+                "FCN",
+                "PGM",
+                "REAL",
+                "CPX",
+                "MAT",
+                "MEM"
+              ],
+              "menu_index": 0,
+              "lcd_preview": "x: 1.5000",
+              "explain": "Select FCN to browse built-in functions alphabetically (ACOSH, ASINH, ATANH, COSH, SINH, TANH; p. 89)."
+            },
+            {
+              "type": "key",
+              "key_id": "DOWN",
+              "menu_row": [
+                "SINH",
+                "COSH",
+                "TANH",
+                "ASINH",
+                "ACOSH",
+                "ATANH"
+              ],
+              "explain": "Scroll ▼/▲ to the desired hyperbolic or inverse hyperbolic function (p. 89)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "SIGMA_PLUS",
+              "menu_label": "SINH",
+              "menu_row": [
+                "SINH",
+                "COSH",
+                "TANH",
+                "ASINH",
+                "ACOSH",
+                "ATANH"
+              ],
+              "menu_index": 0,
+              "lcd_preview": "y: 0.0000\nx: 2.1293",
+              "explain": "Select SINH (or COSH, TANH, ASINH, ACOSH, ATANH) to compute the result into X (p. 89)."
+            }
           ],
-          "explain": "Hyperbolic functions are not on the keypad; open CATALOG to execute them via FCN (or press XEQ and type the Alpha name; Ch. 4, pp. 67–68)."
+          "result_state": {
+            "X": "sinh(x), cosh(x), tanh(x), or inverse hyperbolic",
+            "LAST X": "Original x"
+          },
+          "notes": "Tip: bind SINH–ATANH onto Row 1 of ■ CUSTOM via ■ ASSIGN for 1-press access (Ch. 4, pp. 68–69)."
         },
         {
-          "type": "menu_select",
-          "key_id": "SIGMA_PLUS",
-          "menu_label": "FCN",
-          "menu_row": [
-            "FCN",
-            "PGM",
-            "REAL",
-            "CPX",
-            "MAT",
-            "MEM"
+          "id": "via_xeq_alpha",
+          "label": "Via XEQ Alpha Name",
+          "summary": "Fastest without scrolling CATALOG: press XEQ and spell SINH, COSH, TANH, ASINH, ACOSH, or ATANH.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "XEQ",
+              "lcd_preview": "XEQ \"_\"",
+              "explain": "Press XEQ to open the execute prompt; press ENTER (or ■ ALPHA) to spell any function name (Ch. 4, p. 67)."
+            },
+            {
+              "type": "input",
+              "label": "Type function name (e.g. SINH or ASINH) and press ENTER",
+              "lcd_preview": "y: 0.0000\nx: 2.1293",
+              "explain": "Executes SINH, COSH, TANH, ASINH, ACOSH, or ATANH directly on X (Ch. 4, p. 67; Ch. 5, p. 89)."
+            }
           ],
-          "menu_index": 0,
-          "lcd_preview": "x: 1.5000",
-          "explain": "Select FCN to browse all built-in HP-42S functions alphabetically (use ▼/▲ to scroll to ASINH, ACOSH, ATANH, COSH, SINH, TANH; Ch. 5, p. 89)."
-        },
-        {
-          "type": "key",
-          "key_id": "DOWN",
-          "menu_row": [
-            "SINH",
-            "COSH",
-            "TANH",
-            "ASINH",
-            "ACOSH",
-            "ATANH"
-          ],
-          "explain": "Scroll ▼/▲ to the desired hyperbolic function (or press ■ ASSIGN to pin SINH/COSH/TANH directly to your ■ CUSTOM menu; p. 68)."
-        },
-        {
-          "type": "menu_select",
-          "key_id": "SIGMA_PLUS",
-          "menu_label": "SINH",
-          "menu_row": [
-            "SINH",
-            "COSH",
-            "TANH",
-            "ASINH",
-            "ACOSH",
-            "ATANH"
-          ],
-          "menu_index": 0,
-          "lcd_preview": "y: 0.0000\nx: 2.1293",
-          "explain": "Select SINH (or COSH, TANH, ASINH, ACOSH, ATANH) to compute the hyperbolic value in X (p. 89)."
+          "result_state": {
+            "X": "Hyperbolic or inverse hyperbolic result",
+            "LAST X": "Original x"
+          },
+          "notes": "XEQ + Alpha executes any built-in HP-42S function not printed on the keypad (Ch. 4, p. 67)."
         }
       ],
       "result_state": {
@@ -181,70 +268,168 @@
       "prerequisites": [
         "Time or angle value in X (H.MMSSss format for →HR, or decimal hours/degrees for →HMS)"
       ],
-      "steps": [
+      "steps": [],
+      "branches": [
         {
-          "type": "input",
-          "label": "Key in H.MMSS value (e.g. 2.3045 for 2h 30m 45s)",
-          "lcd_preview": "y: 0.0000\nx: 2.3045",
-          "explain": "Enter hours/degrees as integer part, minutes as first two decimal digits, and seconds as next digits (Ch. 5, pp. 82–83)."
-        },
-        {
-          "type": "key",
-          "key_id": "SHIFT",
-          "explain": "Press orange shift key (■)."
-        },
-        {
-          "type": "key",
-          "key_id": "NUM_5",
-          "shift": "shift",
-          "function": "CONVERT",
-          "menu_row": [
-            "→DEG",
-            "→RAD",
-            "→HR",
-            "→HMS",
-            "→REC",
-            "→POL"
+          "id": "hms_decimal",
+          "label": "H.MS ↔ Decimal (→HR / →HMS)",
+          "summary": "Convert between H.MMSSss and decimal hours/degrees via CONVERT Row 1.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Key in H.MMSS (e.g. 2.3045) or decimal hours (2.5125)",
+              "lcd_preview": "y: 0.0000\nx: 2.3045",
+              "explain": "Enter time or angle value into X (Ch. 5, pp. 82–83)."
+            },
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "explain": "Press orange shift key (■)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_5",
+              "shift": "shift",
+              "function": "CONVERT",
+              "menu_row": [
+                "→DEG",
+                "→RAD",
+                "→HR",
+                "→HMS",
+                "→REC",
+                "→POL"
+              ],
+              "explain": "Opens CONVERT Row 1 (Menu Maps, p. 300)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "SQRT",
+              "menu_label": "→HR",
+              "menu_row": [
+                "→DEG",
+                "→RAD",
+                "→HR",
+                "→HMS",
+                "→REC",
+                "→POL"
+              ],
+              "menu_index": 2,
+              "lcd_preview": "x: 2.5125",
+              "explain": "Select →HR (slot 3) to convert H.MMSSss → decimal, or →HMS (slot 4) to convert decimal → H.MMSSss (pp. 82–83)."
+            }
           ],
-          "explain": "Opens CONVERT Menu Row 1 containing →DEG, →RAD, →HR, →HMS, →REC, and →POL (Ch. 5, pp. 82–84; Menu Maps, p. 300)."
+          "result_state": {
+            "X": "Decimal hours/degrees (→HR) or H.MMSSss (→HMS)",
+            "LAST X": "Original value"
+          },
+          "notes": "CONVERT Row 1 handles all time, angle, and rectangular/polar conversions in one place (p. 300)."
         },
         {
-          "type": "menu_select",
-          "key_id": "SQRT",
-          "menu_label": "→HR",
-          "menu_row": [
-            "→DEG",
-            "→RAD",
-            "→HR",
-            "→HMS",
-            "→REC",
-            "→POL"
+          "id": "deg_rad_convert",
+          "label": "Degrees ↔ Radians (→DEG / →RAD)",
+          "summary": "Convert an angle value directly between degrees and radians without changing angle mode.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Key in angle value (e.g. 3.1416 rad or 180 deg)",
+              "lcd_preview": "y: 0.0000\nx: 3.1416",
+              "explain": "Enter angle into X (Ch. 5, p. 82)."
+            },
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "explain": "Press orange shift key (■)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_5",
+              "shift": "shift",
+              "function": "CONVERT",
+              "menu_row": [
+                "→DEG",
+                "→RAD",
+                "→HR",
+                "→HMS",
+                "→REC",
+                "→POL"
+              ],
+              "explain": "Opens CONVERT Row 1 (Menu Maps, p. 300)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "SIGMA_PLUS",
+              "menu_label": "→DEG",
+              "menu_row": [
+                "→DEG",
+                "→RAD",
+                "→HR",
+                "→HMS",
+                "→REC",
+                "→POL"
+              ],
+              "menu_index": 0,
+              "lcd_preview": "x: 180.0000",
+              "explain": "Select →DEG (slot 1) for radians → degrees, or →RAD (slot 2) for degrees → radians (p. 82)."
+            }
           ],
-          "menu_index": 2,
-          "lcd_preview": "x: 2.5125",
-          "explain": "Select →HR (3rd soft key) to convert H.MMSSss to decimal hours/degrees (or select →HMS at slot 4 to convert decimal back to H.MMSSss; pp. 82–83)."
+          "result_state": {
+            "X": "Converted angle",
+            "Angle Mode": "Unchanged"
+          },
+          "notes": "Works regardless of whether the calculator is currently in DEG, RAD, or GRAD mode (p. 82)."
         },
         {
-          "type": "menu_select",
-          "key_id": "SIGMA_PLUS",
-          "menu_label": "→DEG",
-          "menu_row": [
-            "→DEG",
-            "→RAD",
-            "→HR",
-            "→HMS",
-            "→REC",
-            "→POL"
+          "id": "hms_arithmetic",
+          "label": "Sexagesimal Add/Sub (HMS+ / HMS−)",
+          "summary": "Add or subtract two H.MMSS values directly without converting to decimal first.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Push y ENTER x in H.MMSS (e.g. 2.3045 ENTER 1.4520)",
+              "lcd_preview": "y: 2.3045\nx: 1.4520",
+              "explain": "Enter both H.MMSS values onto the stack (Ch. 5, pp. 83–84)."
+            },
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "explain": "Press orange shift key (■)."
+            },
+            {
+              "type": "key",
+              "key_id": "ADD",
+              "shift": "shift",
+              "function": "CATALOG",
+              "menu_row": [
+                "FCN",
+                "PGM",
+                "REAL",
+                "CPX",
+                "MAT",
+                "MEM"
+              ],
+              "explain": "Opens CATALOG to locate HMS+ or HMS− (or press XEQ \"HMS+\"; pp. 83–84)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "SIGMA_PLUS",
+              "menu_label": "FCN",
+              "menu_row": [
+                "FCN",
+                "PGM",
+                "REAL",
+                "CPX",
+                "MAT",
+                "MEM"
+              ],
+              "menu_index": 0,
+              "lcd_preview": "y: 0.0000\nx: 4.1605",
+              "explain": "Select HMS+ (or HMS−) from FCN to compute 2h30m45s + 1h45m20s = 4h16m05s directly (pp. 83–84)."
+            }
           ],
-          "menu_index": 0,
-          "lcd_preview": "x: 143.9556",
-          "explain": "CONVERT Row 1 also converts angles between radians and degrees via →DEG (slot 1) and →RAD (slot 2) regardless of current angle mode (p. 82)."
-        },
-        {
-          "type": "note",
-          "label": "Direct HMS+ / HMS− Arithmetic (CATALOG → FCN)",
-          "lcd_preview": "HMS+ / HMS-\n2.3045 + 1.4520 = 4.1605",
-          "explain": "To add or subtract two H.MMSS values directly without converting to decimal, push y ENTER x and execute HMS+ or HMS− from ■ CATALOG → FCN (or XEQ \"HMS+\"; Ch. 5, pp. 83–84)."
+          "result_state": {
+            "X": "Sexagesimal sum (HMS+) or difference (HMS−) in H.MMSSss"
+          },
+          "notes": "Built-in HMS+ and HMS− save converting to decimal and back (Ch. 5, pp. 83–84)."
         }
       ],
       "result_state": {
@@ -259,80 +444,162 @@
       "prerequisites": [
         "For COMB or PERM: push n ENTER r onto the stack (Y = n, X = r); for N! or GAM: x in X"
       ],
-      "steps": [
+      "steps": [],
+      "branches": [
         {
-          "type": "input",
-          "label": "Key in n, press ENTER, then r (e.g. 52 ENTER 5)",
-          "lcd_preview": "y: 52.0000\nx: 5.0000",
-          "explain": "Place total items n in Y and selection count r in X (Ch. 5, p. 87)."
-        },
-        {
-          "type": "key",
-          "key_id": "SHIFT",
-          "explain": "Press orange shift key (■)."
-        },
-        {
-          "type": "key",
-          "key_id": "MUL",
-          "shift": "shift",
-          "function": "PROB",
-          "menu_row": [
-            "COMB",
-            "PERM",
-            "N!",
-            "GAM",
-            "RAN",
-            "SEED"
+          "id": "comb_perm",
+          "label": "Combinations & Permutations (COMB / PERM)",
+          "summary": "Compute C(n,r) or P(n,r) from the PROB soft menu.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Key in n, ENTER, r (e.g. 52 ENTER 5)",
+              "lcd_preview": "y: 52.0000\nx: 5.0000",
+              "explain": "Place total items n in Y and selection count r in X (Ch. 5, p. 87)."
+            },
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "explain": "Press orange shift key (■)."
+            },
+            {
+              "type": "key",
+              "key_id": "MUL",
+              "shift": "shift",
+              "function": "PROB",
+              "menu_row": [
+                "COMB",
+                "PERM",
+                "N!",
+                "GAM",
+                "RAN",
+                "SEED"
+              ],
+              "explain": "Opens the dedicated PROB soft menu (Menu Maps, p. 307)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "SIGMA_PLUS",
+              "menu_label": "COMB",
+              "menu_row": [
+                "COMB",
+                "PERM",
+                "N!",
+                "GAM",
+                "RAN",
+                "SEED"
+              ],
+              "menu_index": 0,
+              "lcd_preview": "x: 2,598,960.0000",
+              "explain": "Select COMB (slot 1) for C(n,r) or PERM (slot 2) for P(n,r) (p. 87)."
+            }
           ],
-          "explain": "Opens the dedicated PROB soft menu (Ch. 5, pp. 87–88; Menu Maps, p. 307)."
+          "result_state": {
+            "X": "C(n,r) or P(n,r)",
+            "LAST X": "Selection count r"
+          },
+          "notes": "Supports large exact combinatorics up to 10⁴⁹⁹ (Ch. 5, p. 87)."
         },
         {
-          "type": "menu_select",
-          "key_id": "SIGMA_PLUS",
-          "menu_label": "COMB",
-          "menu_row": [
-            "COMB",
-            "PERM",
-            "N!",
-            "GAM",
-            "RAN",
-            "SEED"
+          "id": "factorial_gamma",
+          "label": "Factorial & Gamma (N! / GAM)",
+          "summary": "Compute integer factorial N! (up to 253!) or continuous Gamma function Γ(x) = (x−1)!.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Key in integer n (for N!) or real x (for GAM)",
+              "lcd_preview": "y: 0.0000\nx: 5.0000",
+              "explain": "Enter argument into X (note: GAM computes Γ(x) = (x−1)!, whereas N! computes n!; Ch. 5, pp. 87–88)."
+            },
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "explain": "Press orange shift key (■)."
+            },
+            {
+              "type": "key",
+              "key_id": "MUL",
+              "shift": "shift",
+              "function": "PROB",
+              "menu_row": [
+                "COMB",
+                "PERM",
+                "N!",
+                "GAM",
+                "RAN",
+                "SEED"
+              ],
+              "explain": "Opens the PROB soft menu (p. 307)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "SQRT",
+              "menu_label": "N!",
+              "menu_row": [
+                "COMB",
+                "PERM",
+                "N!",
+                "GAM",
+                "RAN",
+                "SEED"
+              ],
+              "menu_index": 2,
+              "lcd_preview": "x: 120.0000",
+              "explain": "Select N! (slot 3) for integer factorial 0..253, or GAM (slot 4) for continuous Γ(x) (pp. 87–88)."
+            }
           ],
-          "menu_index": 0,
-          "lcd_preview": "x: 2,598,960.0000",
-          "explain": "Select COMB for C(n,r) = n!/(r!(n−r)!), or PERM (slot 2) for P(n,r) = n!/(n−r)! (p. 87)."
+          "result_state": {
+            "X": "n! (N!) or Γ(x) (GAM)",
+            "LAST X": "Original argument"
+          },
+          "notes": "HP-42S cleanly separates N! from Γ(x) (watch the off-by-one: Γ(n) = (n−1)!; pp. 87–88)."
         },
         {
-          "type": "menu_select",
-          "key_id": "SQRT",
-          "menu_label": "N!",
-          "menu_row": [
-            "COMB",
-            "PERM",
-            "N!",
-            "GAM",
-            "RAN",
-            "SEED"
+          "id": "random_seed",
+          "label": "Random Numbers & Seed (RAN / SEED)",
+          "summary": "Generate uniform pseudo-random numbers in [0, 1) or set a reproducible seed.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "explain": "Press orange shift key (■)."
+            },
+            {
+              "type": "key",
+              "key_id": "MUL",
+              "shift": "shift",
+              "function": "PROB",
+              "menu_row": [
+                "COMB",
+                "PERM",
+                "N!",
+                "GAM",
+                "RAN",
+                "SEED"
+              ],
+              "explain": "Opens the PROB soft menu (Ch. 5, p. 88)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "LN",
+              "menu_label": "RAN",
+              "menu_row": [
+                "COMB",
+                "PERM",
+                "N!",
+                "GAM",
+                "RAN",
+                "SEED"
+              ],
+              "menu_index": 4,
+              "lcd_preview": "x: 0.4827",
+              "explain": "Press RAN (slot 5) to push a random number in [0, 1); enter a seed and press SEED (slot 6) for repeatable sequences (p. 88)."
+            }
           ],
-          "menu_index": 2,
-          "lcd_preview": "x: 120.0000",
-          "explain": "Use N! (slot 3) for integer factorial (up to 253!), or GAM (slot 4) for the continuous Gamma function Γ(x) = (x−1)! (pp. 87–88)."
-        },
-        {
-          "type": "menu_select",
-          "key_id": "LN",
-          "menu_label": "RAN",
-          "menu_row": [
-            "COMB",
-            "PERM",
-            "N!",
-            "GAM",
-            "RAN",
-            "SEED"
-          ],
-          "menu_index": 4,
-          "lcd_preview": "x: 0.4827",
-          "explain": "Press RAN (slot 5) to push a uniform pseudo-random number in [0, 1); enter a seed and press SEED (slot 6) for repeatable sequences (p. 88)."
+          "result_state": {
+            "X": "Pseudo-random number in [0, 1)"
+          },
+          "notes": "Each press of RAN advances the sequence automatically (p. 88)."
         }
       ],
       "result_state": {
@@ -347,49 +614,110 @@
       "prerequisites": [
         "Base value y in Y-register and percentage (for %) or new value (for %CH) in X-register"
       ],
-      "steps": [
+      "steps": [],
+      "branches": [
         {
-          "type": "input",
-          "label": "Key in base value y (e.g. 200)",
-          "lcd_preview": "y: 0.0000\nx: 200.0000",
-          "explain": "Enter the base amount y (Owner's Manual, Ch. 5, pp. 78–79)."
+          "id": "percent_markup",
+          "label": "Percentage & Markup/Discount (■ %)",
+          "summary": "Compute x% of base y directly via ■ RCL while keeping y in Y for immediate + or −.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Key in base value y (e.g. 200)",
+              "lcd_preview": "y: 0.0000\nx: 200.0000",
+              "explain": "Enter the base amount y (Ch. 5, p. 78)."
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "lcd_preview": "y: 200.0000\nx: 200.0000",
+              "explain": "Lift base value y into Y."
+            },
+            {
+              "type": "input",
+              "label": "Key in percent x (e.g. 15)",
+              "lcd_preview": "y: 200.0000\nx: 15.0000",
+              "explain": "Enter percentage rate x."
+            },
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "explain": "Press orange shift key (■)."
+            },
+            {
+              "type": "key",
+              "key_id": "RCL",
+              "shift": "shift",
+              "function": "%",
+              "lcd_preview": "y: 200.0000\nx: 30.0000",
+              "explain": "Computes (y × x)/100 into X while preserving base y in Y (p. 78)."
+            },
+            {
+              "type": "key",
+              "key_id": "ADD",
+              "lcd_preview": "y: 0.0000\nx: 230.0000",
+              "explain": "Optional: press + for markup (230) or − for discount (170; p. 78)."
+            }
+          ],
+          "result_state": {
+            "X": "Percentage amount (or net total after + / −)",
+            "Y": "Preserved base y (before + / −)"
+          },
+          "notes": "■ % sits directly on the RCL key (Ch. 5, p. 78)."
         },
         {
-          "type": "key",
-          "key_id": "ENTER",
-          "lcd_preview": "y: 200.0000\nx: 200.0000",
-          "explain": "Lift base value y into the Y-register."
-        },
-        {
-          "type": "input",
-          "label": "Key in percent x (e.g. 15)",
-          "lcd_preview": "y: 200.0000\nx: 15.0000",
-          "explain": "Enter the percentage rate x."
-        },
-        {
-          "type": "key",
-          "key_id": "SHIFT",
-          "explain": "Press orange shift key (■)."
-        },
-        {
-          "type": "key",
-          "key_id": "RCL",
-          "shift": "shift",
-          "function": "%",
-          "lcd_preview": "y: 200.0000\nx: 30.0000",
-          "explain": "Computes (y × x)/100 into X while preserving base value y in Y so you can immediately press + (markup = 230) or − (discount = 170; Ch. 5, p. 78)."
-        },
-        {
-          "type": "key",
-          "key_id": "ADD",
-          "lcd_preview": "y: 0.0000\nx: 230.0000",
-          "explain": "Optional: press + (or −) to add (or subtract) the percentage amount from the preserved base in Y (p. 78)."
-        },
-        {
-          "type": "note",
-          "label": "Percent Change (%CH via CATALOG → FCN or XEQ)",
-          "lcd_preview": "y: 200.0000 (old)\nx: 230.0000 → %CH = 15.0000",
-          "explain": "For percent change 100·(x − y)/y: key old value y, ENTER, new value x, then run %CH from ■ CATALOG → FCN (or XEQ \"%CH\"). Base y stays in Y (Ch. 5, p. 79)."
+          "id": "percent_change",
+          "label": "Percent Change (%CH via CATALOG → FCN)",
+          "summary": "Compute 100·(new − old)/old via %CH in the Function Catalog (or XEQ \"%CH\").",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Key in old value y, ENTER, new value x (e.g. 200 ENTER 230)",
+              "lcd_preview": "y: 200.0000\nx: 230.0000",
+              "explain": "Place old/base value y in Y and new value x in X (Ch. 5, p. 79)."
+            },
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "explain": "Press orange shift key (■)."
+            },
+            {
+              "type": "key",
+              "key_id": "ADD",
+              "shift": "shift",
+              "function": "CATALOG",
+              "menu_row": [
+                "FCN",
+                "PGM",
+                "REAL",
+                "CPX",
+                "MAT",
+                "MEM"
+              ],
+              "explain": "Opens CATALOG (or press XEQ \"%CH\"; p. 79)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "SIGMA_PLUS",
+              "menu_label": "FCN",
+              "menu_row": [
+                "FCN",
+                "PGM",
+                "REAL",
+                "CPX",
+                "MAT",
+                "MEM"
+              ],
+              "menu_index": 0,
+              "lcd_preview": "y: 200.0000\nx: 15.0000",
+              "explain": "Select %CH from FCN (at the end of the catalog) to compute 100·(x − y)/y while preserving base y in Y (p. 79)."
+            }
+          ],
+          "result_state": {
+            "X": "Percent change = 100·(x − y)/y",
+            "Y": "Preserved base value y"
+          },
+          "notes": "Pin %CH to ■ CUSTOM via ■ ASSIGN if you compute percent changes frequently (pp. 68, 79)."
         }
       ],
       "result_state": {

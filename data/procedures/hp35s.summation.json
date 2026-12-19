@@ -139,6 +139,10 @@
       "prerequisites": [
         "At least 1 data point entered via Σ+"
       ],
+      "prerequisite_task_ids": [
+        "summation.clear",
+        "summation.add_pair"
+      ],
       "steps": [
         {
           "type": "key",
@@ -174,6 +178,10 @@
       "task_id": "stats.sdev",
       "prerequisites": [
         "At least 2 data points entered via Σ+"
+      ],
+      "prerequisite_task_ids": [
+        "summation.clear",
+        "summation.add_pair"
       ],
       "steps": [
         {
@@ -212,6 +220,10 @@
       "task_id": "stats.linear_regression",
       "prerequisites": [
         "At least 2 (x, y) pairs entered via Σ+"
+      ],
+      "prerequisite_task_ids": [
+        "summation.clear",
+        "summation.add_pair"
       ],
       "steps": [
         {
@@ -256,6 +268,10 @@
       "task_id": "stats.forecast_y",
       "prerequisites": [
         "At least 2 (x, y) pairs loaded via Σ+"
+      ],
+      "prerequisite_task_ids": [
+        "summation.clear",
+        "summation.add_pair"
       ],
       "steps": [
         {
@@ -306,53 +322,115 @@
       "prerequisites": [
         "Set desired angle mode (MODE → 1 DEG or 2 RAD)"
       ],
-      "steps": [
+      "steps": [],
+      "branches": [
         {
-          "type": "key",
-          "key_id": "L_SHIFT",
-          "explain": "Press orange left-shift key (↰)."
+          "id": "complex_polar",
+          "label": "Using Complex Polar (r θ)",
+          "summary": "Fastest native HP-35s method: enter r θ in polar complex format and view x i y immediately.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "L_SHIFT",
+              "explain": "Press orange left-shift key (↰)."
+            },
+            {
+              "type": "key",
+              "key_id": "LEFT",
+              "shift": "left",
+              "function": "DISP",
+              "lcd_preview": "1FIX 2SCI 3ENG\n4ALL ... 9xiy",
+              "explain": "Open DISPLAY menu to set rectangular complex display mode (HP-35s performs polar/rect conversions via complex numbers, Ch. 4, p. 4-11)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_9",
+              "explain": "Select 9 (xiy) so polar inputs automatically display as rectangular x i y (p. 4-11)."
+            },
+            {
+              "type": "input",
+              "label": "Key in magnitude r",
+              "explain": "Enter vector magnitude r first (unlike HP-15C/42S, magnitude comes before angle in rθa notation, p. 4-11)."
+            },
+            {
+              "type": "key",
+              "key_id": "R_SHIFT",
+              "explain": "Press blue right-shift key (↱)."
+            },
+            {
+              "type": "key",
+              "key_id": "IMAG_I",
+              "shift": "right",
+              "function": "θ",
+              "lcd_preview": "10θ_",
+              "explain": "Inserts polar angle separator θ."
+            },
+            {
+              "type": "input",
+              "label": "Key in angle θ",
+              "explain": "Type angle θ in current DEG/RAD/GRAD units."
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "lcd_preview": "8.6603i5.0000",
+              "explain": "Immediately converts r∠θ into rectangular components x i y in X (p. 4-11)."
+            }
+          ],
+          "result_state": {
+            "X": "Complex object x i y (where x = r·cos θ, y = r·sin θ)"
+          },
+          "hidden_registers_used": [],
+          "notes": "You can add multiple 2D polar vectors directly by entering r₁↱θθ₁ ENTER r₂↱θθ₂ + (Ch. 9, p. 9-5) — no Σ+ registers required!"
         },
         {
-          "type": "key",
-          "key_id": "LEFT",
-          "shift": "left",
-          "function": "DISP",
-          "lcd_preview": "1FIX 2SCI 3ENG\n4ALL ... 9xiy",
-          "explain": "Open DISPLAY menu to set rectangular complex display mode (HP-35s performs polar/rect conversions via complex numbers, Ch. 4, p. 4-11)."
-        },
-        {
-          "type": "key",
-          "key_id": "NUM_9",
-          "explain": "Select 9 (xiy) so polar inputs automatically display as rectangular x i y (p. 4-11)."
-        },
-        {
-          "type": "input",
-          "label": "Key in magnitude r",
-          "explain": "Enter vector magnitude r first (unlike HP-15C/42S, magnitude comes before angle in rθa notation, p. 4-11)."
-        },
-        {
-          "type": "key",
-          "key_id": "R_SHIFT",
-          "explain": "Press blue right-shift key (↱)."
-        },
-        {
-          "type": "key",
-          "key_id": "IMAG_I",
-          "shift": "right",
-          "function": "θ",
-          "lcd_preview": "10θ_",
-          "explain": "Inserts polar angle separator θ."
-        },
-        {
-          "type": "input",
-          "label": "Key in angle θ",
-          "explain": "Type angle θ in current DEG/RAD/GRAD units."
-        },
-        {
-          "type": "key",
-          "key_id": "ENTER",
-          "lcd_preview": "8.6603i5.0000",
-          "explain": "Immediately converts r∠θ into rectangular components x i y in X (p. 4-11)."
+          "id": "trig_components",
+          "label": "Using Trig (r cos θ, r sin θ)",
+          "summary": "Produces separate real numbers (y in Y, x in X) ready for Σ+ or real-number algebra (since HP-35s lacks →R/→P keys).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Key in magnitude r, ENTER, angle θ",
+              "lcd_preview": "10.0000\n30.0000",
+              "explain": "Push r into Y and θ into X (verify DEG/RAD via MODE)."
+            },
+            {
+              "type": "key",
+              "key_id": "SIN",
+              "lcd_preview": "10.0000\n0.5000",
+              "explain": "Computes sin(θ) in X while keeping r in Y."
+            },
+            {
+              "type": "key",
+              "key_id": "MUL",
+              "lcd_preview": "0.0000\n5.0000",
+              "explain": "Computes y = r·sin(θ) into X."
+            },
+            {
+              "type": "input",
+              "label": "Key in r, ENTER, θ",
+              "lcd_preview": "10.0000\n30.0000",
+              "explain": "Push r and θ again (lifting y = r·sin θ up to Z/Y)."
+            },
+            {
+              "type": "key",
+              "key_id": "COS",
+              "lcd_preview": "10.0000\n0.8660",
+              "explain": "Computes cos(θ) in X."
+            },
+            {
+              "type": "key",
+              "key_id": "MUL",
+              "lcd_preview": "5.0000\n8.6603",
+              "explain": "Computes x = r·cos(θ) in X with y = r·sin(θ) right above it in Y — ready for Σ+!"
+            }
+          ],
+          "result_state": {
+            "X": "Real x = r·cos(θ)",
+            "Y": "Real y = r·sin(θ)"
+          },
+          "hidden_registers_used": [],
+          "notes": "Because HP-35s cannot directly split a complex object x i y into real X and Y without a tiny program or EQN, trig evaluation is the fastest manual route when you need plain real components."
         }
       ],
       "result_state": {
@@ -365,6 +443,10 @@
       "task_id": "vectors.sum_resultant",
       "prerequisites": [
         "Set angle mode (MODE → 1 DEG or 2 RAD) and polar complex display (↰ DISP . 0 for rθa)"
+      ],
+      "prerequisite_task_ids": [
+        "summation.clear",
+        "summation.add_pair"
       ],
       "steps": [
         {
@@ -425,30 +507,98 @@
       "prerequisites": [
         "Clear Σ (↱ CLEAR 4), then enter each pair as bᵢ ENTER aᵢ Σ+ (or use native 2D/3D vectors [a,b,c] ENTER [d,e,f] ×)"
       ],
-      "steps": [
+      "prerequisite_task_ids": [
+        "summation.clear",
+        "summation.add_pair"
+      ],
+      "steps": [],
+      "branches": [
         {
-          "type": "key",
-          "key_id": "R_SHIFT",
-          "explain": "Press blue right-shift key (↱)."
+          "id": "sums_register",
+          "label": "N-D via Σxy Register",
+          "summary": "Handles vectors of any length N (4D, 10D, 100D…) by accumulating component pairs with Σ+.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "R_SHIFT",
+              "explain": "Press blue right-shift key (↱)."
+            },
+            {
+              "type": "key",
+              "key_id": "SUB",
+              "shift": "right",
+              "function": "SUMS",
+              "lcd_preview": "n  Σx  Σy  Σx²  Σy²  Σxy",
+              "explain": "Opens the SUMS menu exposing all six statistics registers (User's Guide, Ch. 12, p. 12-11)."
+            },
+            {
+              "type": "key",
+              "key_id": "LEFT",
+              "explain": "Press ◄ once to wrap directly to Σxy (last item in SUMS menu; equivalent to pressing ► five times)."
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "lcd_preview": "14.0000",
+              "explain": "Recalls Σxy = a · b into X for vectors of arbitrary dimension N (p. 12-11)."
+            }
+          ],
+          "result_state": {
+            "X": "Σxy = N-dimensional dot product a · b"
+          },
+          "hidden_registers_used": [
+            "Σxy"
+          ],
+          "notes": "Toggle '+ Include Setup' above to walk through clearing Σ and entering each (bᵢ, aᵢ) component pair."
         },
         {
-          "type": "key",
-          "key_id": "SUB",
-          "shift": "right",
-          "function": "SUMS",
-          "lcd_preview": "n  Σx  Σy  Σx²  Σy²  Σxy",
-          "explain": "Opens the SUMS menu exposing all six statistics registers (User's Guide, Ch. 12, p. 12-11)."
-        },
-        {
-          "type": "key",
-          "key_id": "LEFT",
-          "explain": "Press ◄ once to wrap directly to Σxy (last item in SUMS menu; equivalent to pressing ► five times)."
-        },
-        {
-          "type": "key",
-          "key_id": "ENTER",
-          "lcd_preview": "14.0000",
-          "explain": "Recalls Σxy = a · b into X for vectors of arbitrary dimension N (p. 12-11)."
+          "id": "native_vectors",
+          "label": "2D/3D Native Vectors ([u] × [v])",
+          "summary": "Fastest for 2D or 3D vectors using HP-35s native bracket vector objects — leaves Σ registers untouched.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "R_SHIFT",
+              "explain": "Press blue right-shift key (↱)."
+            },
+            {
+              "type": "key",
+              "key_id": "PARENS",
+              "shift": "right",
+              "function": "[]",
+              "lcd_preview": "[_]",
+              "explain": "Starts a native 2D/3D vector object (Ch. 10, pp. 10-1 to 10-4)."
+            },
+            {
+              "type": "input",
+              "label": "Type elements separated by ↰ , (e.g. 1,2,3)",
+              "lcd_preview": "[1,2,3]",
+              "explain": "Enter 2 or 3 components using ↰ , (left-shift on the ( ) key) between elements."
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "lcd_preview": "[1,2,3]\n[1,2,3]",
+              "explain": "Pushes vector u onto the RPN stack."
+            },
+            {
+              "type": "input",
+              "label": "Enter second vector [d,e,f] via ↱ []",
+              "lcd_preview": "[1,2,3]\n[4,5,6]",
+              "explain": "Enter second equal-length vector v in X (e.g. [4,5,6])."
+            },
+            {
+              "type": "key",
+              "key_id": "MUL",
+              "lcd_preview": "0.0000\n32.0000",
+              "explain": "Multiplying two HP-35s vector objects with × computes their scalar dot product u · v directly (Ch. 10, p. 10-4)!"
+            }
+          ],
+          "result_state": {
+            "X": "Scalar dot product u · v (e.g. 1·4 + 2·5 + 3·6 = 32)"
+          },
+          "hidden_registers_used": [],
+          "notes": "Native HP-35s vector objects support up to 3 elements ([x,y] or [x,y,z]); use the Σxy branch for 4D+ vectors (Ch. 10, p. 10-4)."
         }
       ],
       "result_state": {
@@ -463,6 +613,10 @@
       "task_id": "engineering.rms",
       "prerequisites": [
         "Readings entered via ↱ CLEAR 4 followed by x₁ Σ+, x₂ Σ+, …"
+      ],
+      "prerequisite_task_ids": [
+        "summation.clear",
+        "summation.add_pair"
       ],
       "steps": [
         {
@@ -531,6 +685,10 @@
       "task_id": "engineering.weighted_mean",
       "prerequisites": [
         "Clear Σ (↱ CLEAR 4), then enter each item as weight ENTER value Σ+ (y = weight, x = value; Ch. 12, p. 12-4)"
+      ],
+      "prerequisite_task_ids": [
+        "summation.clear",
+        "summation.add_pair"
       ],
       "steps": [
         {

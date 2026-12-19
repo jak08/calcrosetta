@@ -231,122 +231,198 @@
       "prerequisites": [
         "Calculator in Program-entry mode (■ PRGM) inside a program"
       ],
-      "steps": [
+      "steps": [],
+      "branches": [
         {
-          "type": "key",
-          "key_id": "SHIFT",
-          "explain": "Press orange shift key (■)."
-        },
-        {
-          "type": "key",
-          "key_id": "NUM_3",
-          "shift": "shift",
-          "function": "PGM.FCN",
-          "menu_row": [
-            "LBL",
-            "RTN",
-            "INPUT",
-            "VIEW",
-            "AVIEW",
-            "XEQ"
+          "id": "comparisons",
+          "label": "Comparisons (PGM.FCN ▼ X?Y / X?0)",
+          "summary": "Full 12-test comparison menus against Y or 0 under the Do-if-True rule.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "explain": "Press orange shift key (■)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_3",
+              "shift": "shift",
+              "function": "PGM.FCN",
+              "menu_row": [
+                "LBL",
+                "RTN",
+                "INPUT",
+                "VIEW",
+                "AVIEW",
+                "XEQ"
+              ],
+              "explain": "Opens PGM.FCN Row 1 (Menu Maps, p. 305)."
+            },
+            {
+              "type": "key",
+              "key_id": "DOWN",
+              "menu_row": [
+                "X?0",
+                "X?Y",
+                "PROM",
+                "PSE",
+                "ISG",
+                "DSE"
+              ],
+              "explain": "Press ▼ for Row 2 containing X?0 and X?Y (p. 305)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "INV",
+              "menu_label": "X?Y",
+              "menu_row": [
+                "X?0",
+                "X?Y",
+                "PROM",
+                "PSE",
+                "ISG",
+                "DSE"
+              ],
+              "menu_index": 1,
+              "explain": "Select X?Y (slot 2) or X?0 (slot 1; Ch. 10, p. 151)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "LN",
+              "menu_label": "X≤Y?",
+              "menu_row": [
+                "X=Y?",
+                "X≠Y?",
+                "X<Y?",
+                "X>Y?",
+                "X≤Y?",
+                "X≥Y?"
+              ],
+              "menu_index": 4,
+              "lcd_preview": "04▸X≤Y?",
+              "explain": "Pick any comparison (executes next line if True, skips 1 line if False; prints Yes/No interactively; p. 151)."
+            }
           ],
-          "explain": "Opens PGM.FCN Menu Row 1 (Owner's Manual, Menu Maps, p. 305)."
+          "result_state": {
+            "If True": "Executes immediately following instruction",
+            "If False": "Skips next instruction"
+          },
+          "notes": "X?0 and X?Y also work with matrices/complex values for = and ≠ equality checks (p. 151)."
         },
         {
-          "type": "key",
-          "key_id": "DOWN",
-          "menu_row": [
-            "X?0",
-            "X?Y",
-            "PROM",
-            "PSE",
-            "ISG",
-            "DSE"
+          "id": "flags",
+          "label": "Flags 00–99 (■ FLAGS: SF / CF / FS? / FS?C)",
+          "summary": "Set, clear, test, or atomically test-and-clear any of 100 flags (00–99).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "explain": "Press orange shift key (■)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_6",
+              "shift": "shift",
+              "function": "FLAGS",
+              "menu_row": [
+                "SF",
+                "CF",
+                "FS?",
+                "FC?",
+                "FS?C",
+                "FC?C"
+              ],
+              "explain": "Opens the dedicated FLAGS soft menu (Ch. 10, pp. 149–150; Menu Maps, p. 302)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "SIGMA_PLUS",
+              "menu_label": "SF",
+              "menu_row": [
+                "SF",
+                "CF",
+                "FS?",
+                "FC?",
+                "FS?C",
+                "FC?C"
+              ],
+              "menu_index": 0,
+              "lcd_preview": "05▸SF 00",
+              "explain": "Choose SF (set), CF (clear), FS? (test set), FC? (test clear), or atomic test-and-clear FS?C / FC?C, then key 2-digit flag 00–99 (user flags: 00–10 and 81–99; App. C, p. 273)."
+            }
           ],
-          "explain": "Press ▼ to advance to PGM.FCN Row 2 containing X?0, X?Y, PROM, PSE, ISG, and DSE (p. 305)."
+          "result_state": {
+            "Flags 00–10, 81–99": "User flags",
+            "Flags 11–80": "System control & status flags"
+          },
+          "notes": "FS?C and FC?C test a flag and immediately clear it in a single instruction (p. 150)."
         },
         {
-          "type": "menu_select",
-          "key_id": "INV",
-          "menu_label": "X?Y",
-          "menu_row": [
-            "X?0",
-            "X?Y",
-            "PROM",
-            "PSE",
-            "ISG",
-            "DSE"
+          "id": "counted_loops",
+          "label": "Counted Loops (PGM.FCN ▼ ISG / DSE)",
+          "summary": "Increment-skip-greater (ISG) and decrement-skip-equal/less (DSE) on any register or named variable.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Store loop descriptor cccc.fffii into register/variable (e.g. 1.010 STO \"I\")",
+              "lcd_preview": "y: 0.0000\nx: 1.0100",
+              "explain": "Format is current.final_step (Ch. 10, pp. 152–154)."
+            },
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "explain": "Press orange shift key (■)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_3",
+              "shift": "shift",
+              "function": "PGM.FCN",
+              "menu_row": [
+                "LBL",
+                "RTN",
+                "INPUT",
+                "VIEW",
+                "AVIEW",
+                "XEQ"
+              ],
+              "explain": "Opens PGM.FCN Row 1."
+            },
+            {
+              "type": "key",
+              "key_id": "DOWN",
+              "menu_row": [
+                "X?0",
+                "X?Y",
+                "PROM",
+                "PSE",
+                "ISG",
+                "DSE"
+              ],
+              "explain": "Press ▼ for Row 2 containing ISG (slot 5) and DSE (slot 6; p. 305)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "LN",
+              "menu_label": "ISG",
+              "menu_row": [
+                "X?0",
+                "X?Y",
+                "PROM",
+                "PSE",
+                "ISG",
+                "DSE"
+              ],
+              "menu_index": 4,
+              "lcd_preview": "07▸ISG \"I\"",
+              "explain": "Select ISG (or DSE) and name the counter variable/register; place GTO loop_label on the next line to repeat until limit is exceeded (pp. 152–154)."
+            }
           ],
-          "menu_index": 1,
-          "explain": "Open the X?Y comparison submenu (or pick X?0 at slot 1 for comparisons against 0; Ch. 10, p. 151; Menu Maps, p. 305)."
-        },
-        {
-          "type": "menu_select",
-          "key_id": "LN",
-          "menu_label": "X≤Y?",
-          "menu_row": [
-            "X=Y?",
-            "X≠Y?",
-            "X<Y?",
-            "X>Y?",
-            "X≤Y?",
-            "X≥Y?"
-          ],
-          "menu_index": 4,
-          "lcd_preview": "04▸X≤Y?",
-          "explain": "Record X≤Y? (Do-if-True rule: executes next line if true, skips 1 line if false; X?0 offers X=0?, X≠0?, X<0?, X>0?, X≤0?, X≥0?; p. 151)."
-        },
-        {
-          "type": "key",
-          "key_id": "SHIFT",
-          "explain": "Press orange shift key (■) to access the dedicated FLAGS menu."
-        },
-        {
-          "type": "key",
-          "key_id": "NUM_6",
-          "shift": "shift",
-          "function": "FLAGS",
-          "menu_row": [
-            "SF",
-            "CF",
-            "FS?",
-            "FC?",
-            "FS?C",
-            "FC?C"
-          ],
-          "explain": "Opens the FLAGS soft menu (Ch. 10, pp. 149–150; Menu Maps, p. 302)."
-        },
-        {
-          "type": "menu_select",
-          "key_id": "SIGMA_PLUS",
-          "menu_label": "SF",
-          "menu_row": [
-            "SF",
-            "CF",
-            "FS?",
-            "FC?",
-            "FS?C",
-            "FC?C"
-          ],
-          "menu_index": 0,
-          "lcd_preview": "05▸SF 00",
-          "explain": "Set flag 00–99 with SF (or clear with CF); user flags are 00–10 and 81–99 (App. C, p. 273)."
-        },
-        {
-          "type": "menu_select",
-          "key_id": "SQRT",
-          "menu_label": "FS?",
-          "menu_row": [
-            "SF",
-            "CF",
-            "FS?",
-            "FC?",
-            "FS?C",
-            "FC?C"
-          ],
-          "menu_index": 2,
-          "lcd_preview": "06▸FS? 00",
-          "explain": "Test if flag is set (FS?) or clear (FC?), or test-and-clear atomically (FS?C / FC?C) under the Do-if-True rule (p. 150)."
+          "result_state": {
+            "Counter": "Updated by step ii",
+            "Loop Exit": "Skips following GTO once limit is crossed"
+          },
+          "notes": "Pairs seamlessly with STO/RCL IND to step through numbered register arrays R00–Rnn (p. 153)."
         }
       ],
       "result_state": {

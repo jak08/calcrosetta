@@ -40,53 +40,62 @@
               "type": "string"
             }
           },
+          "prerequisite_task_ids": {
+            "type": "array",
+            "description": "Optional canonical task_ids whose procedures can be prepended as expandable setup steps.",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9_]+\\.[a-z0-9_]+$"
+            }
+          },
           "steps": {
             "type": "array",
+            "items": {
+              "$ref": "#/$defs/step"
+            }
+          },
+          "branches": {
+            "type": "array",
+            "description": "Optional alternative method branches following any shared steps (or standalone if steps is empty).",
             "minItems": 1,
             "items": {
               "type": "object",
               "required": [
-                "type"
+                "id",
+                "label",
+                "steps"
               ],
               "properties": {
-                "type": {
+                "id": {
                   "type": "string",
-                  "enum": [
-                    "key",
-                    "input",
-                    "menu_select",
-                    "note"
-                  ]
-                },
-                "key_id": {
-                  "type": "string"
-                },
-                "shift": {
-                  "type": "string"
-                },
-                "function": {
-                  "type": "string"
+                  "pattern": "^[a-z0-9_-]+$"
                 },
                 "label": {
                   "type": "string"
                 },
-                "menu_label": {
+                "summary": {
                   "type": "string"
                 },
-                "menu_row": {
+                "steps": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "$ref": "#/$defs/step"
+                  }
+                },
+                "result_state": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                },
+                "hidden_registers_used": {
                   "type": "array",
                   "items": {
                     "type": "string"
                   }
                 },
-                "menu_index": {
-                  "type": "integer",
-                  "minimum": 0
-                },
-                "lcd_preview": {
-                  "type": "string"
-                },
-                "explain": {
+                "notes": {
                   "type": "string"
                 }
               }
@@ -107,6 +116,56 @@
           "notes": {
             "type": "string"
           }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "step": {
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "key",
+            "input",
+            "menu_select",
+            "note"
+          ]
+        },
+        "key_id": {
+          "type": "string"
+        },
+        "shift": {
+          "type": "string"
+        },
+        "function": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "menu_label": {
+          "type": "string"
+        },
+        "menu_row": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "menu_index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "lcd_preview": {
+          "type": "string"
+        },
+        "explain": {
+          "type": "string"
         }
       }
     }

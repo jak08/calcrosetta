@@ -96,6 +96,9 @@ def main():
         anns = disp.get("annunciators")
         if anns is not None and (not isinstance(anns, list) or not all(isinstance(a, str) and a.strip() for a in anns)):
             errors.append(f"INVALID display.annunciators in {cid}: must be an array of non-empty strings")
+        ta = disp.get("text_align")
+        if ta is not None and ta not in ("right", "left", "stack"):
+            errors.append(f"INVALID display.text_align '{ta}' in {cid} (expected 'right', 'left', or 'stack')")
 
         shift_layers = set(hw.get("shift_layers", {}).keys())
         soft_slots = disp.get("soft_menu_slots", 0)
@@ -108,6 +111,23 @@ def main():
             if pack.get("calculator_id") != cid:
                 errors.append(f"CALCULATOR ID MISMATCH in {p_file}: expected '{cid}', got '{pack.get('calculator_id')}'")
 
+            def validate_steps(step_list, ctx_label):
+                for idx, step in enumerate(step_list, start=1):
+                    stype = step.get("type")
+                    if stype not in ("key", "input", "menu_select", "note"):
+                        errors.append(f"INVALID STEP TYPE '{stype}' in {ctx_label} step {idx}")
+                    kid = step.get("key_id")
+                    if stype in ("key", "menu_select"):
+                        if not kid or kid not in key_ids:
+                            errors.append(f"UNKNOWN KEY_ID '{kid}' in {ctx_label} step {idx}")
+                    sh = step.get("shift")
+                    if sh and sh not in shift_layers:
+                        errors.append(f"UNKNOWN SHIFT '{sh}' in {ctx_label} step {idx} (valid: {sorted(shift_layers)})")
+                    if stype == "menu_select":
+                        mi = step.get("menu_index")
+                        if mi is None or not (0 <= mi < soft_slots):
+                            errors.append(f"INVALID menu_index '{mi}' in {ctx_label} step {idx} (slots={soft_slots})")
+
             seen_tasks = set()
             for proc in pack.get("procedures", []):
                 tid = proc.get("task_id")
@@ -118,21 +138,51 @@ def main():
                 seen_tasks.add(tid)
                 calc_implemented.add(tid)
 
-                for idx, step in enumerate(proc.get("steps", []), start=1):
-                    stype = step.get("type")
-                    if stype not in ("key", "input", "menu_select", "note"):
-                        errors.append(f"INVALID STEP TYPE '{stype}' in {p_file} -> {tid} step {idx}")
-                    kid = step.get("key_id")
-                    if stype in ("key", "menu_select"):
-                        if not kid or kid not in key_ids:
-                            errors.append(f"UNKNOWN KEY_ID '{kid}' in {p_file} -> {tid} step {idx}")
-                    sh = step.get("shift")
-                    if sh and sh not in shift_layers:
-                        errors.append(f"UNKNOWN SHIFT '{sh}' in {p_file} -> {tid} step {idx} (valid: {sorted(shift_layers)})")
-                    if stype == "menu_select":
-                        mi = step.get("menu_index")
-                        if mi is None or not (0 <= mi < soft_slots):
-                            errors.append(f"INVALID menu_index '{mi}' in {p_file} -> {tid} step {idx} (slots={soft_slots})")
+                prereq_ids = proc.get("prerequisite_task_ids")
+                if prereq_ids is not None:
+                    if not isinstance(prereq_ids, list):
+                        errors.append(f"INVALID prerequisite_task_ids in {p_file} -> {tid}: must be an array")
+                    else:
+                        for ptid in prereq_ids:
+                            if not isinstance(ptid, str) or ptid not in task_ids:
+                                errors.append(f"UNKNOWN prerequisite_task_id '{ptid}' in {p_file} -> {tid}")
+
+                proc_steps = proc.get("steps")
+                branches = proc.get("branches")
+                if proc_steps is None or not isinstance(proc_steps, list):
+                    errors.append(f"MISSING OR INVALID steps array in {p_file} -> {tid}")
+                    proc_steps = []
+
+                has_branches = isinstance(branches, list) and len(branches) > 0
+                if len(proc_steps) == 0 and not has_branches:
+                    errors.append(f"EMPTY steps array in {p_file} -> {tid} (must have steps or non-empty branches)")
+
+                validate_steps(proc_steps, f"{p_file} -> {tid}")
+
+                if branches is not None:
+                    if not isinstance(branches, list) or len(branches) == 0:
+                        errors.append(f"INVALID branches in {p_file} -> {tid}: must be a non-empty array")
+                    else:
+                        seen_branch_ids = set()
+                        for bidx, br in enumerate(branches, start=1):
+                            if not isinstance(br, dict):
+                                errors.append(f"INVALID branch #{bidx} in {p_file} -> {tid}: must be an object")
+                                continue
+                            bid = br.get("id")
+                            blabel = br.get("label")
+                            bsteps = br.get("steps")
+                            if not isinstance(bid, str) or not bid.strip():
+                                errors.append(f"MISSING branch.id in {p_file} -> {tid} branch #{bidx}")
+                            elif bid in seen_branch_ids:
+                                errors.append(f"DUPLICATE branch.id '{bid}' in {p_file} -> {tid}")
+                            else:
+                                seen_branch_ids.add(bid)
+                            if not isinstance(blabel, str) or not blabel.strip():
+                                errors.append(f"MISSING branch.label in {p_file} -> {tid} branch '{bid}'")
+                            if not isinstance(bsteps, list) or len(bsteps) == 0:
+                                errors.append(f"INVALID branch.steps in {p_file} -> {tid} branch '{bid}': must be non-empty array")
+                            else:
+                                validate_steps(bsteps, f"{p_file} -> {tid} [branch:{bid}]")
 
         cov_file = calc_entry.get("coverage_file")
         if cov_file:

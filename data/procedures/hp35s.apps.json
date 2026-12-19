@@ -69,41 +69,70 @@
       "prerequisites": [
         "HP-35s has no built-in distribution menu; Ch. 16 implements Normal Upper-Tail Q(x), Lower-Tail P(x), and Inverse-Normal x(Q) using ↰ FN= + ↰ ∫ + ↱ SOLVE (User's Guide, Ch. 15, p. 15-10; Ch. 16, pp. 16-11–16-17)"
       ],
-      "steps": [
+      "steps": [],
+      "branches": [
         {
-          "type": "key",
-          "key_id": "R_SHIFT",
-          "explain": "Press blue right-shift (↱) then PRGM to enter the Normal PDF integrand routine LBL F and integrator routine LBL Q (pp. 15-10, 16-11–16-13)."
+          "id": "normal_tail_int",
+          "label": "Normal Tail Q(x) / P(x) (via ↰ ∫)",
+          "summary": "Integrate the Normal PDF numerically using Ch. 16's LBL F integrand and LBL Q integrator.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "R_SHIFT",
+              "explain": "Press blue right-shift (↱) then PRGM to enter LBL F (integrand) and LBL Q (integrator; Ch. 15, p. 15-10; Ch. 16, pp. 16-11–16-14)."
+            },
+            {
+              "type": "key",
+              "key_id": "RS",
+              "shift": "right",
+              "function": "PRGM",
+              "lcd_preview": "PRGM\nF001 LBL F",
+              "explain": "Enter LBL F computing exp(−((D − M)/S)² / 2) + RTN (M = mean, S = std dev, D = dummy variable; p. 15-10)."
+            },
+            {
+              "type": "input",
+              "label": "Enter LBL Q: RCL M, RCL X, ↰ FN= F, ↰ ∫ FN d D, ÷(S√(2π)), adjust by 0.5",
+              "explain": "Integrates from M to X and normalizes to yield upper-tail Q(X) or lower-tail P(X) = 1 − Q(X) (pp. 16-11–16-14)."
+            },
+            {
+              "type": "key",
+              "key_id": "CLEAR_C",
+              "explain": "Press C to exit PRGM and set display digits (e.g. ↰ DISP 1 4 for FIX 4) to control integration accuracy (p. 8-6)."
+            },
+            {
+              "type": "key",
+              "key_id": "XEQ",
+              "lcd_preview": "XEQ Q\nM?",
+              "explain": "Run XEQ Q ENTER, supply M, S, and cutoff X when prompted (R/S after each) to compute the Normal tail probability (pp. 16-14–16-16)."
+            }
+          ],
+          "result_state": {
+            "Q(X) / P(X)": "Normal upper/lower tail probability via numerical integration"
+          },
+          "notes": "HP-35s has no built-in distribution menu; Ch. 16 provides verified keystroke routines and checksums (pp. 16-11–16-17)."
         },
         {
-          "type": "key",
-          "key_id": "RS",
-          "shift": "right",
-          "function": "PRGM",
-          "lcd_preview": "PRGM\nF001 LBL F",
-          "explain": "Enter LBL F computing exp(−((D − M)/S)² / 2) followed by RTN (M = mean, S = std dev, D = dummy integration variable; p. 15-10)."
-        },
-        {
-          "type": "input",
-          "label": "Enter LBL Q: RCL M, RCL X, ↰ FN= F, ↰ ∫ FN d D, divide by S·√(2π), and adjust by 0.5 for tail Q(X)",
-          "explain": "Routine Q recalls lower limit M and upper limit X, binds ↰ FN= F, integrates via ↰ ∫ FN d D, and normalizes by 1/(S√(2π)) to obtain upper-tail Q(X) or lower-tail P(X) = 1 − Q(X) (pp. 15-10, 16-11–16-14)."
-        },
-        {
-          "type": "key",
-          "key_id": "CLEAR_C",
-          "explain": "Press C to return to Run mode and set display precision (e.g. ↰ DISP 1 4 for FIX 4) to control integration accuracy (p. 8-6)."
-        },
-        {
-          "type": "key",
-          "key_id": "XEQ",
-          "lcd_preview": "XEQ Q\nM?",
-          "explain": "Run XEQ Q ENTER, supply mean M, standard deviation S, and cutoff X when prompted (R/S after each) to integrate the Normal tail probability (pp. 16-14–16-16)."
-        },
-        {
-          "type": "note",
-          "label": "Inverse Normal via Iterative SOLVE (Avoid Nested SOLVE(∫))",
-          "lcd_preview": "Q(x) = 0.5 − ∫_M^x φ(t)dt\nNote: SOLVE cannot call ∫\n(use Ch. 16 Hastings approx)",
-          "explain": "HP-35s forbids calling ∫ inside SOLVE (raises SOLVE(∫ FN) error; p. 15-11), so the Ch. 16 Inverse-Normal routine uses a rational polynomial approximation (Abramowitz & Stegun) to find x from target tail probability Q (pp. 16-12–16-17)."
+          "id": "inverse_normal",
+          "label": "Inverse Normal x(Q) (Rational Approx)",
+          "summary": "Find quantile x from tail probability Q without triggering the forbidden nested SOLVE(∫ FN) error.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Key in target upper-tail probability Q (0 < Q < 0.5)",
+              "lcd_preview": "0.0000\n0.0250",
+              "explain": "Enter desired tail area Q (for Q > 0.5 use 1 − Q and negate z; Ch. 16, pp. 16-12–16-17)."
+            },
+            {
+              "type": "note",
+              "label": "Hastings / Abramowitz-Stegun Rational Formula",
+              "lcd_preview": "Q(x)=0.5−∫φ(t)dt\nUse Hastings approx",
+              "explain": "Because HP-35s raises 'SOLVE(∫ FN)' if you nest ∫ inside SOLVE (p. 15-11), compute t = √(−2 ln Q) and z = t − (c₀ + c₁t + c₂t²)/(1 + d₁t + d₂t² + d₃t³) in EQN or PRGM, then x = M + S·z (pp. 16-12–16-17)."
+            }
+          ],
+          "result_state": {
+            "X": "Inverse Normal quantile x = M + S·z (accurate to ~4.5×10⁻⁴)"
+          },
+          "notes": "See User's Guide Ch. 16 pp. 16-12–16-17 for the full Inverse-Normal keystroke listing and constants c₀–c₂, d₁–d₃."
         }
       ],
       "result_state": {

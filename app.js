@@ -18,7 +18,9 @@ const state = {
   compareCount: 2,          // 1, 2, or 3 calculators side-by-side
   calcSortMode: "brand",    // "brand" (grouped <optgroup> A-Z) | "name" (flat A-Z)
   activeSlots: [],          // populated dynamically from loaded hardware
-  stepIndex: {}             // slotIndex -> current step index (or -1 for "show all")
+  stepIndex: {},            // slotIndex -> current step index (or -1 for "show all")
+  selectedBranch: {},       // `${slotIdx}::${calcId}::${taskId}` -> branch.id
+  includeSetup: {}          // `${slotIdx}::${calcId}::${taskId}` -> boolean
 };
 
 async function init() {
@@ -585,11 +587,94 @@ function renderStage() {
   });
 }
 
+function getSetupButtonLabel(implementedPrereqs, setupEnabled, setupStepCount) {
+  const titles = implementedPrereqs.map(p => p.title);
+  const shortDesc = (implementedPrereqs.length === 2 &&
+    /clear/i.test(titles[0]) && /(enter|add|pair|data)/i.test(titles[1]))
+    ? "Clear & Enter Data"
+    : titles.map(t => t.replace(/\s*\(.*?\)\s*/g, "").trim()).join(" + ");
+  const compactDesc = shortDesc.length > 26 ? `${implementedPrereqs.length} Setup Steps` : shortDesc;
+  return setupEnabled
+    ? `✓ Setup Included (${setupStepCount})`
+    : `+ Include Setup (${compactDesc})`;
+}
+
+function resolveProcedureView(calcId, slotIdx, task, proc) {
+  const stateKey = `${slotIdx}::${calcId}::${task.id}`;
+  const prereqIds = Array.isArray(proc.prerequisite_task_ids) ? proc.prerequisite_task_ids : [];
+  const implementedPrereqs = [];
+  for (const ptid of prereqIds) {
+    if (ptid === proc.task_id) continue;
+    const pProc = (state.procedures[calcId] || {})[ptid];
+    if (!pProc) continue;
+    const tObj = (state.tasksDoc?.tasks || []).find(t => t.id === ptid);
+    const pShared = Array.isArray(pProc.steps) ? pProc.steps : [];
+    const pPrimaryBranch = (Array.isArray(pProc.branches) && pProc.branches.length > 0)
+      ? (pProc.branches[0].steps || [])
+      : [];
+    const pSteps = [...pShared, ...pPrimaryBranch];
+    if (pSteps.length === 0) continue;
+    implementedPrereqs.push({
+      taskId: ptid,
+      title: tObj ? tObj.title : ptid,
+      steps: pSteps,
+      hiddenRegisters: pProc.hidden_registers_used || []
+    });
+  }
+
+  const setupEnabled = Boolean(state.includeSetup[stateKey]) && implementedPrereqs.length > 0;
+  const setupSteps = [];
+  const setupRegs = [];
+  if (setupEnabled) {
+    for (const pr of implementedPrereqs) {
+      for (const s of pr.steps) {
+        setupSteps.push({ ...s, _isSetup: true, _setupTitle: pr.title });
+      }
+      setupRegs.push(...pr.hiddenRegisters);
+    }
+  }
+
+  const branches = Array.isArray(proc.branches) && proc.branches.length > 0 ? proc.branches : null;
+  let activeBranch = null;
+  if (branches) {
+    const savedBranchId = state.selectedBranch[stateKey];
+    activeBranch = branches.find(b => b.id === savedBranchId) || branches[0];
+  }
+
+  const sharedSteps = (Array.isArray(proc.steps) ? proc.steps : []).map(s => ({ ...s, _isShared: true }));
+  const branchSteps = activeBranch
+    ? (activeBranch.steps || []).map(s => ({ ...s, _isBranch: true, _branchLabel: activeBranch.label }))
+    : [];
+
+  const steps = [...setupSteps, ...sharedSteps, ...branchSteps];
+  const resultState = activeBranch && activeBranch.result_state
+    ? { ...(proc.result_state || {}), ...activeBranch.result_state }
+    : proc.result_state;
+  const baseRegs = (activeBranch && activeBranch.hidden_registers_used !== undefined)
+    ? activeBranch.hidden_registers_used
+    : (proc.hidden_registers_used || []);
+  const hiddenRegistersUsed = [...new Set([...(setupEnabled ? setupRegs : []), ...baseRegs])];
+  const notes = (activeBranch && activeBranch.notes) ? activeBranch.notes : proc.notes;
+
+  return {
+    stateKey,
+    implementedPrereqs,
+    setupEnabled,
+    setupCount: setupSteps.length,
+    sharedCount: sharedSteps.length,
+    branches,
+    activeBranch,
+    steps,
+    resultState,
+    hiddenRegistersUsed,
+    notes
+  };
+}
+
 function renderCalculatorCard(calcId, slotIdx, task) {
   const hw = state.hardware[calcId];
   const proc = (state.procedures[calcId] || {})[task.id];
   if (state.stepIndex[slotIdx] === undefined) state.stepIndex[slotIdx] = 0;
-  const curStepIdx = state.stepIndex[slotIdx];
 
   const card = document.createElement("div");
   card.className = "calc-card";
@@ -640,28 +725,53 @@ function renderCalculatorCard(calcId, slotIdx, task) {
     return card;
   }
 
-  const steps = proc.steps;
+  const view = resolveProcedureView(calcId, slotIdx, task, proc);
+  const steps = view.steps;
+  if (state.stepIndex[slotIdx] >= steps.length) {
+    state.stepIndex[slotIdx] = Math.max(0, steps.length - 1);
+  }
+  const curStepIdx = state.stepIndex[slotIdx];
   const activeStep = steps[curStepIdx] || steps[0];
 
-  // Stepper Controls
+  // Stepper Controls + Optional Expandable Setup Toggle
   const stepper = document.createElement("div");
   stepper.className = "stepper-bar";
   const controls = document.createElement("div");
   controls.className = "step-controls";
 
   const prevBtn = document.createElement("button");
+  prevBtn.type = "button";
   prevBtn.className = "step-btn";
   prevBtn.textContent = "← Prev";
   prevBtn.disabled = curStepIdx <= 0;
   prevBtn.onclick = () => { state.stepIndex[slotIdx] = curStepIdx - 1; renderStage(); };
 
   const nextBtn = document.createElement("button");
+  nextBtn.type = "button";
   nextBtn.className = "step-btn";
   nextBtn.textContent = "Next →";
   nextBtn.disabled = curStepIdx >= steps.length - 1;
   nextBtn.onclick = () => { state.stepIndex[slotIdx] = curStepIdx + 1; renderStage(); };
 
   controls.append(prevBtn, nextBtn);
+
+  if (view.implementedPrereqs.length > 0) {
+    const setupBtn = document.createElement("button");
+    setupBtn.type = "button";
+    setupBtn.className = "setup-toggle-btn" + (view.setupEnabled ? " is-active" : "");
+    setupBtn.setAttribute("aria-pressed", String(view.setupEnabled));
+    const totalSetupSteps = view.implementedPrereqs.reduce((acc, p) => acc + p.steps.length, 0);
+    setupBtn.textContent = getSetupButtonLabel(view.implementedPrereqs, view.setupEnabled, totalSetupSteps);
+    setupBtn.title = "Prepend prerequisite setup steps: " + view.implementedPrereqs.map(p => p.title).join(" → ");
+    setupBtn.onclick = () => {
+      const nextOn = !view.setupEnabled;
+      state.includeSetup[view.stateKey] = nextOn;
+      state.stepIndex[slotIdx] = nextOn ? 0 : Math.max(0, curStepIdx - view.setupCount);
+      renderStage();
+    };
+    controls.appendChild(setupBtn);
+  }
+
   stepper.appendChild(controls);
 
   const counter = document.createElement("div");
@@ -670,16 +780,84 @@ function renderCalculatorCard(calcId, slotIdx, task) {
   stepper.appendChild(counter);
   card.appendChild(stepper);
 
-  // Step pills
+  // Visual Fork / Branch Switcher
+  if (view.branches && view.activeBranch) {
+    const forkBar = document.createElement("div");
+    forkBar.className = "branch-fork-bar";
+
+    const forkHead = document.createElement("div");
+    forkHead.className = "branch-fork-row";
+
+    const forkLabel = document.createElement("span");
+    forkLabel.className = "branch-fork-label";
+    forkLabel.textContent = "⑂ Choose Method:";
+    forkHead.appendChild(forkLabel);
+
+    const tabGroup = document.createElement("div");
+    tabGroup.className = "branch-tabs";
+    for (const br of view.branches) {
+      const isSelected = br.id === view.activeBranch.id;
+      const tab = document.createElement("button");
+      tab.type = "button";
+      tab.className = "branch-tab" + (isSelected ? " active" : "");
+      tab.setAttribute("aria-pressed", String(isSelected));
+      tab.textContent = br.label;
+      if (br.summary) tab.title = br.summary;
+      tab.onclick = () => {
+        if (isSelected) return;
+        state.selectedBranch[view.stateKey] = br.id;
+        state.stepIndex[slotIdx] = view.setupCount + view.sharedCount;
+        renderStage();
+      };
+      tabGroup.appendChild(tab);
+    }
+    forkHead.appendChild(tabGroup);
+    forkBar.appendChild(forkHead);
+
+    if (view.activeBranch.summary) {
+      const summaryEl = document.createElement("div");
+      summaryEl.className = "branch-summary";
+      summaryEl.textContent = view.activeBranch.summary;
+      forkBar.appendChild(summaryEl);
+    }
+    card.appendChild(forkBar);
+  }
+
+  // Step pills (with visual dividers after Setup and at Branch Fork)
   const strip = document.createElement("div");
   strip.className = "step-strip";
   steps.forEach((s, i) => {
+    if (view.setupEnabled && view.setupCount > 0 && i === view.setupCount) {
+      const sep = document.createElement("span");
+      sep.className = "step-divider divider-setup";
+      sep.textContent = "→ Task";
+      sep.title = "End of Setup steps; Main task starts here";
+      strip.appendChild(sep);
+    }
+    if (view.branches && view.sharedCount > 0 && i === view.setupCount + view.sharedCount) {
+      const sep = document.createElement("span");
+      sep.className = "step-divider divider-fork";
+      sep.textContent = `⑂ ${view.activeBranch.label}`;
+      sep.title = "Branch-specific steps for selected method";
+      strip.appendChild(sep);
+    }
     const pill = document.createElement("button");
+    pill.type = "button";
     pill.className = "step-pill" +
       (i === curStepIdx ? " active" : "") +
+      (s._isSetup ? " type-setup" : "") +
+      (s._isBranch ? " type-branch" : "") +
       (s.type === "input" ? " type-input" : "") +
       (s.type === "menu_select" ? " type-menu" : "");
-    pill.textContent = formatStepBadge(s, hw);
+    if (s._isSetup) {
+      const tag = document.createElement("span");
+      tag.className = "pill-setup-tag";
+      tag.textContent = "Setup";
+      pill.append(tag, document.createTextNode(" " + formatStepBadge(s, hw)));
+      pill.title = `Setup (${s._setupTitle})`;
+    } else {
+      pill.textContent = formatStepBadge(s, hw);
+    }
     pill.onclick = () => { state.stepIndex[slotIdx] = i; renderStage(); };
     strip.appendChild(pill);
   });
@@ -687,24 +865,29 @@ function renderCalculatorCard(calcId, slotIdx, task) {
 
   // Explanation box
   const exp = document.createElement("div");
-  exp.className = "step-explain";
-  exp.innerHTML = `<strong>${formatStepBadge(activeStep, hw)}:</strong> ${activeStep.explain || ""}`;
+  exp.className = "step-explain" + (activeStep._isSetup ? " is-setup" : "");
+  const prefixHtml = activeStep._isSetup
+    ? `<span class="explain-badge badge-setup">Setup · ${activeStep._setupTitle}</span> `
+    : (activeStep._isBranch && view.activeBranch
+      ? `<span class="explain-badge badge-branch">⑂ ${view.activeBranch.label}</span> `
+      : "");
+  exp.innerHTML = `${prefixHtml}<strong>${formatStepBadge(activeStep, hw)}:</strong> ${activeStep.explain || ""}`;
   card.appendChild(exp);
 
-  // Physical Keypad + LCD
-  card.appendChild(renderKeypad(hw, proc, activeStep));
+  // Physical Keypad + LCD (pass resolved steps so key highlights match active branch + setup)
+  card.appendChild(renderKeypad(hw, { ...proc, steps }, activeStep));
 
   // Result state & Notes
-  if (proc.result_state || proc.notes) {
+  if (view.resultState || view.notes) {
     const meta = document.createElement("div");
     meta.className = "meta-box";
     let html = "";
-    if (proc.result_state) {
-      const pairs = Object.entries(proc.result_state).map(([k, v]) => `<strong>${k}:</strong> ${v}`).join(" &nbsp;|&nbsp; ");
+    if (view.resultState) {
+      const pairs = Object.entries(view.resultState).map(([k, v]) => `<strong>${k}:</strong> ${v}`).join(" &nbsp;|&nbsp; ");
       html += `<h4>Result State</h4><div style="margin-bottom:6px">${pairs}</div>`;
     }
-    if (proc.notes) {
-      html += `<div style="color:#94a3b8">${proc.notes}</div>`;
+    if (view.notes) {
+      html += `<div style="color:#94a3b8">${view.notes}</div>`;
     }
     meta.innerHTML = html;
     card.appendChild(meta);
@@ -712,7 +895,7 @@ function renderCalculatorCard(calcId, slotIdx, task) {
 
   // Hidden Register Map
   if (hw.register_map && hw.register_map.length > 0) {
-    const usedRegs = new Set(proc.hidden_registers_used || []);
+    const usedRegs = new Set(view.hiddenRegistersUsed || []);
     const regBox = document.createElement("div");
     regBox.className = "meta-box";
     regBox.innerHTML = `<h4>Hidden Register Map (${hw.name})</h4>`;
@@ -813,7 +996,9 @@ function computeActiveAnnunciators(hw, activeStep, previewText) {
 function renderLcdDisplay(hw, activeStep) {
   const disp = hw.display || {};
   const fontStyle = disp.font_style || disp.type || "7-segment";
-  const lineCount = disp.lines || 1;
+  const lineCount = Math.max(1, Number(disp.lines) || 1);
+  const defaultAlign = fontStyle === "7-segment" ? "right" : (fontStyle === "graphing" ? "stack" : "left");
+  const textAlign = disp.text_align || defaultAlign;
   const previewText = (activeStep && activeStep.lcd_preview) ? activeStep.lcd_preview : (disp.default_text || "0.0000");
 
   const lcd = document.createElement("div");
@@ -821,6 +1006,8 @@ function renderLcdDisplay(hw, activeStep) {
   lcd.dataset.type = disp.type || "7-segment";
   lcd.dataset.fontStyle = fontStyle;
   lcd.dataset.lines = String(lineCount);
+  lcd.dataset.textAlign = textAlign;
+  lcd.style.setProperty("--lcd-lines", String(lineCount));
   if (disp.bg_color) lcd.style.backgroundColor = disp.bg_color;
   if (disp.text_color) lcd.style.color = disp.text_color;
 
@@ -844,19 +1031,16 @@ function renderLcdDisplay(hw, activeStep) {
 
   const lcdText = document.createElement("div");
   lcdText.className = "lcd-text";
-  if (fontStyle === "dot-matrix" && lineCount >= 4) {
+  if (lineCount > 1) {
     const rawLines = String(previewText).split("\n");
-    rawLines.forEach((ln, idx) => {
+    const totalRows = Math.max(lineCount, rawLines.length);
+    for (let idx = 0; idx < totalRows; idx++) {
+      const ln = idx < rawLines.length ? rawLines[idx] : "";
       const lineEl = document.createElement("div");
-      const trimmed = ln.trim();
-      const isLastResult =
-        rawLines.length >= 2 &&
-        idx === rawLines.length - 1 &&
-        (/^[=≈\-+]?\s*[\d.(]/.test(trimmed) || /^[\-+]?\d/.test(trimmed));
-      lineEl.className = "lcd-line" + (isLastResult ? " lcd-line-result" : "");
-      lineEl.textContent = ln || " ";
+      lineEl.className = "lcd-line";
+      lineEl.textContent = ln.length > 0 ? ln : "\u00A0";
       lcdText.appendChild(lineEl);
-    });
+    }
   } else {
     lcdText.textContent = previewText;
   }

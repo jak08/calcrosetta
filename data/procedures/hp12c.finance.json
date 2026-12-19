@@ -675,40 +675,115 @@
       "prerequisites": [
         "HP-12C percentage keys preserve the base value in the Y register so net amounts (+ or −) require no re-entry (User's Guide, pp. 26–29)"
       ],
-      "steps": [
+      "steps": [],
+      "branches": [
         {
-          "type": "input",
-          "label": "Key in base amount (e.g. 300)",
-          "explain": "Enter the base number (or total for %T, or old value for Δ%; pp. 26–29)."
+          "id": "percent_markup",
+          "label": "Percentage & Markup/Discount (%)",
+          "summary": "Compute x% of base y with a single unshifted key; y stays in Y for immediate + or −.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Key in base amount y (e.g. 300)",
+              "lcd_preview": "300.00",
+              "explain": "Enter the base amount y (HP-12C Owner's Handbook, Section 2, p. 25)."
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "lcd_preview": "300.00",
+              "explain": "Lift base amount into Y."
+            },
+            {
+              "type": "input",
+              "label": "Key in percentage rate x (e.g. 14)",
+              "lcd_preview": "14.00",
+              "explain": "Enter percentage rate x into X."
+            },
+            {
+              "type": "key",
+              "key_id": "PCT",
+              "lcd_preview": "42.00",
+              "explain": "Unshifted % computes (y × x)/100 into X while preserving base y in Y — press + (342.00) or − (258.00) immediately (p. 25)."
+            }
+          ],
+          "result_state": {
+            "X": "Percentage amount y·x/100 (or net total after + / −)",
+            "Y": "Preserved base amount y"
+          },
+          "notes": "HP-12C gives %, Δ%, and %T dedicated unshifted keys on the second row (pp. 25–28)."
         },
         {
-          "type": "key",
-          "key_id": "ENTER",
-          "lcd_preview": "300.00",
-          "explain": "Pushes base number into Y."
+          "id": "percent_change",
+          "label": "Percent Change (Δ%)",
+          "summary": "Compute percent difference 100·(new − old)/old between two amounts.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Key in old/base amount y (e.g. 300)",
+              "lcd_preview": "300.00",
+              "explain": "Enter old value y (Section 2, p. 27)."
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "lcd_preview": "300.00",
+              "explain": "Lift old value into Y."
+            },
+            {
+              "type": "input",
+              "label": "Key in new amount x (e.g. 342)",
+              "lcd_preview": "342.00",
+              "explain": "Enter new value x into X."
+            },
+            {
+              "type": "key",
+              "key_id": "DELTA_PCT",
+              "lcd_preview": "14.00",
+              "explain": "Unshifted Δ% computes 100·(x − y)/y directly into X while preserving old value y in Y (p. 27)."
+            }
+          ],
+          "result_state": {
+            "X": "Percent change Δ% = 100·(x − y)/y",
+            "Y": "Preserved base amount y"
+          },
+          "notes": "A negative result indicates a percentage decrease (p. 27)."
         },
         {
-          "type": "input",
-          "label": "Key in percentage (e.g. 14) or new/part value",
-          "explain": "Enter percentage directly as 14 (no need to convert to 0.14; p. 26)."
-        },
-        {
-          "type": "key",
-          "key_id": "PCT",
-          "lcd_preview": "42.00",
-          "explain": "Computes base × pct% (e.g. 14% of 300 = 42.00) while keeping base (300) intact in Y. Press + for markup/tax or − for discount net amount (pp. 26–27)."
-        },
-        {
-          "type": "key",
-          "key_id": "DELTA_PCT",
-          "lcd_preview": "Δ% = (new−old)/old × 100",
-          "explain": "For Percent Change: key old ENTER new, then press Δ% (wholesale ENTER retail Δ% = markup; retail ENTER wholesale Δ% = negative margin; pp. 27–28)."
-        },
-        {
-          "type": "key",
-          "key_id": "PCT_T",
-          "lcd_preview": "%T = (part / total) × 100",
-          "explain": "For Percent of Total: key total ENTER part (or sum items first, then key part), and press %T; total stays in Y so press CLx + next part + %T for multiple shares (pp. 28–29)."
+          "id": "percent_of_total",
+          "label": "Percent of Total (%T)",
+          "summary": "Compute what percentage part x is of total y (100·x/y) — preserves total y in Y for sequential items.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Key in total y (e.g. 1200)",
+              "lcd_preview": "1,200.00",
+              "explain": "Enter total amount y (Section 2, p. 28)."
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "lcd_preview": "1,200.00",
+              "explain": "Lift total y into Y."
+            },
+            {
+              "type": "input",
+              "label": "Key in part x (e.g. 300)",
+              "lcd_preview": "300.00",
+              "explain": "Enter component amount x into X."
+            },
+            {
+              "type": "key",
+              "key_id": "PCT_T",
+              "lcd_preview": "25.00",
+              "explain": "Unshifted %T computes 100·x/y into X while leaving total y in Y — press CLx then enter the next part + %T to analyze a whole budget (p. 28)!"
+            }
+          ],
+          "result_state": {
+            "X": "Share of total = 100·x/y (%)",
+            "Y": "Preserved total y"
+          },
+          "notes": "Because total y remains in Y, you can compute every line item's percentage of total without re-entering the total (p. 28)."
         }
       ],
       "result_state": {

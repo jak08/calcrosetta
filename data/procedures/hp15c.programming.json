@@ -192,84 +192,132 @@
       "prerequisites": [
         "Calculator in Program mode (g P/R) inside a labeled routine"
       ],
-      "steps": [
+      "steps": [],
+      "branches": [
         {
-          "type": "key",
-          "key_id": "G_SHIFT",
-          "explain": "Activate blue shift layer (g)."
+          "id": "comparisons",
+          "label": "Direct & Numbered Tests (g x≤y / g TEST 0–9)",
+          "summary": "Compare X against Y or 0 under the Do-if-True rule (executes next line if True, skips 1 line if False).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "G_SHIFT",
+              "explain": "Activate blue shift layer (g) (Owner's Handbook, Section 8, pp. 90–92)."
+            },
+            {
+              "type": "key",
+              "key_id": "SUB",
+              "shift": "g",
+              "function": "TEST",
+              "explain": "Invoke g TEST n (0:x≠0, 1:x>0, 2:x<0, 3:x≥0, 4:x≤0, 5:x=y, 6:x≠y, 7:x>y, 8:x<y, 9:x≥y; direct keys also exist for g x≤y on ÷ and g x=0 on ×; p. 91)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_5",
+              "lcd_preview": "018-43,30, 5",
+              "explain": "Records g TEST 5 (x = y?); executes next line if True, skips 1 line if False."
+            },
+            {
+              "type": "key",
+              "key_id": "GTO",
+              "explain": "Place a GTO branch immediately after the conditional test (pp. 90–92)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_1",
+              "lcd_preview": "019-  22  1",
+              "explain": "Branch target label (executes only when the test is True)."
+            }
+          ],
+          "result_state": {
+            "If True": "Executes next line (GTO 1)",
+            "If False": "Skips GTO 1 and continues at line + 2"
+          },
+          "notes": "g x≤y (on ÷) and g x=0 (on ×) take 1 byte instead of 2 bytes for g TEST n (p. 91)."
         },
         {
-          "type": "key",
-          "key_id": "DIV",
-          "shift": "g",
-          "function": "x≤y",
-          "lcd_preview": "017-  43 10",
-          "explain": "Direct conditional test x ≤ y (or press g × for x = 0). Follows the 'Do if True' rule: runs next line if true, skips 1 line if false (Owner's Handbook, Section 8, pp. 91–92)."
+          "id": "flags",
+          "label": "Flags (g SF / g CF / g F? 0–9)",
+          "summary": "Set, clear, and test user flags 0–7 and system flags 8 (Complex) & 9 (Overflow blink).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "G_SHIFT",
+              "explain": "Activate blue shift layer (g) (Section 8, p. 92)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_4",
+              "shift": "g",
+              "function": "SF",
+              "explain": "g SF n sets flag n (use g CF on 5 to clear flag n; p. 92)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_0",
+              "lcd_preview": "020-43, 4, 0",
+              "explain": "Sets user flag 0 to True (flags 0–7 are user flags; flag 8 enables Complex mode; flag 9 controls blinking overflow display; pp. 92, 99)."
+            },
+            {
+              "type": "key",
+              "key_id": "G_SHIFT",
+              "explain": "Activate blue shift layer (g) to test a flag."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_6",
+              "shift": "g",
+              "function": "F?",
+              "explain": "g F? n tests whether flag n is set (Do-if-True rule; p. 92)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_0",
+              "lcd_preview": "021-43, 6, 0",
+              "explain": "Executes next line if Flag 0 is set; skips 1 line if clear (p. 92)."
+            }
+          ],
+          "result_state": {
+            "Flag 0–7": "User flags",
+            "Flag 8 / 9": "Complex mode / Overflow blink indicator"
+          },
+          "notes": "Clear a blinking display after overflow with g CF 9 or pressing ← (Section 8, p. 99)."
         },
         {
-          "type": "key",
-          "key_id": "G_SHIFT",
-          "explain": "Activate blue shift layer (g) for the 10 numbered comparison tests."
-        },
-        {
-          "type": "key",
-          "key_id": "SUB",
-          "shift": "g",
-          "function": "TEST",
-          "explain": "Invoke g TEST n (0: x≠0, 1: x>0, 2: x<0, 3: x≥0, 4: x≤0, 5: x=y, 6: x≠y, 7: x>y, 8: x<y, 9: x≥y; p. 91)."
-        },
-        {
-          "type": "key",
-          "key_id": "NUM_5",
-          "lcd_preview": "018-43,30, 5",
-          "explain": "Example: g TEST 5 tests whether x = y (if true executes next line, typically a GTO branch; if false skips it)."
-        },
-        {
-          "type": "key",
-          "key_id": "GTO",
-          "explain": "Place a branch right after the conditional test to form a conditional jump or loop (pp. 90–92)."
-        },
-        {
-          "type": "key",
-          "key_id": "NUM_1",
-          "lcd_preview": "019-  22  1",
-          "explain": "Branch target label (executes only when the preceding test is True)."
-        },
-        {
-          "type": "key",
-          "key_id": "G_SHIFT",
-          "explain": "Activate blue shift layer (g) for flag operations (user flags 0–7, system flags 8–9, p. 92)."
-        },
-        {
-          "type": "key",
-          "key_id": "NUM_4",
-          "shift": "g",
-          "function": "SF",
-          "explain": "Set flag n (g SF 0..9; use g CF n to clear flag n, p. 92)."
-        },
-        {
-          "type": "key",
-          "key_id": "NUM_0",
-          "lcd_preview": "020-43, 4, 0",
-          "explain": "Sets user flag 0 to True."
-        },
-        {
-          "type": "key",
-          "key_id": "G_SHIFT",
-          "explain": "Activate blue shift layer (g)."
-        },
-        {
-          "type": "key",
-          "key_id": "NUM_6",
-          "shift": "g",
-          "function": "F?",
-          "explain": "Test whether flag n is set (Do-if-True rule: executes next line if set, skips 1 line if clear, p. 92)."
-        },
-        {
-          "type": "key",
-          "key_id": "NUM_0",
-          "lcd_preview": "021-43, 6, 0",
-          "explain": "Tests user flag 0 (system flag 8 = Complex mode, flag 9 = overflow blink, pp. 92, 99)."
+          "id": "counted_loops",
+          "label": "Counted Loops (f ISG / f DSE)",
+          "summary": "Automate FOR–NEXT loops with packed counter format ccccccc.fffii in any register.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Store loop descriptor into a register (e.g. 1.01001 STO 0 for 1 to 10 step 1)",
+              "lcd_preview": "1.0100",
+              "explain": "Format is current.final_step (ccccccc.fffii; default step = 01 when omitted; Section 9, pp. 113–115)."
+            },
+            {
+              "type": "key",
+              "key_id": "F_SHIFT",
+              "explain": "Activate gold shift layer (f) inside PRGM mode."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_6",
+              "shift": "f",
+              "function": "ISG",
+              "explain": "f ISG (on 6) increments counter by ii and SKIPS next line once current > fff (use f DSE on 5 to decrement and skip when ≤ fff; pp. 113–116)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_0",
+              "lcd_preview": "022-42, 6, 0",
+              "explain": "Place GTO loop_label on the very next line: repeats until R0 exceeds 10, then skips GTO and exits the loop cleanly!"
+            }
+          ],
+          "result_state": {
+            "R0": "Incremented (f ISG) or decremented (f DSE) counter",
+            "Loop Exit": "Skips following GTO once limit is crossed"
+          },
+          "notes": "Example: 10 STO 0 + f DSE 0 + GTO 1 loops exactly 10 times (10 → 9 → … → 0, skips GTO at 0; p. 115)."
         }
       ],
       "result_state": {

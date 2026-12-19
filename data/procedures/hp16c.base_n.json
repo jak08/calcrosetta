@@ -127,50 +127,83 @@
       "prerequisites": [
         "Integer mode active (e.g. HEX or BIN, WSIZE = 16; Handbook, Sec. 4, pp. 44–45)"
       ],
-      "steps": [
+      "steps": [],
+      "branches": [
         {
-          "type": "input",
-          "label": "Enter first operand y (e.g. 00FF in HEX or 10101100 in BIN)",
-          "lcd_preview": "00FF h",
-          "explain": "Key in the first bit pattern in the active base."
+          "id": "binary_logic",
+          "label": "Binary Logic (AND / OR / XOR)",
+          "summary": "Perform bit-by-bit AND (f ×), OR (f +), or XOR (f ÷) across all WSIZE bits of Y and X.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Enter first operand y (e.g. F0 in HEX, WSIZE=8)",
+              "lcd_preview": "F0 h",
+              "explain": "Key in the first integer word (Owner's Handbook, Section 3, pp. 44–45)."
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "lcd_preview": "F0 h",
+              "explain": "Lift first operand into Y."
+            },
+            {
+              "type": "input",
+              "label": "Enter mask/second operand x (e.g. 3C)",
+              "lcd_preview": "3C h",
+              "explain": "Key in the second operand into X."
+            },
+            {
+              "type": "key",
+              "key_id": "F",
+              "lcd_preview": "3C h  f",
+              "explain": "Press gold prefix key (f)."
+            },
+            {
+              "type": "key",
+              "key_id": "MUL",
+              "shift": "f",
+              "function": "AND",
+              "lcd_preview": "30 h",
+              "explain": "f AND (on ×) returns Y AND X; press f OR (on +) for Y OR X, or f XOR (on ÷) for Y XOR X (pp. 44–45)."
+            }
+          ],
+          "result_state": {
+            "X": "Y AND X, Y OR X, or Y XOR X (masked to WSIZE bits)",
+            "LSTx": "Second operand x"
+          },
+          "notes": "All four logic ops sit on the arithmetic column under gold f: f ÷ (XOR), f × (AND), f − (NOT), f + (OR) (p. 44)."
         },
         {
-          "type": "key",
-          "key_id": "ENTER",
-          "lcd_preview": "00FF h",
-          "explain": "Pushes y onto the stack into Y."
-        },
-        {
-          "type": "input",
-          "label": "Enter second operand / mask x (e.g. 0F0F in HEX)",
-          "lcd_preview": "0F0F h",
-          "explain": "Key in the second operand into X."
-        },
-        {
-          "type": "key",
-          "key_id": "F",
-          "explain": "Press gold prefix key (f) for bitwise Boolean functions."
-        },
-        {
-          "type": "key",
-          "key_id": "MUL",
-          "shift": "f",
-          "function": "AND",
-          "lcd_preview": "000F h",
-          "explain": "Computes y AND x bit-by-bit (drops stack, saves x in LAST X). For OR press f OR (on +); for XOR press f XOR (on ÷) (pp. 44–45)."
-        },
-        {
-          "type": "key",
-          "key_id": "F",
-          "explain": "Press gold prefix key (f) to invert all bits in X (unary bitwise NOT)."
-        },
-        {
-          "type": "key",
-          "key_id": "SUB",
-          "shift": "f",
-          "function": "NOT",
-          "lcd_preview": "FFF0 h",
-          "explain": "f NOT inverts every bit within the current word size (1's complement of X; in 2's Complement mode this equals −(x + 1); pp. 44–45)."
+          "id": "unary_not",
+          "label": "Bitwise Complement (f NOT)",
+          "summary": "Invert every bit of X across the active WSIZE word width (one's complement).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Enter word x (e.g. 30 in HEX, WSIZE=8)",
+              "lcd_preview": "30 h",
+              "explain": "Key in the word to complement (Section 3, p. 45)."
+            },
+            {
+              "type": "key",
+              "key_id": "F",
+              "lcd_preview": "30 h  f",
+              "explain": "Press gold prefix key (f)."
+            },
+            {
+              "type": "key",
+              "key_id": "SUB",
+              "shift": "f",
+              "function": "NOT",
+              "lcd_preview": "CF h",
+              "explain": "f NOT (on −) flips all WSIZE bits of X (30 h → CF h in 8-bit mode; independent of 1's/2's/UNSGN mode; p. 45)."
+            }
+          ],
+          "result_state": {
+            "X": "Bitwise 1's complement ~X across WSIZE bits",
+            "LSTx": "Original word"
+          },
+          "notes": "In 2's complement mode, CHS negates (−x = ~x + 1), whereas f NOT always performs pure bitwise inversion (~x) (p. 45)."
         }
       ],
       "result_state": {
@@ -185,70 +218,147 @@
       "prerequisites": [
         "Integer mode active (BIN or HEX recommended); single-bit shifts/rotates act on X, multi-bit rotates take word in Y and count n in X (Handbook, Sec. 4, pp. 46–50)"
       ],
-      "steps": [
+      "steps": [],
+      "branches": [
         {
-          "type": "input",
-          "label": "Enter bit pattern into X (e.g. 10101100 in BIN with WSIZE = 8)",
-          "lcd_preview": "10101100 b",
-          "explain": "Key in the binary or hex word to shift or rotate."
+          "id": "logical_shifts",
+          "label": "Logical Shifts (f SL / f SR)",
+          "summary": "Shift X left or right by 1 bit, filling vacated bit with 0 and moving shifted-out bit into Carry (C).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Enter word into X (e.g. 10101100 in BIN, WSIZE=8)",
+              "lcd_preview": "10101100 b",
+              "explain": "Key in the bit pattern to shift (Section 3, pp. 46–47)."
+            },
+            {
+              "type": "key",
+              "key_id": "F",
+              "lcd_preview": "10101100 b  f",
+              "explain": "Press gold prefix key (f)."
+            },
+            {
+              "type": "key",
+              "key_id": "HEX_A",
+              "shift": "f",
+              "function": "SL",
+              "lcd_preview": "01011000 b  C",
+              "explain": "f SL (on A) shifts left 1 bit (0 → LSB, MSB → Carry C); use f SR (on B) to shift right 1 bit logically (0 → MSB, LSB → C; pp. 46–47)."
+            }
+          ],
+          "result_state": {
+            "X": "Logically shifted word (0-filled)",
+            "Flag 4 (C)": "Bit shifted out of the word"
+          },
+          "hidden_registers_used": [
+            "Flag 4 (C)"
+          ],
+          "notes": "Logical shifts always zero-fill and never preserve the sign bit (pp. 46–47)."
         },
         {
-          "type": "key",
-          "key_id": "F",
-          "explain": "Press gold prefix key (f) for logical shifts and non-carry rotates."
+          "id": "arithmetic_shift_lj",
+          "label": "Arithmetic Shift & Left-Justify (g ASR / g LJ)",
+          "summary": "Sign-preserving right shift (g ASR) or normalize MSB to 1 while counting shifts (g LJ).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Enter signed word into X (e.g. 10101100 b, WSIZE=8)",
+              "lcd_preview": "10101100 b",
+              "explain": "Key in the word (Section 3, p. 47)."
+            },
+            {
+              "type": "key",
+              "key_id": "G",
+              "lcd_preview": "10101100 b  g",
+              "explain": "Press blue prefix key (g)."
+            },
+            {
+              "type": "key",
+              "key_id": "HEX_B",
+              "shift": "g",
+              "function": "ASR",
+              "lcd_preview": "11010110 b",
+              "explain": "g ASR (on B) shifts right 1 bit while copying the sign bit (MSB stays 1, LSB → C); press g LJ (on A) to left-justify X (lifts stack with justified word in Y and shift count in X; p. 47)."
+            }
+          ],
+          "result_state": {
+            "X (g ASR)": "Sign-extended right-shifted word",
+            "Y, X (g LJ)": "Left-justified word in Y, shift count in X"
+          },
+          "hidden_registers_used": [
+            "Flag 4 (C)"
+          ],
+          "notes": "g ASR divides signed 2's-complement numbers by 2 while keeping negative signs intact (p. 47)."
         },
         {
-          "type": "key",
-          "key_id": "HEX_A",
-          "shift": "f",
-          "function": "SL",
-          "lcd_preview": "01011000 b  C",
-          "explain": "f SL shifts left 1 bit, shifting 0 into LSB and the old MSB into Carry (Flag 4 / C annunciator). Press f SR (on B) to shift right 1 bit logically (pp. 46–47)."
+          "id": "single_rotates",
+          "label": "1-Bit Rotates (f RL/RR & g RLC/RRC)",
+          "summary": "Rotate X by 1 bit directly (f RL / f RR) or through the Carry flag (g RLC / g RRC).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Enter word into X (e.g. 10101100 b, WSIZE=8)",
+              "lcd_preview": "10101100 b",
+              "explain": "Key in the word to rotate (Section 3, pp. 48–49)."
+            },
+            {
+              "type": "key",
+              "key_id": "F",
+              "lcd_preview": "10101100 b  f",
+              "explain": "Press f for non-carry rotate (or g for rotate THROUGH Carry: g RLC on C, g RRC on D)."
+            },
+            {
+              "type": "key",
+              "key_id": "HEX_C",
+              "shift": "f",
+              "function": "RL",
+              "lcd_preview": "01011001 b  C",
+              "explain": "f RL (on C) rotates left 1 bit (MSB wraps to LSB and copies to C; f RR on D rotates right; g RLC/g RRC include C as an extra bit; pp. 48–49)."
+            }
+          ],
+          "result_state": {
+            "X": "Rotated word",
+            "Flag 4 (C)": "Bit rotated out of MSB/LSB"
+          },
+          "hidden_registers_used": [
+            "Flag 4 (C)"
+          ],
+          "notes": "g RLC / g RRC form a (WSIZE+1)-bit ring through the Carry flag—essential for multi-word shifts (p. 48)."
         },
         {
-          "type": "key",
-          "key_id": "G",
-          "explain": "Press blue prefix key (g) for arithmetic shift right (ASR), left-justify (LJ), or rotates through Carry (RLC / RRC)."
-        },
-        {
-          "type": "key",
-          "key_id": "HEX_B",
-          "shift": "g",
-          "function": "ASR",
-          "lcd_preview": "00101100 b",
-          "explain": "g ASR shifts right 1 bit while preserving the sign bit (MSB stays copied; LSB shifts into C). Press g LJ (on A) to left-justify X—lifts stack with justified word in Y and shift count in X (p. 47)."
-        },
-        {
-          "type": "key",
-          "key_id": "F",
-          "explain": "Press gold prefix key (f) for 1-bit rotates (f RL on C, f RR on D) or n-bit rotates (f RLn on E, f RRn on F)."
-        },
-        {
-          "type": "key",
-          "key_id": "HEX_C",
-          "shift": "f",
-          "function": "RL",
-          "lcd_preview": "01011000 b",
-          "explain": "f RL rotates X left 1 bit (MSB wraps to LSB and copies to C; f RR on D rotates right). For 9/17/33-bit rotation THROUGH the Carry flag, use g RLC (on C) or g RRC (on D) (pp. 48–49)."
-        },
-        {
-          "type": "key",
-          "key_id": "ENTER",
-          "lcd_preview": "01011000 b",
-          "explain": "To rotate by multiple bits at once, push the word into Y and key the rotation count n into X (e.g. 4)."
-        },
-        {
-          "type": "key",
-          "key_id": "F",
-          "explain": "Press gold prefix key (f) for multi-bit rotate (or g for multi-bit rotate through Carry)."
-        },
-        {
-          "type": "key",
-          "key_id": "HEX_E",
-          "shift": "f",
-          "function": "RLn",
-          "lcd_preview": "10000101 b",
-          "explain": "f RLn rotates Y left by |X| bits (f RRn on F rotates right; g RLCn / g RRCn rotate through Carry), dropping the stack with the result in X (p. 49)."
+          "id": "multi_bit_rotates",
+          "label": "Multi-Bit Rotates (f RLn / RRn & g RLCn / RRCn)",
+          "summary": "Rotate Y by X bit positions at once (e.g. nibble/byte swaps).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Enter word y, ENTER, bit count n (e.g. 58 h ENTER 4)",
+              "lcd_preview": "4 h",
+              "explain": "Push target word into Y and rotation count n into X (Section 3, p. 49)."
+            },
+            {
+              "type": "key",
+              "key_id": "F",
+              "lcd_preview": "4 h  f",
+              "explain": "Press f for f RLn/f RRn (or g for g RLCn/g RRCn through Carry)."
+            },
+            {
+              "type": "key",
+              "key_id": "HEX_E",
+              "shift": "f",
+              "function": "RLn",
+              "lcd_preview": "85 h",
+              "explain": "f RLn (on E) rotates Y left by X bits (f RRn on F rotates right; g RLCn / g RRCn rotate through Carry; p. 49)."
+            }
+          ],
+          "result_state": {
+            "X": "Y rotated by n bits (stack drops)",
+            "Flag 4 (C)": "Last bit rotated out"
+          },
+          "hidden_registers_used": [
+            "Flag 4 (C)"
+          ],
+          "notes": "Fast byte/nibble swap in 8-bit HEX: key byte ENTER 4 f RLn (p. 49)."
         }
       ],
       "result_state": {
@@ -265,50 +375,102 @@
       "prerequisites": [
         "Bits are 0-indexed from LSB (bit 0) to MSB (bit WSIZE − 1); Y holds the word and X holds the bit index for SB, CB, and B? (Handbook, Sec. 4, pp. 50–52, 89)"
       ],
-      "steps": [
+      "steps": [],
+      "branches": [
         {
-          "type": "input",
-          "label": "Enter word into X (e.g. 10100000 in BIN or 00A0 in HEX)",
-          "lcd_preview": "10100000 b",
-          "explain": "Enter the target bit pattern."
+          "id": "set_clear_bit",
+          "label": "Set / Clear Bit (f SB / f CB)",
+          "summary": "Set bit n of Y to 1 (f SB) or clear bit n of Y to 0 (f CB), where 0 = LSB.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Enter word into Y, ENTER, bit index n into X (e.g. 10100000 b ENTER 11 b)",
+              "lcd_preview": "11 b",
+              "explain": "Push target word into Y and bit number n (0 = LSB .. WSIZE−1; 11 b = 3) into X (Section 3, pp. 50–51)."
+            },
+            {
+              "type": "key",
+              "key_id": "F",
+              "lcd_preview": "11 b  f",
+              "explain": "Press gold prefix key (f)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_4",
+              "shift": "f",
+              "function": "SB",
+              "lcd_preview": "10101000 b",
+              "explain": "f SB (on 4) sets bit n of Y to 1 and drops stack into X; use f CB (on 5) to clear bit n to 0 (pp. 50–51)."
+            }
+          ],
+          "result_state": {
+            "X": "Modified word with bit n set (f SB) or cleared (f CB)"
+          },
+          "notes": "Bit indices are entered in the currently active base (e.g., 10 in HEX is bit 16, not bit 10; p. 50)."
         },
         {
-          "type": "key",
-          "key_id": "ENTER",
-          "lcd_preview": "10100000 b",
-          "explain": "Pushes the target word into Y."
+          "id": "test_bit",
+          "label": "Test Bit (f B?)",
+          "summary": "Test whether bit n of Y is 1 (Do-if-True skip rule in programs).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Enter word into Y, ENTER, bit index n into X",
+              "lcd_preview": "11 b",
+              "explain": "Place word in Y and bit index n (0..WSIZE−1) in X (Section 3, p. 51; Section 6, p. 89)."
+            },
+            {
+              "type": "key",
+              "key_id": "F",
+              "lcd_preview": "11 b  f",
+              "explain": "Press gold prefix key (f)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_6",
+              "shift": "f",
+              "function": "B?",
+              "lcd_preview": "11 b",
+              "explain": "f B? (on 6) tests if bit n of Y is 1: executes next program line if 1, skips 1 line if 0 (does NOT alter stack; pp. 51, 89)."
+            }
+          ],
+          "result_state": {
+            "Stack": "Unchanged (Y and X preserved)",
+            "Program Flow": "Executes next line if bit n = 1, skips 1 line if 0"
+          },
+          "notes": "Because f B? leaves Y and X intact, you can chain multiple bit tests cleanly (p. 51)."
         },
         {
-          "type": "input",
-          "label": "Enter bit number n (0 = LSB .. WSIZE − 1, e.g. 11 in BIN = bit 3)",
-          "lcd_preview": "11 b",
-          "explain": "Key in the bit index in the active base (e.g. 11 b = 3 d targets bit 3)."
-        },
-        {
-          "type": "key",
-          "key_id": "F",
-          "explain": "Press gold prefix key (f) to set, clear, or test bit n of Y."
-        },
-        {
-          "type": "key",
-          "key_id": "NUM_4",
-          "shift": "f",
-          "function": "SB",
-          "lcd_preview": "10101000 b",
-          "explain": "f SB sets bit n of Y to 1 and drops the stack into X. Press f CB (on 5) to clear bit n to 0, or f B? (on 6) inside a program to test if bit n of Y is 1 (Do-if-True, skip next line if 0; pp. 50–51, 89)."
-        },
-        {
-          "type": "key",
-          "key_id": "G",
-          "explain": "Press blue prefix key (g) to count total 1-bits (population count / Hamming weight) in X."
-        },
-        {
-          "type": "key",
-          "key_id": "NUM_7",
-          "shift": "g",
-          "function": "#B",
-          "lcd_preview": "11 b",
-          "explain": "g #B counts the number of 1-bits in X (e.g. 3 → 11 b) and saves the original bit pattern in LAST X (p. 52)."
+          "id": "popcount",
+          "label": "Count 1-Bits / Popcount (g #B)",
+          "summary": "Compute the Hamming weight (number of set 1-bits) in X.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Enter word into X (e.g. 10101000 b)",
+              "lcd_preview": "10101000 b",
+              "explain": "Place the bit pattern to count in X (Section 3, p. 52)."
+            },
+            {
+              "type": "key",
+              "key_id": "G",
+              "lcd_preview": "10101000 b  g",
+              "explain": "Press blue prefix key (g)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_7",
+              "shift": "g",
+              "function": "#B",
+              "lcd_preview": "11 b",
+              "explain": "g #B (on 7) replaces X with the count of 1-bits (3 → 11 b) and saves the original word in LAST X (p. 52)."
+            }
+          ],
+          "result_state": {
+            "X": "Population count (number of 1-bits, in current base)",
+            "LSTx": "Original bit pattern"
+          },
+          "notes": "Useful for parity checks (count mod 2) and Hamming distance (XOR then g #B; p. 52)."
         }
       ],
       "result_state": {

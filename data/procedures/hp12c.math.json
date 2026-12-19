@@ -9,66 +9,94 @@
       "prerequisites": [
         "HP-12C has natural log/exponential (g LN, g eˣ), powers/roots (yˣ, g √x, 1/x), integer/fractional parts (g INTG, g FRAC), internal rounding (f RND), and factorial (g n!), but no base-10 LOG or trig keys (User's Guide, Sec. 7, pp. 83–85)"
       ],
-      "steps": [
+      "steps": [],
+      "branches": [
         {
-          "type": "input",
-          "label": "Enter positive value x (e.g. 2.5)",
-          "lcd_preview": "2.50",
-          "explain": "Key in the number into X (p. 83)."
+          "id": "natural_log_exp",
+          "label": "Natural Log & eˣ",
+          "summary": "Compute ln(x) via g LN or exponential eˣ via g eˣ (ideal for continuous compounding).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Enter value x (e.g. 20 for LN, or 0.08 for eˣ)",
+              "lcd_preview": "20.00",
+              "explain": "Enter argument x into X (HP-12C Owner's Handbook, Section 6, pp. 86–87)."
+            },
+            {
+              "type": "key",
+              "key_id": "G",
+              "lcd_preview": "20.00 g",
+              "explain": "Activate blue shift layer (g)."
+            },
+            {
+              "type": "key",
+              "key_id": "PCT_T",
+              "shift": "g",
+              "function": "LN",
+              "lcd_preview": "3.00",
+              "explain": "g LN computes ln(x); use g eˣ (on 1/x) for eˣ (for log₁₀(x), compute x g LN 10 g LN ÷; pp. 86–87)."
+            }
+          ],
+          "result_state": {
+            "X": "ln(x) (or eˣ via g 1/x)",
+            "LSTx": "Original x"
+          },
+          "notes": "HP-12C provides natural log (g LN) and eˣ (g 1/x); compute base-10 logs via ln(x)/ln(10) (pp. 86–87)."
         },
         {
-          "type": "key",
-          "key_id": "G",
-          "lcd_preview": "2.50",
-          "explain": "Press blue prefix key (g) for g LN, g eˣ, g √x, g INTG, g FRAC, or g n!."
+          "id": "powers_roots",
+          "label": "Powers, Roots & Factorial (yˣ / √x / n!)",
+          "summary": "Compute yˣ, nth roots y^(1/x), square root g √x, reciprocal 1/x, or factorial g n!.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Enter base y, ENTER, exponent x (e.g. 1.05 ENTER 10)",
+              "lcd_preview": "10.00",
+              "explain": "Push base y into Y and exponent x into X (press 1/x before yˣ for nth root; Section 6, pp. 85–86)."
+            },
+            {
+              "type": "key",
+              "key_id": "YX",
+              "lcd_preview": "1.63",
+              "explain": "Computes yˣ (use g √x on yˣ for square root, 1/x for reciprocal, or g n! on 3 for integer factorial up to 69!; pp. 85–88)."
+            }
+          ],
+          "result_state": {
+            "X": "yˣ (or √x / 1/x / n!)",
+            "LSTx": "Exponent x"
+          },
+          "notes": "For compound growth factor (1+r)ⁿ or CAGR (FV/PV)^(1/n)−1, yˣ + 1/x is the fastest non-TVM shortcut (p. 86)."
         },
         {
-          "type": "key",
-          "key_id": "PCT_T",
-          "shift": "g",
-          "function": "LN",
-          "lcd_preview": "0.92",
-          "explain": "g LN computes natural logarithm ln(2.5) = 0.9163 (press g eˣ on 1/x for antilog eˣ; for log₁₀(x), divide g LN by 10 g LN ÷; p. 83)."
-        },
-        {
-          "type": "input",
-          "label": "For powers yˣ (and nth roots): enter base y, ENTER, exponent x (e.g. 2 ENTER 3 1/x)",
-          "lcd_preview": "0.33",
-          "explain": "Place base in Y and exponent in X (use 1/x for nth roots like 2^(1/3); p. 85)."
-        },
-        {
-          "type": "key",
-          "key_id": "YX",
-          "lcd_preview": "1.26",
-          "explain": "Computes yˣ (2^(1/3) = 1.26; press g √x on yˣ for square root, or unshifted 1/x for reciprocal; pp. 83, 85)."
-        },
-        {
-          "type": "key",
-          "key_id": "G",
-          "lcd_preview": "123.45",
-          "explain": "Press blue prefix key (g) to extract integer or fractional parts (both alter internal X; recover original with g LSTx; pp. 83–84)."
-        },
-        {
-          "type": "key",
-          "key_id": "PCT",
-          "shift": "g",
-          "function": "INTG",
-          "lcd_preview": "123.00",
-          "explain": "g INTG strips fractional digits leaving integer part 123 (press g FRAC on Δ% for fractional part 0.45, or g n! on 3 for factorial up to 69!; pp. 83–84)."
-        },
-        {
-          "type": "key",
-          "key_id": "F",
-          "lcd_preview": "123.46",
-          "explain": "Press gold prefix key (f) to round internal 10-digit X to the displayed decimal places (essential before comparing currency totals; p. 83)."
-        },
-        {
-          "type": "key",
-          "key_id": "PMT",
-          "shift": "f",
-          "function": "RND",
-          "lcd_preview": "123.46",
-          "explain": "f RND permanently rounds the internal mantissa in X to match the currently displayed decimal places (e.g. f 2 cents; p. 83)."
+          "id": "parts_rounding",
+          "label": "Parts & Rounding (INTG / FRAC / RND)",
+          "summary": "Extract integer part (g INTG), fractional part (g FRAC), or permanently round internal precision to displayed cents (f RND).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Enter decimal value (e.g. 123.4567)",
+              "lcd_preview": "123.46",
+              "explain": "Enter x into the X-register (Section 6, pp. 84–85)."
+            },
+            {
+              "type": "key",
+              "key_id": "F",
+              "lcd_preview": "123.46 f",
+              "explain": "Press f for RND (or press g for INTG on % / FRAC on Δ%)."
+            },
+            {
+              "type": "key",
+              "key_id": "PMT",
+              "shift": "f",
+              "function": "RND",
+              "lcd_preview": "123.46",
+              "explain": "f RND rounds the internal 10-digit mantissa to match the displayed decimal places (essential before summing rounded currency amounts; use g INTG or g FRAC to split parts; pp. 84–85)."
+            }
+          ],
+          "result_state": {
+            "X": "Rounded value (f RND), integer part (g INTG), or fractional part (g FRAC)"
+          },
+          "notes": "Press f PREFIX (ENTER) briefly to inspect all 10 internal mantissa digits without altering X (p. 72)."
         }
       ],
       "result_state": {

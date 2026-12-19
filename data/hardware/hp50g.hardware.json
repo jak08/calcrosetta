@@ -34,7 +34,8 @@
       "RAD",
       "XYZ",
       "RPN"
-    ]
+    ],
+    "text_align": "stack"
   },
   "shift_layers": {
     "left": {

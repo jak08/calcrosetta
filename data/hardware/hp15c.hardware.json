@@ -35,7 +35,8 @@
       "GRAD",
       "C",
       "PRGM"
-    ]
+    ],
+    "text_align": "right"
   },
   "shift_layers": {
     "f": {

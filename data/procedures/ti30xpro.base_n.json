@@ -89,53 +89,109 @@
           "type": "key",
           "key_id": "MODE",
           "lcd_preview": "REAL  a+bi  r∠θ\nDEC HEX [BIN] OCT\nMATHPRINT CLASSIC",
-          "explain": "Scroll down 4 rows, select BIN (or HEX/OCT/DEC), press enter, then 2nd quit (pp. 3, 61)."
+          "explain": "Select BIN, HEX, OCT, or DEC in MODE, press enter, then 2nd quit (Guidebook, pp. 3, 61)."
+        }
+      ],
+      "branches": [
+        {
+          "id": "binary_logic",
+          "label": "Binary Logic (and / or / xor / xnor / nand)",
+          "summary": "Combine two integers with infix bitwise operators via 2nd base-n ◄ LOGIC.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Enter first integer operand (e.g. 1111 in BIN)",
+              "lcd_preview": "1111_",
+              "explain": "Type the left operand (p. 61)."
+            },
+            {
+              "type": "key",
+              "key_id": "SECOND",
+              "explain": "Press blue 2nd shift key."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_9",
+              "shift": "2nd",
+              "function": "base-n",
+              "explain": "Opens the base-n menu (p. 61)."
+            },
+            {
+              "type": "key",
+              "key_id": "LEFT",
+              "lcd_preview": "CONVR  TYPE  [LOGIC]\n1:and  2:or  3:xor\n4:xnor 5:not( 6:2's(\n7:nand",
+              "explain": "Press ◄ to open LOGIC: 1:and, 2:or, 3:xor, 4:xnor, 7:nand (p. 61)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_1",
+              "lcd_preview": "DEG  B  MATHPRINT\n1111 and _",
+              "explain": "Select 1:and (or 2:or, 3:xor, 4:xnor, 7:nand; p. 61)."
+            },
+            {
+              "type": "input",
+              "label": "Enter second operand (e.g. 1010)",
+              "lcd_preview": "1111 and 1010",
+              "explain": "Type the right operand."
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "lcd_preview": "DEG  B  MATHPRINT\n1111 and 1010\n           1010b",
+              "explain": "Evaluates 1111 AND 1010 = 1010b (under EOS priority, and/nand bind tighter than or/xor/xnor; pp. 8, 61–62)."
+            }
+          ],
+          "result_state": {
+            "Ans": "32-bit bitwise logical result"
+          },
+          "notes": "In HEX mode, enter hex digits A–F via 2nd + 1..6 (pp. 60–61)."
         },
         {
-          "type": "input",
-          "label": "Enter first integer operand (e.g. 1111 in BIN mode)",
-          "explain": "Key in the left operand of the bitwise operation (p. 61)."
-        },
-        {
-          "type": "key",
-          "key_id": "SECOND",
-          "explain": "Press blue 2nd shift key."
-        },
-        {
-          "type": "key",
-          "key_id": "NUM_9",
-          "shift": "2nd",
-          "function": "base-n",
-          "explain": "Opens the base-n menu (p. 61)."
-        },
-        {
-          "type": "key",
-          "key_id": "LEFT",
-          "lcd_preview": "CONVR  TYPE  [LOGIC]\n1:and  2:or  3:xor\n4:xnor 5:not( 6:2's(\n7:nand",
-          "explain": "Press ◄ to jump directly to the LOGIC tab: 1:and, 2:or, 3:xor, 4:xnor, 5:not(, 6:2's( (two's complement), 7:nand (p. 61)."
-        },
-        {
-          "type": "key",
-          "key_id": "NUM_1",
-          "lcd_preview": "DEG  B  MATHPRINT\n1111 and _",
-          "explain": "Selects 1:and (or choose 2:or, 3:xor, 4:xnor, 7:nand for binary operators; p. 61)."
-        },
-        {
-          "type": "input",
-          "label": "Enter second operand (e.g. 1010)",
-          "explain": "Key in the right operand (p. 61)."
-        },
-        {
-          "type": "key",
-          "key_id": "ENTER",
-          "lcd_preview": "DEG  B  MATHPRINT\n1111 and 1010\n           1010b",
-          "explain": "Evaluates 1111 AND 1010 = 1010b (1111 OR 1010 = 1111b; 11111 XOR 10101 = 1010b; pp. 61–62)."
-        },
-        {
-          "type": "note",
-          "label": "Unary Bitwise not( and 2's Complement 2's(",
-          "lcd_preview": "DEG  H  MATHPRINT\n2's(FF)  FFFFFF01h\nnot(ans)       FEh",
-          "explain": "For unary complement in HEX mode, choose 2nd base-n ◄ 6:2's( (or 5:not( ), enter the hex operand (e.g. 2nd F 2nd F ) ), and press enter. Under EOS priority, and/nand (level 10) bind tighter than or/xor/xnor (level 11) (pp. 8, 61–62)."
+          "id": "unary_not_twos",
+          "label": "Unary not( & 2's Complement 2's(",
+          "summary": "Compute 32-bit one's complement not(x) or two's complement negation 2's(x).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "SECOND",
+              "explain": "Press blue 2nd shift key."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_9",
+              "shift": "2nd",
+              "function": "base-n",
+              "explain": "Opens the base-n menu (p. 61)."
+            },
+            {
+              "type": "key",
+              "key_id": "LEFT",
+              "lcd_preview": "CONVR  TYPE  [LOGIC]\n1:and  2:or  3:xor\n4:xnor 5:not( 6:2's(\n7:nand",
+              "explain": "Press ◄ to open the LOGIC tab (p. 61)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_6",
+              "lcd_preview": "2's(_",
+              "explain": "Select 6:2's( for two's complement negation or 5:not( for bitwise complement (p. 61)."
+            },
+            {
+              "type": "input",
+              "label": "Enter operand and ) (e.g. FF ) in HEX)",
+              "lcd_preview": "2's(FF)",
+              "explain": "Type the integer operand and close parenthesis."
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "lcd_preview": "DEG  H  MATHPRINT\n2's(FF)\n       FFFFFF01h",
+              "explain": "Evaluates 32-bit two's complement (2's(FF) = FFFFFF01h; not(FF) = FFFFFF00h; p. 62)."
+            }
+          ],
+          "result_state": {
+            "Ans": "32-bit one's complement not(x) or two's complement 2's(x)"
+          },
+          "notes": "TI-30X Pro works in 32-bit signed two's-complement integers for HEX/BIN/OCT (p. 60)."
         }
       ],
       "result_state": {

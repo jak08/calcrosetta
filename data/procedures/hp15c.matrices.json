@@ -59,68 +59,154 @@
       "prerequisites": [
         "Target matrix already dimensioned via f DIM A..E (e.g. 2 × 3)"
       ],
-      "steps": [
+      "steps": [],
+      "branches": [
         {
-          "type": "key",
-          "key_id": "F_SHIFT",
-          "explain": "Activate gold shift layer (f)."
+          "id": "auto_step_user",
+          "label": "Auto-Step (f USER mode)",
+          "summary": "Fastest for populating an entire matrix in row-major order — R0 and R1 increment automatically.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "F_SHIFT",
+              "explain": "Activate gold shift layer (f)."
+            },
+            {
+              "type": "key",
+              "key_id": "CHS",
+              "shift": "f",
+              "function": "MATRIX",
+              "explain": "Open MATRIX command prefix (Owner's Handbook, Section 12, p. 143)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_1",
+              "lcd_preview": "1.0000",
+              "explain": "f MATRIX 1 sets row pointer R0 = 1 and column pointer R1 = 1 (pp. 143–144)."
+            },
+            {
+              "type": "key",
+              "key_id": "F_SHIFT",
+              "explain": "Activate gold shift layer (f)."
+            },
+            {
+              "type": "key",
+              "key_id": "RCL",
+              "shift": "f",
+              "function": "USER",
+              "lcd_preview": "1.0000 USER",
+              "explain": "Turn on USER mode so R0 and R1 auto-increment across each row after every STO or RCL (p. 144)."
+            },
+            {
+              "type": "input",
+              "label": "Key in element aᵢⱼ",
+              "explain": "Enter the next element value in row-major order (a₁₁, a₁₂, …, aₘₙ)."
+            },
+            {
+              "type": "key",
+              "key_id": "STO",
+              "explain": "Begin storing the element into the matrix."
+            },
+            {
+              "type": "key",
+              "key_id": "SQRT",
+              "shift": "f",
+              "function": "A",
+              "lcd_preview": "A   1,1",
+              "explain": "Store X at (R0, R1) of matrix A (hold briefly to view 'A row,col'); repeat input + STO A for every element (p. 144)."
+            },
+            {
+              "type": "key",
+              "key_id": "F_SHIFT",
+              "explain": "Activate gold shift layer (f) after the last element wraps R0, R1 back to 1."
+            },
+            {
+              "type": "key",
+              "key_id": "RCL",
+              "shift": "f",
+              "function": "USER",
+              "lcd_preview": "6.0000",
+              "explain": "Deactivate USER mode when finished entering elements (p. 158)."
+            }
+          ],
+          "result_state": {
+            "Matrix A": "Populated in row-major order",
+            "R0, R1": "Automatically reset to (1, 1) after the final element"
+          },
+          "hidden_registers_used": [
+            "R0",
+            "R1"
+          ],
+          "notes": "Remember to turn f USER off when finished so keys A–E return to normal √x, eˣ, 10ˣ, yˣ, 1/x operation (p. 158)."
         },
         {
-          "type": "key",
-          "key_id": "CHS",
-          "shift": "f",
-          "function": "MATRIX",
-          "explain": "Open MATRIX command prefix (Owner's Handbook, Section 12, p. 143)."
-        },
-        {
-          "type": "key",
-          "key_id": "NUM_1",
-          "lcd_preview": "1.0000",
-          "explain": "f MATRIX 1 sets row pointer R0 = 1 and column pointer R1 = 1 (pp. 143–144)."
-        },
-        {
-          "type": "key",
-          "key_id": "F_SHIFT",
-          "explain": "Activate gold shift layer (f)."
-        },
-        {
-          "type": "key",
-          "key_id": "RCL",
-          "shift": "f",
-          "function": "USER",
-          "lcd_preview": "1.0000 USER",
-          "explain": "Turn on USER mode so R0 and R1 auto-increment across each row after every STO or RCL (p. 144)."
-        },
-        {
-          "type": "input",
-          "label": "Key in element aᵢⱼ",
-          "explain": "Enter the next element value in row-major order (a₁₁, a₁₂, …, aₘₙ)."
-        },
-        {
-          "type": "key",
-          "key_id": "STO",
-          "explain": "Begin storing the element into the matrix."
-        },
-        {
-          "type": "key",
-          "key_id": "SQRT",
-          "shift": "f",
-          "function": "A",
-          "lcd_preview": "A   1,1",
-          "explain": "Store X at (R0, R1) of matrix A (hold briefly to view 'A row,col'); repeat input + STO A for every element (p. 144)."
-        },
-        {
-          "type": "key",
-          "key_id": "F_SHIFT",
-          "explain": "Activate gold shift layer (f) after the last element wraps R0, R1 back to 1."
-        },
-        {
-          "type": "key",
-          "key_id": "RCL",
-          "shift": "f",
-          "function": "USER",
-          "lcd_preview": "6.0000",
-          "explain": "Deactivate USER mode when finished entering elements (p. 158)."
+          "id": "manual_r0_r1",
+          "label": "Manual R0/R1 Indexing",
+          "summary": "Best for editing or inspecting a specific cell (i, j) without stepping through the whole matrix.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Key in row index i (e.g. 2)",
+              "lcd_preview": "2.0000",
+              "explain": "Enter target row number i (1..m; Owner's Handbook, Section 12, p. 145)."
+            },
+            {
+              "type": "key",
+              "key_id": "STO",
+              "explain": "Store row index into R0."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_0",
+              "lcd_preview": "2.0000",
+              "explain": "R0 now holds row pointer i."
+            },
+            {
+              "type": "input",
+              "label": "Key in col index j (e.g. 3)",
+              "lcd_preview": "3.0000",
+              "explain": "Enter target column number j (1..n)."
+            },
+            {
+              "type": "key",
+              "key_id": "STO",
+              "explain": "Store column index into R1."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_1",
+              "lcd_preview": "3.0000",
+              "explain": "R1 now holds column pointer j (USER mode stays OFF, so pointers will not move automatically; p. 145)."
+            },
+            {
+              "type": "input",
+              "label": "Key in element value aᵢⱼ",
+              "lcd_preview": "7.5000",
+              "explain": "Enter the value to store at (R0, R1)."
+            },
+            {
+              "type": "key",
+              "key_id": "STO",
+              "explain": "Begin store into matrix A."
+            },
+            {
+              "type": "key",
+              "key_id": "SQRT",
+              "shift": "f",
+              "function": "A",
+              "lcd_preview": "A   2,3",
+              "explain": "Stores X at element (R0, R1) of A without changing R0 or R1 (press RCL A to inspect without modifying; pp. 145–146)."
+            }
+          ],
+          "result_state": {
+            "aᵢⱼ": "Updated at exact coordinates (R0, R1)",
+            "R0, R1": "Unchanged (USER mode OFF)"
+          },
+          "hidden_registers_used": [
+            "R0",
+            "R1"
+          ],
+          "notes": "Alternative stack shortcut that doesn't touch R0/R1 at all: push val ENTER row ENTER col then press STO g A (or row ENTER col RCL g A to read; pp. 146–147)."
         }
       ],
       "result_state": {
@@ -441,69 +527,120 @@
       "prerequisites": [
         "Matrices dimensioned and populated in A–E; recall matrix descriptors into X (and Y) via RCL MATRIX A..E (Owner's Handbook, Sec. 12, pp. 151–160)"
       ],
-      "steps": [
+      "steps": [],
+      "branches": [
         {
-          "type": "input",
-          "label": "Recall descriptor of matrix A into X (RCL MATRIX A)",
-          "lcd_preview": "A   2  3",
-          "explain": "Place the target matrix descriptor in X (p. 151)."
+          "id": "transpose",
+          "label": "Transpose (f MATRIX 4)",
+          "summary": "Transpose matrix A in place (m×n → n×m) without using a second matrix.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Recall matrix descriptor into X (e.g. RCL MATRIX A)",
+              "lcd_preview": "A   2  3",
+              "explain": "Place descriptor of matrix A in X (Owner's Handbook, Section 12, p. 152)."
+            },
+            {
+              "type": "key",
+              "key_id": "F_SHIFT",
+              "lcd_preview": "A   2  3  f",
+              "explain": "Activate gold shift layer (f)."
+            },
+            {
+              "type": "key",
+              "key_id": "CHS",
+              "shift": "f",
+              "function": "MATRIX",
+              "explain": "Open MATRIX prefix."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_4",
+              "lcd_preview": "A   3  2",
+              "explain": "f MATRIX 4 transposes matrix A in place (2×3 → 3×2; p. 152)."
+            }
+          ],
+          "result_state": {
+            "Matrix A": "Transposed in place (Aᵀ)"
+          },
+          "hidden_registers_used": [],
+          "notes": "For transpose-multiply Aᵀ·B without overwriting A, put A in Y, B in X, designate RESULT, and press f MATRIX 5 (p. 152)."
         },
         {
-          "type": "key",
-          "key_id": "F_SHIFT",
-          "lcd_preview": "A   2  3",
-          "explain": "Press gold prefix key (f) to access the f MATRIX 4–9 linear-algebra operations."
+          "id": "matrix_norms",
+          "label": "Matrix Norms (f MATRIX 7 / 8)",
+          "summary": "Compute Row Norm ||A||∞ (f MATRIX 7) or Frobenius/Euclidean Norm ||A||F (f MATRIX 8).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Recall matrix descriptor into X (e.g. RCL MATRIX A)",
+              "lcd_preview": "A   3  2",
+              "explain": "Place matrix descriptor in X (Section 12, p. 153; AFH p. 98)."
+            },
+            {
+              "type": "key",
+              "key_id": "F_SHIFT",
+              "lcd_preview": "A   3  2  f",
+              "explain": "Activate gold shift layer (f)."
+            },
+            {
+              "type": "key",
+              "key_id": "CHS",
+              "shift": "f",
+              "function": "MATRIX",
+              "explain": "Open MATRIX prefix."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_8",
+              "lcd_preview": "11.1803",
+              "explain": "f MATRIX 8 returns scalar Frobenius norm ||A||F = √(Σaᵢⱼ²) in X; use f MATRIX 7 for Row (∞) Norm ||A||∞ = max Σ|aᵢⱼ| (p. 153)."
+            }
+          ],
+          "result_state": {
+            "X": "Scalar norm ||A||F or ||A||∞ (matrix A unchanged)"
+          },
+          "hidden_registers_used": [],
+          "notes": "Compute condition number κ = ||A|| · ||A⁻¹|| using f MATRIX 7 or 8 to gauge linear-system accuracy (AFH p. 98)."
         },
         {
-          "type": "key",
-          "key_id": "CHS",
-          "shift": "f",
-          "function": "MATRIX",
-          "explain": "Invoke f MATRIX 4 to transpose A in place (or f MATRIX 5 with Y and X descriptors to compute Yᵀ·X → RESULT; pp. 151, 155)."
-        },
-        {
-          "type": "key",
-          "key_id": "NUM_4",
-          "lcd_preview": "A   3  2",
-          "explain": "f MATRIX 4 transposes A in place (2×3 → 3×2). Press f MATRIX 7 for Row Norm ||A||∞ (max absolute row sum) or f MATRIX 8 for Frobenius/Euclidean Norm ||A||F = √(Σaᵢⱼ²) (pp. 152–153)."
-        },
-        {
-          "type": "key",
-          "key_id": "F_SHIFT",
-          "lcd_preview": "A   3  2",
-          "explain": "Compute Frobenius norm ||A||F via f MATRIX 8 (useful for checking condition number κ = ||A||·||A⁻¹||; AFH p. 98)."
-        },
-        {
-          "type": "key",
-          "key_id": "CHS",
-          "shift": "f",
-          "function": "MATRIX",
-          "explain": "Invoke f MATRIX 8 (Frobenius norm)."
-        },
-        {
-          "type": "key",
-          "key_id": "NUM_8",
-          "lcd_preview": "11.1803",
-          "explain": "Returns scalar Frobenius norm ||A||F in X without altering matrix A (p. 153)."
-        },
-        {
-          "type": "key",
-          "key_id": "F_SHIFT",
-          "lcd_preview": "C   2  1",
-          "explain": "Residual & Iterative Refinement (p. 159 & AFH p. 119): put copy of B in RESULT matrix (f RESULT B), put A in Y and candidate solution X̂ in X, then press f MATRIX 6!"
-        },
-        {
-          "type": "key",
-          "key_id": "CHS",
-          "shift": "f",
-          "function": "MATRIX",
-          "explain": "Invoke f MATRIX 6 (Residual = R − Y·X computed with extra internal guard digits!)."
-        },
-        {
-          "type": "key",
-          "key_id": "NUM_6",
-          "lcd_preview": "b   2  1",
-          "explain": "f MATRIX 6 overwrites RESULT with residual R = B − A·X̂ (using 13-digit internal accumulation!). Solve A·ΔX = R using LU matrix A-- (÷) and add ΔX to X̂ for full 10-digit accuracy (OH p. 159; AFH pp. 119–121)."
+          "id": "residual_refinement",
+          "label": "Residual & Refinement (f MATRIX 6)",
+          "summary": "Compute high-precision residual R = B − A·X̂ using 13-digit internal guard digits for iterative refinement.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Designate copy of B as RESULT (f RESULT B), push A into Y and candidate X̂ into X",
+              "lcd_preview": "C   2  1",
+              "explain": "Set RESULT = copy of B, place A in Y and approximate solution X̂ in X (OH p. 159; AFH pp. 119–121)."
+            },
+            {
+              "type": "key",
+              "key_id": "F_SHIFT",
+              "lcd_preview": "C   2  1  f",
+              "explain": "Activate gold shift layer (f)."
+            },
+            {
+              "type": "key",
+              "key_id": "CHS",
+              "shift": "f",
+              "function": "MATRIX",
+              "explain": "Invoke MATRIX prefix."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_6",
+              "lcd_preview": "b   2  1",
+              "explain": "f MATRIX 6 overwrites RESULT with residual R = B − A·X̂ (accumulated with 13 internal digits!). Solve A·ΔX = R using LU matrix A-- (÷) and add ΔX to X̂ for full 10-digit precision (AFH pp. 119–121)."
+            }
+          ],
+          "result_state": {
+            "RESULT": "High-precision residual matrix R = B − A·X̂"
+          },
+          "hidden_registers_used": [
+            "RESULT"
+          ],
+          "notes": "Iterative refinement recovers lost digits in ill-conditioned linear systems without re-factoring A (OH p. 159; AFH p. 120)."
         }
       ],
       "result_state": {

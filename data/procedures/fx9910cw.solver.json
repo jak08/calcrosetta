@@ -61,7 +61,7 @@
         {
           "type": "note",
           "label": "Polynomial (2nd–4th Degree) & Simultaneous Solvers",
-          "lcd_preview": "HOME → 6 → 2:Polynomial\n (2nd, 3rd, 4th deg + vertex)\nHOME → 6 → 1:Simul Eqn",
+          "lcd_preview": "HOME → 6 → 2:Polynomial\n(deg 2-4 + vertex)\nHOME → 6 → 1:Simul Eqn",
           "explain": "For exact real or complex roots of quadratic, cubic, or quartic polynomials (plus quadratic min/max vertex), use HOME → 6 → 2:Polynomial (pp. 108–112). For 2–4 unknown linear systems, use HOME → 6 → 1:Simul Equation (p. 107)."
         }
       ],
@@ -79,48 +79,107 @@
       "prerequisites": [
         "Open Calculate app (HOME → 1); switch Angle Unit to Radian (R) in SETTINGS if integrand contains trig functions (User's Guide, pp. 28, 54–56)"
       ],
-      "steps": [
+      "steps": [],
+      "branches": [
         {
-          "type": "key",
-          "key_id": "SHIFT",
-          "explain": "Press gold SHIFT key for the 2nd Edition CATALOG List quick shortcut (p. 28)."
+          "id": "shortcut_2nd_ed",
+          "label": "2nd Ed. Shortcut (SHIFT CAT → 2)",
+          "summary": "Fastest 2nd Edition direct shortcut via the 15-item CATALOG List (SHIFT + CAT).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "explain": "Press gold SHIFT key for the 2nd Edition CATALOG List quick shortcut (p. 28)."
+            },
+            {
+              "type": "key",
+              "key_id": "CATALOG",
+              "shift": "shift",
+              "function": "≡",
+              "lcd_preview": "1:d/dx( 2:∫( 3:Σ(\n4:logab 5:log 6:ln\n7:% 8:! 9:P 0:C",
+              "explain": "2nd Edition shortcut: SHIFT + CAT (≡) opens the 15-item CATALOG List directly (p. 28)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_2",
+              "lcd_preview": "∫_□^□ (□) dx",
+              "explain": "Press 2 to paste the Natural Textbook definite integral template immediately (pp. 28, 54–55)."
+            },
+            {
+              "type": "input",
+              "label": "Enter integrand f(x) using x key (e.g. ln(x))",
+              "explain": "Type the integrand function in terms of x (p. 55)."
+            },
+            {
+              "type": "key",
+              "key_id": "RIGHT",
+              "lcd_preview": "∫_□^□ (ln(x)) dx",
+              "explain": "Press ► to jump to the lower limit a, enter a, then ▲/► to upper limit b (p. 55)."
+            },
+            {
+              "type": "key",
+              "key_id": "EXE",
+              "lcd_preview": "∫_1^e (ln(x)) dx\n               1",
+              "explain": "Evaluates the definite numerical integral via Gauss-Kronrod quadrature (default tol = 1×10⁻¹⁰; p. 55)."
+            }
+          ],
+          "result_state": {
+            "Ans": "Definite integral ∫ₐᵇ f(x) dx (Gauss-Kronrod, tol = 1×10⁻¹⁰)"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "For numerical derivatives at a point, press SHIFT CAT (≡) → 1 for d/dx(f(x))|x=a (pp. 28, 53–54)."
         },
         {
-          "type": "key",
-          "key_id": "CATALOG",
-          "shift": "shift",
-          "function": "≡",
-          "lcd_preview": "1:d/dx( 2:∫( 3:Σ(\n4:logab 5:log 6:ln\n7:% 8:! 9:P 0:C",
-          "explain": "2nd Edition shortcut: SHIFT + CAT (≡) opens the 15-item CATALOG List directly (or press CAT → 1:Func Analysis → 2:Integration(∫); pp. 28, 54–55)."
-        },
-        {
-          "type": "key",
-          "key_id": "NUM_2",
-          "lcd_preview": "∫_□^□ (□) dx",
-          "explain": "Press 2 on the CATALOG List to paste the Natural Textbook definite integral template immediately (uses Gauss-Kronrod quadrature with default tol = 1×10⁻¹⁰; pp. 28, 54–55)."
-        },
-        {
-          "type": "input",
-          "label": "Enter integrand f(x) using x key (e.g. ln(x) via SHIFT log□)",
-          "explain": "Type the integrand function in terms of x (p. 55)."
-        },
-        {
-          "type": "key",
-          "key_id": "RIGHT",
-          "lcd_preview": "∫_□^□ (ln(x)) dx",
-          "explain": "Press ► to jump to the lower limit box, enter lower bound a (e.g. 1), press ▲/► to the upper limit box, and enter upper bound b (e.g. SHIFT 8 for e; p. 55)."
-        },
-        {
-          "type": "key",
-          "key_id": "EXE",
-          "lcd_preview": "∫_1^e (ln(x)) dx\n               1",
-          "explain": "Evaluates the definite numerical integral and stores the result in Ans (p. 55)."
-        },
-        {
-          "type": "note",
-          "label": "Numerical Derivative (d/dx) & Custom Tolerance",
-          "lcd_preview": "SHIFT CAT → 1: d/dx(f(x))|x=a\nLineI mode: ∫(f(x),a,b,tol)",
-          "explain": "For numerical derivatives at a point, press SHIFT CAT (≡) → 1 (or CAT → 1:Func Analysis → 1:Derivative(d/dx); pp. 28, 53–54). Switch Input/Output to LineI/LineO in SETTINGS to pass an explicit tolerance tol ≥ 1×10⁻²² (pp. 54–55)."
+          "id": "catalog_menu",
+          "label": "Via CATALOG → Func Analysis",
+          "summary": "Standard ClassWiz menu path (works identically on 1st & 2nd Edition CW models; supports custom tolerance in LineI).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "CATALOG",
+              "lcd_preview": "1:Func Analysis\n2:Probability\n3:Numeric Calc\n4:Angle/Coord/Sexa",
+              "explain": "Press CAT to open the main Function Catalog (pp. 54–55)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_1",
+              "lcd_preview": "Func Analysis\n1:Derivative(d/dx)\n2:Integration(∫)\n3:Summation(Σ)",
+              "explain": "Select 1:Func Analysis (p. 54)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_2",
+              "lcd_preview": "∫_□^□ (□) dx",
+              "explain": "Select 2:Integration(∫) to insert the integral template (p. 55)."
+            },
+            {
+              "type": "input",
+              "label": "Enter integrand f(x), lower a, upper b",
+              "lcd_preview": "∫_1^e (ln(x)) dx",
+              "explain": "Fill the integrand box, press ► for lower bound a, then ▲/► for upper bound b (p. 55)."
+            },
+            {
+              "type": "key",
+              "key_id": "EXE",
+              "lcd_preview": "∫_1^e (ln(x)) dx\n               1",
+              "explain": "Evaluates the definite integral and stores the result in Ans (p. 55)."
+            },
+            {
+              "type": "note",
+              "label": "Custom Tolerance in LineI/LineO Mode",
+              "lcd_preview": "SHIFT CAT→1:d/dx(f(x))|a\nLineI: ∫(f(x),a,b,tol)",
+              "explain": "Switch Input/Output to LineI/LineO in SETTINGS to pass an explicit tolerance parameter tol ≥ 1×10⁻²² as ∫(f(x), a, b, tol) (pp. 54–55)."
+            }
+          ],
+          "result_state": {
+            "Ans": "Definite integral ∫ₐᵇ f(x) dx (or custom-tolerance result in LineI mode)"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "Integration (∫) works inside Calculate, Statistics, Table, Matrix, Vector, and Equation apps (p. 55)."
         }
       ],
       "result_state": {

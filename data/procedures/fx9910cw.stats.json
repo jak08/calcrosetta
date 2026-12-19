@@ -109,7 +109,7 @@
         {
           "type": "note",
           "label": "Edit a Cell In-Place or Insert a Missing Row",
-          "lcd_preview": "Overwrite: type value + EXE\nInsert: TOOLS → 1:Edit → 1:Insert Row",
+          "lcd_preview": "Overwrite: value + EXE\nTOOLS→1:Edit→1:InsertRow",
           "explain": "To fix a single value without deleting the row, highlight the cell, type the corrected number, and press EXE. To insert a row above the cursor, press TOOLS → 1:Edit → 1:Insert Row (p. 76)."
         }
       ],
@@ -123,6 +123,10 @@
       "task_id": "stats.mean",
       "prerequisites": [
         "Data entered in Statistics Editor (1-Variable or 2-Variable; User's Guide, pp. 77–79, 84)"
+      ],
+      "prerequisite_task_ids": [
+        "summation.clear",
+        "summation.add_pair"
       ],
       "steps": [
         {
@@ -156,6 +160,10 @@
       "prerequisites": [
         "At least two data points entered in the Statistics Editor (User's Guide, pp. 77–79, 84)"
       ],
+      "prerequisite_task_ids": [
+        "summation.clear",
+        "summation.add_pair"
+      ],
       "steps": [
         {
           "type": "key",
@@ -187,6 +195,10 @@
       "task_id": "stats.linear_regression",
       "prerequisites": [
         "Paired (x, y) data entered in 2-Variable Statistics Editor (User's Guide, pp. 79–81)"
+      ],
+      "prerequisite_task_ids": [
+        "summation.clear",
+        "summation.add_pair"
       ],
       "steps": [
         {
@@ -220,6 +232,10 @@
       "task_id": "stats.forecast_y",
       "prerequisites": [
         "Paired (x, y) data entered in 2-Variable Statistics Editor (User's Guide, pp. 82–86)"
+      ],
+      "prerequisite_task_ids": [
+        "summation.clear",
+        "summation.add_pair"
       ],
       "steps": [
         {

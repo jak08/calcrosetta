@@ -125,6 +125,10 @@
       "prerequisites": [
         "At least 1 data point entered via Σ+"
       ],
+      "prerequisite_task_ids": [
+        "summation.clear",
+        "summation.add_pair"
+      ],
       "steps": [
         {
           "type": "key",
@@ -149,6 +153,10 @@
       "task_id": "stats.sdev",
       "prerequisites": [
         "At least 2 data points entered via Σ+"
+      ],
+      "prerequisite_task_ids": [
+        "summation.clear",
+        "summation.add_pair"
       ],
       "steps": [
         {
@@ -175,6 +183,10 @@
       "prerequisites": [
         "At least 2 (x, y) pairs entered via Σ+"
       ],
+      "prerequisite_task_ids": [
+        "summation.clear",
+        "summation.add_pair"
+      ],
       "steps": [
         {
           "type": "key",
@@ -199,6 +211,10 @@
       "task_id": "stats.forecast_y",
       "prerequisites": [
         "(x, y) pairs loaded via Σ+"
+      ],
+      "prerequisite_task_ids": [
+        "summation.clear",
+        "summation.add_pair"
       ],
       "steps": [
         {
@@ -270,6 +286,10 @@
       "prerequisites": [
         "Each vector converted via →R and summed with Σ+"
       ],
+      "prerequisite_task_ids": [
+        "summation.clear",
+        "summation.add_pair"
+      ],
       "steps": [
         {
           "type": "key",
@@ -319,6 +339,10 @@
       "prerequisites": [
         "f CLEAR Σ, then enter each component pair as bᵢ ENTER aᵢ Σ+"
       ],
+      "prerequisite_task_ids": [
+        "summation.clear",
+        "summation.add_pair"
+      ],
       "steps": [
         {
           "type": "key",
@@ -343,6 +367,10 @@
       "task_id": "engineering.rms",
       "prerequisites": [
         "f CLEAR Σ, then enter each reading as xᵢ Σ+"
+      ],
+      "prerequisite_task_ids": [
+        "summation.clear",
+        "summation.add_pair"
       ],
       "steps": [
         {
@@ -388,6 +416,10 @@
       "task_id": "engineering.weighted_mean",
       "prerequisites": [
         "f CLEAR Σ, then enter each item as value ENTER weight Σ+"
+      ],
+      "prerequisite_task_ids": [
+        "summation.clear",
+        "summation.add_pair"
       ],
       "steps": [
         {

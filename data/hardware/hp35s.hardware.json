@@ -34,7 +34,8 @@
       "RPN",
       "RAD",
       "PRGM"
-    ]
+    ],
+    "text_align": "left"
   },
   "shift_layers": {
     "left": {

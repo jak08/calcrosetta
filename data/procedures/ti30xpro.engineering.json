@@ -119,6 +119,10 @@
       "prerequisites": [
         "Clear L1 via data → data → 1:Clear L1, then enter all signal/sample readings x₁, x₂, … into L1 (Guidebook, pp. 33–34)"
       ],
+      "prerequisite_task_ids": [
+        "summation.clear",
+        "summation.add_pair"
+      ],
       "steps": [
         {
           "type": "key",
@@ -224,6 +228,10 @@
       "task_id": "engineering.weighted_mean",
       "prerequisites": [
         "Clear existing lists via data → data → 4:Clear ALL before entering values and weights (Guidebook, pp. 34–36)"
+      ],
+      "prerequisite_task_ids": [
+        "summation.clear",
+        "summation.add_pair"
       ],
       "steps": [
         {

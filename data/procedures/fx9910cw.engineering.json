@@ -9,54 +9,116 @@
       "prerequisites": [
         "Launch Vector app via HOME → + (2nd Ed. shortcut) and define 2D or 3D vectors VctA and VctB via TOOLS (User's Guide, pp. 20, 129–134)"
       ],
-      "steps": [
+      "steps": [],
+      "branches": [
         {
-          "type": "key",
-          "key_id": "HOME",
-          "lcd_preview": "7:Ineq  8:Cmpx  9:Base\n0:Mat   +:Vect  -:Ratio",
-          "explain": "Open the HOME screen (pp. 19–20)."
+          "id": "vector_app",
+          "label": "Vector App (2D/3D Dot Product)",
+          "summary": "Fastest built-in path for 2D or 3D vectors (VctA–VctD) with Cross Product and Angle nearby.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "HOME",
+              "lcd_preview": "7:Ineq  8:Cmpx  9:Base\n0:Mat   +:Vect  -:Ratio",
+              "explain": "Open the HOME screen (pp. 19–20)."
+            },
+            {
+              "type": "key",
+              "key_id": "ADD",
+              "lcd_preview": "Vector\n(Vector Calc Screen)",
+              "explain": "Press + (2nd Ed. shortcut) to launch the Vector app (p. 20)."
+            },
+            {
+              "type": "key",
+              "key_id": "TOOLS",
+              "lcd_preview": "1:VctA: 3\n2:VctB: 3\n3:VctC: None",
+              "explain": "Press TOOLS to define or edit VctA and VctB with matching dimensions (2D or 3D), then press AC to return to the Vector Calculation screen (pp. 129–132)."
+            },
+            {
+              "type": "key",
+              "key_id": "CATALOG",
+              "lcd_preview": "VctA",
+              "explain": "Press CAT → 1:Vector → 1:VctA to paste VctA (p. 134)."
+            },
+            {
+              "type": "key",
+              "key_id": "CATALOG",
+              "lcd_preview": "Vector Calc\n1:Dot Product\n2:Cross Product\n3:Angle  4:Unit Vct",
+              "explain": "Press CAT → 1:Vector → Vector Calc → 1:Dot Product to insert the · operator (p. 134)."
+            },
+            {
+              "type": "key",
+              "key_id": "CATALOG",
+              "lcd_preview": "VctA·VctB",
+              "explain": "Press CAT → 1:Vector → 2:VctB to insert VctB (p. 134)."
+            },
+            {
+              "type": "key",
+              "key_id": "EXE",
+              "lcd_preview": "VctA·VctB\n              11",
+              "explain": "Evaluates the scalar dot product VctA · VctB directly (p. 134)."
+            }
+          ],
+          "result_state": {
+            "Ans": "Scalar dot product VctA · VctB",
+            "Vector Calc": "Also includes Cross Product, Angle(VctA,VctB), and Unit Vector (p. 134)"
+          },
+          "hidden_registers_used": [
+            "VctA",
+            "VctB",
+            "Ans"
+          ],
+          "notes": "Vector app supports 2D and 3D vectors (VctA–VctD); switch to the 2-Var Stats branch for 4D to 80D vectors (p. 134)."
         },
         {
-          "type": "key",
-          "key_id": "ADD",
-          "lcd_preview": "Vector\n(Vector Calc Screen)",
-          "explain": "Press + (2nd Ed. shortcut) to launch the Vector app (p. 20)."
-        },
-        {
-          "type": "key",
-          "key_id": "TOOLS",
-          "lcd_preview": "1:VctA: 3\n2:VctB: 3\n3:VctC: None",
-          "explain": "Press TOOLS to define or edit VctA and VctB with matching dimensions (2D or 3D), then press AC to return to the Vector Calculation screen (pp. 129–132)."
-        },
-        {
-          "type": "key",
-          "key_id": "CATALOG",
-          "lcd_preview": "VctA",
-          "explain": "Press CAT → 1:Vector → 1:VctA to paste VctA (p. 134)."
-        },
-        {
-          "type": "key",
-          "key_id": "CATALOG",
-          "lcd_preview": "Vector Calc\n1:Dot Product\n2:Cross Product\n3:Angle  4:Unit Vct",
-          "explain": "Press CAT → 1:Vector → Vector Calc → 1:Dot Product to insert the · operator (p. 134)."
-        },
-        {
-          "type": "key",
-          "key_id": "CATALOG",
-          "lcd_preview": "VctA·VctB",
-          "explain": "Press CAT → 1:Vector → 2:VctB to insert VctB (p. 134)."
-        },
-        {
-          "type": "key",
-          "key_id": "EXE",
-          "lcd_preview": "VctA·VctB\n              11",
-          "explain": "Evaluates the scalar dot product VctA · VctB directly (p. 134)."
-        },
-        {
-          "type": "note",
-          "label": "N-Dimensional Dot Product (>3D) via Statistics Σxy",
-          "lcd_preview": "HOME → 2 → 2-Var (x=a, y=b)\nCAT → Statistics → Summation → Σxy",
-          "explain": "For vectors longer than 3 elements (up to 80 elements), open HOME → 2:Statistics → 2:2-Variable, enter aᵢ in x and bᵢ in y, press EXE → 3:Statistics Calc, and recall CAT → Statistics → Summation → Σxy (p. 84)."
+          "id": "stats_sigma_xy",
+          "label": "2-Var Stats (Up to 80D via Σxy)",
+          "summary": "Engineering trick for N-dimensional vectors (>3 elements, up to 80 components) using the Statistics Σxy register.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "HOME",
+              "lcd_preview": "1:Calc  2:Stat  3:Distr\n4:Sheet 5:Table 6:Eqn",
+              "explain": "Open the HOME screen (p. 19)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_2",
+              "lcd_preview": "Statistics\n1:1-Variable\n2:2-Variable",
+              "explain": "Press 2 to launch the Statistics app (p. 20)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_2",
+              "lcd_preview": "   x      y\n1 [  ]\n2\n3",
+              "explain": "Select 2:2-Variable; enter vector a components into the x column and vector b components into the y column (up to 80 rows; pp. 74–78)."
+            },
+            {
+              "type": "key",
+              "key_id": "EXE",
+              "lcd_preview": "1:2-Variable Calc\n2:Regression Calc\n3:Statistics Calc",
+              "explain": "Press EXE and choose 3:Statistics Calc to open the Statistics Calculation screen (p. 84)."
+            },
+            {
+              "type": "key",
+              "key_id": "CATALOG",
+              "lcd_preview": "Statistics\n1:Summation\n→ Σxy",
+              "explain": "Press CAT → Statistics → Summation → Σxy to insert Σxy (p. 84)."
+            },
+            {
+              "type": "key",
+              "key_id": "EXE",
+              "lcd_preview": "Σxy\n              32",
+              "explain": "Evaluates Σ(xᵢ·yᵢ) = a · b for vectors up to 80 dimensions (p. 84)."
+            }
+          ],
+          "result_state": {
+            "Ans": "Σxy = N-dimensional dot product a · b (up to 80 components)"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "Extends dot products well beyond the Vector app's 3D limit (up to 80 pairs without Frequency, or 40 pairs with Frequency ON; pp. 74, 84)."
         }
       ],
       "result_state": {
@@ -74,6 +136,10 @@
       "task_id": "engineering.rms",
       "prerequisites": [
         "Open Statistics app via HOME → 2 → 1:1-Variable and enter sample readings x₁, x₂, … into the x column (User's Guide, pp. 77, 82–84)"
+      ],
+      "prerequisite_task_ids": [
+        "summation.clear",
+        "summation.add_pair"
       ],
       "steps": [
         {
@@ -131,6 +197,10 @@
       "task_id": "engineering.weighted_mean",
       "prerequisites": [
         "Launch Statistics app via HOME → 2 → 1:1-Variable (User's Guide, pp. 74, 77–78)"
+      ],
+      "prerequisite_task_ids": [
+        "summation.clear",
+        "summation.add_pair"
       ],
       "steps": [
         {

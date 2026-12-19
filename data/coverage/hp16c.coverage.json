@@ -4,6 +4,10 @@
   "total_manual_pages": 140,
   "not_supported_tasks": [
     "basics.angle_modes",
+    "trig.logs_powers_parts",
+    "trig.hyperbolics",
+    "trig.hms_conversion",
+    "trig.combinatorics_random",
     "summation.clear",
     "summation.add_pair",
     "summation.undo_pair",
@@ -21,18 +25,33 @@
     "matrices.determinant",
     "matrices.inverse",
     "matrices.solve_linear_system",
+    "matrices.complex_matrices",
+    "matrices.lu_norms_residuals",
+    "matrices.eigenvalues",
     "solver.find_root",
     "solver.numerical_integration",
+    "solver.nonlinear_systems",
+    "solver.double_integration",
     "finance.tvm_clear",
     "finance.tvm_payment",
     "finance.tvm_pv_fv",
+    "finance.tvm_n_and_i",
     "finance.tvm_beg_end",
     "finance.amortization",
+    "finance.simple_interest",
+    "finance.odd_period_tvm",
     "finance.cashflow_npv_irr",
+    "finance.cashflow_review_edit",
     "finance.depreciation",
     "finance.bond_price_yield",
     "finance.date_math",
     "finance.percent_change",
+    "finance.apr_with_fees",
+    "finance.balloon_and_deferred",
+    "finance.mirr_after_tax",
+    "finance.leasing_advance",
+    "finance.rate_conversion",
+    "finance.bonds_30_360",
     "engineering.dot_product",
     "engineering.rms",
     "engineering.weighted_mean",
@@ -69,7 +88,8 @@
         { "title": "Bit Shifts & Rotates (SL, SR, ASR, LJ, RL/RR, RLC/RRC, RLn/RRn)", "task_id": "base_n.bit_shift_rotate" },
         { "title": "Set, Clear, Test & Count Bits (f SB, f CB, f B?, g #B)", "task_id": "base_n.bit_manipulation" },
         { "title": "Create Left/Right Bit Masks (f MASKL, f MASKR)", "task_id": "base_n.bit_masks" },
-        { "title": "Double-Precision Multiply/Divide & Remainder (DBL×, DBL÷, DBLR, RMD)", "task_id": "base_n.double_math_remainder" }
+        { "title": "Double-Precision Multiply/Divide & Remainder (DBL×, DBL÷, DBLR, RMD)", "task_id": "base_n.double_math_remainder" },
+        { "title": "Multi-Word (128-Bit) Addition & Shift Techniques (RLC / RRC / Carry)", "task_id": "base_n.multiword_math" }
       ]
     },
     {
@@ -77,8 +97,9 @@
       "tier": 2,
       "planned_tasks": [
         { "title": "Switch Between Integer Mode & 56-Bit Floating-Point Mode (f FLOAT)", "task_id": "base_n.float_switch" },
+        { "title": "Floating-Point Scientific Notation, Reciprocal & Square Root (EEX, 1/x, √x)", "task_id": "base_n.float_math" },
         { "title": "Dynamic Storage Registers (R0–R.F), Index I & Indirect (i)", "task_id": "basics.storage_recall_arithmetic" },
-        { "title": "Memory Pool Allocation Between Program Bytes & Registers (f MEM)", "task_id": null }
+        { "title": "Memory Pool Allocation Between Program Bytes & Registers (f MEM)", "task_id": "basics.memory_allocation" }
       ]
     },
     {
@@ -88,16 +109,17 @@
         { "title": "Program Mode & Hex Labels (g P/R, f PRGM, g LBL 0–F, g RTN)", "task_id": "programming.mode_and_labels" },
         { "title": "Run & Call Subroutines (GSB 0–F, R/S, g PSE, Indirect GSB f I)", "task_id": "programming.run_and_call" },
         { "title": "Single-Step, Back-Step & Insert/Delete Editing (SST, g BST, BSP)", "task_id": "programming.single_step" },
-        { "title": "8 Comparisons, Bit/Flag Tests & Loop Counters (f B?, g F?, g DSZ/ISZ)", "task_id": "programming.conditionals_and_flags" }
+        { "title": "8 Comparisons, Bit/Flag Tests & Loop Counters (f B?, g F?, g DSZ/ISZ)", "task_id": "programming.conditionals_and_flags" },
+        { "title": "Indirect Addressing & Register Exchange via Index I / (i)", "task_id": "programming.indirect_addressing" },
+        { "title": "Program: Multi-Register Bit-Sum Checksum Loop (RCL (i), #B, DSZ)", "task_id": "base_n.checksum_loop" }
       ]
     },
     {
       "chapter": "App. A–D: Error Reference, Checksums & IEEE-754 Format Conversion Programs",
       "tier": 3,
       "planned_tasks": [
-        { "title": "Program: Convert IEEE-754 Floating-Point to HP-16C Format", "task_id": null },
-        { "title": "Program: Convert HP-16C Format to IEEE-754 Floating-Point", "task_id": null },
-        { "title": "Multi-Word (128-Bit) Addition & Shift Techniques", "task_id": null }
+        { "title": "Program: Convert IEEE-754 Floating-Point to HP-16C Format", "task_id": "base_n.ieee754_to_float" },
+        { "title": "Program: Convert HP-16C Format to IEEE-754 Floating-Point", "task_id": "base_n.float_to_ieee754" }
       ]
     }
   ]

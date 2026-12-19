@@ -1,0 +1,240 @@
+{
+  "pack_id": "hp16c.advanced",
+  "calculator_id": "hp16c",
+  "topic": "Multi-Word (128-Bit) Carry-Chained Arithmetic & Shifts, Register Checksum Loop, and Appendix D IEEE-754 ↔ HP-16C Format Conversion",
+  "manual_reference": "HP-16C Collector's Edition Owner's Handbook (Ed. 2): Multi-Word Shifts (Sec. 4, pp. 49–50), Checksum Loop Example (Sec. 9, pp. 90–93), IEEE-754 Single-Precision Format Conversions (App. D, pp. 115–119)",
+  "procedures": [
+    {
+      "task_id": "base_n.multiword_math",
+      "prerequisites": [
+        "Split wide words (e.g. 16-bit across two 8-bit registers or 128-bit across two 64-bit words) into High word (MSB) and Low word (LSB); Carry (Flag 4 / C annunciator) bridges the two words cleanly (Handbook, Sec. 4, pp. 49–50 & Sec. 9, p. 92)"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Multi-Word Rotate Left (e.g. 16-bit 00011100 11100111 in 8-bit BIN): enter High word (00011100 b)",
+          "lcd_preview": "00011100 b",
+          "explain": "With WSIZE = 8 and g SF 3 (leading zeros), enter the high-order word first (p. 49)."
+        },
+        {
+          "type": "key",
+          "key_id": "F",
+          "lcd_preview": "00011100 b",
+          "explain": "Press gold prefix key (f) and f SL to capture the High word's MSB into Carry (Flag 4 / C)."
+        },
+        {
+          "type": "key",
+          "key_id": "HEX_A",
+          "shift": "f",
+          "function": "SL",
+          "lcd_preview": "00111000 b",
+          "explain": "f SL moves the MSB of the high word into Carry (C), then press g LSTx (on ENTER) to recover the original unshifted high word (p. 49)."
+        },
+        {
+          "type": "input",
+          "label": "Enter Low word (11100111 b) into X (High word moves to Y)",
+          "lcd_preview": "11100111 b",
+          "explain": "Place the low-order word in X while Carry still holds the high word's old MSB (p. 49)."
+        },
+        {
+          "type": "key",
+          "key_id": "G",
+          "lcd_preview": "11100111 b",
+          "explain": "Press blue prefix key (g) and g RLC (rotate left through Carry) on C."
+        },
+        {
+          "type": "key",
+          "key_id": "HEX_C",
+          "shift": "g",
+          "function": "RLC",
+          "lcd_preview": "11001110 b  C",
+          "explain": "g RLC shifts the old high-word MSB from Carry into bit 0 of the low word and moves the low word's MSB into Carry (C lit!; p. 50)."
+        },
+        {
+          "type": "key",
+          "key_id": "XY",
+          "lcd_preview": "00011100 b  C",
+          "explain": "Press x≷y to bring the high word back into X, then press g RLC again to shift Carry (low word's MSB) into bit 0 of the high word → 00111001 11001110 b! (p. 50)."
+        },
+        {
+          "type": "note",
+          "label": "Multi-Word (128-Bit) Add With Carry Trick",
+          "lcd_preview": "low1+low2 → 0 g RLC + hi",
+          "explain": "To add two 128-bit integers (hi1:lo1 + hi2:lo2) at WSIZE = 64: add lo1 + lo2 (sets Carry C on overflow), bring hi1 + hi2 to X, then press 0 g RLC +! Because g RLC rotates Carry into bit 0 of 0, it adds exact carry (0 or 1) to the high word cleanly (Sec. 9, p. 92)."
+        }
+      ],
+      "result_state": {
+        "Multi-Word Rotate": "f SL → g LSTx → low → g RLC → x≷y → g RLC chains Carry across arbitrary word widths",
+        "128-Bit Add-With-Carry": "lo1 + lo2 (sets C), then 0 g RLC + propagates Carry into hi1 + hi2"
+      },
+      "hidden_registers_used": [
+        "Flag 4 (C)",
+        "WSIZE"
+      ],
+      "notes": "That 0 g RLC + idiom (Handbook p. 92) is the quintessential HP-16C programmer trick for converting Carry Flag 4 into an integer 0 or 1 on the stack!"
+    },
+    {
+      "task_id": "base_n.checksum_loop",
+      "prerequisites": [
+        "Data words stored in consecutive registers R1..RN (e.g. R1..RA); routine computes a double-word bit-population checksum across all registers using RCL f (i), g #B, 0 g RLC +, and g DSZ (Handbook, Sec. 9, pp. 90–93)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "G",
+          "lcd_preview": "000-     PRGM",
+          "explain": "Enter Program mode (g P/R) and label the checksum loop (e.g. g LBL 0 after initializing RI = N and stack 0 ENTER 0; pp. 90–92)."
+        },
+        {
+          "type": "key",
+          "key_id": "RS",
+          "shift": "g",
+          "function": "P/R",
+          "lcd_preview": "010- 43,22 0",
+          "explain": "Inside g LBL 0, recall current register indirectly via RCL f (i) (on R/S; p. 91)."
+        },
+        {
+          "type": "key",
+          "key_id": "G",
+          "lcd_preview": "012-   43 7",
+          "explain": "Count the 1-bits in the recalled register using g #B (on 7), then press + to accumulate into the low word of the checksum (may set Carry C; p. 92)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_7",
+          "shift": "g",
+          "function": "#B",
+          "lcd_preview": "012-   43 7",
+          "explain": "Records g #B (popcount), followed by + (low word sum), x≷y (bring high word to X), 0 g RLC + (add Carry C into high word), x≷y (restore low word to X; p. 92)."
+        },
+        {
+          "type": "key",
+          "key_id": "G",
+          "lcd_preview": "019-   43 23",
+          "explain": "Press blue prefix key (g) and g DSZ (on HEX) to decrement Index register RI and exit when RI hits 0."
+        },
+        {
+          "type": "key",
+          "key_id": "HEX",
+          "shift": "g",
+          "function": "DSZ",
+          "lcd_preview": "019-   43 23",
+          "explain": "Records g DSZ followed immediately by GTO 0 and g RTN—loops from R_N down through R1, leaving the double-word bit-sum checksum in Y (MSB) and X (LSB; pp. 92–93)."
+        }
+      ],
+      "result_state": {
+        "X / Y": "Double-word bit-population checksum (LSB in X, MSB in Y)",
+        "RI": "Decremented to 0 upon clean loop completion"
+      },
+      "hidden_registers_used": [
+        "I / (i)",
+        "Flag 4 (C)"
+      ],
+      "notes": "Combining RCL f (i) + g #B + 0 g RLC + + g DSZ showcases four signature HP-16C features in a single 21-line routine (Handbook, pp. 90–93)."
+    },
+    {
+      "task_id": "base_n.ieee754_to_float",
+      "prerequisites": [
+        "Appendix D Program 1 (g LBL B, 65 lines, pp. 116–117) loaded in memory; decodes IEEE-754 single-precision 32-bit binary float [1-bit sign s | 8-bit biased exponent e | 23-bit fraction f] into HP-16C 56-bit Floating-Point Decimal (Handbook, App. D, pp. 115–117)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "HEX",
+          "lcd_preview": "0 h",
+          "explain": "Set HEX mode and 32-bit 2's Complement (32 f WSIZE, f 2's; Appendix D Program B sets 20 h = 32-bit WSIZE automatically; pp. 116–117)."
+        },
+        {
+          "type": "input",
+          "label": "Enter 32-bit IEEE-754 hex word (e.g. 3F800001 h for 1 + 2⁻²³, or 40490FDB h for π)",
+          "lcd_preview": "40490Fdb h",
+          "explain": "Key the 8-hex-digit IEEE-754 single-precision word into X (p. 117)."
+        },
+        {
+          "type": "key",
+          "key_id": "GSB",
+          "lcd_preview": "40490Fdb h",
+          "explain": "Press GSB followed by B (HEX_B) to execute the Appendix D IEEE-754 → HP-16C decoder (pp. 116–117)."
+        },
+        {
+          "type": "key",
+          "key_id": "HEX_B",
+          "lcd_preview": "3.141593 00",
+          "explain": "Program B extracts sign s via f SL (into C), isolates 8-bit biased exponent e with 8 f MASKL / f RLn, restores implicit leading 1-bit for normal numbers (f SB 17 h = bit 23), subtracts bias (127 + 23 = 150 = 96 h), and invokes f FLOAT . to convert Y·2^X → X! (pp. 116–117)."
+        },
+        {
+          "type": "note",
+          "label": "Special IEEE-754 Flag Conventions (p. 116)",
+          "lcd_preview": "9.999999 99  C  G",
+          "explain": "Program B preserves IEEE-754 edge cases via HP-16C flags: ±0 sets C=0 (+0) or C=1 (−0); ±∞ returns ±9.999999×10⁹⁹ with BOTH C and G set; NaN returns (−1)ˢ(0.f)2²³ with C=1, G=0 (pp. 116–117)."
+        }
+      ],
+      "result_state": {
+        "X (Float Mode)": "Decoded decimal floating-point value (−1)ˢ · 2^(e−127) · (1.f)",
+        "Flags C & G": "Encode −0 (C=1), ±∞ (C=1, G=1), and NaN (C=1, G=0)"
+      },
+      "hidden_registers_used": [
+        "WSIZE",
+        "Flag 4 (C)",
+        "Flag 5 (G)"
+      ],
+      "notes": "Example test vectors from Handbook p. 117: 80000000 h → −0.0 (C set); 7F800000 h → +∞ (9.999999 99, C & G set); 00800000 h → 1.175494 −38 (smallest normal 2⁻¹²⁶)."
+    },
+    {
+      "task_id": "base_n.float_to_ieee754",
+      "prerequisites": [
+        "Appendix D Program 2 (g LBL A, 74 lines, pp. 118–119) loaded in memory; encodes an HP-16C decimal float in X into IEEE-754 single-precision 32-bit hex (uses distinct labels from Program B so both fit in memory simultaneously! Handbook, App. D, pp. 118–119)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "F",
+          "lcd_preview": "0.000000 00",
+          "explain": "Ensure Floating-Point Decimal mode is active (f FLOAT . for scientific notation; p. 119)."
+        },
+        {
+          "type": "key",
+          "key_id": "RCL",
+          "shift": "f",
+          "function": "FLOAT",
+          "lcd_preview": "0.000000 00",
+          "explain": "Press f FLOAT . (DOT) to enter floating-point scientific mode."
+        },
+        {
+          "type": "input",
+          "label": "Enter decimal float to encode (e.g. 3.141592654 for π, or 8 f EEX 72 to test overflow)",
+          "lcd_preview": "3.141593 00",
+          "explain": "Place the decimal number to convert into X (p. 119)."
+        },
+        {
+          "type": "key",
+          "key_id": "GSB",
+          "lcd_preview": "3.141593 00",
+          "explain": "Press GSB followed by A (HEX_A) to run the Appendix D HP-16C → IEEE-754 encoder (pp. 118–119)."
+        },
+        {
+          "type": "key",
+          "key_id": "HEX_A",
+          "lcd_preview": "40490Fdb h",
+          "explain": "Program A switches to HEX (converting X into 32-bit mantissa Y and base-2 exponent X), rounds 32-bit mantissa to 24 bits (clearing hidden bit 23), adds exponent bias 127 (+30 = 9D h), packs [sign | e | f] via shifts & f OR, and returns 40490Fdb h! (pp. 118–119)."
+        },
+        {
+          "type": "note",
+          "label": "Overflow & Subnormal Test Vectors (p. 119)",
+          "lcd_preview": "7F800000 h  G",
+          "explain": "Overflow (e.g. 8 × 10⁷²) sets Flag 5 (G) and returns +∞ (7F800000 h); subnormal underflow (1.404 × 10⁻⁴⁵) encodes cleanly to 00000001 h; π encodes to 40490Fdb h (p. 119)."
+        }
+      ],
+      "result_state": {
+        "X (32-bit HEX)": "IEEE-754 binary32 word [s | e+127 | f] (e.g. π → 40490Fdb h)",
+        "Flag 5 (G)": "Set if input magnitude overflows single-precision range (±∞)"
+      },
+      "hidden_registers_used": [
+        "WSIZE",
+        "Flag 4 (C)",
+        "Flag 5 (G)"
+      ],
+      "notes": "Both Appendix D programs (LBL B: 65 lines + LBL A: 74 lines = 139 lines) fit comfortably inside the HP-16C's 203-byte memory at the same time for round-trip IEEE-754 debugging (p. 118)."
+    }
+  ]
+}

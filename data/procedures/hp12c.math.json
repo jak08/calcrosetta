@@ -1,0 +1,82 @@
+{
+  "pack_id": "hp12c.math",
+  "calculator_id": "hp12c",
+  "topic": "Mathematics & Number-Alteration Functions (g eˣ, g LN, yˣ, g √x, 1/x, g INTG, g FRAC, f RND, g n!)",
+  "manual_reference": "HP-12C User's Guide (Ed. 5): Mathematics and Number-Alteration Functions (Sec. 7, pp. 83–85)",
+  "procedures": [
+    {
+      "task_id": "trig.logs_powers_parts",
+      "prerequisites": [
+        "HP-12C has natural log/exponential (g LN, g eˣ), powers/roots (yˣ, g √x, 1/x), integer/fractional parts (g INTG, g FRAC), internal rounding (f RND), and factorial (g n!), but no base-10 LOG or trig keys (User's Guide, Sec. 7, pp. 83–85)"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Enter positive value x (e.g. 2.5)",
+          "lcd_preview": "2.50",
+          "explain": "Key in the number into X (p. 83)."
+        },
+        {
+          "type": "key",
+          "key_id": "G",
+          "lcd_preview": "2.50",
+          "explain": "Press blue prefix key (g) for g LN, g eˣ, g √x, g INTG, g FRAC, or g n!."
+        },
+        {
+          "type": "key",
+          "key_id": "PCT_T",
+          "shift": "g",
+          "function": "LN",
+          "lcd_preview": "0.92",
+          "explain": "g LN computes natural logarithm ln(2.5) = 0.9163 (press g eˣ on 1/x for antilog eˣ; for log₁₀(x), divide g LN by 10 g LN ÷; p. 83)."
+        },
+        {
+          "type": "input",
+          "label": "For powers yˣ (and nth roots): enter base y, ENTER, exponent x (e.g. 2 ENTER 3 1/x)",
+          "lcd_preview": "0.33",
+          "explain": "Place base in Y and exponent in X (use 1/x for nth roots like 2^(1/3); p. 85)."
+        },
+        {
+          "type": "key",
+          "key_id": "YX",
+          "lcd_preview": "1.26",
+          "explain": "Computes yˣ (2^(1/3) = 1.26; press g √x on yˣ for square root, or unshifted 1/x for reciprocal; pp. 83, 85)."
+        },
+        {
+          "type": "key",
+          "key_id": "G",
+          "lcd_preview": "123.45",
+          "explain": "Press blue prefix key (g) to extract integer or fractional parts (both alter internal X; recover original with g LSTx; pp. 83–84)."
+        },
+        {
+          "type": "key",
+          "key_id": "PCT",
+          "shift": "g",
+          "function": "INTG",
+          "lcd_preview": "123.00",
+          "explain": "g INTG strips fractional digits leaving integer part 123 (press g FRAC on Δ% for fractional part 0.45, or g n! on 3 for factorial up to 69!; pp. 83–84)."
+        },
+        {
+          "type": "key",
+          "key_id": "F",
+          "lcd_preview": "123.46",
+          "explain": "Press gold prefix key (f) to round internal 10-digit X to the displayed decimal places (essential before comparing currency totals; p. 83)."
+        },
+        {
+          "type": "key",
+          "key_id": "PMT",
+          "shift": "f",
+          "function": "RND",
+          "lcd_preview": "123.46",
+          "explain": "f RND permanently rounds the internal mantissa in X to match the currently displayed decimal places (e.g. f 2 cents; p. 83)."
+        }
+      ],
+      "result_state": {
+        "Logs / Powers": "g LN, g eˣ, yˣ, g √x, 1/x, g n!",
+        "Number Alteration": "g INTG (integer part), g FRAC (fractional part), f RND (internal round)"
+      },
+      "hidden_registers_used": [],
+      "notes": "Because HP-12C stores 10 full digits internally even in f 2 mode, press f RND on PMT whenever you want subsequent math to use exact rounded dollar-and-cent values (p. 83)."
+    }
+  ]
+}

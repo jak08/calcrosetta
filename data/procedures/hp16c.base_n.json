@@ -637,6 +637,77 @@
         "Flag 5 (G)"
       ],
       "notes": "Flag 5 (G) lights whenever a result cannot fit in the current WSIZE and complement mode (or overflows 10^99 in Float mode); it stays latched until the next math op resets it or you clear it via g CF 5 (pp. 36, 98)."
+    },
+    {
+      "task_id": "base_n.float_math",
+      "prerequisites": [
+        "Floating-Point Decimal mode active (f FLOAT 0..9 or f FLOAT .); base-N/bitwise keys are disabled while in Float mode, and g 1/x is unlocked alongside +, −, ×, ÷, g √x, g ABS, and f EEX (Handbook, Sec. 5, pp. 58–61)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "F",
+          "lcd_preview": "0 h",
+          "explain": "Press gold prefix key (f) and f FLOAT 4 (or f FLOAT . for scientific notation) to enter 56-bit Floating-Point Decimal mode (pp. 56–58)."
+        },
+        {
+          "type": "key",
+          "key_id": "RCL",
+          "shift": "f",
+          "function": "FLOAT",
+          "lcd_preview": "0.0000",
+          "explain": "Activates Floating-Point Decimal mode (h/d/o/b suffix disappears; p. 56)."
+        },
+        {
+          "type": "input",
+          "label": "Enter a decimal or scientific number using f EEX on CHS (e.g. 2.5 f EEX 3 CHS → 2.5 × 10⁻³)",
+          "lcd_preview": "2.5000 -03",
+          "explain": "f EEX enters a base-10 exponent (±99); press CHS after f EEX to negate the exponent (p. 58)."
+        },
+        {
+          "type": "key",
+          "key_id": "G",
+          "lcd_preview": "2.5000 -03",
+          "explain": "Press blue prefix key (g) for Float-mode unary functions: g √x (on OCT), g 1/x (on BIN, active ONLY in Float mode!), or g ABS (on 8; p. 61)."
+        },
+        {
+          "type": "key",
+          "key_id": "BIN",
+          "shift": "g",
+          "function": "1/x",
+          "lcd_preview": "400.0000",
+          "explain": "g 1/x computes the exact reciprocal (1 / 0.0025 = 400.0000; Error 0 if x = 0; p. 61)."
+        },
+        {
+          "type": "key",
+          "key_id": "G",
+          "lcd_preview": "400.0000",
+          "explain": "Press blue prefix key (g) for square root."
+        },
+        {
+          "type": "key",
+          "key_id": "OCT",
+          "shift": "g",
+          "function": "√x",
+          "lcd_preview": "20.0000",
+          "explain": "g √x computes full decimal square root (√400 = 20.0000; unlike Integer mode where g √x truncates to an integer and sets Carry C if non-exact; pp. 43, 61)."
+        },
+        {
+          "type": "note",
+          "label": "Float Overflow / Underflow & Flag 5 (G)",
+          "lcd_preview": "9.999999 99  G",
+          "explain": "Results exceeding ±9.999999999 × 10⁹⁹ clamp to ±9.999999999 × 10⁹⁹ and light the 'G' annunciator (Flag 5); magnitudes < 10⁻⁹⁹ underflow cleanly to 0 without halting programs. Flag 4 (C) is unaffected in Float mode (pp. 59, 61)."
+        }
+      ],
+      "result_state": {
+        "Active Float Ops": "+, −, ×, ÷, g √x, g 1/x (Float-only), g ABS, f EEX, f PREFIX (10-digit peek)",
+        "Exit Float Mode": "Press HEX, DEC, OCT, or BIN (converts X → Y·2^X)"
+      },
+      "hidden_registers_used": [
+        "WSIZE",
+        "Flag 5 (G)"
+      ],
+      "notes": "Trying to recall a storage register that was saved in Integer mode while in Float mode triggers Error 6 (Invalid Register Contents)—switch back to Integer mode to read it intact (pp. 68, 97)."
     }
   ]
 }

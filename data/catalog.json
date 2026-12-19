@@ -75,8 +75,10 @@
       "procedure_files": [
         "data/procedures/hp12c.finance.json",
         "data/procedures/hp12c.basics.json",
+        "data/procedures/hp12c.math.json",
         "data/procedures/hp12c.summation.json",
-        "data/procedures/hp12c.programming.json"
+        "data/procedures/hp12c.programming.json",
+        "data/procedures/hp12c.solutions.json"
       ]
     },
     {
@@ -86,7 +88,8 @@
       "procedure_files": [
         "data/procedures/hp16c.base_n.json",
         "data/procedures/hp16c.basics.json",
-        "data/procedures/hp16c.programming.json"
+        "data/procedures/hp16c.programming.json",
+        "data/procedures/hp16c.advanced.json"
       ]
     },
     {

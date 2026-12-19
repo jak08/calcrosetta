@@ -718,6 +718,258 @@
       },
       "hidden_registers_used": [],
       "notes": "Because %T keeps the total in Y, you can compute a full budget breakdown by repeating CLx <next_part> %T without re-entering the total (pp. 28–29)."
+    },
+    {
+      "task_id": "finance.tvm_n_and_i",
+      "prerequisites": [
+        "Clear financial registers with f FIN; obey HP-12C cash-flow sign convention (at least one outflow negative via CHS and one inflow positive, or solving i returns Error 5; User's Guide, Sec. 3, pp. 39–44)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "F",
+          "lcd_preview": "0.00",
+          "explain": "Press gold prefix key (f) and f FIN (on x≷y) to clear n, i, PV, PMT, FV."
+        },
+        {
+          "type": "key",
+          "key_id": "XY",
+          "shift": "f",
+          "function": "FIN",
+          "lcd_preview": "0.00",
+          "explain": "Clears all five TVM registers."
+        },
+        {
+          "type": "input",
+          "label": "To solve for term n: enter i (or annual g 12÷), PV, PMT (with CHS), FV (e.g. 12 g 12÷, 10000 PV, 250 CHS PMT)",
+          "lcd_preview": "-250.00",
+          "explain": "Store periodic interest rate in i, principal in PV, and periodic payment in PMT (opposite sign to PV; pp. 39–42)."
+        },
+        {
+          "type": "key",
+          "key_id": "N",
+          "lcd_preview": "52.00",
+          "explain": "Press n to compute the required number of periods! IMPORTANT HP-12C QUIRK: when solving for n, HP-12C ALWAYS rounds UP to the next integer (e.g. 51.34 → 52.00) because the final payment is a smaller fractional drop-off payment (pp. 40–42)."
+        },
+        {
+          "type": "input",
+          "label": "To solve for rate i: enter n (or years g 12×), PV, PMT (CHS), FV (e.g. 360 n, 200000 PV, 1400 CHS PMT)",
+          "lcd_preview": "-1,400.00",
+          "explain": "Store term n, PV, PMT, and FV with consistent signs (p. 43)."
+        },
+        {
+          "type": "key",
+          "key_id": "I",
+          "lcd_preview": "0.63",
+          "explain": "Press i (display flashes 'running' while iterating) to solve the PERIODIC interest rate (0.63%/mo). Press 12 × to display the nominal annual interest rate (7.52%/yr; pp. 43–44)."
+        }
+      ],
+      "result_state": {
+        "n (solved)": "Always rounded UP to next integer (check final balloon/smaller payment via FV)",
+        "i (solved)": "Periodic interest rate (%) — multiply by periods/year for nominal annual APR"
+      },
+      "hidden_registers_used": [
+        "n",
+        "i",
+        "PV",
+        "PMT",
+        "FV"
+      ],
+      "notes": "If solving i produces Error 5, check that PV and PMT/FV have opposite signs (e.g. forgot CHS on outflow; pp. 36, 43)."
+    },
+    {
+      "task_id": "finance.simple_interest",
+      "prerequisites": [
+        "HP-12C computes simple interest simultaneously on BOTH 360-day commercial and 365-day exact bases using n (days), i (annual %), and PV (principal with CHS; User's Guide, Sec. 3, pp. 33–34)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "F",
+          "lcd_preview": "0.00",
+          "explain": "Press gold prefix key (f) and f FIN to clear financial registers."
+        },
+        {
+          "type": "key",
+          "key_id": "XY",
+          "shift": "f",
+          "function": "FIN",
+          "lcd_preview": "0.00",
+          "explain": "Clears TVM registers cleanly."
+        },
+        {
+          "type": "input",
+          "label": "Key days into n (e.g. 60 n), annual interest rate into i (7 i), and principal with CHS into PV (450 CHS PV)",
+          "lcd_preview": "-450.00",
+          "explain": "Enter 60 n, 7 i, 450 CHS PV (principal negative so accrued interest returns positive; p. 34)."
+        },
+        {
+          "type": "key",
+          "key_id": "F",
+          "lcd_preview": "-450.00",
+          "explain": "Press gold prefix key (f) to calculate simple interest."
+        },
+        {
+          "type": "key",
+          "key_id": "I",
+          "shift": "f",
+          "function": "INT",
+          "lcd_preview": "5.25",
+          "explain": "f INT computes 360-day simple interest ($5.25) into X, places −PV ($450.00) in Y, and stores 365-day simple interest ($5.18) in Z! Press + immediately for 360-day total payoff ($455.25; p. 34)."
+        },
+        {
+          "type": "key",
+          "key_id": "RDOWN",
+          "lcd_preview": "450.00",
+          "explain": "To inspect 365-day simple interest instead, press R↓ then x≷y (rolls Z down to Y and swaps it into X while leaving principal in Y; p. 34)."
+        },
+        {
+          "type": "key",
+          "key_id": "XY",
+          "lcd_preview": "5.18",
+          "explain": "Displays exact 365-day simple interest ($5.18) in X with principal ($450.00) ready in Y—press + for 365-day total payoff ($455.18; p. 34)."
+        }
+      ],
+      "result_state": {
+        "X (after f INT)": "360-day simple interest (+ gives total)",
+        "Y / Z": "Y = principal (−PV), Z = 365-day simple interest (view with R↓ x≷y)"
+      },
+      "hidden_registers_used": [
+        "n",
+        "i",
+        "PV"
+      ],
+      "notes": "Notice how f INT uses the full 4-level stack simultaneously: X = I₃₆₀, Y = −PV, Z = I₃₆₅ — pressing + works identically after f INT or after f INT R↓ x≷y (p. 34)."
+    },
+    {
+      "task_id": "finance.odd_period_tvm",
+      "prerequisites": [
+        "Entering a non-integer n activates Odd-Period mode: integer(n) = full periods, frac(n) = odd days / period days. STO EEX toggles the 'C' annunciator ON (compound interest for odd period) vs OFF (simple interest for odd period) (User's Guide, Sec. 3, pp. 50–54)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "F",
+          "lcd_preview": "0.00",
+          "explain": "Clear financial registers with f FIN and choose payment mode (g END or g BEG; p. 52)."
+        },
+        {
+          "type": "key",
+          "key_id": "XY",
+          "shift": "f",
+          "function": "FIN",
+          "lcd_preview": "0.00",
+          "explain": "Clears TVM registers."
+        },
+        {
+          "type": "key",
+          "key_id": "STO",
+          "lcd_preview": "0.00",
+          "explain": "Press STO followed by EEX to toggle odd-period compounding mode (the 'C' annunciator at the bottom of the LCD; pp. 51–53)."
+        },
+        {
+          "type": "key",
+          "key_id": "EEX",
+          "lcd_preview": "0.00  C",
+          "explain": "STO EEX lights up the 'C' annunciator (compound interest applied during the odd period). Press STO EEX again to turn 'C' off for simple interest during the odd period (pp. 52–53)."
+        },
+        {
+          "type": "input",
+          "label": "Compute odd days with g ΔDYS (e.g. 2.152004 ENTER 3.012004 g ΔDYS), divide by period days (30 ÷), add full periods (36 +), press n",
+          "lcd_preview": "36.53  C",
+          "explain": "Press x≷y after g ΔDYS if counting odd days on a 30-day month basis (16 ÷ 30 + 36 = 36.53 → n; p. 52)."
+        },
+        {
+          "type": "key",
+          "key_id": "N",
+          "lcd_preview": "36.53  C",
+          "explain": "Stores fractional term n = 36.53 periods, automatically engaging Odd-Period mode (p. 52)."
+        },
+        {
+          "type": "input",
+          "label": "Enter periodic rate i (15 g 12÷) and loan principal PV (4500 PV)",
+          "lcd_preview": "4,500.00  C",
+          "explain": "Store remaining TVM parameters (p. 52)."
+        },
+        {
+          "type": "key",
+          "key_id": "PMT",
+          "lcd_preview": "-157.03  C",
+          "explain": "Press PMT (or i, PV, FV) to solve with exact odd-period compounding! Remember to toggle STO EEX off afterward if you don't want 'C' active on future problems (pp. 52–53)."
+        }
+      ],
+      "result_state": {
+        "STO EEX ('C' ON)": "Compound interest during fractional odd period",
+        "STO EEX ('C' OFF)": "Simple interest during fractional odd period"
+      },
+      "hidden_registers_used": [
+        "n",
+        "i",
+        "PV",
+        "PMT"
+      ],
+      "notes": "Odd-period mode works when solving for i, PV, PMT, or FV (not n). Fractional part of n must represent less than 1 full period (p. 51)."
+    },
+    {
+      "task_id": "finance.cashflow_review_edit",
+      "prerequisites": [
+        "Cash flows stored in R0 (CFo) and R1–R19 (CFj) with total group count stored in n (max 20 groups when program memory is ≤ 8 lines; User's Guide, Sec. 4, pp. 64–65)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "RCL",
+          "lcd_preview": "6.00",
+          "explain": "First check how many cash-flow groups are stored by pressing RCL n (e.g. 6 groups = CF0..CF6; p. 64)."
+        },
+        {
+          "type": "key",
+          "key_id": "N",
+          "lcd_preview": "6.00",
+          "explain": "Note the total count in n (say 6) so you can restore it after editing an individual cash flow (p. 65)."
+        },
+        {
+          "type": "key",
+          "key_id": "RCL",
+          "lcd_preview": "6.00",
+          "explain": "To step through all stored cash flows in reverse order (CFn down to CF0), press RCL g CFj repeatedly (RCL g Nj inspects repeat count Nj without decrementing n; p. 64)."
+        },
+        {
+          "type": "key",
+          "key_id": "G",
+          "explain": "Press blue prefix key (g)."
+        },
+        {
+          "type": "key",
+          "key_id": "PMT",
+          "shift": "g",
+          "function": "CFj",
+          "lcd_preview": "100,000.00",
+          "explain": "RCL g CFj recalls CF₆ and decrements n to 5! (To inspect a single entry j without stepping through all of them, simply press RCL j directly—e.g. RCL 3 displays CF₃; p. 64)."
+        },
+        {
+          "type": "input",
+          "label": "To edit CFj (e.g. change CF₃ to $12,000): key 12000 STO 3 (or to edit Nj: store 3 n, then new_Nj STO g Nj)",
+          "lcd_preview": "12,000.00",
+          "explain": "Direct STO j overwrites CFj cleanly without disturbing n! To change repeat count Nj, store j in n first, then key new count + STO g Nj (p. 65)."
+        },
+        {
+          "type": "input",
+          "label": "CRITICAL: Restore original total group count into n (e.g. 6 n) before re-running f NPV or f IRR!",
+          "lcd_preview": "6.00",
+          "explain": "Because RCL g CFj decrements n (and editing Nj changes n), always restore the true final group index into n before pressing f NPV or f IRR (p. 65)."
+        }
+      ],
+      "result_state": {
+        "RCL j / STO j": "Reads or modifies CFj directly without altering n",
+        "j n → STO g Nj → total n": "Modifies repeat count Nj (must restore total count in n afterward!)"
+      },
+      "hidden_registers_used": [
+        "n",
+        "R0",
+        "R1–R19"
+      ],
+      "notes": "Each CFj group uses one register (R1–R19, max 19 + CF0 in R0). Repeat count Nj accepts 1–99; for more than 99 identical flows, split into two consecutive CFj entries (pp. 61–62)."
     }
   ]
 }

@@ -1,0 +1,405 @@
+{
+  "pack_id": "hp12c.solutions",
+  "calculator_id": "hp12c",
+  "topic": "Part III Solutions: APR with Fees/Points, Balloon & Discounted Mortgages, MIRR & Partial-Year Depreciation, Leasing with Advance Payments, Rate Conversions & 30/360 Bonds",
+  "manual_reference": "HP-12C User's Guide (Ed. 5): Part III Solutions — Real Estate (Sec. 12, pp. 124–135), Investment Analysis (Sec. 13, pp. 136–150), Leasing (Sec. 14, pp. 151–159), Savings (Sec. 15, pp. 160–162), Bonds (Sec. 16, pp. 163–167)",
+  "procedures": [
+    {
+      "task_id": "finance.apr_with_fees",
+      "prerequisites": [
+        "Set g END and f FIN; 1 discount point = 1% of face loan principal, which reduces actual net proceeds received by the borrower while PMT stays calculated on the face amount (User's Guide, Sec. 12, pp. 124–126)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "F",
+          "lcd_preview": "0.00",
+          "explain": "Clear financial registers (f FIN) and set g END (p. 125)."
+        },
+        {
+          "type": "key",
+          "key_id": "XY",
+          "shift": "f",
+          "function": "FIN",
+          "lcd_preview": "0.00",
+          "explain": "Clears TVM registers."
+        },
+        {
+          "type": "input",
+          "label": "Enter loan term (30 g 12×), note rate (11.5 g 12÷), and face principal (60000 PV)",
+          "lcd_preview": "60,000.00",
+          "explain": "Load the contractual mortgage parameters (p. 125)."
+        },
+        {
+          "type": "key",
+          "key_id": "PMT",
+          "lcd_preview": "-594.17",
+          "explain": "Solves contractual monthly payment (−$594.17) and stores it in PMT (p. 125)."
+        },
+        {
+          "type": "key",
+          "key_id": "RCL",
+          "lcd_preview": "60,000.00",
+          "explain": "Recall face principal (RCL PV), then deduct points/fees (e.g. 2 % − for 2 points, or flat_fee −) and store net proceeds back into PV (p. 125)."
+        },
+        {
+          "type": "key",
+          "key_id": "PCT",
+          "lcd_preview": "1,200.00",
+          "explain": "After RCL PV 2 %, press − then PV to store net proceeds ($58,800.00) into PV while keeping PMT = −$594.17 unchanged (p. 125)."
+        },
+        {
+          "type": "key",
+          "key_id": "PV",
+          "lcd_preview": "58,800.00",
+          "explain": "Stores reduced net borrower proceeds into PV (p. 125)."
+        },
+        {
+          "type": "key",
+          "key_id": "I",
+          "lcd_preview": "0.98",
+          "explain": "Solves true periodic interest rate (0.98%/mo). Press 12 × to obtain the true Annual Percentage Rate (APR = 11.77%; p. 125)."
+        }
+      ],
+      "result_state": {
+        "i × 12": "True effective APR reflecting origination fees and discount points"
+      },
+      "hidden_registers_used": [
+        "n",
+        "i",
+        "PV",
+        "PMT"
+      ],
+      "notes": "For flat dollar fees plus points, compute RCL PV <points> % − <flat_fee> − PV before pressing i 12 × (pp. 124–126)."
+    },
+    {
+      "task_id": "finance.balloon_and_deferred",
+      "prerequisites": [
+        "Uses standard TVM registers in two stages: first compute the scheduled PMT or ending balloon FV, then discount at the buyer's target yield (or discount a deferred annuity lump sum back over the deferral period; User's Guide, Sec. 12, pp. 126–135)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "F",
+          "lcd_preview": "0.00",
+          "explain": "Clear financial registers (f FIN) and set g END."
+        },
+        {
+          "type": "key",
+          "key_id": "XY",
+          "shift": "f",
+          "function": "FIN",
+          "lcd_preview": "0.00",
+          "explain": "Clears TVM registers."
+        },
+        {
+          "type": "input",
+          "label": "Balloon / Discounted Mortgage: enter original term (30 g 12×), note rate (10 g 12÷), PV (100000), solve PMT",
+          "lcd_preview": "-877.57",
+          "explain": "Computes the monthly payment (−$877.57) based on the full amortization schedule (pp. 126–127)."
+        },
+        {
+          "type": "input",
+          "label": "Enter balloon maturity (e.g. 5 g 12× = 60 n) and press FV to find the balloon payoff balance",
+          "lcd_preview": "-96,574.32",
+          "explain": "Replacing n with 60 and pressing FV computes the exact remaining balance due at year 5 (store into FV; pp. 126–128)."
+        },
+        {
+          "type": "key",
+          "key_id": "FV",
+          "lcd_preview": "-96,574.32",
+          "explain": "Balloon payoff stored in FV. To price this mortgage for an investor demanding 12% yield, enter 12 g 12÷ and press PV (or enter purchase price in PV and press i 12 × for buyer's yield; pp. 126–129)."
+        },
+        {
+          "type": "key",
+          "key_id": "PV",
+          "lcd_preview": "92,504.73",
+          "explain": "Displays fair purchase price ($92,504.73) at the investor's target yield! For a Deferred Annuity (pp. 134–135): first solve PV of the payout phase, then transfer that PV → CHS FV, 0 PMT, enter deferral periods in n, and press PV again."
+        }
+      ],
+      "result_state": {
+        "Balloon / Discounted Note": "PMT + FV balloon discounted at buyer yield → PV price (or PV → i×12 yield)",
+        "Deferred Annuity": "Stage 1 PV becomes Stage 2 FV (0 PMT) discounted over deferral term"
+      },
+      "hidden_registers_used": [
+        "n",
+        "i",
+        "PV",
+        "PMT",
+        "FV"
+      ],
+      "notes": "Remember to set PMT = 0 during Stage 2 of a Deferred Annuity (when discounting the future annuity lump sum back through the zero-payment deferral years; pp. 134–135)."
+    },
+    {
+      "task_id": "finance.mirr_after_tax",
+      "prerequisites": [
+        "MIRR avoids multiple-IRR ambiguity by discounting negative cash flows at a safe/borrowing rate (into PV) and compounding positive cash flows at a reinvestment rate (into FV), then solving i over total periods n (User's Guide, Sec. 13, pp. 149–150)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "F",
+          "lcd_preview": "0.00",
+          "explain": "Press gold prefix key (f) and f REG (on CLx) to clear financial & cash-flow registers."
+        },
+        {
+          "type": "key",
+          "key_id": "CLX",
+          "shift": "f",
+          "function": "REG",
+          "lcd_preview": "0.00",
+          "explain": "Clears R0–R19 and TVM registers (p. 149)."
+        },
+        {
+          "type": "input",
+          "label": "Step 1 (Inflows): enter ONLY positive cash flows with g CF0 / g CFj (0 for outflow periods), enter reinvestment rate in i, press f NPV",
+          "lcd_preview": "657,152.37",
+          "explain": "Computes NPV of all positive cash flows at the reinvestment rate (e.g. 10% → $657,152.37; p. 150)."
+        },
+        {
+          "type": "key",
+          "key_id": "CHS",
+          "lcd_preview": "-657,152.37",
+          "explain": "Press CHS PV, set total periods (e.g. 20 n), 0 PMT, and press FV to compound inflows to terminal Net Future Value (NFV_pos = $775,797.83; p. 150)."
+        },
+        {
+          "type": "key",
+          "key_id": "FV",
+          "lcd_preview": "775,797.83",
+          "explain": "Terminal NFV of reinvested positive cash flows is now stored in FV (save in R.9 if needed while clearing cash flows; p. 150)."
+        },
+        {
+          "type": "input",
+          "label": "Step 2 (Outflows): enter ONLY negative cash flows (0 for inflow periods), enter safe/borrowing rate in i (e.g. 6 g 12÷), press f NPV",
+          "lcd_preview": "-660,454.55",
+          "explain": "Computes present value of all negative outflows (NPV_neg = −$660,454.55; p. 150)."
+        },
+        {
+          "type": "key",
+          "key_id": "PV",
+          "lcd_preview": "-660,454.55",
+          "explain": "Store NPV_neg in PV, ensure NFV_pos is in FV, 0 PMT, total periods in n (e.g. 20 n)."
+        },
+        {
+          "type": "key",
+          "key_id": "I",
+          "lcd_preview": "0.81",
+          "explain": "Press i to solve exact periodic MIRR (0.81%/mo; × 12 = 9.70%/yr; p. 150). For Partial-Year Depreciation (pp. 136–148), enter fractional first-year months/12 to pro-rate year-1 f SL/f SOYD/f DB."
+        }
+      ],
+      "result_state": {
+        "i (solved)": "Unique Modified Internal Rate of Return (MIRR) with explicit safe & reinvestment rates"
+      },
+      "hidden_registers_used": [
+        "n",
+        "i",
+        "PV",
+        "PMT",
+        "FV",
+        "R0",
+        "R1–R19"
+      ],
+      "notes": "Remember to set PMT = 0 before solving FV (terminal NFV) and before pressing i for MIRR, so no phantom payments distort the lump-sum compounding (pp. 149–150)."
+    },
+    {
+      "task_id": "finance.leasing_advance",
+      "prerequisites": [
+        "Leases often require k advance payments at closing (e.g. first & last 2 months). Set g END and f FIN; subtract k from total term n (User's Guide, Sec. 14, pp. 151–159)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "G",
+          "lcd_preview": "0.00",
+          "explain": "Set payment mode to g END (on 8) and clear financial registers with f FIN (pp. 151–154)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_8",
+          "shift": "g",
+          "function": "END",
+          "lcd_preview": "0.00",
+          "explain": "Ensures END mode (BEGIN annunciator off)."
+        },
+        {
+          "type": "input",
+          "label": "Solving Yield: enter remaining payments (total_n − adv_pmts) into n (e.g. 60 ENTER 3 STO 0 − n)",
+          "lcd_preview": "57.00",
+          "explain": "With 3 advance payments on a 60-month lease, 57 regular END-of-month payments remain (p. 154)."
+        },
+        {
+          "type": "input",
+          "label": "Enter periodic lease payment into PMT (e.g. 600 PMT)",
+          "lcd_preview": "600.00",
+          "explain": "Positive inflow received by lessor (p. 154)."
+        },
+        {
+          "type": "input",
+          "label": "Compute net cash outlay at closing: loan CHS + (adv_pmts × PMT) → PV (e.g. 25000 CHS RCL 0 RCL PMT × + PV)",
+          "lcd_preview": "-23,200.00",
+          "explain": "Deducts the $1,800 closing advance payments from the $25,000 equipment cost → net PV = −$23,200 (p. 154)."
+        },
+        {
+          "type": "key",
+          "key_id": "I",
+          "lcd_preview": "1.44",
+          "explain": "Press i (then 12 × = 17.33%/yr) for exact lessor yield! If the lease also includes a salvage/residual value at end of term, enter residual in FV (or use g CF0/g CFj + f IRR; pp. 156–159)."
+        }
+      ],
+      "result_state": {
+        "i × 12": "Annual lessor yield accounting for closing advance payments (and optional FV residual)",
+        "PMT (alternate)": "Set PMT = −1, solve PV, add adv_pmts, divide Loan by factor for lease payment (p. 151)"
+      },
+      "hidden_registers_used": [
+        "n",
+        "i",
+        "PV",
+        "PMT",
+        "FV",
+        "R0"
+      ],
+      "notes": "To solve for lease payment PMT when k payments are due at closing (p. 151): set (n − k) → n, periodic rate → i, −1 → PMT, solve PV, add k, then divide equipment cost by that factor!"
+    },
+    {
+      "task_id": "finance.rate_conversion",
+      "prerequisites": [
+        "Two classic HP-12C methods: TVM registers for finite compounding (m periods/year) and g eˣ + Δ% for continuous compounding (User's Guide, Sec. 15, pp. 160–162)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "F",
+          "lcd_preview": "0.00",
+          "explain": "Finite Compounding (Nominal → Effective): clear financial registers with f FIN and set g END (p. 160)."
+        },
+        {
+          "type": "key",
+          "key_id": "XY",
+          "shift": "f",
+          "function": "FIN",
+          "lcd_preview": "0.00",
+          "explain": "Clears TVM registers."
+        },
+        {
+          "type": "input",
+          "label": "Enter annual nominal rate (5.25 ENTER), compounding periods/yr m (4 n ÷ i), and −100 PV (100 CHS ENTER PV)",
+          "lcd_preview": "-100.00",
+          "explain": "Sets n = 4, i = 5.25/4 = 1.3125%, PV = −100 (and preserves −100 in Y; p. 160)."
+        },
+        {
+          "type": "key",
+          "key_id": "FV",
+          "lcd_preview": "105.35",
+          "explain": "Compounds $100 for 1 full year → $105.35 (p. 160)."
+        },
+        {
+          "type": "key",
+          "key_id": "ADD",
+          "lcd_preview": "5.35",
+          "explain": "Press + (adds −100 from Y) to display exact Effective Annual Rate = 5.35%! (To convert Effective → Nominal: store m n, −100 PV, (100+eff) FV, press i RCL n ×; pp. 160–162)."
+        },
+        {
+          "type": "input",
+          "label": "Continuous Compounding: key 1 ENTER nominal_rate % (e.g. 1 ENTER 5.25 %)",
+          "lcd_preview": "0.05",
+          "explain": "Converts nominal rate 5.25% into decimal 0.0525 while leaving 1 in Y (p. 162)."
+        },
+        {
+          "type": "key",
+          "key_id": "G",
+          "lcd_preview": "0.05",
+          "explain": "Press blue prefix key (g) for eˣ."
+        },
+        {
+          "type": "key",
+          "key_id": "RECIP",
+          "shift": "g",
+          "function": "eˣ",
+          "lcd_preview": "1.05",
+          "explain": "Computes e^(0.0525) = 1.0539 while keeping 1 in Y (p. 162)."
+        },
+        {
+          "type": "key",
+          "key_id": "DELTA_PCT",
+          "lcd_preview": "5.39",
+          "explain": "Press Δ% to convert (1 → 1.0539) directly into Continuous Effective Annual Rate = 5.39%! (Reverse: 100 + 100 ÷ g LN 100 ×; p. 162)."
+        }
+      ],
+      "result_state": {
+        "Finite (m/yr)": "Effective Annual Rate = (1 + r/m)^m − 1 (%)",
+        "Continuous": "Continuous Effective Rate = (e^r − 1) × 100 (%)"
+      },
+      "hidden_registers_used": [
+        "n",
+        "i",
+        "PV",
+        "FV"
+      ],
+      "notes": "That 5-keystroke continuous rate trick (1 ENTER r % g eˣ Δ%) works because % and g eˣ preserve 1 in the Y-register for Δ% (p. 162)."
+    },
+    {
+      "task_id": "finance.bonds_30_360",
+      "prerequisites": [
+        "Built-in f PRICE / f YTM use Actual/Actual days (Treasuries). Corporate & municipal bonds use 30/360 days—solved cleanly on HP-12C using STO EEX ('C' mode) + g ΔDYS x≷y (User's Guide, Sec. 16, pp. 163–167)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "F",
+          "lcd_preview": "0.00",
+          "explain": "Clear financial registers with f FIN and set g END."
+        },
+        {
+          "type": "key",
+          "key_id": "XY",
+          "shift": "f",
+          "function": "FIN",
+          "lcd_preview": "0.00",
+          "explain": "Clears TVM registers."
+        },
+        {
+          "type": "key",
+          "key_id": "STO",
+          "lcd_preview": "0.00",
+          "explain": "Turn ON Odd-Period Compounding ('C' annunciator) via STO EEX so fractional coupon periods compound cleanly (p. 164)."
+        },
+        {
+          "type": "key",
+          "key_id": "EEX",
+          "lcd_preview": "0.00  C",
+          "explain": "'C' indicator lit — required for accurate 30/360 bond pricing between coupon dates (p. 164)."
+        },
+        {
+          "type": "input",
+          "label": "Compute 30/360 semiannual periods: settlement ENTER maturity g ΔDYS x≷y 180 ÷ n",
+          "lcd_preview": "14.28  C",
+          "explain": "g ΔDYS x≷y retrieves the exact 30/360 day count; dividing by 180 (days per semiannual coupon period) yields fractional n (p. 164)."
+        },
+        {
+          "type": "input",
+          "label": "Store semiannual yield (YTM ÷ 2 → i), semiannual coupon (Coupon ÷ 2 → PMT), and par redemption (100 → FV)",
+          "lcd_preview": "100.00  C",
+          "explain": "Standard semiannual bond cash flows per $100 par (p. 164)."
+        },
+        {
+          "type": "key",
+          "key_id": "PV",
+          "lcd_preview": "-94.82  C",
+          "explain": "Press PV (CHS for positive dirty price), then subtract accrued interest = (1 − frac(n)) × (Coupon/2) to obtain quoted clean 30/360 bond price! (Or store negative dirty price in PV and press i 2 × for 30/360 YTM; pp. 163–167)."
+        }
+      ],
+      "result_state": {
+        "Dirty Price": "|PV| from TVM with C mode ON and n = ΔDYS₃₀/₃₆₀ ÷ 180",
+        "Clean Price": "Dirty Price − (1 − g FRAC(n)) × (Annual Coupon / 2)"
+      },
+      "hidden_registers_used": [
+        "n",
+        "i",
+        "PV",
+        "PMT",
+        "FV"
+      ],
+      "notes": "Section 16 (pp. 163–166) packages this exact 46-line keystroke sequence into a reusable program that computes both clean price and yield on a 30/360 basis."
+    }
+  ]
+}

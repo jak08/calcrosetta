@@ -226,6 +226,68 @@
         "Flag 5 (G)"
       ],
       "notes": "Watch the polarity difference! Comparison tests, f B?, and g F? are Do-if-True, whereas g DSZ and g ISZ are Skip-if-Zero (so the loop-back GTO goes immediately after g DSZ; p. 90)."
+    },
+    {
+      "task_id": "programming.indirect_addressing",
+      "prerequisites": [
+        "HP-16C has a permanent 68-bit Index register RI that addresses storage registers R0–R405 indirectly via f (i) and branches/calls labels 0–9, A–F dynamically via GTO/GSB f I (Handbook, Sec. 6 pp. 68–70 & Sec. 9 pp. 92–95)"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Enter target register index into X (e.g. 20 h = R32, past direct R.F limit)",
+          "lcd_preview": "0020 h",
+          "explain": "|RI| maps directly to register number: 0..F → R0..RF, 10..1F h → R.0..R.F, 20 h+ → extended registers R32..R405 (p. 69)."
+        },
+        {
+          "type": "key",
+          "key_id": "STO",
+          "lcd_preview": "0020 h",
+          "explain": "Press STO, then f I (on SST) to load the register index into RI (p. 69)."
+        },
+        {
+          "type": "key",
+          "key_id": "SST",
+          "shift": "f",
+          "function": "I",
+          "lcd_preview": "0020 h",
+          "explain": "STO f I stores 20 h into RI (recall anytime with RCL f I, or swap X and RI via f x≷I on GTO; p. 69)."
+        },
+        {
+          "type": "input",
+          "label": "Enter data word to store indirectly into R32 (e.g. BEEF h)",
+          "lcd_preview": "BEEF h",
+          "explain": "Place the value to store into X."
+        },
+        {
+          "type": "key",
+          "key_id": "STO",
+          "lcd_preview": "BEEF h",
+          "explain": "Press STO, then f (i) (on R/S) to write X into the register numbered by |RI| (p. 69)."
+        },
+        {
+          "type": "key",
+          "key_id": "RS",
+          "shift": "f",
+          "function": "(i)",
+          "lcd_preview": "BEEF h",
+          "explain": "STO f (i) stores BEEF h into R32! Press RCL f (i) to recall R32, or f x≷(i) (on GSB) to exchange X with R32 without disturbing the stack (p. 69)."
+        },
+        {
+          "type": "key",
+          "key_id": "GSB",
+          "lcd_preview": "012- 21 42 32",
+          "explain": "Indirect subroutine dispatch: press GSB f I (or GTO f I) to jump dynamically to label 0–9 or A–F (when RI holds 0..15) or directly to line number |RI| when RI is negative! (Error 4 if target label doesn't exist; pp. 92–95)."
+        }
+      ],
+      "result_state": {
+        "STO/RCL f (i) & f x≷(i)": "Indirect read/write/swap of any allocated register R0..R405",
+        "GTO/GSB f I": "Computed jump/call to label 0..F (RI ≥ 0) or line number (RI < 0)"
+      },
+      "hidden_registers_used": [
+        "I / (i)"
+      ],
+      "notes": "Pair RCL f (i) with g DSZ (on HEX) to iterate cleanly backwards through an entire register array from R_N down to R1 in a 4-line loop (pp. 90–92)."
     }
   ]
 }

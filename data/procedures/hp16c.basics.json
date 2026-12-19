@@ -188,6 +188,56 @@
         "I / (i)"
       ],
       "notes": "Press f REG (on x≷y) to clear all allocated storage registers to 0 without affecting program memory or Index register I (p. 65)."
+    },
+    {
+      "task_id": "basics.memory_allocation",
+      "prerequisites": [
+        "HP-16C shares a 203-byte memory pool between storage registers and program lines (7 bytes = 7 program lines); the number of available storage registers scales dynamically with WSIZE (e.g. 101 at 16-bit, 203 at 8-bit, 25 at 64-bit, 28 in 56-bit Float; Handbook, Sec. 6, pp. 62–66)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "F",
+          "lcd_preview": "0000 h",
+          "explain": "Press gold prefix key (f) to inspect the live 203-byte memory partition."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_0",
+          "shift": "f",
+          "function": "MEM",
+          "lcd_preview": "P-0 r-101",
+          "explain": "HOLD f MEM to read P-B r-RRR: B (0–6) is spare program bytes left in the current 7-byte block before taking another 7 bytes from storage; RRR (0–406, always decimal) is total whole storage registers available at current WSIZE (p. 65)."
+        },
+        {
+          "type": "input",
+          "label": "Change WSIZE to see register count scale dynamically (e.g. 8 f WSIZE → 203 registers; 64 f WSIZE → 25 registers)",
+          "lcd_preview": "00 h",
+          "explain": "Each storage register takes ceil(WSIZE/8) bytes (or exact 4-bit nibbles when WSIZE ≤ 4, allowing up to 406 registers at 1–4 bits; pp. 64–66)."
+        },
+        {
+          "type": "key",
+          "key_id": "G",
+          "lcd_preview": "000-     PRGM",
+          "explain": "To reclaim program lines back into data storage registers (in 7-byte blocks), switch to Program mode (g P/R) and clear program memory."
+        },
+        {
+          "type": "key",
+          "key_id": "RDOWN",
+          "shift": "f",
+          "function": "PRGM",
+          "lcd_preview": "P-0 r-203",
+          "explain": "Press f PRGM in Program mode (or delete lines with BSP) to release program memory in 7-byte increments back to data registers—registers are allocated/reclaimed from highest-numbered downward (pp. 62–63)."
+        }
+      ],
+      "result_state": {
+        "f MEM (hold)": "Shows P-B r-RRR (spare bytes 0–6 in current block, decimal whole registers available)",
+        "Dynamic Pool": "203 bytes shared: up to 203 program lines or up to 406 registers (depending on WSIZE)"
+      },
+      "hidden_registers_used": [
+        "WSIZE"
+      ],
+      "notes": "Because registers above R31 (R.F) cannot be keyed directly, access R32–R405 using the Index register I and indirect addressing STO/RCL f (i) (pp. 64, 69)."
     }
   ]
 }

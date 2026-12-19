@@ -754,6 +754,157 @@
       ]
     },
     {
+      "id": "finance.tvm_n_and_i",
+      "category": "finance",
+      "title": "Solve for Term (n) & Interest Rate (i / Yield)",
+      "summary": "Calculate the number of compounding periods n or the periodic/annual interest rate i required to reach a target loan payoff or savings goal.",
+      "formula": "Solve n or i from (PV, PMT, FV);  Annual = i × m",
+      "tags": [
+        "tvm",
+        "term",
+        "periods",
+        "interest rate",
+        "yield",
+        "n",
+        "i"
+      ]
+    },
+    {
+      "id": "finance.simple_interest",
+      "category": "finance",
+      "title": "Simple Interest (360-Day & 365-Day Basis)",
+      "summary": "Compute accrued simple interest and total payoff on both 360-day commercial and 365-day exact day-count bases.",
+      "formula": "I_360 = PV·i·(n/360);  I_365 = PV·i·(n/365)",
+      "tags": [
+        "simple interest",
+        "int",
+        "360",
+        "365",
+        "commercial",
+        "finance"
+      ]
+    },
+    {
+      "id": "finance.odd_period_tvm",
+      "category": "finance",
+      "title": "Odd-Period Compounding & Fractional Term (n)",
+      "summary": "Handle loans or investments with a fractional initial accrual period using either compound or simple odd-period interest.",
+      "formula": "n = full_periods + odd_days/period_days  (C on/off)",
+      "tags": [
+        "odd period",
+        "compound",
+        "fractional n",
+        "c indicator",
+        "tvm"
+      ]
+    },
+    {
+      "id": "finance.cashflow_review_edit",
+      "category": "finance",
+      "title": "Review & Edit Uneven Cash Flow Entries (CFj / Nj)",
+      "summary": "Inspect stored uneven cash flows and repeat counts in reverse or by index, and modify a single entry without re-keying the entire series.",
+      "formula": "j → n;  RCL/STO CFj,  RCL/STO Nj",
+      "tags": [
+        "cash flow",
+        "cfj",
+        "nj",
+        "edit",
+        "review",
+        "npv",
+        "irr"
+      ]
+    },
+    {
+      "id": "finance.apr_with_fees",
+      "category": "finance",
+      "title": "True APR with Loan Fees & Discount Points",
+      "summary": "Compute the effective Annual Percentage Rate (APR) of a mortgage or loan after deducting origination fees or discount points from net proceeds.",
+      "formula": "PMT(face PV) → net PV = PV − fees → solve i × 12",
+      "tags": [
+        "apr",
+        "points",
+        "fees",
+        "mortgage",
+        "real estate",
+        "loan"
+      ]
+    },
+    {
+      "id": "finance.balloon_and_deferred",
+      "category": "finance",
+      "title": "Balloon Loans, Discounted Mortgages & Deferred Annuities",
+      "summary": "Solve for a balloon payoff balance, the price or yield of a mortgage traded at a discount/premium, or the present value of a deferred annuity.",
+      "formula": "FV_balloon;  PV_price ↔ i_yield;  PV_deferred",
+      "tags": [
+        "balloon",
+        "mortgage",
+        "discount",
+        "premium",
+        "deferred annuity",
+        "real estate"
+      ]
+    },
+    {
+      "id": "finance.mirr_after_tax",
+      "category": "finance",
+      "title": "Modified IRR (MIRR) & Partial-Year Depreciation",
+      "summary": "Eliminate multiple-IRR ambiguity by discounting outflows at a safe rate and compounding inflows at a reinvestment rate, plus partial-year depreciation.",
+      "formula": "MIRR = (NFV_pos / |NPV_neg|)^(1/n) − 1",
+      "tags": [
+        "mirr",
+        "irr",
+        "reinvestment",
+        "investment",
+        "depreciation",
+        "partial year"
+      ]
+    },
+    {
+      "id": "finance.leasing_advance",
+      "category": "finance",
+      "title": "Leasing with Advance Payments & Residual Value",
+      "summary": "Calculate lease payment amounts or lessor annual yield when multiple advance payments are due at closing and/or a residual value applies.",
+      "formula": "n_rem = n − adv;  PV_net = Loan − adv·PMT",
+      "tags": [
+        "lease",
+        "leasing",
+        "advance payments",
+        "residual",
+        "yield",
+        "pmt"
+      ]
+    },
+    {
+      "id": "finance.rate_conversion",
+      "category": "finance",
+      "title": "Nominal ↔ Effective Interest Rate & Continuous Compounding",
+      "summary": "Convert between annual nominal APR and effective annual yield (EAR) for finite compounding periods per year or continuous compounding.",
+      "formula": "EAR = (1 + r/m)^m − 1;  EAR_cont = e^r − 1",
+      "tags": [
+        "nominal",
+        "effective",
+        "ear",
+        "apr",
+        "continuous compounding",
+        "savings"
+      ]
+    },
+    {
+      "id": "finance.bonds_30_360",
+      "category": "finance",
+      "title": "30/360 Day-Basis & Non-Standard Coupon Bonds",
+      "summary": "Price or compute yield for semiannual bonds quoted on a 30/360 corporate/municipal day-count basis rather than actual/actual.",
+      "formula": "n = ΔDYS_30/360 ÷ 180;  TVM with C mode ON",
+      "tags": [
+        "bond",
+        "30/360",
+        "corporate bond",
+        "yield",
+        "price",
+        "fixed income"
+      ]
+    },
+    {
       "id": "base_n.mode_convert",
       "category": "base_n",
       "title": "Switch & Convert Between HEX, DEC, OCT, BIN",
@@ -906,6 +1057,81 @@
         "sf",
         "cf",
         "f?"
+      ]
+    },
+    {
+      "id": "base_n.float_math",
+      "category": "base_n",
+      "title": "Floating-Point Mode Arithmetic (√x, 1/x, ABS, EEX & Overflow)",
+      "summary": "Perform decimal floating-point arithmetic (+, −, ×, ÷, √x, 1/x, ABS, EEX) in programmer Float mode and handle Out-of-Range (G) overflow/underflow.",
+      "formula": "√x,  1/x,  |x|,  m × 10ⁿ  (56-bit Float; Flag 5 = G)",
+      "tags": [
+        "float",
+        "sqrt",
+        "reciprocal",
+        "eex",
+        "overflow",
+        "base_n"
+      ]
+    },
+    {
+      "id": "base_n.multiword_math",
+      "category": "base_n",
+      "title": "Multi-Word (128-Bit) Carry-Chained Arithmetic & Shifts",
+      "summary": "Chain Carry (Flag 4) across multiple words using RLC/RRC, SL/SR, and carry-propagation addition to manipulate 128-bit or wider multi-word integers.",
+      "formula": "Word_hi : Word_lo  via Carry (C) & RLC/RRC",
+      "tags": [
+        "multiword",
+        "128-bit",
+        "carry",
+        "rlc",
+        "rrc",
+        "extended precision"
+      ]
+    },
+    {
+      "id": "base_n.checksum_loop",
+      "category": "base_n",
+      "title": "Bit-Summation Checksum Routine Across Registers",
+      "summary": "Compute a multi-word bit-population checksum over a block of stored registers using indirect addressing, popcount (#B), carry propagation, and DSZ looping.",
+      "formula": "Checksum = Σ #B(Rᵢ)  (via (i), #B, RLC, DSZ)",
+      "tags": [
+        "checksum",
+        "popcount",
+        "parity",
+        "loop",
+        "dsz",
+        "indirect"
+      ]
+    },
+    {
+      "id": "base_n.ieee754_to_float",
+      "category": "base_n",
+      "title": "Convert IEEE-754 32-Bit Binary Float to Decimal Float",
+      "summary": "Decode an IEEE-754 single-precision 32-bit hex/binary word (1-bit sign, 8-bit biased exponent, 23-bit mantissa) into decimal floating-point value and NaN/±∞ flags.",
+      "formula": "v = (−1)ˢ · 2^(e−127) · (1.f)  (32-bit hex → Float)",
+      "tags": [
+        "ieee 754",
+        "ieee754",
+        "binary32",
+        "float",
+        "hex",
+        "decode"
+      ]
+    },
+    {
+      "id": "base_n.float_to_ieee754",
+      "category": "base_n",
+      "title": "Convert Decimal Float to IEEE-754 32-Bit Binary Float",
+      "summary": "Encode a decimal floating-point number (e.g. π → 40490FDB h) into IEEE-754 single-precision 32-bit hexadecimal format with overflow-to-±∞ handling.",
+      "formula": "Float → [s | e+127 | f]  (e.g. π → 40490FDB h)",
+      "tags": [
+        "ieee 754",
+        "ieee754",
+        "binary32",
+        "float",
+        "hex",
+        "encode"
       ]
     },
     {

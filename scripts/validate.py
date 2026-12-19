@@ -99,9 +99,24 @@ def main():
         ta = disp.get("text_align")
         if ta is not None and ta not in ("right", "left", "stack"):
             errors.append(f"INVALID display.text_align '{ta}' in {cid} (expected 'right', 'left', or 'stack')")
+        is_touch = disp.get("is_touchscreen")
+        if is_touch is not None and not isinstance(is_touch, bool):
+            errors.append(f"INVALID display.is_touchscreen '{is_touch}' in {cid} (must be boolean)")
+        pal = disp.get("palette")
+        if pal is not None:
+            if not isinstance(pal, dict):
+                errors.append(f"INVALID display.palette in {cid}: must be an object")
+            else:
+                allowed_pal_keys = {"bg", "text", "soft_bg", "soft_text", "soft_active_bg", "header_bg", "header_text"}
+                for pk, pv in pal.items():
+                    if pk not in allowed_pal_keys:
+                        errors.append(f"UNKNOWN display.palette key '{pk}' in {cid}")
+                    elif not isinstance(pv, str) or not pv.strip():
+                        errors.append(f"INVALID display.palette.{pk} '{pv}' in {cid}")
 
         shift_layers = set(hw.get("shift_layers", {}).keys())
         soft_slots = disp.get("soft_menu_slots", 0)
+        touchscreen_menus = bool(is_touch)
 
         calc_implemented = set()
         for p_file in calc_entry.get("procedure_files", []):
@@ -117,9 +132,16 @@ def main():
                     if stype not in ("key", "input", "menu_select", "note"):
                         errors.append(f"INVALID STEP TYPE '{stype}' in {ctx_label} step {idx}")
                     kid = step.get("key_id")
-                    if stype in ("key", "menu_select"):
+                    if stype == "key":
                         if not kid or kid not in key_ids:
                             errors.append(f"UNKNOWN KEY_ID '{kid}' in {ctx_label} step {idx}")
+                    elif stype == "menu_select":
+                        if touchscreen_menus:
+                            if kid is not None and kid not in key_ids:
+                                errors.append(f"UNKNOWN KEY_ID '{kid}' in {ctx_label} step {idx}")
+                        else:
+                            if not kid or kid not in key_ids:
+                                errors.append(f"UNKNOWN KEY_ID '{kid}' in {ctx_label} step {idx}")
                     sh = step.get("shift")
                     if sh and sh not in shift_layers:
                         errors.append(f"UNKNOWN SHIFT '{sh}' in {ctx_label} step {idx} (valid: {sorted(shift_layers)})")

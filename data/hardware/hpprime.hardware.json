@@ -1,0 +1,551 @@
+{
+  "id": "hpprime",
+  "name": "HP Prime",
+  "brand": "Hewlett-Packard",
+  "year": 2013,
+  "paradigm": "Algebraic",
+  "summary": "HP's flagship color-touchscreen CAS graphing calculator. Supports Textbook, Algebraic, and RPN entry in Home view plus a dedicated exact symbolic CAS view, 18 built-in HP Apps (Function, Advanced Graphing, 3D, Geometry, Spreadsheet, Statistics 1Var/2Var, Inference, Solve, Linear/Triangle Solvers, Finance), Units, Base-N integer arithmetic, and HP PPL programming.",
+  "dimensions": {
+    "orientation": "portrait",
+    "width_mm": 89,
+    "height_mm": 182,
+    "max_width_px": 410
+  },
+  "theme": {
+    "body_bg": "#1e222a",
+    "bezel_bg": "#0b0d12",
+    "key_bg": "#2b303a",
+    "key_text": "#f1f5f9",
+    "accent": "#38bdf8"
+  },
+  "display": {
+    "type": "graphing",
+    "lines": 6,
+    "has_soft_menus": true,
+    "soft_menu_slots": 6,
+    "default_text": "Home  (Textbook / Algebraic / RPN)\n\n\n\n\n▸ ",
+    "bg_color": "#f8fafc",
+    "text_color": "#0f172a",
+    "font_style": "graphing",
+    "text_align": "left",
+    "is_touchscreen": true,
+    "palette": {
+      "bg": "#f8fafc",
+      "text": "#0f172a",
+      "header_bg": "#1d4ed8",
+      "header_text": "#f8fafc",
+      "soft_bg": "#1e293b",
+      "soft_text": "#f8fafc",
+      "soft_active_bg": "#0284c7"
+    },
+    "annunciators": [
+      "Home",
+      "CAS",
+      "Deg",
+      "Rad",
+      "RPN",
+      "Approx",
+      "Exact"
+    ]
+  },
+  "shift_layers": {
+    "shift": {
+      "label": "Shift",
+      "color": "#38bdf8",
+      "position": "above"
+    },
+    "alpha": {
+      "label": "ALPHA",
+      "color": "#fb923c",
+      "position": "above"
+    }
+  },
+  "grid": {
+    "columns": 30,
+    "row_height_px": 44
+  },
+  "register_map": [
+    {
+      "register": "A–Z",
+      "meaning": "26 built-in real Home variables (uppercase)",
+      "recall_hint": "Press Vars → Home → Real, or type ALPHA + letter"
+    },
+    {
+      "register": "Ans",
+      "meaning": "Last calculation result in Home or CAS view",
+      "recall_hint": "Press Shift + (Ans)"
+    },
+    {
+      "register": "L0–L9",
+      "meaning": "10 built-in Home list variables (shared with List Catalog)",
+      "recall_hint": "Press Shift 7 (List) or Vars → Home → List"
+    },
+    {
+      "register": "M0–M9",
+      "meaning": "10 built-in Home matrix/vector variables",
+      "recall_hint": "Press Shift 4 (Matrix) or Vars → Home → Matrix"
+    },
+    {
+      "register": "C0–C9 / D0–D9",
+      "meaning": "Statistics 2Var (C1–C0) & 1Var (D1–D0) data columns",
+      "recall_hint": "Press Apps → Statistics 2Var / 1Var → Num"
+    },
+    {
+      "register": "S1–S5",
+      "meaning": "Statistics 2Var regression fits & analysis definitions",
+      "recall_hint": "Press Symb inside Statistics 2Var app"
+    },
+    {
+      "register": "a–z (CAS)",
+      "meaning": "Lowercase symbolic CAS variables & user-defined functions",
+      "recall_hint": "Press CAS, then Vars → CAS (or assign with :=)"
+    }
+  ],
+  "keys": [
+    {
+      "id": "APPS",
+      "label": "Apps",
+      "row": 1,
+      "col": 1,
+      "col_span": 5,
+      "style": "dark",
+      "shifts": { "shift": "Info" }
+    },
+    {
+      "id": "SYMB",
+      "label": "Symb",
+      "row": 1,
+      "col": 6,
+      "col_span": 5,
+      "style": "dark",
+      "shifts": { "shift": "Setup" }
+    },
+    {
+      "id": "UP",
+      "label": "▲",
+      "row": 1,
+      "col": 14,
+      "col_span": 4,
+      "style": "dark"
+    },
+    {
+      "id": "HELP",
+      "label": "Help",
+      "row": 1,
+      "col": 21,
+      "col_span": 5,
+      "style": "dark",
+      "shifts": { "shift": "User" }
+    },
+    {
+      "id": "ESC",
+      "label": "Esc",
+      "row": 1,
+      "col": 26,
+      "col_span": 5,
+      "style": "dark",
+      "shifts": { "shift": "Clear" }
+    },
+
+    {
+      "id": "HOME",
+      "label": "Home",
+      "row": 2,
+      "col": 1,
+      "col_span": 5,
+      "row_span": 2,
+      "style": "dark",
+      "shifts": { "shift": "Settings" }
+    },
+    {
+      "id": "PLOT",
+      "label": "Plot",
+      "row": 2,
+      "col": 6,
+      "col_span": 5,
+      "style": "dark",
+      "shifts": { "shift": "Setup" }
+    },
+    {
+      "id": "LEFT",
+      "label": "◀",
+      "row": 2,
+      "col": 11,
+      "col_span": 4,
+      "style": "dark"
+    },
+    {
+      "id": "RIGHT",
+      "label": "▶",
+      "row": 2,
+      "col": 17,
+      "col_span": 4,
+      "style": "dark"
+    },
+    {
+      "id": "VIEW",
+      "label": "View",
+      "row": 2,
+      "col": 21,
+      "col_span": 5,
+      "style": "dark",
+      "shifts": { "shift": "Copy" }
+    },
+    {
+      "id": "CAS",
+      "label": "CAS",
+      "row": 2,
+      "col": 26,
+      "col_span": 5,
+      "row_span": 2,
+      "style": "dark",
+      "shifts": { "shift": "Settings" }
+    },
+
+    {
+      "id": "NUM",
+      "label": "Num",
+      "row": 3,
+      "col": 6,
+      "col_span": 5,
+      "style": "dark",
+      "shifts": { "shift": "Setup" }
+    },
+    {
+      "id": "DOWN",
+      "label": "▼",
+      "row": 3,
+      "col": 14,
+      "col_span": 4,
+      "style": "dark"
+    },
+    {
+      "id": "MENU",
+      "label": "Menu",
+      "row": 3,
+      "col": 21,
+      "col_span": 5,
+      "style": "dark",
+      "shifts": { "shift": "Paste" }
+    },
+
+    {
+      "id": "VARS",
+      "label": "Vars",
+      "row": 4,
+      "col": 1,
+      "col_span": 5,
+      "shifts": { "shift": "Chars", "alpha": "A" }
+    },
+    {
+      "id": "TOOLBOX",
+      "label": "Toolbox",
+      "row": 4,
+      "col": 6,
+      "col_span": 5,
+      "shifts": { "shift": "Mem", "alpha": "B" }
+    },
+    {
+      "id": "TEMPL",
+      "label": "□□",
+      "row": 4,
+      "col": 11,
+      "col_span": 5,
+      "shifts": { "shift": "Units", "alpha": "C" }
+    },
+    {
+      "id": "XTTN",
+      "label": "x,t,θ,n",
+      "row": 4,
+      "col": 16,
+      "col_span": 5,
+      "shifts": { "shift": "Define", "alpha": "D" }
+    },
+    {
+      "id": "ABC",
+      "label": "a b/c",
+      "row": 4,
+      "col": 21,
+      "col_span": 5,
+      "shifts": { "shift": "° ′ ″", "alpha": "E" }
+    },
+    {
+      "id": "BKSP",
+      "label": "⌫",
+      "row": 4,
+      "col": 26,
+      "col_span": 5,
+      "shifts": { "shift": "Del" }
+    },
+
+    {
+      "id": "POW",
+      "label": "xʸ",
+      "row": 5,
+      "col": 1,
+      "col_span": 5,
+      "shifts": { "shift": "ˣ√y", "alpha": "F" }
+    },
+    {
+      "id": "SIN",
+      "label": "SIN",
+      "row": 5,
+      "col": 6,
+      "col_span": 5,
+      "shifts": { "shift": "ASIN", "alpha": "G" }
+    },
+    {
+      "id": "COS",
+      "label": "COS",
+      "row": 5,
+      "col": 11,
+      "col_span": 5,
+      "shifts": { "shift": "ACOS", "alpha": "H" }
+    },
+    {
+      "id": "TAN",
+      "label": "TAN",
+      "row": 5,
+      "col": 16,
+      "col_span": 5,
+      "shifts": { "shift": "ATAN", "alpha": "I" }
+    },
+    {
+      "id": "LN",
+      "label": "LN",
+      "row": 5,
+      "col": 21,
+      "col_span": 5,
+      "shifts": { "shift": "eˣ", "alpha": "J" }
+    },
+    {
+      "id": "LOG",
+      "label": "LOG",
+      "row": 5,
+      "col": 26,
+      "col_span": 5,
+      "shifts": { "shift": "10ˣ", "alpha": "K" }
+    },
+
+    {
+      "id": "SQ",
+      "label": "x²",
+      "row": 6,
+      "col": 1,
+      "col_span": 5,
+      "shifts": { "shift": "√x", "alpha": "L" }
+    },
+    {
+      "id": "NEG",
+      "label": "+/−",
+      "row": 6,
+      "col": 6,
+      "col_span": 5,
+      "shifts": { "shift": "|x|", "alpha": "M" }
+    },
+    {
+      "id": "PAREN",
+      "label": "( )",
+      "row": 6,
+      "col": 11,
+      "col_span": 5,
+      "shifts": { "shift": "(,)", "alpha": "N" }
+    },
+    {
+      "id": "COMMA",
+      "label": ",",
+      "row": 6,
+      "col": 16,
+      "col_span": 5,
+      "shifts": { "shift": "Eval", "alpha": "O" }
+    },
+    {
+      "id": "ENTER",
+      "label": "Enter",
+      "row": 6,
+      "col": 21,
+      "col_span": 10,
+      "style": "enter",
+      "shifts": { "shift": "≈" }
+    },
+
+    {
+      "id": "EEX",
+      "label": "EEX",
+      "row": 7,
+      "col": 1,
+      "col_span": 6,
+      "shifts": { "shift": "Sto▸", "alpha": "P" }
+    },
+    {
+      "id": "NUM_7",
+      "label": "7",
+      "row": 7,
+      "col": 7,
+      "col_span": 6,
+      "style": "accent",
+      "shifts": { "shift": "List", "alpha": "Q" }
+    },
+    {
+      "id": "NUM_8",
+      "label": "8",
+      "row": 7,
+      "col": 13,
+      "col_span": 6,
+      "style": "accent",
+      "shifts": { "shift": "{ }", "alpha": "R" }
+    },
+    {
+      "id": "NUM_9",
+      "label": "9",
+      "row": 7,
+      "col": 19,
+      "col_span": 6,
+      "style": "accent",
+      "shifts": { "shift": "!,∞,…", "alpha": "S" }
+    },
+    {
+      "id": "DIV",
+      "label": "÷",
+      "row": 7,
+      "col": 25,
+      "col_span": 6,
+      "shifts": { "shift": "x⁻¹", "alpha": "T" }
+    },
+
+    {
+      "id": "ALPHA",
+      "label": "ALPHA",
+      "row": 8,
+      "col": 1,
+      "col_span": 6,
+      "is_shift": "alpha",
+      "style": "shift-orange",
+      "shifts": { "shift": "alpha" }
+    },
+    {
+      "id": "NUM_4",
+      "label": "4",
+      "row": 8,
+      "col": 7,
+      "col_span": 6,
+      "style": "accent",
+      "shifts": { "shift": "Matrix", "alpha": "U" }
+    },
+    {
+      "id": "NUM_5",
+      "label": "5",
+      "row": 8,
+      "col": 13,
+      "col_span": 6,
+      "style": "accent",
+      "shifts": { "shift": "[ ]", "alpha": "V" }
+    },
+    {
+      "id": "NUM_6",
+      "label": "6",
+      "row": 8,
+      "col": 19,
+      "col_span": 6,
+      "style": "accent",
+      "shifts": { "shift": "≤,≥,≠", "alpha": "W" }
+    },
+    {
+      "id": "MUL",
+      "label": "×",
+      "row": 8,
+      "col": 25,
+      "col_span": 6,
+      "shifts": { "shift": "∠", "alpha": "X" }
+    },
+
+    {
+      "id": "SHIFT",
+      "label": "Shift",
+      "row": 9,
+      "col": 1,
+      "col_span": 6,
+      "is_shift": "shift",
+      "style": "shift-g"
+    },
+    {
+      "id": "NUM_1",
+      "label": "1",
+      "row": 9,
+      "col": 7,
+      "col_span": 6,
+      "style": "accent",
+      "shifts": { "shift": "Program", "alpha": "Y" }
+    },
+    {
+      "id": "NUM_2",
+      "label": "2",
+      "row": 9,
+      "col": 13,
+      "col_span": 6,
+      "style": "accent",
+      "shifts": { "shift": "i", "alpha": "Z" }
+    },
+    {
+      "id": "NUM_3",
+      "label": "3",
+      "row": 9,
+      "col": 19,
+      "col_span": 6,
+      "style": "accent",
+      "shifts": { "shift": "π", "alpha": "#" }
+    },
+    {
+      "id": "SUB",
+      "label": "−",
+      "row": 9,
+      "col": 25,
+      "col_span": 6,
+      "shifts": { "shift": "Base", "alpha": ":" }
+    },
+
+    {
+      "id": "ON",
+      "label": "On",
+      "row": 10,
+      "col": 1,
+      "col_span": 6,
+      "shifts": { "shift": "Off" }
+    },
+    {
+      "id": "NUM_0",
+      "label": "0",
+      "row": 10,
+      "col": 7,
+      "col_span": 6,
+      "style": "accent",
+      "shifts": { "shift": "Notes", "alpha": "\"\"" }
+    },
+    {
+      "id": "DOT",
+      "label": ".",
+      "row": 10,
+      "col": 13,
+      "col_span": 6,
+      "style": "accent",
+      "shifts": { "shift": "=" }
+    },
+    {
+      "id": "SPC",
+      "label": "␣",
+      "row": 10,
+      "col": 19,
+      "col_span": 6,
+      "style": "accent",
+      "shifts": { "shift": "_" }
+    },
+    {
+      "id": "ADD",
+      "label": "+",
+      "row": 10,
+      "col": 25,
+      "col_span": 6,
+      "shifts": { "shift": "Ans", "alpha": ";" }
+    }
+  ]
+}

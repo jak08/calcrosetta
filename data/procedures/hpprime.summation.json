@@ -1,0 +1,164 @@
+{
+  "calculator_id": "hpprime",
+  "pack_name": "Statistics Data Entry & Management (Statistics 1Var / 2Var)",
+  "manual_reference": "HP Prime User's Guide (3rd Ed.), Ch. 12–13 (pp. 238–266)",
+  "procedures": [
+    {
+      "task_id": "summation.clear",
+      "prerequisites": "Data columns C1–C0 (Statistics 2Var) and D1–D0 (Statistics 1Var) persist until cleared.",
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "APPS",
+          "explain": "Press Apps and tap Statistics 2Var (or Statistics 1Var for single-variable data) to open its Numeric view (p. 256).",
+          "lcd_preview": "Statistics 2Var Numeric\nRow |    C1    |    C2\n  1 |    2     |   1400\n  2 |    1     |    920\n  3 |    3     |   1100",
+          "menu_row": ["Edit", "Ins", "Sort", "Stats", "More", ""]
+        }
+      ],
+      "branches": [
+        {
+          "id": "clear_all_columns",
+          "label": "Clear All Data Columns (Shift Esc)",
+          "summary": "Wipe every column (C1–C0 or D1–D0) in the active Statistics app at once.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "ESC",
+              "shift": "shift",
+              "function": "Clear",
+              "explain": "Press Shift Esc (Clear). A confirmation prompt lets you clear the current column or all columns (p. 244).",
+              "lcd_preview": "Clear\n  Clear current column (C1)?\n  or Clear all columns?\n\n\nChoose Column or All.",
+              "menu_row": ["", "", "", "Column", "All", "Cancel"]
+            },
+            {
+              "type": "menu_select",
+              "menu_label": "All",
+              "menu_index": 4,
+              "menu_row": ["", "", "", "Column", "All", "Cancel"],
+              "explain": "Tap All to clear every data column cleanly back to empty cells.",
+              "lcd_preview": "Statistics 2Var Numeric\nRow |    C1    |    C2\n  1 |          |\n  2 |          |\n  3 |          |"
+            }
+          ],
+          "result_state": { "C1–C0": "Cleared (empty)" }
+        },
+        {
+          "id": "clear_single_column",
+          "label": "Clear Only Active Column",
+          "summary": "Clear just the column under the cursor (e.g., C1) while preserving other saved data sets.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "ESC",
+              "shift": "shift",
+              "function": "Clear",
+              "explain": "Highlight any cell in the target column (e.g., C1) and press Shift Esc (Clear).",
+              "lcd_preview": "Clear\n  Clear current column (C1)?\n\n\n\n",
+              "menu_row": ["", "", "", "Column", "All", "Cancel"]
+            },
+            {
+              "type": "menu_select",
+              "menu_label": "Column",
+              "menu_index": 3,
+              "menu_row": ["", "", "", "Column", "All", "Cancel"],
+              "explain": "Tap Column to clear only the active column while leaving C2–C0 untouched.",
+              "lcd_preview": "Statistics 2Var Numeric\nRow |    C1    |    C2\n  1 |          |   1400\n  2 |          |    920\n  3 |          |   1100"
+            }
+          ],
+          "result_state": { "Active Column": "Cleared" }
+        }
+      ],
+      "hidden_registers_used": ["C0–C9 / D0–D9"],
+      "notes": "You can also reset the entire app to factory defaults from the Apps screen by highlighting Statistics 2Var and tapping Reset (p. 256)."
+    },
+    {
+      "task_id": "summation.add_pair",
+      "prerequisites": "Clear old columns first via Shift Esc (Clear) inside Statistics 2Var.",
+      "prerequisite_task_ids": ["summation.clear"],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "APPS",
+          "explain": "Press Apps and select Statistics 2Var. It opens directly in Numeric view showing columns C1 (x) and C2 (y) (p. 257).",
+          "lcd_preview": "Statistics 2Var Numeric\nRow |    C1    |    C2\n  1 | [      ] |\n  2 |          |\n  3 |          |",
+          "menu_row": ["Edit", "Ins", "Sort", "Stats", "More", ""]
+        },
+        {
+          "type": "input",
+          "label": "x₁, x₂, ... (Enter after each)",
+          "explain": "Type each independent x-value into column C1, pressing Enter after each value (cursor advances down automatically).",
+          "lcd_preview": "Statistics 2Var Numeric\nRow |    C1    |    C2\n  1 |    2     |\n  2 |    1     |\n  3 |    3     |\n▸ C1(4)="
+        },
+        {
+          "type": "key",
+          "key_id": "RIGHT",
+          "explain": "Press ▶ (or tap cell C2 row 1 on the touchscreen) to jump to the top of column C2.",
+          "lcd_preview": "Statistics 2Var Numeric\nRow |    C1    |    C2\n  1 |    2     | [      ]\n  2 |    1     |\n  3 |    3     |"
+        },
+        {
+          "type": "input",
+          "label": "y₁, y₂, ... (Enter after each)",
+          "explain": "Type each corresponding y-value into column C2, pressing Enter after each value.",
+          "lcd_preview": "Statistics 2Var Numeric\nRow |    C1    |    C2\n  1 |    2     |   1400\n  2 |    1     |    920\n  3 |    3     |   1100",
+          "menu_row": ["Edit", "Ins", "Sort", "Stats", "More", ""]
+        }
+      ],
+      "result_state": { "C1": "x-values stored", "C2": "y-values stored (S1 defaults to C1, C2)" },
+      "hidden_registers_used": ["C0–C9 / D0–D9", "S1–S5"],
+      "notes": "Up to 10 columns (C1–C0) and 5 analyses (S1–S5) can be stored simultaneously. Columns C1–C0 behave identically to Home lists (pp. 257, 545)."
+    },
+    {
+      "task_id": "summation.undo_pair",
+      "prerequisites": "Data already entered in Statistics 2Var (C1/C2) or Statistics 1Var (D1).",
+      "prerequisite_task_ids": ["summation.add_pair"],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "NUM",
+          "explain": "Press Num inside Statistics 2Var (or 1Var) to view the data table, then navigate to the row/cell to modify (p. 265).",
+          "lcd_preview": "Statistics 2Var Numeric\nRow |    C1    |    C2\n  1 |    2     |   1400\n  2 |   [1]    |    920\n  3 |    3     |   1100",
+          "menu_row": ["Edit", "Ins", "Sort", "Stats", "More", ""]
+        }
+      ],
+      "branches": [
+        {
+          "id": "delete_cell_or_row",
+          "label": "Delete Mistaken Entry (⌫)",
+          "summary": "Delete an erroneous x-value in C1 and its matching y-value in C2 using Backspace (⌫).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "BKSP",
+              "explain": "Highlight the mistaken cell in C1 and press ⌫ (Backspace) to delete it and shift subsequent values up.",
+              "lcd_preview": "Statistics 2Var Numeric\nRow |    C1    |    C2\n  1 |    2     |   1400\n  2 |    3     |    920\n  3 |          |   1100"
+            },
+            {
+              "type": "key",
+              "key_id": "RIGHT",
+              "explain": "Press ▶ to highlight the paired y-value in C2 at the same row, then press ⌫ so C1 and C2 remain equal length.",
+              "lcd_preview": "Statistics 2Var Numeric\nRow |    C1    |    C2\n  1 |    2     |   1400\n  2 |    3     |   1100\n  3 |          |"
+            }
+          ],
+          "result_state": { "Data Pair": "Removed cleanly; remaining rows shifted up" }
+        },
+        {
+          "id": "edit_or_insert_row",
+          "label": "Edit or Insert Value (Edit / Ins)",
+          "summary": "Overwrite a cell directly via Edit, or insert a missing value at the cursor with Ins.",
+          "steps": [
+            {
+              "type": "menu_select",
+              "menu_label": "Edit",
+              "menu_index": 0,
+              "menu_row": ["Edit", "Ins", "Sort", "Stats", "More", ""],
+              "explain": "Tap Edit to modify the highlighted cell in place (or tap Ins to insert a new cell at the cursor position), then press Enter.",
+              "lcd_preview": "Statistics 2Var Numeric\nRow |    C1    |    C2\n  1 |    2     |   1400\n  2 |   1.5    |    920\n▸ 1.5"
+            }
+          ],
+          "result_state": { "Data Cell": "Updated or inserted in place" }
+        }
+      ],
+      "hidden_registers_used": ["C0–C9 / D0–D9"],
+      "notes": "Always keep paired columns C1 and C2 the same length before tapping Stats, or HP Prime will warn of unequal column sizes (p. 265)."
+    }
+  ]
+}

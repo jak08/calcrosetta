@@ -1,0 +1,202 @@
+{
+  "calculator_id": "hpprime",
+  "pack_name": "Complex Numbers (Home & CAS)",
+  "manual_reference": "HP Prime User's Guide (3rd Ed.), Ch. 2 & 23 (pp. 30–31, 391–394)",
+  "procedures": [
+    {
+      "task_id": "complex.enter_and_inspect",
+      "prerequisites": "Complex numbers work natively in both Home (numeric) and CAS (exact symbolic) views.",
+      "steps": [],
+      "branches": [
+        {
+          "id": "enter_a_plus_bi",
+          "label": "Enter a + b·i (Shift 2)",
+          "summary": "Type complex numbers directly in standard a + b·i notation using Shift 2 (i).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "3 + 4",
+              "explain": "Type the real part, +, and imaginary coefficient (e.g., 3+4).",
+              "lcd_preview": "Home  Deg  Approx\n\n\n\n\n▸ 3+4"
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_2",
+              "shift": "shift",
+              "function": "i",
+              "explain": "Press Shift then 2 (i) to append the imaginary unit i (p. 30).",
+              "lcd_preview": "Home  Deg  Approx\n\n\n\n\n▸ 3+4*i"
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Press Enter to evaluate and store in history (or store into Z0–Z9 via Sto▸).",
+              "lcd_preview": "Home  Deg  Approx\n  3+4*i                  3+4*i\n\n\n\n▸ "
+            }
+          ],
+          "result_state": { "Ans": "3 + 4*i" },
+          "notes": "You can also enter ordered pairs (3, 4) using Shift ( ) for ( , ) notation (p. 30)."
+        },
+        {
+          "id": "inspect_re_im_conj",
+          "label": "Inspect RE, IM, CONJ, ABS, ARG",
+          "summary": "Extract real part, imaginary part, conjugate, magnitude, or argument via Toolbox → Math → Complex.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "TOOLBOX",
+              "explain": "Press Toolbox to open the Math/CAS/Catlg menu overlay.",
+              "lcd_preview": "Toolbox — Math\n  1 Numbers      4 Complex\n  2 Arithmetic   5 Probability\n  3 Trigonometry 6 Matrix",
+              "menu_row": ["Math", "CAS", "App", "User", "Catlg", ""]
+            },
+            {
+              "type": "menu_select",
+              "menu_label": "Math",
+              "menu_index": 0,
+              "menu_row": ["Math", "CAS", "App", "User", "Catlg", ""],
+              "explain": "Tap Math, select 4 Complex, and choose RE (real), IM (imaginary), CONJ (conjugate), ABS (modulus), or ARG (phase angle).",
+              "lcd_preview": "Math → Complex\n  1 RE(z)     4 ABS(z)\n  2 IM(z)     5 ARG(z)\n  3 CONJ(z)   6 SIGN(z)\n  CONJ(3+4*i)           3-4*i"
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Pass your complex number (or Shift + Ans) and press Enter.",
+              "lcd_preview": "Home  Deg  Approx\n  RE(3+4*i)                  3\n  IM(3+4*i)                  4\n  CONJ(3+4*i)            3-4*i\n\n▸ "
+            }
+          ],
+          "result_state": { "RE": "3", "IM": "4", "CONJ": "3-4*i", "ABS": "5" }
+        }
+      ],
+      "hidden_registers_used": ["Ans"],
+      "notes": "In Home view, complex results can be stored in built-in complex variables Z0–Z9 via Vars → Home → Complex (p. 512)."
+    },
+    {
+      "task_id": "complex.arithmetic",
+      "prerequisites": "Standard +, −, ×, ÷, xʸ, √x, LN, SIN, etc. accept complex numbers directly in Home and CAS.",
+      "steps": [],
+      "branches": [
+        {
+          "id": "home_numeric_complex",
+          "label": "Home View (Numeric Complex)",
+          "summary": "Perform floating-point complex arithmetic (+, −, ×, ÷, powers, roots) directly in Home view.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "HOME",
+              "explain": "Press Home for fast 12-digit numeric complex arithmetic.",
+              "lcd_preview": "Home  Deg  Approx\n\n\n\n\n▸ "
+            },
+            {
+              "type": "input",
+              "label": "(3+4*i)/(1-2*i)",
+              "explain": "Enter the complex expression using parentheses ( ) and Shift 2 for i.",
+              "lcd_preview": "Home  Deg  Approx\n\n\n\n\n▸ (3+4*i)/(1-2*i)"
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Press Enter to compute the result. Press a b/c to view exact rational components (−1 + 2i).",
+              "lcd_preview": "Home  Deg  Approx\n  (3+4*i)/(1-2*i)       -1+2*i\n\n\n\n▸ "
+            }
+          ],
+          "result_state": { "Ans": "-1 + 2*i" },
+          "notes": "Ensure Complex results are enabled in Shift Home (Settings) if evaluating √(-1) in Home view (p. 23)."
+        },
+        {
+          "id": "cas_exact_complex",
+          "label": "CAS View (Exact Symbolic Complex)",
+          "summary": "Perform exact rational and symbolic complex arithmetic (e.g., (1+i)^10 or √(-9)) in CAS view.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "CAS",
+              "explain": "Press CAS for exact symbolic complex algebra (enable Complex in Shift CAS Settings for complex roots of reals).",
+              "lcd_preview": "CAS  Rad  Exact\n\n\n\n\n▸ ",
+              "menu_row": ["Sto▸", "Simplify", "", "", "", ""]
+            },
+            {
+              "type": "input",
+              "label": "(1+i)/(2-3*i)",
+              "explain": "Enter the complex expression using Shift 2 (i).",
+              "lcd_preview": "CAS  Rad  Exact\n\n\n\n\n▸ (1+i)/(2-3*i)"
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Press Enter for the exact rationalized result (-1/13 + 5/13*i).",
+              "lcd_preview": "CAS  Rad  Exact\n  (1+i)/(2-3*i)    -1/13+5/13*i\n\n\n\n▸ "
+            }
+          ],
+          "result_state": { "Exact Result": "-1/13 + (5/13)*i" }
+        }
+      ],
+      "hidden_registers_used": ["Ans"],
+      "notes": "All trig, log, exponential, and matrix commands accept complex arguments in both Home and CAS (pp. 30–31)."
+    },
+    {
+      "task_id": "complex.polar_rect",
+      "prerequisites": "Polar complex numbers use the angle symbol ∠ (Shift ×) inside ordered-pair notation (r, ∠θ).",
+      "steps": [],
+      "branches": [
+        {
+          "id": "enter_polar_to_rect",
+          "label": "Enter Polar (r, ∠θ) → Rectangular",
+          "summary": "Enter a polar phasor using Shift ( ) and Shift × (∠); HP Prime displays it in your chosen Complex format.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "PAREN",
+              "shift": "shift",
+              "function": "(,)",
+              "explain": "Press Shift ( ) to start an ordered pair ( , ), then type magnitude r (e.g., 5) and press ▶ to move after the comma (p. 31).",
+              "lcd_preview": "Home  Deg  Approx\n\n\n\n\n▸ (5, )"
+            },
+            {
+              "type": "key",
+              "key_id": "MUL",
+              "shift": "shift",
+              "function": "∠",
+              "explain": "Press Shift × (∠) and type the angle θ (e.g., 53.1301 in Degrees).",
+              "lcd_preview": "Home  Deg  Approx\n\n\n\n\n▸ (5, ∠53.1301)"
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Press Enter. With Home Complex format set to a+b*i, it immediately converts to rectangular form (3 + 4*i).",
+              "lcd_preview": "Home  Deg  Approx\n  (5, ∠53.1301)          3+4*i\n\n\n\n▸ "
+            }
+          ],
+          "result_state": { "Rectangular": "3 + 4*i (for r=5, θ=53.1301°)" }
+        },
+        {
+          "id": "rect_to_polar_settings",
+          "label": "Switch Display to Polar / Use ABS & ARG",
+          "summary": "Compute polar magnitude & angle via ABS(z)/ARG(z), or set Complex display to Polar in Home Settings.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "HOME",
+              "shift": "shift",
+              "function": "Settings",
+              "explain": "Press Shift Home (Settings) to change the default Complex display format (or use ABS(3+4*i) and ARG(3+4*i) directly).",
+              "lcd_preview": "Home Settings (Page 1/4)\n  Angle Measure: Degrees\n  Number Format: Standard\n▸ Complex:       a+b*i\n  (Options: a+b*i, (a,b), (r,∠θ))",
+              "menu_row": ["Choose", "", "", "", "Page 1/4", ""]
+            },
+            {
+              "type": "menu_select",
+              "menu_label": "Choose",
+              "menu_index": 0,
+              "menu_row": ["Choose", "", "", "", "Page 1/4", ""],
+              "explain": "Tap Choose and select (r, ∠θ) Polar representation, then press Home.",
+              "lcd_preview": "Home  Deg  Approx\n  3+4*i         (5, ∠53.130102)\n\n\n\n▸ "
+            }
+          ],
+          "result_state": { "Polar": "(5, ∠53.1301°) in Degrees mode" },
+          "notes": "In CAS view, use abs(3+4*i) and arg(3+4*i) or polar_coordinates(3+4*i) for exact polar conversion (p. 394)."
+        }
+      ],
+      "hidden_registers_used": ["Ans"],
+      "notes": "Polar angle interpretation follows your active Angle Measure setting (Degrees vs. Radians), p. 31."
+    }
+  ]
+}

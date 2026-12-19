@@ -154,6 +154,37 @@
             "stack"
           ],
           "description": "Horizontal text alignment for LCD display lines ('right' for 7-segment Voyagers, 'left' for multi-line dot-matrix input/menus, 'stack' for labeled stack displays)."
+        },
+        "is_touchscreen": {
+          "type": "boolean",
+          "description": "True when the calculator features a touchscreen display whose soft-menu tabs are tapped directly on screen."
+        },
+        "palette": {
+          "type": "object",
+          "description": "Optional color display palette for modern color graphing/touchscreen calculators.",
+          "properties": {
+            "bg": {
+              "type": "string"
+            },
+            "text": {
+              "type": "string"
+            },
+            "soft_bg": {
+              "type": "string"
+            },
+            "soft_text": {
+              "type": "string"
+            },
+            "soft_active_bg": {
+              "type": "string"
+            },
+            "header_bg": {
+              "type": "string"
+            },
+            "header_text": {
+              "type": "string"
+            }
+          }
         }
       }
     },

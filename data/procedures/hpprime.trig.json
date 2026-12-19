@@ -1,0 +1,545 @@
+{
+  "calculator_id": "hpprime",
+  "pack_name": "Core Math, Logs, Hyperbolics, Probability, Units & Constants",
+  "manual_reference": "HP Prime User's Guide (3rd Ed.), Ch. 2, 20, 23 & 25 (pp. 13–15, 359–361, 381–415, 534–544)",
+  "procedures": [
+    {
+      "task_id": "trig.logs_powers_parts",
+      "prerequisites": "Works in Home (numeric) or CAS (exact symbolic). Common roots, powers, and logs have dedicated keys; number parts are under Toolbox → Math → Numbers.",
+      "steps": [],
+      "branches": [
+        {
+          "id": "natural_log_exp",
+          "label": "Natural Log (LN) & eˣ",
+          "summary": "Compute ln(x) directly via LN or eˣ via Shift LN.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "LN",
+              "explain": "Press LN, type the argument (e.g., 10), and press Enter — or press Shift LN for the eˣ exponential template (p. 12).",
+              "lcd_preview": "Home  Deg  Approx\n  LN(10)          2.30258509299\n  e^(2)           7.38905609893\n\n\n▸ "
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Press Enter to evaluate. In CAS view, LN(e^3) simplifies symbolically to 3.",
+              "lcd_preview": "Home  Deg  Approx\n  LN(10)          2.30258509299\n  e^(2)           7.38905609893\n\n\n▸ "
+            }
+          ],
+          "result_state": { "LN(10)": "2.302585...", "e²": "7.389056..." }
+        },
+        {
+          "id": "log10_logb_10x",
+          "label": "Base-10 (LOG / 10ˣ) & Arbitrary Base logₐ(x)",
+          "summary": "Use LOG / Shift LOG (10ˣ) for base 10, or Template (□□) for arbitrary-base logarithms.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "LOG",
+              "explain": "Press LOG for base-10 logarithm (or Shift LOG for 10ˣ). For an arbitrary base like log₂(32), press Template (□□) and select the log□(□) template.",
+              "lcd_preview": "Home  Deg  Approx\n  LOG(1000)                  3\n  ALOG(3)                 1000\n  LOG(32, 2)                 5\n\n▸ "
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Press Enter to compute. Note that LOG(x, base) also works directly in both Home and CAS.",
+              "lcd_preview": "Home  Deg  Approx\n  LOG(1000)                  3\n  LOG(32, 2)                 5\n\n\n▸ "
+            }
+          ],
+          "result_state": { "LOG(1000)": "3", "log₂(32)": "5" }
+        },
+        {
+          "id": "powers_roots",
+          "label": "Powers (xʸ, x²) & Roots (√x, ˣ√y, x⁻¹)",
+          "summary": "Raise to any power with xʸ, take nth roots with Shift xʸ (ˣ√y), square/sqrt with x²/Shift x², or reciprocal with Shift ÷.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "POW",
+              "explain": "Enter base, press xʸ, type exponent, and press Enter. For nth root (e.g., ³√945), press Shift xʸ (ˣ√y) or Template (□□) → ⁿ√□ (p. 13).",
+              "lcd_preview": "Home  Deg  Approx\n  2^10                    1024\n  ³√945           9.81319893299\n\n\n▸ "
+            },
+            {
+              "type": "key",
+              "key_id": "DIV",
+              "shift": "shift",
+              "function": "x⁻¹",
+              "explain": "For reciprocal 1/x, press Shift ÷ (x⁻¹). For square root √x, press Shift x².",
+              "lcd_preview": "Home  Deg  Approx\n  8⁻¹                     0.125\n  √256                      16\n\n\n▸ "
+            }
+          ],
+          "result_state": { "2¹⁰": "1024", "³√945": "9.8132", "8⁻¹": "0.125" }
+        },
+        {
+          "id": "number_parts_round",
+          "label": "Number Parts & Rounding (IP, FP, FLOOR, CEILING, ROUND)",
+          "summary": "Extract integer/fractional parts or round to n decimals via Toolbox → Math → Numbers.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "TOOLBOX",
+              "explain": "Press Toolbox to open the Math menu (p. 381).",
+              "lcd_preview": "Toolbox — Math\n▸ 1 Numbers      4 Complex\n  2 Arithmetic   5 Probability\n  3 Trigonometry 6 Matrix",
+              "menu_row": ["Math", "CAS", "App", "User", "Catlg", ""]
+            },
+            {
+              "type": "menu_select",
+              "menu_label": "Math",
+              "menu_index": 0,
+              "menu_row": ["Math", "CAS", "App", "User", "Catlg", ""],
+              "explain": "Tap Math → 1 Numbers, then select IP (integer part), FP (fractional part), FLOOR, CEILING, ROUND(x, n), or TRUNCATE(x, n).",
+              "lcd_preview": "Math → Numbers\n  1 ROUND(x,n)   4 IP(x)\n  2 TRUNCATE     5 FP(x)\n  3 FLOOR(x)     6 CEILING(x)\n  IP(3.75) → 3   FP(3.75) → 0.75"
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Supply the argument(s) and press Enter (for |x|, press Shift +/− directly on the keypad).",
+              "lcd_preview": "Home  Deg  Approx\n  IP(3.75)                   3\n  FP(3.75)                0.75\n  ROUND(π, 3)            3.142\n\n▸ "
+            }
+          ],
+          "result_state": { "IP(3.75)": "3", "FP(3.75)": "0.75", "ROUND(π,3)": "3.142" }
+        }
+      ],
+      "hidden_registers_used": ["Ans"]
+    },
+    {
+      "task_id": "trig.hyperbolics",
+      "prerequisites": "Hyperbolic and inverse hyperbolic functions are independent of Degrees/Radians angle mode.",
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "TOOLBOX",
+          "explain": "Press Toolbox to open the Math function menu (p. 387).",
+          "lcd_preview": "Toolbox — Math\n  1 Numbers      4 Complex\n  2 Arithmetic   5 Probability\n▸ 3 Hyperbolic   6 Matrix",
+          "menu_row": ["Math", "CAS", "App", "User", "Catlg", ""]
+        },
+        {
+          "type": "menu_select",
+          "menu_label": "Math",
+          "menu_index": 0,
+          "menu_row": ["Math", "CAS", "App", "User", "Catlg", ""],
+          "explain": "Tap Math, then select Hyperbolic (scroll to the Hyperbolic submenu).",
+          "lcd_preview": "Math → Hyperbolic\n  1 SINH(x)      4 ASINH(x)\n  2 COSH(x)      5 ACOSH(x)\n  3 TANH(x)      6 ATANH(x)",
+          "menu_row": ["Math", "CAS", "App", "User", "Catlg", ""]
+        }
+      ],
+      "branches": [
+        {
+          "id": "forward_hyp",
+          "label": "SINH / COSH / TANH",
+          "summary": "Evaluate hyperbolic sine, cosine, or tangent in Home or CAS.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "x (e.g., 1.5)",
+              "explain": "Select SINH, COSH, or TANH, type the argument x, and press Enter.",
+              "lcd_preview": "Home  Deg  Approx\n  SINH(1.5)       2.12927945509\n  COSH(1.5)       2.35240961524\n  TANH(1.5)       0.90514825364\n\n▸ "
+            }
+          ],
+          "result_state": { "SINH(1.5)": "2.1293", "COSH(1.5)": "2.3524" }
+        },
+        {
+          "id": "inverse_hyp",
+          "label": "ASINH / ACOSH / ATANH",
+          "summary": "Evaluate inverse hyperbolic functions (real or complex domain).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "x (e.g., 2)",
+              "explain": "Select ASINH, ACOSH (x ≥ 1 for real), or ATANH (|x| < 1 for real), enter x, and press Enter.",
+              "lcd_preview": "Home  Deg  Approx\n  ASINH(2)        1.44363547518\n  ACOSH(2)        1.31695789692\n  ATANH(0.5)      0.54930614433\n\n▸ "
+            }
+          ],
+          "result_state": { "ASINH(2)": "1.4436", "ACOSH(2)": "1.3170" }
+        }
+      ],
+      "hidden_registers_used": ["Ans"]
+    },
+    {
+      "task_id": "trig.hms_conversion",
+      "prerequisites": "Shift a b/c (° ′ ″) both enters sexagesimal DMS/HMS literals and toggles any decimal result into DMS/HMS display.",
+      "steps": [],
+      "branches": [
+        {
+          "id": "enter_dms_toggle",
+          "label": "Enter DMS/HMS & Toggle Display (Shift a b/c)",
+          "summary": "Enter 36°40′20″ directly with Shift a b/c (° ′ ″) or toggle any decimal answer into degrees-minutes-seconds.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "36 [Shift °′″] 40 [Shift °′″] 20 [Shift °′″]",
+              "explain": "Press Shift a b/c (° ′ ″) after each part — HP Prime automatically inserts °, then ′, then ″ in context (p. 14).",
+              "lcd_preview": "Home  Deg  Approx\n\n\n\n\n▸ 36°40′20″"
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Press Enter to evaluate as decimal degrees/hours (36.672222...).",
+              "lcd_preview": "Home  Deg  Approx\n  36°40′20″       36.6722222222\n\n\n\n▸ "
+            },
+            {
+              "type": "key",
+              "key_id": "ABC",
+              "shift": "shift",
+              "function": "° ′ ″",
+              "explain": "Press Shift a b/c (° ′ ″) with an empty entry line to toggle the last decimal result back to 36°40′20″ (p. 15).",
+              "lcd_preview": "Home  Deg  Approx\n  36°40′20″           36°40′20″\n\n\n\n▸ "
+            }
+          ],
+          "result_state": { "Decimal": "36.672222°", "DMS Toggle": "36°40′20″" }
+        },
+        {
+          "id": "hms_commands",
+          "label": "Programmatic HMS→ / →HMS & HMS+ / HMS−",
+          "summary": "Convert H.MMSS format or add/subtract sexagesimal times via Toolbox → Math → Numbers / Catlg.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "TOOLBOX",
+              "explain": "Press Toolbox and tap Catlg (slot 4) to access HMS→, →HMS, HMS+, and HMS−.",
+              "lcd_preview": "Toolbox — Catalog\n  HMS→(1.30)              1.5\n  →HMS(1.5)              1.30\n  HMS+(1.45, 0.30)       2.15",
+              "menu_row": ["Math", "CAS", "App", "User", "Catlg", ""]
+            },
+            {
+              "type": "menu_select",
+              "menu_label": "Catlg",
+              "menu_index": 4,
+              "menu_row": ["Math", "CAS", "App", "User", "Catlg", ""],
+              "explain": "Type H to jump to HMS→ or →HMS, select the command, enter your value, and press Enter.",
+              "lcd_preview": "Home  Deg  Approx\n  HMS→(1.30)               1.5\n  →HMS(1.5)                1.3\n\n\n▸ "
+            }
+          ],
+          "result_state": { "HMS→(1.30)": "1.5 hr", "→HMS(1.5)": "1.30 (1h 30m)" }
+        },
+        {
+          "id": "deg_rad_convert",
+          "label": "Degrees ↔ Radians (Shift Units → Angle)",
+          "summary": "Convert angle units explicitly using Shift Template (Units) → Angle or unit-attached ° / rad.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "TEMPL",
+              "shift": "shift",
+              "function": "Units",
+              "explain": "Type 180, press Shift □□ (Units) → Angle → °, then press Shift EEX (Sto▸), press Shift □□ (Units) → Angle → rad, and press Enter (p. 539).",
+              "lcd_preview": "Home  Deg  Approx\n  180_° ▶ 1_rad   3.14159265_rad\n\n\n\n▸ ",
+              "menu_row": ["Units", "Const", "", "", "", ""]
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Press Enter to convert directly between degrees, radians, gradians, and arcminutes/seconds.",
+              "lcd_preview": "Home  Deg  Approx\n  180_° ▶ 1_rad   3.14159265_rad\n\n\n\n▸ "
+            }
+          ],
+          "result_state": { "180°": "3.14159265 rad (π rad)" }
+        }
+      ],
+      "hidden_registers_used": ["Ans"]
+    },
+    {
+      "task_id": "trig.combinatorics_random",
+      "prerequisites": "Factorial (!), Permutations (PERM), Combinations (COMB), and Random generators live in Toolbox → Math → Probability.",
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "TOOLBOX",
+          "explain": "Press Toolbox to open the Math menu (p. 394).",
+          "lcd_preview": "Toolbox — Math\n  1 Numbers      4 Complex\n  2 Arithmetic   5 Probability\n  3 Trigonometry 6 Matrix",
+          "menu_row": ["Math", "CAS", "App", "User", "Catlg", ""]
+        },
+        {
+          "type": "menu_select",
+          "menu_label": "Math",
+          "menu_index": 0,
+          "menu_row": ["Math", "CAS", "App", "User", "Catlg", ""],
+          "explain": "Tap Math and select 5 Probability.",
+          "lcd_preview": "Math → Probability\n  1 Factorial (!)   4 Random\n  2 COMB(n,r)       5 Density\n  3 PERM(n,r)       6 Cumulative",
+          "menu_row": ["Math", "CAS", "App", "User", "Catlg", ""]
+        }
+      ],
+      "branches": [
+        {
+          "id": "factorial",
+          "label": "Factorial (n!)",
+          "summary": "Compute n! from Probability → Factorial or quickly via Shift 9 (Symbols palette).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "10!",
+              "explain": "Select 1 Factorial (or press Shift 9 and tap !), enter n (e.g., 10), and press Enter.",
+              "lcd_preview": "Home  Deg  Approx\n  10!                  3628800\n\n\n\n▸ "
+            }
+          ],
+          "result_state": { "10!": "3,628,800 (exact arbitrary-precision integers in CAS)" }
+        },
+        {
+          "id": "perm_comb",
+          "label": "Permutations (PERM) & Combinations (COMB)",
+          "summary": "Evaluate nPr via PERM(n, r) and nCr via COMB(n, r).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "COMB(10, 3) or PERM(10, 3)",
+              "explain": "Select 2 COMB or 3 PERM, type n, r separated by ',', and press Enter.",
+              "lcd_preview": "Home  Deg  Approx\n  COMB(10, 3)              120\n  PERM(10, 3)              720\n\n\n▸ "
+            }
+          ],
+          "result_state": { "COMB(10,3)": "120", "PERM(10,3)": "720" }
+        },
+        {
+          "id": "random_numbers",
+          "label": "Random Numbers & Seed (RANDOM, RANDINT, RANDSEED)",
+          "summary": "Generate uniform [0,1) decimals, random integers, normal draws, or set a reproducible RNG seed.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "RANDOM() / RANDINT(1, 6)",
+              "explain": "Select 4 Random → Number (RANDOM), Integer (RANDINT(min,max)), Normal (RANDNORM), or Seed (RANDSEED(n)), then press Enter.",
+              "lcd_preview": "Home  Deg  Approx\n  RANDOM()         0.642819312\n  RANDINT(1, 6)              4\n  RANDSEED(42)               0\n\n▸ "
+            }
+          ],
+          "result_state": { "RANDOM()": "Uniform [0,1)", "RANDINT(1,6)": "Integer 1..6" }
+        }
+      ],
+      "hidden_registers_used": ["Ans"]
+    },
+    {
+      "task_id": "trig.fractions_pfactor_gcd",
+      "prerequisites": "Fractions work via a b/c and Template (□□); prime factoring, GCD, and LCM are built into CAS → Integer.",
+      "steps": [],
+      "branches": [
+        {
+          "id": "fractions_mixed",
+          "label": "Fractions & Mixed Numbers (a b/c & Template)",
+          "summary": "Enter 2D stacked fractions with Template (□□) or cycle decimals ↔ improper ↔ mixed fractions with a b/c.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "TEMPL",
+              "explain": "Press Template (□□) and tap the stacked fraction template □/□ (or type 3/4 + 5/6 in CAS for exact rational arithmetic).",
+              "lcd_preview": "CAS  Rad  Exact\n  3/4 + 5/6              19/12\n\n\n\n▸ ",
+              "menu_row": ["Sto▸", "Simplify", "", "", "", ""]
+            },
+            {
+              "type": "key",
+              "key_id": "ABC",
+              "explain": "Press a b/c to cycle any result between improper fraction (19/12), mixed number (1 7/12), and decimal (1.58333...) (p. 15).",
+              "lcd_preview": "Home  Deg  Approx\n  1.58333333333         1 7/12\n\n\n\n▸ "
+            }
+          ],
+          "result_state": { "Fraction": "19/12 ↔ 1 7/12 ↔ 1.5833..." }
+        },
+        {
+          "id": "prime_factor_gcd_lcm",
+          "label": "Prime Factoring (ifactor), GCD & LCM (CAS)",
+          "summary": "Factor large integers into primes and compute GCD/LCM via CAS → Toolbox → CAS → Integer.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "CAS",
+              "explain": "Press CAS, then press Toolbox and tap the CAS soft tab (slot 1).",
+              "lcd_preview": "Toolbox — CAS\n  1 Algebra      4 Solve\n  2 Calculus     5 Rewrite\n  3 Polynomial   6 Integer",
+              "menu_row": ["Math", "CAS", "App", "User", "Catlg", ""]
+            },
+            {
+              "type": "menu_select",
+              "menu_label": "CAS",
+              "menu_index": 1,
+              "menu_row": ["Math", "CAS", "App", "User", "Catlg", ""],
+              "explain": "Select 6 Integer → ifactor (prime factorization), gcd, lcm, or isprime, enter your integer(s), and press Enter (p. 437).",
+              "lcd_preview": "CAS  Rad  Exact\n  ifactor(360)       2^3*3^2*5\n  gcd(48, 180)              12\n  lcm(12, 18)               36\n\n▸ "
+            }
+          ],
+          "result_state": { "ifactor(360)": "2³·3²·5", "gcd(48,180)": "12", "lcm(12,18)": "36" }
+        },
+        {
+          "id": "sigma_pi_series",
+          "label": "Finite Σ Summation & Π Product Templates",
+          "summary": "Insert 2D Σ or Π templates via Template (□□) to evaluate finite or symbolic series.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "TEMPL",
+              "explain": "Press Template (□□) and tap the Σ (summation) or Π (product) 2D box template (p. 13).",
+              "lcd_preview": "Template Palette\n  □/□   □^□   ⁿ√□   |□|\n  Σ(k=1..10, k²)   Π(k=1..5, k)\n  ∫(a..b)   d/dx   lim",
+              "menu_row": ["", "", "", "", "", ""]
+            },
+            {
+              "type": "input",
+              "label": "k=1 to 10 of k^2",
+              "explain": "Fill the index variable, lower bound, upper bound, and expression using ▶ to step between boxes, then press Enter.",
+              "lcd_preview": "CAS  Rad  Exact\n  Σ(k=1, 10, k²)           385\n  Π(k=1, 5, k)             120\n\n\n▸ "
+            }
+          ],
+          "result_state": { "Σ(k=1..10) k²": "385", "Π(k=1..5) k": "120" }
+        }
+      ],
+      "hidden_registers_used": ["Ans"]
+    },
+    {
+      "task_id": "finance.percent_change",
+      "prerequisites": "Available directly in Home via Toolbox → Math → Numbers (%, %CHANGE, %TOTAL) or interactively inside the Finance app.",
+      "steps": [],
+      "branches": [
+        {
+          "id": "home_percent_funcs",
+          "label": "Home Commands (%, %CHANGE, %TOTAL)",
+          "summary": "Compute x% of y, % change from old to new, or % of total directly from Home view.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "TOOLBOX",
+              "explain": "Press Toolbox → Math → 1 Numbers (scroll to bottom for %, %CHANGE, %TOTAL) or tap Catlg.",
+              "lcd_preview": "Math → Numbers\n  %(base, rate)\n  %CHANGE(old, new)\n  %TOTAL(total, part)",
+              "menu_row": ["Math", "CAS", "App", "User", "Catlg", ""]
+            },
+            {
+              "type": "input",
+              "label": "%CHANGE(80, 100)",
+              "explain": "Enter the two arguments (e.g., %(250, 15) = 37.5, %CHANGE(80, 100) = 25, %TOTAL(200, 50) = 25) and press Enter.",
+              "lcd_preview": "Home  Deg  Approx\n  %(250, 15)              37.5\n  %CHANGE(80, 100)          25\n  %TOTAL(200, 50)           25\n\n▸ "
+            }
+          ],
+          "result_state": { "15% of 250": "37.5", "%CHANGE(80→100)": "+25%", "%TOTAL(50/200)": "25%" }
+        },
+        {
+          "id": "finance_app_pct_change",
+          "label": "Finance App: Interactive Percent Change Solver",
+          "summary": "Solve for any unknown among Old, New, %Change, or Markup/Margin in Finance → Percent Change (p. 359).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "APPS",
+              "explain": "Press Apps → Finance, select Percent Change, and press Enter (p. 359).",
+              "lcd_preview": "Finance — Percent Change\n  Old:      238.94\n  New:      327.82\n  %Change:  37.20\n  (Solve for any highlighted field)",
+              "menu_row": ["Edit", "", "", "", "", "Solve"]
+            },
+            {
+              "type": "menu_select",
+              "menu_label": "Solve",
+              "menu_index": 5,
+              "menu_row": ["Edit", "", "", "", "", "Solve"],
+              "explain": "Enter any two known values, highlight the unknown field (Old, New, or %Change), and tap Solve.",
+              "lcd_preview": "Finance — Percent Change\n  Old:      238.93586\n  New:      327.82\n  %Change:  37.2\n  Solved Old!"
+            }
+          ],
+          "result_state": { "Finance Form": "Solved unknown among Old, New, %Change (also supports Cost/Price/Margin)" }
+        }
+      ],
+      "hidden_registers_used": ["Ans"]
+    },
+    {
+      "task_id": "graphing.units_convert",
+      "prerequisites": "Measurements carry attached units with an underscore (e.g., 10_ft) and support arithmetic, conversion, and SI simplification.",
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "TEMPL",
+          "shift": "shift",
+          "function": "Units",
+          "explain": "Press Shift □□ (Units) to open the categorized Units & Constants menu (p. 534).",
+          "lcd_preview": "Units Menu\n  1 Prefix      5 Area\n▸ 2 Length      6 Volume\n  3 Mass        7 Speed\n  4 Time        8 Temperature",
+          "menu_row": ["Units", "Const", "", "", "", ""]
+        }
+      ],
+      "branches": [
+        {
+          "id": "attach_and_convert",
+          "label": "Attach Unit & Convert (Sto▸ / CONVERT)",
+          "summary": "Attach a unit to a value and convert to any compatible unit using Shift EEX (Sto▸) or Tools → CONVERT.",
+          "steps": [
+            {
+              "type": "menu_select",
+              "menu_label": "Units",
+              "menu_index": 0,
+              "menu_row": ["Units", "Const", "", "", "", ""],
+              "explain": "Type 10, open Units → Length → ft (producing 10_ft), then press Shift EEX (Sto▸) to call CONVERT (p. 540).",
+              "lcd_preview": "Home  Deg  Approx\n\n\n\n\n▸ 10_ft▶"
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Select target unit 1_m from Shift □□ (Units) → Length → m and press Enter.",
+              "lcd_preview": "Home  Deg  Approx\n  CONVERT(10_ft, 1_m)  3.048_m\n\n\n\n▸ "
+            }
+          ],
+          "result_state": { "Result": "3.048_m (with unit attached)" },
+          "notes": "Mixed compatible units add automatically: 10_cm + 5_in returns 22.7_cm (adopting the first operand's unit, p. 536)."
+        },
+        {
+          "id": "mksa_usimplify",
+          "label": "SI Base Units (MKSA) & Simplify (USIMPLIFY)",
+          "summary": "Reduce compound units to SI base units (MKSA) or simplify derived units (USIMPLIFY / UFACTOR).",
+          "steps": [
+            {
+              "type": "menu_select",
+              "menu_label": "Units",
+              "menu_index": 0,
+              "menu_row": ["Units", "Const", "", "", "", ""],
+              "explain": "In the Units menu, select Tools → MKSA (reduce to m, kg, s, A), USIMPLIFY (cancel/combine units), or UFACTOR (p. 540).",
+              "lcd_preview": "Home  Deg  Approx\n  MKSA(8.175_cm/s)   0.08175_m/s\n  USIMPLIFY(10_N*5_m)      50_J\n\n\n▸ "
+            }
+          ],
+          "result_state": { "MKSA": "0.08175_m/s", "USIMPLIFY": "50_J" }
+        }
+      ],
+      "hidden_registers_used": ["Ans"]
+    },
+    {
+      "task_id": "trig.physical_constants",
+      "prerequisites": "Physical constants are stored with full CODATA precision and attached SI units under Shift □□ (Units) → Const.",
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "TEMPL",
+          "shift": "shift",
+          "function": "Units",
+          "explain": "Press Shift □□ (Units) to open the Units & Constants overlay (p. 541).",
+          "lcd_preview": "Units / Constants\n  Tap Const (slot 1) to switch\n  from Units to Physical Constants.",
+          "menu_row": ["Units", "Const", "", "", "", ""]
+        },
+        {
+          "type": "menu_select",
+          "menu_label": "Const",
+          "menu_index": 1,
+          "menu_row": ["Units", "Const", "", "", "", ""],
+          "explain": "Tap the Const touchscreen soft tab to browse Chemistry, Physics, Quantum, and Standard constants.",
+          "lcd_preview": "Constants Menu\n  1 Chemistry (NA, R, F, k)\n▸ 2 Physics (c, g, G, ε0, µ0)\n  3 Quantum (h, ħ, me, mp, qe)\n  4 Standard (Vm, atm)",
+          "menu_row": ["Units", "Const", "", "", "", ""]
+        }
+      ],
+      "branches": [
+        {
+          "id": "insert_with_units",
+          "label": "Insert Constant with SI Units (e.g., E = m·c²)",
+          "summary": "Pick any constant to paste its unit-attached object directly into a calculation.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "5_kg * c^2",
+              "explain": "Select Physics → c (speed of light = 299792458_m/s), combine with 5_kg, and press Enter (p. 541).",
+              "lcd_preview": "Home  Deg  Approx\n  5_kg * _c²\n             4.49377589E17_kg*m²/s²\n  USIMPLIFY(Ans)  4.49377589E17_J\n▸ "
+            }
+          ],
+          "result_state": { "5_kg · c²": "4.49378×10¹⁷ J (exact SI units preserved)" }
+        },
+        {
+          "id": "numeric_value_only",
+          "label": "Strip Units for Pure Numeric Constant",
+          "summary": "Use Units → Tools → Value (or divide by 1 unit) when you need the dimensionless magnitude of a constant.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Select the constant (e.g., _h Planck's constant) and press Enter to see its numeric value and unit; use USIMPLIFY or strip units in expressions as needed.",
+              "lcd_preview": "Home  Deg  Approx\n  _h          6.62606957E-34_J*s\n  _NA        6.02214129E23_1/mol\n\n\n▸ "
+            }
+          ],
+          "result_state": { "_h": "6.62607×10⁻³⁴ J·s", "_NA": "6.02214×10²³ mol⁻¹" }
+        }
+      ],
+      "hidden_registers_used": ["Ans"]
+    }
+  ]
+}

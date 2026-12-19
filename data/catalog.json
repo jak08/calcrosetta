@@ -138,6 +138,18 @@
         "data/procedures/hp50g.graphing.json",
         "data/procedures/hp50g.programming.json"
       ]
+    },
+    {
+      "id": "hpprime",
+      "hardware_file": "data/hardware/hpprime.hardware.json",
+      "coverage_file": "data/coverage/hpprime.coverage.json",
+      "procedure_files": [
+        "data/procedures/hpprime.basics.json",
+        "data/procedures/hpprime.trig.json",
+        "data/procedures/hpprime.summation.json",
+        "data/procedures/hpprime.stats.json",
+        "data/procedures/hpprime.complex.json"
+      ]
     }
   ]
 }

@@ -1,0 +1,355 @@
+{
+  "calculator_id": "hpprime",
+  "pack_name": "Statistics, Regression, Weighted Mean, RMS & Distributions",
+  "manual_reference": "HP Prime User's Guide (3rd Ed.), Ch. 12–14 & 23 (pp. 238–303, 395–405)",
+  "procedures": [
+    {
+      "task_id": "stats.mean",
+      "prerequisites": "Data entered in Statistics 1Var (D1) or Statistics 2Var (C1/C2).",
+      "prerequisite_task_ids": ["summation.clear", "summation.add_pair"],
+      "steps": [],
+      "branches": [
+        {
+          "id": "stats_soft_key",
+          "label": "Inside Statistics 1Var / 2Var (Stats Soft Key)",
+          "summary": "Tap the Stats touchscreen button in Numeric view to view n, x̄, ȳ, Σx, Σy, Σx², Σy², and Σxy.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "NUM",
+              "explain": "In Statistics 2Var (or Statistics 1Var), ensure you are in Numeric view showing your data columns (p. 259).",
+              "lcd_preview": "Statistics 2Var Numeric\nRow |    C1    |    C2\n  1 |    2     |   1400\n  2 |    1     |    920\n  3 |    3     |   1100",
+              "menu_row": ["Edit", "Ins", "Sort", "Stats", "More", ""]
+            },
+            {
+              "type": "menu_select",
+              "menu_label": "Stats",
+              "menu_index": 3,
+              "menu_row": ["Edit", "Ins", "Sort", "Stats", "More", ""],
+              "explain": "Tap Stats (slot 3) to open the summary statistics table displaying n, MeanX (x̄), MeanY (ȳ), ΣX, ΣY, and ΣXY (p. 260).",
+              "lcd_preview": "2-Var Statistics (S1)\n  n:        6\n  MeanX:    3.33333333333\n  MeanY:    1795.83333333\n  ΣX: 20    ΣY: 10775",
+              "menu_row": ["", "", "", "", "", "OK"]
+            }
+          ],
+          "result_state": { "x̄ (MeanX)": "3.3333", "ȳ (MeanY)": "1795.8333" },
+          "hidden_registers_used": ["C0–C9 / D0–D9", "S1–S5"]
+        },
+        {
+          "id": "home_mean_function",
+          "label": "Home View: MEAN(L1) / MEAN(C1)",
+          "summary": "Compute the arithmetic mean directly in Home view on any list L0–L9 or statistics column C1/D1.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "HOME",
+              "explain": "Press Home, then press Toolbox → Math → Statistics (or type MEAN directly) and pass a list or column.",
+              "lcd_preview": "Home  Deg  Approx\n  MEAN({160,165,170,175,180})\n                           170\n  MEAN(C1)         3.333333333\n\n▸ "
+            }
+          ],
+          "result_state": { "MEAN": "170 (list) or 3.3333 (C1)" },
+          "hidden_registers_used": ["L0–L9", "C0–C9 / D0–D9"]
+        }
+      ],
+      "hidden_registers_used": ["C0–C9 / D0–D9", "S1–S5"]
+    },
+    {
+      "task_id": "stats.sdev",
+      "prerequisites": "At least 2 observations entered in Statistics 1Var (D1) or Statistics 2Var (C1/C2).",
+      "prerequisite_task_ids": ["summation.clear", "summation.add_pair"],
+      "steps": [],
+      "branches": [
+        {
+          "id": "stats_table_sdev",
+          "label": "Via Statistics App (sX, σX, sY, σY)",
+          "summary": "Tap Stats in Numeric view and scroll to read both sample (sX, sY) and population (σX, σY) standard deviations.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "NUM",
+              "explain": "Open Statistics 2Var (or 1Var) Numeric view with your data loaded (p. 240, 260).",
+              "lcd_preview": "Statistics 2Var Numeric\nRow |    C1    |    C2\n  1 |    2     |   1400\n  2 |    1     |    920\n  3 |    3     |   1100",
+              "menu_row": ["Edit", "Ins", "Sort", "Stats", "More", ""]
+            },
+            {
+              "type": "menu_select",
+              "menu_label": "Stats",
+              "menu_index": 3,
+              "menu_row": ["Edit", "Ins", "Sort", "Stats", "More", ""],
+              "explain": "Tap Stats, then scroll down (▼) to read sX (sample n−1), σX (population n), sY, and σY.",
+              "lcd_preview": "2-Var Statistics (S1)\n  sX:       1.63299316186\n  σX:       1.490711985\n  sY:       769.184091533\n  σY:       702.165656143",
+              "menu_row": ["", "", "", "", "", "OK"]
+            }
+          ],
+          "result_state": { "sX": "Sample SD (n−1)", "σX": "Population SD (n)" }
+        },
+        {
+          "id": "home_sdev_func",
+          "label": "Home View: stddev / sdev on Lists",
+          "summary": "Evaluate sample standard deviation directly in Home or CAS via Toolbox → Catlg → stddev / sdev.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "HOME",
+              "explain": "In Home view, use Vars → App → Statistics 2Var → Results → sX (or in CAS use stddev(L1) for population / stddevp).",
+              "lcd_preview": "Home  Deg  Approx\n  sX               1.632993162\n  σX               1.490711985\n\n\n▸ "
+            }
+          ],
+          "result_state": { "sX / σX": "Recalled directly into Home expressions" }
+        }
+      ],
+      "hidden_registers_used": ["C0–C9 / D0–D9", "S1–S5"]
+    },
+    {
+      "task_id": "stats.linear_regression",
+      "prerequisites": "Two-variable (x, y) data entered in columns C1 and C2 of the Statistics 2Var app.",
+      "prerequisite_task_ids": ["summation.clear", "summation.add_pair"],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "SYMB",
+          "explain": "Inside Statistics 2Var, press Symb to open Symbolic view and configure analysis S1 (p. 258).",
+          "lcd_preview": "Statistics 2Var Symbolic\n  [✓] S1:  C1   C2\n  Type 1:  Linear\n  Fit 1:   425.875*X+376.25\n  [ ] S2:  C1   C2",
+          "menu_row": ["Edit", "✓Chk", "Col", "Show", "Eval", ""]
+        },
+        {
+          "type": "key",
+          "key_id": "DOWN",
+          "explain": "Verify C1 and C2 are selected for S1, then highlight Type 1 and ensure Linear (m*X+b) is chosen (12 fit models available: Linear, Log, Exp, Power, Quad, Cubic, Logistic, etc., p. 259).",
+          "lcd_preview": "Type 1 Fit Model:\n▸ 1 Linear (m*X+b)\n  2 Logarithmic\n  3 Exponential\n  4 Power   5 Quadratic",
+          "menu_row": ["OK", "", "", "", "", "Cancel"]
+        },
+        {
+          "type": "key",
+          "key_id": "NUM",
+          "explain": "Press Num and tap Stats (slot 3) to inspect the regression equation, slope, intercept, r, and r² (or read Fit 1 directly in Symb view, p. 262).",
+          "lcd_preview": "2-Var Statistics (S1)\n  Fit1:  425.875*X+376.25\n  r:     0.899513426\n  r²:    0.809124403\n  MeanX: 3.3333  MeanY: 1795.83",
+          "menu_row": ["", "", "", "", "", "OK"]
+        }
+      ],
+      "result_state": { "Fit1 (m*X+b)": "Slope m = 425.875, Intercept b = 376.25", "r": "0.8995" },
+      "hidden_registers_used": ["C0–C9 / D0–D9", "S1–S5"],
+      "notes": "Press Plot and tap Menu → Fit to overlay the fitted regression line on your scatter plot (p. 261)."
+    },
+    {
+      "task_id": "stats.forecast_y",
+      "prerequisites": "Linear (or nonlinear) fit configured in Statistics 2Var S1.",
+      "prerequisite_task_ids": ["summation.clear", "summation.add_pair", "stats.linear_regression"],
+      "steps": [],
+      "branches": [
+        {
+          "id": "home_predy_predx",
+          "label": "Home View: PredY(x) / PredX(y) & Corr",
+          "summary": "Evaluate predicted ŷ or x̂ and recall correlation r directly in Home view via Vars → App → Statistics 2Var.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "HOME",
+              "explain": "Press Home, then press Vars and tap App (slot 1) → Statistics 2Var → Results (p. 264).",
+              "lcd_preview": "Vars → App → Statistics 2Var\n  1 Fit1(X)    4 Corr (r)\n  2 PredY(x)   5 R2 (r²)\n  3 PredX(y)   6 Slope / Int",
+              "menu_row": ["Home", "App", "User", "CAS", "", ""]
+            },
+            {
+              "type": "menu_select",
+              "menu_label": "App",
+              "menu_index": 1,
+              "menu_row": ["Home", "App", "User", "CAS", "", ""],
+              "explain": "Select PredY (or PredX), enter the target x-value (e.g., 6), and press Enter. Select Corr for correlation coefficient r.",
+              "lcd_preview": "Home  Deg  Approx\n  PredY(6)             2931.5\n  PredX(2500)      4.9867919\n  Corr             0.89951343\n\n▸ "
+            }
+          ],
+          "result_state": { "PredY(6)": "2931.5", "Corr (r)": "0.8995" }
+        },
+        {
+          "id": "plot_go_to_fit",
+          "label": "Plot View: Trace Fit Curve & Go To X",
+          "summary": "Plot the scatter + fit curve and jump straight to any x-value with Menu → Go To (p. 262).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "PLOT",
+              "explain": "Press Plot inside Statistics 2Var, then tap Menu → Fit to draw the regression curve (p. 261).",
+              "lcd_preview": "Statistics 2Var Plot\n  [Scatter points + Fit1 line]\n  Tracing Fit1: y=425.875X+376.25\n\n  X=3.0   Y=1653.875",
+              "menu_row": ["Zoom", "Trace", "Go To", "Fit", "Defn", "Menu"]
+            },
+            {
+              "type": "menu_select",
+              "menu_label": "Go To",
+              "menu_index": 2,
+              "menu_row": ["Zoom", "Trace", "Go To", "Fit", "Defn", "Menu"],
+              "explain": "Press ▲/▼ to switch trace focus to the Fit1 curve, tap Go To (slot 2), enter X = 6, and tap OK to read predicted Y.",
+              "lcd_preview": "Statistics 2Var Plot\n  Fit1(6) = 2931.5\n\n\n  X=6     Y=2931.5"
+            }
+          ],
+          "result_state": { "Plot Forecast": "X = 6 → ŷ = 2931.5 on Fit1 curve" }
+        }
+      ],
+      "hidden_registers_used": ["C0–C9 / D0–D9", "S1–S5"]
+    },
+    {
+      "task_id": "engineering.weighted_mean",
+      "prerequisites": "Values stored in column D1 and corresponding weights/frequencies in column D2 of Statistics 1Var.",
+      "prerequisite_task_ids": ["summation.clear"],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "APPS",
+          "explain": "Press Apps and select Statistics 1Var. Enter values xᵢ in column D1 and weights/frequencies wᵢ in column D2 (p. 241).",
+          "lcd_preview": "Statistics 1Var Numeric\nRow |    D1    |    D2\n  1 |   160    |     5\n  2 |   165    |     3\n  3 |   170    |     8",
+          "menu_row": ["Edit", "Ins", "Sort", "Stats", "More", ""]
+        },
+        {
+          "type": "key",
+          "key_id": "SYMB",
+          "explain": "Press Symb to open Symbolic view, then highlight the Freq field next to H1 (p. 241).",
+          "lcd_preview": "Statistics 1Var Symbolic\n  [✓] H1:  D1   [D2] ← Freq\n  Plot1:   Histogram\n  [ ] H2:  D2   1",
+          "menu_row": ["Edit", "✓Chk", "Col", "Show", "Eval", ""]
+        },
+        {
+          "type": "menu_select",
+          "menu_label": "Col",
+          "menu_index": 2,
+          "menu_row": ["Edit", "✓Chk", "Col", "Show", "Eval", ""],
+          "explain": "Tap Col (slot 2) and select D2 as the frequency/weight column for H1 (p. 242).",
+          "lcd_preview": "Statistics 1Var Symbolic\n  [✓] H1:  D1   D2\n  Plot1:   Histogram\n\nFreq column set to D2."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM",
+          "explain": "Press Num and tap Stats (slot 3) to read the weighted mean x̄w (MeanX) and weighted ΣX.",
+          "lcd_preview": "1-Var Statistics (H1)\n  n (Σw):   19\n  MeanX:    167.631578947\n  ΣX:       3185\n  sX:       5.86146",
+          "menu_row": ["", "", "", "", "", "OK"]
+        }
+      ],
+      "result_state": { "MeanX (x̄w)": "Weighted mean Σ(w·x) / Σw", "n": "Total weight Σw" },
+      "hidden_registers_used": ["C0–C9 / D0–D9"],
+      "notes": "In Home view, you can also compute weighted mean directly for any two lists via DOT(L1, L2) / ΣLIST(L2) (p. 556)."
+    },
+    {
+      "task_id": "engineering.rms",
+      "prerequisites": "Samples stored in Statistics 1Var column D1 (or Home list L1).",
+      "prerequisite_task_ids": ["summation.clear"],
+      "steps": [],
+      "branches": [
+        {
+          "id": "rms_from_stats_1var",
+          "label": "From Statistics 1Var (√(ΣX2 / N))",
+          "summary": "Recall ΣX2 and N directly from Statistics 1Var app variables in Home view.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "HOME",
+              "explain": "After entering samples in Statistics 1Var column D1 and tapping Stats once, press Home.",
+              "lcd_preview": "Home  Deg  Approx\n\n\n\n\n▸ "
+            },
+            {
+              "type": "key",
+              "key_id": "SQ",
+              "shift": "shift",
+              "function": "√x",
+              "explain": "Press Shift x² (√), then use Vars → App → Statistics 1Var → Results to enter ΣX2 / N inside the radical.",
+              "lcd_preview": "Home  Deg  Approx\n\n\n\n\n▸ √(ΣX2/N)"
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Press Enter to compute the exact Root Mean Square √(Σxᵢ² / n).",
+              "lcd_preview": "Home  Deg  Approx\n  √(ΣX2/N)        170.14699527\n\n\n\n▸ "
+            }
+          ],
+          "result_state": { "RMS": "√(ΣX2 / N)" },
+          "hidden_registers_used": ["C0–C9 / D0–D9", "Ans"]
+        },
+        {
+          "id": "rms_from_list",
+          "label": "Direct List Formula (√(MEAN(L1²)))",
+          "summary": "Compute RMS in one expression on any Home list L1 using elementwise squaring and MEAN().",
+          "steps": [
+            {
+              "type": "input",
+              "label": "√(MEAN(L1^2))",
+              "explain": "In Home view, type √(MEAN(L1^2)) (or √(MEAN({3, -4, 5}^2))) and press Enter.",
+              "lcd_preview": "Home  Deg  Approx\n  √(MEAN({3,-4,5}²))\n                  4.08248290464\n\n\n▸ "
+            }
+          ],
+          "result_state": { "RMS({3,-4,5})": "4.08248 (√(50/3))" },
+          "hidden_registers_used": ["L0–L9", "Ans"]
+        }
+      ],
+      "hidden_registers_used": ["C0–C9 / D0–D9", "L0–L9", "Ans"]
+    },
+    {
+      "task_id": "stats.distributions",
+      "prerequisites": "HP Prime provides direct PDF/CDF/Inverse functions in Toolbox → Math → Probability PLUS a dedicated Inference app for hypothesis tests & confidence intervals.",
+      "steps": [],
+      "branches": [
+        {
+          "id": "normal_dist",
+          "label": "Normal PDF, CDF & Inverse (NORMALD)",
+          "summary": "Compute Normal density, cumulative probability, or z-quantile via Toolbox → Math → Probability.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "TOOLBOX",
+              "explain": "Press Toolbox → Math → 5 Probability to access Density (PDF), Cumulative (CDF), and Inverse distributions (p. 396).",
+              "lcd_preview": "Math → Probability\n  5 Density     → NORMALD(μ,σ,x)\n  6 Cumulative  → NORMALD_CDF(μ,σ,x)\n  7 Inverse     → NORMALD_ICDF(μ,σ,p)",
+              "menu_row": ["Math", "CAS", "App", "User", "Catlg", ""]
+            },
+            {
+              "type": "menu_select",
+              "menu_label": "Math",
+              "menu_index": 0,
+              "menu_row": ["Math", "CAS", "App", "User", "Catlg", ""],
+              "explain": "Pick Cumulative → Normal (or Inverse → Normal), enter parameters (μ, σ, x or range x1, x2), and press Enter.",
+              "lcd_preview": "Home  Deg  Approx\n  NORMALD_CDF(0,1,-1.96,1.96)\n                   0.9500042097\n  NORMALD_ICDF(0,1,0.975)\n                   1.9599639845"
+            }
+          ],
+          "result_state": { "P(-1.96≤Z≤1.96)": "0.9500", "z(0.975)": "1.9600" }
+        },
+        {
+          "id": "binomial_poisson",
+          "label": "Binomial & Poisson (BINOMIAL / POISSON)",
+          "summary": "Compute discrete Binomial and Poisson PMF, CDF, or Inverse probabilities.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "TOOLBOX",
+              "explain": "Press Toolbox → Math → 5 Probability → Density (or Cumulative / Inverse) and choose Binomial or Poisson (p. 398).",
+              "lcd_preview": "Probability → Cumulative\n  1 Normal       4 Chi-Square\n  2 Student's t  5 Binomial\n  3 F            6 Poisson",
+              "menu_row": ["Math", "CAS", "App", "User", "Catlg", ""]
+            },
+            {
+              "type": "input",
+              "label": "BINOMIAL(10, 0.5, 4) / POISSON_CDF(3, 5)",
+              "explain": "Enter (n, p, k) for Binomial or (λ, k) for Poisson and press Enter.",
+              "lcd_preview": "Home  Deg  Approx\n  BINOMIAL(10,0.5,4)   0.205078\n  POISSON_CDF(3, 5)    0.916082\n\n\n▸ "
+            }
+          ],
+          "result_state": { "Binomial PMF": "0.2051", "Poisson CDF": "0.9161" }
+        },
+        {
+          "id": "inference_app",
+          "label": "Inference App (Z / T Tests & Confidence Intervals)",
+          "summary": "Run 1- and 2-sample Z-tests, T-tests, proportion tests, and confidence intervals visually (Ch. 14, p. 272).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "APPS",
+              "explain": "Press Apps and select Inference. In Symbolic view, choose Method (Hypothesis Test or Confidence Interval) and Type (Z-Test, T-Test, 1/2-Prop, etc., p. 273).",
+              "lcd_preview": "Inference Symbolic\n  Method:  Hypothesis Test\n  Type:    T-Test: 1 μ\n  Alt Hyp: μ ≠ μ0",
+              "menu_row": ["Choose", "", "", "", "", ""]
+            },
+            {
+              "type": "key",
+              "key_id": "NUM",
+              "explain": "Press Num, enter x̄, s, n, μ0, and α (or tap Import to load directly from Statistics 1Var D1), then tap Calc (slot 5) or press Plot to see the shaded critical region.",
+              "lcd_preview": "Inference Numeric — Results\n  Test T:   2.44949\n  Prob p:   0.03679\n  Crit T:   ±2.26216\n  df:       9",
+              "menu_row": ["Edit", "Import", "", "", "", "Calc"]
+            }
+          ],
+          "result_state": { "Inference": "Test statistic, p-value, critical values & shaded distribution plot" }
+        }
+      ],
+      "hidden_registers_used": ["Ans"]
+    }
+  ]
+}

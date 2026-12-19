@@ -1315,7 +1315,11 @@ function renderCalculatorCard(calcId, slotIdx, task) {
 
 function formatStepBadge(step, hw) {
   if (step.type === "input") return `[${step.label}]`;
-  if (step.type === "menu_select") return `MENU: ${step.menu_label}`;
+  if (step.type === "menu_select") {
+    return (hw.display?.is_touchscreen && !step.key_id)
+      ? `TAP: ${step.menu_label}`
+      : `MENU: ${step.menu_label}`;
+  }
   if (step.type === "note") return step.label || "Note";
   const key = hw.keys.find(k => k.id === step.key_id);
   const base = key ? key.label : step.key_id;
@@ -1382,10 +1386,16 @@ function computeActiveAnnunciators(hw, activeStep, previewText) {
     }
   }
 
-  // Default angle indicator (DEG or D) on algebraic/MathPrint/VPAM screens when RAD/GRAD not active
-  if (!active.has("RAD") && !active.has("GRAD") && !active.has("R")) {
+  // Default angle indicator (DEG/Deg or D) when RAD/Rad/GRAD/R not active
+  const hasAngle = active.has("RAD") || active.has("Rad") || active.has("GRAD") || active.has("Grad") || active.has("R");
+  if (!hasAngle) {
     if (anns.includes("DEG")) active.add("DEG");
+    if (anns.includes("Deg")) active.add("Deg");
     if (anns.includes("D") && hw.display?.font_style === "dot-matrix") active.add("D");
+  }
+  // Default Home vs CAS indicator when both exist in annunciators
+  if (anns.includes("Home") && anns.includes("CAS") && !active.has("CAS")) {
+    active.add("Home");
   }
 
   return active;
@@ -1397,6 +1407,8 @@ function renderLcdDisplay(hw, activeStep) {
   const lineCount = Math.max(1, Number(disp.lines) || 1);
   const defaultAlign = fontStyle === "7-segment" ? "right" : (fontStyle === "graphing" ? "stack" : "left");
   const textAlign = disp.text_align || defaultAlign;
+  const isTouchscreen = Boolean(disp.is_touchscreen);
+  const palette = (disp.palette && typeof disp.palette === "object") ? disp.palette : null;
   const previewText = (activeStep && activeStep.lcd_preview) ? activeStep.lcd_preview : (disp.default_text || "0.0000");
 
   const lcd = document.createElement("div");
@@ -1405,13 +1417,24 @@ function renderLcdDisplay(hw, activeStep) {
   lcd.dataset.fontStyle = fontStyle;
   lcd.dataset.lines = String(lineCount);
   lcd.dataset.textAlign = textAlign;
+  if (isTouchscreen) lcd.dataset.touchscreen = "true";
   lcd.style.setProperty("--lcd-lines", String(lineCount));
-  if (disp.bg_color) lcd.style.backgroundColor = disp.bg_color;
-  if (disp.text_color) lcd.style.color = disp.text_color;
+
+  const bgColor = (palette && palette.bg) || disp.bg_color;
+  const textColor = (palette && palette.text) || disp.text_color;
+  if (bgColor) lcd.style.backgroundColor = bgColor;
+  if (textColor) lcd.style.color = textColor;
+  if (palette) {
+    if (palette.soft_bg) lcd.style.setProperty("--soft-bg", palette.soft_bg);
+    if (palette.soft_text) lcd.style.setProperty("--soft-text", palette.soft_text);
+    if (palette.soft_active_bg) lcd.style.setProperty("--soft-active-bg", palette.soft_active_bg);
+    if (palette.header_bg) lcd.style.setProperty("--lcd-header-bg", palette.header_bg);
+    if (palette.header_text) lcd.style.setProperty("--lcd-header-text", palette.header_text);
+  }
 
   const anns = Array.isArray(disp.annunciators) ? disp.annunciators : [];
   let annBar = null;
-  if (anns.length > 0) {
+  if (anns.length > 0 || isTouchscreen) {
     const lit = computeActiveAnnunciators(hw, activeStep, previewText);
     annBar = document.createElement("div");
     annBar.className = "lcd-annunciators " + (fontStyle === "7-segment" ? "pos-bottom" : "pos-top");
@@ -1420,6 +1443,13 @@ function renderLcdDisplay(hw, activeStep) {
       span.className = "lcd-ann" + (lit.has(ann) ? " is-on" : "");
       span.textContent = ann;
       annBar.appendChild(span);
+    }
+    if (isTouchscreen) {
+      const touchBadge = document.createElement("span");
+      touchBadge.className = "lcd-touch-badge";
+      touchBadge.textContent = "TOUCH";
+      touchBadge.title = "Color touchscreen display — tap soft menu tabs directly on screen";
+      annBar.appendChild(touchBadge);
     }
   }
 

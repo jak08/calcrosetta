@@ -1,0 +1,425 @@
+{
+  "calculator_id": "hpprime",
+  "manual_title": "HP Prime Graphing Calculator User's Guide (3rd Edition)",
+  "total_manual_pages": 714,
+  "not_supported_tasks": [
+    "basics.stored_operations",
+    "trig.ratio_proportion",
+    "stats.math_box_qr",
+    "solver.equation_library",
+    "finance.simple_interest",
+    "finance.odd_period_tvm",
+    "finance.apr_with_fees",
+    "finance.leasing_advance",
+    "finance.bonds_30_360",
+    "base_n.window_scroll",
+    "base_n.float_switch",
+    "base_n.status_flags",
+    "base_n.float_math",
+    "base_n.multiword_math",
+    "base_n.checksum_loop",
+    "base_n.ieee754_to_float",
+    "base_n.float_to_ieee754",
+    "programming.indirect_addressing"
+  ],
+  "chapters": [
+    {
+      "chapter": "Ch. 2–3: Getting Started, Home Settings, RPN Stack, Complex Numbers & Memory Manager",
+      "tier": 1,
+      "planned_tasks": [
+        {
+          "title": "History Reuse & Home RPN Stack Manipulation (Copy, Swap, Roll, Drop, Ans)",
+          "task_id": "basics.stack_manipulation"
+        },
+        {
+          "title": "Display Formats & Entry Modes (Standard/Fixed/Sci/Eng, Textbook/Algebraic/RPN, a b/c)",
+          "task_id": "basics.display_formats"
+        },
+        {
+          "title": "Angle Modes (Degrees, Radians & Gradians in Home/CAS Settings)",
+          "task_id": "basics.angle_modes"
+        },
+        {
+          "title": "Variables & Storage (Home A–Z via Sto▸ vs. CAS a–z via :=, Vars Menu)",
+          "task_id": "basics.storage_recall_arithmetic"
+        },
+        {
+          "title": "Memory Manager, Catalogs & Backups (Shift Mem)",
+          "task_id": "basics.memory_allocation"
+        },
+        {
+          "title": "Enter & Inspect Complex Numbers (Shift i, (a,b), RE/IM/CONJ)",
+          "task_id": "complex.enter_and_inspect"
+        },
+        {
+          "title": "Complex Arithmetic in Home (Numeric) & CAS (Exact Symbolic)",
+          "task_id": "complex.arithmetic"
+        },
+        {
+          "title": "Complex Polar ↔ Rectangular (Shift ∠, Polar Display Mode, ABS/ARG)",
+          "task_id": "complex.polar_rect"
+        }
+      ]
+    },
+    {
+      "chapter": "Ch. 2, 23 & 25: Core Math, Logs, Hyperbolics, Probability, Units & Physical Constants",
+      "tier": 1,
+      "planned_tasks": [
+        {
+          "title": "Logs, Exponentials, Powers, Roots & Number Parts (LN/eˣ, LOG/10ˣ, xʸ, Math → Numbers)",
+          "task_id": "trig.logs_powers_parts"
+        },
+        {
+          "title": "Hyperbolic & Inverse Hyperbolic Functions (Toolbox → Math → Hyperbolic)",
+          "task_id": "trig.hyperbolics"
+        },
+        {
+          "title": "DMS / HMS Sexagesimal & Angle Unit Conversions (Shift ° ′ ″, HMS→ / →HMS)",
+          "task_id": "trig.hms_conversion"
+        },
+        {
+          "title": "Combinatorics (n!, PERM, COMB) & Random Numbers (Toolbox → Math → Probability)",
+          "task_id": "trig.combinatorics_random"
+        },
+        {
+          "title": "Fractions (a b/c), Prime Factoring (ifactor), GCD/LCM & Σ/Π Templates",
+          "task_id": "trig.fractions_pfactor_gcd"
+        },
+        {
+          "title": "Percentage, % Change & % Total (Math → Numbers & Finance Percent Change)",
+          "task_id": "finance.percent_change"
+        },
+        {
+          "title": "Attach & Convert Physical Units (Shift Units & CONVERT)",
+          "task_id": "graphing.units_convert"
+        },
+        {
+          "title": "Built-In Physical Constants Library (Shift Units → Const)",
+          "task_id": "trig.physical_constants"
+        }
+      ]
+    },
+    {
+      "chapter": "Ch. 12–14: Statistics 1Var, Statistics 2Var & Inference Apps",
+      "tier": 1,
+      "planned_tasks": [
+        {
+          "title": "Clear Statistics Columns (Statistics 1Var / 2Var → Clear)",
+          "task_id": "summation.clear"
+        },
+        {
+          "title": "Enter Two-Variable Data Pairs (Statistics 2Var C1/C2 Numeric View)",
+          "task_id": "summation.add_pair"
+        },
+        {
+          "title": "Edit, Insert & Delete Data Pairs in Statistics Numeric View",
+          "task_id": "summation.undo_pair"
+        },
+        {
+          "title": "Arithmetic Mean (x̄, ȳ) via Stats Soft Key & Home Functions",
+          "task_id": "stats.mean"
+        },
+        {
+          "title": "Sample & Population Standard Deviation (sX, σX, sY, σY)",
+          "task_id": "stats.sdev"
+        },
+        {
+          "title": "Linear Regression & Fit Selection (Symb → Type 1 Linear → Stats)",
+          "task_id": "stats.linear_regression"
+        },
+        {
+          "title": "Forecast ŷ / x̂ & Correlation r (Plot → Fcn → PredY / S1(x))",
+          "task_id": "stats.forecast_y"
+        },
+        {
+          "title": "Weighted Mean via Statistics 1Var Frequency Column (D1 / D2)",
+          "task_id": "engineering.weighted_mean"
+        },
+        {
+          "title": "Root Mean Square (RMS) from Statistics Columns & Lists",
+          "task_id": "engineering.rms"
+        },
+        {
+          "title": "Probability Distributions (Normal, Binomial, Poisson, t, χ², F) & Inference App",
+          "task_id": "stats.distributions"
+        }
+      ]
+    },
+    {
+      "chapter": "Ch. 4 & 23: Computer Algebra System (CAS), Equation Templates & Symbolic Calculus",
+      "tier": 2,
+      "planned_tasks": [
+        {
+          "title": "Build 2D Textbook Expressions via Math Template Key (□□)",
+          "task_id": "cas.equation_writer"
+        },
+        {
+          "title": "Symbolic Simplify, Expand, Factor & Partial Fractions (CAS → Algebra)",
+          "task_id": "cas.simplify_expand_factor"
+        },
+        {
+          "title": "Symbolic Derivative & Indefinite Integral (CAS → Calculus / Template)",
+          "task_id": "cas.symbolic_diff_int"
+        },
+        {
+          "title": "Trig & Log/Exp Symbolic Rewriting (CAS → Rewrite / Trig / Exp&Ln)",
+          "task_id": "cas.trig_exp_rewrite"
+        },
+        {
+          "title": "Polynomial Roots, Division & Taylor Shift (CAS → Polynomial: proot, quo, rem, factor)",
+          "task_id": "cas.polynomial_arithmetic"
+        },
+        {
+          "title": "Symbolic Limits, Taylor Series & Infinite Sums (limit, taylor, sum)",
+          "task_id": "cas.limits_series_sums"
+        },
+        {
+          "title": "Differential Equations, Laplace & Fourier Transforms (desolve, laplace, ilaplace, fft)",
+          "task_id": "cas.odes_laplace_fft"
+        }
+      ]
+    },
+    {
+      "chapter": "Ch. 6–10 & 17–19: Graphing Apps (Function, Advanced Graphing, 3D, Parametric, Polar, Sequence & Geometry)",
+      "tier": 2,
+      "planned_tasks": [
+        {
+          "title": "Plot a 2D Function, Trace & Find Extrema/Roots (Function App)",
+          "task_id": "graphing.plot_2d"
+        },
+        {
+          "title": "Function Table Generator (Function App → Num & Num Setup)",
+          "task_id": "solver.function_table"
+        },
+        {
+          "title": "Polar, Parametric, Implicit/Conic & Sequence 2D Plots",
+          "task_id": "graphing.polar_parametric_conic"
+        },
+        {
+          "title": "3D Surface Plotting & Rotation (Graph 3D App)",
+          "task_id": "graphing.plot_3d"
+        }
+      ]
+    },
+    {
+      "chapter": "Ch. 11 & 26: Spreadsheet App & Lists (L0–L9)",
+      "tier": 2,
+      "planned_tasks": [
+        {
+          "title": "2D Spreadsheet Formulas, Fill, Absolute Refs ($) & Cell Ranges",
+          "task_id": "stats.spreadsheet"
+        },
+        {
+          "title": "Data List Formulas, Sorting, MAKELIST Sequences & ΣLIST (Shift 7 List)",
+          "task_id": "stats.list_formulas"
+        }
+      ]
+    },
+    {
+      "chapter": "Ch. 15–16, 21 & 23: Solvers, Numerical Integration & Calculus",
+      "tier": 2,
+      "planned_tasks": [
+        {
+          "title": "Numerical Root Finding (Solve App, fsolve & CAS solve)",
+          "task_id": "solver.find_root"
+        },
+        {
+          "title": "Definite Numerical Integration (Template ∫ & Function Plot → Fcn → Signed Area)",
+          "task_id": "solver.numerical_integration"
+        },
+        {
+          "title": "Systems of Nonlinear Equations (Solve App Multi-Equation & CAS solve)",
+          "task_id": "solver.nonlinear_systems"
+        },
+        {
+          "title": "Nested / Double & Improper Integrals (Nested ∫ Template & CAS int)",
+          "task_id": "solver.double_integration"
+        },
+        {
+          "title": "Prompted Expression Evaluation (Solve App Num View & CAS subst / |)",
+          "task_id": "solver.expr_eval"
+        },
+        {
+          "title": "Symbolic & Polynomial Inequalities (CAS solve & Advanced Graphing App)",
+          "task_id": "solver.inequalities"
+        }
+      ]
+    },
+    {
+      "chapter": "Ch. 27: Vectors & Matrices (Matrix Editor M0–M9, Linear Solver App & Linear Algebra)",
+      "tier": 2,
+      "planned_tasks": [
+        {
+          "title": "Polar ↔ Rectangular Vector Conversions (V→ / →V, ABS, ARG, ∠)",
+          "task_id": "vectors.polar_to_rect"
+        },
+        {
+          "title": "2D Vector Addition & Resultant Magnitude/Direction",
+          "task_id": "vectors.sum_resultant"
+        },
+        {
+          "title": "N-Dimensional Dot Product & Cross Product (DOT / CROSS)",
+          "task_id": "engineering.dot_product"
+        },
+        {
+          "title": "Create & Dimension a Matrix (Matrix Catalog Shift 4 & REDIM / MAKEMAT)",
+          "task_id": "matrices.dimension"
+        },
+        {
+          "title": "Enter & Edit Matrix Elements in Matrix Editor (M0–M9)",
+          "task_id": "matrices.enter_elements"
+        },
+        {
+          "title": "Matrix Determinant (DET / det)",
+          "task_id": "matrices.determinant"
+        },
+        {
+          "title": "Matrix Inverse (x⁻¹ / INVERSE)",
+          "task_id": "matrices.inverse"
+        },
+        {
+          "title": "Solve Linear Systems Ax = b (Linear Solver App, RREF & A⁻¹·B)",
+          "task_id": "matrices.solve_linear_system"
+        },
+        {
+          "title": "Complex Matrices & Conjugate Transpose (M0–M9, TRN / conj)",
+          "task_id": "matrices.complex_matrices"
+        },
+        {
+          "title": "Transpose, LU / QR / SVD Decomposition, Norms & Condition Number",
+          "task_id": "matrices.lu_norms_residuals"
+        },
+        {
+          "title": "Eigenvalues & Eigenvectors (EIGENVAL / EIGENVV / egvl / egv)",
+          "task_id": "matrices.eigenvalues"
+        }
+      ]
+    },
+    {
+      "chapter": "Ch. 20: Finance App (TVM, Amortization, Cash Flows, Depreciation, Bonds, Dates & Rate Conversion)",
+      "tier": 2,
+      "planned_tasks": [
+        {
+          "title": "Clear & Reset Finance App TVM Fields (Shift Clear)",
+          "task_id": "finance.tvm_clear"
+        },
+        {
+          "title": "Loan Payment / Mortgage PMT (Finance App → TVM)",
+          "task_id": "finance.tvm_payment"
+        },
+        {
+          "title": "Present Value (PV) & Future Value (FV) Compounding",
+          "task_id": "finance.tvm_pv_fv"
+        },
+        {
+          "title": "Solve for Term (N) & Interest Rate (I%/YR)",
+          "task_id": "finance.tvm_n_and_i"
+        },
+        {
+          "title": "Annuity Mode: Beginning vs. End of Period (TVM End/Beg)",
+          "task_id": "finance.tvm_beg_end"
+        },
+        {
+          "title": "Loan Amortization Schedule & Graph (Amort Soft Key)",
+          "task_id": "finance.amortization"
+        },
+        {
+          "title": "Balloon Payment & Remaining Balance via TVM",
+          "task_id": "finance.balloon_and_deferred"
+        },
+        {
+          "title": "Uneven Cash Flows — NPV & IRR (Finance → Cash Flows)",
+          "task_id": "finance.cashflow_npv_irr"
+        },
+        {
+          "title": "Review & Edit Cash Flow Table Entries (CF# / Group)",
+          "task_id": "finance.cashflow_review_edit"
+        },
+        {
+          "title": "Modified IRR (MIRR) in Finance Cash Flows",
+          "task_id": "finance.mirr_after_tax"
+        },
+        {
+          "title": "Depreciation — Straight-Line, SOYD & Declining Balance (Finance → Depreciation)",
+          "task_id": "finance.depreciation"
+        },
+        {
+          "title": "Bond Price & Yield to Maturity (Finance → Bonds)",
+          "task_id": "finance.bond_price_yield"
+        },
+        {
+          "title": "Calendar Date Arithmetic — Days Between Dates & Future/Past Date",
+          "task_id": "finance.date_math"
+        },
+        {
+          "title": "Nominal ↔ Effective Interest Rate Conversion (Finance → Interest Conversion)",
+          "task_id": "finance.rate_conversion"
+        }
+      ]
+    },
+    {
+      "chapter": "Ch. 30: Basic Integer Arithmetic (Base-N, Wordsize, Bitwise & Edit Integer)",
+      "tier": 3,
+      "planned_tasks": [
+        {
+          "title": "Enter & Convert Base-N Integers (#h, #d, #o, #b & Shift Base)",
+          "task_id": "base_n.mode_convert"
+        },
+        {
+          "title": "Configure Integer Wordsize (1–64 Bits) & Signed (±) Mode",
+          "task_id": "base_n.word_size_sign"
+        },
+        {
+          "title": "Bitwise Logic Operations (BITAND, BITOR, BITXOR, BITNOT)",
+          "task_id": "base_n.bitwise_logic"
+        },
+        {
+          "title": "Bit Shifts & Rotates (BITSL, BITSR, BITRL, BITRR, BITASR)",
+          "task_id": "base_n.bit_shift_rotate"
+        },
+        {
+          "title": "Interactive Bit Inspection & Toggling (Shift Base Edit Integer Dialog)",
+          "task_id": "base_n.bit_manipulation"
+        },
+        {
+          "title": "Bit Masking via BITAND / BITOR & Hex Literals",
+          "task_id": "base_n.bit_masks"
+        },
+        {
+          "title": "Integer Quotient & Remainder (IQUOT, IREMAINDER, MOD)",
+          "task_id": "base_n.double_math_remainder"
+        }
+      ]
+    },
+    {
+      "chapter": "Ch. 29: Programming in HP PPL (Program Catalog, Debugging, Menus & GROB Graphics)",
+      "tier": 3,
+      "planned_tasks": [
+        {
+          "title": "Create & Edit HP PPL Programs (Shift 1 Program, EXPORT, BEGIN...END;)",
+          "task_id": "programming.mode_and_labels"
+        },
+        {
+          "title": "Run & Call HP PPL Programs (Run Soft Key & Home View)",
+          "task_id": "programming.run_and_call"
+        },
+        {
+          "title": "Debug & Single-Step Programs (Debug Soft Key, Step, Cont, Watch)",
+          "task_id": "programming.single_step"
+        },
+        {
+          "title": "Conditionals, Loops & Boolean Comparisons (IF/THEN/ELSE, FOR, WHILE)",
+          "task_id": "programming.conditionals_and_flags"
+        },
+        {
+          "title": "Interactive User Input, Menus & Dialogs (INPUT, CHOOSE, MSGBOX, DRAW)",
+          "task_id": "programming.custom_menus"
+        },
+        {
+          "title": "Color Pixel & GROB Graphics (PIXON_P, LINE_P, RECT_P, TEXTOUT_P, BLIT_P)",
+          "task_id": "programming.print_graphics"
+        }
+      ]
+    }
+  ]
+}

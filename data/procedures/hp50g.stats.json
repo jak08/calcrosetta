@@ -720,6 +720,321 @@
         "ΣDAT"
       ],
       "notes": "Using ΣDAT with (w, x) pairs lets you compute Σ(wx)/Σw directly via STAT → SUMS → ΣXY, ΣX, ÷."
+    },
+    {
+      "task_id": "stats.distributions",
+      "prerequisites": [
+        "RPN mode with Soft Menus active (Flag -117 set); for Hypothesis Tests / Confidence Intervals, ↱ STAT uses interactive input forms"
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "utp_distributions",
+          "label": "Normal, t, Chi-Square & F Tails (MTH → PROB)",
+          "summary": "Evaluate Normal PDF (NDIST) and Upper-Tail probabilities for Normal (UTPN), Student-t (UTPT), Chi-Square (UTPC), and F (UTPF).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Push parameters onto stack (for UTPN: μ, σ², x; e.g. 0 ENTER 1 ENTER 1.96)",
+              "lcd_preview": "RAD XYZ DEC R= 'X'\n3:           0.\n2:           1.\n1:         1.96",
+              "explain": "Watch the parameter! UTPN takes mean μ (Level 3), VARIANCE σ² (Level 2 — not σ!), and cutoff x (Level 1; Ch. 17, pp. 17-5 to 17-7)."
+            },
+            {
+              "type": "key",
+              "key_id": "LS",
+              "explain": "Press white left-shift (↰)."
+            },
+            {
+              "type": "key",
+              "key_id": "SYMB",
+              "shift": "left",
+              "function": "MTH",
+              "menu_row": [
+                "VECTR",
+                "MATR",
+                "LIST",
+                "HYP",
+                "REAL",
+                "BASE"
+              ],
+              "explain": "Opens MTH Page 1."
+            },
+            {
+              "type": "key",
+              "key_id": "NXT",
+              "menu_row": [
+                "PROB",
+                "FFT",
+                "CMPL",
+                "CONST",
+                "SPEC",
+                ""
+              ],
+              "explain": "Press NXT for MTH Page 2."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F1",
+              "menu_label": "PROB",
+              "menu_row": [
+                "PROB",
+                "FFT",
+                "CMPL",
+                "CONST",
+                "SPEC",
+                ""
+              ],
+              "menu_index": 0,
+              "explain": "Opens MTH → PROB (NDIST is on Page 1 F6; press NXT for Page 2 [UTPC, UTPF, UTPN, UTPT]; pp. 17-5 to 17-9)."
+            },
+            {
+              "type": "key",
+              "key_id": "NXT",
+              "menu_row": [
+                "UTPC",
+                "UTPF",
+                "UTPN",
+                "UTPT",
+                "",
+                ""
+              ],
+              "explain": "Page 2 exposes UTPC (df, x), UTPF (df1, df2, x), UTPN (μ, σ², x), and UTPT (df, x) (p. 17-6)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F3",
+              "menu_label": "UTPN",
+              "menu_row": [
+                "UTPC",
+                "UTPF",
+                "UTPN",
+                "UTPT",
+                "",
+                ""
+              ],
+              "menu_index": 2,
+              "lcd_preview": "RAD XYZ DEC R= 'X'\n2:\n1:  .02499789515",
+              "explain": "Returns upper-tail probability P(X > 1.96) ≈ 0.025 (subtract from 1 for lower-tail CDF; Binomial PDF = COMB(n,k)·p^k·(1−p)^(n−k); pp. 17-6 to 17-10)."
+            }
+          ],
+          "result_state": {
+            "Level 1": "Upper-tail probability P(X > x) or Normal density NDIST(μ, σ², x)"
+          },
+          "hidden_registers_used": [
+            "Stack Levels 1..N"
+          ],
+          "notes": "Critical gotcha: both NDIST and UTPN take VARIANCE σ² (not standard deviation σ) in Level 2 (Ch. 17, pp. 17-5 to 17-6)!"
+        },
+        {
+          "id": "hypothesis_conf_int",
+          "label": "Hypothesis Tests & Confidence Intervals (↱ STAT)",
+          "summary": "Run 1-Sample / 2-Sample Z-Tests, T-Tests, Z-Intervals, and T-Intervals via built-in ↱ STAT forms.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "RS",
+              "explain": "Press orange right-shift (↱) (User's Guide, Ch. 18, pp. 18-24 to 18-35)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_5",
+              "shift": "right",
+              "function": "STAT",
+              "lcd_preview": "STATISTICS\n1. Single-var..\n5. Hypoth. tests..\n6. Conf. intervals..",
+              "explain": "Opens the STAT app chooser: select 5. Hypoth. tests.. (Z-Test 1/2 μ, T-Test 1/2 μ, Z-Test 1/2 p) or 6. Conf. intervals.. (Z-INT, T-INT; pp. 18-24 to 18-33)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_5",
+              "lcd_preview": "HYPOTHESIS TESTS\n1. Z-Test: 1 μ\n2. Z-Test: 2 μ\n3. T-Test: 1 μ",
+              "explain": "Pick a test, fill in sample mean x̄, s (or σ), n, H₀ value μ₀, and α level, then press F6 (OK) (p. 18-26)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F6",
+              "menu_label": "OK",
+              "menu_row": [
+                "EDIT",
+                "",
+                "",
+                "",
+                "CANCL",
+                "OK"
+              ],
+              "menu_index": 5,
+              "lcd_preview": "TEST RESULT: Reject H0\nTest Z: 2.345\nP-value: 0.0190\nCritical Z: ±1.960",
+              "explain": "Displays test statistic, p-value, critical value, and Reject/Fail-to-Reject decision (press F6 GRAPH to plot the shaded rejection tail!; pp. 18-27 to 18-28)."
+            }
+          ],
+          "result_state": {
+            "Display": "Test statistic, p-value, critical cutoff, and optional shaded normal/t graph"
+          },
+          "hidden_registers_used": [
+            "ΣDAT"
+          ],
+          "notes": "HP 50g includes full 1- and 2-sample Z/T hypothesis tests and confidence intervals with graphical tail shading (Ch. 18, pp. 18-24 to 18-35)."
+        }
+      ]
+    },
+    {
+      "task_id": "stats.list_formulas",
+      "prerequisites": [
+        "Enter lists with ↰ { } (on +) using spaces between elements, e.g. { 10 25 15 40 }"
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "mth_list",
+          "label": "List Math & Sorting (MTH → LIST: ΣLIST / ΠLIST / ΔLIST / SORT)",
+          "summary": "Sum, multiply, take consecutive differences, sort, or reverse any list in one soft-key press.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Push list onto Level 1 via ↰ { } (e.g. { 10 25 15 40 })",
+              "lcd_preview": "RAD XYZ DEC R= 'X'\n2:\n1: { 10 25 15 40 }",
+              "explain": "Enter list delimited by ↰ { } (Ch. 8, pp. 8-1 to 8-8)."
+            },
+            {
+              "type": "key",
+              "key_id": "LS",
+              "explain": "Press white left-shift (↰)."
+            },
+            {
+              "type": "key",
+              "key_id": "SYMB",
+              "shift": "left",
+              "function": "MTH",
+              "menu_row": [
+                "VECTR",
+                "MATR",
+                "LIST",
+                "HYP",
+                "REAL",
+                "BASE"
+              ],
+              "explain": "Opens MTH soft menu."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F3",
+              "menu_label": "LIST",
+              "menu_row": [
+                "VECTR",
+                "MATR",
+                "LIST",
+                "HYP",
+                "REAL",
+                "BASE"
+              ],
+              "menu_index": 2,
+              "explain": "Opens MTH → LIST: [ΔLIST, ΣLIST, ΠLIST, SORT, REVLI, ADD] (p. 8-8)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F2",
+              "menu_label": "ΣLIST",
+              "menu_row": [
+                "ΔLIST",
+                "ΣLIST",
+                "ΠLIST",
+                "SORT",
+                "REVLI",
+                "ADD"
+              ],
+              "menu_index": 1,
+              "lcd_preview": "RAD XYZ DEC R= 'X'\n2:\n1:           90",
+              "explain": "Select ΔLIST (first differences), ΣLIST (sum = 90), ΠLIST (product), SORT (ascending), REVLI (reverse), or ADD (elementwise sum of two lists; p. 8-8)."
+            }
+          ],
+          "result_state": {
+            "Level 1": "Scalar (ΣLIST/ΠLIST) or transformed list (ΔLIST/SORT/REVLI/ADD)"
+          },
+          "hidden_registers_used": [
+            "Stack Levels 1..N"
+          ],
+          "notes": "Standard arithmetic (+, −, ×, ÷, SIN, √x, x²) also automatically broadcasts element-by-element across lists (Ch. 8, pp. 8-4 to 8-7)!"
+        },
+        {
+          "id": "seq_dolist",
+          "label": "Generate Sequences & Map Functions (SEQ / DOLIST)",
+          "summary": "Generate formula-driven sequences with SEQ(expr, var, start, end, step) or map RPL programs across lists via DOLIST.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "LS",
+              "explain": "Press white left-shift (↰) (Ch. 8, pp. 8-9 to 8-15)."
+            },
+            {
+              "type": "key",
+              "key_id": "EVAL",
+              "shift": "left",
+              "function": "PRG",
+              "menu_row": [
+                "STACK",
+                "MEM",
+                "BRCH",
+                "TEST",
+                "TYPE",
+                "LIST"
+              ],
+              "explain": "Opens PRG soft menu."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F6",
+              "menu_label": "LIST",
+              "menu_row": [
+                "STACK",
+                "MEM",
+                "BRCH",
+                "TEST",
+                "TYPE",
+                "LIST"
+              ],
+              "menu_index": 5,
+              "explain": "Opens PRG → LIST (F2 PROC holds DOLIST, DOSUBS, STREAM, SEQ; p. 8-9)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F2",
+              "menu_label": "PROC",
+              "menu_row": [
+                "ELEM",
+                "PROC",
+                "→LIST",
+                "LIST→",
+                "",
+                ""
+              ],
+              "menu_index": 1,
+              "explain": "Opens [DOLIS, DOSUB, NSUB, ENDSU, STREA, SEQ] (p. 8-14)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F6",
+              "menu_label": "SEQ",
+              "menu_row": [
+                "DOLIS",
+                "DOSUB",
+                "NSUB",
+                "ENDSU",
+                "STREA",
+                "SEQ"
+              ],
+              "menu_index": 5,
+              "lcd_preview": "RAD XYZ DEC R= 'X'\n1: { 1 4 9 16 25 }",
+              "explain": "Push 'X^2', 'X', 1, 5, 1 then run SEQ to generate { 1 4 9 16 25 } (or use DOLIST to map any « … » program over 1 or more lists; pp. 8-14 to 8-15)."
+            }
+          ],
+          "result_state": {
+            "Level 1": "Generated sequence list (SEQ) or mapped list (DOLIST)"
+          },
+          "hidden_registers_used": [
+            "Stack Levels 1..N"
+          ],
+          "notes": "SEQ and DOLIST turn HP 50g into a functional array processor for engineering tables and signal processing (Ch. 8, p. 8-15)."
+        }
+      ]
     }
   ]
 }

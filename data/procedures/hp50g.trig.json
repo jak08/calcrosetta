@@ -1,0 +1,908 @@
+{
+  "pack_id": "hp50g.trig",
+  "calculator_id": "hp50g",
+  "topic": "Real Math, Trig, Hyperbolics, HMS, Probability, Fractions & Percentages",
+  "manual_reference": "HP 50g User's Guide, Ch. 3 (pp. 3-1–3-20), Ch. 5 (pp. 5-9–5-24), Ch. 17 (pp. 17-1–17-6), Ch. 25 (pp. 25-1–25-4)",
+  "procedures": [
+    {
+      "task_id": "trig.logs_powers_parts",
+      "prerequisites": [
+        "RPN mode with Soft Menus active (Flag -117 set); Exact vs. Approximate mode toggled via hold ↱ + ENTER"
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "logs_exp",
+          "label": "Logs & Exponentials (LN / eˣ / LOG / 10ˣ)",
+          "summary": "Compute natural and base-10 logs/exponentials directly from the Yˣ and EEX keys (works on reals, complex, and symbolics).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Push argument x onto Level 1 (e.g. 20.)",
+              "lcd_preview": "RAD XYZ DEC R= 'X'\n2:\n1:          20.",
+              "explain": "Enter x on Level 1 (include a decimal point like 20. for approximate evaluation, or omit it for exact symbolic LN(20); Ch. 3, p. 3-4)."
+            },
+            {
+              "type": "key",
+              "key_id": "RS",
+              "explain": "Press orange right-shift (↱) for LN (on Yˣ) or LOG (on EEX), or white left-shift (↰) for eˣ (on Yˣ) or 10ˣ (on EEX)."
+            },
+            {
+              "type": "key",
+              "key_id": "YX",
+              "shift": "right",
+              "function": "LN",
+              "lcd_preview": "RAD XYZ DEC R= 'X'\n2:\n1:  2.99573227355",
+              "explain": "↱ LN computes ln(x) (↰ eˣ on Yˣ computes eˣ; ↱ LOG and ↰ 10ˣ live on EEX; press ↱ →NUM on ENTER to convert exact LN(20) to decimal; p. 3-4)."
+            }
+          ],
+          "result_state": {
+            "Level 1": "ln(x), eˣ, log₁₀(x), or 10ˣ (exact symbolic or 12-digit float)"
+          },
+          "hidden_registers_used": [
+            "Stack Levels 1..N"
+          ],
+          "notes": "For symbolic exponential/log rewriting (LNCOLLECT, EXP2POW, TEXPAND), press ↰ EXP&LN on key 8 (Ch. 5, p. 5-16)."
+        },
+        {
+          "id": "powers_roots",
+          "label": "Powers & Roots (Yˣ / √x / x² / ˣ√y)",
+          "summary": "Compute arbitrary powers, square roots, squares, and nth roots directly on the keypad.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Push base y (Level 2) and exponent/root x (Level 1) (e.g. 2 ENTER 10)",
+              "lcd_preview": "RAD XYZ DEC R= 'X'\n2:           2.\n1:          10.",
+              "explain": "Enter base into Level 2 and exponent (or root index) into Level 1 (Ch. 3, p. 3-3)."
+            },
+            {
+              "type": "key",
+              "key_id": "YX",
+              "lcd_preview": "RAD XYZ DEC R= 'X'\n2:\n1:        1024.",
+              "explain": "Press Yˣ for yˣ (or ↱ ˣ√y on √x for nth root; unshifted √x for square root; ↰ x² on √x for square; 1/X for reciprocal; p. 3-3)."
+            }
+          ],
+          "result_state": {
+            "Level 1": "yˣ, ˣ√y, √x, x², or 1/x"
+          },
+          "hidden_registers_used": [
+            "Stack Levels 1..N"
+          ],
+          "notes": "In Exact mode, integer powers like 2^100 evaluate to arbitrary-precision exact integers (p. 3-3)."
+        },
+        {
+          "id": "parts_rounding",
+          "label": "Parts & Rounding (MTH → REAL: IP / FP / RND / MOD)",
+          "summary": "Access IP, FP, RND, TRNC, FLOOR, CEIL, ABS, SIGN, and MOD via ↰ MTH → REAL.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Push value x onto Level 1 (or y ENTER x for MOD / RND)",
+              "lcd_preview": "RAD XYZ DEC R= 'X'\n2:\n1:      3.14159",
+              "explain": "Place operand(s) on the stack (for RND, push value in Level 2 and decimal places n in Level 1; Ch. 3, pp. 3-11 to 3-13)."
+            },
+            {
+              "type": "key",
+              "key_id": "LS",
+              "explain": "Press white left-shift (↰)."
+            },
+            {
+              "type": "key",
+              "key_id": "SYMB",
+              "shift": "left",
+              "function": "MTH",
+              "menu_row": [
+                "VECTR",
+                "MATR",
+                "LIST",
+                "HYP",
+                "REAL",
+                "BASE"
+              ],
+              "explain": "Opens the MTH soft menu (Ch. 3, p. 3-11)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F5",
+              "menu_label": "REAL",
+              "menu_row": [
+                "VECTR",
+                "MATR",
+                "LIST",
+                "HYP",
+                "REAL",
+                "BASE"
+              ],
+              "menu_index": 4,
+              "explain": "Opens MTH → REAL (Page 1: %, %CH, %T, MIN, MAX, MOD; press NXT for ABS, SIGN, MANT, XPON, IP, FP; NXT again for RND, TRNC, FLOOR, CEIL, D→R, R→D; p. 3-11)."
+            },
+            {
+              "type": "key",
+              "key_id": "NXT",
+              "menu_row": [
+                "ABS",
+                "SIGN",
+                "MANT",
+                "XPON",
+                "IP",
+                "FP"
+              ],
+              "explain": "Press NXT to reach Page 2 [ABS, SIGN, MANT, XPON, IP, FP] (press NXT once more for RND, TRNC, FLOOR, CEIL; p. 3-12)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F5",
+              "menu_label": "IP",
+              "menu_row": [
+                "ABS",
+                "SIGN",
+                "MANT",
+                "XPON",
+                "IP",
+                "FP"
+              ],
+              "menu_index": 4,
+              "lcd_preview": "RAD XYZ DEC R= 'X'\n2:\n1:           3.",
+              "explain": "Select IP (integer part), FP (fractional part), ABS (or ↰ ABS on ÷), FLOOR/CEIL, RND, or MOD (pp. 3-11 to 3-13)."
+            }
+          ],
+          "result_state": {
+            "Level 1": "IP, FP, RND, TRNC, FLOOR, CEIL, ABS, SIGN, or y mod x"
+          },
+          "hidden_registers_used": [
+            "Stack Levels 1..N"
+          ],
+          "notes": "MTH → REAL packs 18 real-number functions across 3 soft-menu pages (use NXT to cycle; Ch. 3, p. 3-11)."
+        }
+      ]
+    },
+    {
+      "task_id": "trig.hyperbolics",
+      "prerequisites": [
+        "Real, complex, or symbolic argument x pushed onto Level 1"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Push argument x onto Level 1 (e.g. 1.5)",
+          "lcd_preview": "RAD XYZ DEC R= 'X'\n2:\n1:          1.5",
+          "explain": "Enter x on Level 1 (works on reals, complex pairs, and symbolic expressions; Ch. 3, p. 3-11)."
+        },
+        {
+          "type": "key",
+          "key_id": "LS",
+          "explain": "Press white left-shift (↰)."
+        },
+        {
+          "type": "key",
+          "key_id": "SYMB",
+          "shift": "left",
+          "function": "MTH",
+          "menu_row": [
+            "VECTR",
+            "MATR",
+            "LIST",
+            "HYP",
+            "REAL",
+            "BASE"
+          ],
+          "explain": "Opens the MTH soft menu."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F4",
+          "menu_label": "HYP",
+          "menu_row": [
+            "VECTR",
+            "MATR",
+            "LIST",
+            "HYP",
+            "REAL",
+            "BASE"
+          ],
+          "menu_index": 3,
+          "explain": "Opens MTH → HYP showing all 6 hyperbolic functions in one 6-slot soft row (p. 3-11)."
+        }
+      ],
+      "branches": [
+        {
+          "id": "hyperbolic",
+          "label": "Hyperbolic (SINH / COSH / TANH)",
+          "summary": "Evaluate sinh(x), cosh(x), or tanh(x) from slots F1, F3, and F5 of MTH → HYP.",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "F1",
+              "menu_label": "SINH",
+              "menu_row": [
+                "SINH",
+                "ASINH",
+                "COSH",
+                "ACOSH",
+                "TANH",
+                "ATANH"
+              ],
+              "menu_index": 0,
+              "lcd_preview": "RAD XYZ DEC R= 'X'\n2:\n1:  2.12927945509",
+              "explain": "Select F1 (SINH), F3 (COSH), or F5 (TANH) (unaffected by DEG/RAD/GRAD mode; p. 3-11)."
+            }
+          ],
+          "result_state": {
+            "Level 1": "sinh(x), cosh(x), or tanh(x)"
+          },
+          "hidden_registers_used": [
+            "Stack Levels 1..N"
+          ],
+          "notes": "Press NXT inside MTH → HYP for EXPM (eˣ−1) and LNP1 (ln(1+x)) high-accuracy small-x functions (p. 3-11)."
+        },
+        {
+          "id": "inv_hyperbolic",
+          "label": "Inverse Hyperbolic (ASINH / ACOSH / ATANH)",
+          "summary": "Evaluate sinh⁻¹(x), cosh⁻¹(x), or tanh⁻¹(x) from slots F2, F4, and F6 of MTH → HYP.",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "F2",
+              "menu_label": "ASINH",
+              "menu_row": [
+                "SINH",
+                "ASINH",
+                "COSH",
+                "ACOSH",
+                "TANH",
+                "ATANH"
+              ],
+              "menu_index": 1,
+              "lcd_preview": "RAD XYZ DEC R= 'X'\n2:\n1:  1.19476321729",
+              "explain": "Select F2 (ASINH), F4 (ACOSH), or F6 (ATANH) (returns complex results automatically outside real domain if Complex mode is allowed; p. 3-11)."
+            }
+          ],
+          "result_state": {
+            "Level 1": "sinh⁻¹(x), cosh⁻¹(x), or tanh⁻¹(x)"
+          },
+          "hidden_registers_used": [
+            "Stack Levels 1..N"
+          ],
+          "notes": "All 6 hyperbolic functions also operate symbolically on quoted expressions like 'SINH(X)'."
+        }
+      ]
+    },
+    {
+      "task_id": "trig.hms_conversion",
+      "prerequisites": [
+        "Time or angle value pushed onto Level 1 (H.MMSSss format for HMS→, or decimal hours/degrees for →HMS)"
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "time_hms",
+          "label": "HMS ↔ Decimal & HMS+/HMS− (↱ TIME → TOOLS)",
+          "summary": "Convert between H.MMSSss and decimal hours/degrees, or add/subtract H.MMSS values directly.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Push H.MMSS value onto Level 1 (e.g. 2.3045 for 2h 30m 45s)",
+              "lcd_preview": "RAD XYZ DEC R= 'X'\n2:\n1:       2.3045",
+              "explain": "Enter sexagesimal value H.MMSSss (or push two H.MMSS values onto Levels 2 and 1 for HMS+/HMS−; Ch. 25, pp. 25-3 to 25-4)."
+            },
+            {
+              "type": "key",
+              "key_id": "RS",
+              "explain": "Press orange right-shift (↱)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_9",
+              "shift": "right",
+              "function": "TIME",
+              "lcd_preview": "TIME\n1. Set alarm..\n2. Set time, date..\n3. Browse alarms..\n4. Tools..",
+              "explain": "Opens the TIME menu (Ch. 25, p. 25-1)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_4",
+              "menu_row": [
+                "DATE+",
+                "DDAYS",
+                "→HMS",
+                "HMS→",
+                "HMS+",
+                "HMS-"
+              ],
+              "explain": "Select 4. Tools.. to open [DATE+, DDAYS, →HMS, HMS→, HMS+, HMS-] directly on F1–F6 (p. 25-3)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F4",
+              "menu_label": "HMS→",
+              "menu_row": [
+                "DATE+",
+                "DDAYS",
+                "→HMS",
+                "HMS→",
+                "HMS+",
+                "HMS-"
+              ],
+              "menu_index": 3,
+              "lcd_preview": "RAD XYZ DEC R= 'X'\n2:\n1:       2.5125",
+              "explain": "Select F4 (HMS→) for H.MMSS → decimal, F3 (→HMS) for decimal → H.MMSS, or F5/F6 (HMS+/HMS−) for direct sexagesimal addition/subtraction (pp. 25-3 to 25-4)."
+            }
+          ],
+          "result_state": {
+            "Level 1": "Converted decimal hours/degrees (HMS→), H.MMSSss (→HMS), or sexagesimal sum/diff (HMS+/HMS−)"
+          },
+          "hidden_registers_used": [
+            "Stack Levels 1..N"
+          ],
+          "notes": "HMS+ and HMS− let you add or subtract times and angles directly without converting to decimal first (p. 25-4)."
+        },
+        {
+          "id": "deg_rad_convert",
+          "label": "Degrees ↔ Radians (MTH → REAL: D→R / R→D)",
+          "summary": "Convert angle values directly between degrees and radians regardless of active angle mode.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Push angle value onto Level 1 (e.g. 180.)",
+              "lcd_preview": "RAD XYZ DEC R= 'X'\n2:\n1:         180.",
+              "explain": "Enter angle in degrees (for D→R) or radians (for R→D; Ch. 3, p. 3-13)."
+            },
+            {
+              "type": "key",
+              "key_id": "LS",
+              "explain": "Press white left-shift (↰)."
+            },
+            {
+              "type": "key",
+              "key_id": "SYMB",
+              "shift": "left",
+              "function": "MTH",
+              "menu_row": [
+                "VECTR",
+                "MATR",
+                "LIST",
+                "HYP",
+                "REAL",
+                "BASE"
+              ],
+              "explain": "Opens MTH soft menu."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F5",
+              "menu_label": "REAL",
+              "menu_row": [
+                "VECTR",
+                "MATR",
+                "LIST",
+                "HYP",
+                "REAL",
+                "BASE"
+              ],
+              "menu_index": 4,
+              "explain": "Opens MTH → REAL."
+            },
+            {
+              "type": "key",
+              "key_id": "NXT",
+              "explain": "Press NXT twice to reach Page 3 [RND, TRNC, FLOOR, CEIL, D→R, R→D] (p. 3-13)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F5",
+              "menu_label": "D→R",
+              "menu_row": [
+                "RND",
+                "TRNC",
+                "FLOOR",
+                "CEIL",
+                "D→R",
+                "R→D"
+              ],
+              "menu_index": 4,
+              "lcd_preview": "RAD XYZ DEC R= 'X'\n2:\n1:  3.14159265359",
+              "explain": "Select F5 (D→R) for degrees → radians, or F6 (R→D) for radians → degrees (p. 3-13)."
+            }
+          ],
+          "result_state": {
+            "Level 1": "Converted angle in radians (D→R) or degrees (R→D)"
+          },
+          "hidden_registers_used": [
+            "Stack Levels 1..N"
+          ],
+          "notes": "Angle unit conversions can also be performed with physical angle units via ↱ UNITS → ANGL (180_° → 3.1416_r; Ch. 3, p. 3-16)."
+        }
+      ]
+    },
+    {
+      "task_id": "trig.combinatorics_random",
+      "prerequisites": [
+        "RPN mode with Soft Menus active (Flag -117 set)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "LS",
+          "explain": "Press white left-shift (↰) (User's Guide, Ch. 17, pp. 17-1 to 17-4)."
+        },
+        {
+          "type": "key",
+          "key_id": "SYMB",
+          "shift": "left",
+          "function": "MTH",
+          "menu_row": [
+            "VECTR",
+            "MATR",
+            "LIST",
+            "HYP",
+            "REAL",
+            "BASE"
+          ],
+          "explain": "Opens MTH Page 1."
+        },
+        {
+          "type": "key",
+          "key_id": "NXT",
+          "menu_row": [
+            "PROB",
+            "FFT",
+            "CMPL",
+            "CONST",
+            "SPEC",
+            ""
+          ],
+          "explain": "Press NXT for MTH Page 2 containing PROB (slot F1; p. 17-1)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F1",
+          "menu_label": "PROB",
+          "menu_row": [
+            "PROB",
+            "FFT",
+            "CMPL",
+            "CONST",
+            "SPEC",
+            ""
+          ],
+          "menu_index": 0,
+          "explain": "Opens MTH → PROB [COMB, PERM, !, RAND, RDZ, NDIST] (pp. 17-1 to 17-4)."
+        }
+      ],
+      "branches": [
+        {
+          "id": "comb_perm",
+          "label": "Combinations & Permutations (COMB / PERM)",
+          "summary": "Compute C(n,r) or P(n,r) with n in Level 2 and r in Level 1.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Push n ENTER r (e.g. 52 ENTER 5)",
+              "lcd_preview": "RAD XYZ DEC R= 'X'\n2:           52\n1:            5",
+              "explain": "Enter total count n on Level 2 and selection count r on Level 1 (Ch. 17, p. 17-2)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F1",
+              "menu_label": "COMB",
+              "menu_row": [
+                "COMB",
+                "PERM",
+                "!",
+                "RAND",
+                "RDZ",
+                "NDIST"
+              ],
+              "menu_index": 0,
+              "lcd_preview": "RAD XYZ DEC R= 'X'\n2:\n1:      2598960",
+              "explain": "Select F1 (COMB) for C(n,r) or F2 (PERM) for P(n,r) (in Exact mode, computes arbitrary-precision exact integers; p. 17-2)."
+            }
+          ],
+          "result_state": {
+            "Level 1": "Exact or floating-point C(n,r) / P(n,r)"
+          },
+          "hidden_registers_used": [
+            "Stack Levels 1..N"
+          ],
+          "notes": "In Exact mode, HP 50g evaluates huge combinatorics like COMB(100, 50) with zero rounding error (p. 17-2)."
+        },
+        {
+          "id": "factorial_gamma",
+          "label": "Factorial & Gamma (! / GAMMA)",
+          "summary": "Compute arbitrary-precision exact n! or continuous Gamma Γ(x+1) on non-integers.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Push n onto Level 1 (e.g. 50 for exact 50!, or 0.5 for Γ(1.5))",
+              "lcd_preview": "RAD XYZ DEC R= 'X'\n2:\n1:            5",
+              "explain": "Enter integer or real argument on Level 1 (Ch. 17, p. 17-1)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F3",
+              "menu_label": "!",
+              "menu_row": [
+                "COMB",
+                "PERM",
+                "!",
+                "RAND",
+                "RDZ",
+                "NDIST"
+              ],
+              "menu_index": 2,
+              "lcd_preview": "RAD XYZ DEC R= 'X'\n2:\n1:          120",
+              "explain": "Select F3 (!) to compute n! (or continuous Γ(x+1) for non-integer floats; Gamma function Γ(x) also lives in MTH → SPEC; p. 17-1)."
+            }
+          ],
+          "result_state": {
+            "Level 1": "n! (arbitrary-precision integer in Exact mode) or Γ(x+1)"
+          },
+          "hidden_registers_used": [
+            "Stack Levels 1..N"
+          ],
+          "notes": "Floats support up to 253!; exact integers have no 253 limit (bounded only by RAM; p. 17-1)."
+        },
+        {
+          "id": "random_seed",
+          "label": "Random Numbers & Seed (RAND / RDZ)",
+          "summary": "Generate uniform pseudo-random floats in [0, 1) via RAND or seed the generator via RDZ.",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "F4",
+              "menu_label": "RAND",
+              "menu_row": [
+                "COMB",
+                "PERM",
+                "!",
+                "RAND",
+                "RDZ",
+                "NDIST"
+              ],
+              "menu_index": 3,
+              "lcd_preview": "RAD XYZ DEC R= 'X'\n2:\n1: .48271930412",
+              "explain": "Select F4 (RAND) to push a uniform random float in [0, 1); push a seed and press F5 (RDZ) for a repeatable sequence (0 RDZ seeds from the internal clock; p. 17-4)."
+            }
+          ],
+          "result_state": {
+            "Level 1": "Uniform random float in [0, 1)"
+          },
+          "hidden_registers_used": [
+            "Stack Levels 1..N"
+          ],
+          "notes": "0 RDZ re-randomizes the seed from the hardware real-time clock (Ch. 17, p. 17-4)."
+        }
+      ]
+    },
+    {
+      "task_id": "trig.fractions_pfactor_gcd",
+      "prerequisites": [
+        "CAS Exact mode recommended for integer factorization and exact rationals (hold ↱ + ENTER to toggle Exact ↔ Approx)"
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "exact_fractions",
+          "label": "Exact Fractions (→Q / PROPFRAC / SIMP2)",
+          "summary": "Convert decimals to exact rational fractions (→Q) or split improper fractions into whole + proper fraction (PROPFRAC).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Push decimal or fraction onto Level 1 (e.g. 0.375 or '13/4')",
+              "lcd_preview": "RAD XYZ DEC R= 'X'\n2:\n1:         .375",
+              "explain": "Enter decimal (for →Q) or improper fraction (for PROPFRAC; Ch. 5, pp. 5-10, 5-23)."
+            },
+            {
+              "type": "key",
+              "key_id": "LS",
+              "explain": "Press white left-shift (↰)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_6",
+              "shift": "left",
+              "function": "CONVERT",
+              "menu_row": [
+                "UNITS",
+                "BASE",
+                "TRIG",
+                "MATR",
+                "REWR",
+                "→Q"
+              ],
+              "explain": "Opens CONVERT (or use ↰ ARITH on key 1 → PROPFRAC / SIMP2 to simplify or split improper fractions; p. 5-23)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F6",
+              "menu_label": "→Q",
+              "menu_row": [
+                "UNITS",
+                "BASE",
+                "TRIG",
+                "MATR",
+                "REWR",
+                "→Q"
+              ],
+              "menu_index": 5,
+              "lcd_preview": "RAD XYZ DEC R= 'X'\n2:\n1:        '3/8'",
+              "explain": "Converts floating-point 0.375 into exact fraction '3/8' (press ↱ →NUM on ENTER anytime to convert back to decimal; p. 5-23)."
+            }
+          ],
+          "result_state": {
+            "Level 1": "Exact rational fraction (→Q) or mixed proper fraction (PROPFRAC)"
+          },
+          "hidden_registers_used": [
+            "Stack Levels 1..N"
+          ],
+          "notes": "In Exact mode, dividing integers like 13 ENTER 4 ÷ automatically yields exact '13/4' (Ch. 5, p. 5-23)."
+        },
+        {
+          "id": "prime_factor",
+          "label": "Prime Factorization (↰ ARITH → FACTORS / IFACTOR)",
+          "summary": "Factor large integers into prime powers (FACTORS / IFACTOR) or list all divisors (DIVIS).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Push exact integer onto Level 1 (e.g. 360, no decimal point)",
+              "lcd_preview": "RAD XYZ DEC R= 'X'\n2:\n1:          360",
+              "explain": "Enter an exact integer on Level 1 (Ch. 5, pp. 5-9 to 5-10)."
+            },
+            {
+              "type": "key",
+              "key_id": "LS",
+              "explain": "Press white left-shift (↰)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_1",
+              "shift": "left",
+              "function": "ARITH",
+              "menu_row": [
+                "INTEG",
+                "POLY",
+                "MODUL",
+                "PERM",
+                "DIVIS",
+                "FACTO"
+              ],
+              "explain": "Opens the CAS ARITH menu (p. 5-9)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F6",
+              "menu_label": "FACTO",
+              "menu_row": [
+                "INTEG",
+                "POLY",
+                "MODUL",
+                "PERM",
+                "DIVIS",
+                "FACTO"
+              ],
+              "menu_index": 5,
+              "lcd_preview": "RAD XYZ DEC R= 'X'\n2:\n1: { 2 3 3 2 5 1 }",
+              "explain": "Select F6 (FACTORS) for {prime, exponent, …} pairs (or open F1 INTEG → IFACTOR for symbolic '2^3*3^2*5', ISPRIME?, NEXTPRIME; pp. 5-9 to 5-10)."
+            }
+          ],
+          "result_state": {
+            "Level 1": "Prime-exponent list { 2 3 3 2 5 1 } (FACTORS) or symbolic '2^3*3^2*5' (IFACTOR)"
+          },
+          "hidden_registers_used": [
+            "Stack Levels 1..N"
+          ],
+          "notes": "ARITH → INTEG also provides ISPRIME?, NEXTPRIME, PREVPRIME, EULER (totient φ), and IABCUV (Bézout; p. 5-10)."
+        },
+        {
+          "id": "gcd_lcm_sigma",
+          "label": "GCD, LCM & Finite/Symbolic Sum Σ",
+          "summary": "Compute GCD/LCM of integers or polynomials (↰ ARITH → INTEG) or evaluate exact/finite sums via ↱ Σ.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Push two exact integers (e.g. 24 ENTER 36)",
+              "lcd_preview": "RAD XYZ DEC R= 'X'\n2:           24\n1:           36",
+              "explain": "Enter both integers (or polynomials) onto Levels 2 and 1 (Ch. 5, p. 5-10)."
+            },
+            {
+              "type": "key",
+              "key_id": "LS",
+              "explain": "Press white left-shift (↰)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_1",
+              "shift": "left",
+              "function": "ARITH",
+              "menu_row": [
+                "INTEG",
+                "POLY",
+                "MODUL",
+                "PERM",
+                "DIVIS",
+                "FACTO"
+              ],
+              "explain": "Opens ARITH (F1 INTEG contains GCD, LCM, IQUOT, IREM, IEGCD; p. 5-10)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F1",
+              "menu_label": "INTEG",
+              "menu_row": [
+                "INTEG",
+                "POLY",
+                "MODUL",
+                "PERM",
+                "DIVIS",
+                "FACTO"
+              ],
+              "menu_index": 0,
+              "lcd_preview": "RAD XYZ DEC R= 'X'\n2:\n1:           12",
+              "explain": "Select GCD (or LCM) from INTEG (or use LGCD on ARITH Page 2 for a whole list; for finite/symbolic summation, press ↱ Σ on SIN inside EQW; pp. 5-10, 13-14)."
+            }
+          ],
+          "result_state": {
+            "Level 1": "GCD(a, b), LCM(a, b), or exact/numeric Σ sum"
+          },
+          "hidden_registers_used": [
+            "Stack Levels 1..N"
+          ],
+          "notes": "In EQW (↱ EQW on '), pressing ↱ Σ (on SIN) builds a 2D textbook summation template Σ(k=a..b, f(k)) that even evaluates closed-form symbolic sums!"
+        }
+      ]
+    },
+    {
+      "task_id": "finance.percent_change",
+      "prerequisites": [
+        "RPN mode with Soft Menus active (Flag -117 set)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "LS",
+          "explain": "Press white left-shift (↰) (User's Guide, Ch. 3, p. 3-11)."
+        },
+        {
+          "type": "key",
+          "key_id": "SYMB",
+          "shift": "left",
+          "function": "MTH",
+          "menu_row": [
+            "VECTR",
+            "MATR",
+            "LIST",
+            "HYP",
+            "REAL",
+            "BASE"
+          ],
+          "explain": "Opens the MTH soft menu."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F5",
+          "menu_label": "REAL",
+          "menu_row": [
+            "VECTR",
+            "MATR",
+            "LIST",
+            "HYP",
+            "REAL",
+            "BASE"
+          ],
+          "menu_index": 4,
+          "explain": "Opens MTH → REAL Page 1: [%, %CH, %T, MIN, MAX, MOD] — all three HP percentage functions sit right on F1–F3 (p. 3-11)!"
+        }
+      ],
+      "branches": [
+        {
+          "id": "percent_of",
+          "label": "Percentage (F1: %)",
+          "summary": "Compute x% of base y (consumes both levels; DUP y first if you want y + % for markup).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Push base y ENTER percent x (e.g. 200 ENTER 15)",
+              "lcd_preview": "RAD XYZ DEC R= 'X'\n2:         200.\n1:          15.",
+              "explain": "Place base y in Level 2 and percentage rate x in Level 1 (Ch. 3, p. 3-11)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F1",
+              "menu_label": "%",
+              "menu_row": [
+                "%",
+                "%CH",
+                "%T",
+                "MIN",
+                "MAX",
+                "MOD"
+              ],
+              "menu_index": 0,
+              "lcd_preview": "RAD XYZ DEC R= 'X'\n2:\n1:          30.",
+              "explain": "Select F1 (%) to compute (y × x)/100 = 30. (unlike Voyager/Pioneer HP calcs, RPL % consumes Level 2; press ENTER once after y before x if you want to follow with + or −; p. 3-11)."
+            }
+          ],
+          "result_state": {
+            "Level 1": "y × x / 100"
+          },
+          "hidden_registers_used": [
+            "Stack Levels 1..N"
+          ],
+          "notes": "Markup shortcut in RPN: 200 ENTER ENTER 15 % + → 230."
+        },
+        {
+          "id": "percent_change",
+          "label": "Percent Change (F2: %CH)",
+          "summary": "Compute percent difference 100·(new − old)/old from old (Level 2) and new (Level 1).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Push old value y ENTER new value x (e.g. 200 ENTER 230)",
+              "lcd_preview": "RAD XYZ DEC R= 'X'\n2:         200.\n1:         230.",
+              "explain": "Place old/base value in Level 2 and new value in Level 1 (Ch. 3, p. 3-11)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F2",
+              "menu_label": "%CH",
+              "menu_row": [
+                "%",
+                "%CH",
+                "%T",
+                "MIN",
+                "MAX",
+                "MOD"
+              ],
+              "menu_index": 1,
+              "lcd_preview": "RAD XYZ DEC R= 'X'\n2:\n1:          15.",
+              "explain": "Select F2 (%CH) to compute 100·(x − y)/y = 15% (p. 3-11)."
+            }
+          ],
+          "result_state": {
+            "Level 1": "Percent change 100·(x − y)/y"
+          },
+          "hidden_registers_used": [
+            "Stack Levels 1..N"
+          ],
+          "notes": "Negative output denotes a percentage decrease (p. 3-11)."
+        },
+        {
+          "id": "percent_total",
+          "label": "Percent of Total (F3: %T)",
+          "summary": "Compute what percentage part x (Level 1) is of total y (Level 2): 100·x/y.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Push total y ENTER part x (e.g. 1200 ENTER 300)",
+              "lcd_preview": "RAD XYZ DEC R= 'X'\n2:        1200.\n1:         300.",
+              "explain": "Place total in Level 2 and part in Level 1 (Ch. 3, p. 3-11)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F3",
+              "menu_label": "%T",
+              "menu_row": [
+                "%",
+                "%CH",
+                "%T",
+                "MIN",
+                "MAX",
+                "MOD"
+              ],
+              "menu_index": 2,
+              "lcd_preview": "RAD XYZ DEC R= 'X'\n2:\n1:          25.",
+              "explain": "Select F3 (%T) to compute 100·(300/1200) = 25% (p. 3-11)."
+            }
+          ],
+          "result_state": {
+            "Level 1": "Share of total = 100·x/y (%)"
+          },
+          "hidden_registers_used": [
+            "Stack Levels 1..N"
+          ],
+          "notes": "All three HP financial percentage functions (%, %CH, %T) are built right into MTH → REAL Page 1 (p. 3-11)."
+        }
+      ]
+    }
+  ]
+}

@@ -33,7 +33,14 @@
           "shift": "left",
           "function": "MATRICES",
           "lcd_preview": "MATRICES Menu\n2:       { 3 3 }\n1:            0.",
-          "menu_row": ["CREAT", "OPER", "FACTR", "EIGV", "NORM", "LIN.S"],
+          "menu_row": [
+            "CREAT",
+            "OPER",
+            "FACTR",
+            "EIGV",
+            "NORM",
+            "LIN.S"
+          ],
           "explain": "Opens the MATRICES menu (CREAT, OPER, FACTR, EIGV, NORM, LIN.S; Ch. 10, p. 10-4)."
         },
         {
@@ -41,7 +48,14 @@
           "key_id": "F1",
           "menu_index": 0,
           "menu_label": "CREAT",
-          "menu_row": ["CREAT", "OPER", "FACTR", "EIGV", "NORM", "LIN.S"],
+          "menu_row": [
+            "CREAT",
+            "OPER",
+            "FACTR",
+            "EIGV",
+            "NORM",
+            "LIN.S"
+          ],
           "lcd_preview": "MATRICES → CREAT\n2:       { 3 3 }\n1:            0.",
           "explain": "Opens matrix creation commands: CON, IDN, RDM, RANM, DIAG→, →DIAG (pp. 10-8 to 10-12)."
         },
@@ -50,7 +64,14 @@
           "key_id": "F1",
           "menu_index": 0,
           "menu_label": "CON",
-          "menu_row": ["CON", "IDN", "RDM", "RANM", "DIAG→", "→DIAG"],
+          "menu_row": [
+            "CON",
+            "IDN",
+            "RDM",
+            "RANM",
+            "DIAG→",
+            "→DIAG"
+          ],
           "lcd_preview": "[[ 0. 0. 0. ]\n [ 0. 0. 0. ]\n [ 0. 0. 0. ]]",
           "explain": "Creates the 3×3 zero matrix directly on Level 1. Use IDN (F2) for an n×n identity matrix, or RDM (F3) to redimension an existing matrix in Level 2 to { m n } in Level 1 (pp. 10-8 to 10-10)."
         }
@@ -80,21 +101,42 @@
           "shift": "left",
           "function": "MTRW",
           "lcd_preview": "MTRW  1,1\n    1      2      3\n1 [ _               ]\n2 [                 ]",
-          "menu_row": ["EDIT", "VEC", "WID-", "WID+", "GO→", "GO↓"],
+          "menu_row": [
+            "EDIT",
+            "VEC",
+            "WID-",
+            "WID+",
+            "GO→",
+            "GO↓"
+          ],
           "explain": "Opens the interactive Matrix Writer spreadsheet. Check GO→ (F5) to advance horizontally across rows or GO↓ (F6) to move down columns after each ENTER (p. 10-2)."
         },
         {
           "type": "input",
           "label": "Type row 1 elements separated by ENTER (e.g. 2 ENTER 1 ENTER -1 ENTER)",
           "lcd_preview": "MTRW  1,4\n    1      2      3\n1 [ 2      1     -1 ]\n2 [                 ]",
-          "menu_row": ["EDIT", "VEC", "WID-", "WID+", "GO→", "GO↓"],
+          "menu_row": [
+            "EDIT",
+            "VEC",
+            "WID-",
+            "WID+",
+            "GO→",
+            "GO↓"
+          ],
           "explain": "Each value fills the active cell and moves automatically to the next column (p. 10-2)."
         },
         {
           "type": "key",
           "key_id": "DOWN",
           "lcd_preview": "MTRW  2,1\n    1      2      3\n1 [ 2      1     -1 ]\n2 [ _               ]",
-          "menu_row": ["EDIT", "VEC", "WID-", "WID+", "GO→", "GO↓"],
+          "menu_row": [
+            "EDIT",
+            "VEC",
+            "WID-",
+            "WID+",
+            "GO→",
+            "GO↓"
+          ],
           "explain": "Press ▼ (and ◀ back to column 1) to start row 2, then enter remaining rows using the arrow keys (p. 10-2)."
         },
         {
@@ -135,7 +177,14 @@
           "shift": "left",
           "function": "MATRICES",
           "lcd_preview": "MATRICES Menu\n1: [[ 2 1 -1 ] ... ]",
-          "menu_row": ["CREAT", "OPER", "FACTR", "EIGV", "NORM", "LIN.S"],
+          "menu_row": [
+            "CREAT",
+            "OPER",
+            "FACTR",
+            "EIGV",
+            "NORM",
+            "LIN.S"
+          ],
           "explain": "Opens the MATRICES soft menu (p. 11-7)."
         },
         {
@@ -143,7 +192,14 @@
           "key_id": "F5",
           "menu_index": 4,
           "menu_label": "NORM",
-          "menu_row": ["CREAT", "OPER", "FACTR", "EIGV", "NORM", "LIN.S"],
+          "menu_row": [
+            "CREAT",
+            "OPER",
+            "FACTR",
+            "EIGV",
+            "NORM",
+            "LIN.S"
+          ],
           "lcd_preview": "MATRICES → NORM (p.1)\n1: [[ 2 1 -1 ] ... ]",
           "explain": "Opens the matrix characterization NORM sub-menu (ABS, SNRM, RNRM, CNRM, SRAD, COND; p. 11-7)."
         },
@@ -151,7 +207,14 @@
           "type": "key",
           "key_id": "NXT",
           "lcd_preview": "MATRICES → NORM (p.2)\n1: [[ 2 1 -1 ] ... ]",
-          "menu_row": ["RANK", "DET", "TRACE", "", "", ""],
+          "menu_row": [
+            "RANK",
+            "DET",
+            "TRACE",
+            "",
+            "",
+            ""
+          ],
           "explain": "Press NXT to display page 2 of NORM: RANK, DET, and TRACE (pp. 11-11 to 11-14)."
         },
         {
@@ -159,7 +222,14 @@
           "key_id": "F2",
           "menu_index": 1,
           "menu_label": "DET",
-          "menu_row": ["RANK", "DET", "TRACE", "", "", ""],
+          "menu_row": [
+            "RANK",
+            "DET",
+            "TRACE",
+            "",
+            "",
+            ""
+          ],
           "lcd_preview": "det(A) =\n1:           -1.",
           "explain": "Computes det(A) = −1 directly on Level 1 (if det(A) = 0, A is singular; p. 11-12)."
         }
@@ -234,7 +304,14 @@
           "shift": "left",
           "function": "MATRICES",
           "lcd_preview": "MATRICES → LIN.S\n1:  [ 2.  3. -1. ]",
-          "menu_row": ["CREAT", "OPER", "FACTR", "EIGV", "NORM", "LIN.S"],
+          "menu_row": [
+            "CREAT",
+            "OPER",
+            "FACTR",
+            "EIGV",
+            "NORM",
+            "LIN.S"
+          ],
           "explain": "Select LIN.S (F6) for LSQ (least-squares solution), RREF (Gauss-Jordan reduced row echelon), REF, and LINSOLVE (symbolic linear solver; pp. 11-26 to 11-36)."
         },
         {
@@ -242,7 +319,14 @@
           "key_id": "F6",
           "menu_index": 5,
           "menu_label": "LIN.S",
-          "menu_row": ["CREAT", "OPER", "FACTR", "EIGV", "NORM", "LIN.S"],
+          "menu_row": [
+            "CREAT",
+            "OPER",
+            "FACTR",
+            "EIGV",
+            "NORM",
+            "LIN.S"
+          ],
           "lcd_preview": "MATRICES → LIN.S\nLSQ / RREF / LINSOLVE",
           "explain": "Alternatively, press ↱ NUM.SLV (on 7) → 4. Solve lin sys for a guided A·X = B form interface (Ch. 11, p. 11-29)."
         }
@@ -255,6 +339,433 @@
         "Stack Levels 1..N"
       ],
       "notes": "Remember RPN matrix division order: b goes into Level 2 and A goes into Level 1, so b ÷ A computes A⁻¹b (NOT b·A⁻¹; p. 11-25)."
+    },
+    {
+      "task_id": "matrices.complex_matrices",
+      "prerequisites": [
+        "HP 50g supports native complex matrices directly on the stack and in MTRW (ordered pairs (a, b) or a+b·i)"
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "mtrw_complex",
+          "label": "Create & Edit Complex Matrix (MTRW)",
+          "summary": "Enter complex elements (a, b) directly inside the spreadsheet-style Matrix Writer (↰ MTRW).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "LS",
+              "explain": "Press white left-shift (↰) (User's Guide, Ch. 10, pp. 10-4 to 10-7)."
+            },
+            {
+              "type": "key",
+              "key_id": "TICK",
+              "shift": "left",
+              "function": "MTRW",
+              "lcd_preview": "MATRIX WRITER\n    1          2\n1 [(1,2)     (0,-1)]\n2 [(3,0)     (2,1) ]",
+              "explain": "Opens the Matrix Writer spreadsheet; type complex elements as (a, b) using ↰ ( ) and ↱ , (or a+b·↰ i; p. 10-6)."
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "lcd_preview": "RAD XYZ DEC R= 'X'\n1: [[ (1,2) (0,-1) ]\n    [ (3,0) (2,1)  ]]",
+              "explain": "Press ENTER (after finishing the last cell) to place the native complex matrix directly onto Level 1 (p. 10-6)."
+            }
+          ],
+          "result_state": {
+            "Level 1": "Native complex matrix [[ (a,b) ... ]]"
+          },
+          "hidden_registers_used": [
+            "Stack Levels 1..N"
+          ],
+          "notes": "You can also combine two real matrices [Re] (Level 2) and [Im] (Level 1) into a complex matrix via R→C (↰ MTH → NXT → CMPLX; Ch. 10, p. 10-12)."
+        },
+        {
+          "id": "complex_ops_trn",
+          "label": "Complex DET, 1/X, ÷ & Conjugate Transpose (TRN vs TRAN)",
+          "summary": "Compute complex determinants, inverses, linear solves, Hermitian conjugate transpose (TRN), or plain transpose (TRAN).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Have complex matrix A on Level 1 (or B on Level 2, A on Level 1 for ÷)",
+              "lcd_preview": "RAD XYZ DEC R= 'X'\n1: [[ (1,2) (0,-1) ]\n    [ (3,0) (2,1)  ]]",
+              "explain": "All standard matrix ops (+, −, ×, ÷, 1/X, DET, EGV, LU, SVD) work natively on complex matrices (Ch. 11, pp. 11-12 to 11-15)."
+            },
+            {
+              "type": "key",
+              "key_id": "LS",
+              "explain": "Press white left-shift (↰) for MATRICES (or press 1/X directly for A⁻¹)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_5",
+              "shift": "left",
+              "function": "MATRICES",
+              "menu_row": [
+                "MAKE",
+                "NORM",
+                "FACT",
+                "COL",
+                "ROW",
+                "EIGEN"
+              ],
+              "explain": "Opens MATRICES soft menu (Ch. 11, p. 11-9)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F2",
+              "menu_label": "NORM",
+              "menu_row": [
+                "MAKE",
+                "NORM",
+                "FACT",
+                "COL",
+                "ROW",
+                "EIGEN"
+              ],
+              "menu_index": 1,
+              "explain": "Opens NORM (Page 2 has DET, TRACE, TRAN, TRN; p. 11-15)."
+            },
+            {
+              "type": "key",
+              "key_id": "NXT",
+              "menu_row": [
+                "DET",
+                "TRACE",
+                "TRAN",
+                "TRN",
+                "RANK",
+                "COND"
+              ],
+              "explain": "Important distinction: TRAN computes algebraic transpose Aᵀ (no conjugation), while TRN computes Hermitian conjugate transpose Aᴴ (conjugates every element; p. 11-15)!"
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F4",
+              "menu_label": "TRN",
+              "menu_row": [
+                "DET",
+                "TRACE",
+                "TRAN",
+                "TRN",
+                "RANK",
+                "COND"
+              ],
+              "menu_index": 3,
+              "lcd_preview": "RAD XYZ DEC R= 'X'\n1: [[ (1,-2) (3,0) ]\n    [ (0,1)  (2,-1)]]",
+              "explain": "Select F4 (TRN) for Hermitian conjugate transpose Aᴴ, F3 (TRAN) for Aᵀ, or F1 (DET) for complex det(A) (p. 11-15)."
+            }
+          ],
+          "result_state": {
+            "Level 1": "Hermitian Aᴴ (TRN), transpose Aᵀ (TRAN), complex det(A), or A⁻¹ (1/X)"
+          },
+          "hidden_registers_used": [
+            "Stack Levels 1..N"
+          ],
+          "notes": "Remember TRN = Hermitian conjugate transpose (Aᴴ) vs TRAN = plain transpose (Aᵀ) — critical in EE/quantum mechanics (p. 11-15)!"
+        }
+      ]
+    },
+    {
+      "task_id": "matrices.lu_norms_residuals",
+      "prerequisites": [
+        "Matrix A on Level 1; RPN mode with Soft Menus active (Flag -117 set)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "LS",
+          "explain": "Press white left-shift (↰) (User's Guide, Ch. 11, pp. 11-9 to 11-15, 11-49 to 11-52)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_5",
+          "shift": "left",
+          "function": "MATRICES",
+          "menu_row": [
+            "MAKE",
+            "NORM",
+            "FACT",
+            "COL",
+            "ROW",
+            "EIGEN"
+          ],
+          "explain": "Opens the MATRICES soft menu (p. 11-9)."
+        }
+      ],
+      "branches": [
+        {
+          "id": "norms_tran_cond",
+          "label": "Transpose, Norms, Condition # & Rank (NORM)",
+          "summary": "Compute Frobenius norm (ABS), Row norm (RNRM), Column norm (CNRM), Spectral norm (SNRM), COND, RANK, TRACE, and TRAN.",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "F2",
+              "menu_label": "NORM",
+              "menu_row": [
+                "MAKE",
+                "NORM",
+                "FACT",
+                "COL",
+                "ROW",
+                "EIGEN"
+              ],
+              "menu_index": 1,
+              "explain": "Opens NORM Page 1 [ABS, SNRM, RNRM, CNRM, SRAD, COND] (press NXT for DET, TRACE, TRAN, TRN, RANK; pp. 11-9 to 11-15)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F3",
+              "menu_label": "RNRM",
+              "menu_row": [
+                "ABS",
+                "SNRM",
+                "RNRM",
+                "CNRM",
+                "SRAD",
+                "COND"
+              ],
+              "menu_index": 2,
+              "lcd_preview": "RAD XYZ DEC R= 'X'\n2:\n1:          12.",
+              "explain": "Select ABS (Frobenius), SNRM (spectral 2-norm), RNRM (∞-norm), CNRM (1-norm), SRAD (spectral radius), or COND (1-norm condition number; pp. 11-9 to 11-11)."
+            }
+          ],
+          "result_state": {
+            "Level 1": "Scalar matrix norm, condition number, rank, trace, or transpose"
+          },
+          "hidden_registers_used": [
+            "Stack Levels 1..N"
+          ],
+          "notes": "To check linear-system residual r = b − A·x, simply compute b A x * - and take RNRM or ABS (p. 11-9)."
+        },
+        {
+          "id": "lu_qr_fact",
+          "label": "LU & QR Factorizations (FACT → LU / QR)",
+          "summary": "Compute Crout LU decomposition (P·A = L·U) or orthogonal QR decomposition (A = Q·R).",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "F3",
+              "menu_label": "FACT",
+              "menu_row": [
+                "MAKE",
+                "NORM",
+                "FACT",
+                "COL",
+                "ROW",
+                "EIGEN"
+              ],
+              "menu_index": 2,
+              "explain": "Opens MATRICES → FACT [LU, QR, LQ, SVD, SVL, SCHUR] (pp. 11-49 to 11-52)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F1",
+              "menu_label": "LU",
+              "menu_row": [
+                "LU",
+                "QR",
+                "LQ",
+                "SVD",
+                "SVL",
+                "SCHUR"
+              ],
+              "menu_index": 0,
+              "lcd_preview": "3: [[ 1 0 ][ .5 1 ]]\n2: [[ 4 2 ][ 0 3 ]]\n1: [[ 1 0 ][ 0 1 ]]",
+              "explain": "F1 (LU) returns L (Level 3), U (Level 2), and permutation matrix P (Level 1) such that P·A = L·U; F2 (QR) returns Q (Level 3), R (Level 2), and P (Level 1) (pp. 11-50 to 11-52)."
+            }
+          ],
+          "result_state": {
+            "Levels 3, 2, 1": "L, U, P (for LU) or Q, R, P (for QR)"
+          },
+          "hidden_registers_used": [
+            "Stack Levels 1..N"
+          ],
+          "notes": "F3 (LQ) computes the lower-triangular orthogonal factorization A = L·Q (p. 11-51)."
+        },
+        {
+          "id": "svd_fact",
+          "label": "Singular Value Decomposition (FACT → SVD / SVL)",
+          "summary": "Factor any m×n matrix A = U·Σ·Vᵀ via SVD, or return only the singular values vector via SVL.",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "F3",
+              "menu_label": "FACT",
+              "menu_row": [
+                "MAKE",
+                "NORM",
+                "FACT",
+                "COL",
+                "ROW",
+                "EIGEN"
+              ],
+              "menu_index": 2,
+              "explain": "Opens MATRICES → FACT (pp. 11-50 to 11-51)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F4",
+              "menu_label": "SVD",
+              "menu_row": [
+                "LU",
+                "QR",
+                "LQ",
+                "SVD",
+                "SVL",
+                "SCHUR"
+              ],
+              "menu_index": 3,
+              "lcd_preview": "3: [ m×m U Matrix ]\n2: [ n×n V Matrix ]\n1: [ σ₁ σ₂ ... σᵣ ]",
+              "explain": "F4 (SVD) returns orthogonal U (Level 3), orthogonal V (Level 2), and singular values vector S (Level 1); F5 (SVL) returns only the singular values vector (pp. 11-50 to 11-51)."
+            }
+          ],
+          "result_state": {
+            "Levels 3, 2, 1 (SVD)": "U, V, and singular values vector S"
+          },
+          "hidden_registers_used": [
+            "Stack Levels 1..N"
+          ],
+          "notes": "Works on non-square (rectangular) and rank-deficient matrices as well as complex matrices (p. 11-50)."
+        }
+      ]
+    },
+    {
+      "task_id": "matrices.eigenvalues",
+      "prerequisites": [
+        "Square real or complex matrix A on Level 1 (works on general non-symmetric matrices too, not just symmetric!)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "LS",
+          "explain": "Press white left-shift (↰) (User's Guide, Ch. 11, pp. 11-45 to 11-48)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_5",
+          "shift": "left",
+          "function": "MATRICES",
+          "menu_row": [
+            "MAKE",
+            "NORM",
+            "FACT",
+            "COL",
+            "ROW",
+            "EIGEN"
+          ],
+          "explain": "Opens MATRICES soft menu."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F6",
+          "menu_label": "EIGEN",
+          "menu_row": [
+            "MAKE",
+            "NORM",
+            "FACT",
+            "COL",
+            "ROW",
+            "EIGEN"
+          ],
+          "menu_index": 5,
+          "explain": "Opens EIGEN [PCAR, EGVL, EGV, JORDA, MAD, ] (pp. 11-45 to 11-48)."
+        }
+      ],
+      "branches": [
+        {
+          "id": "egvl_only",
+          "label": "Eigenvalues Only (EGVL)",
+          "summary": "Return the vector of all n eigenvalues (real or complex) of any square matrix.",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "F2",
+              "menu_label": "EGVL",
+              "menu_row": [
+                "PCAR",
+                "EGVL",
+                "EGV",
+                "JORDA",
+                "MAD",
+                ""
+              ],
+              "menu_index": 1,
+              "lcd_preview": "RAD XYZ DEC R= 'X'\n2:\n1: [ 5.  -3.  1. ]",
+              "explain": "Select F2 (EGVL) to compute the vector of eigenvalues [ λ₁ λ₂ … λₙ ] (handles complex conjugate pairs automatically; p. 11-46)."
+            }
+          ],
+          "result_state": {
+            "Level 1": "Vector of eigenvalues [ λ₁ … λₙ ]"
+          },
+          "hidden_registers_used": [
+            "Stack Levels 1..N"
+          ],
+          "notes": "Unlike HP-15C's symmetric-only Jacobi program, HP 50g EGVL works natively on general non-symmetric and complex matrices (p. 11-46)."
+        },
+        {
+          "id": "egv_both",
+          "label": "Eigenvalues & Eigenvectors (EGV)",
+          "summary": "Return both the eigenvector matrix P (Level 2, columns = eigenvectors) and eigenvalue vector D (Level 1).",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "F3",
+              "menu_label": "EGV",
+              "menu_row": [
+                "PCAR",
+                "EGVL",
+                "EGV",
+                "JORDA",
+                "MAD",
+                ""
+              ],
+              "menu_index": 2,
+              "lcd_preview": "2: [[ .707 -.707 ]\n    [ .707  .707 ]]\n1: [ 5.  1. ]",
+              "explain": "Select F3 (EGV): returns matrix of eigenvectors in Level 2 (each column corresponds to the matching eigenvalue in Level 1; p. 11-46)."
+            }
+          ],
+          "result_state": {
+            "Level 2": "Matrix of column eigenvectors P",
+            "Level 1": "Vector of matching eigenvalues λ"
+          },
+          "hidden_registers_used": [
+            "Stack Levels 1..N"
+          ],
+          "notes": "Verify A·v = λ·v directly in RPN by extracting columns via MATRICES → COL (p. 11-46)."
+        },
+        {
+          "id": "pcar_jordan_schur",
+          "label": "Characteristic Poly, Jordan & Schur (PCAR / JORDAN / SCHUR)",
+          "summary": "Compute exact symbolic characteristic polynomial (PCAR), Jordan normal form (JORDAN), or Schur decomposition.",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "F1",
+              "menu_label": "PCAR",
+              "menu_row": [
+                "PCAR",
+                "EGVL",
+                "EGV",
+                "JORDA",
+                "MAD",
+                ""
+              ],
+              "menu_index": 0,
+              "lcd_preview": "RAD XYZ DEC R= 'X'\n1: [ 1 -2 -22 21 ]",
+              "explain": "F1 (PCAR) returns characteristic polynomial coefficients det(λI − A); F4 (JORDAN) computes symbolic Jordan canonical form for defective matrices; SCHUR lives in MATRICES → FACT (pp. 11-45, 11-47, 11-51)."
+            }
+          ],
+          "result_state": {
+            "Level 1": "Characteristic polynomial coefficients (PCAR) or Jordan/Schur matrices"
+          },
+          "hidden_registers_used": [
+            "Stack Levels 1..N"
+          ],
+          "notes": "Follow PCAR with PROOT (or CAS SOLVE) to obtain exact symbolic eigenvalues (p. 11-45)!"
+        }
+      ]
     }
   ]
 }

@@ -3,15 +3,34 @@
   "manual_title": "HP 50g Graphing Calculator User's Guide",
   "total_manual_pages": 887,
   "not_supported_tasks": [
+    "basics.stored_operations",
+    "trig.ratio_proportion",
+    "stats.spreadsheet",
+    "stats.math_box_qr",
+    "finance.simple_interest",
+    "finance.odd_period_tvm",
     "finance.cashflow_npv_irr",
+    "finance.cashflow_review_edit",
     "finance.depreciation",
     "finance.bond_price_yield",
+    "finance.apr_with_fees",
+    "finance.balloon_and_deferred",
+    "finance.mirr_after_tax",
+    "finance.leasing_advance",
+    "finance.rate_conversion",
+    "finance.bonds_30_360",
     "base_n.bit_manipulation",
     "base_n.bit_masks",
     "base_n.window_scroll",
     "base_n.double_math_remainder",
     "base_n.float_switch",
-    "base_n.status_flags"
+    "base_n.status_flags",
+    "base_n.float_math",
+    "base_n.multiword_math",
+    "base_n.checksum_loop",
+    "base_n.ieee754_to_float",
+    "base_n.float_to_ieee754",
+    "programming.indirect_addressing"
   ],
   "chapters": [
     {
@@ -22,15 +41,19 @@
         { "title": "Operating Modes (RPN/ALG), Display Formats & Flag 117 Soft Menus", "task_id": "basics.display_formats" },
         { "title": "Angle Modes (DEG/RAD/GRAD) & Coordinate Systems", "task_id": "basics.angle_modes" },
         { "title": "Variables, Directories & HOME Filesystem (STO▸, VAR, UPDIR)", "task_id": "basics.storage_recall_arithmetic" },
+        { "title": "Memory Status, File Manager, Ports 0–2 & SD Card (MEM, BYTES, ↰ FILES)", "task_id": "basics.memory_allocation" },
         { "title": "Build Expressions in the 2D Equation Writer (EQW)", "task_id": "cas.equation_writer" }
       ]
     },
     {
-      "chapter": "Ch. 3: Real Numbers, Percentages, Physical Units & CONVERT",
+      "chapter": "Ch. 3: Real Numbers, Logs, Hyperbolics, Percentages, Physical Units & CONVERT",
       "tier": 1,
       "planned_tasks": [
+        { "title": "Logs, Exponentials, Powers & Number Parts (LN/eˣ, Yˣ, MTH → REAL)", "task_id": "trig.logs_powers_parts" },
+        { "title": "Hyperbolic & Inverse Hyperbolic Functions (MTH → HYP)", "task_id": "trig.hyperbolics" },
+        { "title": "HMS / Sexagesimal & Angle Unit Conversions (TIME → TOOLS, D→R / R→D)", "task_id": "trig.hms_conversion" },
+        { "title": "Percentage Functions (MTH → REAL: %, %CH, %T)", "task_id": "finance.percent_change" },
         { "title": "Attach & Convert Physical Units (UNITS, ↰ Convert, UBASE)", "task_id": "graphing.units_convert" },
-        { "title": "Percentage Functions (%, %CH, %T)", "task_id": "finance.percent_change" },
         { "title": "Built-In Physical Constants Library (CONST / CONLIB)", "task_id": null }
       ]
     },
@@ -44,10 +67,11 @@
       ]
     },
     {
-      "chapter": "Ch. 5: Symbolic Algebra & Polynomial CAS (ALG Menu)",
+      "chapter": "Ch. 5: Symbolic Algebra, Fractions, Number Theory & Polynomial CAS (ALG / ARITH)",
       "tier": 2,
       "planned_tasks": [
         { "title": "Symbolic Simplify, Expand, Factor & Partial Fractions (ALG)", "task_id": "cas.simplify_expand_factor" },
+        { "title": "Exact Fractions, Prime Factoring, GCD/LCM & Σ Sums (ARITH / →Q)", "task_id": "trig.fractions_pfactor_gcd" },
         { "title": "Trigonometric & Log/Exp Rewriting (TRIG, EXP&LN, REWRITE)", "task_id": null },
         { "title": "Polynomial Arithmetic (PROOT, PTAYL, QUOT, REMAINDER)", "task_id": null }
       ]
@@ -57,12 +81,15 @@
       "tier": 2,
       "planned_tasks": [
         { "title": "Numerical & Symbolic Root Finding (NUM.SLV, EQ, S.SLV → SOLVE)", "task_id": "solver.find_root" },
+        { "title": "Prompted Expression Evaluation (NUM.SLV → CALC / SUBST / |)", "task_id": "solver.expr_eval" },
+        { "title": "Symbolic & Polynomial Inequalities (S.SLV → SOLVE)", "task_id": "solver.inequalities" },
+        { "title": "Multiple Equation & Nonlinear Systems Solver (MES / MSLV)", "task_id": "solver.nonlinear_systems" },
         { "title": "TVM Clear & Variable Setup (FINANCE)", "task_id": "finance.tvm_clear" },
         { "title": "TVM Loan Payment / Mortgage PMT", "task_id": "finance.tvm_payment" },
         { "title": "TVM Present Value / Future Value", "task_id": "finance.tvm_pv_fv" },
+        { "title": "TVM Solve Term (N) & Annual Rate (I%YR)", "task_id": "finance.tvm_n_and_i" },
         { "title": "TVM Payment Timing (End vs Begin)", "task_id": "finance.tvm_beg_end" },
-        { "title": "Loan Amortization Schedule (AMORT)", "task_id": "finance.amortization" },
-        { "title": "Multiple Equation Solver (MES / MSLV)", "task_id": null }
+        { "title": "Loan Amortization Schedule (AMORT)", "task_id": "finance.amortization" }
       ]
     },
     {
@@ -73,7 +100,7 @@
         { "title": "Sum Multiple Vectors (Resultant)", "task_id": "vectors.sum_resultant" },
         { "title": "Dot & Cross Products (VECTR → DOT / CROSS)", "task_id": "engineering.dot_product" },
         { "title": "Weighted Mean via List Operations (ΣLIST)", "task_id": "engineering.weighted_mean" },
-        { "title": "Functional List Processing (SEQ, MAP, ΔLIST, ΠLIST)", "task_id": null }
+        { "title": "Functional List Processing (ΣLIST, ΠLIST, ΔLIST, SORT, SEQ, DOLIST)", "task_id": "stats.list_formulas" }
       ]
     },
     {
@@ -85,15 +112,18 @@
         { "title": "Matrix Determinant (MATRICES → NORM → DET)", "task_id": "matrices.determinant" },
         { "title": "Matrix Inverse (Native 1/X)", "task_id": "matrices.inverse" },
         { "title": "Solve Linear Systems (b ÷ A, LSQ, RREF, NUM.SLV)", "task_id": "matrices.solve_linear_system" },
-        { "title": "Eigenvalues, Eigenvectors, LU/QR/SVD Factorizations", "task_id": null }
+        { "title": "Complex Matrices & Hermitian Transpose (MTRW, TRN vs TRAN)", "task_id": "matrices.complex_matrices" },
+        { "title": "Matrix Norms, Condition #, LU, QR & SVD Factorizations", "task_id": "matrices.lu_norms_residuals" },
+        { "title": "Eigenvalues, Eigenvectors, PCAR & Jordan/Schur (EIGEN)", "task_id": "matrices.eigenvalues" }
       ]
     },
     {
-      "chapter": "Ch. 12: 2D & 3D Graphics, Tables & PPAR",
+      "chapter": "Ch. 12: 2D & 3D Graphics, Function Tables & PPAR",
       "tier": 2,
       "planned_tasks": [
         { "title": "Plot a 2D Function (↰ Y=, ↰ WIN, ↰ GRAPH, TRACE, FCN)", "task_id": "graphing.plot_2d" },
-        { "title": "Polar, Parametric & Conic 2D Plots + Function Tables (TBLSET/TABLE)", "task_id": null },
+        { "title": "Function Tables (↰ TBLSET & ↰ TABLE)", "task_id": "solver.function_table" },
+        { "title": "Polar, Parametric & Conic 2D Plots (2D/3D Plot Types)", "task_id": null },
         { "title": "3D Surface Plotting (Fast3D, Wireframe, Ps-Contour)", "task_id": null }
       ]
     },
@@ -103,6 +133,7 @@
       "planned_tasks": [
         { "title": "Symbolic Derivative & Indefinite Integral (DERVX, DERIV, INTVX, RISCH)", "task_id": "cas.symbolic_diff_int" },
         { "title": "Definite Numerical Integration (∫ + ↱ →NUM Romberg)", "task_id": "solver.numerical_integration" },
+        { "title": "Multiple / Double Integration & Improper Integrals (Nested ∫)", "task_id": "solver.double_integration" },
         { "title": "Limits, Taylor Series & Symbolic Infinite Sums (lim, TAYLR, Σ)", "task_id": null },
         { "title": "Differential Equations & Laplace/Fourier Transforms (DESOLVE, LAP, FFT)", "task_id": null }
       ]
@@ -111,6 +142,7 @@
       "chapter": "Ch. 17–18: Probability, Distributions & Statistics (ΣDAT / STAT)",
       "tier": 1,
       "planned_tasks": [
+        { "title": "Combinatorics & Random Numbers (MTH → PROB: COMB, PERM, !, RAND, RDZ)", "task_id": "trig.combinatorics_random" },
         { "title": "Clear ΣDAT Statistics Matrix (STAT → DATA → CLΣ)", "task_id": "summation.clear" },
         { "title": "Accumulate Observations (Σ+)", "task_id": "summation.add_pair" },
         { "title": "Remove Last Row (Σ−)", "task_id": "summation.undo_pair" },
@@ -119,7 +151,7 @@
         { "title": "Linear & Curve Regression (STAT → FIT → LR, CORR, BESTFIT)", "task_id": "stats.linear_regression" },
         { "title": "Regression Forecasting (PREDV / PRED)", "task_id": "stats.forecast_y" },
         { "title": "RMS via STAT → SUMS (ΣX2 & NΣ)", "task_id": "engineering.rms" },
-        { "title": "Hypothesis Tests, Confidence Intervals & Probability Distributions", "task_id": null }
+        { "title": "Hypothesis Tests, Confidence Intervals & Probability Distributions (UTPN/STAT)", "task_id": "stats.distributions" }
       ]
     },
     {
@@ -140,16 +172,15 @@
         { "title": "Run & Call Programs via VAR Soft Menu", "task_id": "programming.run_and_call" },
         { "title": "Interactive RPL Debugger (PRG → RUN: DBUG, SST, SST↓, HALT)", "task_id": "programming.single_step" },
         { "title": "Branching, Loops & System/User Flags (IF/FOR/WHILE, SF/CF/FS?)", "task_id": "programming.conditionals_and_flags" },
-        { "title": "Custom Soft Menus (CST / TMENU) & User-Defined Keys (ASN)", "task_id": null }
+        { "title": "Custom Soft Menus (CST / TMENU) & User-Defined Keys (ASN)", "task_id": "programming.custom_menus" }
       ]
     },
     {
-      "chapter": "Ch. 22–23 & 25–27: GROBs, Strings, Date/Time, SD Cards & Equation Library",
+      "chapter": "Ch. 22–23 & 25–27: GROBs, Date/Time, Printing & Equation Library",
       "tier": 3,
       "planned_tasks": [
         { "title": "Date & Time Calculations (TIME → DDAYS, DATE+, Alarms)", "task_id": "finance.date_math" },
-        { "title": "Programmatic Graphics, GROBs & Animation (PICT, LINE, ANIMATE)", "task_id": null },
-        { "title": "SD Card Storage, Ports 0–2 & Installing Libraries", "task_id": null },
+        { "title": "Programmatic Graphics, GROBs, Animation & Printing (PICT, LINE, PRLCD)", "task_id": "programming.print_graphics" },
         { "title": "Built-In Physics & Engineering Equation Library (EQNLIB)", "task_id": null }
       ]
     }

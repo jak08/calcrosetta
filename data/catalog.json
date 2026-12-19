@@ -110,6 +110,7 @@
       "coverage_file": "data/coverage/hp50g.coverage.json",
       "procedure_files": [
         "data/procedures/hp50g.basics.json",
+        "data/procedures/hp50g.trig.json",
         "data/procedures/hp50g.stats.json",
         "data/procedures/hp50g.vectors.json",
         "data/procedures/hp50g.complex.json",

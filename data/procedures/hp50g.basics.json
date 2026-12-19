@@ -445,6 +445,186 @@
         "HOME"
       ],
       "notes": "Press ↰ FILES (on APPS) to open the full visual File Manager to copy, move, edit, or purge variables across HOME, Ports 0–2, and SD Card (Ch. 26, pp. 26-3 to 26-11)."
+    },
+    {
+      "task_id": "basics.memory_allocation",
+      "prerequisites": [
+        "HP 50g has ~230 KB user RAM (HOME / Port 0), 128 KB ERAM (Port 1), ~768 KB Flash (Port 2), plus SD card slot (Port 3)"
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "check_mem_bytes",
+          "label": "Check Free RAM & Object Size (MEM / BYTES)",
+          "summary": "Query exact free user RAM via MEM or inspect any object's byte size & 16-bit checksum via BYTES.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "LS",
+              "explain": "Press white left-shift (↰) (User's Guide, Ch. 2, p. 2-18; Ch. 26, p. 26-2)."
+            },
+            {
+              "type": "key",
+              "key_id": "EVAL",
+              "shift": "left",
+              "function": "PRG",
+              "menu_row": [
+                "STACK",
+                "MEM",
+                "BRCH",
+                "TEST",
+                "TYPE",
+                "LIST"
+              ],
+              "explain": "Opens the PRG soft menu."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F2",
+              "menu_label": "MEM",
+              "menu_row": [
+                "STACK",
+                "MEM",
+                "BRCH",
+                "TEST",
+                "TYPE",
+                "LIST"
+              ],
+              "menu_index": 1,
+              "explain": "Opens PRG → MEM (press NXT for MEM and BYTES; p. 26-2)."
+            },
+            {
+              "type": "key",
+              "key_id": "NXT",
+              "menu_row": [
+                "MEM",
+                "BYTES",
+                "PVARS",
+                "ORDER",
+                "PATH",
+                "HOME"
+              ],
+              "explain": "Select F1 (MEM) to push free RAM bytes onto Level 1, or put any object/program on Level 1 and press F2 (BYTES) to return its checksum (Level 2) and byte size (Level 1; p. 26-2)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F1",
+              "menu_label": "MEM",
+              "menu_row": [
+                "MEM",
+                "BYTES",
+                "PVARS",
+                "ORDER",
+                "PATH",
+                "HOME"
+              ],
+              "menu_index": 0,
+              "lcd_preview": "RAD XYZ DEC R= 'X'\n2:\n1:    234812.5",
+              "explain": "Displays exact available user RAM in bytes (triggers garbage collection automatically; p. 26-2)."
+            }
+          ],
+          "result_state": {
+            "Level 1 (MEM)": "Available user RAM in bytes",
+            "Level 2/1 (BYTES)": "16-bit hex checksum + byte size"
+          },
+          "hidden_registers_used": [
+            "HOME"
+          ],
+          "notes": "BYTES is the standard way to verify typed UserRPL programs against published checksums (p. 21-12)."
+        },
+        {
+          "id": "files_ports_sd",
+          "label": "File Manager, Ports 0–2 & SD Card (↰ FILES)",
+          "summary": "Browse HOME directories, IRAM (Port 0), ERAM (Port 1), Flash (Port 2), and SD Card (Port 3) in the visual File Manager.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "LS",
+              "explain": "Press white left-shift (↰) (Ch. 26, pp. 26-3 to 26-10)."
+            },
+            {
+              "type": "key",
+              "key_id": "APPS",
+              "shift": "left",
+              "function": "FILES",
+              "lcd_preview": "CHOOSE DIRECTORY\n  HOME     (234 KB)\n  0: IRAM  (128 KB)\n  2: FLASH (768 KB)\n  3: SD    (FAT16/32)",
+              "explain": "Opens the graphical File Manager tree listing HOME, Port 0 (IRAM), Port 1 (ERAM), Port 2 (Flash), and Port 3 (SD Card; pp. 26-3, 26-7)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F6",
+              "menu_label": "OK",
+              "menu_row": [
+                "SEND",
+                "COPY",
+                "MOVE",
+                "RCL",
+                "EVAL",
+                "OK"
+              ],
+              "menu_index": 5,
+              "lcd_preview": "3: SD\n  MYPROG.HP  1.2 KB\n  LIB256     18 KB",
+              "explain": "Highlight any directory/port and press OK (or ►) to open it; use COPY/MOVE/PURGE/CHDIR/NEW or store directly to SD with :3:NAME STO (pp. 26-8 to 26-10)."
+            }
+          ],
+          "result_state": {
+            "Ports 0–3": "Visual browse, copy, move, backup, and library installation across RAM, Flash, and SD"
+          },
+          "hidden_registers_used": [
+            "HOME"
+          ],
+          "notes": "Store objects directly to SD card from the stack via val :3:MYVAR STO, and install libraries by storing them into Port 2 (:2:LIB) followed by ON+F3 warmstart (pp. 26-9, 26-12)."
+        },
+        {
+          "id": "purge_dirs",
+          "label": "Purge Variables & Directories (PURGE / PGDIR)",
+          "summary": "Delete unwanted variables or whole subdirectories to reclaim RAM immediately.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Push quoted variable name 'NAME' (or list {'A' 'B'}) onto Level 1",
+              "lcd_preview": "RAD XYZ DEC R= 'X'\n2:\n1:     'TEMP'",
+              "explain": "Use ' (TICK) + ALPHA to quote the variable or directory to delete (Ch. 2, p. 2-15)."
+            },
+            {
+              "type": "key",
+              "key_id": "TOOL",
+              "menu_row": [
+                "EDIT",
+                "VIEW",
+                "RCL",
+                "STO",
+                "PURGE",
+                "CLEAR"
+              ],
+              "explain": "Press TOOL to access PURGE directly on F5 (or use ↰ FILES → NXT → PURGE; p. 2-15)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F5",
+              "menu_label": "PURGE",
+              "menu_row": [
+                "EDIT",
+                "VIEW",
+                "RCL",
+                "STO",
+                "PURGE",
+                "CLEAR"
+              ],
+              "menu_index": 4,
+              "lcd_preview": "RAD XYZ DEC R= 'X'\n2:\n1:",
+              "explain": "Deletes 'TEMP' immediately (use PGDIR from CAT/PRG to recursively delete a non-empty subdirectory; p. 2-15)."
+            }
+          ],
+          "result_state": {
+            "HOME": "Selected variable(s) or directory purged and RAM reclaimed"
+          },
+          "hidden_registers_used": [
+            "HOME"
+          ],
+          "notes": "Purging a list {'X' 'Y' 'Z'} deletes all listed variables in one step (p. 2-15)."
+        }
+      ]
     }
   ]
 }

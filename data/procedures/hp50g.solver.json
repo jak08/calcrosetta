@@ -497,6 +497,209 @@
         "HOME"
       ],
       "notes": "Pressing OK (F6) from AMORT returns cleanly to the TVM screen without corrupting your original PV (unlike HP-12C which mutates PV directly)."
+    },
+    {
+      "task_id": "finance.tvm_n_and_i",
+      "prerequisites": [
+        "Follow cash-flow sign convention: inflows positive (+), outflows negative (−); verify P/YR and End/Beg"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "LS",
+          "explain": "Press white left-shift (↰) (User's Guide, Ch. 6, pp. 6-24 to 6-27)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_9",
+          "shift": "left",
+          "function": "FINANCE",
+          "lcd_preview": "TIME VALUE OF MONEY\nN: 0    I%YR: 6.5\nPV: 25000  PMT: -500\nFV: 0   P/YR: 12 End",
+          "explain": "Opens the TVM Finance input form (p. 6-24)."
+        }
+      ],
+      "branches": [
+        {
+          "id": "solve_n",
+          "label": "Solve Term (N)",
+          "summary": "Calculate how many payments N are needed to pay off a loan or reach a savings goal.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Fill I%YR, PV, PMT, FV, P/YR (using opposite signs for inflows vs. outflows), then highlight N",
+              "lcd_preview": "TIME VALUE OF MONEY\n[N: 0]  I%YR: 6.5\nPV: 25000  PMT: -500\nFV: 0   P/YR: 12 End",
+              "explain": "Enter known fields with OK after each and move cursor onto N (p. 6-25)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F5",
+              "menu_label": "SOLVE",
+              "menu_row": [
+                "EDIT",
+                "CHOOS",
+                "AMORT",
+                "",
+                "SOLVE",
+                ""
+              ],
+              "menu_index": 4,
+              "lcd_preview": "TIME VALUE OF MONEY\nN: 58.6164  I%YR: 6.5\nPV: 25000  PMT: -500\nFV: 0   P/YR: 12 End",
+              "explain": "Press F5 (SOLVE) to solve for exact fractional periods N (58.62 monthly payments; p. 6-26)."
+            }
+          ],
+          "result_state": {
+            "N": "Exact number of payment periods (fractional)"
+          },
+          "hidden_registers_used": [
+            "Stack Levels 1..N"
+          ],
+          "notes": "Unlike HP-12C which rounds N up to the next integer, HP 50g displays the exact fractional N (p. 6-26)."
+        },
+        {
+          "id": "solve_iyr",
+          "label": "Solve Annual Rate (I%YR)",
+          "summary": "Iteratively solve for the nominal annual interest rate I%YR (yield / IRR of a level annuity).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Fill N, PV, PMT, FV, P/YR (opposite signs for inflows vs. outflows), then highlight I%YR",
+              "lcd_preview": "TIME VALUE OF MONEY\nN: 60  [I%YR: 0]\nPV: 25000  PMT: -500\nFV: 0   P/YR: 12 End",
+              "explain": "Enter all known cash-flow fields and highlight I%YR (p. 6-26)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F5",
+              "menu_label": "SOLVE",
+              "menu_row": [
+                "EDIT",
+                "CHOOS",
+                "AMORT",
+                "",
+                "SOLVE",
+                ""
+              ],
+              "menu_index": 4,
+              "lcd_preview": "TIME VALUE OF MONEY\nN: 60  I%YR: 7.4201\nPV: 25000  PMT: -500\nFV: 0   P/YR: 12 End",
+              "explain": "Press F5 (SOLVE) to compute the nominal annual interest rate I%YR directly (already annualized by P/YR; p. 6-26)."
+            }
+          ],
+          "result_state": {
+            "I%YR": "Solved nominal annual interest rate (%)"
+          },
+          "hidden_registers_used": [
+            "Stack Levels 1..N"
+          ],
+          "notes": "HP 50g stores nominal ANNUAL rate I%YR and divides by P/YR automatically — no manual 12÷ needed (p. 6-24)!"
+        }
+      ]
+    },
+    {
+      "task_id": "finance.date_math",
+      "prerequisites": [
+        "Dates use MM.DDYYYY (Flag -42 clear, US default) or DD.MMYYYY (Flag -42 set, European)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "RS",
+          "explain": "Press orange right-shift (↱) (User's Guide, Ch. 25, pp. 25-1 to 25-5)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_9",
+          "shift": "right",
+          "function": "TIME",
+          "lcd_preview": "TIME\n1. Set alarm..\n2. Set time, date..\n3. Browse alarms..\n4. Tools..",
+          "explain": "Opens the TIME menu (use 2. Set time, date.. to toggle M/D/Y vs D.M.Y format; p. 25-1)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_4",
+          "menu_row": [
+            "DATE+",
+            "DDAYS",
+            "→HMS",
+            "HMS→",
+            "HMS+",
+            "HMS-"
+          ],
+          "explain": "Select 4. Tools.. to open [DATE+, DDAYS, →HMS, HMS→, HMS+, HMS-] on F1–F6 (p. 25-3)."
+        }
+      ],
+      "branches": [
+        {
+          "id": "days_between",
+          "label": "Days Between Dates (F2: DDAYS)",
+          "summary": "Compute exact calendar days between start date (Level 2) and end date (Level 1).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Push start date ENTER end date (e.g. 1.152025 ENTER 7.042025)",
+              "lcd_preview": "RAD XYZ DEC R= 'X'\n2:     1.152025\n1:     7.042025",
+              "explain": "Enter start date in Level 2 and end date in Level 1 (4-digit year required; Ch. 25, p. 25-3)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F2",
+              "menu_label": "DDAYS",
+              "menu_row": [
+                "DATE+",
+                "DDAYS",
+                "→HMS",
+                "HMS→",
+                "HMS+",
+                "HMS-"
+              ],
+              "menu_index": 1,
+              "lcd_preview": "RAD XYZ DEC R= 'X'\n2:\n1:         170.",
+              "explain": "Select F2 (DDAYS) to return exact calendar days between the two dates (p. 25-3)."
+            }
+          ],
+          "result_state": {
+            "Level 1": "Exact calendar days (including leap years)"
+          },
+          "hidden_registers_used": [
+            "Stack Levels 1..N"
+          ],
+          "notes": "Valid across Oct 15, 1582 through Dec 31, 9999 (p. 25-3)."
+        },
+        {
+          "id": "future_past_date",
+          "label": "Future / Past Date (F1: DATE+) & Clock/Alarms",
+          "summary": "Add or subtract N days from a start date via DATE+ (or format with day-of-week via TSTR).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Push start date ENTER day offset N (e.g. 1.152025 ENTER 90; negative for past)",
+              "lcd_preview": "RAD XYZ DEC R= 'X'\n2:     1.152025\n1:          90.",
+              "explain": "Enter start date in Level 2 and signed integer days in Level 1 (p. 25-3)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F1",
+              "menu_label": "DATE+",
+              "menu_row": [
+                "DATE+",
+                "DDAYS",
+                "→HMS",
+                "HMS→",
+                "HMS+",
+                "HMS-"
+              ],
+              "menu_index": 0,
+              "lcd_preview": "RAD XYZ DEC R= 'X'\n2:\n1:     4.152025",
+              "explain": "Select F1 (DATE+) to return the resulting calendar date (push time 0 and run TSTR via CAT to print formatted day-of-week string like \"TUE 04/15/25\"; pp. 25-3 to 25-5)."
+            }
+          ],
+          "result_state": {
+            "Level 1": "Resulting date (MM.DDYYYY or DD.MMYYYY)"
+          },
+          "hidden_registers_used": [
+            "Stack Levels 1..N"
+          ],
+          "notes": "↱ TIME → 1. Set alarm.. lets you schedule appointment reminders or auto-executing UserRPL control alarms (p. 25-5)."
+        }
+      ]
     }
   ]
 }

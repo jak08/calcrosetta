@@ -14,34 +14,61 @@
           "function": "Program",
           "explain": "Press Shift 1 (Program) to open the Program Catalog (p. 598).",
           "lcd_preview": "Program Catalog\n▸ HELLO               142 B\n  PYTHAG              218 B\n\nTap New (slot 1) to create a program.",
-          "menu_row": ["Edit", "New", "Send", "Debug", "Run", ""]
+          "menu_row": [
+            "Edit",
+            "New",
+            "Send",
+            "Debug",
+            "Run",
+            ""
+          ]
         },
         {
           "type": "menu_select",
           "menu_label": "New",
           "menu_index": 1,
-          "menu_row": ["Edit", "New", "Send", "Debug", "Run", ""],
+          "menu_row": [
+            "Edit",
+            "New",
+            "Send",
+            "Debug",
+            "Run",
+            ""
+          ],
           "explain": "Tap New (slot 1), enter a program name (e.g., MYPROG), and tap OK. The Program Editor opens pre-filled with EXPORT MYPROG() BEGIN ... END; (pp. 598–599).",
-          "lcd_preview": "Program Editor: MYPROG\n  EXPORT MYPROG(A, B)\n  BEGIN\n    RETURN √(A² + B²);\n  END;",
-          "menu_row": ["Tmplt", "Cmds", "More", "", "Check", ""]
+          "lcd_preview": "Program Editor: MYPROG\n  EXPORT MYPROG(A, B)\n  BEGIN\n    RETURN √(A² + B²);\n  END;"
         },
         {
           "type": "menu_select",
           "menu_label": "Check",
           "menu_index": 4,
-          "menu_row": ["Tmplt", "Cmds", "More", "", "Check", ""],
+          "menu_row": [
+            "Tmplt",
+            "Cmds",
+            "More",
+            "",
+            "Check",
+            ""
+          ],
           "explain": "Tap Check (slot 4) to compile and verify syntax (end statements with ';' via ALPHA +). Press Home or Shift 1 when clean (p. 604).",
           "lcd_preview": "Program Editor: MYPROG\n  EXPORT MYPROG(A, B)\n  BEGIN\n    RETURN √(A² + B²);\n  END;\n  No errors in the program."
         }
       ],
-      "result_state": { "Program": "MYPROG(A, B) compiled & saved in Program Catalog" },
-      "hidden_registers_used": ["A–Z", "Ans"],
+      "result_state": {
+        "Program": "MYPROG(A, B) compiled & saved in Program Catalog"
+      },
+      "hidden_registers_used": [
+        "A–Z",
+        "Ans"
+      ],
       "notes": "Include multiple EXPORT functions inside a single program file to create a custom folder of callable routines under Toolbox → User (p. 606)."
     },
     {
       "task_id": "programming.run_and_call",
       "prerequisites": "A compiled HP PPL program exists in the Program Catalog.",
-      "prerequisite_task_ids": ["programming.mode_and_labels"],
+      "prerequisite_task_ids": [
+        "programming.mode_and_labels"
+      ],
       "steps": [],
       "branches": [
         {
@@ -56,18 +83,34 @@
               "function": "Program",
               "explain": "Press Shift 1 (Program) and highlight your target program (p. 605).",
               "lcd_preview": "Program Catalog\n▸ MYPROG              186 B\n  HELLO               142 B",
-              "menu_row": ["Edit", "New", "Send", "Debug", "Run", ""]
+              "menu_row": [
+                "Edit",
+                "New",
+                "Send",
+                "Debug",
+                "Run",
+                ""
+              ]
             },
             {
               "type": "menu_select",
               "menu_label": "Run",
               "menu_index": 4,
-              "menu_row": ["Edit", "New", "Send", "Debug", "Run", ""],
+              "menu_row": [
+                "Edit",
+                "New",
+                "Send",
+                "Debug",
+                "Run",
+                ""
+              ],
               "explain": "Tap Run (slot 4). If the function takes parameters, HP Prime automatically prompts for their values before running (p. 606).",
               "lcd_preview": "Home  Deg  Approx\n  MYPROG(3, 4)               5\n\n\n\n▸ "
             }
           ],
-          "result_state": { "Output": "Program executed; return value placed in Home history" }
+          "result_state": {
+            "Output": "Program executed; return value placed in Home history"
+          }
         },
         {
           "id": "call_from_home_or_user",
@@ -79,26 +122,46 @@
               "key_id": "TOOLBOX",
               "explain": "In Home view, press Toolbox and tap the User touchscreen tab (slot 3) to browse all exported PPL functions (p. 605).",
               "lcd_preview": "Toolbox — User\n▸ 1 MYPROG\n    └ MYPROG(A, B)\n  2 HELLO",
-              "menu_row": ["Math", "CAS", "App", "User", "Catlg", ""]
+              "menu_row": [
+                "Math",
+                "CAS",
+                "App",
+                "User",
+                "Catlg",
+                ""
+              ]
             },
             {
               "type": "menu_select",
               "menu_label": "User",
               "menu_index": 3,
-              "menu_row": ["Math", "CAS", "App", "User", "Catlg", ""],
+              "menu_row": [
+                "Math",
+                "CAS",
+                "App",
+                "User",
+                "Catlg",
+                ""
+              ],
               "explain": "Select MYPROG, enter arguments (3, 4), and press Enter to evaluate MYPROG(3, 4) → 5.",
               "lcd_preview": "Home  Deg  Approx\n  MYPROG(3, 4)               5\n\n\n\n▸ "
             }
           ],
-          "result_state": { "MYPROG(3, 4)": "5" }
+          "result_state": {
+            "MYPROG(3, 4)": "5"
+          }
         }
       ],
-      "hidden_registers_used": ["Ans"]
+      "hidden_registers_used": [
+        "Ans"
+      ]
     },
     {
       "task_id": "programming.single_step",
       "prerequisites": "A compiled HP PPL program in the Program Catalog.",
-      "prerequisite_task_ids": ["programming.mode_and_labels"],
+      "prerequisite_task_ids": [
+        "programming.mode_and_labels"
+      ],
       "steps": [
         {
           "type": "key",
@@ -107,16 +170,29 @@
           "function": "Program",
           "explain": "Press Shift 1 (Program), highlight the program to trace, and tap Debug (slot 3) (p. 607).",
           "lcd_preview": "Program Catalog\n▸ MYPROG              186 B\n\nTap Debug (slot 3) to start debugger.",
-          "menu_row": ["Edit", "New", "Send", "Debug", "Run", ""]
+          "menu_row": [
+            "Edit",
+            "New",
+            "Send",
+            "Debug",
+            "Run",
+            ""
+          ]
         },
         {
           "type": "menu_select",
           "menu_label": "Debug",
           "menu_index": 3,
-          "menu_row": ["Edit", "New", "Send", "Debug", "Run", ""],
+          "menu_row": [
+            "Edit",
+            "New",
+            "Send",
+            "Debug",
+            "Run",
+            ""
+          ],
           "explain": "Tap Debug (slot 3). Execution pauses on the first line with interactive Step, StepIn, Cont, Vars, and Kill touchscreen controls.",
-          "lcd_preview": "Debugger: MYPROG\n  EXPORT MYPROG(A, B)\n  BEGIN\n▸   LOCAL C := A² + B²;\n    RETURN √C;",
-          "menu_row": ["Step", "StepIn", "Cont", "Vars", "", "Kill"]
+          "lcd_preview": "Debugger: MYPROG\n  EXPORT MYPROG(A, B)\n  BEGIN\n▸   LOCAL C := A² + B²;\n    RETURN √C;"
         }
       ],
       "branches": [
@@ -129,12 +205,21 @@
               "type": "menu_select",
               "menu_label": "Step",
               "menu_index": 0,
-              "menu_row": ["Step", "StepIn", "Cont", "Vars", "", "Kill"],
+              "menu_row": [
+                "Step",
+                "StepIn",
+                "Cont",
+                "Vars",
+                "",
+                "Kill"
+              ],
               "explain": "Tap Step (slot 0) to execute the highlighted line; tap Vars (slot 3) anytime to inspect current values of LOCAL and Home variables.",
               "lcd_preview": "Debugger: MYPROG (Vars)\n  A = 3    B = 4\n  C = 25\n▸   RETURN √C;"
             }
           ],
-          "result_state": { "Debugger": "Line stepped; local variable C = 25 verified" }
+          "result_state": {
+            "Debugger": "Line stepped; local variable C = 25 verified"
+          }
         },
         {
           "id": "continue_or_kill",
@@ -145,20 +230,34 @@
               "type": "menu_select",
               "menu_label": "Cont",
               "menu_index": 2,
-              "menu_row": ["Step", "StepIn", "Cont", "Vars", "", "Kill"],
+              "menu_row": [
+                "Step",
+                "StepIn",
+                "Cont",
+                "Vars",
+                "",
+                "Kill"
+              ],
               "explain": "Tap Cont (slot 2) to finish running without stopping — or tap Kill (slot 5) to terminate immediately.",
               "lcd_preview": "Home  Deg  Approx\n  MYPROG(3, 4)               5\n\n\n\n▸ "
             }
           ],
-          "result_state": { "Execution": "Resumed to completion or aborted cleanly" }
+          "result_state": {
+            "Execution": "Resumed to completion or aborted cleanly"
+          }
         }
       ],
-      "hidden_registers_used": ["A–Z", "Ans"]
+      "hidden_registers_used": [
+        "A–Z",
+        "Ans"
+      ]
     },
     {
       "task_id": "programming.conditionals_and_flags",
       "prerequisites": "Inside the Program Editor (Shift 1 → Edit); tap Tmplt (slot 0) for syntax skeletons of IF/CASE/FOR/WHILE/REPEAT.",
-      "prerequisite_task_ids": ["programming.mode_and_labels"],
+      "prerequisite_task_ids": [
+        "programming.mode_and_labels"
+      ],
       "steps": [
         {
           "type": "key",
@@ -167,7 +266,14 @@
           "function": "Program",
           "explain": "Open a program in the Program Editor (Shift 1 → Edit) and tap Tmplt (slot 0) to insert structured control blocks (p. 603, 628).",
           "lcd_preview": "Program Editor — Tmplt\n  1 Block (BEGIN/END, LOCAL)\n▸ 2 Branch (IF/THEN/ELSE, CASE)\n  3 Loop (FOR, WHILE, REPEAT)",
-          "menu_row": ["Tmplt", "Cmds", "More", "", "Check", ""]
+          "menu_row": [
+            "Tmplt",
+            "Cmds",
+            "More",
+            "",
+            "Check",
+            ""
+          ]
         }
       ],
       "branches": [
@@ -180,12 +286,21 @@
               "type": "menu_select",
               "menu_label": "Tmplt",
               "menu_index": 0,
-              "menu_row": ["Tmplt", "Cmds", "More", "", "Check", ""],
+              "menu_row": [
+                "Tmplt",
+                "Cmds",
+                "More",
+                "",
+                "Check",
+                ""
+              ],
               "explain": "Tap Tmplt → 2 Branch → IF THEN ELSE (use Shift 6 for ==, ≠, ≤, ≥; note == tests equality while := assigns, p. 628).",
               "lcd_preview": "Program Editor\n  IF X ≥ 0 THEN\n    RETURN √X;\n  ELSE\n    RETURN \"Negative\";\n  END;"
             }
           ],
-          "result_state": { "Branch": "Structured IF/THEN/ELSE or CASE inserted" }
+          "result_state": {
+            "Branch": "Structured IF/THEN/ELSE or CASE inserted"
+          }
         },
         {
           "id": "loops_for_while",
@@ -196,12 +311,21 @@
               "type": "menu_select",
               "menu_label": "Tmplt",
               "menu_index": 0,
-              "menu_row": ["Tmplt", "Cmds", "More", "", "Check", ""],
+              "menu_row": [
+                "Tmplt",
+                "Cmds",
+                "More",
+                "",
+                "Check",
+                ""
+              ],
               "explain": "Tap Tmplt → 3 Loop → FOR (or WHILE / REPEAT) and fill the loop bounds and body.",
               "lcd_preview": "Program Editor\n  LOCAL S := 0, K;\n  FOR K FROM 1 TO 10 DO\n    S := S + K²;\n  END;\n  RETURN S;"
             }
           ],
-          "result_state": { "Loop": "Returns 385 after 10 iterations" }
+          "result_state": {
+            "Loop": "Returns 385 after 10 iterations"
+          }
         },
         {
           "id": "system_settings_flags",
@@ -215,15 +339,21 @@
               "lcd_preview": "Program Editor\n  LOCAL old := HAngle;\n  HAngle := 1;      // Degrees\n  // ... calculations ...\n  HAngle := old;    // Restore"
             }
           ],
-          "result_state": { "System State": "Saved and restored cleanly via HAngle / HFormat" }
+          "result_state": {
+            "System State": "Saved and restored cleanly via HAngle / HFormat"
+          }
         }
       ],
-      "hidden_registers_used": ["A–Z"]
+      "hidden_registers_used": [
+        "A–Z"
+      ]
     },
     {
       "task_id": "programming.custom_menus",
       "prerequisites": "Inside the Program Editor; tap Cmds (slot 1) → I/O for native HP Prime touchscreen dialogs: CHOOSE, INPUT, MSGBOX, and WAIT.",
-      "prerequisite_task_ids": ["programming.mode_and_labels"],
+      "prerequisite_task_ids": [
+        "programming.mode_and_labels"
+      ],
       "steps": [
         {
           "type": "key",
@@ -232,7 +362,14 @@
           "function": "Program",
           "explain": "Open a program in the Program Editor and tap Cmds (slot 1) → I/O to access native touchscreen menus & dialogs (pp. 651–654).",
           "lcd_preview": "Program Editor — Cmds → I/O\n  1 CHOOSE(var, title, items...)\n  2 INPUT(var, title, label)\n  3 MSGBOX(expr)\n  4 WAIT(sec) / GETKEY()",
-          "menu_row": ["Tmplt", "Cmds", "More", "", "Check", ""]
+          "menu_row": [
+            "Tmplt",
+            "Cmds",
+            "More",
+            "",
+            "Check",
+            ""
+          ]
         }
       ],
       "branches": [
@@ -245,13 +382,21 @@
               "type": "menu_select",
               "menu_label": "Cmds",
               "menu_index": 1,
-              "menu_row": ["Tmplt", "Cmds", "More", "", "Check", ""],
+              "menu_row": [
+                "Tmplt",
+                "Cmds",
+                "More",
+                "",
+                "Check",
+                ""
+              ],
               "explain": "Select I/O → CHOOSE. Pass a variable, title string, and option strings — users can tap an item or press its number key (p. 651).",
-              "lcd_preview": "Select Mode\n▸ 1 Ohm's Law\n  2 Power (P = V·I)\n  3 RC Time Constant\nCHOOSE(M,\"Select Mode\",\"Ohm's\"...)",
-              "menu_row": ["Cancel", "", "", "", "", "OK"]
+              "lcd_preview": "Select Mode\n▸ 1 Ohm's Law\n  2 Power (P = V·I)\n  3 RC Time Constant\nCHOOSE(M,\"Select Mode\",\"Ohm's\"...)"
             }
           ],
-          "result_state": { "M": "1, 2, or 3 (or 0 if user tapped Cancel)" }
+          "result_state": {
+            "M": "1, 2, or 3 (or 0 if user tapped Cancel)"
+          }
         },
         {
           "id": "input_form_and_msgbox",
@@ -262,21 +407,33 @@
               "type": "menu_select",
               "menu_label": "Cmds",
               "menu_index": 1,
-              "menu_row": ["Tmplt", "Cmds", "More", "", "Check", ""],
+              "menu_row": [
+                "Tmplt",
+                "Cmds",
+                "More",
+                "",
+                "Check",
+                ""
+              ],
               "explain": "Select I/O → INPUT({V, R}, \"Ohm's Law\", {\"Volts:\",\"Ohms:\"}) to build a native multi-field form, then MSGBOX(\"I = \"+(V/R)+\" A\");.",
-              "lcd_preview": "Ohm's Law\n  Volts:  [ 12 ]\n  Ohms:   [  4 ]\n\n  MSGBOX → \"I = 3 A\"",
-              "menu_row": ["Cancel", "", "", "", "", "OK"]
+              "lcd_preview": "Ohm's Law\n  Volts:  [ 12 ]\n  Ohms:   [  4 ]\n\n  MSGBOX → \"I = 3 A\""
             }
           ],
-          "result_state": { "Dialog": "Native touchscreen form with OK/Cancel & result alert" }
+          "result_state": {
+            "Dialog": "Native touchscreen form with OK/Cancel & result alert"
+          }
         }
       ],
-      "hidden_registers_used": ["A–Z"]
+      "hidden_registers_used": [
+        "A–Z"
+      ]
     },
     {
       "task_id": "programming.print_graphics",
       "prerequisites": "HP Prime provides 10 full-color 24-bit RGB graphics objects (GROBs) G0–G9 (G0 is the live 320×240 touchscreen display).",
-      "prerequisite_task_ids": ["programming.mode_and_labels"],
+      "prerequisite_task_ids": [
+        "programming.mode_and_labels"
+      ],
       "steps": [
         {
           "type": "key",
@@ -285,7 +442,14 @@
           "function": "Program",
           "explain": "In the Program Editor, tap Cmds (slot 1) → Drawing to insert pixel-coordinate (_P) or Cartesian graphics commands (pp. 638–648).",
           "lcd_preview": "Program Editor — Cmds → Drawing\n  1 RECT_P / LINE_P / ARC_P\n  2 PIXON_P / GETPIX_P\n  3 TEXTOUT_P(text, x, y, font, col)\n  4 DIMGROB_P / BLIT_P",
-          "menu_row": ["Tmplt", "Cmds", "More", "", "Check", ""]
+          "menu_row": [
+            "Tmplt",
+            "Cmds",
+            "More",
+            "",
+            "Check",
+            ""
+          ]
         }
       ],
       "branches": [
@@ -298,12 +462,21 @@
               "type": "menu_select",
               "menu_label": "Cmds",
               "menu_index": 1,
-              "menu_row": ["Tmplt", "Cmds", "More", "", "Check", ""],
+              "menu_row": [
+                "Tmplt",
+                "Cmds",
+                "More",
+                "",
+                "Check",
+                ""
+              ],
               "explain": "Select Drawing commands using RGB(r,g,b) or #RRGGBBh hex colors, and end with WAIT(0); so the screen stays visible until a key/tap.",
               "lcd_preview": "Program Editor: DEMO_GFX\n  RECT_P(#FFFFFFh); // Clear G0\n  LINE_P(10,20,310,220,#1D4ED8h);\n  ARC_P(160,120,50,#EF4444h);\n  TEXTOUT_P(\"HP Prime\",110,10,4);\n  WAIT(0);"
             }
           ],
-          "result_state": { "G0 (320×240)": "Full-color vector shapes & text drawn directly to touchscreen" }
+          "result_state": {
+            "G0 (320×240)": "Full-color vector shapes & text drawn directly to touchscreen"
+          }
         },
         {
           "id": "offscreen_grob_blit",
@@ -314,15 +487,27 @@
               "type": "menu_select",
               "menu_label": "Cmds",
               "menu_index": 1,
-              "menu_row": ["Tmplt", "Cmds", "More", "", "Check", ""],
+              "menu_row": [
+                "Tmplt",
+                "Cmds",
+                "More",
+                "",
+                "Check",
+                ""
+              ],
               "explain": "Allocate G1 with DIMGROB_P(G1, 320, 240, #0F172Ah), draw into G1 (first argument G1), then copy to display G0 with BLIT_P(G0, G1).",
               "lcd_preview": "Program Editor: ANIM\n  DIMGROB_P(G1, 320, 240, #0F172Ah);\n  ARC_P(G1, X, 120, 20, #38BDF8h);\n  BLIT_P(G0, G1); // Flicker-free!\n  WAIT(0.03);"
             }
           ],
-          "result_state": { "G0 / G1": "Smooth double-buffered color animation at 320×240" }
+          "result_state": {
+            "G0 / G1": "Smooth double-buffered color animation at 320×240"
+          }
         }
       ],
-      "hidden_registers_used": ["G0–G9", "A–Z"],
+      "hidden_registers_used": [
+        "G0–G9",
+        "A–Z"
+      ],
       "notes": "G0 is always the live 320×240 display; G1–G9 are off-screen 24-bit color GROBs ideal for sprites, icons, and double-buffered animation (pp. 638–648)."
     }
   ]

@@ -18,17 +18,34 @@
               "key_id": "HOME",
               "explain": "Ensure you are in Home view with RPN entry mode active (RPN appears in the title bar; CAS view does not use RPN).",
               "lcd_preview": "Home  RPN  Deg\n3:  10\n2:  25\n1:  4\n\n▸ ",
-              "menu_row": ["Sto▸", "", "", "", "", ""]
+              "menu_row": [
+                "Sto▸",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ]
             },
             {
               "type": "key",
               "key_id": "COMMA",
               "explain": "With the entry line empty, press ',' (note the swap icon on its top-right corner) to swap stack levels 1 and 2.",
               "lcd_preview": "Home  RPN  Deg\n3:  10\n2:  4\n1:  25\n\n▸ ",
-              "menu_row": ["Sto▸", "", "", "", "", ""]
+              "menu_row": [
+                "Sto▸",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ]
             }
           ],
-          "result_state": { "Level 1": "25", "Level 2": "4" },
+          "result_state": {
+            "Level 1": "25",
+            "Level 2": "4"
+          },
           "notes": "In RPN mode, ',' swaps levels 1 and 2 only when the entry line is empty; otherwise it types a comma (p. 43)."
         },
         {
@@ -41,18 +58,34 @@
               "key_id": "UP",
               "explain": "Press ▲ (or tap a stack item on the touchscreen) to highlight a stack level and reveal the interactive stack soft keys.",
               "lcd_preview": "Home  RPN  Deg\n3: [10]   ← selected\n2:  25\n1:  4\n\nPick / Roll / Stack active",
-              "menu_row": ["Pick", "Roll", "RollD", "Stack", "View", "Copy"]
+              "menu_row": [
+                "Pick",
+                "Roll",
+                "RollD",
+                "Stack",
+                "View",
+                "Copy"
+              ]
             },
             {
               "type": "menu_select",
               "menu_label": "Roll",
               "menu_index": 1,
-              "menu_row": ["Pick", "Roll", "RollD", "Stack", "View", "Copy"],
+              "menu_row": [
+                "Pick",
+                "Roll",
+                "RollD",
+                "Stack",
+                "View",
+                "Copy"
+              ],
               "explain": "Tap Roll to move the highlighted level down to Level 1 (or tap Pick to duplicate it, RollD to move Level 1 up, or Stack → DROPN / Clear).",
               "lcd_preview": "Home  RPN  Deg\n3:  25\n2:  4\n1:  10\n\n▸ "
             }
           ],
-          "result_state": { "Level 1": "10 (rolled from Level 3)" },
+          "result_state": {
+            "Level 1": "10 (rolled from Level 3)"
+          },
           "notes": "Press Backspace (⌫) with an empty entry line in RPN mode to drop Level 1; press Shift Esc (Clear) to clear the entire stack (pp. 42–45)."
         },
         {
@@ -67,30 +100,57 @@
               "function": "Ans",
               "explain": "Press Shift then + (Ans) to insert the last calculation result directly onto the entry line.",
               "lcd_preview": "Home  Deg  Approx\n  125 / 4            31.25\n\n\n\n▸ Ans",
-              "menu_row": ["Sto▸", "", "", "", "", ""]
+              "menu_row": [
+                "Sto▸",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ]
             },
             {
               "type": "key",
               "key_id": "UP",
               "explain": "Or press ▲ (or tap any earlier result in the Home/CAS history) to highlight it.",
               "lcd_preview": "Home  Deg  Approx\n  [125 / 4]          31.25\n\n\n\nSelected history item",
-              "menu_row": ["Copy", "Show", "", "", "", ""]
+              "menu_row": [
+                "Copy",
+                "Show",
+                "",
+                "",
+                "",
+                ""
+              ]
             },
             {
               "type": "menu_select",
               "menu_label": "Copy",
               "menu_index": 0,
-              "menu_row": ["Copy", "Show", "", "", "", ""],
+              "menu_row": [
+                "Copy",
+                "Show",
+                "",
+                "",
+                "",
+                ""
+              ],
               "explain": "Tap Copy (or press Enter) to paste the highlighted expression or result onto the current entry line.",
               "lcd_preview": "Home  Deg  Approx\n  125 / 4            31.25\n\n\n\n▸ 31.25"
             }
           ],
-          "result_state": { "Entry Line": "Ans or copied history expression" },
-          "hidden_registers_used": ["Ans"],
+          "result_state": {
+            "Entry Line": "Ans or copied history expression"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
           "notes": "Switching between Textbook, Algebraic, and RPN keeps separate RPN and non-RPN histories intact (p. 40)."
         }
       ],
-      "hidden_registers_used": ["Ans"],
+      "hidden_registers_used": [
+        "Ans"
+      ],
       "notes": "HP Prime supports Textbook, Algebraic, and RPN in Home view (pp. 38–46). CAS view always uses Textbook/Algebraic."
     },
     {
@@ -110,25 +170,48 @@
               "function": "Settings",
               "explain": "Press Shift then Home (Settings) to open the Home Settings screen (p. 21).",
               "lcd_preview": "Home Settings (Page 1/4)\nAngle Measure: Degrees\nNumber Format: Standard  [ 4 ]\nEntry:         Textbook\nIntegers:      Hex   32  ±",
-              "menu_row": ["Choose", "", "", "", "Page 1/4", ""]
+              "menu_row": [
+                "Choose",
+                "",
+                "",
+                "",
+                "Page 1/4",
+                ""
+              ]
             },
             {
               "type": "key",
               "key_id": "DOWN",
               "explain": "Highlight Number Format and tap Choose (or tap the dropdown on the touchscreen).",
               "lcd_preview": "Number Format:\n  1 Standard\n▸ 2 Fixed\n  3 Scientific\n  4 Engineering",
-              "menu_row": ["OK", "", "", "", "", "Cancel"]
+              "menu_row": [
+                "OK",
+                "",
+                "",
+                "",
+                "",
+                "Cancel"
+              ]
             },
             {
               "type": "menu_select",
               "menu_label": "OK",
               "menu_index": 0,
-              "menu_row": ["OK", "", "", "", "", "Cancel"],
+              "menu_row": [
+                "OK",
+                "",
+                "",
+                "",
+                "",
+                "Cancel"
+              ],
               "explain": "Select Fixed, Scientific, Engineering, or Standard, then set the digits box (0–11) to its right and press Home.",
               "lcd_preview": "Home  Deg  Approx\n  π\n                        3.1416\n\n\n▸ "
             }
           ],
-          "result_state": { "Display": "Numbers formatted in Fixed / Sci / Eng / Standard with chosen digits" },
+          "result_state": {
+            "Display": "Numbers formatted in Fixed / Sci / Eng / Standard with chosen digits"
+          },
           "notes": "Fixed, Scientific, Engineering, and Rounded formats accept 0–11 digits. Standard shows full precision up to 12 digits (p. 22)."
         },
         {
@@ -143,14 +226,28 @@
               "function": "Settings",
               "explain": "Press Shift Home (Settings) to open Home Settings.",
               "lcd_preview": "Home Settings (Page 1/4)\nAngle Measure: Degrees\nNumber Format: Standard\nEntry:         Textbook\nComplex:       a+b*i",
-              "menu_row": ["Choose", "", "", "", "Page 1/4", ""]
+              "menu_row": [
+                "Choose",
+                "",
+                "",
+                "",
+                "Page 1/4",
+                ""
+              ]
             },
             {
               "type": "key",
               "key_id": "DOWN",
               "explain": "Move to the Entry field and tap Choose to select Textbook, Algebraic, or RPN.",
               "lcd_preview": "Entry Mode:\n  1 Textbook\n  2 Algebraic\n▸ 3 RPN\n",
-              "menu_row": ["OK", "", "", "", "", "Cancel"]
+              "menu_row": [
+                "OK",
+                "",
+                "",
+                "",
+                "",
+                "Cancel"
+              ]
             },
             {
               "type": "key",
@@ -159,7 +256,9 @@
               "lcd_preview": "Home  RPN  Deg\n4:\n3:\n2:\n1:\n▸ "
             }
           ],
-          "result_state": { "Entry Mode": "Textbook, Algebraic, or RPN in Home view" },
+          "result_state": {
+            "Entry Mode": "Textbook, Algebraic, or RPN in Home view"
+          },
           "notes": "In CAS view, press Shift CAS (Settings) to toggle Exact vs. Approximate mode; CAS always uses Textbook/Algebraic entry (p. 48)."
         },
         {
@@ -182,7 +281,9 @@
               "lcd_preview": "CAS  Rad  Exact\n  √2                 √2\n  approx(√2)      1.41421356237\n\n\n▸ "
             }
           ],
-          "result_state": { "Display": "Cycled fraction/mixed/decimal or numeric approximation" }
+          "result_state": {
+            "Display": "Cycled fraction/mixed/decimal or numeric approximation"
+          }
         }
       ],
       "notes": "Page 1 of Home Settings also sets Digit Grouping and Decimal Mark (dot vs. comma), pp. 21–24."
@@ -204,18 +305,34 @@
               "function": "Settings",
               "explain": "Press Shift Home (Settings) — or tap the status bar at the top right of the touchscreen to open Quick Settings (p. 21).",
               "lcd_preview": "Home Settings (Page 1/4)\n▸ Angle Measure: Degrees\nNumber Format: Standard\nEntry:         Textbook\nComplex:       a+b*i",
-              "menu_row": ["Choose", "", "", "", "Page 1/4", ""]
+              "menu_row": [
+                "Choose",
+                "",
+                "",
+                "",
+                "Page 1/4",
+                ""
+              ]
             },
             {
               "type": "menu_select",
               "menu_label": "Choose",
               "menu_index": 0,
-              "menu_row": ["Choose", "", "", "", "Page 1/4", ""],
+              "menu_row": [
+                "Choose",
+                "",
+                "",
+                "",
+                "Page 1/4",
+                ""
+              ],
               "explain": "Tap Choose on Angle Measure, select Degrees, and press Home to confirm.",
               "lcd_preview": "Home  Deg  Approx\n  SIN(30)\n                           0.5\n\n\n▸ "
             }
           ],
-          "result_state": { "Angle Mode": "Degrees (Home)" }
+          "result_state": {
+            "Angle Mode": "Degrees (Home)"
+          }
         },
         {
           "id": "home_radians",
@@ -229,18 +346,34 @@
               "function": "Settings",
               "explain": "Press Shift Home (Settings) to open Home Settings.",
               "lcd_preview": "Home Settings (Page 1/4)\n▸ Angle Measure: Degrees\nNumber Format: Standard\nEntry:         Textbook",
-              "menu_row": ["Choose", "", "", "", "Page 1/4", ""]
+              "menu_row": [
+                "Choose",
+                "",
+                "",
+                "",
+                "Page 1/4",
+                ""
+              ]
             },
             {
               "type": "menu_select",
               "menu_label": "Choose",
               "menu_index": 0,
-              "menu_row": ["Choose", "", "", "", "Page 1/4", ""],
+              "menu_row": [
+                "Choose",
+                "",
+                "",
+                "",
+                "Page 1/4",
+                ""
+              ],
               "explain": "Tap Choose and pick Radians (or tap the top-right title bar and toggle the angle button directly).",
               "lcd_preview": "Home  Rad  Approx\n  SIN(π/6)\n                           0.5\n\n\n▸ "
             }
           ],
-          "result_state": { "Angle Mode": "Radians (Home)" }
+          "result_state": {
+            "Angle Mode": "Radians (Home)"
+          }
         },
         {
           "id": "cas_angle_mode",
@@ -254,18 +387,34 @@
               "function": "Settings",
               "explain": "Press Shift CAS (Settings) to open CAS Settings — separate from Home Settings (p. 49).",
               "lcd_preview": "CAS Settings (Page 1/2)\n▸ Angle Measure: Radians\n  [✓] Exact\n  [ ] Complex\n  [✓] Simplify: Maximum",
-              "menu_row": ["Choose", "", "", "", "Page 1/2", ""]
+              "menu_row": [
+                "Choose",
+                "",
+                "",
+                "",
+                "Page 1/2",
+                ""
+              ]
             },
             {
               "type": "menu_select",
               "menu_label": "Choose",
               "menu_index": 0,
-              "menu_row": ["Choose", "", "", "", "Page 1/2", ""],
+              "menu_row": [
+                "Choose",
+                "",
+                "",
+                "",
+                "Page 1/2",
+                ""
+              ],
               "explain": "Tap Choose to select Radians, Degrees, or Gradians for CAS symbolic evaluations, then press CAS.",
               "lcd_preview": "CAS  Rad  Exact\n  sin(π/6)               1/2\n\n\n\n▸ "
             }
           ],
-          "result_state": { "Angle Mode": "Radians/Degrees/Gradians (CAS)" },
+          "result_state": {
+            "Angle Mode": "Radians/Degrees/Gradians (CAS)"
+          },
           "notes": "Keep CAS in Radians for symbolic differentiation/integration of trig functions (p. 49)."
         }
       ],
@@ -286,7 +435,14 @@
               "label": "value (e.g., 42.5)",
               "explain": "In Home view, type the numeric value or expression to store.",
               "lcd_preview": "Home  Deg  Approx\n\n\n\n\n▸ 42.5",
-              "menu_row": ["Sto▸", "", "", "", "", ""]
+              "menu_row": [
+                "Sto▸",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ]
             },
             {
               "type": "key",
@@ -295,7 +451,14 @@
               "function": "Sto▸",
               "explain": "Press Shift EEX (Sto▸) — or tap the Sto▸ touchscreen soft key in slot 0.",
               "lcd_preview": "Home  Deg  Approx\n\n\n\n\n▸ 42.5▶",
-              "menu_row": ["Sto▸", "", "", "", "", ""]
+              "menu_row": [
+                "Sto▸",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ]
             },
             {
               "type": "key",
@@ -304,8 +467,12 @@
               "lcd_preview": "Home  Deg  Approx\n  42.5▶A                 42.5\n\n\n\n▸ "
             }
           ],
-          "result_state": { "A": "42.5 (persistent Home real variable)" },
-          "hidden_registers_used": ["A–Z"],
+          "result_state": {
+            "A": "42.5 (persistent Home real variable)"
+          },
+          "hidden_registers_used": [
+            "A–Z"
+          ],
           "notes": "In Home view, ALPHA defaults to uppercase (A–Z). To store into a variable in RPN mode, push value, press 'A' or Vars, then Sto▸ (p. 512)."
         },
         {
@@ -318,19 +485,37 @@
               "key_id": "VARS",
               "explain": "Press Vars to browse Home, App, User, and CAS variables by category (p. 510).",
               "lcd_preview": "Vars Menu\n  1 Real (A–Z)\n  2 Complex (Z0–Z9)\n  3 List (L0–L9)\n  4 Matrix (M0–M9)",
-              "menu_row": ["Home", "App", "User", "CAS", "", ""]
+              "menu_row": [
+                "Home",
+                "App",
+                "User",
+                "CAS",
+                "",
+                ""
+              ]
             },
             {
               "type": "menu_select",
               "menu_label": "Home",
               "menu_index": 0,
-              "menu_row": ["Home", "App", "User", "CAS", "", ""],
+              "menu_row": [
+                "Home",
+                "App",
+                "User",
+                "CAS",
+                "",
+                ""
+              ],
               "explain": "Tap Home → Real → A, then append + 10 ▶ A (via Shift EEX Sto▸) and press Enter to add 10 to variable A.",
               "lcd_preview": "Home  Deg  Approx\n  A+10▶A                 52.5\n\n\n\n▸ "
             }
           ],
-          "result_state": { "A": "52.5 (incremented in place)" },
-          "hidden_registers_used": ["A–Z"]
+          "result_state": {
+            "A": "52.5 (incremented in place)"
+          },
+          "hidden_registers_used": [
+            "A–Z"
+          ]
         },
         {
           "id": "cas_assign_purge",
@@ -342,7 +527,14 @@
               "key_id": "CAS",
               "explain": "Press CAS to enter CAS view (ALPHA defaults to lowercase a–z here).",
               "lcd_preview": "CAS  Rad  Exact\n\n\n\n\n▸ ",
-              "menu_row": ["Sto▸", "Simplify", "", "", "", ""]
+              "menu_row": [
+                "Sto▸",
+                "Simplify",
+                "",
+                "",
+                "",
+                ""
+              ]
             },
             {
               "type": "input",
@@ -351,12 +543,19 @@
               "lcd_preview": "CAS  Rad  Exact\n  a:=2*x+3             2*x+3\n  purge(a)                  a\n\n\n▸ "
             }
           ],
-          "result_state": { "a (CAS)": "2*x+3 (exact symbolic variable; purge(a) clears it)" },
-          "hidden_registers_used": ["a–z (CAS)"],
+          "result_state": {
+            "a (CAS)": "2*x+3 (exact symbolic variable; purge(a) clears it)"
+          },
+          "hidden_registers_used": [
+            "a–z (CAS)"
+          ],
           "notes": "Use Shift x,t,θ,n (Define) to quickly define named functions like f(x):=x^2+1 from either Home or CAS (p. 514)."
         }
       ],
-      "hidden_registers_used": ["A–Z", "a–z (CAS)"],
+      "hidden_registers_used": [
+        "A–Z",
+        "a–z (CAS)"
+      ],
       "notes": "Home variables (A–Z, L0–L9, M0–M9) hold numeric values; CAS variables (a–z) hold exact symbolic objects (pp. 510–520)."
     },
     {
@@ -370,7 +569,14 @@
           "function": "Mem",
           "explain": "Press Shift then Toolbox (Mem) to open the Memory Manager (p. 34).",
           "lcd_preview": "Memory Manager   Free: 238 MB\n▸ Apps               1.2 MB\n  User Variables      48 KB\n  CAS Variables       12 KB\n  Programs / Notes    64 KB\n  Backups              0 KB",
-          "menu_row": ["View", "", "Backup", "", "", "OK"]
+          "menu_row": [
+            "View",
+            "",
+            "Backup",
+            "",
+            "",
+            "OK"
+          ]
         }
       ],
       "branches": [
@@ -383,10 +589,16 @@
               "type": "menu_select",
               "menu_label": "View",
               "menu_index": 0,
-              "menu_row": ["View", "", "Backup", "", "", "OK"],
+              "menu_row": [
+                "View",
+                "",
+                "Backup",
+                "",
+                "",
+                "OK"
+              ],
               "explain": "Highlight a category (e.g., User Variables, CAS Variables, Home History) and tap View to inspect individual items.",
-              "lcd_preview": "User Variables\n▸ M1 (3×3 Matrix)     280 B\n  L1 (List, 10)       192 B\n  MYFUNC               96 B\n  Press ⌫ to delete item",
-              "menu_row": ["", "", "", "", "", "OK"]
+              "lcd_preview": "User Variables\n▸ M1 (3×3 Matrix)     280 B\n  L1 (List, 10)       192 B\n  MYFUNC               96 B\n  Press ⌫ to delete item"
             },
             {
               "type": "key",
@@ -395,7 +607,9 @@
               "lcd_preview": "Memory Manager   Free: 238 MB\n  Selected item deleted.\n\n\n\nTap OK to exit."
             }
           ],
-          "result_state": { "Memory": "Unused variables/histories removed" }
+          "result_state": {
+            "Memory": "Unused variables/histories removed"
+          }
         },
         {
           "id": "create_restore_backup",
@@ -406,21 +620,36 @@
               "type": "menu_select",
               "menu_label": "Backup",
               "menu_index": 2,
-              "menu_row": ["View", "", "Backup", "", "", "OK"],
+              "menu_row": [
+                "View",
+                "",
+                "Backup",
+                "",
+                "",
+                "OK"
+              ],
               "explain": "Tap Backup to snapshot all apps, variables, programs, and settings into a date-stamped backup file (p. 35).",
-              "lcd_preview": "New Backup\n  Name: Backup_2026_12_19\n\n  All apps, vars & programs\n  saved to internal flash.",
-              "menu_row": ["", "", "", "", "Cancel", "OK"]
+              "lcd_preview": "New Backup\n  Name: Backup_2026_12_19\n\n  All apps, vars & programs\n  saved to internal flash."
             },
             {
               "type": "menu_select",
               "menu_label": "OK",
               "menu_index": 5,
-              "menu_row": ["", "", "", "", "Cancel", "OK"],
+              "menu_row": [
+                "",
+                "",
+                "",
+                "",
+                "Cancel",
+                "OK"
+              ],
               "explain": "Tap OK to save. To restore later, open Backups in Memory Manager, highlight a backup, and tap Restore.",
               "lcd_preview": "Backups\n▸ Backup_2026_12_19  1.4 MB\n\n\n\nTap Restore to roll back."
             }
           ],
-          "result_state": { "Backup": "Full system snapshot stored in flash" }
+          "result_state": {
+            "Backup": "Full system snapshot stored in flash"
+          }
         }
       ],
       "notes": "HP Prime has dynamic RAM & flash memory (no manual register partitioning needed). Memory Manager also lets you reset individual apps (pp. 34–35)."

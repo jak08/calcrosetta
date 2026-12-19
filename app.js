@@ -22,7 +22,8 @@ const state = {
   activeSlots: [],          // populated dynamically from loaded hardware
   stepIndex: {},            // slotIndex -> current step index (or -1 for "show all")
   selectedBranch: {},       // `${slotIdx}::${calcId}::${taskId}` -> branch.id
-  includeSetup: {}          // `${slotIdx}::${calcId}::${taskId}` -> boolean
+  includeSetup: {},         // `${slotIdx}::${calcId}::${taskId}` -> boolean
+  practice: {}              // slotIndex -> { active, mistakes, hintsUsed, hintRevealed, completed, armedShift, transitioning }
 };
 
 async function init() {
@@ -112,6 +113,7 @@ function applyUrlHash() {
     if (found) {
       state.selectedTaskId = found.id;
       state.stepIndex = {};
+      resetAllPracticeSlots({ keepActive: false });
       state.expandedCategories.add(found.category);
       applied = true;
     }
@@ -290,10 +292,177 @@ function getTargetStepSlots(syncAll) {
   return [clamped];
 }
 
+function getPracticeState(slotIdx) {
+  if (!state.practice[slotIdx]) {
+    state.practice[slotIdx] = {
+      active: false,
+      mistakes: 0,
+      hintsUsed: 0,
+      hintRevealed: false,
+      completed: false,
+      armedShift: null,
+      transitioning: false
+    };
+  }
+  return state.practice[slotIdx];
+}
+
+function resetPracticeSlot(slotIdx, { keepActive = false } = {}) {
+  const p = getPracticeState(slotIdx);
+  p.active = Boolean(keepActive);
+  p.mistakes = 0;
+  p.hintsUsed = 0;
+  p.hintRevealed = false;
+  p.completed = false;
+  p.armedShift = null;
+  p.transitioning = false;
+  state.stepIndex[slotIdx] = 0;
+}
+
+function resetAllPracticeSlots({ keepActive = false } = {}) {
+  for (const idx of [0, 1, 2]) {
+    if (state.practice[idx]) {
+      resetPracticeSlot(idx, { keepActive });
+    }
+  }
+}
+
+function getSlotProcedureContext(slotIdx) {
+  if (!state.tasksDoc || !state.selectedTaskId) return null;
+  const task = state.tasksDoc.tasks.find(t => t.id === state.selectedTaskId);
+  if (!task) return null;
+  const calcId = state.activeSlots[slotIdx];
+  const hw = state.hardware[calcId];
+  const proc = (state.procedures[calcId] || {})[task.id];
+  if (!hw || !proc) return null;
+  const view = resolveProcedureView(calcId, slotIdx, task, proc);
+  const curIdx = Math.min(Math.max(0, state.stepIndex[slotIdx] ?? 0), Math.max(0, view.steps.length - 1));
+  return { task, calcId, hw, proc, view, curIdx, activeStep: view.steps[curIdx] };
+}
+
+function advancePracticeStep(slotIdx, totalSteps) {
+  const p = getPracticeState(slotIdx);
+  const curIdx = state.stepIndex[slotIdx] ?? 0;
+  p.hintRevealed = false;
+  p.armedShift = null;
+  p.transitioning = false;
+  if (curIdx + 1 >= totalSteps) {
+    p.completed = true;
+    state.stepIndex[slotIdx] = Math.max(0, totalSteps - 1);
+  } else {
+    state.stepIndex[slotIdx] = curIdx + 1;
+  }
+  renderStage();
+}
+
+function flashPracticeWrong(slotIdx, el) {
+  const p = getPracticeState(slotIdx);
+  p.mistakes += 1;
+  const card = document.querySelector(`.calc-card[data-slot-index="${slotIdx}"]`);
+  if (card) {
+    const mistakeEl = card.querySelector(".practice-mistakes-count");
+    if (mistakeEl) {
+      mistakeEl.textContent = `Mistakes: ${p.mistakes}`;
+      mistakeEl.classList.remove("is-bumped");
+      void mistakeEl.offsetWidth;
+      mistakeEl.classList.add("is-bumped");
+    }
+  }
+  if (el) {
+    const cls = el.classList.contains("soft-slot") ? "soft-flash-wrong" : "key-flash-wrong";
+    el.classList.remove(cls);
+    void el.offsetWidth;
+    el.classList.add(cls);
+  }
+}
+
+function flashPracticeCorrectAndAdvance(slotIdx, el, totalSteps) {
+  const p = getPracticeState(slotIdx);
+  p.transitioning = true;
+  if (el) {
+    const cls = el.classList.contains("soft-slot") ? "soft-flash-correct" : "key-flash-correct";
+    el.classList.remove("key-flash-wrong", "soft-flash-wrong");
+    el.classList.add(cls);
+  }
+  setTimeout(() => {
+    if (!getPracticeState(slotIdx).active) return;
+    advancePracticeStep(slotIdx, totalSteps);
+  }, 210);
+}
+
+function handlePracticeKeyClick(slotIdx, keyObj, cellEl, totalSteps, activeStep) {
+  const p = getPracticeState(slotIdx);
+  if (!p.active || p.completed || p.transitioning || !activeStep) return;
+  state.focusedSlot = slotIdx;
+
+  if (activeStep.type === "key") {
+    if (keyObj.id === activeStep.key_id) {
+      flashPracticeCorrectAndAdvance(slotIdx, cellEl, totalSteps);
+      return;
+    }
+    // Gracefully accept pressing the required shift modifier key first on a combined shift+key step
+    if (activeStep.shift && keyObj.is_shift === activeStep.shift && p.armedShift !== activeStep.shift) {
+      p.armedShift = activeStep.shift;
+      cellEl.classList.add("key-flash-armed");
+      setTimeout(() => {
+        if (getPracticeState(slotIdx).active) renderStage();
+      }, 140);
+      return;
+    }
+    flashPracticeWrong(slotIdx, cellEl);
+    return;
+  }
+
+  if (activeStep.type === "menu_select") {
+    if (activeStep.key_id && keyObj.id === activeStep.key_id) {
+      flashPracticeCorrectAndAdvance(slotIdx, cellEl, totalSteps);
+      return;
+    }
+    flashPracticeWrong(slotIdx, cellEl);
+    return;
+  }
+
+  // On input/note steps, nudge user subtly without penalizing mistakes
+  showToast("Review the input/note prompt and click Continue → (or press Enter / Space).");
+}
+
+function handlePracticeSoftMenuClick(slotIdx, menuIdx, slotEl, totalSteps, activeStep) {
+  const p = getPracticeState(slotIdx);
+  if (!p.active || p.completed || p.transitioning || !activeStep) return;
+  state.focusedSlot = slotIdx;
+
+  if (activeStep.type === "menu_select") {
+    if (menuIdx === activeStep.menu_index) {
+      flashPracticeCorrectAndAdvance(slotIdx, slotEl, totalSteps);
+      return;
+    }
+    flashPracticeWrong(slotIdx, slotEl);
+    return;
+  }
+
+  if (activeStep.type === "key") {
+    flashPracticeWrong(slotIdx, slotEl);
+    return;
+  }
+
+  showToast("Review the input/note prompt and click Continue → (or press Enter / Space).");
+}
+
+function handlePracticeContinue(slotIdx) {
+  const p = getPracticeState(slotIdx);
+  if (!p.active || p.completed || p.transitioning) return;
+  const ctx = getSlotProcedureContext(slotIdx);
+  if (!ctx || !ctx.activeStep) return;
+  if (ctx.activeStep.type !== "input" && ctx.activeStep.type !== "note") return;
+  state.focusedSlot = slotIdx;
+  advancePracticeStep(slotIdx, ctx.view.steps.length);
+}
+
 function stepSlots(delta, { syncAll = false } = {}) {
   const targets = getTargetStepSlots(syncAll);
   let changed = false;
   for (const idx of targets) {
+    if (getPracticeState(idx).active) continue;
     const len = getSlotStepCount(idx);
     if (len <= 0) continue;
     const cur = state.stepIndex[idx] ?? 0;
@@ -310,6 +479,7 @@ function jumpSlots(toEnd, { syncAll = false } = {}) {
   const targets = getTargetStepSlots(syncAll);
   let changed = false;
   for (const idx of targets) {
+    if (getPracticeState(idx).active) continue;
     const len = getSlotStepCount(idx);
     if (len <= 0) continue;
     const cur = state.stepIndex[idx] ?? 0;
@@ -550,6 +720,21 @@ function bindUI() {
     if (e.key === "End") {
       e.preventDefault();
       jumpSlots(true, { syncAll: e.shiftKey });
+      return;
+    }
+
+    if ((e.key === "Enter" || e.key === " ") && !e.target.closest("button, a")) {
+      const candidateSlots = [state.focusedSlot, 0, 1, 2].filter((v, i, a) => v < state.compareCount && a.indexOf(v) === i);
+      for (const sIdx of candidateSlots) {
+        const ps = getPracticeState(sIdx);
+        if (!ps.active || ps.completed) continue;
+        const ctx = getSlotProcedureContext(sIdx);
+        if (ctx && ctx.activeStep && (ctx.activeStep.type === "input" || ctx.activeStep.type === "note")) {
+          e.preventDefault();
+          handlePracticeContinue(sIdx);
+          return;
+        }
+      }
     }
   });
 
@@ -821,6 +1006,7 @@ function renderSidebar({ resetScroll = false } = {}) {
         btn.onclick = () => {
           state.selectedTaskId = t.id;
           state.stepIndex = {}; // reset steppers to step 0
+          resetAllPracticeSlots({ keepActive: false });
           state.expandedCategories.add(category.id);
           syncUrlHash();
           renderSidebar();
@@ -997,9 +1183,16 @@ function renderCalculatorCard(calcId, slotIdx, task) {
   const proc = (state.procedures[calcId] || {})[task.id];
   if (state.stepIndex[slotIdx] === undefined) state.stepIndex[slotIdx] = 0;
 
+  const practice = getPracticeState(slotIdx);
+  const isPractice = Boolean(proc && practice.active);
+  const isCompleted = isPractice && Boolean(practice.completed);
+
   const isFocusedCard = state.compareCount > 1 && !state.syncSteps && state.focusedSlot === slotIdx;
   const card = document.createElement("div");
-  card.className = "calc-card" + (isFocusedCard ? " is-keyboard-focus" : "");
+  card.className = "calc-card" +
+    (isFocusedCard ? " is-keyboard-focus" : "") +
+    (isPractice ? " is-practice-mode" : "") +
+    (isCompleted ? " is-practice-complete" : "");
   card.dataset.slotIndex = String(slotIdx);
   card.addEventListener("pointerdown", () => {
     if (state.focusedSlot !== slotIdx) {
@@ -1024,7 +1217,7 @@ function renderCalculatorCard(calcId, slotIdx, task) {
   select.onchange = (e) => {
     state.focusedSlot = slotIdx;
     state.activeSlots[slotIdx] = e.target.value;
-    state.stepIndex[slotIdx] = 0;
+    resetPracticeSlot(slotIdx, { keepActive: false });
     syncUrlHash();
     renderSidebar();
     renderStage();
@@ -1059,7 +1252,7 @@ function renderCalculatorCard(calcId, slotIdx, task) {
     missing.className = "step-explain";
     missing.innerHTML = `No procedure pack loaded yet for <strong>${task.id}</strong> on ${hw.name}. Drop in a JSON procedure pack to add it!`;
     card.appendChild(missing);
-    card.appendChild(renderKeypad(hw, null, null));
+    card.appendChild(renderKeypad(hw, null, null, null));
     return card;
   }
 
@@ -1071,7 +1264,7 @@ function renderCalculatorCard(calcId, slotIdx, task) {
   const curStepIdx = state.stepIndex[slotIdx];
   const activeStep = steps[curStepIdx] || steps[0];
 
-  // Stepper Controls + Optional Expandable Setup Toggle
+  // Stepper Controls + Practice Mode Toggle + Optional Expandable Setup Toggle
   const stepper = document.createElement("div");
   stepper.className = "stepper-bar";
   const controls = document.createElement("div");
@@ -1084,6 +1277,7 @@ function renderCalculatorCard(calcId, slotIdx, task) {
     canStepPrev = false;
     canStepNext = false;
     for (let idx = 0; idx < state.compareCount; idx++) {
+      if (getPracticeState(idx).active) continue;
       const len = getSlotStepCount(idx);
       if (len <= 0) continue;
       const cur = state.stepIndex[idx] ?? 0;
@@ -1096,7 +1290,8 @@ function renderCalculatorCard(calcId, slotIdx, task) {
   prevBtn.type = "button";
   prevBtn.className = "step-btn";
   prevBtn.textContent = "← Prev";
-  prevBtn.disabled = !canStepPrev;
+  prevBtn.disabled = isPractice || !canStepPrev;
+  if (isPractice) prevBtn.title = "Exit Practice Mode to step freely";
   prevBtn.onclick = () => {
     state.focusedSlot = slotIdx;
     stepSlots(-1, { syncAll: isSyncedMulti });
@@ -1106,13 +1301,28 @@ function renderCalculatorCard(calcId, slotIdx, task) {
   nextBtn.type = "button";
   nextBtn.className = "step-btn";
   nextBtn.textContent = "Next →";
-  nextBtn.disabled = !canStepNext;
+  nextBtn.disabled = isPractice || !canStepNext;
+  if (isPractice) nextBtn.title = "Exit Practice Mode to step freely";
   nextBtn.onclick = () => {
     state.focusedSlot = slotIdx;
     stepSlots(+1, { syncAll: isSyncedMulti });
   };
 
-  controls.append(prevBtn, nextBtn);
+  const practiceBtn = document.createElement("button");
+  practiceBtn.type = "button";
+  practiceBtn.className = "practice-toggle-btn" + (isPractice ? " is-active" : "");
+  practiceBtn.setAttribute("aria-pressed", String(isPractice));
+  practiceBtn.textContent = isPractice ? "🎯 Practicing" : "🎯 Practice";
+  practiceBtn.title = isPractice
+    ? "Exit interactive Keystroke Trainer"
+    : "Start spoiler-free Keystroke Trainer on this calculator";
+  practiceBtn.onclick = () => {
+    state.focusedSlot = slotIdx;
+    resetPracticeSlot(slotIdx, { keepActive: !isPractice });
+    renderStage();
+  };
+
+  controls.append(prevBtn, nextBtn, practiceBtn);
 
   if (view.implementedPrereqs.length > 0) {
     const setupBtn = document.createElement("button");
@@ -1126,7 +1336,11 @@ function renderCalculatorCard(calcId, slotIdx, task) {
       state.focusedSlot = slotIdx;
       const nextOn = !view.setupEnabled;
       state.includeSetup[view.stateKey] = nextOn;
-      state.stepIndex[slotIdx] = nextOn ? 0 : Math.max(0, curStepIdx - view.setupCount);
+      if (isPractice) {
+        resetPracticeSlot(slotIdx, { keepActive: true });
+      } else {
+        state.stepIndex[slotIdx] = nextOn ? 0 : Math.max(0, curStepIdx - view.setupCount);
+      }
       renderStage();
     };
     controls.appendChild(setupBtn);
@@ -1136,7 +1350,9 @@ function renderCalculatorCard(calcId, slotIdx, task) {
 
   const counter = document.createElement("div");
   counter.className = "step-counter";
-  counter.textContent = `Step ${curStepIdx + 1} of ${steps.length}`;
+  counter.textContent = isCompleted
+    ? `✓ ${steps.length} of ${steps.length}`
+    : `Step ${curStepIdx + 1} of ${steps.length}`;
   stepper.appendChild(counter);
   card.appendChild(stepper);
 
@@ -1167,7 +1383,11 @@ function renderCalculatorCard(calcId, slotIdx, task) {
         state.focusedSlot = slotIdx;
         if (isSelected) return;
         state.selectedBranch[view.stateKey] = br.id;
-        state.stepIndex[slotIdx] = view.setupCount + view.sharedCount;
+        if (isPractice) {
+          resetPracticeSlot(slotIdx, { keepActive: true });
+        } else {
+          state.stepIndex[slotIdx] = view.setupCount + view.sharedCount;
+        }
         renderStage();
       };
       tabGroup.appendChild(tab);
@@ -1184,7 +1404,7 @@ function renderCalculatorCard(calcId, slotIdx, task) {
     card.appendChild(forkBar);
   }
 
-  // Step pills (with visual dividers after Setup and at Branch Fork)
+  // Step pills (masked in Practice Mode so learners can't read upcoming answers)
   const strip = document.createElement("div");
   strip.className = "step-strip";
   steps.forEach((s, i) => {
@@ -1204,6 +1424,34 @@ function renderCalculatorCard(calcId, slotIdx, task) {
     }
     const pill = document.createElement("button");
     pill.type = "button";
+
+    if (isPractice) {
+      if (isCompleted || i < curStepIdx) {
+        pill.className = "step-pill is-practice-done" + (s._isSetup ? " type-setup" : "");
+        pill.disabled = true;
+        pill.textContent = `✓ ${formatStepBadge(s, hw)}`;
+      } else if (i === curStepIdx) {
+        pill.className = "step-pill active is-practice-current" +
+          (s._isSetup ? " type-setup" : "") +
+          (s.type === "input" ? " type-input" : "");
+        pill.disabled = true;
+        if (s.type === "input") {
+          pill.textContent = "[Input]";
+        } else if (s.type === "note") {
+          pill.textContent = "[Note]";
+        } else {
+          pill.textContent = `Step ${i + 1}`;
+        }
+      } else {
+        pill.className = "step-pill is-practice-masked";
+        pill.disabled = true;
+        pill.textContent = "•";
+        pill.setAttribute("aria-label", `Step ${i + 1} hidden`);
+      }
+      strip.appendChild(pill);
+      return;
+    }
+
     pill.className = "step-pill" +
       (i === curStepIdx ? " active" : "") +
       (s._isSetup ? " type-setup" : "") +
@@ -1253,22 +1501,160 @@ function renderCalculatorCard(calcId, slotIdx, task) {
   });
   card.appendChild(printStepsList);
 
-  // Explanation box
-  const exp = document.createElement("div");
-  exp.className = "step-explain" + (activeStep._isSetup ? " is-setup" : "");
-  const prefixHtml = activeStep._isSetup
-    ? `<span class="explain-badge badge-setup">Setup · ${activeStep._setupTitle}</span> `
-    : (activeStep._isBranch && view.activeBranch
-      ? `<span class="explain-badge badge-branch">⑂ ${view.activeBranch.label}</span> `
-      : "");
-  exp.innerHTML = `${prefixHtml}<strong>${formatStepBadge(activeStep, hw)}:</strong> ${activeStep.explain || ""}`;
-  card.appendChild(exp);
+  // Prompt Bar / Completion Banner (Practice Mode) OR Normal Explanation Box
+  if (isCompleted) {
+    const banner = document.createElement("div");
+    banner.className = "practice-complete-banner";
 
-  // Physical Keypad + LCD (pass resolved steps so key highlights match active branch + setup)
-  card.appendChild(renderKeypad(hw, { ...proc, steps }, activeStep));
+    const msg = document.createElement("div");
+    msg.className = "practice-complete-msg";
+    const mWord = practice.mistakes === 1 ? "mistake" : "mistakes";
+    const hWord = practice.hintsUsed === 1 ? "hint" : "hints";
+    msg.innerHTML = `<strong>✓ Procedure Complete!</strong> &bull; ${practice.mistakes} ${mWord} &bull; ${practice.hintsUsed} ${hWord}`;
 
-  // Result state & Notes
-  if (view.resultState || view.notes) {
+    const actions = document.createElement("div");
+    actions.className = "practice-complete-actions";
+
+    const retryBtn = document.createElement("button");
+    retryBtn.type = "button";
+    retryBtn.className = "practice-retry-btn";
+    retryBtn.textContent = "↺ Retry Drill";
+    retryBtn.onclick = () => {
+      state.focusedSlot = slotIdx;
+      resetPracticeSlot(slotIdx, { keepActive: true });
+      renderStage();
+    };
+
+    const exitBtn = document.createElement("button");
+    exitBtn.type = "button";
+    exitBtn.className = "practice-exit-btn";
+    exitBtn.textContent = "Exit Practice";
+    exitBtn.onclick = () => {
+      state.focusedSlot = slotIdx;
+      resetPracticeSlot(slotIdx, { keepActive: false });
+      renderStage();
+    };
+
+    actions.append(retryBtn, exitBtn);
+    banner.append(msg, actions);
+    card.appendChild(banner);
+  } else if (isPractice) {
+    const pBar = document.createElement("div");
+    pBar.className = "practice-bar" + (activeStep._isSetup ? " is-setup" : "");
+
+    const topRow = document.createElement("div");
+    topRow.className = "practice-bar-top";
+
+    const statusEl = document.createElement("div");
+    statusEl.className = "practice-status";
+    const prefixHtml = activeStep._isSetup
+      ? `<span class="explain-badge badge-setup">Setup · ${activeStep._setupTitle}</span> `
+      : (activeStep._isBranch && view.activeBranch
+        ? `<span class="explain-badge badge-branch">⑂ ${view.activeBranch.label}</span> `
+        : "");
+    let promptText = "Press the next key on the keypad...";
+    if (activeStep.type === "key") {
+      if (practice.armedShift) {
+        const layerLabel = hw.shift_layers?.[practice.armedShift]?.label || practice.armedShift;
+        promptText = `<strong>${layerLabel}</strong> armed — now press the function key on the keypad...`;
+      } else {
+        promptText = "Press the next key on the keypad...";
+      }
+    } else if (activeStep.type === "menu_select") {
+      promptText = hw.display?.is_touchscreen
+        ? "Tap the next soft-menu button on the touchscreen..."
+        : "Click the next soft-menu option (or press its soft key)...";
+    } else if (activeStep.type === "input") {
+      promptText = `<strong>Input:</strong> ${activeStep.label}`;
+    } else if (activeStep.type === "note") {
+      promptText = `<strong>${activeStep.label || "Note"}</strong>`;
+    }
+    statusEl.innerHTML = `${prefixHtml}${promptText}`;
+
+    const rightControls = document.createElement("div");
+    rightControls.className = "practice-controls";
+
+    const mistakesBadge = document.createElement("span");
+    mistakesBadge.className = "practice-mistakes-count" + (practice.mistakes > 0 ? " has-mistakes" : "");
+    mistakesBadge.textContent = `Mistakes: ${practice.mistakes}`;
+
+    const hintBtn = document.createElement("button");
+    hintBtn.type = "button";
+    hintBtn.className = "practice-hint-btn" + (practice.hintRevealed ? " is-revealed" : "");
+    hintBtn.textContent = practice.hintRevealed ? "💡 Hint Shown" : "💡 Hint";
+    hintBtn.title = "Reveal this step's explanation and highlight the target key";
+    hintBtn.onclick = () => {
+      state.focusedSlot = slotIdx;
+      if (!practice.hintRevealed) {
+        practice.hintRevealed = true;
+        practice.hintsUsed += 1;
+        renderStage();
+      }
+    };
+
+    const resetBtn = document.createElement("button");
+    resetBtn.type = "button";
+    resetBtn.className = "practice-reset-btn";
+    resetBtn.textContent = "↺ Reset";
+    resetBtn.title = "Restart this drill from Step 1";
+    resetBtn.onclick = () => {
+      state.focusedSlot = slotIdx;
+      resetPracticeSlot(slotIdx, { keepActive: true });
+      renderStage();
+    };
+
+    rightControls.append(mistakesBadge, hintBtn, resetBtn);
+    topRow.append(statusEl, rightControls);
+    pBar.appendChild(topRow);
+
+    if (activeStep.type === "input" || activeStep.type === "note") {
+      const actionRow = document.createElement("div");
+      actionRow.className = "practice-action-row";
+
+      const actionNote = document.createElement("span");
+      actionNote.className = "practice-action-hint";
+      actionNote.textContent = activeStep.type === "input"
+        ? "Enter this value on your calculator, then continue."
+        : (activeStep.explain || "Acknowledge this note to continue.");
+
+      const contBtn = document.createElement("button");
+      contBtn.type = "button";
+      contBtn.className = "practice-continue-btn";
+      contBtn.textContent = "Continue →";
+      contBtn.onclick = () => handlePracticeContinue(slotIdx);
+
+      actionRow.append(actionNote, contBtn);
+      pBar.appendChild(actionRow);
+    }
+
+    if (practice.hintRevealed) {
+      const hintBox = document.createElement("div");
+      hintBox.className = "practice-hint-box";
+      hintBox.innerHTML = `<strong>💡 Hint (${formatStepBadge(activeStep, hw)}):</strong> ${activeStep.explain || ""}`;
+      pBar.appendChild(hintBox);
+    }
+
+    card.appendChild(pBar);
+  } else {
+    const exp = document.createElement("div");
+    exp.className = "step-explain" + (activeStep._isSetup ? " is-setup" : "");
+    const prefixHtml = activeStep._isSetup
+      ? `<span class="explain-badge badge-setup">Setup · ${activeStep._setupTitle}</span> `
+      : (activeStep._isBranch && view.activeBranch
+        ? `<span class="explain-badge badge-branch">⑂ ${view.activeBranch.label}</span> `
+        : "");
+    exp.innerHTML = `${prefixHtml}<strong>${formatStepBadge(activeStep, hw)}:</strong> ${activeStep.explain || ""}`;
+    card.appendChild(exp);
+  }
+
+  // Physical Keypad + LCD (spoiler-free & clickable when Practice Mode is ON)
+  const practiceCtx = isPractice
+    ? { slotIdx, practice, curStepIdx, steps, activeStep }
+    : null;
+  card.appendChild(renderKeypad(hw, { ...proc, steps }, activeStep, practiceCtx));
+
+  // Result state & Notes (hidden while actively practicing to avoid spoilers; revealed on completion)
+  if ((!isPractice || isCompleted) && (view.resultState || view.notes)) {
     const meta = document.createElement("div");
     meta.className = "meta-box";
     let html = "";
@@ -1283,8 +1669,8 @@ function renderCalculatorCard(calcId, slotIdx, task) {
     card.appendChild(meta);
   }
 
-  // Hidden Register Map
-  if (hw.register_map && hw.register_map.length > 0) {
+  // Hidden Register Map (revealed in Learn Mode or upon Practice completion)
+  if ((!isPractice || isCompleted) && hw.register_map && hw.register_map.length > 0) {
     const usedRegs = new Set(view.hiddenRegistersUsed || []);
     const regBox = document.createElement("div");
     regBox.className = "meta-box";
@@ -1401,7 +1787,7 @@ function computeActiveAnnunciators(hw, activeStep, previewText) {
   return active;
 }
 
-function renderLcdDisplay(hw, activeStep) {
+function renderLcdDisplay(hw, activeStep, practiceCtx = null) {
   const disp = hw.display || {};
   const fontStyle = disp.font_style || disp.type || "7-segment";
   const lineCount = Math.max(1, Number(disp.lines) || 1);
@@ -1409,7 +1795,30 @@ function renderLcdDisplay(hw, activeStep) {
   const textAlign = disp.text_align || defaultAlign;
   const isTouchscreen = Boolean(disp.is_touchscreen);
   const palette = (disp.palette && typeof disp.palette === "object") ? disp.palette : null;
-  const previewText = (activeStep && activeStep.lcd_preview) ? activeStep.lcd_preview : (disp.default_text || "0.0000");
+
+  const isPractice = Boolean(practiceCtx && practiceCtx.practice?.active);
+  const isCompleted = isPractice && Boolean(practiceCtx.practice.completed);
+  const prevStep = (isPractice && !isCompleted && practiceCtx.curStepIdx > 0)
+    ? practiceCtx.steps[practiceCtx.curStepIdx - 1]
+    : null;
+
+  let previewText;
+  let annStep = activeStep;
+  if (isPractice) {
+    if (isCompleted) {
+      const lastStep = practiceCtx.steps[practiceCtx.steps.length - 1];
+      previewText = (lastStep && lastStep.lcd_preview) ? lastStep.lcd_preview : (disp.default_text || "0.0000");
+      annStep = lastStep;
+    } else if (prevStep && prevStep.lcd_preview) {
+      previewText = prevStep.lcd_preview;
+      annStep = practiceCtx.practice.armedShift ? { shift: practiceCtx.practice.armedShift } : prevStep;
+    } else {
+      previewText = disp.default_text || "0.0000";
+      annStep = practiceCtx.practice.armedShift ? { shift: practiceCtx.practice.armedShift } : null;
+    }
+  } else {
+    previewText = (activeStep && activeStep.lcd_preview) ? activeStep.lcd_preview : (disp.default_text || "0.0000");
+  }
 
   const lcd = document.createElement("div");
   lcd.className = "lcd";
@@ -1435,7 +1844,7 @@ function renderLcdDisplay(hw, activeStep) {
   const anns = Array.isArray(disp.annunciators) ? disp.annunciators : [];
   let annBar = null;
   if (anns.length > 0 || isTouchscreen) {
-    const lit = computeActiveAnnunciators(hw, activeStep, previewText);
+    const lit = computeActiveAnnunciators(hw, annStep, previewText);
     annBar = document.createElement("div");
     annBar.className = "lcd-annunciators " + (fontStyle === "7-segment" ? "pos-bottom" : "pos-top");
     for (const ann of anns) {
@@ -1481,12 +1890,46 @@ function renderLcdDisplay(hw, activeStep) {
   if (disp.has_soft_menus) {
     const menuBar = document.createElement("div");
     menuBar.className = "lcd-softmenu";
-    const row = (activeStep && activeStep.menu_row) ? activeStep.menu_row : ["", "", "", "", "", ""];
+    let row = ["", "", "", "", "", ""];
+    if (isPractice) {
+      if (isCompleted) {
+        const lastStep = practiceCtx.steps[practiceCtx.steps.length - 1];
+        row = (lastStep && lastStep.menu_row) ? lastStep.menu_row : row;
+      } else if (activeStep && activeStep.type === "menu_select" && activeStep.menu_row) {
+        row = activeStep.menu_row;
+      } else if (prevStep && prevStep.menu_row) {
+        row = prevStep.menu_row;
+      } else if (activeStep && activeStep.menu_row) {
+        row = activeStep.menu_row;
+      }
+    } else {
+      row = (activeStep && activeStep.menu_row) ? activeStep.menu_row : row;
+    }
+
+    const showTargetHighlight = !isPractice || (!isCompleted && Boolean(practiceCtx.practice.hintRevealed));
+    const isInteractive = isPractice && !isCompleted;
+
     for (let i = 0; i < (disp.soft_menu_slots || 6); i++) {
       const slot = document.createElement("div");
-      const isTarget = activeStep && activeStep.type === "menu_select" && activeStep.menu_index === i;
-      slot.className = "soft-slot" + (isTarget ? " active-menu" : "");
+      const isTarget = showTargetHighlight && activeStep && activeStep.type === "menu_select" && activeStep.menu_index === i;
+      slot.className = "soft-slot" +
+        (isTarget ? " active-menu" : "") +
+        (isInteractive ? " is-practice-clickable" : "");
+      slot.dataset.menuIndex = String(i);
       slot.textContent = row[i] || "·";
+      if (isInteractive) {
+        slot.setAttribute("role", "button");
+        slot.setAttribute("tabindex", "0");
+        slot.onclick = () => {
+          handlePracticeSoftMenuClick(practiceCtx.slotIdx, i, slot, practiceCtx.steps.length, activeStep);
+        };
+        slot.onkeydown = (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            handlePracticeSoftMenuClick(practiceCtx.slotIdx, i, slot, practiceCtx.steps.length, activeStep);
+          }
+        };
+      }
       menuBar.appendChild(slot);
     }
     lcd.appendChild(menuBar);
@@ -1495,21 +1938,26 @@ function renderLcdDisplay(hw, activeStep) {
   return lcd;
 }
 
-function renderKeypad(hw, proc, activeStep) {
+function renderKeypad(hw, proc, activeStep, practiceCtx = null) {
   const dims = hw.dimensions || {};
   const orientation = dims.orientation ||
     (dims.width_mm && dims.height_mm && dims.width_mm > dims.height_mm ? "landscape" : "portrait");
   const defaultMaxWidth = orientation === "landscape" ? 640 : 390;
   const maxWidthPx = dims.max_width_px || defaultMaxWidth;
 
+  const isPractice = Boolean(practiceCtx && practiceCtx.practice?.active);
+  const isCompleted = isPractice && Boolean(practiceCtx.practice.completed);
+  const isInteractive = isPractice && !isCompleted;
+  const showHintTarget = isInteractive && Boolean(practiceCtx.practice.hintRevealed);
+
   const chassis = document.createElement("div");
-  chassis.className = "chassis";
+  chassis.className = "chassis" + (isInteractive ? " is-practice-active" : "");
   chassis.dataset.orientation = orientation;
   chassis.style.background = hw.theme.body_bg;
   chassis.style.maxWidth = `${maxWidthPx}px`;
 
   // Authentic Machine-Representative LCD Display
-  chassis.appendChild(renderLcdDisplay(hw, activeStep));
+  chassis.appendChild(renderLcdDisplay(hw, activeStep, practiceCtx));
 
   // Keys Grid — scale row height proportionally to the capped chassis width
   const keypad = document.createElement("div");
@@ -1526,15 +1974,22 @@ function renderKeypad(hw, proc, activeStep) {
 
   for (const k of hw.keys) {
     const cell = document.createElement("div");
-    cell.className = "key-cell";
+    cell.className = "key-cell" + (isInteractive ? " is-practice-clickable" : "");
+    cell.dataset.keyId = k.id;
     if (k.style) cell.classList.add(`key-style-${k.style}`);
     cell.style.background = hw.theme.key_bg;
     cell.style.color = hw.theme.key_text;
     cell.style.gridRow = `${k.row} / span ${k.row_span || 1}`;
     cell.style.gridColumn = `${k.col} / span ${k.col_span || 1}`;
 
-    if (allUsedKeys.has(k.id)) cell.classList.add("key-highlight-used");
-    if (activeStep && activeStep.key_id === k.id) cell.classList.add("key-highlight-active");
+    if (!isPractice) {
+      if (allUsedKeys.has(k.id)) cell.classList.add("key-highlight-used");
+      if (activeStep && activeStep.key_id === k.id) cell.classList.add("key-highlight-active");
+    } else if (showHintTarget && activeStep && activeStep.key_id === k.id) {
+      cell.classList.add("key-highlight-active");
+    } else if (isInteractive && practiceCtx.practice.armedShift && k.is_shift === practiceCtx.practice.armedShift) {
+      cell.classList.add("key-flash-armed");
+    }
 
     const aboveItems = [];
     let belowText = "", belowColor = "#38bdf8";
@@ -1566,6 +2021,21 @@ function renderKeypad(hw, proc, activeStep) {
       <div class="key-main">${k.label}</div>
       ${bottomHtml}
     `;
+
+    if (isInteractive) {
+      cell.setAttribute("role", "button");
+      cell.setAttribute("tabindex", "0");
+      cell.onclick = () => {
+        handlePracticeKeyClick(practiceCtx.slotIdx, k, cell, practiceCtx.steps.length, activeStep);
+      };
+      cell.onkeydown = (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          handlePracticeKeyClick(practiceCtx.slotIdx, k, cell, practiceCtx.steps.length, activeStep);
+        }
+      };
+    }
+
     keypad.appendChild(cell);
   }
 

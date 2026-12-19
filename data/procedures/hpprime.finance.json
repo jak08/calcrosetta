@@ -12,7 +12,14 @@
           "key_id": "APPS",
           "explain": "Press Apps and tap Finance to open the Finance app (Ch. 20, p. 334).",
           "lcd_preview": "Finance — TVM\n  N:       60     P/YR: 12\n  I%/YR:  5.5     C/YR: 12\n  PV:   16500     End\n  PMT: -315.17    FV: 0",
-          "menu_row": ["Edit", "Amort", "", "", "", "Solve"]
+          "menu_row": [
+            "Edit",
+            "Amort",
+            "",
+            "",
+            "",
+            "Solve"
+          ]
         },
         {
           "type": "key",
@@ -21,63 +28,117 @@
           "function": "Clear",
           "explain": "Press Shift Esc (Clear) inside Finance Numeric view to reset all TVM fields back to defaults (N=0, I%/YR=0, PV=0, PMT=0, FV=0, P/YR=12, C/YR=12, End) (p. 336).",
           "lcd_preview": "Reset TVM values to defaults?\n  N=0  I%/YR=0  PV=0\n  PMT=0  FV=0  P/YR=12  C/YR=12\n\nTap OK to confirm.",
-          "menu_row": ["", "", "", "", "Cancel", "OK"]
+          "menu_row": [
+            "",
+            "",
+            "",
+            "",
+            "Cancel",
+            "OK"
+          ]
         },
         {
           "type": "menu_select",
           "menu_label": "OK",
           "menu_index": 5,
-          "menu_row": ["", "", "", "", "Cancel", "OK"],
+          "menu_row": [
+            "",
+            "",
+            "",
+            "",
+            "Cancel",
+            "OK"
+          ],
           "explain": "Tap OK (slot 5) to confirm clearing all financial fields cleanly.",
           "lcd_preview": "Finance — TVM\n  N:        0     P/YR: 12\n  I%/YR:    0     C/YR: 12\n  PV:       0     End\n  PMT:      0     FV: 0"
         }
       ],
-      "result_state": { "TVM Fields": "Reset to 0 (P/YR = 12, C/YR = 12, End)" },
-      "hidden_registers_used": ["A–Z"],
+      "result_state": {
+        "TVM Fields": "Reset to 0 (P/YR = 12, C/YR = 12, End)"
+      },
+      "hidden_registers_used": [
+        "A–Z"
+      ],
       "notes": "Cash-flow sign convention: money received (inflow) is positive (+); money paid out (outflow) is negative (− via +/−), p. 336."
     },
     {
       "task_id": "finance.tvm_payment",
       "prerequisites": "Clear old TVM values first; remember outflows are negative (−) and inflows are positive (+).",
-      "prerequisite_task_ids": ["finance.tvm_clear"],
+      "prerequisite_task_ids": [
+        "finance.tvm_clear"
+      ],
       "steps": [
         {
           "type": "key",
           "key_id": "APPS",
           "explain": "Press Apps → Finance, ensure Method is TVM (Symb view if needed), and open Numeric view (p. 336).",
           "lcd_preview": "Finance — TVM\n  N:        0     P/YR: 12\n  I%/YR:    0     C/YR: 12\n  PV:       0     End\n  PMT:      0     FV: 0",
-          "menu_row": ["Edit", "Amort", "", "", "", "Solve"]
+          "menu_row": [
+            "Edit",
+            "Amort",
+            "",
+            "",
+            "",
+            "Solve"
+          ]
         },
         {
           "type": "input",
           "label": "N=60 (5*12), I%/YR=5.5, PV=16500, FV=0, P/YR=12",
           "explain": "Enter N (you can type 5*12 and press Enter!), annual rate I%/YR (5.5), loan amount PV (16500), FV (0), and P/YR = C/YR = 12 (pp. 336–337).",
           "lcd_preview": "Finance — TVM\n  N:       60     P/YR: 12\n  I%/YR:  5.5     C/YR: 12\n  PV:   16500     End\n▸ PMT:      0     FV: 0",
-          "menu_row": ["Edit", "Amort", "", "", "", "Solve"]
+          "menu_row": [
+            "Edit",
+            "Amort",
+            "",
+            "",
+            "",
+            "Solve"
+          ]
         },
         {
           "type": "menu_select",
           "menu_label": "Solve",
           "menu_index": 5,
-          "menu_row": ["Edit", "Amort", "", "", "", "Solve"],
+          "menu_row": [
+            "Edit",
+            "Amort",
+            "",
+            "",
+            "",
+            "Solve"
+          ],
           "explain": "Highlight PMT and tap Solve (slot 5). HP Prime computes PMT = −315.17 (negative = monthly cash outflow, p. 337).",
           "lcd_preview": "Finance — TVM\n  N:       60     P/YR: 12\n  I%/YR:  5.5     C/YR: 12\n  PV:   16500     End\n▸ PMT: -315.17    FV: 0"
         }
       ],
-      "result_state": { "PMT": "−315.17 per month (for $16,500 over 5 yrs at 5.5%)" },
-      "hidden_registers_used": ["Ans"]
+      "result_state": {
+        "PMT": "−315.17 per month (for $16,500 over 5 yrs at 5.5%)"
+      },
+      "hidden_registers_used": [
+        "Ans"
+      ]
     },
     {
       "task_id": "finance.tvm_pv_fv",
       "prerequisites": "Open Finance app in TVM mode and clear previous values.",
-      "prerequisite_task_ids": ["finance.tvm_clear"],
+      "prerequisite_task_ids": [
+        "finance.tvm_clear"
+      ],
       "steps": [
         {
           "type": "key",
           "key_id": "APPS",
           "explain": "Press Apps → Finance (TVM Numeric view) and set P/YR and C/YR compounding frequency (p. 338).",
           "lcd_preview": "Finance — TVM\n  N:        0     P/YR: 12\n  I%/YR:    0     C/YR: 12\n  PV:       0     End\n  PMT:      0     FV: 0",
-          "menu_row": ["Edit", "Amort", "", "", "", "Solve"]
+          "menu_row": [
+            "Edit",
+            "Amort",
+            "",
+            "",
+            "",
+            "Solve"
+          ]
         }
       ],
       "branches": [
@@ -91,18 +152,34 @@
               "label": "N=120, I%/YR=6, PV=-10000, PMT=-200, P/YR=12",
               "explain": "Enter N (10*12), I%/YR (6), initial deposit PV (−10000), monthly deposit PMT (−200), then highlight FV.",
               "lcd_preview": "Finance — TVM\n  N:      120     P/YR: 12\n  I%/YR:    6     C/YR: 12\n  PV:  -10000     End\n  PMT:   -200   ▸ FV: 0",
-              "menu_row": ["Edit", "Amort", "", "", "", "Solve"]
+              "menu_row": [
+                "Edit",
+                "Amort",
+                "",
+                "",
+                "",
+                "Solve"
+              ]
             },
             {
               "type": "menu_select",
               "menu_label": "Solve",
               "menu_index": 5,
-              "menu_row": ["Edit", "Amort", "", "", "", "Solve"],
+              "menu_row": [
+                "Edit",
+                "Amort",
+                "",
+                "",
+                "",
+                "Solve"
+              ],
               "explain": "Tap Solve (slot 5) with FV highlighted to compute the future balance (+50,969.84).",
               "lcd_preview": "Finance — TVM\n  N:      120     P/YR: 12\n  I%/YR:    6     C/YR: 12\n  PV:  -10000     End\n  PMT:   -200   ▸ FV: 50969.84"
             }
           ],
-          "result_state": { "FV": "+50,969.84" }
+          "result_state": {
+            "FV": "+50,969.84"
+          }
         },
         {
           "id": "solve_pv",
@@ -114,33 +191,60 @@
               "label": "N=60, I%/YR=7, PMT=-500, FV=0, P/YR=12",
               "explain": "Enter N, I%/YR, PMT, and FV, highlight PV, and tap Solve (slot 5).",
               "lcd_preview": "Finance — TVM\n  N:       60     P/YR: 12\n  I%/YR:    7     C/YR: 12\n▸ PV: 25250.99    End\n  PMT:   -500     FV: 0",
-              "menu_row": ["Edit", "Amort", "", "", "", "Solve"]
+              "menu_row": [
+                "Edit",
+                "Amort",
+                "",
+                "",
+                "",
+                "Solve"
+              ]
             },
             {
               "type": "menu_select",
               "menu_label": "Solve",
               "menu_index": 5,
-              "menu_row": ["Edit", "Amort", "", "", "", "Solve"],
+              "menu_row": [
+                "Edit",
+                "Amort",
+                "",
+                "",
+                "",
+                "Solve"
+              ],
               "explain": "Tap Solve (slot 5) to compute the maximum affordable principal PV (+25,250.99).",
               "lcd_preview": "Finance — TVM\n  N:       60     P/YR: 12\n  I%/YR:    7     C/YR: 12\n▸ PV: 25250.99    End\n  PMT:   -500     FV: 0"
             }
           ],
-          "result_state": { "PV": "+25,250.99" }
+          "result_state": {
+            "PV": "+25,250.99"
+          }
         }
       ],
-      "hidden_registers_used": ["Ans"]
+      "hidden_registers_used": [
+        "Ans"
+      ]
     },
     {
       "task_id": "finance.tvm_n_and_i",
       "prerequisites": "Enter opposite signs for inflows (+) and outflows (−) so a real financial solution exists.",
-      "prerequisite_task_ids": ["finance.tvm_clear"],
+      "prerequisite_task_ids": [
+        "finance.tvm_clear"
+      ],
       "steps": [
         {
           "type": "key",
           "key_id": "APPS",
           "explain": "Press Apps → Finance (TVM Numeric view) (p. 339).",
           "lcd_preview": "Finance — TVM\n  N:        0     P/YR: 12\n  I%/YR:    0     C/YR: 12\n  PV:       0     End\n  PMT:      0     FV: 0",
-          "menu_row": ["Edit", "Amort", "", "", "", "Solve"]
+          "menu_row": [
+            "Edit",
+            "Amort",
+            "",
+            "",
+            "",
+            "Solve"
+          ]
         }
       ],
       "branches": [
@@ -154,18 +258,34 @@
               "label": "I%/YR=6, PV=20000, PMT=-450, FV=0, P/YR=12",
               "explain": "Enter I%/YR, PV (+20000), PMT (−450), and FV (0), then highlight N.",
               "lcd_preview": "Finance — TVM\n▸ N:   50.45      P/YR: 12\n  I%/YR:    6     C/YR: 12\n  PV:   20000     End\n  PMT:   -450     FV: 0",
-              "menu_row": ["Edit", "Amort", "", "", "", "Solve"]
+              "menu_row": [
+                "Edit",
+                "Amort",
+                "",
+                "",
+                "",
+                "Solve"
+              ]
             },
             {
               "type": "menu_select",
               "menu_label": "Solve",
               "menu_index": 5,
-              "menu_row": ["Edit", "Amort", "", "", "", "Solve"],
+              "menu_row": [
+                "Edit",
+                "Amort",
+                "",
+                "",
+                "",
+                "Solve"
+              ],
               "explain": "Tap Solve (slot 5) on N to compute exact fractional periods (50.45 months).",
               "lcd_preview": "Finance — TVM\n▸ N: 50.4508      P/YR: 12\n  I%/YR:    6     C/YR: 12\n  PV:   20000     End\n  PMT:   -450     FV: 0"
             }
           ],
-          "result_state": { "N": "50.45 periods (months)" }
+          "result_state": {
+            "N": "50.45 periods (months)"
+          }
         },
         {
           "id": "solve_rate_iyr",
@@ -177,21 +297,39 @@
               "label": "N=60, PV=15000, PMT=-300, FV=0, P/YR=12",
               "explain": "Enter N (60), PV (+15000), PMT (−300), and FV (0), highlight I%/YR, and tap Solve (slot 5).",
               "lcd_preview": "Finance — TVM\n  N:       60     P/YR: 12\n▸ I%/YR: 7.42     C/YR: 12\n  PV:   15000     End\n  PMT:   -300     FV: 0",
-              "menu_row": ["Edit", "Amort", "", "", "", "Solve"]
+              "menu_row": [
+                "Edit",
+                "Amort",
+                "",
+                "",
+                "",
+                "Solve"
+              ]
             },
             {
               "type": "menu_select",
               "menu_label": "Solve",
               "menu_index": 5,
-              "menu_row": ["Edit", "Amort", "", "", "", "Solve"],
+              "menu_row": [
+                "Edit",
+                "Amort",
+                "",
+                "",
+                "",
+                "Solve"
+              ],
               "explain": "Tap Solve (slot 5) on I%/YR to compute the nominal annual rate (7.4201%/yr).",
               "lcd_preview": "Finance — TVM\n  N:       60     P/YR: 12\n▸ I%/YR: 7.4201   C/YR: 12\n  PV:   15000     End\n  PMT:   -300     FV: 0"
             }
           ],
-          "result_state": { "I%/YR": "7.4201% nominal annual rate" }
+          "result_state": {
+            "I%/YR": "7.4201% nominal annual rate"
+          }
         }
       ],
-      "hidden_registers_used": ["Ans"]
+      "hidden_registers_used": [
+        "Ans"
+      ]
     },
     {
       "task_id": "finance.tvm_beg_end",
@@ -202,7 +340,14 @@
           "key_id": "APPS",
           "explain": "Press Apps → Finance (TVM Numeric view) and highlight the End / Beg payment timing field (p. 339).",
           "lcd_preview": "Finance — TVM\n  N:       60     P/YR: 12\n  I%/YR:  5.5     C/YR: 12\n  PV:   16500   ▸ [End]\n  PMT: -315.17    FV: 0",
-          "menu_row": ["Choose", "Amort", "", "", "", "Solve"]
+          "menu_row": [
+            "Choose",
+            "Amort",
+            "",
+            "",
+            "",
+            "Solve"
+          ]
         }
       ],
       "branches": [
@@ -215,12 +360,21 @@
               "type": "menu_select",
               "menu_label": "Choose",
               "menu_index": 0,
-              "menu_row": ["Choose", "Amort", "", "", "", "Solve"],
+              "menu_row": [
+                "Choose",
+                "Amort",
+                "",
+                "",
+                "",
+                "Solve"
+              ],
               "explain": "Tap Choose (slot 0) on the End/Beg field (or tap directly on the touchscreen) and pick Beg.",
               "lcd_preview": "Payment Timing:\n  1 End\n▸ 2 Beg\n\nPayments occur at period start."
             }
           ],
-          "result_state": { "Timing": "Beg (Annuity Due)" }
+          "result_state": {
+            "Timing": "Beg (Annuity Due)"
+          }
         },
         {
           "id": "set_end_mode",
@@ -231,36 +385,62 @@
               "type": "menu_select",
               "menu_label": "Choose",
               "menu_index": 0,
-              "menu_row": ["Choose", "Amort", "", "", "", "Solve"],
+              "menu_row": [
+                "Choose",
+                "Amort",
+                "",
+                "",
+                "",
+                "Solve"
+              ],
               "explain": "Tap Choose (slot 0) on the timing field and select End (default).",
               "lcd_preview": "Payment Timing:\n▸ 1 End\n  2 Beg\n\nPayments occur at period end."
             }
           ],
-          "result_state": { "Timing": "End (Ordinary Annuity)" }
+          "result_state": {
+            "Timing": "End (Ordinary Annuity)"
+          }
         }
       ],
-      "hidden_registers_used": ["Ans"]
+      "hidden_registers_used": [
+        "Ans"
+      ]
     },
     {
       "task_id": "finance.amortization",
       "prerequisites": "TVM loan parameters (N, I%/YR, PV, PMT, FV, P/YR) already entered or solved in the Finance app.",
-      "prerequisite_task_ids": ["finance.tvm_payment"],
+      "prerequisite_task_ids": [
+        "finance.tvm_payment"
+      ],
       "steps": [
         {
           "type": "key",
           "key_id": "APPS",
           "explain": "Inside Finance → TVM Numeric view with your loan solved, set Group Size (e.g., 12 payments = 1 year) if you want annual subtotals (p. 342).",
           "lcd_preview": "Finance — TVM\n  N:      360     P/YR: 12\n  I%/YR:  6.0     Group: 12\n  PV:  150000     End\n  PMT: -899.33    FV: 0",
-          "menu_row": ["Edit", "Amort", "", "", "", "Solve"]
+          "menu_row": [
+            "Edit",
+            "Amort",
+            "",
+            "",
+            "",
+            "Solve"
+          ]
         },
         {
           "type": "menu_select",
           "menu_label": "Amort",
           "menu_index": 1,
-          "menu_row": ["Edit", "Amort", "", "", "", "Solve"],
+          "menu_row": [
+            "Edit",
+            "Amort",
+            "",
+            "",
+            "",
+            "Solve"
+          ],
           "explain": "Tap Amort (slot 1) to generate the period-by-period Amortization Table showing Principal, Interest, and Remaining Balance for every group (p. 342).",
-          "lcd_preview": "Amortization Table (Group = 12)\n  Grp |  Principal |  Interest  |  Balance\n   1  |  -1841.39  |  -8950.57  | 148158.61\n   2  |  -1954.96  |  -8837.00  | 146203.65\n   3  |  -2075.54  |  -8716.42  | 144128.11",
-          "menu_row": ["", "", "", "", "", "OK"]
+          "lcd_preview": "Amortization Table (Group = 12)\n  Grp |  Principal |  Interest  |  Balance\n   1  |  -1841.39  |  -8950.57  | 148158.61\n   2  |  -1954.96  |  -8837.00  | 146203.65\n   3  |  -2075.54  |  -8716.42  | 144128.11"
         }
       ],
       "branches": [
@@ -276,7 +456,9 @@
               "lcd_preview": "Amortization Table (Group = 12)\n  Grp |  Principal |  Interest  |  Balance\n   5  |  -2339.46  |  -8452.50  | 139660.77\n  10  |  -3155.57  |  -7636.39  | 125537.70"
             }
           ],
-          "result_state": { "Schedule": "Principal, Interest & Balance per payment group" }
+          "result_state": {
+            "Schedule": "Principal, Interest & Balance per payment group"
+          }
         },
         {
           "id": "amort_graph",
@@ -288,18 +470,31 @@
               "key_id": "PLOT",
               "explain": "Press Plot from TVM to display the color Amortization Graph comparing Principal and Interest per period; trace with ◀/▶ (p. 343).",
               "lcd_preview": "Finance — Amortization Graph\n  [Stacked bar chart: Principal vs\n   Interest across payment groups]\n  Grp 1: Prin=-1841  Int=-8951",
-              "menu_row": ["Zoom", "Trace", "Go To", "", "", "Menu"]
+              "menu_row": [
+                "Zoom",
+                "Trace",
+                "Go To",
+                "",
+                "",
+                "Menu"
+              ]
             }
           ],
-          "result_state": { "Plot": "Interactive color Principal vs. Interest chart" }
+          "result_state": {
+            "Plot": "Interactive color Principal vs. Interest chart"
+          }
         }
       ],
-      "hidden_registers_used": ["Ans"]
+      "hidden_registers_used": [
+        "Ans"
+      ]
     },
     {
       "task_id": "finance.balloon_and_deferred",
       "prerequisites": "In Finance → TVM Numeric view; enter a non-zero FV for balloon loans or solve in two stages for deferred annuities.",
-      "prerequisite_task_ids": ["finance.tvm_clear"],
+      "prerequisite_task_ids": [
+        "finance.tvm_clear"
+      ],
       "steps": [],
       "branches": [
         {
@@ -312,25 +507,49 @@
               "label": "Stage 1: N=360, I%/YR=6.5, PV=150000, FV=0 → Solve PMT",
               "explain": "In Finance → TVM, solve for the 30-year monthly payment first (PMT = −948.10, p. 341).",
               "lcd_preview": "Finance — TVM (Stage 1)\n  N:      360     P/YR: 12\n  I%/YR:  6.5     C/YR: 12\n  PV:  150000     End\n▸ PMT: -948.10    FV: 0",
-              "menu_row": ["Edit", "Amort", "", "", "", "Solve"]
+              "menu_row": [
+                "Edit",
+                "Amort",
+                "",
+                "",
+                "",
+                "Solve"
+              ]
             },
             {
               "type": "input",
               "label": "Stage 2: Set N=120 (10*12), highlight FV → Solve",
               "explain": "Change N to 120 (10 years), leave PMT at −948.10, highlight FV, and tap Solve (slot 5) to find the balloon balance due (p. 341).",
               "lcd_preview": "Finance — TVM (Stage 2 Balloon)\n  N:      120     P/YR: 12\n  I%/YR:  6.5     C/YR: 12\n  PV:  150000     End\n  PMT: -948.10  ▸ FV: -125836.31",
-              "menu_row": ["Edit", "Amort", "", "", "", "Solve"]
+              "menu_row": [
+                "Edit",
+                "Amort",
+                "",
+                "",
+                "",
+                "Solve"
+              ]
             },
             {
               "type": "menu_select",
               "menu_label": "Solve",
               "menu_index": 5,
-              "menu_row": ["Edit", "Amort", "", "", "", "Solve"],
+              "menu_row": [
+                "Edit",
+                "Amort",
+                "",
+                "",
+                "",
+                "Solve"
+              ],
               "explain": "Tap Solve (slot 5) on FV. The negative FV (−125,836.31) is the lump-sum balloon payoff owed after 10 years.",
               "lcd_preview": "Finance — TVM\n  Balloon Payoff at Year 10:\n  FV = -125,836.31"
             }
           ],
-          "result_state": { "PMT": "−948.10/mo", "Balloon FV": "−125,836.31 at Year 10" }
+          "result_state": {
+            "PMT": "−948.10/mo",
+            "Balloon FV": "−125,836.31 at Year 10"
+          }
         },
         {
           "id": "deferred_annuity",
@@ -344,10 +563,14 @@
               "lcd_preview": "Finance — TVM (Deferred Annuity)\n  Stage 1 (Payout): PV = 124,622.10\n  Stage 2 (Defer 5y, PMT=0):\n▸ PV = -93,124.85 (required today)"
             }
           ],
-          "result_state": { "Deferred PV": "Present value discounted over deferral period" }
+          "result_state": {
+            "Deferred PV": "Present value discounted over deferral period"
+          }
         }
       ],
-      "hidden_registers_used": ["Ans"]
+      "hidden_registers_used": [
+        "Ans"
+      ]
     },
     {
       "task_id": "finance.cashflow_npv_irr",
@@ -358,14 +581,28 @@
           "key_id": "APPS",
           "explain": "Press Apps → Finance, press Symb, and select Method: Cash Flows (Ch. 20, p. 348).",
           "lcd_preview": "Finance Symbolic View\n▸ Method: Cash Flows\n  (Options: TVM, Interest conv,\n   Date calc, Cash Flows, Depr,\n   Break-even, %Chg, Bonds, B-S)",
-          "menu_row": ["Choose", "", "", "", "", ""]
+          "menu_row": [
+            "Choose",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
         },
         {
           "type": "key",
           "key_id": "NUM",
           "explain": "Press Num to open the Cash Flows editor. Enter initial investment CF0 (negative, e.g., −10000) and each subsequent cash flow + group count (#), p. 348.",
           "lcd_preview": "Finance — Cash Flows\n  CF# |  Cash Flow  |  Group\n   0  |   -10000    |    1\n   1  |     3500    |    2\n   2  |     4500    |    2",
-          "menu_row": ["Edit", "Ins", "Calc", "", "", ""]
+          "menu_row": [
+            "Edit",
+            "Ins",
+            "Calc",
+            "",
+            "",
+            ""
+          ]
         }
       ],
       "branches": [
@@ -378,13 +615,22 @@
               "type": "menu_select",
               "menu_label": "Calc",
               "menu_index": 2,
-              "menu_row": ["Edit", "Ins", "Calc", "", "", ""],
+              "menu_row": [
+                "Edit",
+                "Ins",
+                "Calc",
+                "",
+                "",
+                ""
+              ],
               "explain": "Tap Calc (slot 2), enter the required discount rate I%/YR (e.g., 8%) and #CF/Yr (1), and view NPV, IRR%, NFV, and Payback (p. 349).",
-              "lcd_preview": "Cash Flows — Results (I%=8%)\n  NPV:      3,058.12\n  IRR%:     20.47%\n  NFV:      4,160.54\n  Payback:  2.67 yrs",
-              "menu_row": ["Edit", "", "", "", "", "OK"]
+              "lcd_preview": "Cash Flows — Results (I%=8%)\n  NPV:      3,058.12\n  IRR%:     20.47%\n  NFV:      4,160.54\n  Payback:  2.67 yrs"
             }
           ],
-          "result_state": { "NPV (8%)": "+3,058.12", "IRR": "20.47%" }
+          "result_state": {
+            "NPV (8%)": "+3,058.12",
+            "IRR": "20.47%"
+          }
         },
         {
           "id": "cashflow_plot_npv_curve",
@@ -396,25 +642,46 @@
               "key_id": "PLOT",
               "explain": "Press Plot to draw the NPV vs. interest-rate curve; trace along the curve to see where NPV crosses 0 (IRR) (p. 351).",
               "lcd_preview": "Cash Flows — Plot View\n  [Color curve: NPV(I%) vs I%]\n  Crosses 0 at I% = 20.47%\n  I%=8.0%   NPV=3058.12",
-              "menu_row": ["Zoom", "Trace", "Go To", "", "", "Menu"]
+              "menu_row": [
+                "Zoom",
+                "Trace",
+                "Go To",
+                "",
+                "",
+                "Menu"
+              ]
             }
           ],
-          "result_state": { "Plot": "Interactive NPV(i) curve with IRR intercepts" }
+          "result_state": {
+            "Plot": "Interactive NPV(i) curve with IRR intercepts"
+          }
         }
       ],
-      "hidden_registers_used": ["L0–L9", "Ans"]
+      "hidden_registers_used": [
+        "L0–L9",
+        "Ans"
+      ]
     },
     {
       "task_id": "finance.cashflow_review_edit",
       "prerequisites": "Cash flows entered in Finance → Cash Flows Numeric table.",
-      "prerequisite_task_ids": ["finance.cashflow_npv_irr"],
+      "prerequisite_task_ids": [
+        "finance.cashflow_npv_irr"
+      ],
       "steps": [
         {
           "type": "key",
           "key_id": "NUM",
           "explain": "In Finance (Method = Cash Flows), press Num to display all CF0..CFn rows and their Group repetition counts (p. 348).",
           "lcd_preview": "Finance — Cash Flows\n  CF# |  Cash Flow  |  Group\n   0  |   -10000    |    1\n▸  1  |     3500    |    2\n   2  |     4500    |    2",
-          "menu_row": ["Edit", "Ins", "Calc", "", "", ""]
+          "menu_row": [
+            "Edit",
+            "Ins",
+            "Calc",
+            "",
+            "",
+            ""
+          ]
         }
       ],
       "branches": [
@@ -427,12 +694,21 @@
               "type": "menu_select",
               "menu_label": "Edit",
               "menu_index": 0,
-              "menu_row": ["Edit", "Ins", "Calc", "", "", ""],
+              "menu_row": [
+                "Edit",
+                "Ins",
+                "Calc",
+                "",
+                "",
+                ""
+              ],
               "explain": "Highlight the target CF# cell or its Group column, tap Edit (slot 0), enter the new value (e.g., 4000), press Enter, then tap Calc to refresh NPV/IRR.",
               "lcd_preview": "Finance — Cash Flows\n  CF# |  Cash Flow  |  Group\n   0  |   -10000    |    1\n▸  1  |     4000    |    2\n   2  |     4500    |    2"
             }
           ],
-          "result_state": { "CF1": "Updated in place; NPV/IRR recalculate immediately" }
+          "result_state": {
+            "CF1": "Updated in place; NPV/IRR recalculate immediately"
+          }
         },
         {
           "id": "insert_delete_cf",
@@ -443,27 +719,47 @@
               "type": "menu_select",
               "menu_label": "Ins",
               "menu_index": 1,
-              "menu_row": ["Edit", "Ins", "Calc", "", "", ""],
+              "menu_row": [
+                "Edit",
+                "Ins",
+                "Calc",
+                "",
+                "",
+                ""
+              ],
               "explain": "Tap Ins (slot 1) to insert a new cash flow row at the cursor (or press ⌫ to delete the highlighted row; Shift Esc clears the entire table).",
               "lcd_preview": "Finance — Cash Flows\n  Inserted CF row at CF#1.\n  Press ⌫ on any row to remove it."
             }
           ],
-          "result_state": { "Cash Flow Table": "Row inserted or removed cleanly" }
+          "result_state": {
+            "Cash Flow Table": "Row inserted or removed cleanly"
+          }
         }
       ],
-      "hidden_registers_used": ["L0–L9"]
+      "hidden_registers_used": [
+        "L0–L9"
+      ]
     },
     {
       "task_id": "finance.mirr_after_tax",
       "prerequisites": "HP Prime computes Modified IRR (MIRR) natively inside Finance → Cash Flows using separate Invest I% (reinvestment) and Safe I% (financing) rates!",
-      "prerequisite_task_ids": ["finance.cashflow_npv_irr"],
+      "prerequisite_task_ids": [
+        "finance.cashflow_npv_irr"
+      ],
       "steps": [
         {
           "type": "key",
           "key_id": "NUM",
           "explain": "In Finance → Cash Flows with your cash flows entered, tap Calc (slot 2) to open the Cash Flows summary page (p. 350).",
           "lcd_preview": "Cash Flows — MIRR Parameters\n  Invest I%:  8.0   (reinvest)\n  Safe I%:    5.0   (finance)\n  #CF/Yr:     1\n  MIRR%:      16.28%",
-          "menu_row": ["Edit", "", "", "", "", "OK"]
+          "menu_row": [
+            "Edit",
+            "",
+            "",
+            "",
+            "",
+            "OK"
+          ]
         }
       ],
       "branches": [
@@ -479,7 +775,9 @@
               "lcd_preview": "Cash Flows — Results\n  Invest I%: 8    Safe I%: 5\n  NPV:      3,058.12\n  IRR%:     20.47%\n  MIRR%:    16.28%"
             }
           ],
-          "result_state": { "MIRR%": "16.28% (with Invest=8%, Safe=5%)" }
+          "result_state": {
+            "MIRR%": "16.28% (with Invest=8%, Safe=5%)"
+          }
         },
         {
           "id": "after_tax_scale",
@@ -493,10 +791,15 @@
               "lcd_preview": "Home  Deg  Approx\n  {4000,4000}*(1-0.25)+1900*0.25\n                    {3475, 3475}\n\n\n▸ "
             }
           ],
-          "result_state": { "After-Tax CF": "Adjusted for tax shield & depreciation" }
+          "result_state": {
+            "After-Tax CF": "Adjusted for tax shield & depreciation"
+          }
         }
       ],
-      "hidden_registers_used": ["L0–L9", "Ans"]
+      "hidden_registers_used": [
+        "L0–L9",
+        "Ans"
+      ]
     },
     {
       "task_id": "finance.depreciation",
@@ -507,7 +810,14 @@
           "key_id": "APPS",
           "explain": "Press Apps → Finance, press Symb, and select Method: Depreciation (Ch. 20, p. 354).",
           "lcd_preview": "Finance Symbolic View\n  Method: Depreciation\n▸ Type:   Straight line\n  (Straight line / Declining bal /\n   Sum of years' digits)",
-          "menu_row": ["Choose", "", "", "", "", ""]
+          "menu_row": [
+            "Choose",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
         }
       ],
       "branches": [
@@ -521,10 +831,19 @@
               "key_id": "NUM",
               "explain": "Set Type = Straight line in Symb, press Num, enter Basis (10000), Salvage (500), Life (5), and Year (1..5), then tap Calc (or Table) (pp. 354–356).",
               "lcd_preview": "Depreciation — Straight Line\n  Basis:   10000   Salvage: 500\n  Life:        5   Year:      1\n  Depreciation:    1,900.00\n  Depr Value:      7,600.00",
-              "menu_row": ["Edit", "Table", "", "", "", "Calc"]
+              "menu_row": [
+                "Edit",
+                "Table",
+                "",
+                "",
+                "",
+                "Calc"
+              ]
             }
           ],
-          "result_state": { "SL Year 1": "Depr = 1,900.00, Rem Depr Val = 7,600.00" }
+          "result_state": {
+            "SL Year 1": "Depr = 1,900.00, Rem Depr Val = 7,600.00"
+          }
         },
         {
           "id": "depr_soyd",
@@ -536,10 +855,19 @@
               "key_id": "NUM",
               "explain": "Set Type = Sum of years' digits in Symb, press Num, enter Basis (10000), Salvage (500), Life (5), and Year (1), and tap Calc or Table.",
               "lcd_preview": "Depreciation — SOYD\n  Basis:   10000   Salvage: 500\n  Life:        5   Year:      1\n  Depreciation:    3,166.67\n  Depr Value:      6,333.33",
-              "menu_row": ["Edit", "Table", "", "", "", "Calc"]
+              "menu_row": [
+                "Edit",
+                "Table",
+                "",
+                "",
+                "",
+                "Calc"
+              ]
             }
           ],
-          "result_state": { "SOYD Year 1": "Depr = 3,166.67 (5/15 × 9,500)" }
+          "result_state": {
+            "SOYD Year 1": "Depr = 3,166.67 (5/15 × 9,500)"
+          }
         },
         {
           "id": "depr_db",
@@ -551,13 +879,24 @@
               "key_id": "NUM",
               "explain": "Set Type = Declining balance in Symb, press Num, enter Basis (10000), Salvage (500), Life (5), Factor% (200), and Year (1), then tap Calc or Table.",
               "lcd_preview": "Depreciation — Declining Balance\n  Basis:   10000   Factor%: 200\n  Life:        5   Year:      1\n  Depreciation:    4,000.00\n  Depr Value:      5,500.00",
-              "menu_row": ["Edit", "Table", "", "", "", "Calc"]
+              "menu_row": [
+                "Edit",
+                "Table",
+                "",
+                "",
+                "",
+                "Calc"
+              ]
             }
           ],
-          "result_state": { "DDB Year 1": "Depr = 4,000.00 (200% × 10,000 / 5)" }
+          "result_state": {
+            "DDB Year 1": "Depr = 4,000.00 (200% × 10,000 / 5)"
+          }
         }
       ],
-      "hidden_registers_used": ["Ans"],
+      "hidden_registers_used": [
+        "Ans"
+      ],
       "notes": "Tap Table (slot 1) in Depreciation Numeric view to see all years 1..Life at once, or press Plot for the depreciation bar graph (p. 356)."
     },
     {
@@ -569,7 +908,14 @@
           "key_id": "APPS",
           "explain": "Press Apps → Finance, press Symb, and select Method: Bonds, then press Num (Ch. 20, p. 361).",
           "lcd_preview": "Finance — Bonds\n  Set. Date: 2014.0715  Coupon: 6.75\n  Mat. Date: 2024.0315  Call:   100\n  Yield:     4.75       Semi-annual\n  Price:     115.89     Actual",
-          "menu_row": ["Edit", "", "", "", "", "Solve"]
+          "menu_row": [
+            "Edit",
+            "",
+            "",
+            "",
+            "",
+            "Solve"
+          ]
         }
       ],
       "branches": [
@@ -583,18 +929,36 @@
               "label": "Set.Date, Mat.Date, Coupon=6.75, Call=100, Yield=4.75, Semi-annual",
               "explain": "Fill Set. Date, Mat. Date (YYYY.MMDD), Coupon %, Call (100), Yield %, and Semi-annual/Annual + Actual/360, then highlight Price.",
               "lcd_preview": "Finance — Bonds\n  Coupon:  6.75    Call:  100\n  Yield:   4.75    Semi-annual\n▸ Price: 115.89    Accr: 2.69\n  Mod Dur: 7.35    Mac Dur: 7.52",
-              "menu_row": ["Edit", "", "", "", "", "Solve"]
+              "menu_row": [
+                "Edit",
+                "",
+                "",
+                "",
+                "",
+                "Solve"
+              ]
             },
             {
               "type": "menu_select",
               "menu_label": "Solve",
               "menu_index": 5,
-              "menu_row": ["Edit", "", "", "", "", "Solve"],
+              "menu_row": [
+                "Edit",
+                "",
+                "",
+                "",
+                "",
+                "Solve"
+              ],
               "explain": "Tap Solve (slot 5) on Price. HP Prime returns Clean Price (115.89), Accrued Interest (2.69), Modified Duration (7.35), and Macaulay Duration (7.52) (p. 362).",
               "lcd_preview": "Finance — Bonds (Solved)\n  Price:    115.89   Accr: 2.69\n  Mod Dur:    7.35   Mac Dur: 7.52"
             }
           ],
-          "result_state": { "Price": "115.89", "Accrued Int": "2.69", "Mod/Mac Duration": "7.35 / 7.52" }
+          "result_state": {
+            "Price": "115.89",
+            "Accrued Int": "2.69",
+            "Mod/Mac Duration": "7.35 / 7.52"
+          }
         },
         {
           "id": "bond_yield",
@@ -605,15 +969,26 @@
               "type": "menu_select",
               "menu_label": "Solve",
               "menu_index": 5,
-              "menu_row": ["Edit", "", "", "", "", "Solve"],
+              "menu_row": [
+                "Edit",
+                "",
+                "",
+                "",
+                "",
+                "Solve"
+              ],
               "explain": "Enter the quoted Price (e.g., 115.89), highlight Yield, and tap Solve (slot 5) to compute Yield to Maturity (4.75%).",
               "lcd_preview": "Finance — Bonds (Solved YTM)\n  Price:  115.89\n▸ Yield:   4.75% (Semi-annual)"
             }
           ],
-          "result_state": { "Yield (YTM)": "4.75%" }
+          "result_state": {
+            "Yield (YTM)": "4.75%"
+          }
         }
       ],
-      "hidden_registers_used": ["Ans"]
+      "hidden_registers_used": [
+        "Ans"
+      ]
     },
     {
       "task_id": "finance.date_math",
@@ -630,18 +1005,34 @@
               "key_id": "APPS",
               "explain": "Press Apps → Finance, press Symb → Method: Date Calculation, then press Num (p. 345).",
               "lcd_preview": "Finance — Date Calculation\n  Date 1:     2024.0309\n  Date 2:     2023.1130\n  Difference: -100   [ ] Cal. 360\n  Day of Week: Thu",
-              "menu_row": ["Edit", "", "", "", "", "Solve"]
+              "menu_row": [
+                "Edit",
+                "",
+                "",
+                "",
+                "",
+                "Solve"
+              ]
             },
             {
               "type": "menu_select",
               "menu_label": "Solve",
               "menu_index": 5,
-              "menu_row": ["Edit", "", "", "", "", "Solve"],
+              "menu_row": [
+                "Edit",
+                "",
+                "",
+                "",
+                "",
+                "Solve"
+              ],
               "explain": "Enter any two of Date 1, Date 2, or Difference (signed days), highlight the unknown, and tap Solve (slot 5) (p. 346).",
               "lcd_preview": "Finance — Date Calculation\n  Date 1:     2024.0309\n▸ Date 2:     2023.1130 (Thu)\n  Difference: -100 days"
             }
           ],
-          "result_state": { "Date 2": "Nov 30, 2023 (100 days before Mar 9, 2024)" }
+          "result_state": {
+            "Date 2": "Nov 30, 2023 (100 days before Mar 9, 2024)"
+          }
         },
         {
           "id": "home_ddays_dateplus",
@@ -653,13 +1044,25 @@
               "key_id": "TOOLBOX",
               "explain": "In Home view, press Toolbox → Catlg (slot 4) and select DDAYS(date1, date2) or DATE+(date, days) (dates as YYYY.MMDD).",
               "lcd_preview": "Home  Deg  Approx\n  DDAYS(2024.0101, 2024.1231)  365\n  DATE+(2024.0309, -100)\n                         2023.1130\n▸ ",
-              "menu_row": ["Math", "CAS", "App", "User", "Catlg", ""]
+              "menu_row": [
+                "Math",
+                "CAS",
+                "App",
+                "User",
+                "Catlg",
+                ""
+              ]
             }
           ],
-          "result_state": { "DDAYS": "365 days", "DATE+": "2023.1130" }
+          "result_state": {
+            "DDAYS": "365 days",
+            "DATE+": "2023.1130"
+          }
         }
       ],
-      "hidden_registers_used": ["Ans"]
+      "hidden_registers_used": [
+        "Ans"
+      ]
     },
     {
       "task_id": "finance.rate_conversion",
@@ -670,7 +1073,14 @@
           "key_id": "APPS",
           "explain": "Press Apps → Finance, press Symb → Method: Interest Conversion, then press Num (p. 344).",
           "lcd_preview": "Finance — Interest Conversion\n  Nom%:   6.00\n  Eff%:   6.1678\n  P/YR:   12",
-          "menu_row": ["Edit", "", "", "", "", "Solve"]
+          "menu_row": [
+            "Edit",
+            "",
+            "",
+            "",
+            "",
+            "Solve"
+          ]
         }
       ],
       "branches": [
@@ -683,12 +1093,21 @@
               "type": "menu_select",
               "menu_label": "Solve",
               "menu_index": 5,
-              "menu_row": ["Edit", "", "", "", "", "Solve"],
+              "menu_row": [
+                "Edit",
+                "",
+                "",
+                "",
+                "",
+                "Solve"
+              ],
               "explain": "Enter Nom% = 6 and P/YR = 12, highlight Eff%, and tap Solve (slot 5) → 6.1678% (or in Home: ((1+0.06/12)^12-1)*100).",
               "lcd_preview": "Finance — Interest Conversion\n  Nom%:   6.00\n▸ Eff%:   6.167781\n  P/YR:   12"
             }
           ],
-          "result_state": { "EFF%": "6.1678% effective annual rate" }
+          "result_state": {
+            "EFF%": "6.1678% effective annual rate"
+          }
         },
         {
           "id": "eff_to_nom",
@@ -699,15 +1118,26 @@
               "type": "menu_select",
               "menu_label": "Solve",
               "menu_index": 5,
-              "menu_row": ["Edit", "", "", "", "", "Solve"],
+              "menu_row": [
+                "Edit",
+                "",
+                "",
+                "",
+                "",
+                "Solve"
+              ],
               "explain": "Enter Eff% = 6.1678 and P/YR = 12, highlight Nom%, and tap Solve (slot 5) → 6.0000% (for continuous compounding, use (e^(r)-1)*100 in Home).",
               "lcd_preview": "Finance — Interest Conversion\n▸ Nom%:   6.000000\n  Eff%:   6.167781\n  P/YR:   12"
             }
           ],
-          "result_state": { "NOM%": "6.0000% nominal annual rate" }
+          "result_state": {
+            "NOM%": "6.0000% nominal annual rate"
+          }
         }
       ],
-      "hidden_registers_used": ["Ans"]
+      "hidden_registers_used": [
+        "Ans"
+      ]
     }
   ]
 }

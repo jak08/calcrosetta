@@ -1178,6 +1178,302 @@ body {
 }
 
 /* ==========================================================================
+   Keystroke Trainer (Practice Mode)
+   ========================================================================== */
+.practice-toggle-btn {
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid rgba(168, 85, 247, 0.45);
+  background: rgba(168, 85, 247, 0.1);
+  color: #e9d5ff;
+  transition: all 0.14s ease;
+  white-space: nowrap;
+}
+.practice-toggle-btn:hover {
+  background: rgba(168, 85, 247, 0.22);
+  border-color: #c084fc;
+  color: #ffffff;
+}
+.practice-toggle-btn.is-active {
+  background: #7c3aed;
+  border-color: #c4b5fd;
+  color: #ffffff;
+  box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.35);
+}
+
+.calc-card.is-practice-mode {
+  border-color: rgba(168, 85, 247, 0.55);
+}
+.calc-card.is-practice-complete {
+  border-color: rgba(34, 197, 94, 0.65);
+}
+
+.step-pill.is-practice-done {
+  background: rgba(16, 185, 129, 0.16);
+  border-color: rgba(52, 211, 153, 0.55);
+  color: #6ee7b7;
+  cursor: default;
+}
+.step-pill.is-practice-current {
+  cursor: default;
+  background: #6d28d9;
+  border-color: #c4b5fd;
+  color: #ffffff;
+  box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.38);
+}
+.step-pill.is-practice-masked {
+  cursor: default;
+  opacity: 0.48;
+  padding: 5px 8px;
+  color: var(--muted);
+  border-style: dotted;
+}
+
+.practice-bar {
+  background: #141226;
+  border: 1px solid rgba(168, 85, 247, 0.42);
+  border-left: 3px solid #a855f7;
+  border-radius: 8px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.practice-bar.is-setup {
+  border-left-color: #10b981;
+}
+.practice-bar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.practice-status {
+  font-size: 13px;
+  line-height: 1.4;
+  color: #f3e8ff;
+  flex: 1;
+  min-width: 160px;
+}
+.practice-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.practice-mistakes-count {
+  font-size: 11.5px;
+  font-weight: 700;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.14);
+  border: 1px solid var(--border);
+  color: #cbd5e1;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+.practice-mistakes-count.has-mistakes,
+.practice-mistakes-count.is-bumped {
+  background: rgba(239, 68, 68, 0.18);
+  border-color: rgba(248, 113, 113, 0.65);
+  color: #fca5a5;
+}
+.practice-mistakes-count.is-bumped {
+  animation: practice-shake 0.34s ease;
+}
+.practice-hint-btn,
+.practice-reset-btn {
+  padding: 4px 9px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  transition: all 0.14s ease;
+}
+.practice-hint-btn {
+  border-color: rgba(250, 204, 21, 0.45);
+  color: #fde047;
+}
+.practice-hint-btn:hover,
+.practice-hint-btn.is-revealed {
+  background: rgba(234, 179, 8, 0.2);
+  border-color: #facc15;
+  color: #fef08a;
+}
+.practice-reset-btn:hover {
+  border-color: var(--accent);
+}
+.practice-action-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-top: 6px;
+  border-top: 1px solid rgba(168, 85, 247, 0.22);
+}
+.practice-action-hint {
+  font-size: 12px;
+  color: #cbd5e1;
+  flex: 1;
+}
+.practice-continue-btn {
+  padding: 6px 14px;
+  border-radius: 7px;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+  border: 1px solid #34d399;
+  background: #059669;
+  color: #ffffff;
+  box-shadow: 0 2px 10px rgba(16, 185, 129, 0.35);
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+.practice-continue-btn:hover {
+  background: #10b981;
+  transform: translateY(-1px);
+}
+.practice-hint-box {
+  font-size: 12.5px;
+  line-height: 1.45;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: rgba(234, 179, 8, 0.12);
+  border: 1px solid rgba(250, 204, 21, 0.38);
+  color: #fef9c3;
+}
+
+.practice-complete-banner {
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(52, 211, 153, 0.65);
+  border-left: 4px solid #10b981;
+  border-radius: 9px;
+  padding: 11px 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.practice-complete-msg {
+  font-size: 13.5px;
+  color: #d1fae5;
+}
+.practice-complete-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.practice-retry-btn,
+.practice-exit-btn {
+  padding: 5px 11px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+.practice-retry-btn {
+  background: #059669;
+  border: 1px solid #34d399;
+  color: #ffffff;
+}
+.practice-retry-btn:hover {
+  background: #10b981;
+}
+.practice-exit-btn {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+.practice-exit-btn:hover {
+  border-color: var(--accent);
+}
+
+/* Interactive Clickable Keys & Soft Menus in Practice Mode */
+.key-cell.is-practice-clickable {
+  cursor: pointer;
+}
+.key-cell.is-practice-clickable:hover {
+  filter: brightness(1.18);
+  border-color: #94a3b8;
+  transform: translateY(-1px);
+  z-index: 3;
+}
+.key-cell.is-practice-clickable:active {
+  transform: scale(0.96);
+}
+.soft-slot.is-practice-clickable {
+  cursor: pointer;
+  transition: filter 0.12s ease, transform 0.12s ease, box-shadow 0.12s ease;
+}
+.soft-slot.is-practice-clickable:hover {
+  filter: brightness(1.22);
+  box-shadow: 0 0 0 1px rgba(148, 163, 184, 0.7);
+}
+
+.key-flash-correct,
+.soft-flash-correct {
+  background: #16a34a !important;
+  color: #ffffff !important;
+  border-color: #86efac !important;
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.75), 0 0 16px rgba(34, 197, 94, 0.85) !important;
+  transform: scale(1.06);
+  z-index: 6;
+}
+.key-flash-armed {
+  box-shadow: 0 0 0 2.5px #38bdf8, 0 0 12px rgba(56, 189, 248, 0.65) !important;
+  border-color: #7dd3fc !important;
+  z-index: 5;
+}
+.key-flash-wrong,
+.soft-flash-wrong {
+  animation: practice-wrong-flash 0.42s ease;
+  z-index: 6;
+}
+
+@keyframes practice-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-4px); }
+  45% { transform: translateX(4px); }
+  70% { transform: translateX(-3px); }
+  90% { transform: translateX(2px); }
+}
+
+@keyframes practice-wrong-flash {
+  0% {
+    transform: translateX(0);
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.9), 0 0 16px rgba(239, 68, 68, 0.85);
+    border-color: #fca5a5;
+  }
+  20% {
+    transform: translateX(-4px);
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.95), 0 0 18px rgba(239, 68, 68, 0.9);
+    border-color: #f87171;
+  }
+  45% {
+    transform: translateX(4px);
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.85), 0 0 14px rgba(239, 68, 68, 0.8);
+    border-color: #f87171;
+  }
+  70% {
+    transform: translateX(-3px);
+    box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.6);
+  }
+  100% {
+    transform: translateX(0);
+    box-shadow: none;
+  }
+}
+
+/* ==========================================================================
    Compact Cheat-Sheet / Print & PDF Stylesheet
    ========================================================================== */
 @media print {
@@ -1207,6 +1503,8 @@ body {
   .stepper-bar,
   .calc-select-group,
   .step-explain,
+  .practice-bar,
+  .practice-complete-banner,
   .chassis,
   .modal-backdrop,
   .toast {

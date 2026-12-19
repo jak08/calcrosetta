@@ -26,7 +26,10 @@
               "lcd_preview": "Home  Deg  Approx\n  LN(10)          2.30258509299\n  e^(2)           7.38905609893\n\n\n▸ "
             }
           ],
-          "result_state": { "LN(10)": "2.302585...", "e²": "7.389056..." }
+          "result_state": {
+            "LN(10)": "2.302585...",
+            "e²": "7.389056..."
+          }
         },
         {
           "id": "log10_logb_10x",
@@ -46,7 +49,10 @@
               "lcd_preview": "Home  Deg  Approx\n  LOG(1000)                  3\n  LOG(32, 2)                 5\n\n\n▸ "
             }
           ],
-          "result_state": { "LOG(1000)": "3", "log₂(32)": "5" }
+          "result_state": {
+            "LOG(1000)": "3",
+            "log₂(32)": "5"
+          }
         },
         {
           "id": "powers_roots",
@@ -68,7 +74,11 @@
               "lcd_preview": "Home  Deg  Approx\n  8⁻¹                     0.125\n  √256                      16\n\n\n▸ "
             }
           ],
-          "result_state": { "2¹⁰": "1024", "³√945": "9.8132", "8⁻¹": "0.125" }
+          "result_state": {
+            "2¹⁰": "1024",
+            "³√945": "9.8132",
+            "8⁻¹": "0.125"
+          }
         },
         {
           "id": "number_parts_round",
@@ -80,13 +90,27 @@
               "key_id": "TOOLBOX",
               "explain": "Press Toolbox to open the Math menu (p. 381).",
               "lcd_preview": "Toolbox — Math\n▸ 1 Numbers      4 Complex\n  2 Arithmetic   5 Probability\n  3 Trigonometry 6 Matrix",
-              "menu_row": ["Math", "CAS", "App", "User", "Catlg", ""]
+              "menu_row": [
+                "Math",
+                "CAS",
+                "App",
+                "User",
+                "Catlg",
+                ""
+              ]
             },
             {
               "type": "menu_select",
               "menu_label": "Math",
               "menu_index": 0,
-              "menu_row": ["Math", "CAS", "App", "User", "Catlg", ""],
+              "menu_row": [
+                "Math",
+                "CAS",
+                "App",
+                "User",
+                "Catlg",
+                ""
+              ],
               "explain": "Tap Math → 1 Numbers, then select IP (integer part), FP (fractional part), FLOOR, CEILING, ROUND(x, n), or TRUNCATE(x, n).",
               "lcd_preview": "Math → Numbers\n  1 ROUND(x,n)   4 IP(x)\n  2 TRUNCATE     5 FP(x)\n  3 FLOOR(x)     6 CEILING(x)\n  IP(3.75) → 3   FP(3.75) → 0.75"
             },
@@ -97,10 +121,16 @@
               "lcd_preview": "Home  Deg  Approx\n  IP(3.75)                   3\n  FP(3.75)                0.75\n  ROUND(π, 3)            3.142\n\n▸ "
             }
           ],
-          "result_state": { "IP(3.75)": "3", "FP(3.75)": "0.75", "ROUND(π,3)": "3.142" }
+          "result_state": {
+            "IP(3.75)": "3",
+            "FP(3.75)": "0.75",
+            "ROUND(π,3)": "3.142"
+          }
         }
       ],
-      "hidden_registers_used": ["Ans"]
+      "hidden_registers_used": [
+        "Ans"
+      ]
     },
     {
       "task_id": "trig.hyperbolics",
@@ -111,16 +141,29 @@
           "key_id": "TOOLBOX",
           "explain": "Press Toolbox to open the Math function menu (p. 387).",
           "lcd_preview": "Toolbox — Math\n  1 Numbers      4 Complex\n  2 Arithmetic   5 Probability\n▸ 3 Hyperbolic   6 Matrix",
-          "menu_row": ["Math", "CAS", "App", "User", "Catlg", ""]
+          "menu_row": [
+            "Math",
+            "CAS",
+            "App",
+            "User",
+            "Catlg",
+            ""
+          ]
         },
         {
           "type": "menu_select",
           "menu_label": "Math",
           "menu_index": 0,
-          "menu_row": ["Math", "CAS", "App", "User", "Catlg", ""],
+          "menu_row": [
+            "Math",
+            "CAS",
+            "App",
+            "User",
+            "Catlg",
+            ""
+          ],
           "explain": "Tap Math, then select Hyperbolic (scroll to the Hyperbolic submenu).",
-          "lcd_preview": "Math → Hyperbolic\n  1 SINH(x)      4 ASINH(x)\n  2 COSH(x)      5 ACOSH(x)\n  3 TANH(x)      6 ATANH(x)",
-          "menu_row": ["Math", "CAS", "App", "User", "Catlg", ""]
+          "lcd_preview": "Math → Hyperbolic\n  1 SINH(x)      4 ASINH(x)\n  2 COSH(x)      5 ACOSH(x)\n  3 TANH(x)      6 ATANH(x)"
         }
       ],
       "branches": [
@@ -136,7 +179,10 @@
               "lcd_preview": "Home  Deg  Approx\n  SINH(1.5)       2.12927945509\n  COSH(1.5)       2.35240961524\n  TANH(1.5)       0.90514825364\n\n▸ "
             }
           ],
-          "result_state": { "SINH(1.5)": "2.1293", "COSH(1.5)": "2.3524" }
+          "result_state": {
+            "SINH(1.5)": "2.1293",
+            "COSH(1.5)": "2.3524"
+          }
         },
         {
           "id": "inverse_hyp",
@@ -150,10 +196,15 @@
               "lcd_preview": "Home  Deg  Approx\n  ASINH(2)        1.44363547518\n  ACOSH(2)        1.31695789692\n  ATANH(0.5)      0.54930614433\n\n▸ "
             }
           ],
-          "result_state": { "ASINH(2)": "1.4436", "ACOSH(2)": "1.3170" }
+          "result_state": {
+            "ASINH(2)": "1.4436",
+            "ACOSH(2)": "1.3170"
+          }
         }
       ],
-      "hidden_registers_used": ["Ans"]
+      "hidden_registers_used": [
+        "Ans"
+      ]
     },
     {
       "task_id": "trig.hms_conversion",
@@ -186,7 +237,10 @@
               "lcd_preview": "Home  Deg  Approx\n  36°40′20″           36°40′20″\n\n\n\n▸ "
             }
           ],
-          "result_state": { "Decimal": "36.672222°", "DMS Toggle": "36°40′20″" }
+          "result_state": {
+            "Decimal": "36.672222°",
+            "DMS Toggle": "36°40′20″"
+          }
         },
         {
           "id": "hms_commands",
@@ -198,18 +252,35 @@
               "key_id": "TOOLBOX",
               "explain": "Press Toolbox and tap Catlg (slot 4) to access HMS→, →HMS, HMS+, and HMS−.",
               "lcd_preview": "Toolbox — Catalog\n  HMS→(1.30)              1.5\n  →HMS(1.5)              1.30\n  HMS+(1.45, 0.30)       2.15",
-              "menu_row": ["Math", "CAS", "App", "User", "Catlg", ""]
+              "menu_row": [
+                "Math",
+                "CAS",
+                "App",
+                "User",
+                "Catlg",
+                ""
+              ]
             },
             {
               "type": "menu_select",
               "menu_label": "Catlg",
               "menu_index": 4,
-              "menu_row": ["Math", "CAS", "App", "User", "Catlg", ""],
+              "menu_row": [
+                "Math",
+                "CAS",
+                "App",
+                "User",
+                "Catlg",
+                ""
+              ],
               "explain": "Type H to jump to HMS→ or →HMS, select the command, enter your value, and press Enter.",
               "lcd_preview": "Home  Deg  Approx\n  HMS→(1.30)               1.5\n  →HMS(1.5)                1.3\n\n\n▸ "
             }
           ],
-          "result_state": { "HMS→(1.30)": "1.5 hr", "→HMS(1.5)": "1.30 (1h 30m)" }
+          "result_state": {
+            "HMS→(1.30)": "1.5 hr",
+            "→HMS(1.5)": "1.30 (1h 30m)"
+          }
         },
         {
           "id": "deg_rad_convert",
@@ -223,7 +294,14 @@
               "function": "Units",
               "explain": "Type 180, press Shift □□ (Units) → Angle → °, then press Shift EEX (Sto▸), press Shift □□ (Units) → Angle → rad, and press Enter (p. 539).",
               "lcd_preview": "Home  Deg  Approx\n  180_° ▶ 1_rad   3.14159265_rad\n\n\n\n▸ ",
-              "menu_row": ["Units", "Const", "", "", "", ""]
+              "menu_row": [
+                "Units",
+                "Const",
+                "",
+                "",
+                "",
+                ""
+              ]
             },
             {
               "type": "key",
@@ -232,10 +310,14 @@
               "lcd_preview": "Home  Deg  Approx\n  180_° ▶ 1_rad   3.14159265_rad\n\n\n\n▸ "
             }
           ],
-          "result_state": { "180°": "3.14159265 rad (π rad)" }
+          "result_state": {
+            "180°": "3.14159265 rad (π rad)"
+          }
         }
       ],
-      "hidden_registers_used": ["Ans"]
+      "hidden_registers_used": [
+        "Ans"
+      ]
     },
     {
       "task_id": "trig.combinatorics_random",
@@ -246,16 +328,29 @@
           "key_id": "TOOLBOX",
           "explain": "Press Toolbox to open the Math menu (p. 394).",
           "lcd_preview": "Toolbox — Math\n  1 Numbers      4 Complex\n  2 Arithmetic   5 Probability\n  3 Trigonometry 6 Matrix",
-          "menu_row": ["Math", "CAS", "App", "User", "Catlg", ""]
+          "menu_row": [
+            "Math",
+            "CAS",
+            "App",
+            "User",
+            "Catlg",
+            ""
+          ]
         },
         {
           "type": "menu_select",
           "menu_label": "Math",
           "menu_index": 0,
-          "menu_row": ["Math", "CAS", "App", "User", "Catlg", ""],
+          "menu_row": [
+            "Math",
+            "CAS",
+            "App",
+            "User",
+            "Catlg",
+            ""
+          ],
           "explain": "Tap Math and select 5 Probability.",
-          "lcd_preview": "Math → Probability\n  1 Factorial (!)   4 Random\n  2 COMB(n,r)       5 Density\n  3 PERM(n,r)       6 Cumulative",
-          "menu_row": ["Math", "CAS", "App", "User", "Catlg", ""]
+          "lcd_preview": "Math → Probability\n  1 Factorial (!)   4 Random\n  2 COMB(n,r)       5 Density\n  3 PERM(n,r)       6 Cumulative"
         }
       ],
       "branches": [
@@ -271,7 +366,9 @@
               "lcd_preview": "Home  Deg  Approx\n  10!                  3628800\n\n\n\n▸ "
             }
           ],
-          "result_state": { "10!": "3,628,800 (exact arbitrary-precision integers in CAS)" }
+          "result_state": {
+            "10!": "3,628,800 (exact arbitrary-precision integers in CAS)"
+          }
         },
         {
           "id": "perm_comb",
@@ -285,7 +382,10 @@
               "lcd_preview": "Home  Deg  Approx\n  COMB(10, 3)              120\n  PERM(10, 3)              720\n\n\n▸ "
             }
           ],
-          "result_state": { "COMB(10,3)": "120", "PERM(10,3)": "720" }
+          "result_state": {
+            "COMB(10,3)": "120",
+            "PERM(10,3)": "720"
+          }
         },
         {
           "id": "random_numbers",
@@ -299,10 +399,15 @@
               "lcd_preview": "Home  Deg  Approx\n  RANDOM()         0.642819312\n  RANDINT(1, 6)              4\n  RANDSEED(42)               0\n\n▸ "
             }
           ],
-          "result_state": { "RANDOM()": "Uniform [0,1)", "RANDINT(1,6)": "Integer 1..6" }
+          "result_state": {
+            "RANDOM()": "Uniform [0,1)",
+            "RANDINT(1,6)": "Integer 1..6"
+          }
         }
       ],
-      "hidden_registers_used": ["Ans"]
+      "hidden_registers_used": [
+        "Ans"
+      ]
     },
     {
       "task_id": "trig.fractions_pfactor_gcd",
@@ -319,7 +424,14 @@
               "key_id": "TEMPL",
               "explain": "Press Template (□□) and tap the stacked fraction template □/□ (or type 3/4 + 5/6 in CAS for exact rational arithmetic).",
               "lcd_preview": "CAS  Rad  Exact\n  3/4 + 5/6              19/12\n\n\n\n▸ ",
-              "menu_row": ["Sto▸", "Simplify", "", "", "", ""]
+              "menu_row": [
+                "Sto▸",
+                "Simplify",
+                "",
+                "",
+                "",
+                ""
+              ]
             },
             {
               "type": "key",
@@ -328,7 +440,9 @@
               "lcd_preview": "Home  Deg  Approx\n  1.58333333333         1 7/12\n\n\n\n▸ "
             }
           ],
-          "result_state": { "Fraction": "19/12 ↔ 1 7/12 ↔ 1.5833..." }
+          "result_state": {
+            "Fraction": "19/12 ↔ 1 7/12 ↔ 1.5833..."
+          }
         },
         {
           "id": "prime_factor_gcd_lcm",
@@ -340,18 +454,36 @@
               "key_id": "CAS",
               "explain": "Press CAS, then press Toolbox and tap the CAS soft tab (slot 1).",
               "lcd_preview": "Toolbox — CAS\n  1 Algebra      4 Solve\n  2 Calculus     5 Rewrite\n  3 Polynomial   6 Integer",
-              "menu_row": ["Math", "CAS", "App", "User", "Catlg", ""]
+              "menu_row": [
+                "Math",
+                "CAS",
+                "App",
+                "User",
+                "Catlg",
+                ""
+              ]
             },
             {
               "type": "menu_select",
               "menu_label": "CAS",
               "menu_index": 1,
-              "menu_row": ["Math", "CAS", "App", "User", "Catlg", ""],
+              "menu_row": [
+                "Math",
+                "CAS",
+                "App",
+                "User",
+                "Catlg",
+                ""
+              ],
               "explain": "Select 6 Integer → ifactor (prime factorization), gcd, lcm, or isprime, enter your integer(s), and press Enter (p. 437).",
               "lcd_preview": "CAS  Rad  Exact\n  ifactor(360)       2^3*3^2*5\n  gcd(48, 180)              12\n  lcm(12, 18)               36\n\n▸ "
             }
           ],
-          "result_state": { "ifactor(360)": "2³·3²·5", "gcd(48,180)": "12", "lcm(12,18)": "36" }
+          "result_state": {
+            "ifactor(360)": "2³·3²·5",
+            "gcd(48,180)": "12",
+            "lcm(12,18)": "36"
+          }
         },
         {
           "id": "sigma_pi_series",
@@ -363,7 +495,14 @@
               "key_id": "TEMPL",
               "explain": "Press Template (□□) and tap the Σ (summation) or Π (product) 2D box template (p. 13).",
               "lcd_preview": "Template Palette\n  □/□   □^□   ⁿ√□   |□|\n  Σ(k=1..10, k²)   Π(k=1..5, k)\n  ∫(a..b)   d/dx   lim",
-              "menu_row": ["", "", "", "", "", ""]
+              "menu_row": [
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ]
             },
             {
               "type": "input",
@@ -372,10 +511,15 @@
               "lcd_preview": "CAS  Rad  Exact\n  Σ(k=1, 10, k²)           385\n  Π(k=1, 5, k)             120\n\n\n▸ "
             }
           ],
-          "result_state": { "Σ(k=1..10) k²": "385", "Π(k=1..5) k": "120" }
+          "result_state": {
+            "Σ(k=1..10) k²": "385",
+            "Π(k=1..5) k": "120"
+          }
         }
       ],
-      "hidden_registers_used": ["Ans"]
+      "hidden_registers_used": [
+        "Ans"
+      ]
     },
     {
       "task_id": "finance.percent_change",
@@ -392,7 +536,14 @@
               "key_id": "TOOLBOX",
               "explain": "Press Toolbox → Math → 1 Numbers (scroll to bottom for %, %CHANGE, %TOTAL) or tap Catlg.",
               "lcd_preview": "Math → Numbers\n  %(base, rate)\n  %CHANGE(old, new)\n  %TOTAL(total, part)",
-              "menu_row": ["Math", "CAS", "App", "User", "Catlg", ""]
+              "menu_row": [
+                "Math",
+                "CAS",
+                "App",
+                "User",
+                "Catlg",
+                ""
+              ]
             },
             {
               "type": "input",
@@ -401,7 +552,11 @@
               "lcd_preview": "Home  Deg  Approx\n  %(250, 15)              37.5\n  %CHANGE(80, 100)          25\n  %TOTAL(200, 50)           25\n\n▸ "
             }
           ],
-          "result_state": { "15% of 250": "37.5", "%CHANGE(80→100)": "+25%", "%TOTAL(50/200)": "25%" }
+          "result_state": {
+            "15% of 250": "37.5",
+            "%CHANGE(80→100)": "+25%",
+            "%TOTAL(50/200)": "25%"
+          }
         },
         {
           "id": "finance_app_pct_change",
@@ -413,21 +568,39 @@
               "key_id": "APPS",
               "explain": "Press Apps → Finance, select Percent Change, and press Enter (p. 359).",
               "lcd_preview": "Finance — Percent Change\n  Old:      238.94\n  New:      327.82\n  %Change:  37.20\n  (Solve for any highlighted field)",
-              "menu_row": ["Edit", "", "", "", "", "Solve"]
+              "menu_row": [
+                "Edit",
+                "",
+                "",
+                "",
+                "",
+                "Solve"
+              ]
             },
             {
               "type": "menu_select",
               "menu_label": "Solve",
               "menu_index": 5,
-              "menu_row": ["Edit", "", "", "", "", "Solve"],
+              "menu_row": [
+                "Edit",
+                "",
+                "",
+                "",
+                "",
+                "Solve"
+              ],
               "explain": "Enter any two known values, highlight the unknown field (Old, New, or %Change), and tap Solve.",
               "lcd_preview": "Finance — Percent Change\n  Old:      238.93586\n  New:      327.82\n  %Change:  37.2\n  Solved Old!"
             }
           ],
-          "result_state": { "Finance Form": "Solved unknown among Old, New, %Change (also supports Cost/Price/Margin)" }
+          "result_state": {
+            "Finance Form": "Solved unknown among Old, New, %Change (also supports Cost/Price/Margin)"
+          }
         }
       ],
-      "hidden_registers_used": ["Ans"]
+      "hidden_registers_used": [
+        "Ans"
+      ]
     },
     {
       "task_id": "graphing.units_convert",
@@ -440,7 +613,14 @@
           "function": "Units",
           "explain": "Press Shift □□ (Units) to open the categorized Units & Constants menu (p. 534).",
           "lcd_preview": "Units Menu\n  1 Prefix      5 Area\n▸ 2 Length      6 Volume\n  3 Mass        7 Speed\n  4 Time        8 Temperature",
-          "menu_row": ["Units", "Const", "", "", "", ""]
+          "menu_row": [
+            "Units",
+            "Const",
+            "",
+            "",
+            "",
+            ""
+          ]
         }
       ],
       "branches": [
@@ -453,7 +633,14 @@
               "type": "menu_select",
               "menu_label": "Units",
               "menu_index": 0,
-              "menu_row": ["Units", "Const", "", "", "", ""],
+              "menu_row": [
+                "Units",
+                "Const",
+                "",
+                "",
+                "",
+                ""
+              ],
               "explain": "Type 10, open Units → Length → ft (producing 10_ft), then press Shift EEX (Sto▸) to call CONVERT (p. 540).",
               "lcd_preview": "Home  Deg  Approx\n\n\n\n\n▸ 10_ft▶"
             },
@@ -464,7 +651,9 @@
               "lcd_preview": "Home  Deg  Approx\n  CONVERT(10_ft, 1_m)  3.048_m\n\n\n\n▸ "
             }
           ],
-          "result_state": { "Result": "3.048_m (with unit attached)" },
+          "result_state": {
+            "Result": "3.048_m (with unit attached)"
+          },
           "notes": "Mixed compatible units add automatically: 10_cm + 5_in returns 22.7_cm (adopting the first operand's unit, p. 536)."
         },
         {
@@ -476,15 +665,27 @@
               "type": "menu_select",
               "menu_label": "Units",
               "menu_index": 0,
-              "menu_row": ["Units", "Const", "", "", "", ""],
+              "menu_row": [
+                "Units",
+                "Const",
+                "",
+                "",
+                "",
+                ""
+              ],
               "explain": "In the Units menu, select Tools → MKSA (reduce to m, kg, s, A), USIMPLIFY (cancel/combine units), or UFACTOR (p. 540).",
               "lcd_preview": "Home  Deg  Approx\n  MKSA(8.175_cm/s)   0.08175_m/s\n  USIMPLIFY(10_N*5_m)      50_J\n\n\n▸ "
             }
           ],
-          "result_state": { "MKSA": "0.08175_m/s", "USIMPLIFY": "50_J" }
+          "result_state": {
+            "MKSA": "0.08175_m/s",
+            "USIMPLIFY": "50_J"
+          }
         }
       ],
-      "hidden_registers_used": ["Ans"]
+      "hidden_registers_used": [
+        "Ans"
+      ]
     },
     {
       "task_id": "trig.physical_constants",
@@ -497,16 +698,29 @@
           "function": "Units",
           "explain": "Press Shift □□ (Units) to open the Units & Constants overlay (p. 541).",
           "lcd_preview": "Units / Constants\n  Tap Const (slot 1) to switch\n  from Units to Physical Constants.",
-          "menu_row": ["Units", "Const", "", "", "", ""]
+          "menu_row": [
+            "Units",
+            "Const",
+            "",
+            "",
+            "",
+            ""
+          ]
         },
         {
           "type": "menu_select",
           "menu_label": "Const",
           "menu_index": 1,
-          "menu_row": ["Units", "Const", "", "", "", ""],
+          "menu_row": [
+            "Units",
+            "Const",
+            "",
+            "",
+            "",
+            ""
+          ],
           "explain": "Tap the Const touchscreen soft tab to browse Chemistry, Physics, Quantum, and Standard constants.",
-          "lcd_preview": "Constants Menu\n  1 Chemistry (NA, R, F, k)\n▸ 2 Physics (c, g, G, ε0, µ0)\n  3 Quantum (h, ħ, me, mp, qe)\n  4 Standard (Vm, atm)",
-          "menu_row": ["Units", "Const", "", "", "", ""]
+          "lcd_preview": "Constants Menu\n  1 Chemistry (NA, R, F, k)\n▸ 2 Physics (c, g, G, ε0, µ0)\n  3 Quantum (h, ħ, me, mp, qe)\n  4 Standard (Vm, atm)"
         }
       ],
       "branches": [
@@ -522,7 +736,9 @@
               "lcd_preview": "Home  Deg  Approx\n  5_kg * _c²\n             4.49377589E17_kg*m²/s²\n  USIMPLIFY(Ans)  4.49377589E17_J\n▸ "
             }
           ],
-          "result_state": { "5_kg · c²": "4.49378×10¹⁷ J (exact SI units preserved)" }
+          "result_state": {
+            "5_kg · c²": "4.49378×10¹⁷ J (exact SI units preserved)"
+          }
         },
         {
           "id": "numeric_value_only",
@@ -536,10 +752,15 @@
               "lcd_preview": "Home  Deg  Approx\n  _h          6.62606957E-34_J*s\n  _NA        6.02214129E23_1/mol\n\n\n▸ "
             }
           ],
-          "result_state": { "_h": "6.62607×10⁻³⁴ J·s", "_NA": "6.02214×10²³ mol⁻¹" }
+          "result_state": {
+            "_h": "6.62607×10⁻³⁴ J·s",
+            "_NA": "6.02214×10²³ mol⁻¹"
+          }
         }
       ],
-      "hidden_registers_used": ["Ans"]
+      "hidden_registers_used": [
+        "Ans"
+      ]
     }
   ]
 }

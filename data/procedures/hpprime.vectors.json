@@ -1,0 +1,162 @@
+{
+  "calculator_id": "hpprime",
+  "pack_name": "Vectors, Polar/Rectangular & Dot/Cross Products",
+  "manual_reference": "HP Prime User's Guide (3rd Ed.), Ch. 2 & 27 (pp. 30–31, 560, 577–579)",
+  "procedures": [
+    {
+      "task_id": "vectors.polar_to_rect",
+      "prerequisites": "Set Angle Measure (Degrees or Radians) in Shift Home (Settings). Polar entries use Shift × (∠).",
+      "steps": [],
+      "branches": [
+        {
+          "id": "polar_angle_ordered_pair",
+          "label": "Polar → Rectangular via (r, ∠θ)",
+          "summary": "Enter a 2D polar vector using Shift ( ) and Shift × (∠); Home view automatically resolves (x, y) components (p. 31).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "PAREN",
+              "shift": "shift",
+              "function": "(,)",
+              "explain": "Press Shift ( ) to open an ordered pair ( , ), type magnitude r (e.g., 10), then press ▶ past the comma.",
+              "lcd_preview": "Home  Deg  Approx\n\n\n\n\n▸ (10, )"
+            },
+            {
+              "type": "key",
+              "key_id": "MUL",
+              "shift": "shift",
+              "function": "∠",
+              "explain": "Press Shift × (∠) and type angle θ (e.g., 30 in Degrees mode).",
+              "lcd_preview": "Home  Deg  Approx\n\n\n\n\n▸ (10, ∠30)"
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Press Enter. With Rectangular display active in Home Settings, HP Prime returns (8.660254, 5) — i.e., x = 8.6603, y = 5.",
+              "lcd_preview": "Home  Deg  Approx\n  (10, ∠30)       (8.660254, 5)\n\n\n\n▸ "
+            }
+          ],
+          "result_state": { "x": "8.6603", "y": "5.0000" }
+        },
+        {
+          "id": "rect_to_polar_abs_arg",
+          "label": "Rectangular [x, y] → Polar (ABS & ARG)",
+          "summary": "Compute magnitude r = ABS([x, y]) and heading θ = ARG(x+y*i) — or switch Complex display to (r, ∠θ) in Home Settings.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "TOOLBOX",
+              "explain": "Press Toolbox → Math (slot 0) → 4 Complex (or 6 Matrix → Vector) to access ABS and ARG (pp. 391, 577).",
+              "lcd_preview": "Math → Complex / Vector\n  ABS([3, 4])                 5\n  ARG(3+4*i)          53.130102\n  (or [3, 4] in Polar display)",
+              "menu_row": ["Math", "CAS", "App", "User", "Catlg", ""]
+            },
+            {
+              "type": "menu_select",
+              "menu_label": "Math",
+              "menu_index": 0,
+              "menu_row": ["Math", "CAS", "App", "User", "Catlg", ""],
+              "explain": "Evaluate ABS([3, 4]) for Euclidean magnitude r = 5, and ARG(3+4*i) for angle θ = 53.1301° (or CAS polar_coordinates(3+4*i)).",
+              "lcd_preview": "Home  Deg  Approx\n  ABS([3, 4])                 5\n  ARG(3+4*i)          53.130102\n\n\n▸ "
+            }
+          ],
+          "result_state": { "Magnitude r": "5", "Angle θ": "53.1301°" }
+        }
+      ],
+      "hidden_registers_used": ["Ans", "M0–M9"]
+    },
+    {
+      "task_id": "vectors.sum_resultant",
+      "prerequisites": "Add 2D/3D vectors directly in Home or CAS using [x, y] brackets (Shift 5) or sum polar phasors with (r, ∠θ).",
+      "steps": [],
+      "branches": [
+        {
+          "id": "add_polar_phasors",
+          "label": "Add Polar Vectors Directly ((r₁,∠θ₁) + (r₂,∠θ₂))",
+          "summary": "Sum multiple force or displacement vectors given in polar form without manual sine/cosine decomposition.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "(10, ∠30) + (8, ∠120)",
+              "explain": "Enter each polar vector with Shift ( ) and Shift × (∠) separated by +, then press Enter.",
+              "lcd_preview": "Home  Deg  Approx\n  (10, ∠30)+(8, ∠120)\n               (4.660254, 11.9282)\n\n\n▸ "
+            },
+            {
+              "type": "key",
+              "key_id": "ADD",
+              "shift": "shift",
+              "function": "Ans",
+              "explain": "Compute resultant magnitude via ABS(Ans) and heading via ARG(Ans) (or set Home Complex format to Polar to read (12.8062, ∠68.66°) immediately).",
+              "lcd_preview": "Home  Deg  Approx\n  ABS(Ans)          12.80624847\n  ARG(Ans)          68.65980825\n\n\n▸ "
+            }
+          ],
+          "result_state": { "Resultant (x, y)": "(4.6603, 11.9282)", "Polar (R, θ)": "12.8062 ∠ 68.66°" }
+        },
+        {
+          "id": "add_cartesian_vectors",
+          "label": "Add Cartesian Vectors ([x₁, y₁] + [x₂, y₂])",
+          "summary": "Add 2D or 3D vectors using single square brackets Shift 5 ([ ]) and compute magnitude with ABS().",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "NUM_5",
+              "shift": "shift",
+              "function": "[ ]",
+              "explain": "Press Shift 5 ([ ]) to enter 1D vectors (e.g., [3, 4] + [-1, 2]) and press Enter (p. 560).",
+              "lcd_preview": "Home  Deg  Approx\n  [3, 4] + [-1, 2]       [2, 6]\n  ABS(Ans)          6.324555320\n\n\n▸ "
+            }
+          ],
+          "result_state": { "Resultant": "[2, 6]", "Magnitude": "6.3246 (√40)" }
+        }
+      ],
+      "hidden_registers_used": ["Ans", "M0–M9"]
+    },
+    {
+      "task_id": "engineering.dot_product",
+      "prerequisites": "1D vectors use single brackets [a, b, c] via Shift 5 ([ ]) or stored vector variables M0–M9.",
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "TOOLBOX",
+          "explain": "In Home view, press Toolbox → Math (slot 0) → 6 Matrix → Vector to access DOT and CROSS (p. 577).",
+          "lcd_preview": "Math → Matrix → Vector\n  1 DOT(v1, v2)    (Dot product)\n  2 CROSS(v1, v2)  (Cross product)\n  3 ABS(v)         (Magnitude)",
+          "menu_row": ["Math", "CAS", "App", "User", "Catlg", ""]
+        }
+      ],
+      "branches": [
+        {
+          "id": "dot_product",
+          "label": "N-Dimensional Dot Product (DOT)",
+          "summary": "Compute the inner/dot product u · v of any two equal-length real or complex vectors (p. 577).",
+          "steps": [
+            {
+              "type": "menu_select",
+              "menu_label": "Math",
+              "menu_index": 0,
+              "menu_row": ["Math", "CAS", "App", "User", "Catlg", ""],
+              "explain": "Select Matrix → Vector → Dot Product (DOT), pass two bracketed vectors [1, 2, 3], [4, 5, 6] (or M1, M2), and press Enter.",
+              "lcd_preview": "Home  Deg  Approx\n  DOT([1, 2, 3], [4, 5, 6])\n                            32\n\n\n▸ "
+            }
+          ],
+          "result_state": { "u · v": "32 (1·4 + 2·5 + 3·6)" }
+        },
+        {
+          "id": "cross_product",
+          "label": "3D Cross Product (CROSS)",
+          "summary": "Compute the 3D vector cross product u × v (also pads 2D vectors with z = 0 automatically, p. 577).",
+          "steps": [
+            {
+              "type": "menu_select",
+              "menu_label": "Math",
+              "menu_index": 0,
+              "menu_row": ["Math", "CAS", "App", "User", "Catlg", ""],
+              "explain": "Select Matrix → Vector → Cross Product (CROSS), pass [1, 2, 3], [4, 5, 6], and press Enter.",
+              "lcd_preview": "Home  Deg  Approx\n  CROSS([1, 2, 3], [4, 5, 6])\n                    [-3, 6, -3]\n\n\n▸ "
+            }
+          ],
+          "result_state": { "u × v": "[-3, 6, -3]" }
+        }
+      ],
+      "hidden_registers_used": ["Ans", "M0–M9"]
+    }
+  ]
+}

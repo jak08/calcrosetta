@@ -1,0 +1,347 @@
+{
+  "calculator_id": "hpprime",
+  "pack_name": "Basic Integer Arithmetic (Base-N, Wordsize, Bitwise & Edit Integer)",
+  "manual_reference": "HP Prime User's Guide (3rd Ed.), Ch. 29–30 (pp. 649–651, 696–701)",
+  "procedures": [
+    {
+      "task_id": "base_n.mode_convert",
+      "prerequisites": "Integer literals begin with # (ALPHA 3) and use optional base suffixes h (hex), d (dec), o (oct), or b (bin) in Home view.",
+      "steps": [],
+      "branches": [
+        {
+          "id": "default_base_settings",
+          "label": "Set Default Base in Home Settings (Shift Home)",
+          "summary": "Choose Binary, Octal, Decimal, or Hex as the default integer base on Page 1 of Home Settings (p. 698).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "HOME",
+              "shift": "shift",
+              "function": "Settings",
+              "explain": "Press Shift Home (Settings) and scroll down to the Integers field on Page 1 (p. 698).",
+              "lcd_preview": "Home Settings (Page 1/4)\n  Angle Measure: Degrees\n  Number Format: Standard\n  Entry:         Textbook\n▸ Integers:      Hex    32  [ ] ±",
+              "menu_row": ["Choose", "", "", "", "Page 1/4", ""]
+            },
+            {
+              "type": "menu_select",
+              "menu_label": "Choose",
+              "menu_index": 0,
+              "menu_row": ["Choose", "", "", "", "Page 1/4", ""],
+              "explain": "Tap Choose (slot 0) and select Hex, Decimal, Octal, or Binary, then press Home. Any base-unmarked # integers redisplay in the new base immediately.",
+              "lcd_preview": "Home  Deg  Approx\n  #255d                  #FFh\n  #10101100b             #ACh\n\n\n▸ "
+            }
+          ],
+          "result_state": { "Default Base": "Hex / Dec / Oct / Bin applied to # integer outputs" }
+        },
+        {
+          "id": "inline_prefix_cycle_base",
+          "label": "Inline #h/#d/#o/#b Entry & Cycle Base (a b/c / SETBASE)",
+          "summary": "Mix bases freely on one line (e.g., #FFh + #1010b) and press a b/c or Shift − (Base) to cycle bases (pp. 650, 696).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "NUM_3",
+              "shift": "alpha",
+              "function": "#",
+              "explain": "Press ALPHA 3 (#), enter digits, and append h, d, o, or b (e.g., #4h * #71o) then press Enter (p. 696).",
+              "lcd_preview": "Home  Deg  Approx\n  #4h * #71o             #E4h\n  B→R(#E4h)               228\n  SETBASE(#E4h, 1)  #11100100b\n\n▸ "
+            },
+            {
+              "type": "key",
+              "key_id": "ABC",
+              "explain": "Press a b/c (or highlight the result and press Shift − Base) to cycle the integer result across Hex, Dec, Oct, and Bin — or use B→R() / R→B() / SETBASE() (p. 650).",
+              "lcd_preview": "Home  Deg  Approx\n  #E4h  ↔  #228d  ↔  #344o\n        ↔  #11100100b\n\n\n▸ "
+            }
+          ],
+          "result_state": { "#4h × #71o": "#E4h = #228d = #344o = #11100100b" }
+        }
+      ],
+      "hidden_registers_used": ["Ans"]
+    },
+    {
+      "task_id": "base_n.word_size_sign",
+      "prerequisites": "HP Prime supports any integer wordsize from 1 to 64 bits, either unsigned or two's-complement signed (±), globally or per literal.",
+      "steps": [],
+      "branches": [
+        {
+          "id": "global_wordsize_sign",
+          "label": "Home Settings: Wordsize (1–64 Bits) & Signed (±)",
+          "summary": "Configure default bit length (1–64, default 32) and toggle Signed (±) two's complement on Page 1 of Home Settings (p. 698).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "HOME",
+              "shift": "shift",
+              "function": "Settings",
+              "explain": "Press Shift Home (Settings) and move to the Integers row on Page 1 (p. 698).",
+              "lcd_preview": "Home Settings (Page 1/4)\n  Angle Measure: Degrees\n  Number Format: Standard\n  Integers: Hex  [ 16 ]  [✓] ±\n  (Wordsize 1–64, check ± for signed)",
+              "menu_row": ["Edit", "", "", "", "Page 1/4", ""]
+            },
+            {
+              "type": "input",
+              "label": "Wordsize (e.g., 16) + check/uncheck ±",
+              "explain": "Enter 1–64 in the bit-length box (e.g., 16), press ▶ to check or uncheck ± (signed two's complement), and press Home.",
+              "lcd_preview": "Home  Deg  Approx\n  #FFFFh  (16-bit signed)\n                    #-1:16h\n  GETBITS(#FFFF:16h)       16\n▸ "
+            }
+          ],
+          "result_state": { "Wordsize": "16-bit Signed (±) active globally" }
+        },
+        {
+          "id": "inline_size_and_edit_dialog",
+          "label": "Inline :size Literal (#FF:16h) & Edit Integer Dialog",
+          "summary": "Override wordsize on any single literal with :bits (e.g., #FF:8h or #7FFF:16h) or adjust interactively in Shift − (Base) (pp. 650, 700).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "#FF:8h  or  #1A2B:16h",
+              "explain": "Append :N (using ALPHA − for ':') before the base suffix to fix an exact bit width on that literal (e.g., #FF:8h), then press Enter (p. 650).",
+              "lcd_preview": "Home  Deg  Approx\n  #FF:8h + #1:8h         #0:8h\n\n\n\n▸ "
+            },
+            {
+              "type": "key",
+              "key_id": "SUB",
+              "shift": "shift",
+              "function": "Base",
+              "explain": "Highlight any integer result and press Shift − (Base) to open Edit Integer: press ▲/▼ to resize bits or tap Sign (slot 2) to toggle signed/unsigned live (p. 700).",
+              "lcd_preview": "Edit Integer\n  Was: #FF:8h      Out: #FF:8h\n  Hex: FF          Dec: 255\n  Bits: 1111 1111  (8-bit Unsigned)",
+              "menu_row": ["Reset", "Base", "Sign", "Not", "", "OK"]
+            }
+          ],
+          "result_state": { "Edit Integer": "Live wordsize & signed/unsigned preview" }
+        }
+      ],
+      "hidden_registers_used": ["Ans"]
+    },
+    {
+      "task_id": "base_n.bitwise_logic",
+      "prerequisites": "Bitwise commands BITAND, BITOR, BITXOR, and BITNOT accept #base literals or decimal integers in Home view (pp. 649–650).",
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "TOOLBOX",
+          "explain": "In Home view, press Toolbox → Math (slot 0) → Base (or Catlg) to access BITAND, BITOR, BITXOR, and BITNOT (pp. 649–650).",
+          "lcd_preview": "Toolbox — Base / Integer\n  1 BITAND(a, b)   4 BITNOT(a)\n  2 BITOR(a, b)    5 BITSL(a, n)\n  3 BITXOR(a, b)   6 BITSR(a, n)",
+          "menu_row": ["Math", "CAS", "App", "User", "Catlg", ""]
+        }
+      ],
+      "branches": [
+        {
+          "id": "bitand_bitor",
+          "label": "Bitwise AND (BITAND) & OR (BITOR)",
+          "summary": "Combine two or more integers bitwise with BITAND(a, b, ...) or BITOR(a, b, ...) (p. 649).",
+          "steps": [
+            {
+              "type": "menu_select",
+              "menu_label": "Math",
+              "menu_index": 0,
+              "menu_row": ["Math", "CAS", "App", "User", "Catlg", ""],
+              "explain": "Select Base → BITAND or BITOR, enter integer arguments (decimal or #h/#b literals), and press Enter.",
+              "lcd_preview": "Home  Deg  Approx\n  BITAND(#F0h, #3Ch)     #30h\n  BITOR(#F0h, #0Fh)      #FFh\n  BITAND(20, 13)            4\n▸ "
+            }
+          ],
+          "result_state": { "BITAND(#F0h,#3Ch)": "#30h", "BITOR(#F0h,#0Fh)": "#FFh" }
+        },
+        {
+          "id": "bitxor_bitnot",
+          "label": "Bitwise XOR (BITXOR) & NOT (BITNOT)",
+          "summary": "Toggle bits with BITXOR(a, b) or compute one's complement with BITNOT(a) (pp. 649–650).",
+          "steps": [
+            {
+              "type": "menu_select",
+              "menu_label": "Math",
+              "menu_index": 0,
+              "menu_row": ["Math", "CAS", "App", "User", "Catlg", ""],
+              "explain": "Select Base → BITXOR or BITNOT, pass operands, and press Enter (in Edit Integer via Shift − Base, tap Not in slot 3 for one's complement or +/− for two's complement).",
+              "lcd_preview": "Home  Deg  Approx\n  BITXOR(#AAh, #FFh)     #55h\n  BITNOT(#0F:8h)      #F0:8h\n\n\n▸ "
+            }
+          ],
+          "result_state": { "BITXOR(#AAh,#FFh)": "#55h", "BITNOT(#0F:8h)": "#F0:8h" }
+        }
+      ],
+      "hidden_registers_used": ["Ans"]
+    },
+    {
+      "task_id": "base_n.bit_shift_rotate",
+      "prerequisites": "Shift and rotate commands operate within the active wordsize (1–64 bits); Edit Integer (Shift − Base) also shifts bits interactively with ◀/▶.",
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "TOOLBOX",
+          "explain": "In Home view, press Toolbox → Math (slot 0) → Base (or Catlg) for BITSL, BITSR, BITRL, and BITRR (p. 649).",
+          "lcd_preview": "Toolbox — Base / Integer\n  BITSL(x, n)   Shift Left n\n  BITSR(x, n)   Shift Right n\n  BITRL(x, n)   Rotate Left n\n  BITRR(x, n)   Rotate Right n",
+          "menu_row": ["Math", "CAS", "App", "User", "Catlg", ""]
+        }
+      ],
+      "branches": [
+        {
+          "id": "logical_shifts",
+          "label": "Logical Shifts (BITSL / BITSR)",
+          "summary": "Shift bits left or right by n places (default n = 1) using BITSL(x [,n]) and BITSR(x [,n]) (p. 649).",
+          "steps": [
+            {
+              "type": "menu_select",
+              "menu_label": "Math",
+              "menu_index": 0,
+              "menu_row": ["Math", "CAS", "App", "User", "Catlg", ""],
+              "explain": "Select BITSL or BITSR, enter value and shift count (e.g., BITSL(28, 2) = 112 or BITSR(#80:8h, 3) = #10:8h), and press Enter.",
+              "lcd_preview": "Home  Deg  Approx\n  BITSL(28, 2)            112\n  BITSR(#80:8h, 3)     #10:8h\n\n\n▸ "
+            }
+          ],
+          "result_state": { "BITSL(28, 2)": "112", "BITSR(#80:8h, 3)": "#10:8h" }
+        },
+        {
+          "id": "bit_rotates",
+          "label": "Circular Rotates (BITRL / BITRR)",
+          "summary": "Rotate bits circularly left or right within the current wordsize via BITRL(x [,n]) and BITRR(x [,n]).",
+          "steps": [
+            {
+              "type": "menu_select",
+              "menu_label": "Math",
+              "menu_index": 0,
+              "menu_row": ["Math", "CAS", "App", "User", "Catlg", ""],
+              "explain": "Select BITRL or BITRR, supply an integer (with explicit :size if desired, e.g., #81:8h) and count n, then press Enter.",
+              "lcd_preview": "Home  Deg  Approx\n  BITRL(#81:8h, 1)     #03:8h\n  BITRR(#81:8h, 1)     #C0:8h\n\n\n▸ "
+            }
+          ],
+          "result_state": { "BITRL(#81:8h, 1)": "#03:8h", "BITRR(#81:8h, 1)": "#C0:8h" }
+        },
+        {
+          "id": "interactive_edit_shift",
+          "label": "Interactive Bit Shift in Edit Integer (Shift − Base)",
+          "summary": "Highlight a Home integer, press Shift − (Base), and press ◀ or ▶ to visually watch bits shift with live Hex & Dec readouts (p. 700).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "SUB",
+              "shift": "shift",
+              "function": "Base",
+              "explain": "Highlight an integer in Home history, press Shift − (Base), then tap ◀ to shift left or ▶ to shift right one bit at a time (p. 700).",
+              "lcd_preview": "Edit Integer\n  Was: #05:8h      Out: #14:8h\n  Hex: 14          Dec: 20\n  Bits: 0001 0100  (◀/▶ Shift)",
+              "menu_row": ["Reset", "Base", "Sign", "Not", "", "OK"]
+            }
+          ],
+          "result_state": { "Out": "#14:8h (shifted left 2 bits interactively)" }
+        }
+      ],
+      "hidden_registers_used": ["Ans"]
+    },
+    {
+      "task_id": "base_n.bit_manipulation",
+      "prerequisites": "Set, clear, toggle, or test individual bit k (0-indexed from LSB) using BITSL(1, k) combined with BITOR, BITAND, and BITXOR — or visually inspect bits in Edit Integer.",
+      "steps": [],
+      "branches": [
+        {
+          "id": "set_clear_toggle_bit",
+          "label": "Set, Clear & Toggle Bit k (BITOR / BITAND / BITXOR)",
+          "summary": "Set bit k with BITOR(x, BITSL(1, k)), clear bit k with BITAND(x, BITNOT(BITSL(1, k))), or toggle with BITXOR(x, BITSL(1, k)).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "BITOR(#A0:8h, BITSL(#1:8h, 2))",
+              "explain": "Use BITSL(#1:8h, k) to build the 1-bit selector at bit k, then combine via BITOR (set), BITXOR (toggle), or BITAND(..., BITNOT(...)) (clear).",
+              "lcd_preview": "Home  Deg  Approx\n  BITOR(#A0:8h, BITSL(#1:8h,2))\n                        #A4:8h\n  BITXOR(#A4:8h, BITSL(#1:8h,2))\n                        #A0:8h"
+            }
+          ],
+          "result_state": { "Set Bit 2": "#A4:8h", "Toggle Bit 2": "#A0:8h" }
+        },
+        {
+          "id": "test_bit_and_inspect",
+          "label": "Test Bit k & Visual Bit Map (Shift − Base)",
+          "summary": "Test bit k via BITAND(BITSR(x, k), 1) or inspect all bits visually in the Edit Integer dialog (p. 699).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "SUB",
+              "shift": "shift",
+              "function": "Base",
+              "explain": "Test bit k programmatically via BITAND(BITSR(#A4:8h, 2), #1:8h) → #1:8h, OR highlight the result and press Shift − (Base) to see every bit labeled on screen.",
+              "lcd_preview": "Edit Integer\n  Was: #A4:8h      Out: #A4:8h\n  Hex: A4          Dec: 164\n  Bits: 1010 0100  (Bit 2 = 1)",
+              "menu_row": ["Reset", "Base", "Sign", "Not", "", "OK"]
+            }
+          ],
+          "result_state": { "Bit 2 of #A4h": "1 (set)" }
+        }
+      ],
+      "hidden_registers_used": ["Ans"]
+    },
+    {
+      "task_id": "base_n.bit_masks",
+      "prerequisites": "Generate n-bit right masks (2ⁿ − 1) or left masks via BITSL / BITNOT and apply them with BITAND / BITOR.",
+      "steps": [],
+      "branches": [
+        {
+          "id": "right_bit_mask",
+          "label": "Generate & Apply Right n-Bit Mask (Low Bits)",
+          "summary": "Create an n-bit right mask via BITSL(#1:16h, n) - #1:16h and extract the low n bits with BITAND.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "BITSL(#1:16h, 4) - #1:16h",
+              "explain": "Compute BITSL(#1:16h, 4) - #1:16h to build the 4-bit right mask #000F:16h, then mask any register with BITAND(val, mask).",
+              "lcd_preview": "Home  Deg  Approx\n  BITSL(#1:16h, 4)-#1:16h\n                         #F:16h\n  BITAND(#1A3C:16h, #F:16h)\n                         #C:16h"
+            }
+          ],
+          "result_state": { "Right 4-Bit Mask": "#000Fh", "Masked Low Nibble": "#000Ch" }
+        },
+        {
+          "id": "left_bit_mask",
+          "label": "Generate & Apply Left n-Bit Mask (High Bits)",
+          "summary": "Build an n-bit left mask for a W-bit word via BITNOT(BITSL(#1:W, W−n) − #1:W) and extract high bits with BITAND.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "BITNOT(BITSL(#1:8h, 4) - #1:8h)",
+              "explain": "Invert a (W−n)-bit right mask with BITNOT to produce the top n-bit left mask (e.g., #F0:8h), then apply with BITAND.",
+              "lcd_preview": "Home  Deg  Approx\n  BITNOT(BITSL(#1:8h,4)-#1:8h)\n                        #F0:8h\n  BITAND(#A7:8h, #F0:8h)\n                        #A0:8h"
+            }
+          ],
+          "result_state": { "Left 4-Bit Mask (8-bit)": "#F0h", "Masked High Nibble": "#A0h" }
+        }
+      ],
+      "hidden_registers_used": ["Ans"]
+    },
+    {
+      "task_id": "base_n.double_math_remainder",
+      "prerequisites": "HP Prime supports up to 64-bit native integer arithmetic in Home, arbitrary-precision integers in CAS, and exact quotient/remainder commands.",
+      "steps": [],
+      "branches": [
+        {
+          "id": "iquot_irem_mod",
+          "label": "Integer Quotient & Remainder (IQUOT, IREM, MOD, IDIV2)",
+          "summary": "Compute integer quotient and remainder in Home (IQUOT / MOD) or simultaneous [quot, rem] in CAS (idivis / iquo / irem / idiv2).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "TOOLBOX",
+              "explain": "Press Toolbox → Math (slot 0) → 1 Numbers (for MOD) or Toolbox → CAS (slot 1) → 6 Integer (for iquo, irem, idiv2, p. 383).",
+              "lcd_preview": "CAS  Rad  Exact\n  iquo(100, 7)                 14\n  irem(100, 7)                  2\n  idiv2(100, 7)           [14, 2]\n  MOD(100, 7)                   2",
+              "menu_row": ["Math", "CAS", "App", "User", "Catlg", ""]
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Pass dividend and divisor and press Enter. In CAS, idiv2(a, b) returns both [quotient, remainder] in one step.",
+              "lcd_preview": "CAS  Rad  Exact\n  idiv2(100, 7)           [14, 2]\n  2^128\n  340282366920938463463374607431\n  768211456"
+            }
+          ],
+          "result_state": { "100 ÷ 7": "Quotient = 14, Remainder = 2" }
+        },
+        {
+          "id": "64bit_hex_math",
+          "label": "64-Bit Integer Arithmetic (#...:64h)",
+          "summary": "Perform full 64-bit integer multiplication and truncating integer division directly using :64h literals (p. 696).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "#100000000:64h * #10:64h",
+              "explain": "Set wordsize to 64 in Home Settings (or append :64h to literals). Integer division #a/#b truncates cleanly to the integer quotient (p. 696).",
+              "lcd_preview": "Home  Deg  Approx\n  #100000000:64h * #10:64h\n              #1000000000:64h\n  #100b / #11b            #1b\n▸ "
+            }
+          ],
+          "result_state": { "64-Bit Product": "#1000000000:64h" }
+        }
+      ],
+      "hidden_registers_used": ["Ans"]
+    }
+  ]
+}

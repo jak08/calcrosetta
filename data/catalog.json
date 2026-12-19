@@ -148,7 +148,16 @@
         "data/procedures/hpprime.trig.json",
         "data/procedures/hpprime.summation.json",
         "data/procedures/hpprime.stats.json",
-        "data/procedures/hpprime.complex.json"
+        "data/procedures/hpprime.complex.json",
+        "data/procedures/hpprime.cas.json",
+        "data/procedures/hpprime.graphing.json",
+        "data/procedures/hpprime.apps.json",
+        "data/procedures/hpprime.solver.json",
+        "data/procedures/hpprime.vectors.json",
+        "data/procedures/hpprime.matrices.json",
+        "data/procedures/hpprime.finance.json",
+        "data/procedures/hpprime.base_n.json",
+        "data/procedures/hpprime.programming.json"
       ]
     }
   ]

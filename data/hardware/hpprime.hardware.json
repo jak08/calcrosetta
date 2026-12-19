@@ -99,6 +99,11 @@
       "register": "a–z (CAS)",
       "meaning": "Lowercase symbolic CAS variables & user-defined functions",
       "recall_hint": "Press CAS, then Vars → CAS (or assign with :=)"
+    },
+    {
+      "register": "G0–G9",
+      "meaning": "10 full-color 24-bit RGB graphics objects (GROBs; G0 = 320×240 screen)",
+      "recall_hint": "Use DIMGROB_P / BLIT_P / RECT_P in HP PPL programs"
     }
   ],
   "keys": [

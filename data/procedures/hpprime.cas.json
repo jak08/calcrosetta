@@ -1,0 +1,424 @@
+{
+  "calculator_id": "hpprime",
+  "pack_name": "Computer Algebra System (CAS) & Symbolic Calculus",
+  "manual_reference": "HP Prime User's Guide (3rd Ed.), Ch. 2, 4 & 23 (pp. 13, 47–53, 398–418)",
+  "procedures": [
+    {
+      "task_id": "cas.equation_writer",
+      "prerequisites": "Textbook entry mode is active by default in both Home and CAS views, enabling 2D math formatting via the Template key (□□).",
+      "steps": [],
+      "branches": [
+        {
+          "id": "template_2d_entry",
+          "label": "Build 2D Expressions via Template (□□)",
+          "summary": "Insert stacked fractions, roots, integrals, derivatives, sums, limits, and piecewise structures directly on the entry line.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "CAS",
+              "explain": "Press CAS (or Home) to open a Textbook entry line where 2D templates render cleanly (pp. 13, 48).",
+              "lcd_preview": "CAS  Rad  Exact\n\n\n\n\n▸ ",
+              "menu_row": ["Sto▸", "Simplify", "", "", "", ""]
+            },
+            {
+              "type": "key",
+              "key_id": "TEMPL",
+              "explain": "Press Template (□□) to open the 2D Math Template palette (fractions, exponents, nth roots, |x|, log□, Σ, Π, ∫, d/dx, lim, matrices, piecewise).",
+              "lcd_preview": "Math Templates\n  □/□   □^□   ⁿ√□   |□|   log□(□)\n  Σ     Π     ∫     d/dx  lim\n  [□]   {□    (□)   ∂/∂x",
+              "menu_row": ["", "", "", "", "", ""]
+            },
+            {
+              "type": "input",
+              "label": "Fill template boxes with ▶ and Enter",
+              "explain": "Tap the desired template (or use D-pad + Enter). Fill each solid box (hollow boxes are optional), using ▶ to advance between boxes, then press Enter.",
+              "lcd_preview": "CAS  Rad  Exact\n  (x² + 1) / (x - 1)\n                        (x²+1)/(x-1)\n\n\n▸ "
+            }
+          ],
+          "result_state": { "Entry": "Formatted 2D textbook expression evaluated in CAS or Home" },
+          "notes": "Templates can be nested inside any other template at any cursor position (p. 13)."
+        },
+        {
+          "id": "show_fullscreen_copy",
+          "label": "Inspect & Edit Large 2D Expressions (Show / Copy)",
+          "summary": "Highlight any expression in history and tap Show for scrollable full-screen textbook rendering, or Copy to edit.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "UP",
+              "explain": "Press ▲ (or tap an expression in history) to highlight it and reveal the Copy / Show touchscreen soft keys (p. 47).",
+              "lcd_preview": "CAS  Rad  Exact\n  [ (x³ - 3*x² + 2)/(x² - 1) ]\n\n\n\nHighlighted CAS expression",
+              "menu_row": ["Copy", "Show", "", "", "", ""]
+            },
+            {
+              "type": "menu_select",
+              "menu_label": "Show",
+              "menu_index": 1,
+              "menu_row": ["Copy", "Show", "", "", "", ""],
+              "explain": "Tap Show (slot 1) to open full-screen 2D textbook view with pan/scroll support, or tap Copy (slot 0) to reuse and edit on the entry line.",
+              "lcd_preview": "Full-Screen Textbook View\n       x³ − 3x² + 2\n       ────────────\n          x² − 1\n\nTap OK or press Esc to return."
+            }
+          ],
+          "result_state": { "View": "Full-screen 2D textbook preview or copied editable expression" }
+        }
+      ],
+      "hidden_registers_used": ["Ans", "a–z (CAS)"]
+    },
+    {
+      "task_id": "cas.simplify_expand_factor",
+      "prerequisites": "In CAS view (Exact mode enabled in Shift CAS Settings); lowercase variable names (x, y, a–z) are symbolic by default.",
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "CAS",
+          "explain": "Press CAS to enter the Computer Algebra System view (p. 47).",
+          "lcd_preview": "CAS  Rad  Exact\n\n\n\n\n▸ ",
+          "menu_row": ["Sto▸", "Simplify", "", "", "", ""]
+        },
+        {
+          "type": "key",
+          "key_id": "TOOLBOX",
+          "explain": "Press Toolbox and tap the CAS touchscreen tab (slot 1), then choose 1 Algebra (pp. 48, 399).",
+          "lcd_preview": "Toolbox — CAS → 1 Algebra\n  1 simplify     4 collect\n  2 expand       5 partfrac\n  3 factor       6 subst",
+          "menu_row": ["Math", "CAS", "App", "User", "Catlg", ""]
+        }
+      ],
+      "branches": [
+        {
+          "id": "simplify_expr",
+          "label": "Simplify (Simplify Soft Key / simplify)",
+          "summary": "Reduce rational, radical, and algebraic expressions using the touchscreen Simplify button or simplify().",
+          "steps": [
+            {
+              "type": "menu_select",
+              "menu_label": "Simplify",
+              "menu_index": 1,
+              "menu_row": ["Sto▸", "Simplify", "", "", "", ""],
+              "explain": "From the CAS screen, tap Simplify (slot 1) on the last result — or select Toolbox → CAS → Algebra → simplify(expr) — and press Enter (p. 47).",
+              "lcd_preview": "CAS  Rad  Exact\n  simplify((x²-1)/(x-1))\n                                 x+1\n\n\n▸ "
+            }
+          ],
+          "result_state": { "simplify": "x + 1" }
+        },
+        {
+          "id": "expand_expr",
+          "label": "Expand (expand)",
+          "summary": "Multiply out products and powers of polynomials or symbolic expressions.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "expand((x+2)^3)",
+              "explain": "Select Algebra → 2 expand, enter the expression (e.g., (x+2)^3), and press Enter.",
+              "lcd_preview": "CAS  Rad  Exact\n  expand((x+2)^3)\n                   x³ + 6*x² + 12*x + 8\n\n\n▸ "
+            }
+          ],
+          "result_state": { "expand": "x³ + 6x² + 12x + 8" }
+        },
+        {
+          "id": "factor_expr",
+          "label": "Factor (factor / cfactor)",
+          "summary": "Factor polynomials over rationals with factor() or over complex numbers with cfactor().",
+          "steps": [
+            {
+              "type": "input",
+              "label": "factor(x^3 - 1)",
+              "explain": "Select Algebra → 3 factor (or Complex → cfactor for complex roots), enter the polynomial, and press Enter.",
+              "lcd_preview": "CAS  Rad  Exact\n  factor(x³ - 1)\n                      (x-1)*(x²+x+1)\n  cfactor(x² + 1)       (x-i)*(x+i)\n\n▸ "
+            }
+          ],
+          "result_state": { "factor(x³−1)": "(x−1)(x²+x+1)", "cfactor(x²+1)": "(x−i)(x+i)" }
+        }
+      ],
+      "hidden_registers_used": ["Ans", "a–z (CAS)"]
+    },
+    {
+      "task_id": "cas.symbolic_diff_int",
+      "prerequisites": "Keep CAS in Radians mode (Shift CAS Settings) for standard symbolic calculus of trig functions.",
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "CAS",
+          "explain": "Press CAS to ensure symbolic evaluation rather than numeric approximation (p. 48).",
+          "lcd_preview": "CAS  Rad  Exact\n\n\n\n\n▸ ",
+          "menu_row": ["Sto▸", "Simplify", "", "", "", ""]
+        }
+      ],
+      "branches": [
+        {
+          "id": "symbolic_derivative",
+          "label": "Symbolic Derivative (Template d/dx or diff)",
+          "summary": "Compute first, higher-order, or partial derivatives via Template (□□) → d/dx or Toolbox → CAS → Calculus → diff.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "TEMPL",
+              "explain": "Press Template (□□) and tap d/dx (or press Toolbox → CAS → 2 Calculus → 1 Differentiate for diff(expr, var, order), p. 402).",
+              "lcd_preview": "CAS  Rad  Exact\n\n\n\n\n▸ d/dx(x³*sin(x))"
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Press Enter to evaluate the exact symbolic derivative.",
+              "lcd_preview": "CAS  Rad  Exact\n  d/dx(x³*sin(x))\n               3*x²*sin(x)+x³*cos(x)\n  diff(sin(x),x,2)          -sin(x)\n\n▸ "
+            }
+          ],
+          "result_state": { "d/dx": "3x²·sin(x) + x³·cos(x)" }
+        },
+        {
+          "id": "indefinite_integral",
+          "label": "Indefinite Symbolic Integral (Template ∫ or int)",
+          "summary": "Compute exact antiderivatives by leaving the upper/lower bounds empty on the ∫ template or calling int(expr, x).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "TEMPL",
+              "explain": "Press Template (□□) and tap the indefinite ∫ template (or Toolbox → CAS → 2 Calculus → 2 Integrate → int, p. 402).",
+              "lcd_preview": "CAS  Rad  Exact\n\n\n\n\n▸ ∫(x*e^x) dx"
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Press Enter to compute the exact symbolic antiderivative (constant of integration C omitted).",
+              "lcd_preview": "CAS  Rad  Exact\n  ∫(x*e^x) dx           (x-1)*e^x\n  int(1/(x²+1), x)        atan(x)\n\n\n▸ "
+            }
+          ],
+          "result_state": { "∫ x·eˣ dx": "(x − 1)·eˣ", "∫ 1/(x²+1) dx": "atan(x)" }
+        }
+      ],
+      "hidden_registers_used": ["Ans", "a–z (CAS)"]
+    },
+    {
+      "task_id": "cas.trig_exp_rewrite",
+      "prerequisites": "In CAS view; Toolbox → CAS → 5 Rewrite groups trigonometric, exponential, and logarithmic transformations.",
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "CAS",
+          "explain": "Press CAS to enter symbolic CAS mode.",
+          "lcd_preview": "CAS  Rad  Exact\n\n\n\n\n▸ ",
+          "menu_row": ["Sto▸", "Simplify", "", "", "", ""]
+        },
+        {
+          "type": "key",
+          "key_id": "TOOLBOX",
+          "explain": "Press Toolbox, tap CAS (slot 1), and select 5 Rewrite (or 7 Trig / 8 Exp&Ln depending on firmware layout, p. 408).",
+          "lcd_preview": "Toolbox — CAS → Rewrite\n  1 texpand / tcollect\n  2 trigsin / trigcos / trigtan\n  3 exp2pow / lin / lncollect\n  4 trig2exp / exp2trig",
+          "menu_row": ["Math", "CAS", "App", "User", "Catlg", ""]
+        }
+      ],
+      "branches": [
+        {
+          "id": "trig_expand_collect",
+          "label": "Trig Expand & Collect (texpand / tcollect)",
+          "summary": "Expand compound trig angles (sin(2x), cos(a+b)) with texpand() or linearize products/powers with tlin() / tcollect().",
+          "steps": [
+            {
+              "type": "menu_select",
+              "menu_label": "CAS",
+              "menu_index": 1,
+              "menu_row": ["Math", "CAS", "App", "User", "Catlg", ""],
+              "explain": "Select Rewrite → Trig → texpand (or tlin / tcollect), pass the trig expression, and press Enter.",
+              "lcd_preview": "CAS  Rad  Exact\n  texpand(sin(2*x))  2*sin(x)*cos(x)\n  tlin(cos(x)^2)     (cos(2*x)+1)/2\n\n\n▸ "
+            }
+          ],
+          "result_state": { "texpand": "2·sin(x)·cos(x)", "tlin": "(cos(2x)+1)/2" }
+        },
+        {
+          "id": "exp_ln_rewrite",
+          "label": "Exp & Log Rewriting (lin, lncollect, exp2trig)",
+          "summary": "Combine logs with lncollect(), linearize exponentials with lin(), or convert between trig and complex exponentials.",
+          "steps": [
+            {
+              "type": "menu_select",
+              "menu_label": "CAS",
+              "menu_index": 1,
+              "menu_row": ["Math", "CAS", "App", "User", "Catlg", ""],
+              "explain": "Select Rewrite → Exp & Ln → lncollect, lin, trig2exp, or exp2trig, enter your expression, and press Enter.",
+              "lcd_preview": "CAS  Rad  Exact\n  lncollect(ln(a)+ln(b))   ln(a*b)\n  trig2exp(cos(x))  (e^(i*x)+e^(-i*x))/2\n\n\n▸ "
+            }
+          ],
+          "result_state": { "lncollect": "ln(a·b)", "trig2exp": "(e^(ix)+e^(−ix))/2" }
+        }
+      ],
+      "hidden_registers_used": ["Ans", "a–z (CAS)"]
+    },
+    {
+      "task_id": "cas.polynomial_arithmetic",
+      "prerequisites": "In CAS view; Toolbox → CAS → 3 Polynomial provides roots, coefficients, Euclidean division, and partial fractions.",
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "CAS",
+          "explain": "Press CAS to open CAS view.",
+          "lcd_preview": "CAS  Rad  Exact\n\n\n\n\n▸ ",
+          "menu_row": ["Sto▸", "Simplify", "", "", "", ""]
+        },
+        {
+          "type": "key",
+          "key_id": "TOOLBOX",
+          "explain": "Press Toolbox → CAS (slot 1) → 3 Polynomial (pp. 400, 413–415).",
+          "lcd_preview": "Toolbox — CAS → 3 Polynomial\n  1 Find Roots (proot / czeros)\n  2 Poly from Roots (pcoef)\n  3 Quotient (quo)   4 Remainder (rem)\n  5 partfrac         6 ptayl",
+          "menu_row": ["Math", "CAS", "App", "User", "Catlg", ""]
+        }
+      ],
+      "branches": [
+        {
+          "id": "poly_roots_pcoef",
+          "label": "Roots & Coefficients (proot / pcoef)",
+          "summary": "Find all real & complex roots of a polynomial with proot() or reconstruct coefficients from roots with pcoef().",
+          "steps": [
+            {
+              "type": "menu_select",
+              "menu_label": "CAS",
+              "menu_index": 1,
+              "menu_row": ["Math", "CAS", "App", "User", "Catlg", ""],
+              "explain": "Select 3 Polynomial → proot (accepts a polynomial expression or descending coefficient vector [1, -3, 2]) or pcoef([1, 2]), then press Enter (p. 414).",
+              "lcd_preview": "CAS  Rad  Exact\n  proot([1, -3, 2])           [1, 2]\n  proot(x³ - 1)\n         [1, -0.5+0.866i, -0.5-0.866i]\n  pcoef([1, 2])          [1, -3, 2]"
+            }
+          ],
+          "result_state": { "proot([1,-3,2])": "[1, 2]", "pcoef([1,2])": "[1, -3, 2]" }
+        },
+        {
+          "id": "poly_div_rem_partfrac",
+          "label": "Division (quo / rem), Partial Fractions & Taylor Shift (ptayl)",
+          "summary": "Perform polynomial Euclidean division, partial fraction decomposition, or center-shifting with ptayl().",
+          "steps": [
+            {
+              "type": "menu_select",
+              "menu_label": "CAS",
+              "menu_index": 1,
+              "menu_row": ["Math", "CAS", "App", "User", "Catlg", ""],
+              "explain": "Choose quo(P, Q), rem(P, Q), partfrac(P/Q) (Algebra menu, p. 399), or ptayl(P, a) to rewrite P(x) in powers of (x − a), then press Enter.",
+              "lcd_preview": "CAS  Rad  Exact\n  quo(x³-2*x+5, x-1)       x²+x-1\n  rem(x³-2*x+5, x-1)            4\n  partfrac(1/(x²-1))\n                  1/(2*(x-1))-1/(2*(x+1))"
+            }
+          ],
+          "result_state": { "quo": "x² + x − 1", "rem": "4", "partfrac": "1/(2(x−1)) − 1/(2(x+1))" }
+        }
+      ],
+      "hidden_registers_used": ["Ans", "a–z (CAS)"]
+    },
+    {
+      "task_id": "cas.limits_series_sums",
+      "prerequisites": "In CAS view (Radians); limits, Taylor/Laurent series, and symbolic infinite sums are in Toolbox → CAS → 2 Calculus and Template (□□).",
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "CAS",
+          "explain": "Press CAS to enter symbolic CAS view (p. 403).",
+          "lcd_preview": "CAS  Rad  Exact\n\n\n\n\n▸ ",
+          "menu_row": ["Sto▸", "Simplify", "", "", "", ""]
+        }
+      ],
+      "branches": [
+        {
+          "id": "symbolic_limits",
+          "label": "Symbolic Limits (Template lim / limit)",
+          "summary": "Evaluate two-sided, one-sided (+1 / −1), and limits at ±∞ using Template (□□) → lim or limit().",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "TEMPL",
+              "explain": "Press Template (□□) and tap lim (or Toolbox → CAS → 2 Calculus → 3 Limit). Use Shift 9 for ∞ and add optional direction +1 (right) or −1 (left).",
+              "lcd_preview": "CAS  Rad  Exact\n  limit(sin(x)/x, x=0)            1\n  limit(1/x, x=0, 1)             +∞\n  limit((1+1/n)^n, n=∞)           e\n\n▸ "
+            }
+          ],
+          "result_state": { "lim sin(x)/x": "1", "lim (1+1/n)ⁿ": "e" }
+        },
+        {
+          "id": "taylor_series",
+          "label": "Taylor & Laurent Series (taylor / series)",
+          "summary": "Expand any function around x = a to order n via Toolbox → CAS → 2 Calculus → 4 Series (p. 403).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "TOOLBOX",
+              "explain": "Press Toolbox → CAS (slot 1) → 2 Calculus → 4 Series → taylor(expr, var=a, order) and press Enter.",
+              "lcd_preview": "CAS  Rad  Exact\n  taylor(sin(x), x=0, 5)\n             x - x³/6 + x⁵/120 + x⁶*O\n\n\n▸ ",
+              "menu_row": ["Math", "CAS", "App", "User", "Catlg", ""]
+            }
+          ],
+          "result_state": { "taylor(sin(x),0,5)": "x − x³/6 + x⁵/120 + O(x⁶)" }
+        },
+        {
+          "id": "symbolic_infinite_sum",
+          "label": "Symbolic & Infinite Sums (Template Σ / sum)",
+          "summary": "Evaluate closed-form symbolic sums and convergent infinite series (using Shift 9 for ∞).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "TEMPL",
+              "explain": "Press Template (□□) and tap Σ (summation). Enter index n=1, upper limit ∞ (via Shift 9), expression 1/n^2, and press Enter.",
+              "lcd_preview": "CAS  Rad  Exact\n  Σ(n=1, ∞, 1/n²)             π²/6\n  sum(k², k, 1, n)\n               n*(n+1)*(2*n+1)/6\n\n▸ "
+            }
+          ],
+          "result_state": { "Σ(1/n²)": "π²/6", "Σ(k², 1..n)": "n(n+1)(2n+1)/6" }
+        }
+      ],
+      "hidden_registers_used": ["Ans", "a–z (CAS)"]
+    },
+    {
+      "task_id": "cas.odes_laplace_fft",
+      "prerequisites": "In CAS view; desolve, laplace, ilaplace, and fft are located in Toolbox → CAS → 2 Calculus → Differential / Transform.",
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "CAS",
+          "explain": "Press CAS to enter symbolic CAS view (pp. 404–406).",
+          "lcd_preview": "CAS  Rad  Exact\n\n\n\n\n▸ ",
+          "menu_row": ["Sto▸", "Simplify", "", "", "", ""]
+        },
+        {
+          "type": "key",
+          "key_id": "TOOLBOX",
+          "explain": "Press Toolbox → CAS (slot 1) → 2 Calculus → 5 Differential (or 6 Transform) to pick desolve, laplace, ilaplace, or fft.",
+          "lcd_preview": "CAS → Calculus → Differential\n  1 desolve(ode, [x], y)\n  2 laplace(expr, t, s)\n  3 ilaplace(expr, s, t)\n  4 fft(list) / ifft(list)",
+          "menu_row": ["Math", "CAS", "App", "User", "Catlg", ""]
+        }
+      ],
+      "branches": [
+        {
+          "id": "solve_ode",
+          "label": "Differential Equations (desolve)",
+          "summary": "Solve 1st/2nd-order ODEs symbolically (general or with initial conditions) using y' and y'' notation (p. 406).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "desolve(y''+y=0 and y(0)=1 and y'(0)=0, y)",
+              "explain": "Enter desolve(ode, y) using prime notation y' / y'' (from Shift 9 or ALPHA), add initial conditions with 'and', and press Enter.",
+              "lcd_preview": "CAS  Rad  Exact\n  desolve(y''+y=0, y)\n          c_0*cos(x) + c_1*sin(x)\n  desolve(y'=2*y and y(0)=3, y)\n                              3*e^(2*x)"
+            }
+          ],
+          "result_state": { "General ODE": "c_0·cos(x) + c_1·sin(x)", "IVP": "3·e^(2x)" }
+        },
+        {
+          "id": "laplace_transforms",
+          "label": "Laplace & Inverse Laplace (laplace / ilaplace)",
+          "summary": "Compute forward Laplace F(s) and inverse Laplace f(t) transforms symbolically (p. 404).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "laplace(e^(-2*t)*sin(3*t), t, s)",
+              "explain": "Call laplace(expr, t, s) or ilaplace(expr, s, t) and press Enter.",
+              "lcd_preview": "CAS  Rad  Exact\n  laplace(sin(3*t), t, s)\n                         3/(s²+9)\n  ilaplace(1/(s+2), s, t)\n                             e^(-2*t)"
+            }
+          ],
+          "result_state": { "laplace": "3 / (s² + 9)", "ilaplace": "e^(−2t)" }
+        },
+        {
+          "id": "fft_ifft",
+          "label": "Fast Fourier Transform (fft / ifft)",
+          "summary": "Compute discrete FFT and inverse FFT on a power-of-2 length list or vector (p. 404).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "fft([1, 0, -1, 0])",
+              "explain": "Pass a list or vector of length 2^k to fft() or ifft() and press Enter.",
+              "lcd_preview": "CAS  Rad  Exact\n  fft([1, 0, -1, 0])\n                       [0, 2, 0, 2]\n  ifft([0, 2, 0, 2])\n                     [1, 0, -1, 0]"
+            }
+          ],
+          "result_state": { "fft([1,0,-1,0])": "[0, 2, 0, 2]" }
+        }
+      ],
+      "hidden_registers_used": ["Ans", "a–z (CAS)"]
+    }
+  ]
+}

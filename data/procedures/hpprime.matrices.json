@@ -1,0 +1,375 @@
+{
+  "calculator_id": "hpprime",
+  "pack_name": "Matrices, Linear Solver App & Linear Algebra",
+  "manual_reference": "HP Prime User's Guide (3rd Ed.), Ch. 16 & 27 (pp. 312–314, 560–588)",
+  "procedures": [
+    {
+      "task_id": "matrices.dimension",
+      "prerequisites": "Ten built-in matrix variables M0–M9 (plus custom names) expand dynamically in the Matrix Editor or via MAKEMAT / REDIM / IDENMAT.",
+      "steps": [],
+      "branches": [
+        {
+          "id": "matrix_catalog_open",
+          "label": "Matrix Catalog (Shift 4 → M0–M9)",
+          "summary": "Open the Matrix Catalog to inspect dimensions, create a new named matrix, or switch between Matrix and Vector (p. 561).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "NUM_4",
+              "shift": "shift",
+              "function": "Matrix",
+              "explain": "Press Shift 4 (Matrix) to open the Matrix Catalog showing M0–M9 with their current row×col dimensions (p. 561).",
+              "lcd_preview": "Matrix Catalog\n▸ M1          Matrix  1×1\n  M2          Matrix  3×3\n  M3          Vector  3\n  Tap Edit or a matrix name to open.",
+              "menu_row": ["Edit", "New", "Make", "Send", "Delete", ""]
+            },
+            {
+              "type": "menu_select",
+              "menu_label": "Edit",
+              "menu_index": 0,
+              "menu_row": ["Edit", "New", "Make", "Send", "Delete", ""],
+              "explain": "Tap Edit (slot 0) to open M1 in the Matrix Editor (dimensions grow automatically as you enter rows/columns; tap Make to convert Matrix ↔ Vector).",
+              "lcd_preview": "Matrix Editor: M1\n     |   1   |   2   |\n  1  | [ 0 ] |       |\n  2  |       |       |",
+              "menu_row": ["Edit", "Go→", "Go↓", "More", "", ""]
+            }
+          ],
+          "result_state": { "M1": "Ready in Matrix Editor (auto-expands to entered rows×cols)" },
+          "hidden_registers_used": ["M0–M9"]
+        },
+        {
+          "id": "makemat_redim_inline",
+          "label": "Programmatic MAKEMAT / REDIM / IDENMAT / [[...]]",
+          "summary": "Build or resize matrices directly in Home/CAS via MAKEMAT(expr, r, c), REDIM(M1, {r, c}), IDENMAT(n), or double brackets [[...]].",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "TOOLBOX",
+              "explain": "Press Toolbox → Math (slot 0) → 6 Matrix → Create for MAKEMAT, IDENMAT, REDIM, and RANDMAT — or enter nested brackets [[1,2],[3,4]]▶M1 (pp. 560, 577).",
+              "lcd_preview": "Home  Deg  Approx\n  IDENMAT(3)▶M1       3×3 I\n  MAKEMAT(I+J, 2, 3)▶M2\n               [[2,3,4],[3,4,5]]\n  REDIM(M1, {2, 2})",
+              "menu_row": ["Math", "CAS", "App", "User", "Catlg", ""]
+            }
+          ],
+          "result_state": { "M1": "3×3 identity", "M2": "2×3 formula-generated matrix" },
+          "hidden_registers_used": ["M0–M9", "Ans"]
+        }
+      ],
+      "hidden_registers_used": ["M0–M9"]
+    },
+    {
+      "task_id": "matrices.enter_elements",
+      "prerequisites": "Open target matrix M0–M9 in the Matrix Editor via Shift 4 (Matrix).",
+      "prerequisite_task_ids": ["matrices.dimension"],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "NUM_4",
+          "shift": "shift",
+          "function": "Matrix",
+          "explain": "Press Shift 4 (Matrix) and tap M1 (or highlight M1 and tap Edit) to open the Matrix Editor grid (p. 561).",
+          "lcd_preview": "Matrix Editor: M1\n     |   1   |   2   |   3\n  1  | [ 0 ] |       |\n  2  |       |       |",
+          "menu_row": ["Edit", "Go→", "Go↓", "More", "", ""]
+        }
+      ],
+      "branches": [
+        {
+          "id": "grid_row_or_col_entry",
+          "label": "Matrix Editor Grid Entry (Go→ / Go↓)",
+          "summary": "Toggle Go→ (row-by-row) or Go↓ (column-by-column) cursor advance, enter elements, and press Home when finished (p. 562).",
+          "steps": [
+            {
+              "type": "menu_select",
+              "menu_label": "Go→",
+              "menu_index": 1,
+              "menu_row": ["Edit", "Go→", "Go↓", "More", "", ""],
+              "explain": "Tap Go→ (slot 1) to advance across rows after each Enter (or Go↓ to advance down columns), then enter row 1 elements.",
+              "lcd_preview": "Matrix Editor: M1 (2×2)\n     |   1   |   2\n  1  |   2   |  -1\n  2  |   4   |   3\nTap More to Insert/Delete Row or Col."
+            },
+            {
+              "type": "key",
+              "key_id": "HOME",
+              "explain": "Press Home when done; M1 is saved automatically. Tap More (slot 3) anytime to Insert/Delete rows or columns (p. 562).",
+              "lcd_preview": "Home  Deg  Approx\n  M1               [[2, -1],[4, 3]]\n\n\n\n▸ "
+            }
+          ],
+          "result_state": { "M1": "[[2, -1], [4, 3]]" }
+        },
+        {
+          "id": "home_element_indexing",
+          "label": "Home View: Direct Element Store (val ▶ M1(r, c))",
+          "summary": "Read or update any single matrix element M1(row, col) directly from the Home entry line (p. 567).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "728 ▶ M1(1, 2)",
+              "explain": "Type the new value, press Shift EEX (Sto▸), type M1(1,2), and press Enter to update row 1, col 2 directly (p. 567).",
+              "lcd_preview": "Home  Deg  Approx\n  728▶M1(1,2)            728\n  M1(1,2)                728\n\n\n▸ "
+            }
+          ],
+          "result_state": { "M1(1, 2)": "728" }
+        }
+      ],
+      "hidden_registers_used": ["M0–M9", "Ans"]
+    },
+    {
+      "task_id": "matrices.determinant",
+      "prerequisites": "Square matrix stored in M1 (or entered inline as [[a,b],[c,d]]).",
+      "prerequisite_task_ids": ["matrices.dimension", "matrices.enter_elements"],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "TOOLBOX",
+          "explain": "In Home (numeric) or CAS (exact symbolic), press Toolbox → Math (slot 0) → 6 Matrix → Determinant (DET) (p. 578).",
+          "lcd_preview": "Math → Matrix\n  1 DET(M)       4 TRN(M)\n  2 RREF(M)      5 TRACE(M)\n  3 RANK(M)      6 COND(M)",
+          "menu_row": ["Math", "CAS", "App", "User", "Catlg", ""]
+        },
+        {
+          "type": "menu_select",
+          "menu_label": "Math",
+          "menu_index": 0,
+          "menu_row": ["Math", "CAS", "App", "User", "Catlg", ""],
+          "explain": "Select Matrix → Determinant (DET), type M1 (or an inline matrix), and press Enter.",
+          "lcd_preview": "Home  Deg  Approx\n  DET(M1)                   10\n\n\n\n▸ "
+        }
+      ],
+      "result_state": { "DET(M1)": "10 (for [[2, -1], [4, 3]])" },
+      "hidden_registers_used": ["M0–M9", "Ans"],
+      "notes": "In CAS view, det([[a,b],[c,d]]) computes exact symbolic determinants (a*d - b*c)."
+    },
+    {
+      "task_id": "matrices.inverse",
+      "prerequisites": "Non-singular square matrix stored in M1 (det(M1) ≠ 0).",
+      "prerequisite_task_ids": ["matrices.dimension", "matrices.enter_elements"],
+      "steps": [],
+      "branches": [
+        {
+          "id": "matrix_inverse_key",
+          "label": "Matrix Inverse (M1⁻¹ via Shift ÷)",
+          "summary": "Invert any square matrix directly with Shift ÷ (x⁻¹) or M1^(-1) in Home or CAS (p. 571).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "M1",
+              "explain": "In Home (numeric) or CAS (exact rational/symbolic), type M1 (or Vars → Home → Matrix → M1).",
+              "lcd_preview": "Home  Deg  Approx\n\n\n\n\n▸ M1"
+            },
+            {
+              "type": "key",
+              "key_id": "DIV",
+              "shift": "shift",
+              "function": "x⁻¹",
+              "explain": "Press Shift ÷ (x⁻¹) and press Enter to compute M1⁻¹ (press a b/c to view exact rational entries).",
+              "lcd_preview": "Home  Deg  Approx\n  M1⁻¹\n               [[ 0.3,  0.1],\n                [-0.4,  0.2]]\n▸ "
+            }
+          ],
+          "result_state": { "M1⁻¹": "[[0.3, 0.1], [-0.4, 0.2]]" }
+        },
+        {
+          "id": "transpose_and_identity",
+          "label": "Transpose (TRN) & Identity Matrix (IDENMAT)",
+          "summary": "Compute the transpose via Toolbox → Math → Matrix → TRN or construct n×n identity via IDENMAT(n) (p. 576).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "TOOLBOX",
+              "explain": "Press Toolbox → Math (slot 0) → 6 Matrix → Transpose (TRN) or Create → Identity (IDENMAT), pass M1 or n, and press Enter.",
+              "lcd_preview": "Home  Deg  Approx\n  TRN(M1)         [[2, 4],[-1, 3]]\n  IDENMAT(2)      [[1, 0],[ 0, 1]]\n\n\n▸ ",
+              "menu_row": ["Math", "CAS", "App", "User", "Catlg", ""]
+            }
+          ],
+          "result_state": { "TRN(M1)": "[[2, 4], [-1, 3]]", "IDENMAT(2)": "2×2 Identity" }
+        }
+      ],
+      "hidden_registers_used": ["M0–M9", "Ans"]
+    },
+    {
+      "task_id": "matrices.solve_linear_system",
+      "prerequisites": "Solve linear systems Ax = b interactively in the dedicated Linear Solver app (2×2 or 3×3) or for any size n×n via M1⁻¹*M2 / RREF.",
+      "steps": [],
+      "branches": [
+        {
+          "id": "linear_solver_app",
+          "label": "Linear Solver App (2×2 & 3×3 Interactive)",
+          "summary": "Fill coefficient grid directly in Apps → Linear Solver — updates x, y, z solutions live (Ch. 16, p. 312).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "APPS",
+              "explain": "Press Apps and tap Linear Solver. Tap 2×2 or 3×3 (slot 0) to pick system size (p. 312).",
+              "lcd_preview": "Linear Solver (3×3)\n  2x + 1y - 1z =  8\n -3x - 1y + 2z = -11\n -2x + 1y + 2z = -3\n  Solution: x=2, y=3, z=-1",
+              "menu_row": ["2×2", "3×3", "", "", "Solve", ""]
+            },
+            {
+              "type": "menu_select",
+              "menu_label": "Solve",
+              "menu_index": 4,
+              "menu_row": ["2×2", "3×3", "", "", "Solve", ""],
+              "explain": "Enter all coefficients and right-hand constants, then tap Solve (slot 4) to display exact x, y, z (press a b/c for fractions).",
+              "lcd_preview": "Linear Solver — Solution\n  x =  2\n  y =  3\n  z = -1"
+            }
+          ],
+          "result_state": { "Solution": "x = 2, y = 3, z = −1" }
+        },
+        {
+          "id": "rref_or_inverse_multiply",
+          "label": "Any Size n×n: M1⁻¹ * M2 or RREF(Augmented)",
+          "summary": "Solve arbitrary-size (or under/over-determined) systems in Home/CAS via M1⁻¹*M2 or RREF (pp. 576–577).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "M1⁻¹ * M2   or   RREF(M3)",
+              "explain": "Store coefficient matrix A in M1 and RHS vector b in M2, then evaluate M1⁻¹*M2 (via Shift ÷) — or pass augmented [A|b] to Toolbox → Math → Matrix → RREF.",
+              "lcd_preview": "Home  Deg  Approx\n  M1⁻¹ * M2            [2, 3, -1]\n  RREF(M3)   [[1,0,0,2],[0,1,0,3],\n              [0,0,1,-1]]\n▸ "
+            }
+          ],
+          "result_state": { "x": "[2, 3, -1] (or full reduced row-echelon form via RREF)" },
+          "hidden_registers_used": ["M0–M9", "Ans"]
+        }
+      ],
+      "hidden_registers_used": ["M0–M9", "Ans"]
+    },
+    {
+      "task_id": "matrices.complex_matrices",
+      "prerequisites": "HP Prime supports complex entries a+b*i or (a, b) natively in every matrix variable M0–M9, with no real-block partitioning needed.",
+      "prerequisite_task_ids": ["matrices.dimension"],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "NUM_4",
+          "shift": "shift",
+          "function": "Matrix",
+          "explain": "Open M1 in the Matrix Editor (Shift 4) or enter directly in Home/CAS using Shift 2 (i) for complex entries (p. 560).",
+          "lcd_preview": "Home  Deg  Approx\n  [[1+i, 2], [0, 3-i]]▶M1\n  DET(M1)                  4+2*i\n\n\n▸ "
+        }
+      ],
+      "branches": [
+        {
+          "id": "complex_det_inv_solve",
+          "label": "Complex DET, Inverse (M1⁻¹) & Ax = b",
+          "summary": "All standard matrix operations (DET, M1⁻¹, RREF, M1⁻¹*M2, EIGENVAL) operate directly on complex matrices.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "DIV",
+              "shift": "shift",
+              "function": "x⁻¹",
+              "explain": "Evaluate DET(M1), M1⁻¹ (Shift ÷), or M1⁻¹*M2 directly in Home (numeric) or CAS (exact rational complex).",
+              "lcd_preview": "CAS  Rad  Exact\n  det([[1+i,2],[0,3-i]])     4+2*i\n  [[1+i,2],[0,3-i]]⁻¹\n      [[1/2-1/2*i, -2/5+1/5*i],\n       [0,          3/10+1/10*i]]"
+            }
+          ],
+          "result_state": { "det(A)": "4 + 2i", "A⁻¹": "Exact complex inverse" }
+        },
+        {
+          "id": "hermitian_vs_plain_transpose",
+          "label": "Conjugate (Hermitian) Transpose TRN vs. Plain TRAN",
+          "summary": "TRN(M1) returns the conjugate transpose Aᴴ in Home; CAS tran(M1) returns the non-conjugate transpose Aᵀ.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "TOOLBOX",
+              "explain": "Call TRN(M1) for Hermitian conjugate transpose Aᴴ (in Home), or in CAS call tran(M1) for non-conjugate Aᵀ and conj(tran(M1)) for Aᴴ (p. 578).",
+              "lcd_preview": "Home  Deg  Approx\n  TRN([[1+i, 2], [0, 3-i]])\n         [[1-i, 0], [2, 3+i]]\n  (CAS tran keeps signs un-conjugated)",
+              "menu_row": ["Math", "CAS", "App", "User", "Catlg", ""]
+            }
+          ],
+          "result_state": { "TRN (Aᴴ)": "[[1−i, 0], [2, 3+i]]" }
+        }
+      ],
+      "hidden_registers_used": ["M0–M9", "Ans", "a–z (CAS)"]
+    },
+    {
+      "task_id": "matrices.lu_norms_residuals",
+      "prerequisites": "Matrix norms, condition number, rank, and LU/QR/SVD/Schur factorizations live in Toolbox → Math → 6 Matrix.",
+      "prerequisite_task_ids": ["matrices.dimension", "matrices.enter_elements"],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "TOOLBOX",
+          "explain": "Press Toolbox → Math (slot 0) → 6 Matrix to access Norms, Rank/Cond, and Factorization commands (pp. 578–584).",
+          "lcd_preview": "Math → Matrix\n  1 COLNORM / ROWNORM / FROBNORM\n  2 COND(M) / RANK(M) / TRACE(M)\n  3 Factorization → LU, QR, SVD, SVL",
+          "menu_row": ["Math", "CAS", "App", "User", "Catlg", ""]
+        }
+      ],
+      "branches": [
+        {
+          "id": "lu_qr_svd_factor",
+          "label": "LU, QR & SVD Factorizations (LU / QR / SVD / SVL)",
+          "summary": "Decompose M1 into {L, U, P} via LU(M1), {Q, R} via QR(M1), or {U, Σ, V} via SVD(M1) (pp. 582–584).",
+          "steps": [
+            {
+              "type": "menu_select",
+              "menu_label": "Math",
+              "menu_index": 0,
+              "menu_row": ["Math", "CAS", "App", "User", "Catlg", ""],
+              "explain": "Select Matrix → Factorization → LU (returns {L, U, P}), QR (returns {Q, R}), SVD (returns {U, S, V}), or SVL (singular values vector), then pass M1 and press Enter.",
+              "lcd_preview": "Home  Deg  Approx\n  LU(M1)            {L, U, P}\n  QR(M1)            {Q, R}\n  SVL(M1)       [5.0598, 1.9764]\n\n▸ "
+            }
+          ],
+          "result_state": { "LU(M1)": "{L, U, P}", "QR(M1)": "{Q, R}", "SVL(M1)": "Singular values" }
+        },
+        {
+          "id": "norms_cond_rank_residual",
+          "label": "Norms (COLNORM / ROWNORM / ABS), COND, RANK & Residuals",
+          "summary": "Measure 1-norm, ∞-norm, Frobenius norm (ABS), condition number, rank, and linear system residual ||A·x − b||.",
+          "steps": [
+            {
+              "type": "menu_select",
+              "menu_label": "Math",
+              "menu_index": 0,
+              "menu_row": ["Math", "CAS", "App", "User", "Catlg", ""],
+              "explain": "Call COLNORM(M1) (1-norm), ROWNORM(M1) (∞-norm), ABS(M1) (Frobenius), COND(M1), RANK(M1), or ABS(M1*X - M2) for residual norm.",
+              "lcd_preview": "Home  Deg  Approx\n  COLNORM(M1)                6\n  ROWNORM(M1)                7\n  COND(M1)           2.56015\n  RANK(M1)                   2"
+            }
+          ],
+          "result_state": { "‖A‖₁": "6", "‖A‖∞": "7", "cond(A)": "2.560", "rank(A)": "2" }
+        }
+      ],
+      "hidden_registers_used": ["M0–M9", "Ans"]
+    },
+    {
+      "task_id": "matrices.eigenvalues",
+      "prerequisites": "Square matrix stored in M1 (works for symmetric and general real/complex matrices).",
+      "prerequisite_task_ids": ["matrices.dimension", "matrices.enter_elements"],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "TOOLBOX",
+          "explain": "Press Toolbox → Math (slot 0) → 6 Matrix → Advanced for EIGENVAL and EIGENVV, or CAS → Matrix for exact egvl / egv / jordan / pcar (p. 581).",
+          "lcd_preview": "Math → Matrix → Advanced\n  1 EIGENVAL(M)   (Eigenvalues)\n  2 EIGENVV(M)    (Vectors & Values)\n  3 SCHUR(M)      (Schur form)\n  4 jordan(M)     (CAS Jordan form)",
+          "menu_row": ["Math", "CAS", "App", "User", "Catlg", ""]
+        }
+      ],
+      "branches": [
+        {
+          "id": "home_eigenval_eigenvv",
+          "label": "Home Numeric: EIGENVAL & EIGENVV",
+          "summary": "Compute numeric eigenvalues vector with EIGENVAL(M1) or both eigenvector matrix and eigenvalue diagonal matrix with EIGENVV(M1) (p. 581).",
+          "steps": [
+            {
+              "type": "menu_select",
+              "menu_label": "Math",
+              "menu_index": 0,
+              "menu_row": ["Math", "CAS", "App", "User", "Catlg", ""],
+              "explain": "Select Advanced → EIGENVAL(M1) or EIGENVV(M1) and press Enter. EIGENVV returns a list {V, D} where columns of V are eigenvectors.",
+              "lcd_preview": "Home  Deg  Approx\n  EIGENVAL([[4,1],[1,3]])\n             [4.618034, 2.381966]\n  EIGENVV([[4,1],[1,3]])  {V, D}\n▸ "
+            }
+          ],
+          "result_state": { "Eigenvalues": "[4.6180, 2.3820]", "EIGENVV": "{V (eigenvectors), D (eigenvalues)}" }
+        },
+        {
+          "id": "cas_exact_eigen_jordan",
+          "label": "CAS Exact: egvl / egv / jordan / pcar",
+          "summary": "Compute exact radical eigenvalues, characteristic polynomial pcar(), or Jordan normal form in CAS view (p. 581).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "CAS",
+              "explain": "Press CAS and evaluate egvl(M1), egv(M1), pcar(M1, x) (characteristic polynomial), or jordan(M1).",
+              "lcd_preview": "CAS  Rad  Exact\n  egvl([[4,1],[1,3]])\n          [[(7+√5)/2, 0], [0, (7-√5)/2]]\n  pcar([[4,1],[1,3]], x)\n                         x² - 7*x + 11"
+            }
+          ],
+          "result_state": { "Exact λ": "(7 ± √5)/2", "Char Poly": "x² − 7x + 11" }
+        }
+      ],
+      "hidden_registers_used": ["M0–M9", "Ans", "a–z (CAS)"]
+    }
+  ]
+}

@@ -1,0 +1,275 @@
+{
+  "calculator_id": "hpprime",
+  "pack_name": "Graphing Apps (Function, Table, Polar, Parametric, Advanced & 3D)",
+  "manual_reference": "HP Prime User's Guide (3rd Ed.), Ch. 7–9 & 17–18 (pp. 109–159, 315–324)",
+  "procedures": [
+    {
+      "task_id": "graphing.plot_2d",
+      "prerequisites": "The Function app plots up to 10 color-coded y = F1(X)..F0(X) functions with pinch-zoom, trace, and calculus analysis.",
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "APPS",
+          "explain": "Press Apps and tap Function to open the Function app in Symbolic view (p. 109).",
+          "lcd_preview": "Function Symbolic View\n  [✓] F1(X)= X³ - 3*X\n  [ ] F2(X)=\n  [ ] F3(X)=\n  Tap color box to change line color",
+          "menu_row": ["Edit", "✓Chk", "X", "Show", "Eval", ""]
+        },
+        {
+          "type": "input",
+          "label": "X^3 - 3*X (then Enter)",
+          "explain": "Type the function in F1(X) using the x,t,θ,n key (inserts X) and press Enter. Ensure the checkmark next to F1 is checked.",
+          "lcd_preview": "Function Symbolic View\n  [✓] F1(X)= X³ - 3*X\n  [ ] F2(X)=\n\nPress Plot to graph.",
+          "menu_row": ["Edit", "✓Chk", "X", "Show", "Eval", ""]
+        },
+        {
+          "type": "key",
+          "key_id": "PLOT",
+          "explain": "Press Plot to draw F1(X) in color. Drag to pan or 2-finger pinch to zoom on the touchscreen; press Shift Plot (Setup) to set exact XRng/YRng (p. 113).",
+          "lcd_preview": "Function Plot View\n  [Color curve F1(X) = X³ - 3X]\n  Trace cursor active (◀ / ▶)\n\n  X=0.00   Y=0.00",
+          "menu_row": ["Zoom", "Trace", "Go To", "Fcn", "Defn", "Menu"]
+        }
+      ],
+      "branches": [
+        {
+          "id": "fcn_root_extrema",
+          "label": "Find Roots, Extrema & Intersections (Fcn)",
+          "summary": "Tap Menu → Fcn in Plot view to locate zeros, local min/max, slope, or intersections.",
+          "steps": [
+            {
+              "type": "menu_select",
+              "menu_label": "Fcn",
+              "menu_index": 3,
+              "menu_row": ["Zoom", "Trace", "Go To", "Fcn", "Defn", "Menu"],
+              "explain": "Move the trace cursor near the feature, tap Fcn (slot 3), and select 1 Root, 2 Extremum, 3 Slope, 4 Signed area, or 5 Intersection (p. 117).",
+              "lcd_preview": "Function Plot → Fcn\n  1 Root           4 Signed area\n  2 Extremum       5 Intersection\n  3 Slope\n  Root: X = 1.73205081   Y = 0"
+            }
+          ],
+          "result_state": { "Plot Fcn": "Root = 1.7321, Extremum at X = ±1" }
+        },
+        {
+          "id": "zoom_autoscale",
+          "label": "Autoscale & Zoom Box (Zoom Soft Key)",
+          "summary": "Frame your curve instantly with Zoom → Autoscale, Standard, Trig, or Decimal.",
+          "steps": [
+            {
+              "type": "menu_select",
+              "menu_label": "Zoom",
+              "menu_index": 0,
+              "menu_row": ["Zoom", "Trace", "Go To", "Fcn", "Defn", "Menu"],
+              "explain": "Tap Zoom (slot 0) and choose Autoscale (fits Y automatically for current XRng), Standard (−10..10), Box, or Decimal (p. 115).",
+              "lcd_preview": "Zoom Menu\n  1 Box         4 Autoscale\n  2 In          5 Decimal\n  3 Out         6 Standard"
+            }
+          ],
+          "result_state": { "Window": "Rescaled around F1(X)" }
+        }
+      ],
+      "hidden_registers_used": ["Ans"],
+      "notes": "Up to 10 functions F1(X)–F0(X) can be plotted simultaneously and referenced by name in Home or CAS (e.g., F1(2.5), p. 122)."
+    },
+    {
+      "task_id": "solver.function_table",
+      "prerequisites": "One or more functions F1(X), F2(X)... checked in the Function app Symbolic view.",
+      "prerequisite_task_ids": ["graphing.plot_2d"],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "NUM",
+          "shift": "shift",
+          "function": "Setup",
+          "explain": "Inside the Function app, press Shift Num (Setup) to configure NumStart, NumStep, and NumType (Automatic vs. Build Your Own, p. 119).",
+          "lcd_preview": "Function Numeric Setup\n  NumStart:  0\n  NumStep:   0.5\n  NumZoom:   4\n  NumType:   Automatic",
+          "menu_row": ["Edit", "", "", "", "Plot→", ""]
+        }
+      ],
+      "branches": [
+        {
+          "id": "auto_table",
+          "label": "Automatic Step Table (Num)",
+          "summary": "Generate an evenly spaced table of X, F1(X), F2(X) values with start and step size.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "NumStart = 0, NumStep = 0.5",
+              "explain": "Enter NumStart and NumStep (or tap Plot→ to match the current Plot grid), then press Num.",
+              "lcd_preview": "Function Numeric Setup\n  NumStart:  0\n  NumStep:   0.5\n  NumType:   Automatic\n\nPress Num to view table."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM",
+              "explain": "Press Num to view the scrolling table. Tap Go To to jump to any X, Zoom to refine step size, or Defn to inspect the formula (p. 120).",
+              "lcd_preview": "Function Numeric View\n   X   |    F1(X)    |   F2(X)\n  0.0  |    0.000    |   1.000\n  0.5  |   -1.375    |   1.500\n  1.0  |   -2.000    |   2.000",
+              "menu_row": ["Zoom", "Big", "Go To", "Defn", "", ""]
+            }
+          ],
+          "result_state": { "Table": "Auto-generated X vs. F1(X), F2(X) table" }
+        },
+        {
+          "id": "build_your_own_table",
+          "label": "Build-Your-Own Custom X Table",
+          "summary": "Switch NumType to Build Your Own so you can type arbitrary custom X values and inspect F1(X) immediately.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "DOWN",
+              "explain": "In Numeric Setup, highlight NumType, tap Choose, and select Build Your Own (p. 121).",
+              "lcd_preview": "Function Numeric Setup\n  NumType: Build Your Own\n\n\nPress Num to type custom X values."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM",
+              "explain": "Press Num, type any X value (e.g., 1.25, π, √2) in the X column, and press Enter — F1(X) evaluates instantaneously.",
+              "lcd_preview": "Function Numeric (Build Your Own)\n   X      |    F1(X)\n  1.25    |   -1.796875\n  3.14159 |   21.5815\n▸ ",
+              "menu_row": ["Edit", "Ins", "Sort", "Big", "Defn", ""]
+            }
+          ],
+          "result_state": { "Table": "Custom X evaluation table" }
+        }
+      ],
+      "hidden_registers_used": ["Ans"]
+    },
+    {
+      "task_id": "graphing.polar_parametric_conic",
+      "prerequisites": "HP Prime provides dedicated Apps for Polar (r = R(θ)), Parametric (X(T), Y(T)), and Advanced Graphing (arbitrary implicit equations & conics).",
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "APPS",
+          "explain": "Press Apps to open the Application Library and choose Polar, Parametric, or Advanced Graphing (pp. 134, 315, 320).",
+          "lcd_preview": "Application Library\n  [Function]    [Adv. Graphing]\n  [Graph 3D]    [Geometry]\n  [Parametric]  [Polar]\n  [Sequence]    [Solve]",
+          "menu_row": ["Save", "Reset", "Sort", "Info", "Start", ""]
+        }
+      ],
+      "branches": [
+        {
+          "id": "polar_plot",
+          "label": "Polar Curves r = R1(θ) (Polar App)",
+          "summary": "Plot polar curves such as rose curves and cardioids in the Polar app (Ch. 18, p. 320).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "R1(θ) = 3*COS(2*θ)",
+              "explain": "Open the Polar app. In Symb view, press x,t,θ,n (automatically inserts θ) to enter R1(θ) = 3*COS(2*θ) and press Enter.",
+              "lcd_preview": "Polar Symbolic View\n  [✓] R1(θ)= 3*COS(2*θ)\n  [ ] R2(θ)=\n\nPress Shift Plot (Setup) for θRng 0..2π",
+              "menu_row": ["Edit", "✓Chk", "θ", "Show", "Eval", ""]
+            },
+            {
+              "type": "key",
+              "key_id": "PLOT",
+              "explain": "Press Plot to draw the 4-petal polar rose. Trace shows both (θ, R) and rectangular (X, Y) coordinates (p. 322).",
+              "lcd_preview": "Polar Plot View\n  [4-petal rose R1(θ)=3cos(2θ)]\n\n\n  θ=0.00  R=3.00  (X=3, Y=0)",
+              "menu_row": ["Zoom", "Trace", "Go To", "", "Defn", "Menu"]
+            }
+          ],
+          "result_state": { "Plot": "Polar curve R1(θ) graphed & traceable" }
+        },
+        {
+          "id": "parametric_plot",
+          "label": "Parametric Curves (X1(T), Y1(T))",
+          "summary": "Plot parametric trajectories such as Lissajous figures or projectile motion in the Parametric app (Ch. 17, p. 315).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "X1(T)=3*COS(T), Y1(T)=2*SIN(2*T)",
+              "explain": "Open the Parametric app. In Symb view, press x,t,θ,n (inserts T) to define paired X1(T) and Y1(T) equations.",
+              "lcd_preview": "Parametric Symbolic View\n  [✓] X1(T)= 3*COS(T)\n      Y1(T)= 2*SIN(2*T)\n  [ ] X2(T)=",
+              "menu_row": ["Edit", "✓Chk", "T", "Show", "Eval", ""]
+            },
+            {
+              "type": "key",
+              "key_id": "PLOT",
+              "explain": "Press Plot (adjust TRng and TStep in Shift Plot Setup if needed) to graph and trace along parameter T.",
+              "lcd_preview": "Parametric Plot View\n  [Lissajous figure-8 curve]\n\n\n  T=0.00  X=3.00  Y=0.00",
+              "menu_row": ["Zoom", "Trace", "Go To", "", "Defn", "Menu"]
+            }
+          ],
+          "result_state": { "Plot": "Parametric trajectory (X1(T), Y1(T)) plotted" }
+        },
+        {
+          "id": "advanced_conics",
+          "label": "Conics & Implicit Relations (Advanced Graphing)",
+          "summary": "Plot circles, ellipses, hyperbolas, and arbitrary implicit equations F(X,Y)=0 without solving for Y (Ch. 8, p. 134).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "V1: X^2/9 + Y^2/4 = 1",
+              "explain": "Open Advanced Graphing. In Symb view, enter any implicit conic or relation using X, Y, and Shift . (=) (p. 135).",
+              "lcd_preview": "Advanced Graphing Symbolic\n  [✓] V1: X²/9 + Y²/4 = 1\n  [ ] V2: X² - Y² = 4\n\nAny open sentence in X and Y!",
+              "menu_row": ["Edit", "✓Chk", "X", "Y", "Show", "Eval"]
+            },
+            {
+              "type": "key",
+              "key_id": "PLOT",
+              "explain": "Press Plot to render the exact conic section at pixel resolution; tap Menu → Trace → Edge to trace along the curve.",
+              "lcd_preview": "Advanced Graphing Plot\n  [Ellipse X²/9 + Y²/4 = 1]\n  Semi-axes a=3, b=2\n\n  X=3.00  Y=0.00",
+              "menu_row": ["Zoom", "Trace", "Go To", "", "Defn", "Menu"]
+            }
+          ],
+          "result_state": { "Plot": "Implicit conic / open relation rendered directly" }
+        }
+      ],
+      "hidden_registers_used": ["Ans"]
+    },
+    {
+      "task_id": "graphing.plot_3d",
+      "prerequisites": "The dedicated Graph 3D app plots explicit z = F1(X, Y) surfaces with real-time touchscreen rotation and color shading.",
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "APPS",
+          "explain": "Press Apps and tap Graph 3D to open the 3D surface plotting app (Ch. 9, p. 149).",
+          "lcd_preview": "Graph 3D Symbolic View\n  [✓] F1(X,Y)= SIN(X)+COS(Y)\n  [ ] F2(X,Y)=\n\nDefine Z in terms of X and Y.",
+          "menu_row": ["Edit", "✓Chk", "X", "Y", "Show", "Eval"]
+        },
+        {
+          "type": "input",
+          "label": "SIN(X) + COS(Y) (then Enter)",
+          "explain": "Enter a surface formula in F1(X,Y) using the X (slot 2) and Y (slot 3) soft keys and press Enter (p. 149).",
+          "lcd_preview": "Graph 3D Symbolic View\n  [✓] F1(X,Y)= SIN(X)+COS(Y)\n  [ ] F2(X,Y)=\n\nPress Plot to render 3D surface.",
+          "menu_row": ["Edit", "✓Chk", "X", "Y", "Show", "Eval"]
+        },
+        {
+          "type": "key",
+          "key_id": "PLOT",
+          "explain": "Press Plot to render the color-shaded 3D surface. Drag a finger across the touchscreen (or use ◀/▶/▲/▼) to rotate the surface in real time (p. 152).",
+          "lcd_preview": "Graph 3D Plot View\n  [3D Color Surface: sin(X)+cos(Y)]\n  Drag or use arrows to rotate.\n  Pinch to zoom.",
+          "menu_row": ["Zoom", "Trace", "Auto", "Reset", "Defn", "Menu"]
+        }
+      ],
+      "branches": [
+        {
+          "id": "rotate_and_setup",
+          "label": "Adjust Grid Resolution, Color Map & Ranges (Shift Plot)",
+          "summary": "Customize XRng/YRng/ZRng, mesh grid resolution, and color shading (Top/Bottom, Checkerboard, Slope) in Plot Setup.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "PLOT",
+              "shift": "shift",
+              "function": "Setup",
+              "explain": "Press Shift Plot (Setup) to edit X/Y/Z Rng (Page 1), Grid density & Color Scheme (Page 2), and Lighting/Axes (p. 151).",
+              "lcd_preview": "Graph 3D Plot Setup (Page 1/5)\n  X Rng: -5   5    X Tick: 1\n  Y Rng: -5   5    Y Tick: 1\n  Z Rng: -2   2    Z Tick: 1",
+              "menu_row": ["Edit", "", "", "", "Page 1/5", ""]
+            }
+          ],
+          "result_state": { "3D Setup": "Custom bounding box, mesh density & color map" }
+        },
+        {
+          "id": "numeric_3d_grid",
+          "label": "Inspect (X, Y, Z) Table & 3D Trace",
+          "summary": "Press Num to inspect a 2D table of Z values across (X, Y), or tap Trace in Plot view.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "NUM",
+              "explain": "Press Num to display the grid table of Z = F1(X,Y) values (or tap Trace in Plot view to step along surface cross-sections, p. 156).",
+              "lcd_preview": "Graph 3D Numeric View (F1)\n  Y\\X  |  -1.0   |   0.0   |   1.0\n  0.0  |  0.159  |  1.000  |  1.841\n  1.0  | -0.301  |  0.540  |  1.382",
+              "menu_row": ["Zoom", "Big", "Go To", "Defn", "", ""]
+            }
+          ],
+          "result_state": { "3D Table": "Evaluated Z = F1(X,Y) grid" }
+        }
+      ],
+      "hidden_registers_used": ["Ans"]
+    }
+  ]
+}

@@ -1,0 +1,350 @@
+{
+  "calculator_id": "hpprime",
+  "pack_name": "Solvers, Numerical Integration, Nonlinear Systems & Inequalities",
+  "manual_reference": "HP Prime User's Guide (3rd Ed.), Ch. 7–8, 15 & 23 (pp. 117, 134–142, 304–311, 399–407)",
+  "procedures": [
+    {
+      "task_id": "solver.find_root",
+      "prerequisites": "Find real roots numerically in the Solve app, graphically in the Function app, or symbolically/numerically in CAS with solve() / fsolve().",
+      "steps": [],
+      "branches": [
+        {
+          "id": "solve_app_single",
+          "label": "Solve App (Interactive Numeric Solver)",
+          "summary": "Enter any multi-variable equation E1 in the Solve app, fill known variables, and tap Solve on any unknown (Ch. 15, p. 304).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "APPS",
+              "explain": "Press Apps and tap Solve. In Symb view, enter an equation (e.g., X^3 - 2*X - 5 = 0, using Shift . for =) in E1 and press Enter (p. 305).",
+              "lcd_preview": "Solve Symbolic View\n  [✓] E1: X³ - 2*X - 5 = 0\n  [ ] E2:\n\nCheck only the equation to solve.",
+              "menu_row": ["Edit", "✓Chk", "=", "Show", "Eval", ""]
+            },
+            {
+              "type": "key",
+              "key_id": "NUM",
+              "explain": "Press Num to open the variable table. Enter an optional initial seed/guess for X (e.g., 2), leave X highlighted, and tap Solve (slot 5) (p. 306).",
+              "lcd_preview": "Solve Numeric View\n▸ X:  2\n\nEnter initial guess, then tap Solve.",
+              "menu_row": ["Edit", "Info", "", "", "", "Solve"]
+            },
+            {
+              "type": "menu_select",
+              "menu_label": "Solve",
+              "menu_index": 5,
+              "menu_row": ["Edit", "Info", "", "", "", "Solve"],
+              "explain": "Tap Solve (slot 5). HP Prime converges on the nearest real root (2.09455148154); tap Info to verify zero residual.",
+              "lcd_preview": "Solve Numeric View\n▸ X:  2.09455148154\n\nZero found (exact root within tol)."
+            }
+          ],
+          "result_state": { "X": "2.09455148154" }
+        },
+        {
+          "id": "cas_solve_fsolve",
+          "label": "CAS: Symbolic solve() & Numeric fsolve()",
+          "summary": "Use solve() for exact closed-form roots or fsolve() with a guess/interval for transcendental equations (p. 406).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "CAS",
+              "explain": "Press CAS, then press Toolbox → CAS (slot 1) → 4 Solve → 1 Solve (or 3 Numeric Solve for fsolve).",
+              "lcd_preview": "Toolbox — CAS → 4 Solve\n  1 solve(eq, var)\n  2 csolve(eq, var)   (complex)\n  3 fsolve(eq, var=guess)\n  4 linsolve([eqs], [vars])",
+              "menu_row": ["Math", "CAS", "App", "User", "Catlg", ""]
+            },
+            {
+              "type": "input",
+              "label": "fsolve(cos(x)=x, x=0.7)",
+              "explain": "Enter solve(x^2-5*x+6=0, x) for exact roots, or fsolve(cos(x)=x, x=0.7) / fsolve(cos(x)=x, x=0..1) for numeric roots, and press Enter.",
+              "lcd_preview": "CAS  Rad  Exact\n  solve(x²-5*x+6=0, x)       [2, 3]\n  fsolve(cos(x)=x, x=0.7)\n                       0.739085133215\n▸ "
+            }
+          ],
+          "result_state": { "solve": "[2, 3]", "fsolve": "0.7390851332" }
+        },
+        {
+          "id": "function_app_plot_root",
+          "label": "Function App: Plot → Fcn → Root",
+          "summary": "Visually spot multiple roots on the graph and solve for the one nearest the trace cursor (p. 117).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "PLOT",
+              "explain": "With F1(X) graphed in the Function app, move the trace cursor near the desired x-intercept and tap Fcn (slot 3).",
+              "lcd_preview": "Function Plot → Fcn\n▸ 1 Root\n  2 Extremum       4 Signed area\n  3 Slope          5 Intersection",
+              "menu_row": ["Zoom", "Trace", "Go To", "Fcn", "Defn", "Menu"]
+            },
+            {
+              "type": "menu_select",
+              "menu_label": "Fcn",
+              "menu_index": 3,
+              "menu_row": ["Zoom", "Trace", "Go To", "Fcn", "Defn", "Menu"],
+              "explain": "Select 1 Root to snap directly to the root and display X = root (also copied to Home Ans).",
+              "lcd_preview": "Function Plot View\n  F1(X) = X³ - 2X - 5\n  Root:\n  X = 2.09455148154   Y = 0"
+            }
+          ],
+          "result_state": { "Root": "X = 2.09455148" }
+        }
+      ],
+      "hidden_registers_used": ["A–Z", "Ans", "a–z (CAS)"]
+    },
+    {
+      "task_id": "solver.numerical_integration",
+      "prerequisites": "Use Radians angle mode when integrating trigonometric functions.",
+      "steps": [],
+      "branches": [
+        {
+          "id": "home_template_definite_int",
+          "label": "Home View: Definite ∫ Template (Numeric)",
+          "summary": "Evaluate definite integrals numerically in Home view using the 2D Template (□□) → ∫(a..b) box.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "HOME",
+              "explain": "Press Home (for fast adaptive Gauss-Kronrod numeric integration; use CAS view for exact symbolic definite integrals).",
+              "lcd_preview": "Home  Rad  Approx\n\n\n\n\n▸ "
+            },
+            {
+              "type": "key",
+              "key_id": "TEMPL",
+              "explain": "Press Template (□□) and tap the definite integral ∫(□..□) template (p. 13).",
+              "lcd_preview": "Home  Rad  Approx\n\n\n\n\n▸ ∫(0..1, e^(-X²)) dX"
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Fill lower bound (0), upper bound (1), integrand (e^(-X^2)), and variable (X), then press Enter.",
+              "lcd_preview": "Home  Rad  Approx\n  ∫(0, 1, e^(-X²), X)\n                   0.746824132812\n\n\n▸ "
+            }
+          ],
+          "result_state": { "∫₀¹ e^(−x²) dx": "0.7468241328" }
+        },
+        {
+          "id": "function_plot_signed_area",
+          "label": "Function App: Shaded Signed Area (Plot → Fcn)",
+          "summary": "Shade and integrate F1(X) visually between any two endpoints From..To in the Function app (p. 117).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "PLOT",
+              "explain": "In the Function app with F1(X) plotted, tap Fcn (slot 3) → 4 Signed area (p. 117).",
+              "lcd_preview": "Function Plot → Fcn\n  1 Root         ▸ 4 Signed area\n  2 Extremum       5 Intersection\n  3 Slope",
+              "menu_row": ["Zoom", "Trace", "Go To", "Fcn", "Defn", "Menu"]
+            },
+            {
+              "type": "menu_select",
+              "menu_label": "Fcn",
+              "menu_index": 3,
+              "menu_row": ["Zoom", "Trace", "Go To", "Fcn", "Defn", "Menu"],
+              "explain": "Select 4 Signed area, tap Go To (or arrow) to set the From bound and tap OK, then set the To bound and tap OK.",
+              "lcd_preview": "Function Plot — Signed Area\n  [Shaded region under F1(X)]\n  From X = 0   To X = 1\n  Signed area: 0.746824132812"
+            }
+          ],
+          "result_state": { "Signed Area": "Shaded region & numeric integral value" }
+        }
+      ],
+      "hidden_registers_used": ["Ans"]
+    },
+    {
+      "task_id": "solver.nonlinear_systems",
+      "prerequisites": "Solve multi-equation nonlinear systems numerically in the Solve app (up to 10 equations) or symbolically/numerically in CAS.",
+      "steps": [],
+      "branches": [
+        {
+          "id": "solve_app_multi_eq",
+          "label": "Solve App: Multi-Equation System (E1, E2...)",
+          "summary": "Check 2 or more equations in the Solve app, enter optional seed values, and tap Solve (Ch. 15, p. 309).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "APPS",
+              "explain": "Press Apps → Solve. In Symb view, enter both equations in E1 and E2 (e.g., X^2+Y^2=16 and X-Y=1) and ensure BOTH checkmarks are ticked (p. 309).",
+              "lcd_preview": "Solve Symbolic View\n  [✓] E1: X² + Y² = 16\n  [✓] E2: X - Y = 1\n  [ ] E3:\nBoth equations checked.",
+              "menu_row": ["Edit", "✓Chk", "=", "Show", "Eval", ""]
+            },
+            {
+              "type": "key",
+              "key_id": "NUM",
+              "explain": "Press Num to view all variables (X, Y). Enter a seed value (e.g., X = 2) to steer toward the desired solution branch (p. 309).",
+              "lcd_preview": "Solve Numeric View\n▸ X:  2\n  Y:  0\n\nTap Solve (slot 5) to solve system.",
+              "menu_row": ["Edit", "Info", "", "", "", "Solve"]
+            },
+            {
+              "type": "menu_select",
+              "menu_label": "Solve",
+              "menu_index": 5,
+              "menu_row": ["Edit", "Info", "", "", "", "Solve"],
+              "explain": "Tap Solve (slot 5). HP Prime solves for all variables simultaneously (X ≈ 3.2792, Y ≈ 2.2792).",
+              "lcd_preview": "Solve Numeric View\n▸ X:  3.27924077994\n  Y:  2.27924077994\n\nSystem converged."
+            }
+          ],
+          "result_state": { "X": "3.2792", "Y": "2.2792" }
+        },
+        {
+          "id": "cas_system_solve",
+          "label": "CAS: solve([eq1, eq2], [x, y]) & fsolve()",
+          "summary": "Find ALL exact symbolic solution pairs with solve() or a numeric vector with fsolve() in CAS view (p. 406).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "CAS",
+              "explain": "Press CAS, then enter solve([eq1, eq2], [x, y]) using Shift 5 for [ ] and Shift . for = (or fsolve([eq1, eq2], [x=2, y=1]) for numeric convergence).",
+              "lcd_preview": "CAS  Rad  Exact\n  solve([x²+y²=16, x-y=1], [x,y])\n   [[(1-√31)/2,(-1-√31)/2],\n    [(1+√31)/2,(-1+√31)/2]]\n▸ "
+            }
+          ],
+          "result_state": { "Exact Solutions": "Both branches returned simultaneously" }
+        }
+      ],
+      "hidden_registers_used": ["A–Z", "Ans", "a–z (CAS)"]
+    },
+    {
+      "task_id": "solver.double_integration",
+      "prerequisites": "Templates can be nested arbitrarily; use CAS view for exact/improper integrals (with ±∞ via Shift 9) or Home view for numeric nested integrals.",
+      "steps": [],
+      "branches": [
+        {
+          "id": "nested_double_int",
+          "label": "Nested Double Integral ∫∫ f(x,y) dy dx",
+          "summary": "Nest a second ∫ Template inside the integrand box of an outer ∫ Template in CAS or Home.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "CAS",
+              "explain": "Press CAS (exact symbolic) or Home (numeric), then press Template (□□) and tap the definite ∫ template for the outer integral.",
+              "lcd_preview": "CAS  Rad  Exact\n\n\n\n\n▸ ∫(0..1, [ □ ]) dx"
+            },
+            {
+              "type": "key",
+              "key_id": "TEMPL",
+              "explain": "With the cursor inside the integrand box, press Template (□□) a second time and tap ∫ again to nest the inner integral (e.g., y = 0..x of x*y dy).",
+              "lcd_preview": "CAS  Rad  Exact\n\n\n\n\n▸ ∫(0..1, ∫(0..x, x*y) dy) dx"
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Press Enter to evaluate the iterated double integral (exact 1/8 in CAS, or 0.125 in Home).",
+              "lcd_preview": "CAS  Rad  Exact\n  ∫(0..1, ∫(0..x, x*y) dy) dx\n                               1/8\n\n\n▸ "
+            }
+          ],
+          "result_state": { "∬ x·y dy dx": "1/8 (0.125)" }
+        },
+        {
+          "id": "improper_integral_inf",
+          "label": "Improper Integrals with ±∞ Bounds (CAS)",
+          "summary": "Insert ∞ from Shift 9 (Symbols palette) as an integral limit in CAS view.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "CAS",
+              "explain": "In CAS view, press Template (□□) → definite ∫, enter lower bound 0, then press Shift 9 (Symbols) and tap ∞ for the upper bound.",
+              "lcd_preview": "CAS  Rad  Exact\n  ∫(0..∞, e^(-x)) dx             1\n  ∫(-∞..∞, e^(-x²)) dx          √π\n\n\n▸ "
+            }
+          ],
+          "result_state": { "∫₀^∞ e^(−x) dx": "1", "∫_{−∞}^∞ e^(−x²) dx": "√π" }
+        }
+      ],
+      "hidden_registers_used": ["Ans", "a–z (CAS)"]
+    },
+    {
+      "task_id": "solver.expr_eval",
+      "prerequisites": "Evaluate multi-variable formulas interactively with prompted fields in the Solve app, or substitute values symbolically in CAS via | or subst().",
+      "steps": [],
+      "branches": [
+        {
+          "id": "solve_app_prompted_eval",
+          "label": "Solve App: Prompted Formula Sheet",
+          "summary": "Enter an engineering formula (e.g., V = I*R or V^2 = U^2 + 2*A*D) in Solve, then fill inputs and solve for any variable (p. 306).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "APPS",
+              "explain": "Press Apps → Solve. In Symb view, type your formula into E1 (e.g., V^2 = U^2 + 2*A*D) and press Enter (p. 306).",
+              "lcd_preview": "Solve Symbolic View\n  [✓] E1: V² = U² + 2*A*D\n\nAll variables automatically appear\nin Numeric view!",
+              "menu_row": ["Edit", "✓Chk", "=", "Show", "Eval", ""]
+            },
+            {
+              "type": "key",
+              "key_id": "NUM",
+              "explain": "Press Num, enter values for any known variables (e.g., V=27.78, U=16.67, D=100), highlight the target variable A, and tap Solve (slot 5).",
+              "lcd_preview": "Solve Numeric View\n  V:  27.78       U:  16.67\n▸ A:  2.4691975   D:  100\n\nChange any input & tap Solve again.",
+              "menu_row": ["Edit", "Info", "", "", "", "Solve"]
+            }
+          ],
+          "result_state": { "A": "2.4692 (prompted formula sheet for any unknown)" }
+        },
+        {
+          "id": "cas_subst_pipe",
+          "label": "CAS: Inline Substitution (subst or | Operator)",
+          "summary": "Evaluate any symbolic expression at specific variable values without storing permanent variables (p. 399).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "CAS",
+              "explain": "In CAS view, call Toolbox → CAS → 1 Algebra → 6 subst(expr, [x=2, y=3]) — or use the vertical bar operator expr | x=2 — and press Enter (p. 399).",
+              "lcd_preview": "CAS  Rad  Exact\n  subst(x²+3*y, [x=2, y=5])     19\n  (x³-2*x) | x=4                56\n\n\n▸ "
+            }
+          ],
+          "result_state": { "Evaluated": "19 (variables x, y remain unbound)" }
+        },
+        {
+          "id": "define_reusable_func",
+          "label": "Define Reusable Function (Shift x,t,θ,n Define)",
+          "summary": "Create a custom callable function f(x, y) using Shift x,t,θ,n (Define) and call it anywhere in Home or CAS (p. 514).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "XTTN",
+              "shift": "shift",
+              "function": "Define",
+              "explain": "Press Shift x,t,θ,n (Define), enter Name (e.g., P), parameters (V, R), and expression V^2/R, then tap OK and evaluate P(12, 4) in Home.",
+              "lcd_preview": "Home  Deg  Approx\n  Define P(V,R) = V²/R\n  P(12, 4)                      36\n\n\n▸ "
+            }
+          ],
+          "result_state": { "P(12, 4)": "36" }
+        }
+      ],
+      "hidden_registers_used": ["A–Z", "Ans", "a–z (CAS)"]
+    },
+    {
+      "task_id": "solver.inequalities",
+      "prerequisites": "Solve 1D algebraic/polynomial inequalities symbolically in CAS with solve(), or shade 2D inequality regions in Advanced Graphing.",
+      "steps": [],
+      "branches": [
+        {
+          "id": "cas_solve_ineq",
+          "label": "CAS: Solve 1D Inequalities (solve)",
+          "summary": "Solve polynomial, rational, and absolute-value inequalities exactly using Shift 6 (≤, ≥, ≠, <, >) and solve().",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "CAS",
+              "explain": "Press CAS, type solve(x^2 - 5*x + 6 < 0, x) — pressing Shift 6 (≤, ≥, ≠) to pick <, >, ≤, or ≥ — and press Enter (p. 14, 406).",
+              "lcd_preview": "CAS  Rad  Exact\n  solve(x²-5*x+6 < 0, x)\n                         (x>2) and (x<3)\n  solve(x³-x ≥ 0, x)\n        ((x≥-1) and (x≤0)) or (x≥1)"
+            }
+          ],
+          "result_state": { "Solution Set": "2 < x < 3 (exact interval form)" }
+        },
+        {
+          "id": "adv_graphing_shaded_regions",
+          "label": "Advanced Graphing: Shade 2D Inequality Regions",
+          "summary": "Plot and shade 2D inequalities and compound systems (e.g., Y > X² − 2 and X + Y ≤ 4) in color (Ch. 8, p. 134).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "APPS",
+              "explain": "Press Apps → Advanced Graphing. In Symb view, enter an inequality in V1 using Shift 6 (≤, ≥, ≠) for <, >, ≤, or ≥ (p. 136).",
+              "lcd_preview": "Advanced Graphing Symbolic\n  [✓] V1: Y > X² - 2\n  [✓] V2: X + Y ≤ 4\n\nShaded overlap shows feasible region.",
+              "menu_row": ["Edit", "✓Chk", "X", "Y", "Show", "Eval"]
+            },
+            {
+              "type": "key",
+              "key_id": "PLOT",
+              "explain": "Press Plot to render color-shaded inequality regions (dotted boundary for strict < / >, solid boundary for ≤ / ≥).",
+              "lcd_preview": "Advanced Graphing Plot\n  [Shaded parabola Y > X² - 2\n   intersected with half-plane\n   X + Y ≤ 4 in blended color]",
+              "menu_row": ["Zoom", "Trace", "Go To", "", "Defn", "Menu"]
+            }
+          ],
+          "result_state": { "Plot": "Color-shaded 2D inequality regions" }
+        }
+      ],
+      "hidden_registers_used": ["Ans", "a–z (CAS)"]
+    }
+  ]
+}

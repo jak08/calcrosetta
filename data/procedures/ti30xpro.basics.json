@@ -227,6 +227,93 @@
         "x"
       ],
       "notes": "Variables x, y, z, t, a, b, c, d can hold either real or complex numbers and are shared automatically with Solvers, Function Table, and Expression Evaluation (p. 10)."
+    },
+    {
+      "task_id": "basics.stored_operations",
+      "prerequisites": [
+        "Home Screen active; press clear inside 2nd set op if a previous stored operation is already defined (Guidebook, pp. 43–44)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "SECOND",
+          "explain": "Press blue 2nd shift key."
+        },
+        {
+          "type": "key",
+          "key_id": "MUL",
+          "shift": "2nd",
+          "function": "set op",
+          "lcd_preview": "DEG  MATHPRINT\nSET OP\nop = _",
+          "explain": "Opens the Stored Operation editor (2nd set op on ×) to define a repeating operation fragment (p. 43)."
+        },
+        {
+          "type": "key",
+          "key_id": "MUL",
+          "explain": "Start the operation fragment with an operator or function (example: × 2 + 3; p. 43)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_2",
+          "explain": "Enter 2."
+        },
+        {
+          "type": "key",
+          "key_id": "ADD",
+          "explain": "Enter +."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_3",
+          "lcd_preview": "DEG  MATHPRINT\nSET OP\nop = ×2+3_",
+          "explain": "Enter 3 to complete the stored operation ×2+3 (p. 43)."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "lcd_preview": "Operation set!\n[2nd] [op] pastes\nto Home Screen.",
+          "explain": "Saves the operation into memory and displays confirmation (press any key or enter a starting value; pp. 43, 73)."
+        },
+        {
+          "type": "input",
+          "label": "Enter starting value on Home Screen (e.g. 4)",
+          "explain": "Key in the initial value to feed into the stored operation (p. 43)."
+        },
+        {
+          "type": "key",
+          "key_id": "SECOND",
+          "explain": "Press blue 2nd shift key."
+        },
+        {
+          "type": "key",
+          "key_id": "RPAREN",
+          "shift": "2nd",
+          "function": "op",
+          "lcd_preview": "DEG  MATHPRINT\n4×2+3         11\nn=1",
+          "explain": "Applies the stored operation immediately and displays iteration count n=1 (p. 43)."
+        },
+        {
+          "type": "key",
+          "key_id": "SECOND",
+          "explain": "Press blue 2nd shift key to iterate again."
+        },
+        {
+          "type": "key",
+          "key_id": "RPAREN",
+          "shift": "2nd",
+          "function": "op",
+          "lcd_preview": "DEG  MATHPRINT\n4×2+3         11\n11×2+3        25\nn=2",
+          "explain": "Applying 2nd op directly to a previous 2nd op result feeds Ans back in and increments the iteration counter (n=2, n=3, …; pp. 43–44)."
+        }
+      ],
+      "result_state": {
+        "Ans": "Result of applying the stored operation (e.g. 11 at n=1, 25 at n=2)",
+        "Iteration counter": "Displays n=1, n=2, … on consecutive 2nd op presses (resets when a new starting number is keyed)"
+      },
+      "hidden_registers_used": [
+        "Ans"
+      ],
+      "notes": "Stored operations survive power-off and can be redefined at any time with 2nd set op (clear clears an existing op). Only 2nd reset wipes the stored op permanently (pp. 9, 43–44)."
     }
   ]
 }

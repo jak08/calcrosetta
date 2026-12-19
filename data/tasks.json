@@ -139,6 +139,21 @@
       ]
     },
     {
+      "id": "basics.stored_operations",
+      "category": "basics",
+      "title": "Stored Repeating Operations (set op / op)",
+      "summary": "Store a recurring arithmetic or function operation fragment and apply it repeatedly to inputs or Ans with an automatic iteration counter.",
+      "formula": "op: ×2+3  →  4 op → 11 (n=1) → op → 25 (n=2)",
+      "tags": [
+        "op",
+        "set op",
+        "stored operation",
+        "iteration",
+        "repeat",
+        "sequence"
+      ]
+    },
+    {
       "id": "graphing.units_convert",
       "category": "trig",
       "title": "Attach & Convert Physical Units",
@@ -219,6 +234,23 @@
       ]
     },
     {
+      "id": "trig.fractions_pfactor_gcd",
+      "category": "trig",
+      "title": "Fractions, Prime Factoring, LCM/GCD & Σ/Π Series",
+      "summary": "Enter stacked fractions and mixed numbers, convert between improper/mixed/decimal forms, prime-factor integers, compute LCM/GCD, and evaluate finite sums or products.",
+      "formula": "n/d ↔ U n/d ↔ dec;  lcm(a,b), gcd(a,b), Pfactor, Σ, Π",
+      "tags": [
+        "fraction",
+        "mixed number",
+        "prime factor",
+        "pfactor",
+        "lcm",
+        "gcd",
+        "sum",
+        "product"
+      ]
+    },
+    {
       "id": "summation.clear",
       "category": "stats",
       "title": "Clear Summation Registers",
@@ -295,6 +327,40 @@
         "forecast",
         "predict",
         "correlation"
+      ]
+    },
+    {
+      "id": "stats.distributions",
+      "category": "stats",
+      "title": "Probability Distributions (Normal, Binomial & Poisson)",
+      "summary": "Compute PDF, cumulative CDF, and inverse Normal probabilities for Normal, Binomial, and Poisson distributions (single value, list, or full table).",
+      "formula": "Normalpdf/cdf, invNormal, Binomialpdf/cdf, Poissonpdf/cdf",
+      "tags": [
+        "distribution",
+        "normal",
+        "normalcdf",
+        "invnorm",
+        "binomial",
+        "poisson",
+        "probability",
+        "pdf",
+        "cdf"
+      ]
+    },
+    {
+      "id": "stats.list_formulas",
+      "category": "stats",
+      "title": "Data List Formulas, Sorting, Sequences & Sum List",
+      "summary": "Define dynamic spreadsheet-style formulas linking data lists (L1–L3), sort lists ascending/descending, generate arithmetic sequences, and sum a list into a variable.",
+      "formula": "L2 = f(L1);  Sort, Sequence(expr,start,end,step), Sum List",
+      "tags": [
+        "list",
+        "data editor",
+        "formula",
+        "sort",
+        "sequence",
+        "sum list",
+        "spreadsheet"
       ]
     },
     {
@@ -538,6 +604,37 @@
         "improper",
         "calculus",
         "quadrature"
+      ]
+    },
+    {
+      "id": "solver.expr_eval",
+      "category": "solver",
+      "title": "Prompted Expression Evaluation (expr-eval / CALC)",
+      "summary": "Enter a multi-variable formula once, then repeatedly evaluate it by responding to prompted variable values while automatically updating stored variables.",
+      "formula": "Expr(x,y,…) → prompt x=?, y=? → result",
+      "tags": [
+        "expr-eval",
+        "calc",
+        "evaluate",
+        "expression",
+        "formula",
+        "variables"
+      ]
+    },
+    {
+      "id": "solver.function_table",
+      "category": "solver",
+      "title": "Function Table Generator f(x) & g(x)",
+      "summary": "Define one or two functions f(x) and g(x), generate a table of values with Start/Step Auto or manual Ask-x inputs, and evaluate f(a)/g(a) on the Home screen.",
+      "formula": "x, f(x), g(x)  (Start, Step, Auto / Ask-x)",
+      "tags": [
+        "table",
+        "function",
+        "f(x)",
+        "g(x)",
+        "ask-x",
+        "auto",
+        "tabulate"
       ]
     },
     {

@@ -4,6 +4,12 @@
   "total_manual_pages": 140,
   "not_supported_tasks": [
     "basics.angle_modes",
+    "basics.stored_operations",
+    "trig.fractions_pfactor_gcd",
+    "stats.distributions",
+    "stats.list_formulas",
+    "solver.expr_eval",
+    "solver.function_table",
     "trig.logs_powers_parts",
     "trig.hyperbolics",
     "trig.hms_conversion",

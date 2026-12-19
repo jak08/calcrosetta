@@ -134,6 +134,149 @@
         "Ans"
       ],
       "notes": "In Classic mode, 2nd ∫dx pastes fnInt(expression,variable,lower,upper[,tolerance]) (p. 29). Remember to switch to RADIAN mode before integrating trig expressions."
+    },
+    {
+      "task_id": "solver.expr_eval",
+      "prerequisites": [
+        "DEC mode active; variables x, y, z, t, a, b, c, d may hold real or complex numbers (Guidebook, pp. 62–63)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "SECOND",
+          "explain": "Press blue 2nd shift key."
+        },
+        {
+          "type": "key",
+          "key_id": "TABLE",
+          "shift": "2nd",
+          "function": "expr-eval",
+          "lcd_preview": "DEG  MATHPRINT\nExpr=_",
+          "explain": "Opens Expression Evaluation (2nd expr-eval on table). If pressed from a populated Home Screen or history item, that expression auto-pastes into Expr= (p. 62)."
+        },
+        {
+          "type": "key",
+          "key_id": "CLEAR",
+          "explain": "Press clear if a previous expression is already present in Expr= (p. 62)."
+        },
+        {
+          "type": "input",
+          "label": "Enter multi-variable formula (e.g. 2x + z via multi-tap x y z t)",
+          "explain": "Key in the expression: tap x y z t ×1 for x, ×2 for y, ×3 for z, …, ×8 for d (press ► between adjacent multi-tap variables; p. 62)."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "lcd_preview": "Expr=2x+z\nx = 0_\nz = 0",
+          "explain": "Confirms Expr= and prompts for each variable found in the expression, pre-filled with its currently stored value (p. 62)."
+        },
+        {
+          "type": "input",
+          "label": "Enter value for first prompted variable (e.g. 1/4) and press enter",
+          "explain": "Press clear to overwrite a pre-filled value, enter a real or complex number (tap π e i ×3 for i), then press enter to advance to the next variable (pp. 62–63)."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "lcd_preview": "2x+z\nx=1/4, z=√27\n  1/2+3√3",
+          "explain": "Evaluates the expression, displays the result, and updates every prompted variable in memory (p. 63)."
+        },
+        {
+          "type": "key",
+          "key_id": "TOGGLE",
+          "lcd_preview": "2x+z\n     5.696152423",
+          "explain": "Press ◂▸ ≈ to toggle exact radical/fraction output to decimal, or press 2nd expr-eval again to re-evaluate the same formula with new values (p. 63)."
+        }
+      ],
+      "result_state": {
+        "Variables": "Every variable prompted in Expr= is updated to the newly entered value",
+        "Ans": "Evaluated expression result (supports complex numbers in a+bi / r∠θ mode; p. 63)"
+      },
+      "hidden_registers_used": [
+        "x",
+        "y",
+        "z",
+        "t",
+        "a",
+        "b",
+        "c",
+        "d",
+        "Ans"
+      ],
+      "notes": "Pressing 2nd expr-eval while highlighting a previous entry in Home Screen history copies it directly into Expr= for rapid parameter sweeps (p. 62)."
+    },
+    {
+      "task_id": "solver.function_table",
+      "prerequisites": [
+        "DEC mode active (Function Table displays real numbers only; complex functions evaluate on Home Screen via f( ) / g( ); Guidebook, pp. 48–50)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "TABLE",
+          "lcd_preview": "1:Add/Edit Func\n2:f(\n3:g(",
+          "explain": "Opens the Function Table menu (table; p. 48)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_1",
+          "lcd_preview": "f(x)=_\ng(x)=",
+          "explain": "Selects 1:Add/Edit Func to define f(x) and optionally a second function g(x) (p. 48)."
+        },
+        {
+          "type": "input",
+          "label": "Enter f(x) using x (tap x y z t ×1), e.g. x(36−x), then press enter",
+          "explain": "Type the expression for f(x) (press clear first to erase an existing function), then press enter to move to g(x)= (p. 49)."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "lcd_preview": "TABLE SETUP\nStart=0\nStep=1\nAuto   Ask-x",
+          "explain": "Leave g(x)= blank (or enter a second function like x−4 to find intersections) and press enter to open Table Setup (pp. 48–50)."
+        },
+        {
+          "type": "input",
+          "label": "Enter Start (e.g. 15) ▼ Step (e.g. 3) and choose Auto or Ask-x",
+          "explain": "Set Start and Step (positive or negative). Highlight Auto for an automatic scrollable table, or Ask-x to key up to 3 custom x values manually (pp. 48–49)."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "lcd_preview": "x    f(x)   g(x)\n15   315\n18   324\n21   315",
+          "explain": "Select OK and press enter to display the table. Scroll with ▲/▼; press ◂▸ ≈ on any cell to toggle exact/decimal format; press clear to return to Table Setup (pp. 48–49)."
+        },
+        {
+          "type": "key",
+          "key_id": "SECOND",
+          "explain": "Press blue 2nd shift key to exit to the Home Screen and evaluate f(a) directly."
+        },
+        {
+          "type": "key",
+          "key_id": "MODE",
+          "shift": "2nd",
+          "function": "quit",
+          "explain": "Returns to the Home Screen (p. 50)."
+        },
+        {
+          "type": "key",
+          "key_id": "TABLE",
+          "explain": "Press table on the Home Screen and select 2:f( (or 3:g( ) to paste f( into an expression (p. 50)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_2",
+          "lcd_preview": "DEG  MATHPRINT\nf(18)        324",
+          "explain": "Pastes f( — type an argument (e.g. 18 ) ) and press enter to evaluate f(18) = 324 directly on the Home Screen (p. 50)."
+        }
+      ],
+      "result_state": {
+        "Table": "Scrollable columns x, f(x), and g(x) (toggle cell format via ◂▸ ≈)",
+        "Home calls": "table → 2:f( or 3:g( evaluates stored functions at any real or complex input"
+      },
+      "hidden_registers_used": [
+        "Ans"
+      ],
+      "notes": "Regression equations from 2nd stat-reg and polynomials from 2nd poly-solv can be saved directly into f(x) or g(x) for immediate tabular inspection (pp. 39, 57)."
     }
   ]
 }

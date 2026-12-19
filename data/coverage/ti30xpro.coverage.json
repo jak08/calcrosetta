@@ -3,23 +3,37 @@
   "manual_title": "TI-30X Pro MathPrint Guidebook (UK/EU)",
   "total_manual_pages": 80,
   "not_supported_tasks": [
+    "basics.memory_allocation",
+    "matrices.complex_matrices",
+    "matrices.lu_norms_residuals",
+    "matrices.eigenvalues",
+    "solver.nonlinear_systems",
+    "solver.double_integration",
     "programming.mode_and_labels",
     "programming.run_and_call",
     "programming.single_step",
     "programming.conditionals_and_flags",
+    "programming.indirect_addressing",
     "finance.tvm_clear",
     "finance.tvm_payment",
     "finance.tvm_pv_fv",
+    "finance.tvm_n_and_i",
     "finance.tvm_beg_end",
     "finance.amortization",
+    "finance.simple_interest",
+    "finance.odd_period_tvm",
     "finance.cashflow_npv_irr",
+    "finance.cashflow_review_edit",
     "finance.depreciation",
     "finance.bond_price_yield",
     "finance.date_math",
-    "finance.percent_change",
-    "base_n.mode_convert",
+    "finance.apr_with_fees",
+    "finance.balloon_and_deferred",
+    "finance.mirr_after_tax",
+    "finance.leasing_advance",
+    "finance.rate_conversion",
+    "finance.bonds_30_360",
     "base_n.word_size_sign",
-    "base_n.bitwise_logic",
     "base_n.bit_shift_rotate",
     "base_n.bit_manipulation",
     "base_n.bit_masks",
@@ -27,6 +41,11 @@
     "base_n.double_math_remainder",
     "base_n.float_switch",
     "base_n.status_flags",
+    "base_n.float_math",
+    "base_n.multiword_math",
+    "base_n.checksum_loop",
+    "base_n.ieee754_to_float",
+    "base_n.float_to_ieee754",
     "cas.symbolic_diff_int",
     "cas.simplify_expand_factor",
     "cas.equation_writer",
@@ -44,14 +63,19 @@
       ]
     },
     {
-      "chapter": "Math Functions: Trig, Logs, Calculus, Conversions & Probability",
+      "chapter": "Math Functions: Fractions, Percentages, Trig, Logs, Calculus, Conversions & Probability",
       "tier": 1,
       "planned_tasks": [
-        { "title": "Polar ↔ Rectangular Conversions (2nd angle)", "task_id": "vectors.polar_to_rect" },
+        { "title": "Fractions, Prime Factoring (Pfactor), LCM/GCD & Σ/Π Series", "task_id": "trig.fractions_pfactor_gcd" },
+        { "title": "Percentages (2nd %)", "task_id": "finance.percent_change" },
+        { "title": "Logs, Powers, Roots, Scientific EE & NUM Functions (abs/round/iPart/fPart/mod)", "task_id": "trig.logs_powers_parts" },
+        { "title": "DMS Angle Entry, Unit Overrides & ►DMS Conversion (math → DMS)", "task_id": "trig.hms_conversion" },
+        { "title": "Polar ↔ Rectangular Conversions (math → R◄►P)", "task_id": "vectors.polar_to_rect" },
+        { "title": "Hyperbolic & Inverse Hyperbolic Multi-Tap Functions (sinh/cosh/tanh)", "task_id": "trig.hyperbolics" },
         { "title": "Numerical Derivative (d/dx) & Definite Integral (∫)", "task_id": "solver.numerical_integration" },
-        { "title": "Physical Unit Conversions & Scientific Constants (2nd convert)", "task_id": "graphing.units_convert" },
-        { "title": "Fractions, Prime Factoring (Pfactor) & LCM/GCD", "task_id": null },
-        { "title": "Probability (nCr, nPr, !, rand) & Distributions (Normal/Binomial/Poisson)", "task_id": null }
+        { "title": "Combinatorics (!, nCr, nPr) & Random Numbers (rand / randint)", "task_id": "trig.combinatorics_random" },
+        { "title": "Probability Distributions (Normal, Binomial & Poisson PDF/CDF/invNormal)", "task_id": "stats.distributions" },
+        { "title": "Physical Unit Conversions (2nd convert) & Scientific Constants (2nd const)", "task_id": "graphing.units_convert" }
       ]
     },
     {
@@ -70,7 +94,7 @@
       ]
     },
     {
-      "chapter": "Math Tools: Complex Numbers, Vectors & Matrices",
+      "chapter": "Math Tools: Complex Numbers, Vectors, Matrices & Number Bases",
       "tier": 2,
       "planned_tasks": [
         { "title": "Enter & Inspect Complex Numbers (i, real/imag/conj)", "task_id": "complex.enter_and_inspect" },
@@ -82,24 +106,26 @@
         { "title": "Enter Matrix Elements", "task_id": "matrices.enter_elements" },
         { "title": "Matrix Determinant (det)", "task_id": "matrices.determinant" },
         { "title": "Matrix Inverse ([A]⁻¹)", "task_id": "matrices.inverse" },
-        { "title": "Solve Linear Systems (sys-solv / rref)", "task_id": "matrices.solve_linear_system" }
+        { "title": "Solve Linear Systems (sys-solv / rref)", "task_id": "matrices.solve_linear_system" },
+        { "title": "Number Bases & Conversions (DEC/HEX/BIN/OCT, 2nd base-n CONVR/TYPE)", "task_id": "base_n.mode_convert" },
+        { "title": "Bitwise Boolean Logic (and, or, xor, xnor, not, 2's, nand)", "task_id": "base_n.bitwise_logic" }
       ]
     },
     {
-      "chapter": "Math Tools: Equation Solvers (num-solv, poly-solv, sys-solv)",
+      "chapter": "Math Tools: Equation Solvers (num-solv, poly-solv, sys-solv) & expr-eval",
       "tier": 2,
       "planned_tasks": [
         { "title": "Numerical Equation Solver (num-solv) & Polynomial Roots (poly-solv)", "task_id": "solver.find_root" },
-        { "title": "Expression Evaluation Tool (expr-eval)", "task_id": null }
+        { "title": "Expression Evaluation Tool (2nd expr-eval)", "task_id": "solver.expr_eval" }
       ]
     },
     {
       "chapter": "Math Tools: Function Table, List Formulas & Stored Operations",
       "tier": 3,
       "planned_tasks": [
-        { "title": "Generate f(x) & g(x) Function Tables (table)", "task_id": null },
-        { "title": "Data Editor List Formulas (Add/Edit Formula)", "task_id": null },
-        { "title": "Stored Repeating Operations (op)", "task_id": null }
+        { "title": "Generate f(x) & g(x) Function Tables (table)", "task_id": "solver.function_table" },
+        { "title": "Data Editor List Formulas & OPS (Sort, Sequence, Sum List)", "task_id": "stats.list_formulas" },
+        { "title": "Stored Repeating Operations (2nd set op / 2nd op)", "task_id": "basics.stored_operations" }
       ]
     }
   ]

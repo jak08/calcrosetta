@@ -46,11 +46,13 @@
       "coverage_file": "data/coverage/ti30xpro.coverage.json",
       "procedure_files": [
         "data/procedures/ti30xpro.basics.json",
+        "data/procedures/ti30xpro.trig.json",
         "data/procedures/ti30xpro.stats.json",
         "data/procedures/ti30xpro.vectors.json",
         "data/procedures/ti30xpro.complex.json",
         "data/procedures/ti30xpro.matrices.json",
         "data/procedures/ti30xpro.solver.json",
+        "data/procedures/ti30xpro.base_n.json",
         "data/procedures/ti30xpro.engineering.json"
       ]
     },

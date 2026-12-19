@@ -3,6 +3,12 @@
   "manual_title": "HP 15c Collector's Edition Owner's Handbook (plus Advanced Functions Handbook)",
   "total_manual_pages": 308,
   "not_supported_tasks": [
+    "basics.stored_operations",
+    "trig.fractions_pfactor_gcd",
+    "stats.distributions",
+    "stats.list_formulas",
+    "solver.expr_eval",
+    "solver.function_table",
     "finance.tvm_clear",
     "finance.tvm_payment",
     "finance.tvm_pv_fv",

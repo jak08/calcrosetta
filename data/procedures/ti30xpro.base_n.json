@@ -1,0 +1,150 @@
+{
+  "pack_id": "ti30xpro.base_n",
+  "calculator_id": "ti30xpro",
+  "topic": "Number Bases (HEX, BIN, OCT, DEC), Base Suffixes & Bitwise Logic",
+  "manual_reference": "TI-30X Pro MathPrint Guidebook (UK), Modes (p. 3), Number Bases (pp. 60–62)",
+  "procedures": [
+    {
+      "task_id": "base_n.mode_convert",
+      "prerequisites": [
+        "Home Screen active; note that Data Editor, Stats, Table, Matrices, Vectors, Solvers, and Conversions require DEC mode (Guidebook, pp. 3, 60–61, 70)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "MODE",
+          "explain": "Open the MODE screen to switch the global base mode (or stay in DEC mode and use 2nd base-n conversion/type suffixes; pp. 3, 60)."
+        },
+        {
+          "type": "key",
+          "key_id": "DOWN",
+          "explain": "Scroll down 4 rows in MODE to the DEC HEX BIN OCT line (p. 3)."
+        },
+        {
+          "type": "key",
+          "key_id": "RIGHT",
+          "lcd_preview": "REAL  a+bi  r∠θ\nDEC [HEX] BIN OCT\nMATHPRINT CLASSIC",
+          "explain": "Highlight HEX (H), BIN (B), OCT (O), or DEC (blank indicator) and press enter, then 2nd quit (pp. 1, 3)."
+        },
+        {
+          "type": "input",
+          "label": "In DEC mode, enter a value to convert (e.g. 127)",
+          "explain": "You can also convert directly from DEC mode without changing MODE (example: 127 ►Hex; p. 61)."
+        },
+        {
+          "type": "key",
+          "key_id": "SECOND",
+          "explain": "Press blue 2nd shift key."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_9",
+          "shift": "2nd",
+          "function": "base-n",
+          "lcd_preview": "[CONVR] TYPE  LOGIC\n1:►Hex   2:►Bin\n3:►Dec   4:►Oct",
+          "explain": "Opens the base-n menu on the CONVR tab: 1:►Hex, 2:►Bin, 3:►Dec, 4:►Oct (pp. 60–61)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_1",
+          "lcd_preview": "DEG  MATHPRINT\n127►Hex_",
+          "explain": "Selects 1:►Hex to append the base conversion operator (p. 61)."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "lcd_preview": "DEG  MATHPRINT\n127►Hex\n             7Fh",
+          "explain": "Converts 127 decimal to 7Fh (p. 61)."
+        },
+        {
+          "type": "key",
+          "key_id": "SECOND",
+          "explain": "To enter a hex digit A–F (in any mode), press 2nd then 1 (A), 2 (B), 3 (C), 4 (D), 5 (E), or 6 (F) (pp. 3, 61)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_6",
+          "shift": "2nd",
+          "function": "F",
+          "lcd_preview": "DEG  MATHPRINT\nFFh►Bin\n      11111111b",
+          "explain": "Press 2nd F twice for FF, tag its input base via 2nd base-n ► (TYPE tab: 1:h, 2:b, 3:d, 4:o), then append 2nd base-n 2:►Bin and enter → 11111111b (pp. 60–61)."
+        }
+      ],
+      "result_state": {
+        "Status bar": "H, B, or O indicator in HEX/BIN/OCT modes (blank in DEC)",
+        "Mixed-base syntax": "Use TYPE suffixes (h, b, d, o) + CONVR operators (►Hex, ►Bin, ►Dec, ►Oct) directly in DEC mode"
+      },
+      "hidden_registers_used": [
+        "Ans"
+      ],
+      "notes": "Base conversion suffixes (►Hex, ►Bin, ►Dec, ►Oct) are end-of-expression Home Screen operators (p. 8). Remember to switch MODE back to DEC before opening Stats, Matrices, Vectors, Table, or Solvers (p. 70)."
+    },
+    {
+      "task_id": "base_n.bitwise_logic",
+      "prerequisites": [
+        "Set MODE to BIN, HEX, OCT, or DEC as desired (example uses BIN mode for 1111 and 1010, then HEX mode for 2's( and not(; Guidebook, pp. 61–62)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "MODE",
+          "lcd_preview": "REAL  a+bi  r∠θ\nDEC HEX [BIN] OCT\nMATHPRINT CLASSIC",
+          "explain": "Scroll down 4 rows, select BIN (or HEX/OCT/DEC), press enter, then 2nd quit (pp. 3, 61)."
+        },
+        {
+          "type": "input",
+          "label": "Enter first integer operand (e.g. 1111 in BIN mode)",
+          "explain": "Key in the left operand of the bitwise operation (p. 61)."
+        },
+        {
+          "type": "key",
+          "key_id": "SECOND",
+          "explain": "Press blue 2nd shift key."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_9",
+          "shift": "2nd",
+          "function": "base-n",
+          "explain": "Opens the base-n menu (p. 61)."
+        },
+        {
+          "type": "key",
+          "key_id": "LEFT",
+          "lcd_preview": "CONVR  TYPE  [LOGIC]\n1:and  2:or  3:xor\n4:xnor 5:not( 6:2's(\n7:nand",
+          "explain": "Press ◄ to jump directly to the LOGIC tab: 1:and, 2:or, 3:xor, 4:xnor, 5:not(, 6:2's( (two's complement), 7:nand (p. 61)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_1",
+          "lcd_preview": "DEG  B  MATHPRINT\n1111 and _",
+          "explain": "Selects 1:and (or choose 2:or, 3:xor, 4:xnor, 7:nand for binary operators; p. 61)."
+        },
+        {
+          "type": "input",
+          "label": "Enter second operand (e.g. 1010)",
+          "explain": "Key in the right operand (p. 61)."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "lcd_preview": "DEG  B  MATHPRINT\n1111 and 1010\n           1010b",
+          "explain": "Evaluates 1111 AND 1010 = 1010b (1111 OR 1010 = 1111b; 11111 XOR 10101 = 1010b; pp. 61–62)."
+        },
+        {
+          "type": "note",
+          "label": "Unary Bitwise not( and 2's Complement 2's(",
+          "lcd_preview": "DEG  H  MATHPRINT\n2's(FF)  FFFFFF01h\nnot(ans)       FEh",
+          "explain": "For unary complement in HEX mode, choose 2nd base-n ◄ 6:2's( (or 5:not( ), enter the hex operand (e.g. 2nd F 2nd F ) ), and press enter. Under EOS priority, and/nand (level 10) bind tighter than or/xor/xnor (level 11) (pp. 8, 61–62)."
+        }
+      ],
+      "result_state": {
+        "Ans": "Bitwise result displayed in active base (B/H/O/DEC; 32-bit two's complement representation for not/2's)"
+      },
+      "hidden_registers_used": [
+        "Ans"
+      ],
+      "notes": "Unlike HP-16C, the TI-30X Pro MathPrint does not have configurable word size (WSIZE), bit-shift/rotate keys, or bit-mask instructions, but it does support all 7 Boolean operators (and, or, xor, xnor, not, 2's, nand) including in DEC mode (pp. 61–62)."
+    }
+  ]
+}

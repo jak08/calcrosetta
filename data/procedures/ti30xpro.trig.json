@@ -1,0 +1,456 @@
+{
+  "pack_id": "ti30xpro.trig",
+  "calculator_id": "ti30xpro",
+  "topic": "Logs, Powers, Number Functions, Hyperbolics, DMS, Fractions/Pfactor, Probability, Percentages & Unit Conversions",
+  "manual_reference": "TI-30X Pro MathPrint Guidebook (UK), Math Functions (pp. 13–27, 40–42), Constants & Conversions (pp. 63–66)",
+  "procedures": [
+    {
+      "task_id": "trig.logs_powers_parts",
+      "prerequisites": [
+        "Home Screen active in DEC mode (Guidebook, pp. 16–20, 26–27)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "LN_LOG",
+          "lcd_preview": "DEG  MATHPRINT\nln(_)",
+          "explain": "Multi-tap ln log: ×1 pastes ln( ), ×2 pastes log( ) (base 10), ×3 pastes the MathPrint logBASE template log_□(□) (p. 26)."
+        },
+        {
+          "type": "key",
+          "key_id": "EXP_TEN",
+          "lcd_preview": "DEG  MATHPRINT\ne^□",
+          "explain": "Multi-tap eˣ 10ˣ: ×1 pastes e^□, ×2 pastes 10^□; press ► to exit the exponent box in MathPrint mode (pp. 26–27)."
+        },
+        {
+          "type": "key",
+          "key_id": "POWER",
+          "lcd_preview": "DEG  MATHPRINT\n2^□",
+          "explain": "Raises a base to any power (x□); press 2nd ˣ√ (on x□) for the x-th root, x² / 2nd √ for squares/square roots, 2nd x⁻¹ (on n/d) for reciprocal, and EE for scientific E-notation (pp. 16–17)."
+        },
+        {
+          "type": "key",
+          "key_id": "PI_E_I",
+          "lcd_preview": "DEG  MATHPRINT\nπ  →  e  →  i",
+          "explain": "Multi-tap π e i: ×1 pastes π (13-digit internal accuracy), ×2 pastes e, ×3 pastes imaginary unit i; press ◂▸ ≈ after enter to toggle exact π vs decimal (pp. 17–18)."
+        },
+        {
+          "type": "key",
+          "key_id": "MATH",
+          "lcd_preview": "MATH  NUM  DMS  R◄►P\n1:►n/d◄►Un/d\n2:lcm(\n3:gcd(",
+          "explain": "Press math to open the 4-tab Math menu (MATH, NUM, DMS, R◄►P; pp. 18–19)."
+        },
+        {
+          "type": "key",
+          "key_id": "RIGHT",
+          "lcd_preview": "MATH  [NUM]  DMS  R◄►P\n1:abs(   2:round(\n3:iPart( 4:fPart(\n5:int(   8:mod(",
+          "explain": "Press ► to open the NUM tab: 1:abs(, 2:round(val,n), 3:iPart( (truncates toward 0), 4:fPart(, 5:int( (floor ≤ x), 6:min(a,b), 7:max(a,b), 8:mod(a,b) (pp. 19–20)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_2",
+          "lcd_preview": "DEG  MATHPRINT\nround(1.245,1)\n             1.2",
+          "explain": "Example: select 2:round(, enter 1.245, press 2nd , (on . ) to insert a comma, enter 1 ) and press enter (p. 20)."
+        }
+      ],
+      "result_state": {
+        "Multi-tap keys": "ln log (×1 ln, ×2 log, ×3 logBASE); eˣ 10ˣ (×1 eˣ, ×2 10ˣ); π e i (×1 π, ×2 e, ×3 i)",
+        "NUM functions": "abs, round(x,n), iPart, fPart, int (floor), min, max, mod (comma via 2nd .)"
+      },
+      "hidden_registers_used": [
+        "Ans"
+      ],
+      "notes": "In MathPrint mode, stacked powers 2^3^2 evaluate right-to-left (2^(3^2) = 512), whereas Classic mode evaluates left-to-right ((2^3)^2 = 64; pp. 7–8)."
+    },
+    {
+      "task_id": "trig.hyperbolics",
+      "prerequisites": [
+        "Angle mode (DEG/RAD/GRAD) does NOT affect hyperbolic functions (Guidebook, p. 26)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "SIN",
+          "lcd_preview": "DEG  MATHPRINT\nsin(_",
+          "explain": "Tap 1 on sin enters sin( (Tap 2 enters sin⁻¹(; pp. 4, 24)."
+        },
+        {
+          "type": "key",
+          "key_id": "SIN",
+          "explain": "Tap 2 cycles to sin⁻¹(."
+        },
+        {
+          "type": "key",
+          "key_id": "SIN",
+          "lcd_preview": "DEG  MATHPRINT\nsinh(_",
+          "explain": "Tap 3 on sin enters sinh( (similarly, tap cos ×3 for cosh( and tan ×3 for tanh(; p. 26)."
+        },
+        {
+          "type": "input",
+          "label": "Enter argument (e.g. 5 ) + 2)",
+          "explain": "Key in the hyperbolic argument and close parentheses (p. 26)."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "lcd_preview": "DEG  MATHPRINT\nsinh(5)+2\n      76.20321058",
+          "explain": "Evaluates sinh(5) + 2 = 76.20321058 (p. 26)."
+        },
+        {
+          "type": "key",
+          "key_id": "SIN",
+          "lcd_preview": "DEG  MATHPRINT\nsinh⁻¹(5)+2\n      4.312438341",
+          "explain": "For inverse hyperbolics, tap sin ×4 for sinh⁻¹(, cos ×4 for cosh⁻¹(, or tan ×4 for tanh⁻¹( (press ► to stop multi-tap if needed; pp. 4, 26)."
+        }
+      ],
+      "result_state": {
+        "Multi-tap cycle": "×1 trig, ×2 inverse trig, ×3 hyperbolic (sinh/cosh/tanh), ×4 inverse hyperbolic (sinh⁻¹/cosh⁻¹/tanh⁻¹)"
+      },
+      "hidden_registers_used": [
+        "Ans"
+      ],
+      "notes": "While cycling a multi-tap key, a small cursor indicator appears; press ► to finish multi-tapping without waiting before entering the argument (p. 4)."
+    },
+    {
+      "task_id": "trig.hms_conversion",
+      "prerequisites": [
+        "Check DEG/RAD/GRAD status bar; DMS menu modifiers override the current angle mode for individual entries (Guidebook, pp. 21–22)"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Enter degrees (e.g. 12)",
+          "explain": "Key in the degree part of a DMS angle (example: 12°31'45\" + 26°54'38\"; p. 22)."
+        },
+        {
+          "type": "key",
+          "key_id": "MATH",
+          "explain": "Open the math menu."
+        },
+        {
+          "type": "key",
+          "key_id": "RIGHT",
+          "explain": "Move right to NUM tab."
+        },
+        {
+          "type": "key",
+          "key_id": "RIGHT",
+          "lcd_preview": "MATH  NUM  [DMS] R◄►P\n1:°  2:'  3:\"\n4:r  5:g  6:►DMS",
+          "explain": "Move right again to the DMS tab: 1:° (deg), 2:' (min), 3:\" (sec), 4:r (radian override), 5:g (grad override), 6:►DMS (decimal to DMS; p. 21)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_1",
+          "lcd_preview": "DEG  MATHPRINT\n12°_",
+          "explain": "Selects 1:° to attach the degree symbol; repeat math ► ► 2:' after minutes (31) and 3:\" after seconds (45) (p. 22)."
+        },
+        {
+          "type": "input",
+          "label": "Finish entry (e.g. 31'45\" + 26°54'38\") and press enter",
+          "explain": "Press enter to evaluate the angle sum in decimal degrees (39.43972222°; p. 22)."
+        },
+        {
+          "type": "key",
+          "key_id": "MATH",
+          "explain": "With the decimal degree result in Ans, press math to convert back to DMS."
+        },
+        {
+          "type": "key",
+          "key_id": "RIGHT",
+          "explain": "Move to NUM."
+        },
+        {
+          "type": "key",
+          "key_id": "RIGHT",
+          "explain": "Move to DMS."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_6",
+          "lcd_preview": "DEG  MATHPRINT\nans►DMS_",
+          "explain": "Selects 6:►DMS (valid at the end of a Home Screen expression; pp. 8, 21–22)."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "lcd_preview": "DEG  MATHPRINT\nans►DMS\n      39°26'23\"",
+          "explain": "Displays the angle in Degrees, Minutes, and Seconds (39°26'23\"; p. 22)."
+        }
+      ],
+      "result_state": {
+        "DMS output": "39°26'23\" (seconds rounded to active FIX setting if fixed decimals are enabled)",
+        "Unit override": "In DEGREE mode, entering 2π math ► ► 4:r converts 2π radians directly to 360° (p. 21)"
+      },
+      "hidden_registers_used": [
+        "Ans"
+      ],
+      "notes": "►DMS is an end-of-expression operator and is only valid on the Home Screen (ignored inside wizards, Function Table, or Data Editor; p. 8)."
+    },
+    {
+      "task_id": "trig.combinatorics_random",
+      "prerequisites": [
+        "DEC mode active; for n!, n must be an integer 0 ≤ n ≤ 69 (Guidebook, pp. 40–42)"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Enter n (e.g. 52 for 52 nCr 5)",
+          "explain": "Key in the total count n before pressing the multi-tap ! nCr key (p. 41)."
+        },
+        {
+          "type": "key",
+          "key_id": "PROB",
+          "lcd_preview": "DEG  MATHPRINT\n52!_",
+          "explain": "Tap 1 on ! nCr enters factorial (!) (p. 41)."
+        },
+        {
+          "type": "key",
+          "key_id": "PROB",
+          "lcd_preview": "DEG  MATHPRINT\n52 nCr _",
+          "explain": "Tap 2 cycles to nCr (combinations); tap 3 cycles to nPr (permutations; p. 41)."
+        },
+        {
+          "type": "input",
+          "label": "Enter r (e.g. 5)",
+          "explain": "Key in the selection size r."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "lcd_preview": "DEG  MATHPRINT\n52 nCr 5\n         2598960",
+          "explain": "Computes C(52, 5) = 2,598,960 (p. 41)."
+        },
+        {
+          "type": "key",
+          "key_id": "SECOND",
+          "explain": "Press blue 2nd shift key to generate random numbers or set a seed."
+        },
+        {
+          "type": "key",
+          "key_id": "PROB",
+          "shift": "2nd",
+          "function": "random",
+          "lcd_preview": "RANDOM\n1:rand\n2:randint(",
+          "explain": "Opens the RANDOM menu: 1:rand (uniform real in [0,1)) and 2:randint(A,B) (random integer A ≤ k ≤ B; p. 41)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_2",
+          "lcd_preview": "DEG  MATHPRINT\nrandint(3,5)\n               4",
+          "explain": "Selects 2:randint(, enter lower bound (3), press 2nd , (on . ), enter upper bound (5) ) and enter. To seed rand reproducibly, run: seed sto→ 2nd random 1 enter (pp. 41–42)."
+        }
+      ],
+      "result_state": {
+        "Combinatorics": "n! (0..69), nCr, and nPr via multi-tap ! nCr",
+        "Random": "rand ∈ [0,1) or randint(A,B); seedable via seed sto→ rand"
+      },
+      "hidden_registers_used": [
+        "Ans"
+      ],
+      "notes": "EOS evaluates nCr and nPr at priority level 7 (higher than × and ÷, lower than fractions and powers; p. 8)."
+    },
+    {
+      "task_id": "trig.fractions_pfactor_gcd",
+      "prerequisites": [
+        "MathPrint mode active for 2D stacked fraction templates; avoid decimal digits inside fractions to keep exact rational output (Guidebook, pp. 13–14, 18–19)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "FRAC",
+          "lcd_preview": "DEG  MATHPRINT\n□/□",
+          "explain": "Press n/d to insert a stacked fraction template (use ▼/▲ between numerator and denominator, ► to exit). Use 2nd U n/d (on 7) for mixed numbers (pp. 13–14)."
+        },
+        {
+          "type": "input",
+          "label": "Enter 9 ▼ 2 ► to form 9/2",
+          "explain": "Key in numerator 9, press ▼, key in denominator 2, then press ► to exit the fraction (p. 14)."
+        },
+        {
+          "type": "key",
+          "key_id": "MATH",
+          "lcd_preview": "[MATH] NUM  DMS  R◄►P\n1:►n/d◄►Un/d\n2:lcm(   3:gcd(\n4:►Pfactor 5:sum(",
+          "explain": "Opens the MATH tab: 1:►n/d◄►Un/d (improper ↔ mixed), 2:lcm(a,b), 3:gcd(a,b), 4:►Pfactor, 5:sum(, 6:prod( (pp. 18–19)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_1",
+          "lcd_preview": "DEG  MATHPRINT\n9/2►n/d◄►Un/d",
+          "explain": "Appends ►n/d◄►Un/d to convert improper fractions to mixed numbers (p. 14)."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "lcd_preview": "DEG  MATHPRINT\n9/2►n/d◄►Un/d\n           4 1/2",
+          "explain": "Displays 4 1/2. Press 2nd f◂▸d (on ◂▸ ≈) or ◂▸ ≈ to convert between fraction and decimal (pp. 13–14)."
+        },
+        {
+          "type": "input",
+          "label": "Enter an integer to prime-factor (e.g. 253)",
+          "explain": "Type a positive integer on the Home Screen (p. 19)."
+        },
+        {
+          "type": "key",
+          "key_id": "MATH",
+          "explain": "Open MATH tab."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_4",
+          "lcd_preview": "DEG  MATHPRINT\n253►Pfactor",
+          "explain": "Selects 4:►Pfactor (end-of-expression prime factorization operator; p. 19)."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "lcd_preview": "DEG  MATHPRINT\n253►Pfactor\n           11×23",
+          "explain": "Returns the prime factorization 11×23 (p. 19)."
+        },
+        {
+          "type": "note",
+          "label": "LCM, GCD, Finite Sum (Σ) & Product (Π)",
+          "lcd_preview": "math 2:lcm(6,9) → 18\nmath 3:gcd(18,33) → 3\nmath 5:Σ(x=1..4) 2x → 20\nmath 6:Π(x=1..5) 1/x → 1/120",
+          "explain": "Use 2nd , (on . ) to separate arguments in lcm(a,b) and gcd(a,b). math 5:sum( and 6:prod( paste 2D Σ and Π MathPrint templates (use ► between lower bound, upper bound, and body; p. 19)."
+        }
+      ],
+      "result_state": {
+        "Fractions": "Auto-simplified improper fractions; toggle mixed via math 1 and decimal via ◂▸ ≈ or 2nd f◂▸d",
+        "Number theory & series": "lcm(, gcd(, ►Pfactor, Σ sum(, and Π prod( all under math tab 1"
+      },
+      "hidden_registers_used": [
+        "Ans"
+      ],
+      "notes": "In Classic mode, enclose compound fraction numerators and denominators in parentheses; ►Pfactor and ►n/d◄►Un/d are Home Screen end-of-expression operators (pp. 8, 14–15)."
+    },
+    {
+      "task_id": "graphing.units_convert",
+      "prerequisites": [
+        "DEC mode active; enclose negative numbers or compound expressions in parentheses before applying 2nd convert (Guidebook, pp. 63–66)"
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "LPAREN",
+          "explain": "Open parentheses when converting negative temperatures or expressions (example: (−22) °F►°C; p. 66)."
+        },
+        {
+          "type": "key",
+          "key_id": "NEG",
+          "explain": "Press (−) negation key."
+        },
+        {
+          "type": "input",
+          "label": "Enter value (e.g. 22) and close )",
+          "explain": "Enter 22 and close parentheses with ) (p. 66)."
+        },
+        {
+          "type": "key",
+          "key_id": "SECOND",
+          "explain": "Press blue 2nd shift key."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_8",
+          "shift": "2nd",
+          "function": "convert",
+          "lcd_preview": "CONVERSIONS\n1:English-Metric\n2:Temperature\n3:Speed & Length",
+          "explain": "Opens CONVERSIONS (2nd convert on 8) with 5 categories (40 bidirectional conversions): 1:English-Metric, 2:Temperature, 3:Speed & Length, 4:Pressure, 5:Power & Energy (pp. 64–66)."
+        },
+        {
+          "type": "key",
+          "key_id": "NUM_2",
+          "lcd_preview": "TEMPERATURE\n1:°F►°C  2:°C►°F\n3:°C►K   4:K►°C",
+          "explain": "Selects 2:Temperature (p. 65)."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "lcd_preview": "DEG  MATHPRINT\n(-22)°F►°C_",
+          "explain": "Pastes 1:°F►°C at the end of the expression (conversions must appear at the end of an expression; p. 64)."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "lcd_preview": "DEG  MATHPRINT\n(-22)°F►°C\n             -30",
+          "explain": "Evaluates (−22) °F = −30 °C (can be stored directly to a variable with sto→; pp. 64, 66)."
+        },
+        {
+          "type": "key",
+          "key_id": "SECOND",
+          "explain": "Press blue 2nd shift key to access the 20 built-in physical constants."
+        },
+        {
+          "type": "key",
+          "key_id": "LPAREN",
+          "shift": "2nd",
+          "function": "const",
+          "lcd_preview": "[NAMES]  UNITS\n1:c   299792458\n2:g   9.80665\n3:h   6.626E-34",
+          "explain": "Opens CONSTANTS (2nd const on ( ) with 20 physical constants (c, g, h, NA, R, me, mp, mn, mμ, G, F, a0, re, k, e, u, atm, ε0, μ0, Cc). Press ► for the UNITS tab showing SI units (pp. 63–64)."
+        }
+      ],
+      "result_state": {
+        "Conversions": "20 bidirectional pairs (40 total) across 5 categories; always appended at the end of an expression",
+        "Constants": "20 full-precision CODATA physical constants via 2nd const (NAMES / UNITS tabs)"
+      },
+      "hidden_registers_used": [
+        "Ans"
+      ],
+      "notes": "2nd convert requires DEC mode (pressing it in HEX/BIN/OCT displays 'Change mode to DEC'; p. 70)."
+    },
+    {
+      "task_id": "finance.percent_change",
+      "prerequisites": [
+        "Home Screen active in DEC mode (Guidebook, pp. 15–16)"
+      ],
+      "steps": [
+        {
+          "type": "input",
+          "label": "Enter percentage rate (e.g. 3 for 3%)",
+          "explain": "Key in the numeric percentage value before pressing 2nd % (example: 3% × 5000; p. 15)."
+        },
+        {
+          "type": "key",
+          "key_id": "SECOND",
+          "explain": "Press blue 2nd shift key."
+        },
+        {
+          "type": "key",
+          "key_id": "DIV",
+          "shift": "2nd",
+          "function": "%",
+          "lcd_preview": "DEG  MATHPRINT\n3%_",
+          "explain": "Inserts the % operator (divides the preceding number by 100; p. 15)."
+        },
+        {
+          "type": "key",
+          "key_id": "MUL",
+          "explain": "Press × to multiply by the base amount."
+        },
+        {
+          "type": "input",
+          "label": "Enter base amount (e.g. 5000)",
+          "explain": "Key in the base quantity (5000 tonnes of ore; p. 15)."
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "lcd_preview": "DEG  MATHPRINT\n3%×5000      150",
+          "explain": "Computes 3% of 5000 = 150. Chain + 2.3% × 7300 enter directly (auto-inserts ans) to accumulate 317.9 (p. 15)."
+        },
+        {
+          "type": "note",
+          "label": "Markup/Discount, % Change & % of Total",
+          "lcd_preview": "Markup: base×(1+p%)\nΔ%: (new−old)÷old×100\n%T: part÷total×100",
+          "explain": "Because 2nd % simply scales by 0.01 (unlike HP-12C's Δ% and %T keys), compute net markup/discount as base×(1±p%), percent change as (new−old)÷old×100, and share of total as part÷total×100 (p. 15)."
+        }
+      ],
+      "result_state": {
+        "Ans": "Percentage amount (150); chain operators to reuse Ans automatically"
+      },
+      "hidden_registers_used": [
+        "Ans"
+      ],
+      "notes": "Press ◂▸ ≈ if a percentage calculation outputs an exact simplified fraction and you want a decimal value (p. 6)."
+    }
+  ]
+}

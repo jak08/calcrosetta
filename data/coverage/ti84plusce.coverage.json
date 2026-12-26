@@ -8,9 +8,7 @@
     "stats.math_box_qr",
     "matrices.complex_matrices",
     "matrices.eigenvalues",
-    "solver.nonlinear_systems",
     "solver.double_integration",
-    "solver.expr_eval",
     "solver.equation_library",
     "cas.symbolic_diff_int",
     "cas.simplify_expand_factor",
@@ -243,8 +241,16 @@
           "task_id": "solver.function_table"
         },
         {
+          "title": "Expression Evaluation (STO► Home, Y1(x) via ALPHA TRACE & Ask-x Table)",
+          "task_id": "solver.expr_eval"
+        },
+        {
           "title": "Root Finding (MATH Numeric Solver, PlySmlt2 & Graph CALC Zero)",
           "task_id": "solver.find_root"
+        },
+        {
+          "title": "2-Variable Nonlinear Systems (Y1/Y2 Graph 2nd CALC 5:intersect & Substitution Solver)",
+          "task_id": "solver.nonlinear_systems"
         },
         {
           "title": "Numerical Derivative (nDeriv) & Definite Integral (fnInt / Graph ∫f(x)dx)",

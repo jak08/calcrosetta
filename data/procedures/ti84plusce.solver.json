@@ -1,7 +1,7 @@
 {
   "calculator_id": "ti84plusce",
   "topic": "Solvers, Function Tables, Calculus & Inequalities",
-  "manual_reference": "TI-84 Plus CE Reference Guide (OS 5.7), MATH Solver/Calculus, TABLE, PlySmlt2 & Inequalz Apps",
+  "manual_reference": "Getting Started with the TI-84 Plus CE Graphing Calculator (OS 5.7, pp. 10–12, 29–40, 48–54, 63) & TI-84 Plus CE Reference Guide",
   "procedures": [
     {
       "task_id": "solver.function_table",
@@ -377,6 +377,328 @@
         "Y1–Y0"
       ],
       "notes": "To deactivate Inequalz and restore normal Y= graphing, open Y=, highlight QUIT-APP at top right, and press ENTER → 2:Quit Inequal."
+    },
+    {
+      "task_id": "solver.expr_eval",
+      "prerequisites": [
+        "Home screen active (press 2nd MODE [QUIT] from any menu or editor); MODE set to FUNCTION for Y1(x) and Table evaluation"
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "sto_home_eval",
+          "label": "Store Variables (STO►) & Home Re-Evaluation",
+          "summary": "Store values into A–Z or θ via STO►, evaluate a multi-variable expression on Home, then update variables and re-run from history (Getting Started, pp. 10, 29–32, 48–51).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "first variable value (e.g. 2)",
+              "explain": "Enter the numeric value for the first variable (e.g., 2) on the Home screen."
+            },
+            {
+              "type": "key",
+              "key_id": "STO",
+              "explain": "Press STO► to insert the store arrow → (Getting Started, p. 50)."
+            },
+            {
+              "type": "key",
+              "key_id": "ALPHA",
+              "explain": "Press ALPHA to select a destination variable (A–Z or θ)."
+            },
+            {
+              "type": "key",
+              "key_id": "MATH",
+              "shift": "alpha",
+              "function": "A",
+              "explain": "Select variable A and press ENTER (repeat for remaining variables, or chain on one line using ALPHA . [:] e.g., 2→A:3→B; p. 32).",
+              "lcd_preview": "2→A\n                     2\n3→B\n                     3"
+            },
+            {
+              "type": "input",
+              "label": "expression (e.g. A²+2AB+B)",
+              "explain": "Enter the multi-variable formula using ALPHA + letters (e.g., A²+2AB+B) and press ENTER to evaluate (pp. 29–31).",
+              "lcd_preview": "A²+2AB+B\n                    19"
+            },
+            {
+              "type": "key",
+              "key_id": "UP",
+              "explain": "To re-evaluate for new inputs, store updated variable values (e.g., 5→A:4→B), press ▲ to highlight the previous formula in Home history (or 2nd ENTER [ENTRY], p. 10), and press ENTER twice.",
+              "lcd_preview": "5→A:4→B\n                     4\nA²+2AB+B\n                    69"
+            }
+          ],
+          "result_state": {
+            "Ans": "Evaluated multi-variable expression result",
+            "A–Z": "Stored variable values persist in memory until overwritten"
+          },
+          "hidden_registers_used": [
+            "A–Z",
+            "Ans"
+          ]
+        },
+        {
+          "id": "yvar_function_call",
+          "label": "Function Call Y1(x) via ALPHA TRACE (F4)",
+          "summary": "Define f(X) in Y1, then evaluate Y1(x) for any single number or list {x1,x2,…} directly on the Home screen using ALPHA TRACE [F4 YVAR] (Getting Started, pp. 12, 35, 48).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "Y_EQ",
+              "explain": "Open the Y= editor and enter the formula into Y1 using X,T,θ,n (e.g., Y1=3X²-5X+2; p. 35).",
+              "lcd_preview": "\\Y1=3X²-5X+2\n\\Y2="
+            },
+            {
+              "type": "key",
+              "key_id": "SECOND",
+              "explain": "Press 2nd then MODE [QUIT] to return to the Home screen."
+            },
+            {
+              "type": "key",
+              "key_id": "MODE",
+              "shift": "2nd",
+              "function": "QUIT",
+              "explain": "Exit the Y= editor back to Home."
+            },
+            {
+              "type": "key",
+              "key_id": "ALPHA",
+              "explain": "Press ALPHA then TRACE [F4 YVAR] to open the Y-VARS shortcut menu (p. 12)."
+            },
+            {
+              "type": "key",
+              "key_id": "TRACE",
+              "shift": "alpha",
+              "function": "F4",
+              "explain": "Open YVAR (also available via VARS ► Y-VARS → 1:Function) to pick Y1–Y0.",
+              "lcd_preview": "YVAR\n1:Y1   4:Y4\n2:Y2   5:Y5\n3:Y3   6:Y6"
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_1",
+              "explain": "Paste Y1 onto the Home screen input line.",
+              "lcd_preview": "Y1_"
+            },
+            {
+              "type": "input",
+              "label": "(x) or ({x1,x2,x3})",
+              "explain": "Type (4) for a single input or ({1,2,4}) using 2nd ( / 2nd ) to evaluate a list of inputs in one call.",
+              "lcd_preview": "Y1(4)\n                    30\nY1({1,2,4})\n              {0 4 30}"
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Evaluate Y1 at the given value(s); recall with 2nd ENTER [ENTRY] to test additional inputs."
+            }
+          ],
+          "result_state": {
+            "Ans": "Evaluated scalar Y1(x) or list of outputs Y1({…})",
+            "Y1–Y0": "Reusable formula retained in Y1 for Home, Graph, and Table"
+          },
+          "hidden_registers_used": [
+            "Y1–Y0",
+            "Ans"
+          ]
+        },
+        {
+          "id": "table_ask_eval",
+          "label": "Interactive Ask-x Table (2nd TBLSET → TABLE)",
+          "summary": "Switch Indpnt to Ask in 2nd WINDOW [TBLSET] and type arbitrary X values in 2nd GRAPH [TABLE] to evaluate Y1, Y2, … interactively (Getting Started, p. 40).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "Y_EQ",
+              "explain": "Enter one or more expressions in Y1, Y2, … in the Y= editor (e.g., Y1=3X²-5X+2)."
+            },
+            {
+              "type": "key",
+              "key_id": "SECOND",
+              "explain": "Press 2nd then WINDOW [TBLSET] to configure Table Setup (p. 40)."
+            },
+            {
+              "type": "key",
+              "key_id": "WINDOW",
+              "shift": "2nd",
+              "function": "TBLSET",
+              "explain": "Open TABLE SETUP.",
+              "lcd_preview": "TABLE SETUP\n TblStart=0\n ΔTbl=1\nIndpnt: [Auto] Ask\nDepend: [Auto] Ask"
+            },
+            {
+              "type": "key",
+              "key_id": "DOWN",
+              "explain": "Scroll down to Indpnt:, press ► to highlight Ask, and press ENTER (keep Depend: Auto).",
+              "lcd_preview": "TABLE SETUP\nIndpnt: Auto [Ask]\nDepend: [Auto] Ask"
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Confirm Indpnt: Ask mode."
+            },
+            {
+              "type": "key",
+              "key_id": "SECOND",
+              "explain": "Press 2nd then GRAPH [TABLE] to open the interactive evaluation table."
+            },
+            {
+              "type": "key",
+              "key_id": "GRAPH",
+              "shift": "2nd",
+              "function": "TABLE",
+              "explain": "Type any custom X values (e.g., -1, 2.5, 4) and press ENTER after each to fill Y1, Y2, … automatically.",
+              "lcd_preview": "  X    | Y1\n -1    | 10\n 2.5   | 8.25\n 4     | 30"
+            }
+          ],
+          "result_state": {
+            "Table": "On-demand custom X evaluations across all selected Y= expressions"
+          },
+          "hidden_registers_used": [
+            "Y1–Y0"
+          ]
+        }
+      ],
+      "result_state": {
+        "Ans / Table": "Expression evaluated for supplied variable values"
+      },
+      "hidden_registers_used": [
+        "A–Z",
+        "Y1–Y0",
+        "Ans"
+      ],
+      "notes": "While the TI-84 Plus CE has no single-key CALC/expr-eval prompt, it natively supports repeated expression evaluation via STO► + Home history (Getting Started, pp. 10, 29–32, 48–51), reusable Y1(x) function calls via ALPHA TRACE [F4] (p. 12), and interactive Indpnt: Ask tables via 2nd TBLSET + 2nd TABLE (p. 40). Multiple variable assignments and an expression can also be chained on one line with colons (ALPHA . [:]), e.g., 2→A:5→B:A²+B (p. 32)."
+    },
+    {
+      "task_id": "solver.nonlinear_systems",
+      "prerequisites": [
+        "MODE set to FUNCTION (press MODE → FUNCTION) and each 2-variable equation solved explicitly for y (or substituted into a single-variable equation)"
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "graph_intersect",
+          "label": "2-Variable System via Graph 2nd CALC → 5:intersect",
+          "summary": "Enter both equations as Y1 = f(X) and Y2 = g(X) in Y= and find each real crossing (X, Y) with 2nd TRACE [CALC] → 5:intersect (Getting Started, pp. 35–36; Reference Guide, CALC).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "Y_EQ",
+              "explain": "Open the Y= editor and enter the two curves solved for y in Y1 and Y2 (e.g., Y1=X²-4 and Y2=2X-1; Getting Started, p. 35).",
+              "lcd_preview": "\\Y1=X²-4\n\\Y2=2X-1\n\\Y3="
+            },
+            {
+              "type": "input",
+              "label": "Y1=f(X) and Y2=g(X)",
+              "explain": "Type both expressions using X,T,θ,n (for implicit circles like x²+y²=25, enter upper/lower branches Y1=√(25-X²) and Y2=-√(25-X²))."
+            },
+            {
+              "type": "key",
+              "key_id": "ZOOM",
+              "explain": "Press ZOOM → 6:ZStandard (or set custom Xmin/Xmax/Ymin/Ymax in WINDOW) so every intersection is visible on the graph screen."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_6",
+              "explain": "Draw both color-coded curves in the standard [-10,10]×[-10,10] window.",
+              "lcd_preview": "Y1=X²-4 (blue)\nY2=2X-1 (red)\n[Two intersections visible]"
+            },
+            {
+              "type": "key",
+              "key_id": "SECOND",
+              "explain": "Press 2nd then TRACE [CALC] to open the Graph CALCULATE menu."
+            },
+            {
+              "type": "key",
+              "key_id": "TRACE",
+              "shift": "2nd",
+              "function": "CALC",
+              "explain": "Open the CALCULATE menu.",
+              "lcd_preview": "CALCULATE\n1:value     5:intersect\n2:zero      6:dy/dx\n3:minimum   7:∫f(x)dx\n4:maximum"
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_5",
+              "explain": "Select 5:intersect. At 'First curve?', press ENTER on Y1; at 'Second curve?', press ENTER on Y2 (use ▲/▼ if more than two curves are active)."
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "At 'Guess?', arrow ◄/► (or type an X estimate) near a crossing and press ENTER. Repeat 5:intersect with a different Guess for each additional solution.",
+              "lcd_preview": "Intersection\nX=3  Y=5\n(Repeat near X=-1 → X=-1, Y=-3)"
+            }
+          ],
+          "result_state": {
+            "X, Y": "Intersection coordinates (X, Y) displayed and automatically stored in variables X and Y for Home calculations"
+          },
+          "hidden_registers_used": [
+            "Y1–Y0",
+            "A–Z"
+          ]
+        },
+        {
+          "id": "substitution_numeric_solver",
+          "label": "Substitution via MATH C:Numeric Solver (E1 = E2)",
+          "summary": "Eliminate y by substitution into E1(X) = E2(X), solve for X in MATH C:Numeric Solver, and back-substitute via Y1(X) on Home (Getting Started, pp. 12, 52–54).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "Y_EQ",
+              "explain": "Optional: store the isolated equation y = g(X) in Y1 (e.g., Y1=2X-1) so you can reference Y1 in the solver and evaluate Y1(X) on Home afterward."
+            },
+            {
+              "type": "key",
+              "key_id": "MATH",
+              "explain": "Open MATH and press ▲ once to highlight C:Numeric Solver... (Getting Started, pp. 52–53)."
+            },
+            {
+              "type": "key",
+              "key_id": "UP",
+              "explain": "Wrap to C:Numeric Solver... at the bottom of the MATH menu.",
+              "lcd_preview": "[MATH] NUM CPX PROB\nA:logBASE(\nB:piecewise(\nC:Numeric Solver..."
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Open the two-box E1 = E2 equation entry screen (p. 53)."
+            },
+            {
+              "type": "input",
+              "label": "E1(X) and E2(X)",
+              "explain": "Enter the substituted left side in E1 (e.g., X²-4) and right side in E2 (e.g., 2X-1 or Y1 via ALPHA TRACE), then press GRAPH [OK]."
+            },
+            {
+              "type": "input",
+              "label": "initial guess X",
+              "explain": "Enter an initial guess on the X= line near the target solution (e.g., 3) and optionally tighten bound={-1E99,1E99}.",
+              "lcd_preview": "X²-4=2X-1\n X=3\n bound={-1E99,1E99}\n          [SOLVE]"
+            },
+            {
+              "type": "key",
+              "key_id": "ALPHA",
+              "explain": "Press ALPHA then ENTER [SOLVE] (or GRAPH [SOLVE]) to converge on X."
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "shift": "alpha",
+              "function": "SOLVE",
+              "explain": "Solve for X (■X=3, E1-E2=0); press 2nd MODE [QUIT] and evaluate Y1(X) on Home via ALPHA TRACE [F4] to recover Y=5.",
+              "lcd_preview": "X²-4=2X-1\n■X=3\n E1-E2=0"
+            }
+          ],
+          "result_state": {
+            "X": "Solved X coordinate stored in variable X; evaluate Y1(X) on Home to obtain Y"
+          },
+          "hidden_registers_used": [
+            "A–Z",
+            "Y1–Y0"
+          ]
+        }
+      ],
+      "result_state": {
+        "X, Y": "Real solution pair (X, Y) for the coupled 2-variable nonlinear system"
+      },
+      "hidden_registers_used": [
+        "Y1–Y0",
+        "A–Z"
+      ],
+      "notes": "APPS → PlySmlt2 (Polynomial Root Finder and Simultaneous Equation Solver, Getting Started p. 63) is linear-only (up to 10×10 linear systems). For 2-variable nonlinear systems, graph Y1 and Y2 and use 2nd TRACE [CALC] → 5:intersect (or reduce by substitution into MATH C:Numeric Solver, pp. 52–54). General 3+ variable coupled nonlinear systems without algebraic elimination require a custom TI-Basic Newton-Raphson program."
     }
   ]
 }

@@ -1,0 +1,7 @@
+# Local scrape/fetch cache (never commit raw upstream HTML/JS)
+reference/cache/
+
+# Python / OS / editor scratch
+__pycache__/
+*.pyc
+.DS_Store

@@ -1,0 +1,471 @@
+{
+  "version": "1.0.0",
+  "description": "Explicit mapping between TangentSoft / Museum of HP Calculators feature IDs (reference/hp_museum_features.json) and CalcRosetta canonical task_ids (data/tasks.json), plus lesson capability cross-check rules.",
+  "task_feature_map": {
+    "basics.stack_manipulation": {
+      "any_of": ["stack-levels", "last-x"],
+      "strictness": "exact",
+      "note": "RPN/RPL stack levels or Last X / Ans register."
+    },
+    "basics.display_formats": {
+      "any_of": ["fixed-number-format", "scientific-number-format", "engineering-number-format", "standard-all-number-format"],
+      "strictness": "exact",
+      "note": "FIX / SCI / ENG / ALL display format modes."
+    },
+    "basics.angle_modes": {
+      "all_of": ["angle-modes"],
+      "strictness": "exact",
+      "note": "Selectable DEG / RAD / GRD angle modes."
+    },
+    "basics.storage_recall_arithmetic": {
+      "any_of": ["storage-addition-sto", "storage-arithmetic-sto", "recall-arithmetic"],
+      "strictness": "exact",
+      "note": "Register storage/recall arithmetic (STO/RCL +, -, x, /)."
+    },
+    "basics.memory_allocation": {
+      "any_of": ["manual-register-program-memory-allocation", "automatic-register-program-memory-allocation", "overlapped-register-and-program-memory"],
+      "strictness": "broad",
+      "note": "Manual or automatic memory status/partitioning between registers and programs."
+    },
+    "graphing.units_convert": {
+      "any_of": ["centimeters-inches", "millimeters-inches", "meters-feet", "miles-kilometers", "kilograms-pounds-mass", "newtons-pounds-force", "british-thermal-units-joules", "liters-gallons", "celsius-fahrenheit", "other-units"],
+      "strictness": "exact",
+      "note": "Built-in physical unit conversions."
+    },
+    "trig.logs_powers_parts": {
+      "any_of": ["ln-x", "log-x", "yx", "number-parts"],
+      "strictness": "broad",
+      "note": "Logarithms, exponentials, powers, and IP/FP number parts (note: HP-12C has ln/e^x/y^x/IP/FP but no log10/10^x/abs)."
+    },
+    "trig.hyperbolics": {
+      "all_of": ["hyperbolic-trig-sinh-cosh-etc"],
+      "strictness": "exact",
+      "note": "Native hyperbolic trig functions (sinh, cosh, tanh and inverses)."
+    },
+    "trig.hms_conversion": {
+      "any_of": ["decimal-hrs-hrs-min-sec-conversions", "hrs-min-sec-arithmetic"],
+      "strictness": "exact",
+      "note": "HMS <-> decimal hours/degrees conversion or HMS arithmetic."
+    },
+    "trig.combinatorics_random": {
+      "any_of": ["combinations-and-permutations", "random-number-generator"],
+      "strictness": "exact",
+      "note": "Permutations/combinations (nPr, nCr) or random number generator."
+    },
+    "trig.fractions_pfactor_gcd": {
+      "all_of": ["fractions"],
+      "strictness": "broad",
+      "note": "Native fraction entry/conversion (task also covers prime factoring/LCM/GCD/series on scientific/CAS models)."
+    },
+    "trig.physical_constants": {
+      "all_of": ["physics-constants"],
+      "strictness": "exact",
+      "note": "Built-in physical constants library (CONLIB / CONST)."
+    },
+    "summation.clear": {
+      "any_of": ["of-n-x-x2", "of-n-x-x2-y-y2-xy", "of-lists"],
+      "strictness": "exact",
+      "note": "Requires statistical summation registers or list stats."
+    },
+    "summation.add_pair": {
+      "any_of": ["of-n-x-x2-y-xy", "of-n-x-x2-y-y2-xy", "of-lists"],
+      "strictness": "exact",
+      "note": "Two-variable (x, y) summation registers or statistical lists."
+    },
+    "summation.undo_pair": {
+      "any_of": ["of-n-x-x2-y-xy", "of-n-x-x2-y-y2-xy", "of-lists"],
+      "strictness": "exact",
+      "note": "Undo/remove pair in two-variable statistical accumulation."
+    },
+    "stats.mean": {
+      "all_of": ["mean-standard-deviation-of-variables"],
+      "strictness": "exact",
+      "note": "Built-in arithmetic mean."
+    },
+    "stats.sdev": {
+      "all_of": ["mean-standard-deviation-of-variables"],
+      "strictness": "exact",
+      "note": "Built-in sample standard deviation."
+    },
+    "stats.linear_regression": {
+      "all_of": ["linear-regression-estimate"],
+      "strictness": "exact",
+      "note": "Built-in linear regression slope and intercept."
+    },
+    "stats.forecast_y": {
+      "any_of": ["linear-regression-estimate", "correlation-coefficient"],
+      "strictness": "exact",
+      "note": "Linear regression estimate y-hat and correlation coefficient r."
+    },
+    "stats.distributions": {
+      "all_of": ["normal-distribution"],
+      "strictness": "exact",
+      "note": "Built-in probability distributions (Normal/Binomial/Poisson)."
+    },
+    "stats.list_formulas": {
+      "all_of": ["of-lists"],
+      "strictness": "broad",
+      "note": "List-based statistical data formulas and sequence/list operations."
+    },
+    "vectors.polar_to_rect": {
+      "all_of": ["polar-rectangular-conversions"],
+      "strictness": "exact",
+      "note": "Native polar <-> rectangular coordinate conversion."
+    },
+    "vectors.sum_resultant": {
+      "all_of": ["polar-rectangular-conversions"],
+      "strictness": "broad",
+      "note": "2D vector resultant via polar/rect + summation or native vectors."
+    },
+    "complex.enter_and_inspect": {
+      "all_of": ["complex-numbers"],
+      "strictness": "exact",
+      "note": "Native complex number support."
+    },
+    "complex.arithmetic": {
+      "all_of": ["complex-numbers"],
+      "strictness": "exact",
+      "note": "Native complex arithmetic."
+    },
+    "complex.polar_rect": {
+      "all_of": ["complex-numbers"],
+      "strictness": "exact",
+      "note": "Complex polar <-> rectangular representation."
+    },
+    "matrices.dimension": {
+      "all_of": ["matrix-operations"],
+      "strictness": "exact",
+      "note": "Native matrix operations and dimensioning."
+    },
+    "matrices.enter_elements": {
+      "all_of": ["matrix-operations"],
+      "strictness": "exact",
+      "note": "Native matrix element entry."
+    },
+    "matrices.determinant": {
+      "all_of": ["matrix-operations"],
+      "strictness": "exact",
+      "note": "Matrix determinant via native matrix operations."
+    },
+    "matrices.inverse": {
+      "all_of": ["matrix-operations"],
+      "strictness": "exact",
+      "note": "Matrix inverse via native matrix operations."
+    },
+    "matrices.solve_linear_system": {
+      "all_of": ["matrix-operations"],
+      "strictness": "broad",
+      "note": "Linear system A*X=B (note: HP 35s has a dedicated 2x2/3x3 linear solver without full matrix ops)."
+    },
+    "matrices.complex_matrices": {
+      "all_of": ["matrix-operations", "complex-numbers"],
+      "strictness": "exact",
+      "note": "Complex-valued matrix operations (native or partitioned real-block)."
+    },
+    "matrices.lu_norms_residuals": {
+      "all_of": ["matrix-operations"],
+      "strictness": "exact",
+      "note": "Matrix transpose, LU decomposition, norms, and residuals."
+    },
+    "matrices.eigenvalues": {
+      "all_of": ["matrix-operations"],
+      "strictness": "broad",
+      "note": "Eigenvalues/eigenvectors (native on CAS models, documented advanced routine on HP-15C)."
+    },
+    "solver.find_root": {
+      "all_of": ["solver-root-finder"],
+      "strictness": "exact",
+      "note": "Built-in numerical root finder (SOLVE)."
+    },
+    "solver.numerical_integration": {
+      "all_of": ["numeric-integration"],
+      "strictness": "exact",
+      "note": "Built-in definite numerical integration."
+    },
+    "solver.nonlinear_systems": {
+      "all_of": ["solver-root-finder"],
+      "strictness": "broad",
+      "note": "Nonlinear system solving via nested SOLVE / MSLV / multi-equation solver."
+    },
+    "solver.double_integration": {
+      "all_of": ["numeric-integration"],
+      "strictness": "broad",
+      "note": "Double/nested numerical integration."
+    },
+    "solver.expr_eval": {
+      "any_of": ["equation-writer", "solver-root-finder"],
+      "strictness": "broad",
+      "note": "Formula/expression evaluation with prompted variables."
+    },
+    "solver.function_table": {
+      "all_of": ["plotting-and-graphics-display", "cas"],
+      "strictness": "broad",
+      "note": "Function value table generator on graphing/CAS calculators."
+    },
+    "solver.inequalities": {
+      "all_of": ["cas"],
+      "strictness": "broad",
+      "note": "Polynomial inequality solver on CAS/graphing models."
+    },
+    "cas.symbolic_diff_int": {
+      "any_of": ["cas", "symbolic-operations"],
+      "strictness": "exact",
+      "note": "Symbolic differentiation and indefinite integration."
+    },
+    "cas.simplify_expand_factor": {
+      "any_of": ["cas", "symbolic-operations"],
+      "strictness": "exact",
+      "note": "Symbolic algebraic simplify, expand, and factor."
+    },
+    "cas.equation_writer": {
+      "all_of": ["equation-writer"],
+      "strictness": "exact",
+      "note": "Interactive equation writer / algebraic equation editor."
+    },
+    "cas.trig_exp_rewrite": {
+      "all_of": ["cas"],
+      "strictness": "exact",
+      "note": "CAS symbolic trigonometric and log/exp identity rewriting."
+    },
+    "cas.polynomial_arithmetic": {
+      "all_of": ["cas"],
+      "strictness": "exact",
+      "note": "CAS polynomial roots, division, and Taylor shift."
+    },
+    "cas.limits_series_sums": {
+      "all_of": ["cas"],
+      "strictness": "exact",
+      "note": "CAS symbolic limits, Taylor series, and closed-form sums."
+    },
+    "cas.odes_laplace_fft": {
+      "all_of": ["cas"],
+      "strictness": "exact",
+      "note": "CAS symbolic ODEs, Laplace transforms, and FFT."
+    },
+    "graphing.plot_2d": {
+      "all_of": ["plotting-and-graphics-display"],
+      "strictness": "broad",
+      "note": "2D function plotting on a graphic display (note: HP-42S has pixel graphics without a built-in function plotter)."
+    },
+    "graphing.polar_parametric_conic": {
+      "all_of": ["plotting-and-graphics-display", "cas"],
+      "strictness": "broad",
+      "note": "Polar, parametric, and conic 2D graphing modes."
+    },
+    "graphing.plot_3d": {
+      "all_of": ["plotting-and-graphics-display", "cas"],
+      "strictness": "broad",
+      "note": "3D surface plotting (Fast3D / Wireframe)."
+    },
+    "finance.tvm_clear": {
+      "all_of": ["number-of-payments-n", "interest-rate-i", "present-value-pv", "payment-pmt", "future-value-fv"],
+      "strictness": "exact",
+      "note": "Built-in 5-key TVM financial registers."
+    },
+    "finance.tvm_payment": {
+      "all_of": ["payment-pmt"],
+      "strictness": "exact",
+      "note": "Built-in TVM loan/mortgage payment (PMT)."
+    },
+    "finance.tvm_pv_fv": {
+      "all_of": ["present-value-pv", "future-value-fv"],
+      "strictness": "exact",
+      "note": "Built-in TVM Present Value (PV) and Future Value (FV)."
+    },
+    "finance.tvm_beg_end": {
+      "all_of": ["payment-pmt", "present-value-pv"],
+      "strictness": "exact",
+      "note": "TVM Begin vs. End annuity mode."
+    },
+    "finance.tvm_n_and_i": {
+      "all_of": ["number-of-payments-n", "interest-rate-i"],
+      "strictness": "exact",
+      "note": "Built-in TVM solve for n and i."
+    },
+    "finance.amortization": {
+      "any_of": ["accumulated-interest-acc-int", "balance-bal"],
+      "strictness": "exact",
+      "note": "Built-in loan amortization (interest, principal, balance)."
+    },
+    "finance.cashflow_npv_irr": {
+      "all_of": ["net-present-value-npv", "internal-rate-of-return-irr"],
+      "strictness": "exact",
+      "note": "Built-in uneven cash flows NPV and IRR."
+    },
+    "finance.cashflow_review_edit": {
+      "all_of": ["net-present-value-npv", "internal-rate-of-return-irr"],
+      "strictness": "broad",
+      "note": "Review and edit stored uneven cash flow entries."
+    },
+    "finance.depreciation": {
+      "any_of": ["straight-line-sl", "sum-of-the-years-digits-soyd", "declining-balance-db"],
+      "strictness": "exact",
+      "note": "Built-in SL / SOYD / DB depreciation schedules."
+    },
+    "finance.bond_price_yield": {
+      "any_of": ["bond-price", "bond-yield"],
+      "strictness": "exact",
+      "note": "Built-in bond price and yield to maturity."
+    },
+    "finance.date_math": {
+      "all_of": ["date-arithmetic-calendar-functions"],
+      "strictness": "exact",
+      "note": "Built-in calendar date arithmetic (days between dates, future date)."
+    },
+    "finance.percent_change": {
+      "any_of": ["percent", "change"],
+      "strictness": "exact",
+      "note": "Built-in % and % change keys."
+    },
+    "finance.mirr_after_tax": {
+      "any_of": ["modified-irr-mirr", "net-present-value-npv"],
+      "strictness": "broad",
+      "note": "Modified IRR (native MIRR or cash-flow/NPV workflow)."
+    },
+    "base_n.mode_convert": {
+      "all_of": ["base-conversions-2-8-10-16"],
+      "strictness": "exact",
+      "note": "Native HEX/DEC/OCT/BIN integer base conversions."
+    },
+    "base_n.word_size_sign": {
+      "any_of": ["selectable-word-size-1-64-bits", "selectable-complement-mode-1-s-2-s-unsigned"],
+      "strictness": "exact",
+      "note": "Selectable integer word size (1-64 bits) and signed/unsigned complement mode."
+    },
+    "base_n.bitwise_logic": {
+      "all_of": ["bit-operations-and-or-xor"],
+      "strictness": "exact",
+      "note": "Native bitwise logic (AND, OR, XOR, NOT)."
+    },
+    "base_n.bit_shift_rotate": {
+      "any_of": ["logical-shift", "arithmetic-shift-right", "rotate", "rotate-through-carry"],
+      "strictness": "exact",
+      "note": "Native bit shifts and rotates."
+    },
+    "base_n.bit_manipulation": {
+      "any_of": ["bit-set-clear-test", "bit-count"],
+      "strictness": "exact",
+      "note": "Native bit set/clear/test (SB/CB/B?) and popcount (#B)."
+    },
+    "base_n.bit_masks": {
+      "all_of": ["bit-masks"],
+      "strictness": "exact",
+      "note": "Native left/right bit mask generation (MASKL/MASKR)."
+    },
+    "base_n.double_math_remainder": {
+      "any_of": ["double-width-integer", "integer-remainder"],
+      "strictness": "broad",
+      "note": "Double-width integer multiply/divide or integer remainder (RMD/MOD)."
+    },
+    "programming.mode_and_labels": {
+      "all_of": ["programming-language-s"],
+      "strictness": "exact",
+      "note": "User-programmable calculator with program entry and labels/routines."
+    },
+    "programming.run_and_call": {
+      "all_of": ["programming-language-s"],
+      "strictness": "exact",
+      "note": "Run and call stored programs/subroutines."
+    },
+    "programming.single_step": {
+      "all_of": ["programming-language-s"],
+      "strictness": "exact",
+      "note": "Single-step / debug stored programs."
+    },
+    "programming.conditionals_and_flags": {
+      "any_of": ["conditional-tests", "flags"],
+      "strictness": "exact",
+      "note": "Program conditional tests and user/system flags."
+    },
+    "programming.indirect_addressing": {
+      "all_of": ["indirect-computed-addressing-and-control"],
+      "strictness": "exact",
+      "note": "Indirect/computed register or branch addressing."
+    },
+    "programming.custom_menus": {
+      "all_of": ["softkeys-labeled-by-display-menus"],
+      "strictness": "broad",
+      "note": "Soft-key display menus / programmable custom menus."
+    },
+    "programming.print_graphics": {
+      "any_of": ["plotting-and-graphics-display", "infrared-output"],
+      "strictness": "broad",
+      "note": "Dot-matrix pixel graphics and/or IR printer output."
+    },
+    "engineering.dot_product": {
+      "any_of": ["of-n-x-x2-y-xy", "of-n-x-x2-y-y2-xy", "matrix-operations"],
+      "strictness": "broad",
+      "note": "N-dimensional dot product via Sigma-xy register or vector/matrix ops."
+    },
+    "engineering.rms": {
+      "any_of": ["of-n-x-x2", "of-lists"],
+      "strictness": "broad",
+      "note": "Root Mean Square via Sigma-x^2 and n summation registers or lists."
+    },
+    "engineering.weighted_mean": {
+      "any_of": ["of-n-x-x2-y-xy", "of-n-x-x2-y-y2-xy", "of-lists"],
+      "strictness": "broad",
+      "note": "Weighted mean via built-in x-bar_w or Sigma-xy / Sigma-x registers."
+    }
+  },
+  "lesson_capability_heuristics": [
+    {
+      "id": "eng_display_format",
+      "label": "ENG display notation",
+      "feature_id": "engineering-number-format",
+      "prompt_regex": "\\bENG\\b|engineering notation",
+      "case_sensitive": true,
+      "note": "Lesson explicitly exercises ENG display mode."
+    },
+    {
+      "id": "trig_functions",
+      "label": "Trigonometric functions (sin/cos/tan)",
+      "feature_id": "trigonometric-functions-sin-cos-etc",
+      "prompt_regex": "\\b(sin|cos|tan|arcsin|arccos|arctan|asin|acos|atan)\\s*\\(",
+      "note": "Lesson prompt requires trig evaluation."
+    },
+    {
+      "id": "polar_rect_vectors",
+      "label": "Polar <-> rectangular coordinate conversions",
+      "feature_id": "polar-rectangular-conversions",
+      "prompt_regex": "∠|\\bpolar form\\b|\\bCartesian components\\b",
+      "note": "Lesson prompt requires polar/rectangular coordinate conversion."
+    },
+    {
+      "id": "common_log10",
+      "label": "Common logarithm (log10)",
+      "feature_id": "log-x",
+      "prompt_regex": "\\blog_?10\\b|\\b10\\^|\\bdecibel|\\bdB\\b",
+      "case_sensitive": true,
+      "note": "Lesson prompt requires base-10 log or 10^x (absent on HP-12C/HP-16C)."
+    },
+    {
+      "id": "power_yx",
+      "label": "General exponentiation (y^x)",
+      "feature_id": "yx",
+      "prompt_regex": "\\by\\^x\\b|\\^[{(]?(?:[3-9]|[0-9]+\\.[0-9]+|-[0-9]+|[a-zA-Z])",
+      "note": "Lesson prompt requires general power y^x beyond simple squaring (absent on HP-16C)."
+    },
+    {
+      "id": "pi_constant",
+      "label": "Pi constant (π)",
+      "feature_id": "pi",
+      "prompt_regex": "π|\\bpi\\b",
+      "note": "Lesson prompt uses π (note: absent on HP-12C and physical HP-16C)."
+    },
+    {
+      "id": "complex_numbers",
+      "label": "Complex numbers",
+      "feature_id": "complex-numbers",
+      "prompt_regex": "\\bphasor\\b|\\bcomplex impedance\\b|\\bcomplex gain\\b|\\bimaginary part\\b",
+      "note": "Lesson prompt requires native complex numbers."
+    },
+    {
+      "id": "matrix_ops",
+      "label": "Matrix operations",
+      "feature_id": "matrix-operations",
+      "prompt_regex": "\\bdeterminant\\b|\\bdet\\(A\\)|\\bA\\^\\{-1\\}|\\bmatrix inverse\\b",
+      "note": "Lesson prompt requires matrix algebra."
+    }
+  ]
+}

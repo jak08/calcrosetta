@@ -59,10 +59,13 @@ const state = {
   lessonStepState: {},      // `${calcId}::${lessonId}::${stepIdx}` -> { value, status, feedback, hintOpen, helpOpen, helpTaskIdx, helpStepIdx, helpBranchId }
   cheatSheetCalcId: null,
   printHubTab: "cheatsheet", // "cheatsheet" | "current"
-  progressMatrixMode: "tasks", // "tasks" | "lessons"
+  progressMatrixMode: "tasks", // "tasks" | "lessons" | "manual"
   matrixSearch: "",
   matrixCategory: "all",
-  matrixTrack: "all"
+  matrixTrack: "all",
+  manualCalcId: null,
+  manualSearch: "",
+  manualCollapsedChapters: new Set()
 };
 
 function loadUserPrefs() {
@@ -174,7 +177,14 @@ async function init() {
 
 function buildShareHash() {
   if (state.appMode === "progress") {
-    return "mode=progress";
+    const parts = ["mode=progress"];
+    if (state.progressMatrixMode === "lessons" || state.progressMatrixMode === "manual") {
+      parts.push(`tab=${state.progressMatrixMode}`);
+    }
+    if (state.progressMatrixMode === "manual" && state.manualCalcId && state.hardware[state.manualCalcId]) {
+      parts.push(`calc=${encodeURIComponent(state.manualCalcId)}`);
+    }
+    return parts.join("&");
   }
   if (state.appMode === "lessons") {
     const parts = ["mode=lessons"];
@@ -225,6 +235,12 @@ function applyUrlHash() {
     applied = true;
   }
 
+  const tabParam = params.get("tab");
+  if (tabParam === "tasks" || tabParam === "lessons" || tabParam === "manual") {
+    state.progressMatrixMode = tabParam;
+    applied = true;
+  }
+
   const lessonParam = params.get("lesson");
   if (lessonParam && state.lessonsDoc && Array.isArray(state.lessonsDoc.lessons)) {
     const foundLesson = state.lessonsDoc.lessons.find(l => l.id === lessonParam);
@@ -237,7 +253,11 @@ function applyUrlHash() {
 
   const calcParam = params.get("calc");
   if (calcParam && state.hardware[calcParam]) {
-    state.lessonCalcId = calcParam;
+    if (state.appMode === "progress") {
+      state.manualCalcId = calcParam;
+    } else {
+      state.lessonCalcId = calcParam;
+    }
     applied = true;
   }
 
@@ -2709,9 +2729,22 @@ function computeAchievements(calcs, masteryByCalc) {
   ];
 }
 
-function openTaskFromHub(task, calcId) {
-  if (calcId && !state.activeSlots.slice(0, state.compareCount).includes(calcId)) {
-    state.activeSlots[0] = calcId;
+function openTaskFromHub(task, calcId, { forceSlot0 = false } = {}) {
+  if (calcId && state.hardware[calcId]) {
+    if (forceSlot0) {
+      const existingIdx = state.activeSlots.indexOf(calcId);
+      if (existingIdx > 0) {
+        const prev0 = state.activeSlots[0];
+        state.activeSlots[0] = calcId;
+        state.activeSlots[existingIdx] = prev0;
+      } else {
+        state.activeSlots[0] = calcId;
+      }
+      state.focusedSlot = 0;
+    } else if (!state.activeSlots.slice(0, state.compareCount).includes(calcId)) {
+      state.activeSlots[0] = calcId;
+      state.focusedSlot = 0;
+    }
   }
   state.selectedTaskId = task.id;
   state.stepIndex = {};
@@ -2755,6 +2788,20 @@ function openLessonFromHub(calcId, lessonId) {
   renderLessonStage();
 }
 
+function getManualCompanionCalcId(calcs) {
+  if (state.manualCalcId && state.hardware[state.manualCalcId]) {
+    return state.manualCalcId;
+  }
+  const activeLessonCalc = getActiveLessonCalcId();
+  if (activeLessonCalc && state.hardware[activeLessonCalc]) {
+    state.manualCalcId = activeLessonCalc;
+    return activeLessonCalc;
+  }
+  const fallback = state.activeSlots[0] || (calcs[0] && calcs[0].id) || null;
+  state.manualCalcId = fallback;
+  return fallback;
+}
+
 function renderProgressHub() {
   const container = document.getElementById("progressStagePane");
   if (!container) return;
@@ -2764,6 +2811,7 @@ function renderProgressHub() {
   );
   const categories = state.tasksDoc?.categories || [];
   const allTasks = state.tasksDoc?.tasks || [];
+  const taskById = new Map(allTasks.map(t => [t.id, t]));
   const allLessons = state.lessonsDoc?.lessons || [];
 
   const masteryByCalc = new Map();
@@ -2789,7 +2837,7 @@ function renderProgressHub() {
   heroTitle.textContent = "🏆 Progress & Calculator Matrix";
   const heroSub = document.createElement("p");
   heroSub.className = "progress-hero-sub";
-  heroSub.textContent = "Track per-calculator lesson mastery, unlock achievements, and jump straight to any task or lesson.";
+  heroSub.textContent = "Track per-calculator lesson mastery, browse manual chapters, and jump straight to any task or lesson.";
   heroLeft.append(heroTitle, heroSub);
 
   const heroStats = document.createElement("div");
@@ -2811,7 +2859,7 @@ function renderProgressHub() {
   hero.append(heroLeft, heroStats);
   container.appendChild(hero);
 
-  // 1. Top Section: Achievements + Calculator Mastery Board
+  // 1. Top Section: Achievements
   const achSection = document.createElement("section");
   achSection.className = "progress-section";
   const achHead = document.createElement("div");
@@ -2863,6 +2911,13 @@ function renderProgressHub() {
   achSection.appendChild(achRow);
   container.appendChild(achSection);
 
+  // Forward-declared explorer section so Mastery Card "📖 Manual" buttons can jump & scroll cleanly
+  const matrixSection = document.createElement("section");
+  matrixSection.id = "progressExplorerSection";
+  matrixSection.className = "progress-section";
+
+  let activateExplorerMode = null;
+
   // 2. Per-Calculator Mastery Board
   const masterySection = document.createElement("section");
   masterySection.className = "progress-section";
@@ -2872,7 +2927,7 @@ function renderProgressHub() {
   masteryH3.textContent = "Calculator Mastery";
   const masterySub = document.createElement("span");
   masterySub.className = "progress-section-sub";
-  masterySub.textContent = "Pick any calculator to start or continue its tailored lesson track";
+  masterySub.textContent = "Pick any calculator to start its lesson track or browse its chapter-by-chapter Manual Companion";
   masteryHead.append(masteryH3, masterySub);
   masterySection.appendChild(masteryHead);
 
@@ -2931,6 +2986,19 @@ function renderProgressHub() {
     procsSpan.className = "mastery-board-procs";
     procsSpan.textContent = `${m.procCount} procedures`;
 
+    const actionsWrap = document.createElement("div");
+    actionsWrap.className = "mastery-board-actions";
+
+    const manualBtn = document.createElement("button");
+    manualBtn.type = "button";
+    manualBtn.className = "mastery-manual-btn";
+    manualBtn.textContent = "📖 Manual";
+    manualBtn.title = `Open chapter-by-chapter Manual Companion for ${hw.name}`;
+    manualBtn.onclick = () => {
+      state.manualCalcId = hw.id;
+      if (activateExplorerMode) activateExplorerMode("manual", { scroll: true });
+    };
+
     const actionBtn = document.createElement("button");
     actionBtn.type = "button";
     actionBtn.className = "mastery-continue-btn";
@@ -2946,22 +3014,21 @@ function renderProgressHub() {
       : `Open Guided Lessons for ${hw.name}`;
     actionBtn.onclick = () => openLessonFromHub(hw.id, m.nextLesson ? m.nextLesson.id : null);
 
-    foot.append(procsSpan, actionBtn);
+    actionsWrap.append(manualBtn, actionBtn);
+    foot.append(procsSpan, actionsWrap);
     card.append(top, meta, barWrap, foot);
     masteryGrid.appendChild(card);
   }
   masterySection.appendChild(masteryGrid);
   container.appendChild(masterySection);
 
-  // 3. Bottom Section: Unified Calculator Matrix (Tasks & Lessons)
-  const matrixSection = document.createElement("section");
-  matrixSection.className = "progress-section";
+  // 3. Bottom Section: Unified Calculator Matrix & Manual Companion
   const matrixHead = document.createElement("div");
   matrixHead.className = "progress-section-head";
 
   const matrixHeadLeft = document.createElement("div");
   const matrixH3 = document.createElement("h3");
-  matrixH3.textContent = "Unified Calculator Matrix";
+  matrixH3.textContent = "Calculator Explorer & Manual Companion";
   const matrixSub = document.createElement("div");
   matrixSub.className = "progress-section-sub";
   matrixHeadLeft.append(matrixH3, matrixSub);
@@ -2969,66 +3036,122 @@ function renderProgressHub() {
   const modeToggle = document.createElement("div");
   modeToggle.className = "matrix-mode-toggle";
   modeToggle.setAttribute("role", "tablist");
-  modeToggle.setAttribute("aria-label", "Matrix view mode");
+  modeToggle.setAttribute("aria-label", "Explorer view mode");
 
   const tasksToggleBtn = document.createElement("button");
   tasksToggleBtn.type = "button";
-  tasksToggleBtn.className = `matrix-mode-btn${state.progressMatrixMode !== "lessons" ? " active" : ""}`;
+  tasksToggleBtn.className = "matrix-mode-btn";
   tasksToggleBtn.dataset.matrixMode = "tasks";
   tasksToggleBtn.textContent = `Tasks (${allTasks.length})`;
 
   const lessonsToggleBtn = document.createElement("button");
   lessonsToggleBtn.type = "button";
-  lessonsToggleBtn.className = `matrix-mode-btn${state.progressMatrixMode === "lessons" ? " active" : ""}`;
+  lessonsToggleBtn.className = "matrix-mode-btn";
   lessonsToggleBtn.dataset.matrixMode = "lessons";
   lessonsToggleBtn.textContent = `Lessons (${allLessons.length})`;
 
-  modeToggle.append(tasksToggleBtn, lessonsToggleBtn);
+  const manualToggleBtn = document.createElement("button");
+  manualToggleBtn.type = "button";
+  manualToggleBtn.className = "matrix-mode-btn";
+  manualToggleBtn.dataset.matrixMode = "manual";
+  manualToggleBtn.textContent = "📖 Manual Companion";
+
+  modeToggle.append(tasksToggleBtn, lessonsToggleBtn, manualToggleBtn);
   matrixHead.append(matrixHeadLeft, modeToggle);
   matrixSection.appendChild(matrixHead);
 
-  // Filter Bar + Legend
+  // Filter Bar + Legend / Expand Controls
   const filterBar = document.createElement("div");
   filterBar.className = "matrix-filter-bar";
 
   const searchBox = document.createElement("input");
   searchBox.type = "text";
   searchBox.className = "matrix-search-input";
-  searchBox.setAttribute("aria-label", "Filter matrix rows");
-  searchBox.value = state.matrixSearch || "";
+  searchBox.setAttribute("aria-label", "Filter explorer items");
 
   const groupSelect = document.createElement("select");
   groupSelect.className = "matrix-cat-select";
-  groupSelect.setAttribute("aria-label", "Filter matrix by group");
+  groupSelect.setAttribute("aria-label", "Filter explorer by group or calculator");
+
+  const manualExpandWrap = document.createElement("div");
+  manualExpandWrap.className = "manual-expand-controls hidden";
+  const expandChaptersBtn = document.createElement("button");
+  expandChaptersBtn.type = "button";
+  expandChaptersBtn.className = "link-btn";
+  expandChaptersBtn.textContent = "Expand all";
+  const expandSep = document.createElement("span");
+  expandSep.className = "meta-sep";
+  expandSep.textContent = "·";
+  const collapseChaptersBtn = document.createElement("button");
+  collapseChaptersBtn.type = "button";
+  collapseChaptersBtn.className = "link-btn";
+  collapseChaptersBtn.textContent = "Collapse all";
+  manualExpandWrap.append(expandChaptersBtn, expandSep, collapseChaptersBtn);
 
   const legend = document.createElement("div");
   legend.className = "matrix-legend";
 
-  filterBar.append(searchBox, groupSelect);
+  filterBar.append(searchBox, groupSelect, manualExpandWrap);
   matrixSection.append(filterBar, legend);
 
   const tableWrap = document.createElement("div");
   tableWrap.className = "matrix-table-wrap";
-  matrixSection.appendChild(tableWrap);
+  const manualWrap = document.createElement("div");
+  manualWrap.id = "manualCompanionWrap";
+  manualWrap.className = "manual-companion-wrap hidden";
+
+  matrixSection.append(tableWrap, manualWrap);
   container.appendChild(matrixSection);
 
   const rebuildMatrixControls = () => {
-    const isLessonsView = state.progressMatrixMode === "lessons";
-    tasksToggleBtn.classList.toggle("active", !isLessonsView);
-    lessonsToggleBtn.classList.toggle("active", isLessonsView);
-    tasksToggleBtn.setAttribute("aria-selected", String(!isLessonsView));
-    lessonsToggleBtn.setAttribute("aria-selected", String(isLessonsView));
+    const mode = state.progressMatrixMode === "lessons"
+      ? "lessons"
+      : (state.progressMatrixMode === "manual" ? "manual" : "tasks");
 
-    searchBox.placeholder = isLessonsView
-      ? "Filter lessons by title, track, tier, or tag..."
-      : "Filter tasks by name, formula, or keyword...";
+    tasksToggleBtn.classList.toggle("active", mode === "tasks");
+    lessonsToggleBtn.classList.toggle("active", mode === "lessons");
+    manualToggleBtn.classList.toggle("active", mode === "manual");
+    tasksToggleBtn.setAttribute("aria-selected", String(mode === "tasks"));
+    lessonsToggleBtn.setAttribute("aria-selected", String(mode === "lessons"));
+    manualToggleBtn.setAttribute("aria-selected", String(mode === "manual"));
 
-    matrixSub.textContent = isLessonsView
-      ? "Click any ✓ or ○ cell to jump straight into that lesson on that calculator."
-      : "Click any ✓ cell to open that procedure in Explore Tasks.";
+    manualExpandWrap.classList.toggle("hidden", mode !== "manual");
+    legend.classList.toggle("hidden", mode === "manual");
+    tableWrap.classList.toggle("hidden", mode === "manual");
+    manualWrap.classList.toggle("hidden", mode !== "manual");
 
     groupSelect.innerHTML = "";
-    if (isLessonsView) {
+
+    if (mode === "manual") {
+      const targetCalcId = getManualCompanionCalcId(calcs);
+      searchBox.value = state.manualSearch || "";
+      searchBox.placeholder = "Filter manual chapters, keystroke guides, or lessons...";
+      groupSelect.id = "manualCalcSelect";
+      groupSelect.setAttribute("aria-label", "Select calculator manual");
+
+      matrixSub.textContent =
+        "Browse each calculator's manual chapter by chapter — jump directly to its keystroke guides or linked lessons.";
+
+      for (const hw of calcs) {
+        const opt = document.createElement("option");
+        opt.value = hw.id;
+        const archLabel = ARCHETYPE_LABELS[hw.archetype] || "Scientific";
+        opt.textContent = `${hw.name} (${archLabel})`;
+        if (hw.id === targetCalcId) opt.selected = true;
+        groupSelect.appendChild(opt);
+      }
+      if (targetCalcId) groupSelect.value = targetCalcId;
+      return;
+    }
+
+    groupSelect.removeAttribute("id");
+    searchBox.value = state.matrixSearch || "";
+
+    if (mode === "lessons") {
+      searchBox.placeholder = "Filter lessons by title, track, tier, or tag...";
+      groupSelect.setAttribute("aria-label", "Filter lessons by track");
+      matrixSub.textContent = "Click any ✓ or ○ cell to jump straight into that lesson on that calculator.";
+
       const allOpt = document.createElement("option");
       allOpt.value = "all";
       allOpt.textContent = `All 8 Tracks (${allLessons.length})`;
@@ -3060,6 +3183,10 @@ function renderProgressHub() {
         legend.appendChild(span);
       }
     } else {
+      searchBox.placeholder = "Filter tasks by name, formula, or keyword...";
+      groupSelect.setAttribute("aria-label", "Filter tasks by category");
+      matrixSub.textContent = "Click any ✓ cell to open that procedure in Explore Tasks.";
+
       const allOpt = document.createElement("option");
       allOpt.value = "all";
       allOpt.textContent = `All Categories (${allTasks.length})`;
@@ -3092,7 +3219,310 @@ function renderProgressHub() {
     }
   };
 
+  const renderManualCompanion = () => {
+    manualWrap.innerHTML = "";
+    const calcId = getManualCompanionCalcId(calcs);
+    const hw = calcId ? state.hardware[calcId] : null;
+    const cov = calcId ? state.coverage[calcId] : null;
+    const calcProcs = (calcId && state.procedures[calcId]) || {};
+
+    if (!hw || !cov || !Array.isArray(cov.chapters) || cov.chapters.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "empty-state";
+      empty.textContent = "No manual chapter outline is loaded for this calculator yet.";
+      manualWrap.appendChild(empty);
+      return;
+    }
+
+    // Precompute compatible lessons for this calculator and their supported task sets
+    const compatibleLessons = getSupportedLessonsForCalc(calcId);
+    const lessonTaskSets = compatibleLessons.map(lesson => {
+      const tids = new Set();
+      for (const st of lesson.steps || []) {
+        for (const tid of st.task_ids || []) {
+          if (calcProcs[tid]) tids.add(tid);
+        }
+      }
+      return { lesson, tids };
+    });
+
+    const q = (state.manualSearch || "").trim().toLowerCase();
+    const tokens = q ? q.split(/\s+/).filter(Boolean) : [];
+
+    // Build chapter model
+    const chapterModels = [];
+    const allChapterTaskIds = new Set();
+    const allLinkedLessonIds = new Set();
+
+    cov.chapters.forEach((ch, chIdx) => {
+      const seenTids = new Set();
+      const chTasks = [];
+      for (const pt of ch.planned_tasks || []) {
+        const tid = pt.task_id;
+        if (!tid || seenTids.has(tid) || !calcProcs[tid]) continue;
+        seenTids.add(tid);
+        const taskObj = taskById.get(tid);
+        chTasks.push({
+          taskId: tid,
+          title: pt.title || (taskObj && taskObj.title) || tid,
+          taskObj: taskObj || { id: tid, title: pt.title || tid, category: "basics" }
+        });
+        allChapterTaskIds.add(tid);
+      }
+
+      const chLessons = [];
+      for (const { lesson, tids } of lessonTaskSets) {
+        let intersects = false;
+        for (const tid of tids) {
+          if (seenTids.has(tid)) {
+            intersects = true;
+            break;
+          }
+        }
+        if (intersects) {
+          chLessons.push(lesson);
+          allLinkedLessonIds.add(lesson.id);
+        }
+      }
+
+      // Apply search filter cleanly
+      let visibleTasks = chTasks;
+      let visibleLessons = chLessons;
+      if (tokens.length > 0) {
+        const chHay = (ch.chapter || "").toLowerCase();
+        const chapterMatches = tokens.every(tok => chHay.includes(tok));
+        if (!chapterMatches) {
+          visibleTasks = chTasks.filter(t => {
+            const hay = `${t.title} ${t.taskId} ${t.taskObj.title || ""} ${(t.taskObj.tags || []).join(" ")}`.toLowerCase();
+            return tokens.every(tok => hay.includes(tok));
+          });
+          visibleLessons = chLessons.filter(l => {
+            const hay = `${l.title} ${l.summary || ""} ${l.tier || ""} ${(l.tags || []).join(" ")}`.toLowerCase();
+            return tokens.every(tok => hay.includes(tok));
+          });
+        }
+        if (!chapterMatches && visibleTasks.length === 0 && visibleLessons.length === 0) {
+          return;
+        }
+      }
+
+      chapterModels.push({
+        idx: chIdx,
+        key: `${calcId}::${chIdx}`,
+        chapterTitle: ch.chapter || `Chapter ${chIdx + 1}`,
+        tasks: visibleTasks,
+        lessons: visibleLessons
+      });
+    });
+
+    // 1. Manual Banner (Name, Archetype, Paradigm, Manual Title — zero "100%", zero page counts)
+    const banner = document.createElement("div");
+    banner.className = "manual-companion-banner";
+
+    const bannerLeft = document.createElement("div");
+    bannerLeft.className = "manual-banner-left";
+
+    const titleRow = document.createElement("div");
+    titleRow.className = "manual-banner-title-row";
+    const nameEl = document.createElement("span");
+    nameEl.className = "manual-banner-name";
+    nameEl.textContent = hw.name;
+    const archKey = hw.archetype || "scientific";
+    const archEl = document.createElement("span");
+    archEl.className = `archetype-badge archetype-${archKey}`;
+    archEl.textContent = ARCHETYPE_LABELS[archKey] || "Scientific";
+    const paradigmEl = document.createElement("span");
+    paradigmEl.className = "matrix-paradigm-pill";
+    paradigmEl.textContent = hw.paradigm;
+    titleRow.append(nameEl, archEl, paradigmEl);
+
+    const subEl = document.createElement("div");
+    subEl.className = "manual-banner-subtitle";
+    subEl.textContent = cov.manual_title || `${hw.name} Reference Manual`;
+    bannerLeft.append(titleRow, subEl);
+
+    const countsWrap = document.createElement("div");
+    countsWrap.className = "manual-banner-counts";
+    const countPills = [
+      `${cov.chapters.length} ${cov.chapters.length === 1 ? "chapter" : "chapters"}`,
+      `${allChapterTaskIds.size} keystroke ${allChapterTaskIds.size === 1 ? "guide" : "guides"}`,
+      `${allLinkedLessonIds.size} linked ${allLinkedLessonIds.size === 1 ? "lesson" : "lessons"}`
+    ];
+    for (const txt of countPills) {
+      const p = document.createElement("span");
+      p.className = "manual-count-pill";
+      p.textContent = txt;
+      countsWrap.appendChild(p);
+    }
+
+    banner.append(bannerLeft, countsWrap);
+    manualWrap.appendChild(banner);
+
+    // 2. Collapsible Chapter Cards
+    if (chapterModels.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "empty-state";
+      empty.textContent = "No manual chapters, keystroke guides, or lessons match your filter.";
+      manualWrap.appendChild(empty);
+      return;
+    }
+
+    const listEl = document.createElement("div");
+    listEl.className = "manual-chapter-list";
+
+    for (const cm of chapterModels) {
+      const isCollapsed = tokens.length === 0 && state.manualCollapsedChapters.has(cm.key);
+
+      const card = document.createElement("div");
+      card.className = "manual-chapter-card";
+
+      const headBtn = document.createElement("button");
+      headBtn.type = "button";
+      headBtn.className = "manual-chapter-header";
+      headBtn.setAttribute("aria-expanded", String(!isCollapsed));
+
+      const headLeft = document.createElement("span");
+      headLeft.className = "manual-chapter-head-left";
+      const chev = document.createElement("span");
+      chev.className = "manual-chapter-chevron";
+      chev.textContent = isCollapsed ? "▸" : "▾";
+      const chTitle = document.createElement("span");
+      chTitle.className = "manual-chapter-title";
+      chTitle.textContent = cm.chapterTitle;
+      headLeft.append(chev, chTitle);
+
+      const chCounts = document.createElement("span");
+      chCounts.className = "manual-chapter-counts";
+      const gWord = cm.tasks.length === 1 ? "guide" : "guides";
+      const lWord = cm.lessons.length === 1 ? "lesson" : "lessons";
+      chCounts.textContent = `${cm.tasks.length} ${gWord} · ${cm.lessons.length} ${lWord}`;
+
+      headBtn.append(headLeft, chCounts);
+
+      const body = document.createElement("div");
+      body.className = `manual-chapter-body${isCollapsed ? " hidden" : ""}`;
+
+      headBtn.addEventListener("click", () => {
+        if (state.manualCollapsedChapters.has(cm.key)) {
+          state.manualCollapsedChapters.delete(cm.key);
+        } else {
+          state.manualCollapsedChapters.add(cm.key);
+        }
+        const nowCollapsed = state.manualCollapsedChapters.has(cm.key);
+        body.classList.toggle("hidden", nowCollapsed);
+        chev.textContent = nowCollapsed ? "▸" : "▾";
+        headBtn.setAttribute("aria-expanded", String(!nowCollapsed));
+      });
+
+      // Group 1: Keystroke Guides (Explore Tasks)
+      const tasksGroup = document.createElement("div");
+      tasksGroup.className = "manual-group";
+      const tasksTitle = document.createElement("div");
+      tasksTitle.className = "manual-group-title";
+      tasksTitle.textContent = `Keystroke Guides (${cm.tasks.length})`;
+      tasksGroup.appendChild(tasksTitle);
+
+      if (cm.tasks.length === 0) {
+        const emptyNote = document.createElement("div");
+        emptyNote.className = "manual-empty-note";
+        emptyNote.textContent = "No matching keystroke guides in this chapter.";
+        tasksGroup.appendChild(emptyNote);
+      } else {
+        const chipList = document.createElement("div");
+        chipList.className = "manual-chip-list";
+        for (const t of cm.tasks) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "manual-task-chip";
+          btn.title = `Open "${t.title}" on ${hw.name} in Explore Tasks`;
+          const mainSpan = document.createElement("span");
+          mainSpan.className = "manual-chip-main";
+          mainSpan.textContent = t.title;
+          const arrow = document.createElement("span");
+          arrow.className = "manual-chip-arrow";
+          arrow.textContent = "→";
+          btn.append(mainSpan, arrow);
+          btn.onclick = () => openTaskFromHub(t.taskObj, calcId, { forceSlot0: true });
+          chipList.appendChild(btn);
+        }
+        tasksGroup.appendChild(chipList);
+      }
+
+      // Group 2: Guided Practice (Auto-Matched Lessons)
+      const lessonsGroup = document.createElement("div");
+      lessonsGroup.className = "manual-group";
+      const lessonsTitle = document.createElement("div");
+      lessonsTitle.className = "manual-group-title";
+      lessonsTitle.textContent = `Guided Practice (${cm.lessons.length})`;
+      lessonsGroup.appendChild(lessonsTitle);
+
+      if (cm.lessons.length === 0) {
+        const emptyNote = document.createElement("div");
+        emptyNote.className = "manual-empty-note";
+        emptyNote.textContent = "No guided lessons linked to this chapter yet.";
+        lessonsGroup.appendChild(emptyNote);
+      } else {
+        const chipList = document.createElement("div");
+        chipList.className = "manual-chip-list";
+        for (const lesson of cm.lessons) {
+          const done = isLessonCompleted(lesson.id, calcId);
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `manual-lesson-chip${done ? " is-done" : ""}`;
+          btn.title = done
+            ? `Review completed lesson "${lesson.title}" on ${hw.name}`
+            : `Practice "${lesson.title}" on ${hw.name}`;
+
+          const mainSpan = document.createElement("span");
+          mainSpan.className = "manual-chip-main";
+
+          const statusEl = document.createElement("span");
+          statusEl.className = `manual-lesson-status ${done ? "is-done" : "is-open"}`;
+          statusEl.textContent = done ? "✓" : "○";
+
+          const titleText = document.createElement("span");
+          titleText.textContent = lesson.title;
+          mainSpan.append(statusEl, titleText);
+
+          if (isSignatureLesson(lesson)) {
+            const sig = document.createElement("span");
+            sig.className = "signature-badge";
+            sig.textContent = "★ Signature";
+            mainSpan.appendChild(sig);
+          }
+
+          if (lesson.tier) {
+            const tierEl = document.createElement("span");
+            tierEl.className = "manual-lesson-tier";
+            tierEl.textContent = lesson.tier;
+            mainSpan.appendChild(tierEl);
+          }
+
+          const arrow = document.createElement("span");
+          arrow.className = "manual-chip-arrow";
+          arrow.textContent = "→";
+
+          btn.append(mainSpan, arrow);
+          btn.onclick = () => openLessonFromHub(calcId, lesson.id);
+          chipList.appendChild(btn);
+        }
+        lessonsGroup.appendChild(chipList);
+      }
+
+      body.append(tasksGroup, lessonsGroup);
+      card.append(headBtn, body);
+      listEl.appendChild(card);
+    }
+
+    manualWrap.appendChild(listEl);
+  };
+
   const renderMatrixTable = () => {
+    if (state.progressMatrixMode === "manual") {
+      renderManualCompanion();
+      return;
+    }
+
     const isLessonsView = state.progressMatrixMode === "lessons";
     const q = (state.matrixSearch || "").trim().toLowerCase();
     const tokens = q ? q.split(/\s+/).filter(Boolean) : [];
@@ -3324,29 +3754,62 @@ function renderProgressHub() {
     tableWrap.appendChild(table);
   };
 
-  tasksToggleBtn.addEventListener("click", () => {
-    if (state.progressMatrixMode === "tasks") return;
-    state.progressMatrixMode = "tasks";
+  activateExplorerMode = (mode, { scroll = false } = {}) => {
+    state.progressMatrixMode = mode;
+    if (state.appMode === "progress") syncUrlHash();
     rebuildMatrixControls();
     renderMatrixTable();
+    if (scroll) {
+      matrixSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
+  tasksToggleBtn.addEventListener("click", () => {
+    if (state.progressMatrixMode === "tasks") return;
+    activateExplorerMode("tasks");
   });
   lessonsToggleBtn.addEventListener("click", () => {
     if (state.progressMatrixMode === "lessons") return;
-    state.progressMatrixMode = "lessons";
-    rebuildMatrixControls();
-    renderMatrixTable();
+    activateExplorerMode("lessons");
+  });
+  manualToggleBtn.addEventListener("click", () => {
+    if (state.progressMatrixMode === "manual") return;
+    activateExplorerMode("manual");
   });
   searchBox.addEventListener("input", (e) => {
-    state.matrixSearch = e.target.value;
+    if (state.progressMatrixMode === "manual") {
+      state.manualSearch = e.target.value;
+    } else {
+      state.matrixSearch = e.target.value;
+    }
     renderMatrixTable();
   });
   groupSelect.addEventListener("change", (e) => {
-    if (state.progressMatrixMode === "lessons") {
+    if (state.progressMatrixMode === "manual") {
+      state.manualCalcId = e.target.value;
+      if (state.appMode === "progress") syncUrlHash();
+    } else if (state.progressMatrixMode === "lessons") {
       state.matrixTrack = e.target.value;
     } else {
       state.matrixCategory = e.target.value;
     }
     renderMatrixTable();
+  });
+  expandChaptersBtn.addEventListener("click", () => {
+    const calcId = getManualCompanionCalcId(calcs);
+    const cov = calcId ? state.coverage[calcId] : null;
+    if (cov && Array.isArray(cov.chapters)) {
+      cov.chapters.forEach((_, idx) => state.manualCollapsedChapters.delete(`${calcId}::${idx}`));
+    }
+    renderManualCompanion();
+  });
+  collapseChaptersBtn.addEventListener("click", () => {
+    const calcId = getManualCompanionCalcId(calcs);
+    const cov = calcId ? state.coverage[calcId] : null;
+    if (cov && Array.isArray(cov.chapters)) {
+      cov.chapters.forEach((_, idx) => state.manualCollapsedChapters.add(`${calcId}::${idx}`));
+    }
+    renderManualCompanion();
   });
 
   rebuildMatrixControls();

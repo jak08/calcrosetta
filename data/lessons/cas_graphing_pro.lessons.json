@@ -1,0 +1,312 @@
+{
+  "version": "1.0.0",
+  "lessons": [
+    {
+      "id": "symbolic-polynomials-partial-fractions-trig",
+      "title": "Symbolic Polynomials, Partial Fractions & Trig Rewriting",
+      "track": "calculus_graphing",
+      "tier": "Core",
+      "order": 5,
+      "tags": [
+        "circuits",
+        "physics"
+      ],
+      "category": "Calculus & Graphing",
+      "difficulty": "Intermediate",
+      "scenario": "Use your calculator's Computer Algebra System (CAS) on three core engineering algebra workflows: Euclidean division of a cubic polynomial P(x) = 2x³ − 3x² + 5x − 7 by D(x) = x − 2, partial-fraction decomposition of a rational Laplace transfer function H(s) = (5s + 11) / ((s + 1)(s + 3)), and trig product-to-sum linearization of 8·cos(5x)·cos(x).",
+      "steps": [
+        {
+          "prompt": "Perform symbolic Euclidean polynomial division of P(x) = 2x³ − 3x² + 5x − 7 by D(x) = x − 2 to obtain the quotient polynomial Q(x), then evaluate Q(3).",
+          "task_ids": [
+            "cas.polynomial_arithmetic"
+          ],
+          "expected_answer": 28,
+          "tolerance": 0.01,
+          "answer_format": "number",
+          "hint": "Use your CAS polynomial quotient command (quo / QUOT) on 2x³ − 3x² + 5x − 7 divided by x − 2, which yields Q(x) = 2x² + x + 7, then substitute x = 3."
+        },
+        {
+          "prompt": "From the same symbolic division of P(x) = 2x³ − 3x² + 5x − 7 by D(x) = x − 2, find the constant remainder R.",
+          "task_ids": [
+            "cas.polynomial_arithmetic",
+            "cas.simplify_expand_factor"
+          ],
+          "expected_answer": 7,
+          "tolerance": 0.01,
+          "answer_format": "number",
+          "hint": "Run your CAS polynomial remainder command (rem / REM) — by the Polynomial Remainder Theorem, dividing P(x) by (x − 2) leaves constant remainder P(2)."
+        },
+        {
+          "prompt": "Decompose the rational function H(s) = (5s + 11) / ((s + 1)(s + 3)) into partial fractions A / (s + 1) + B / (s + 3). Enter the numerator coefficient A over (s + 1).",
+          "task_ids": [
+            "cas.simplify_expand_factor",
+            "cas.polynomial_arithmetic"
+          ],
+          "expected_answer": 3,
+          "tolerance": 0.01,
+          "answer_format": "number",
+          "hint": "Invoke CAS partial fractions (partfrac / PARTFRAC) on (5s + 11) / ((s + 1)(s + 3)) and read the constant numerator of the 1 / (s + 1) term."
+        },
+        {
+          "prompt": "In Radians (RAD) mode, use CAS trig linearization (tlin / TLIN) to rewrite 8·cos(5x)·cos(x) as a sum of cosine harmonics, then evaluate the rewritten expression at x = π / 12.",
+          "task_ids": [
+            "cas.trig_exp_rewrite"
+          ],
+          "expected_answer": 2,
+          "tolerance": 0.01,
+          "answer_format": "number",
+          "hint": "Product-to-sum linearization rewrites 8·cos(5x)·cos(x) as 4·cos(6x) + 4·cos(4x); at x = π/12, cos(π/2) = 0 and cos(π/3) = 1/2."
+        }
+      ]
+    },
+    {
+      "id": "3d-surfaces-partial-derivatives-stationary",
+      "title": "3D Surfaces, Partial Derivatives & Stationary Points",
+      "track": "calculus_graphing",
+      "tier": "Applied",
+      "order": 6,
+      "tags": [
+        "physics"
+      ],
+      "category": "Calculus & Graphing",
+      "difficulty": "Intermediate",
+      "scenario": "A heated composite plate's steady-state temperature surface (in °C) over x, y ∈ [−2, 6] meters is modeled by the elliptic paraboloid z(x, y) = 40 + 12x + 8y − 2x² − y² − 2xy. Plot the 3D surface, inspect its x-direction thermal gradient via symbolic partial differentiation, and locate the peak temperature at the critical stationary point.",
+      "steps": [
+        {
+          "prompt": "Plot the 3D surface z(x, y) = 40 + 12x + 8y − 2x² − y² − 2xy over x, y ∈ [−2, 6] and evaluate the surface temperature z(0, 2) at coordinates (0, 2).",
+          "task_ids": [
+            "graphing.plot_3d"
+          ],
+          "expected_answer": 52,
+          "tolerance": 0.05,
+          "unit": "°C",
+          "answer_format": "number",
+          "hint": "Define Z1(X, Y) = 40 + 12X + 8Y − 2X² − Y² − 2XY in 3D Graphing view and evaluate (or trace) at X = 0, Y = 2: 40 + 0 + 16 − 0 − 4 − 0."
+        },
+        {
+          "prompt": "Compute the symbolic partial derivative ∂z/∂x of z(x, y) = 40 + 12x + 8y − 2x² − y² − 2xy, and evaluate ∂z/∂x at the test point (x₀, y₀) = (4, 1).",
+          "task_ids": [
+            "cas.symbolic_diff_int"
+          ],
+          "expected_answer": -6,
+          "tolerance": 0.02,
+          "unit": "°C/m",
+          "answer_format": "number",
+          "hint": "Differentiate z(x, y) with respect to x while treating y as constant (∂z/∂x = 12 − 4x − 2y), then substitute x = 4 and y = 1."
+        },
+        {
+          "prompt": "Solve the stationary-point gradient system ∂z/∂x = 0 and ∂z/∂y = 0 to locate the critical point (x*, y*) of the paraboloid, and enter the peak surface temperature z(x*, y*).",
+          "task_ids": [
+            "cas.symbolic_diff_int",
+            "graphing.plot_3d"
+          ],
+          "expected_answer": 60,
+          "tolerance": 0.05,
+          "unit": "°C",
+          "answer_format": "number",
+          "hint": "Setting ∂z/∂x = 12 − 4x − 2y = 0 and ∂z/∂y = 8 − 2y − 2x = 0 yields the unique peak coordinates (x*, y*) = (2, 2); substitute back into z(x, y)."
+        }
+      ]
+    },
+    {
+      "id": "laplace-step-response-fft",
+      "title": "Laplace Transforms, Step Response & 4-Point FFT",
+      "track": "calculus_graphing",
+      "tier": "Capstone",
+      "order": 7,
+      "tags": [
+        "circuits",
+        "physics"
+      ],
+      "category": "Calculus & Graphing",
+      "difficulty": "Advanced",
+      "scenario": "Analyze an electrical system across continuous s-domain and discrete frequency-domain tools: compute the symbolic Laplace transform F(s) of a damped cosine pulse f(t) = 5·e^(−2t)·cos(4t), solve a 2nd-order overdamped circuit step response y''(t) + 5y'(t) + 6y(t) = 12 with zero initial conditions, and run a 4-point Fast Fourier Transform (FFT) on the discrete sample sequence [3, 5, 1, 7].",
+      "steps": [
+        {
+          "prompt": "In RAD mode, compute the symbolic Laplace transform F(s) = L{5·e^(−2t)·cos(4t)} and evaluate F(3) (rounded to 4 decimal places).",
+          "task_ids": [
+            "cas.odes_laplace_fft"
+          ],
+          "expected_answer": 0.6098,
+          "tolerance": 0.002,
+          "answer_format": "number",
+          "hint": "Using laplace / LAP gives F(s) = 5(s + 2) / ((s + 2)² + 16); substitute s = 3 to evaluate 25 / 41."
+        },
+        {
+          "prompt": "Solve the 2nd-order overdamped step-response ODE y''(t) + 5y'(t) + 6y(t) = 12 with y(0) = 0 and y'(0) = 0, and evaluate y(1) at t = 1 s (rounded to 4 decimal places).",
+          "task_ids": [
+            "cas.odes_laplace_fft",
+            "cas.symbolic_diff_int"
+          ],
+          "expected_answer": 1.3871,
+          "tolerance": 0.005,
+          "unit": "V",
+          "answer_format": "number",
+          "hint": "Solving via desolve or ilaplace(12 / (s(s² + 5s + 6))) yields y(t) = 2 − 6·e^(−2t) + 4·e^(−3t); evaluate at t = 1 s."
+        },
+        {
+          "prompt": "Compute the 4-point forward Fast Fourier Transform (FFT / fft) of the discrete signal vector [3, 5, 1, 7] and enter the DC (bin 0) magnitude |X[0]|.",
+          "task_ids": [
+            "cas.odes_laplace_fft"
+          ],
+          "expected_answer": 16,
+          "tolerance": 0.01,
+          "answer_format": "number",
+          "hint": "Both HP 50g FFT and HP Prime fft compute the unnormalized forward DFT where the DC component (bin 0) equals the sum of all time-domain samples: Σ x[n]."
+        }
+      ]
+    },
+    {
+      "id": "calculator-programming-loops-conditionals",
+      "title": "Calculator Programming: Loops, Conditionals & Subroutines",
+      "track": "base_n_capstones",
+      "tier": "Applied",
+      "order": 11,
+      "tags": [
+        "cs",
+        "physics"
+      ],
+      "category": "Base-N & Multi-Skill Capstones",
+      "difficulty": "Intermediate",
+      "scenario": "Build a reusable labeled program with a loop counter and conditional exit test on your programmable calculator: given a positive integer N, accumulate the sum of squares S(N) = 1² + 2² + … + N². Verify your routine on two starting inputs, then apply a conditional threshold loop to find where S(k) first crosses 1,000.",
+      "steps": [
+        {
+          "prompt": "Enter Program mode, define a labeled routine that loops from k = N down to 1 (using a decrement/conditional test such as DSE, DSZ, x > 0, or While) to accumulate S(N) = Σ_{k=1}^{N} k², and run it for N = 10. Enter S(10).",
+          "task_ids": [
+            "programming.mode_and_labels",
+            "programming.run_and_call"
+          ],
+          "expected_answer": 385,
+          "tolerance": 0.01,
+          "answer_format": "number",
+          "hint": "Initialize accumulator S = 0 and loop counter k = N; inside the loop add k² to S, decrement k, and branch back while k > 0 (check against N(N+1)(2N+1)/6)."
+        },
+        {
+          "prompt": "Without rewriting the program, invoke your same labeled routine as a reusable subroutine/program call with input N = 25. Enter S(25).",
+          "task_ids": [
+            "programming.run_and_call"
+          ],
+          "expected_answer": 5525,
+          "tolerance": 0.01,
+          "answer_format": "number",
+          "hint": "Make sure your routine resets its accumulator register to 0 at startup before accumulating squares from 25 down to 1."
+        },
+        {
+          "prompt": "Write or adapt a conditional stopping loop (While S < 1000 or an x < y branch) that adds k² for k = 1, 2, 3, … until the running sum S(k) first reaches or exceeds 1,000. Enter the smallest integer k such that S(k) ≥ 1,000.",
+          "task_ids": [
+            "programming.conditionals_and_flags"
+          ],
+          "expected_answer": 14,
+          "tolerance": 0.01,
+          "answer_format": "number",
+          "hint": "Increment k starting at 1, add k² to S, and keep looping while S < 1000; stop as soon as S ≥ 1000 and read the final counter k."
+        }
+      ]
+    },
+    {
+      "id": "ti84ce-signature-inequalz-ask-optimization",
+      "title": "TI-84 Plus CE Signature: Shaded Inequalities & Ask-x Optimization",
+      "track": "calculus_graphing",
+      "tier": "Applied",
+      "order": 8,
+      "tags": [
+        "data",
+        "finance"
+      ],
+      "category": "Calculus & Graphing",
+      "difficulty": "Intermediate",
+      "target_calculators": [
+        "ti84plusce"
+      ],
+      "scenario": "A workshop manufactures Standard (x) and Pro (y) circuit boards under two linear resource limits: assembly labor restricts y ≤ 18 − 1.5x (Y1) and test-bench hours restrict y ≤ 12 − 0.5x (Y2), with x ≥ 0 and y ≥ 0. Use the TI-84 Plus CE's Inequalz app, PoI-Trace, and Indpnt: Ask table / STO► evaluation to maximize total profit P(x, y) = 45x + 60y.",
+      "steps": [
+        {
+          "prompt": "Open APPS → Inequalz, enter Y1 ≤ 18 − 1.5X and Y2 ≤ 12 − 0.5X (with X ≥ 0, Y ≥ 0), shade the Inequality Intersection (ALPHA F1), and run PoI-Trace to find the interior corner intersection (x*, y*). Enter the optimal x* coordinate.",
+          "task_ids": [
+            "solver.inequalities"
+          ],
+          "expected_answer": 6,
+          "tolerance": 0.05,
+          "unit": "boards",
+          "answer_format": "number",
+          "hint": "With Inequality Intersection shading active, PoI-Trace snaps directly to where Y1 = 18 − 1.5X crosses Y2 = 12 − 0.5X."
+        },
+        {
+          "prompt": "Configure 2nd WINDOW (TBLSET) to Indpnt: Ask, open 2nd GRAPH (TABLE), and query Y1 and Y2 at your interior intersection x* to verify the corresponding y* coordinate of that feasible corner.",
+          "task_ids": [
+            "solver.function_table",
+            "solver.expr_eval"
+          ],
+          "expected_answer": 9,
+          "tolerance": 0.05,
+          "unit": "boards",
+          "answer_format": "number",
+          "hint": "In Indpnt: Ask mode, typing your x* value into the X column evaluates both Y1(x*) and Y2(x*) simultaneously—they must match at the intersection corner."
+        },
+        {
+          "prompt": "Using Home screen STO► (into X and Y) or direct evaluation across all non-zero feasible corners — (0, 12), (12, 0), and your interior intersection (x*, y*) — evaluate profit P(x, y) = 45x + 60y and enter the maximum achievable profit.",
+          "task_ids": [
+            "solver.expr_eval"
+          ],
+          "expected_answer": 810,
+          "tolerance": 0.5,
+          "unit": "$",
+          "answer_format": "number",
+          "hint": "Store each corner's (X, Y) coordinates with STO► and press 2nd ENTER (ENTRY) to re-evaluate 45X + 60Y across every vertex, then pick the largest profit."
+        }
+      ]
+    },
+    {
+      "id": "rpn-signature-complex-stack-indirect-loop",
+      "title": "Classic RPN Signature: Complex Stack & Indirect Register Looping",
+      "track": "trig_vectors",
+      "tier": "Capstone",
+      "order": 6,
+      "tags": [
+        "circuits",
+        "cs"
+      ],
+      "category": "Trig, Vectors & Complex",
+      "difficulty": "Advanced",
+      "target_calculators": [
+        "hp15c",
+        "hp42s"
+      ],
+      "scenario": "Combine two signature workflows of the classic HP-15C and HP-42S RPN engineering machines: compute the real and imaginary components of a complex AC filter transfer gain H = (14 + 7i) / (4 + 3i) directly on the RPN complex stack, then store five calibration readings [12.4, 15.8, 14.2, 16.5, 13.1] into contiguous registers R1–R5 and sum them via an indirect-addressing register loop.",
+      "steps": [
+        {
+          "prompt": "Enter numerator 14 + 7i and denominator 4 + 3i onto the RPN complex stack, divide to obtain H = (14 + 7i) / (4 + 3i), and enter the real part Re(H).",
+          "task_ids": [
+            "complex.enter_and_inspect",
+            "complex.arithmetic"
+          ],
+          "expected_answer": 3.08,
+          "tolerance": 0.01,
+          "answer_format": "number",
+          "hint": "On HP-15C build each complex number with g I (entering Complex mode); on HP-42S press COMPLEX to pair Y + iX, then press ÷ and read the real component."
+        },
+        {
+          "prompt": "Inspect the imaginary component of the same complex transfer gain H = (14 + 7i) / (4 + 3i) (using f Re≷Im on HP-15C or reading the i-part on HP-42S). Enter Im(H) including its sign.",
+          "task_ids": [
+            "complex.enter_and_inspect",
+            "complex.arithmetic"
+          ],
+          "expected_answer": -0.56,
+          "tolerance": 0.01,
+          "answer_format": "number",
+          "hint": "Multiplying numerator and denominator by the conjugate (4 − 3i) yields ((14)(4) + (7)(3) + i((7)(4) − (14)(3))) / 25 = (77 − 14i) / 25."
+        },
+        {
+          "prompt": "Store the five calibration readings 12.4, 15.8, 14.2, 16.5, and 13.1 into contiguous registers R1 through R5, initialize index register I (or R00) to 5, and run an indirect-addressing loop (RCL (i) + DSE I on HP-15C, or RCL IND 00 + DSE 00 on HP-42S) to sum R1..R5. Enter the total sum.",
+          "task_ids": [
+            "programming.indirect_addressing"
+          ],
+          "expected_answer": 72,
+          "tolerance": 0.05,
+          "answer_format": "number",
+          "hint": "Initialize stack X = 0, then in each loop iteration recall the register pointed to by index I/R00 via indirect addressing, press +, and decrement the index down to 1."
+        }
+      ]
+    }
+  ]
+}

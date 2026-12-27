@@ -15,8 +15,8 @@ Follow this two-batch runbook whenever onboarding a new calculator model (`<calc
 - **Exact `key_id`s only:** Read `data/hardware/<calc_id>.hardware.json` before authoring procedures and use ONLY `id` strings defined in its `keys` array.
 - **Canonical `task_id`s only:** Reuse existing IDs from `data/tasks.json`. Add new canonical tasks to `data/tasks.json` first only if a manual introduces a genuinely new mathematical operation.
 - **Strict branching:** Never chain mutually exclusive modes or sub-operations end-to-end in a single `steps` array—model distinct methods as selectable `branches` (shared menu-entry steps at top-level `steps`, or `steps: []` when branches diverge from the home screen).
-- **Input steps ALWAYS use `"label"`:** Every `"type": "input"` step MUST specify `"label"` (NEVER `"placeholder"`), or `app.js` will render `[undefined]` badges.
-- **Authentic `lcd_preview` on every procedure:** Include realistic, concise `lcd_preview` strings matching the device's actual screen format (7-segment, 2-line dot-matrix, or multi-line graphing LCD), plus `explain` on every step, `prerequisites`, `result_state`, `notes`, and manual chapter/page citations.
+- **Input & menu step labels:** Every `"type": "input"` step MUST specify `"label"` (NEVER `"placeholder"`), and every `"type": "menu_select"` step MUST specify `"menu_label"`, `"key_id"`, `"menu_row"`, and `"menu_index"` — otherwise `app.js` renders `[undefined]` or `MENU: undefined`.
+- **Authentic `lcd_preview` & structured `result_state` on every procedure:** Include realistic, concise `lcd_preview` strings matching the device's actual screen format (7-segment, 1/2-line dot-matrix, or multi-line graphing LCD), a structured key-value object for `result_state` (e.g., `{"X-Register": "..."}`, NEVER a plain string), `explain` on every step, `prerequisites`, `notes`, and manual chapter/page citations.
 - **Attribution & ethics:** Credit every official manual or community reference in `CREDITS.md` per `AGENTS.md`. Keep behind-the-scenes reference data out of `data/bundle.js` and the live web app.
 
 ---

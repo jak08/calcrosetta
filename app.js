@@ -56,7 +56,8 @@ const state = {
   supportedOnlyLessons: true,
   lastActiveHelpStepKey: null,
   lessonProgressByCalc: {}, // { [calcId]: { [lessonId]: true } }
-  lessonStepState: {}       // `${calcId}::${lessonId}::${stepIdx}` -> { value, status, feedback, hintOpen, helpOpen, helpTaskIdx, helpStepIdx, helpBranchId }
+  lessonStepState: {},      // `${calcId}::${lessonId}::${stepIdx}` -> { value, status, feedback, hintOpen, helpOpen, helpTaskIdx, helpStepIdx, helpBranchId }
+  cheatSheetCalcId: null
 };
 
 function loadUserPrefs() {
@@ -841,15 +842,54 @@ function bindUI() {
   const openShortcutsBtn = document.getElementById("openShortcutsBtn");
   const closeShortcutsBtn = document.getElementById("closeShortcutsBtn");
   const shortcutsModal = document.getElementById("shortcutsModal");
+  const openCheatSheetBtn = document.getElementById("openCheatSheetBtn");
+  const closeCheatSheetBtn = document.getElementById("closeCheatSheetBtn");
+  const cheatSheetModal = document.getElementById("cheatSheetModal");
+  const cheatSheetCalcSelect = document.getElementById("cheatSheetCalcSelect");
+  const printCheatSheetBtn = document.getElementById("printCheatSheetBtn");
+  const openBackupModalBtn = document.getElementById("openBackupModalBtn");
+  const closeBackupBtn = document.getElementById("closeBackupBtn");
+  const backupModal = document.getElementById("backupModal");
+  const exportProgressBtn = document.getElementById("exportProgressBtn");
+  const importProgressInput = document.getElementById("importProgressInput");
+  const clearProgressBtn = document.getElementById("clearProgressBtn");
+
+  let clearConfirmArmed = false;
+  let clearConfirmTimer = null;
+  const resetClearConfirm = () => {
+    clearConfirmArmed = false;
+    clearTimeout(clearConfirmTimer);
+    if (clearProgressBtn) {
+      clearProgressBtn.classList.remove("is-armed");
+      clearProgressBtn.textContent = "Clear Local Progress";
+    }
+  };
 
   const closeCoverageModal = () => coverageModal.classList.add("hidden");
   const closeShortcutsModal = () => shortcutsModal && shortcutsModal.classList.add("hidden");
+  const closeCheatSheetModal = () => {
+    if (!cheatSheetModal) return;
+    cheatSheetModal.classList.add("hidden");
+    document.body.classList.remove("cheatsheet-open");
+  };
+  const closeBackupModal = () => {
+    if (!backupModal) return;
+    backupModal.classList.add("hidden");
+    resetClearConfirm();
+  };
+  const closeAllModals = () => {
+    closeCoverageModal();
+    closeShortcutsModal();
+    closeCheatSheetModal();
+    closeBackupModal();
+  };
+
   const toggleShortcutsModal = () => {
     if (!shortcutsModal) return;
     const isHidden = shortcutsModal.classList.contains("hidden");
     if (isHidden) {
       closeToolsMenu();
-      closeCoverageModal();
+      closeAllModals();
       shortcutsModal.classList.remove("hidden");
     } else {
       closeShortcutsModal();
@@ -858,7 +898,7 @@ function bindUI() {
 
   openCoverageBtn.addEventListener("click", () => {
     closeToolsMenu();
-    closeShortcutsModal();
+    closeAllModals();
     renderCoverageModal();
     coverageModal.classList.remove("hidden");
   });
@@ -875,14 +915,103 @@ function bindUI() {
     });
   }
 
+  if (openCheatSheetBtn && cheatSheetModal) {
+    openCheatSheetBtn.addEventListener("click", () => {
+      closeToolsMenu();
+      closeAllModals();
+      const defaultCalc = state.appMode === "lessons"
+        ? getActiveLessonCalcId()
+        : (state.activeSlots[state.focusedSlot] || state.activeSlots[0]);
+      renderCheatSheetModal(defaultCalc);
+      cheatSheetModal.classList.remove("hidden");
+      document.body.classList.add("cheatsheet-open");
+    });
+    if (closeCheatSheetBtn) {
+      closeCheatSheetBtn.addEventListener("click", closeCheatSheetModal);
+    }
+    cheatSheetModal.addEventListener("click", (e) => {
+      if (e.target === cheatSheetModal) closeCheatSheetModal();
+    });
+    if (cheatSheetCalcSelect) {
+      cheatSheetCalcSelect.addEventListener("change", (e) => {
+        renderCheatSheetModal(e.target.value);
+      });
+    }
+    if (printCheatSheetBtn) {
+      printCheatSheetBtn.addEventListener("click", () => {
+        document.body.classList.add("cheatsheet-open");
+        window.print();
+      });
+    }
+  }
+
+  if (openBackupModalBtn && backupModal) {
+    openBackupModalBtn.addEventListener("click", () => {
+      closeToolsMenu();
+      closeAllModals();
+      resetClearConfirm();
+      renderBackupModalSummary();
+      backupModal.classList.remove("hidden");
+    });
+    if (closeBackupBtn) {
+      closeBackupBtn.addEventListener("click", closeBackupModal);
+    }
+    backupModal.addEventListener("click", (e) => {
+      if (e.target === backupModal) closeBackupModal();
+    });
+    if (exportProgressBtn) {
+      exportProgressBtn.addEventListener("click", () => {
+        exportProgressSnapshot();
+      });
+    }
+    if (importProgressInput) {
+      importProgressInput.addEventListener("change", async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const modeEl = document.querySelector('input[name="importProgressMode"]:checked');
+        const mode = modeEl ? modeEl.value : "merge";
+        const includePrefsEl = document.getElementById("importIncludePrefs");
+        const includePrefs = includePrefsEl ? includePrefsEl.checked : true;
+        await importProgressSnapshot(file, { mode, includePrefs });
+        e.target.value = "";
+      });
+    }
+    if (clearProgressBtn) {
+      clearProgressBtn.addEventListener("click", () => {
+        if (!clearConfirmArmed) {
+          clearConfirmArmed = true;
+          clearProgressBtn.classList.add("is-armed");
+          clearProgressBtn.textContent = "Confirm Clear?";
+          clearTimeout(clearConfirmTimer);
+          clearConfirmTimer = setTimeout(resetClearConfirm, 5000);
+          return;
+        }
+        resetClearConfirm();
+        clearLocalLessonProgress();
+      });
+    }
+  }
+
   document.addEventListener("keydown", (e) => {
     const shortcutsOpen = shortcutsModal && !shortcutsModal.classList.contains("hidden");
     const coverageOpen = !coverageModal.classList.contains("hidden");
+    const cheatSheetOpen = cheatSheetModal && !cheatSheetModal.classList.contains("hidden");
+    const backupOpen = backupModal && !backupModal.classList.contains("hidden");
 
     if (e.key === "Escape") {
       if (isToolsMenuOpen()) {
         e.preventDefault();
         closeToolsMenu();
+        return;
+      }
+      if (cheatSheetOpen) {
+        e.preventDefault();
+        closeCheatSheetModal();
+        return;
+      }
+      if (backupOpen) {
+        e.preventDefault();
+        closeBackupModal();
         return;
       }
       if (shortcutsOpen) {
@@ -916,7 +1045,7 @@ function bindUI() {
       return;
     }
 
-    if (shortcutsOpen || coverageOpen) {
+    if (shortcutsOpen || coverageOpen || cheatSheetOpen || backupOpen) {
       return;
     }
 
@@ -1118,6 +1247,9 @@ function bindUI() {
       renderLessonsSidebar();
       renderLessonStage();
       if (!coverageModal.classList.contains("hidden")) renderCoverageModal();
+      if (cheatSheetModal && !cheatSheetModal.classList.contains("hidden")) {
+        renderCheatSheetModal(state.cheatSheetCalcId);
+      }
     }
     e.target.value = "";
   });
@@ -3743,6 +3875,473 @@ function renderLessonStage() {
   });
 
   container.appendChild(stepsList);
+}
+
+// ==========================================================================
+// Printable 1-Page Pocket Cheat Sheet (100% Data-Driven)
+// ==========================================================================
+
+function appendCompactStepBadges(container, steps, hw) {
+  if (!Array.isArray(steps) || steps.length === 0) return;
+  const hasActionSteps = steps.some(s => s && s.type !== "note");
+  const filtered = hasActionSteps
+    ? steps.filter(s => s && s.type !== "note")
+    : steps.filter(Boolean);
+
+  const keyById = new Map((hw.keys || []).map(k => [k.id, k]));
+
+  for (let i = 0; i < filtered.length; i++) {
+    const step = filtered[i];
+    const next = filtered[i + 1];
+
+    // Collapse redundant bare shift-prefix key when the immediate next step already formats "<shift> <fn>"
+    if (step.type === "key" && !step.shift && next && next.type === "key" && next.shift && next.function) {
+      const keyObj = keyById.get(step.key_id);
+      if (keyObj && keyObj.is_shift && keyObj.is_shift === next.shift) {
+        continue;
+      }
+    }
+
+    const badge = document.createElement("span");
+    badge.className = "cs-key";
+    badge.textContent = formatStepBadge(step, hw);
+
+    if (step.type === "input") {
+      badge.classList.add("cs-key-input");
+    } else if (step.type === "menu_select") {
+      badge.classList.add("cs-key-menu");
+    } else if (step.type === "note") {
+      badge.classList.add("cs-key-note");
+    } else if (step.shift && hw.shift_layers && hw.shift_layers[step.shift]) {
+      const layer = hw.shift_layers[step.shift];
+      if (layer.color) {
+        badge.style.borderColor = layer.color;
+        badge.style.boxShadow = `inset 0 -2px 0 ${layer.color}`;
+      }
+    }
+
+    container.appendChild(badge);
+  }
+}
+
+function renderCheatSheetModal(calcId) {
+  const select = document.getElementById("cheatSheetCalcSelect");
+  const content = document.getElementById("cheatSheetContent");
+  const subtitle = document.getElementById("cheatSheetModalSubtitle");
+  if (!content) return;
+
+  const targetId = (calcId && state.hardware[calcId])
+    ? calcId
+    : (state.cheatSheetCalcId && state.hardware[state.cheatSheetCalcId])
+      ? state.cheatSheetCalcId
+      : (state.activeSlots[0] || Object.keys(state.hardware)[0]);
+
+  if (!targetId || !state.hardware[targetId]) {
+    content.innerHTML = "<p>No calculator hardware loaded.</p>";
+    return;
+  }
+
+  state.cheatSheetCalcId = targetId;
+  const hw = state.hardware[targetId];
+  const calcProcs = state.procedures[targetId] || {};
+
+  if (select) {
+    select.innerHTML = "";
+    populateCalculatorSelect(select, targetId);
+  }
+
+  // Group all supported procedures by canonical category order
+  const categories = state.tasksDoc?.categories || [];
+  const tasks = state.tasksDoc?.tasks || [];
+  const byCat = new Map();
+  for (const cat of categories) byCat.set(cat.id, { category: cat, items: [] });
+
+  let totalSupported = 0;
+  for (const task of tasks) {
+    const proc = calcProcs[task.id];
+    if (!proc) continue;
+    totalSupported++;
+    if (!byCat.has(task.category)) {
+      byCat.set(task.category, {
+        category: { id: task.category, label: task.category },
+        items: []
+      });
+    }
+    byCat.get(task.category).items.push({ task, proc });
+  }
+
+  const nonEmptyGroups = [...byCat.values()].filter(g => g.items.length > 0);
+  if (subtitle) {
+    subtitle.textContent = `${hw.name} — ${totalSupported} supported procedures across ${nonEmptyGroups.length} categories`;
+  }
+
+  content.innerHTML = "";
+
+  // 1. Calculator Header (Name, Paradigm, Archetype, Shift Layers legend)
+  const header = document.createElement("div");
+  header.className = "cs-header";
+
+  const titleWrap = document.createElement("div");
+  const titleRow = document.createElement("div");
+  titleRow.className = "cs-title-row";
+
+  const nameEl = document.createElement("span");
+  nameEl.className = "cs-calc-name";
+  nameEl.textContent = hw.name;
+  titleRow.appendChild(nameEl);
+
+  if (hw.paradigm) {
+    const pBadge = document.createElement("span");
+    pBadge.className = "cs-meta-pill";
+    pBadge.textContent = hw.paradigm;
+    titleRow.appendChild(pBadge);
+  }
+  if (hw.archetype && ARCHETYPE_LABELS[hw.archetype]) {
+    const aBadge = document.createElement("span");
+    aBadge.className = "cs-meta-pill";
+    aBadge.textContent = ARCHETYPE_LABELS[hw.archetype];
+    titleRow.appendChild(aBadge);
+  }
+  const countBadge = document.createElement("span");
+  countBadge.className = "cs-meta-pill";
+  countBadge.textContent = `${totalSupported} procedures`;
+  titleRow.appendChild(countBadge);
+
+  titleWrap.appendChild(titleRow);
+
+  const subLine = document.createElement("div");
+  subLine.className = "cs-subtitle";
+  subLine.textContent = `${hw.brand || ""}${hw.summary ? ` · ${hw.summary}` : ""}`;
+  titleWrap.appendChild(subLine);
+  header.appendChild(titleWrap);
+
+  const shiftEntries = Object.entries(hw.shift_layers || {});
+  if (shiftEntries.length > 0) {
+    const legend = document.createElement("div");
+    legend.className = "cs-shift-legend";
+    const head = document.createElement("span");
+    head.className = "cs-shift-label-head";
+    head.textContent = "Shifts:";
+    legend.appendChild(head);
+
+    shiftEntries.forEach(([layerId, layer]) => {
+      const chip = document.createElement("span");
+      chip.className = "cs-shift-chip";
+      const label = layer.label || layerId;
+      chip.textContent = layer.name && layer.name.toLowerCase() !== label.toLowerCase()
+        ? `${label} (${layer.name})`
+        : label;
+      if (layer.color) chip.style.background = layer.color;
+      chip.style.color = layer.text_color || "#0f172a";
+      legend.appendChild(chip);
+    });
+    header.appendChild(legend);
+  }
+  content.appendChild(header);
+
+  // 2. Full Hidden Register Map (if defined in hardware JSON)
+  if (Array.isArray(hw.register_map) && hw.register_map.length > 0) {
+    const regSec = document.createElement("div");
+    regSec.className = "cs-registers";
+    const regHeading = document.createElement("div");
+    regHeading.className = "cs-section-heading";
+    regHeading.textContent = `Hidden Register Map (${hw.register_map.length})`;
+    regSec.appendChild(regHeading);
+
+    const regGrid = document.createElement("div");
+    regGrid.className = "cs-reg-grid";
+    hw.register_map.forEach(r => {
+      const item = document.createElement("span");
+      item.className = "cs-reg-item";
+      item.title = r.recall_hint || "";
+      const regStrong = document.createElement("strong");
+      regStrong.textContent = r.register;
+      item.append(regStrong, document.createTextNode(`: ${r.meaning}`));
+      regGrid.appendChild(item);
+    });
+    regSec.appendChild(regGrid);
+    content.appendChild(regSec);
+  }
+
+  // 3. Multi-column Procedures Grouped by Category
+  const cols = document.createElement("div");
+  cols.className = "cs-columns";
+
+  nonEmptyGroups.forEach(({ category, items }) => {
+    const block = document.createElement("section");
+    block.className = "cs-cat-block";
+
+    const catTitle = document.createElement("div");
+    catTitle.className = "cs-cat-title";
+    const titleSpan = document.createElement("span");
+    titleSpan.textContent = category.label || category.id;
+    const countSpan = document.createElement("span");
+    countSpan.className = "cs-cat-count";
+    countSpan.textContent = String(items.length);
+    catTitle.append(titleSpan, countSpan);
+    block.appendChild(catTitle);
+
+    const listEl = document.createElement("div");
+    listEl.className = "cs-proc-list";
+
+    items.forEach(({ task, proc }) => {
+      const row = document.createElement("div");
+      row.className = "cs-proc-row";
+
+      const tEl = document.createElement("span");
+      tEl.className = "cs-task-title";
+      tEl.textContent = task.title;
+
+      const arrow = document.createElement("span");
+      arrow.className = "cs-arrow";
+      arrow.textContent = "→";
+
+      const seq = document.createElement("span");
+      seq.className = "cs-seq";
+
+      const hasBranches = Array.isArray(proc.branches) && proc.branches.length > 0;
+      if (hasBranches) {
+        if (Array.isArray(proc.steps) && proc.steps.length > 0) {
+          appendCompactStepBadges(seq, proc.steps, hw);
+          const sep = document.createElement("span");
+          sep.className = "cs-branch-sep";
+          sep.textContent = "▸";
+          seq.appendChild(sep);
+        }
+        proc.branches.forEach((branch, bIdx) => {
+          if (bIdx > 0) {
+            const sep = document.createElement("span");
+            sep.className = "cs-branch-sep";
+            sep.textContent = "|";
+            seq.appendChild(sep);
+          }
+          const bTag = document.createElement("span");
+          bTag.className = "cs-branch-tag";
+          bTag.textContent = branch.label || branch.id;
+          seq.appendChild(bTag);
+          appendCompactStepBadges(seq, branch.steps || [], hw);
+        });
+      } else {
+        appendCompactStepBadges(seq, proc.steps || [], hw);
+      }
+
+      row.append(tEl, arrow, seq);
+      listEl.appendChild(row);
+    });
+
+    block.appendChild(listEl);
+    cols.appendChild(block);
+  });
+
+  content.appendChild(cols);
+
+  // 4. Compact Reference Footer
+  const footer = document.createElement("div");
+  footer.className = "cs-footer";
+  const cov = state.coverage[targetId];
+  const leftFoot = document.createElement("span");
+  leftFoot.textContent = `CalcRosetta Pocket Cheat Sheet · ${hw.name}`;
+  const rightFoot = document.createElement("span");
+  rightFoot.textContent = cov?.manual_title
+    ? `Source: ${cov.manual_title}`
+    : `${totalSupported} verified workflows`;
+  footer.append(leftFoot, rightFoot);
+  content.appendChild(footer);
+}
+
+// ==========================================================================
+// Progress Backup & Restore (Export / Import JSON)
+// ==========================================================================
+
+function countProgressStats(progressMap) {
+  let totalLessons = 0;
+  const perCalc = [];
+  if (!progressMap || typeof progressMap !== "object") {
+    return { totalLessons: 0, calcCount: 0, perCalc: [] };
+  }
+  for (const [cid, lessonMap] of Object.entries(progressMap)) {
+    if (!lessonMap || typeof lessonMap !== "object" || Array.isArray(lessonMap)) continue;
+    const count = Object.values(lessonMap).filter(v => v === true).length;
+    if (count > 0) {
+      totalLessons += count;
+      perCalc.push({
+        calcId: cid,
+        name: state.hardware[cid]?.name || cid,
+        count
+      });
+    }
+  }
+  perCalc.sort((a, b) => b.count - a.count || compareTextNatural(a.name, b.name));
+  return { totalLessons, calcCount: perCalc.length, perCalc };
+}
+
+function formatProgressCountSummary(totalLessons, calcCount) {
+  const lWord = totalLessons === 1 ? "completed lesson" : "completed lessons";
+  const cWord = calcCount === 1 ? "calculator" : "calculators";
+  return `${totalLessons} ${lWord} across ${calcCount} ${cWord}`;
+}
+
+function renderBackupModalSummary() {
+  const card = document.getElementById("backupSummaryCard");
+  if (!card) return;
+  card.innerHTML = "";
+
+  const stats = countProgressStats(state.lessonProgressByCalc);
+  const headline = document.createElement("div");
+  headline.className = "backup-summary-headline";
+  headline.textContent = stats.totalLessons > 0
+    ? `Currently saved: ${formatProgressCountSummary(stats.totalLessons, stats.calcCount)}`
+    : "Currently saved: 0 completed lessons";
+  card.appendChild(headline);
+
+  if (stats.perCalc.length > 0) {
+    const chips = document.createElement("div");
+    chips.className = "backup-summary-chips";
+    stats.perCalc.forEach(item => {
+      const chip = document.createElement("span");
+      chip.className = "backup-calc-chip";
+      chip.textContent = `${item.name}: ${item.count}`;
+      chips.appendChild(chip);
+    });
+    card.appendChild(chips);
+  }
+}
+
+function exportProgressSnapshot() {
+  saveLessonProgress();
+  saveUserPrefs();
+
+  let prefsObj = null;
+  try {
+    const rawPrefs = window.localStorage.getItem(PREFS_STORAGE_KEY);
+    prefsObj = rawPrefs ? JSON.parse(rawPrefs) : null;
+  } catch (_) {
+    prefsObj = null;
+  }
+  if (!prefsObj) {
+    prefsObj = {
+      activeSlots: state.activeSlots.slice(0, 3),
+      lessonCalcId: state.lessonCalcId,
+      viewCount: state.compareCount,
+      mode: state.appMode,
+      supportedOnlyLessons: Boolean(state.supportedOnlyLessons),
+      selectedTaskId: state.selectedTaskId,
+      selectedLessonId: state.selectedLessonId,
+      calcSortMode: state.calcSortMode
+    };
+  }
+
+  const now = new Date();
+  const pad2 = n => String(n).padStart(2, "0");
+  const stamp = `${now.getFullYear()}-${pad2(now.getMonth() + 1)}-${pad2(now.getDate())}-${pad2(now.getHours())}${pad2(now.getMinutes())}${pad2(now.getSeconds())}`;
+
+  const snapshot = {
+    schema: "calcrosetta-progress-backup-v1",
+    exported_at: now.toISOString(),
+    [LESSON_PROGRESS_STORAGE_KEY]: JSON.parse(JSON.stringify(state.lessonProgressByCalc || {})),
+    [PREFS_STORAGE_KEY]: prefsObj
+  };
+
+  const blob = new Blob([JSON.stringify(snapshot, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `calcrosetta-progress-${stamp}.json`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+  const stats = countProgressStats(snapshot[LESSON_PROGRESS_STORAGE_KEY]);
+  showToast(`Exported ${formatProgressCountSummary(stats.totalLessons, stats.calcCount)}.`);
+}
+
+async function importProgressSnapshot(file, { mode = "merge", includePrefs = true } = {}) {
+  let parsed;
+  try {
+    parsed = JSON.parse(await file.text());
+  } catch (err) {
+    showToast(`Invalid JSON file: ${err.message}`);
+    return;
+  }
+
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+    showToast("Invalid progress backup: expected a JSON object.");
+    return;
+  }
+
+  const rawProgress = parsed[LESSON_PROGRESS_STORAGE_KEY];
+  if (!rawProgress || typeof rawProgress !== "object" || Array.isArray(rawProgress)) {
+    showToast(`Invalid progress backup: missing "${LESSON_PROGRESS_STORAGE_KEY}" map.`);
+    return;
+  }
+
+  // Validate and sanitize every per-calculator lesson completion map
+  const cleanedImport = {};
+  for (const [cid, lessonMap] of Object.entries(rawProgress)) {
+    if (!cid || typeof cid !== "string") continue;
+    if (!lessonMap || typeof lessonMap !== "object" || Array.isArray(lessonMap)) {
+      showToast(`Invalid progress backup: malformed entries for "${cid}".`);
+      return;
+    }
+    const cleanMap = {};
+    for (const [lid, done] of Object.entries(lessonMap)) {
+      if (typeof lid === "string" && lid.trim() && done === true) {
+        cleanMap[lid] = true;
+      }
+    }
+    if (Object.keys(cleanMap).length > 0) {
+      cleanedImport[cid] = cleanMap;
+    }
+  }
+
+  if (mode === "replace") {
+    state.lessonProgressByCalc = cleanedImport;
+  } else {
+    const merged = JSON.parse(JSON.stringify(state.lessonProgressByCalc || {}));
+    for (const [cid, lessonMap] of Object.entries(cleanedImport)) {
+      if (!merged[cid]) merged[cid] = {};
+      Object.assign(merged[cid], lessonMap);
+    }
+    state.lessonProgressByCalc = merged;
+  }
+
+  state.lessonStepState = {};
+  saveLessonProgress();
+
+  // Optionally restore workspace preferences
+  const rawPrefs = parsed[PREFS_STORAGE_KEY];
+  if (includePrefs && rawPrefs && typeof rawPrefs === "object" && !Array.isArray(rawPrefs)) {
+    try {
+      window.localStorage.setItem(PREFS_STORAGE_KEY, JSON.stringify(rawPrefs));
+    } catch (_) {
+      // ignore storage errors
+    }
+    loadUserPrefs();
+    updateTopbarControls();
+    applyAppModeVisibility();
+    syncUrlHash();
+  }
+
+  populateLessonFilters();
+  renderSidebar();
+  renderStage();
+  renderLessonsSidebar();
+  renderLessonStage();
+  renderBackupModalSummary();
+
+  const stats = countProgressStats(cleanedImport);
+  showToast(`Restored ${formatProgressCountSummary(stats.totalLessons, stats.calcCount)}.`);
+}
+
+function clearLocalLessonProgress() {
+  state.lessonProgressByCalc = {};
+  state.lessonStepState = {};
+  saveLessonProgress();
+  renderLessonsSidebar();
+  renderLessonStage();
+  renderBackupModalSummary();
+  showToast("Cleared all local lesson completions.");
 }
 
 function showToast(msg) {

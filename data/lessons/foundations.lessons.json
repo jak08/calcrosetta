@@ -11,6 +11,9 @@
       "tags": ["data", "physics"],
       "category": "Foundations & Entry Fluency",
       "difficulty": "Beginner",
+      "calculator_notes": {
+        "hp16c": "HP-16C boots in integer mode where '.' is inactive — press f FLOAT 4 first to enter decimals in this lesson (square values with ENTER × since there is no x² key, and press DEC or HEX to return to integer mode afterward)."
+      },
       "scenario": "Whether you hold an RPN calculator (pushing operands onto the stack with ENTER) or an algebraic/MathPrint calculator (using parentheses or stacked fractions), evaluating nested expressions cleanly without retyping intermediate numbers is the #1 foundation skill. Evaluate a nested quotient and reuse your result via Ans / LASTx.",
       "steps": [
         {
@@ -27,7 +30,7 @@
           "expected_answer": 30.32,
           "tolerance": 0.03,
           "answer_format": "number",
-          "hint": "Square the current result (x²), add 15² (= 225), and take √x (or use x≷y / Ans to keep the chain alive)."
+          "hint": "Square the current result (x², or ENTER × on calculators without x²), add 15² (= 225), and take √x."
         }
       ]
     },
@@ -40,6 +43,7 @@
       "tags": ["circuits", "physics"],
       "category": "Foundations & Entry Fluency",
       "difficulty": "Beginner",
+      "exclude_calculators": ["hp16c"],
       "scenario": "A bench power supply applies V = 12.6 V across a test load drawing I = 0.00475 A (4.75 mA). Switching fluently between Fixed decimal places (FIX), Scientific notation (SCI), and Engineering multiples of 10³ (ENG) keeps circuit values readable without changing internal precision.",
       "steps": [
         {
@@ -71,6 +75,9 @@
       "tags": ["finance", "data"],
       "category": "Foundations & Entry Fluency",
       "difficulty": "Beginner",
+      "calculator_notes": {
+        "hp16c": "HP-16C boots in integer mode where '.' is inactive — press f FLOAT 4 first to enter decimals in this lesson (perform arithmetic on the stack then STO 1 / RCL 1 since HP-16C has no STO+, and press DEC or HEX to return to integer mode afterward)."
+      },
       "scenario": "You are preparing a lab equipment purchase order where each sensor module has a base price of $42.75, incurs $8.50 in flat calibration/shipping per unit, and is taxed at 7.5% (× 1.075). Use your calculator's storage memory (STO/RCL or variables) to accumulate the landed unit cost and scale it cleanly.",
       "steps": [
         {
@@ -80,7 +87,7 @@
           "tolerance": 0.02,
           "unit": "$",
           "answer_format": "number",
-          "hint": "Check (42.75 + 8.50) = 51.25, then 51.25 × 1.075 = 55.09375. On HP calculators try STO 1, 8.5 STO + 1, 1.075 STO × 1, RCL 1."
+          "hint": "Check (42.75 + 8.50) = 51.25, then 51.25 × 1.075 = 55.09375. On HP calculators try STO 1, 8.5 STO + 1, 1.075 STO × 1, RCL 1 (or compute on the stack then STO 1 on HP-16C)."
         },
         {
           "prompt": "Recall your stored landed unit cost (keeping full unrounded precision) and multiply by 14 modules to find the exact order total.",
@@ -105,7 +112,7 @@
       "scenario": "In a machine-shop layout, three imperial stock measurements combine as 3 5/8 in + 2 3/16 in − 1 1/4 in. Use your calculator's fraction entry and exact-to-decimal conversion tools (a b/c, S⇔D, FORMAT, or fraction arithmetic) to find the total length and split it into three equal pieces.",
       "steps": [
         {
-          "prompt": "Evaluate 3 5/8 + 2 3/16 − 1 1/4 and toggle to decimal inches (exact fraction is 73/16 = 4 9/16 in).",
+          "prompt": "Evaluate 3 5/8 + 2 3/16 − 1 1/4 and toggle to decimal inches.",
           "task_ids": ["trig.fractions_pfactor_gcd"],
           "expected_answer": 4.5625,
           "tolerance": 0.01,
@@ -114,13 +121,13 @@
           "hint": "Convert common sixteenths: 58/16 + 35/16 − 20/16 = 73/16 = 4.5625 in. On Casio/TI/HP-35s/Prime, use the fraction key and toggle S⇔D / ◄► / a b/c."
         },
         {
-          "prompt": "Divide that exact total length (73/16 in) into 3 equal segments and enter the decimal length of each segment (to 4 decimal places).",
+          "prompt": "Divide your exact total length from Step 1 into 3 equal segments and enter the decimal length of each segment (to 4 decimal places).",
           "task_ids": ["trig.fractions_pfactor_gcd"],
           "expected_answer": 1.5208,
           "tolerance": 0.005,
           "unit": "in",
           "answer_format": "number",
-          "hint": "Divide 4.5625 (or 73/16) by 3 to obtain 73/48 ≈ 1.52083 in."
+          "hint": "Divide your Step 1 total (73/16 = 4.5625 in) by 3 to obtain 73/48 ≈ 1.52083 in."
         }
       ]
     },
@@ -206,13 +213,13 @@
           "hint": "42 + 18/60 + 36/3600 = 42 + 0.30 + 0.01 = 42.31°. On HP calculators enter 42.1836 and run →H / →HR; on Casio/TI/HP Prime use the ° ′ ″ key."
         },
         {
-          "prompt": "Convert 42.31° into radians (confirming you know how to switch or convert between DEG and RAD modes).",
+          "prompt": "Convert your decimal-degree bearing from Step 1 into radians (confirming you know how to switch or convert between DEG and RAD modes).",
           "task_ids": ["basics.angle_modes", "trig.hms_conversion"],
           "expected_answer": 0.7384,
           "tolerance": 0.002,
           "unit": "rad",
           "answer_format": "number",
-          "hint": "Use →RAD (or multiply 42.31 by π ÷ 180) to get 0.73845 rad."
+          "hint": "Use →RAD (or multiply your decimal degrees by π ÷ 180) to get 0.73845 rad."
         }
       ]
     },

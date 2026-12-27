@@ -3099,16 +3099,19 @@ function getLessonCompatibility(lesson, calcId) {
   for (const s of lesson.steps || []) {
     for (const tid of s.task_ids || []) uniqueTasks.add(tid);
   }
+  const totalCount = uniqueTasks.size;
+  if (Array.isArray(lesson.exclude_calculators) && calcId && lesson.exclude_calculators.includes(calcId)) {
+    return { supportedCount: 0, totalCount, status: "none", excluded: true };
+  }
   const procs = state.procedures[calcId] || {};
   let supportedCount = 0;
   for (const tid of uniqueTasks) {
     if (procs[tid]) supportedCount++;
   }
-  const totalCount = uniqueTasks.size;
   const status = totalCount > 0 && supportedCount === totalCount
     ? "full"
     : (supportedCount > 0 ? "partial" : "none");
-  return { supportedCount, totalCount, status };
+  return { supportedCount, totalCount, status, excluded: false };
 }
 
 function normalizeHexToken(raw) {
@@ -3718,6 +3721,27 @@ function renderLessonStage() {
   headerTop.append(titleWrap, calcBar);
   headerCard.appendChild(headerTop);
   container.appendChild(headerCard);
+
+  // Hardware-specific calculator tip callout (data-driven via lesson.calculator_notes)
+  const calcNoteText = lesson.calculator_notes && typeof lesson.calculator_notes[calcId] === "string"
+    ? lesson.calculator_notes[calcId].trim()
+    : "";
+  if (calcNoteText) {
+    const noteBanner = document.createElement("div");
+    noteBanner.className = "lesson-calc-note-banner";
+    noteBanner.setAttribute("role", "note");
+    const icon = document.createElement("span");
+    icon.className = "lesson-calc-note-icon";
+    icon.setAttribute("aria-hidden", "true");
+    icon.textContent = "🧭";
+    const body = document.createElement("div");
+    body.className = "lesson-calc-note-text";
+    const label = document.createElement("strong");
+    label.textContent = `${hw.name} Hardware Tip: `;
+    body.append(label, document.createTextNode(calcNoteText));
+    noteBanner.append(icon, body);
+    container.appendChild(noteBanner);
+  }
 
   // Check if all steps are solved on this calculator
   const allStepsSolved = lesson.steps.every((_, idx) => getLessonStepState(lesson.id, idx, calcId).status === "correct");

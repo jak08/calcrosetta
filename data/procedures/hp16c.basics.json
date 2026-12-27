@@ -7,7 +7,7 @@
     {
       "task_id": "basics.stack_manipulation",
       "prerequisites": [
-        "HP-16C uses a 4-level RPN stack (X, Y, Z, T) plus LAST X; unlike the HP-12C/15C, the HP-16C includes BOTH R↓ and blue-shifted g R↑ (Handbook, Sec. 2, pp. 18–25)"
+        "HP-16C uses a 4-level RPN stack (X, Y, Z, T) plus LAST X; unlike the HP-12C/15C, the HP-16C includes BOTH R↓ and blue-shifted g R↑. Note: HP-16C boots in integer mode where '.' is inactive—press f FLOAT 4 (or f FLOAT . for scientific) before entering decimals, and HEX/DEC/OCT/BIN to return to integer mode (Handbook, Sec. 2 & 5, pp. 18–25, 56–59)"
       ],
       "steps": [],
       "branches": [
@@ -209,7 +209,7 @@
     {
       "task_id": "basics.storage_recall_arithmetic",
       "prerequisites": [
-        "HP-16C dynamically allocates storage registers from a shared 203-byte memory pool based on WSIZE (e.g. up to 101 registers at 16-bit, 32 directly addressable as 0–9, A–F, .0–.9, .A–.F, plus R32+ via indirect f (i); Handbook, Sec. 6, pp. 62–69)"
+        "HP-16C dynamically allocates storage registers from a shared 203-byte memory pool based on WSIZE (e.g. up to 101 registers at 16-bit, 32 directly addressable as 0–9, A–F, .0–.9, .A–.F, plus R32+ via indirect f (i)). To store/recall decimal numbers, press f FLOAT 4 first because '.' is inactive in integer mode (Handbook, Sec. 5–6, pp. 56–69)"
       ],
       "steps": [],
       "branches": [

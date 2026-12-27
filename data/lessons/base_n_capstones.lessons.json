@@ -28,7 +28,7 @@
           "hint": "Enter A7C5 in Hexadecimal (ensure unsigned or ≥ 32-bit wordsize so bit 15 isn't treated as a negative sign bit), then switch display base to DEC."
         },
         {
-          "prompt": "In HEX mode, apply the bitwise AND mask: 0xA7C5 AND 0x03F0. Enter the resulting hexadecimal value (e.g., 03C0 or 3C0).",
+          "prompt": "In HEX mode, apply the bitwise AND mask: 0xA7C5 AND 0x03F0. Enter the resulting hexadecimal value (leading zeros optional, e.g., 1A0).",
           "task_ids": [
             "base_n.bitwise_logic"
           ],
@@ -38,14 +38,14 @@
           "hint": "Bitwise AND clears every bit outside bits 9..4, leaving only the masked nibbles in hexadecimal."
         },
         {
-          "prompt": "Shift your masked result (0x03C0) right by 4 bits (>> 4, equivalent to dividing by 16 in unsigned integer math) to extract the 6-bit error code in hexadecimal.",
+          "prompt": "Shift your masked hexadecimal result from Step 2 right by 4 bits (>> 4, equivalent to dividing by 16 in unsigned integer math) to extract the 6-bit error code in hexadecimal.",
           "task_ids": [
             "base_n.bit_shift_rotate"
           ],
           "expected_answer": "3C",
           "unit": "hex",
           "answer_format": "hex",
-          "hint": "Shifting 0x03C0 right by 4 bits drops one trailing hex digit (4 bits), yielding a 2-digit hex error code (decimal 60)."
+          "hint": "Shifting the masked hex value right by 4 bits drops one trailing hex digit (4 bits), yielding a 2-digit hex error code (decimal 60)."
         }
       ]
     },
@@ -197,7 +197,7 @@
           "hint": "Evaluate ŷ(4) with your calculator's built-in forecast function (trend line is y = 9750x + 22000, so ŷ(4) = $61,000)."
         },
         {
-          "prompt": "Enter the 4-year cashflow series CF₀ = −110,000, CF₁ = 32,000, CF₂ = 41,000, CF₃ = 51,500, and CF₄ = 61,000, then compute the expansion's Net Present Value (NPV) at a 10% annual discount rate.",
+          "prompt": "Enter the 4-year cashflow series CF₀ = −110,000, CF₁ = 32,000, CF₂ = 41,000, CF₃ = 51,500, and CF₄ = your Step 2 Year-4 forecast, then compute the expansion's Net Present Value (NPV) at a 10% annual discount rate.",
           "task_ids": [
             "finance.cashflow_npv_irr"
           ],
@@ -205,7 +205,7 @@
           "tolerance": 1.0,
           "unit": "$",
           "answer_format": "number",
-          "hint": "Compute NPV = −110000 + 32000/1.1 + 41000/1.1² + 51500/1.1³ + 61000/1.1⁴ using your Cashflow NPV tool."
+          "hint": "Compute NPV = −110000 + 32000/1.1 + 41000/1.1² + 51500/1.1³ + CF₄/1.1⁴ using your Cashflow NPV tool."
         }
       ]
     }

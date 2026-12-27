@@ -99,6 +99,21 @@
               "pattern": "^[a-z0-9_-]+$"
             }
           },
+          "exclude_calculators": {
+            "type": "array",
+            "description": "Optional list of calculator IDs for which this lesson is incompatible even if its task_ids nominally overlap.",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9_-]+$"
+            }
+          },
+          "calculator_notes": {
+            "type": "object",
+            "description": "Optional map of calculator ID -> hardware-specific guidance tip rendered as a banner when that calculator is selected.",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
           "scenario": {
             "type": "string"
           },

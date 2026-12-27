@@ -103,7 +103,7 @@ body {
   position: absolute;
   top: calc(100% + 7px);
   right: 0;
-  min-width: 215px;
+  min-width: 232px;
   padding: 6px;
   border-radius: 10px;
   background: var(--panel);
@@ -2242,6 +2242,45 @@ body {
 }
 .lesson-mini-keypad-wrap {
   padding-top: 4px;
+}
+.lesson-calc-note-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  background: rgba(56, 189, 248, 0.1);
+  border: 1px solid rgba(56, 189, 248, 0.38);
+  color: #e0f2fe;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.lesson-calc-note-icon {
+  font-size: 15px;
+  line-height: 1.35;
+  flex-shrink: 0;
+}
+.lesson-calc-note-text strong {
+  color: #7dd3fc;
+}
+
+@media (max-width: 640px) {
+  .topbar {
+    padding: 10px 14px;
+    gap: 10px;
+  }
+  .subtitle {
+    display: none;
+  }
+  .modal-backdrop {
+    padding: 10px;
+  }
+  .modal-header {
+    padding: 14px 16px;
+  }
+  .modal-body {
+    padding: 14px 16px 18px;
+  }
 }
 
 /* ==========================================================================

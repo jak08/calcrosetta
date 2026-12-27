@@ -374,6 +374,26 @@ def main():
                     for tc in target_calcs:
                         if tc not in catalog_calc_ids:
                             errors.append(f"UNKNOWN target_calculators entry '{tc}' in {lessons_file} -> {lid} (not in catalog.json)")
+            exclude_calcs = lesson.get("exclude_calculators")
+            if exclude_calcs is not None:
+                if not isinstance(exclude_calcs, list) or not all(isinstance(ec, str) and ec.strip() for ec in exclude_calcs):
+                    errors.append(f"INVALID lesson.exclude_calculators in {lessons_file} -> {lid}: must be array of calculator ID strings")
+                else:
+                    for ec in exclude_calcs:
+                        if ec not in catalog_calc_ids:
+                            errors.append(f"UNKNOWN exclude_calculators entry '{ec}' in {lessons_file} -> {lid} (not in catalog.json)")
+                        if isinstance(target_calcs, list) and ec in target_calcs:
+                            errors.append(f"CONFLICTING calculator '{ec}' in both target_calculators and exclude_calculators in {lessons_file} -> {lid}")
+            calc_notes = lesson.get("calculator_notes")
+            if calc_notes is not None:
+                if not isinstance(calc_notes, dict):
+                    errors.append(f"INVALID lesson.calculator_notes in {lessons_file} -> {lid}: must be an object mapping calc_id -> tip string")
+                else:
+                    for ncid, ntext in calc_notes.items():
+                        if ncid not in catalog_calc_ids:
+                            errors.append(f"UNKNOWN calculator_notes key '{ncid}' in {lessons_file} -> {lid} (not in catalog.json)")
+                        if not isinstance(ntext, str) or not ntext.strip():
+                            errors.append(f"EMPTY calculator_notes text for '{ncid}' in {lessons_file} -> {lid}")
             lsteps = lesson.get("steps")
             if not isinstance(lsteps, list) or len(lsteps) == 0:
                 errors.append(f"INVALID lesson.steps in {lessons_file} -> {lid}: must be non-empty array")

@@ -3,21 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CalcRosetta — Modular Calculator Learning & Comparison Engine</title>
+  <title>CalcRosetta — Data-Driven Calculator Workflow Explorer &amp; Guided Lessons</title>
+  <meta name="description" content="Data-driven Rosetta Stone for comparing real calculator workflows side-by-side, mastering 58 guided lessons across 11 scientific, graphing, financial, programmer, and CAS calculators, and printing 1-page pocket cheat sheets." />
+  <meta name="theme-color" content="#0f1115" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <header class="topbar">
     <div class="brand">
-      <div class="logo">Σ</div>
+      <div class="logo" aria-hidden="true">Σ</div>
       <div>
         <h1>CalcRosetta</h1>
-        <p class="subtitle">Data-Driven Calculator Workflow Explorer & Side-by-Side Comparison</p>
+        <p class="subtitle">Calculator Workflow Explorer, Side-by-Side Comparison &amp; Guided Lessons</p>
       </div>
     </div>
     <div class="topbar-actions">
       <div class="mode-switcher" id="modeSwitcher" role="tablist" aria-label="App Mode">
-        <button type="button" class="mode-btn active" data-mode="explore" role="tab" aria-selected="true" title="Explore & compare calculator procedures side-by-side (Key: L)">
+        <button type="button" class="mode-btn active" data-mode="explore" role="tab" aria-selected="true" title="Explore &amp; compare calculator procedures side-by-side (Key: L)">
           Explore Tasks
         </button>
         <button type="button" class="mode-btn" data-mode="lessons" role="tab" aria-selected="false" title="Calculator-in-Hand Guided Lessons with real numerical scenarios (Key: L)">
@@ -44,7 +48,7 @@
           aria-label="More tools"
           aria-haspopup="menu"
           aria-expanded="false"
-          title="More tools (Copy Link, Print / PDF, Coverage, Load JSON Pack)"
+          title="More tools (Copy Link, Print / PDF, Pocket Cheat Sheet, Coverage, Export / Import Progress, Load JSON Pack)"
         >⋯</button>
         <div id="toolsMenuDropdown" class="tools-menu-dropdown hidden" role="menu" aria-label="Tools menu">
           <button type="button" id="copyLinkBtn" class="tools-menu-item" role="menuitem" title="Copy shareable link for this view">

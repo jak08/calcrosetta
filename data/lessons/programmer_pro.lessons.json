@@ -39,7 +39,7 @@
           "hint": "Bitwise AND with 0x0FF0 zeros out bits 15..12 and bits 3..0 while preserving the middle two hex digits unchanged."
         },
         {
-          "prompt": "Shift your masked value (0x07E0) right by 4 bits (>> 4) to align the 8-bit payload to bit 0, then convert the result to unsigned decimal (DEC).",
+          "prompt": "Shift your masked value from Step 2 right by 4 bits (>> 4) to align the 8-bit payload to bit 0, then convert the result to unsigned decimal (DEC).",
           "task_ids": [
             "base_n.bit_shift_rotate",
             "base_n.mode_convert"
@@ -48,7 +48,7 @@
           "tolerance": 0,
           "unit": "dec",
           "answer_format": "number",
-          "hint": "Right-shifting a hex value by 4 bits drops one trailing hex digit (0x07E0 >> 4 = 0x7E); switch to DEC to read 7×16 + 14."
+          "hint": "Right-shifting a hex value by 4 bits drops one trailing hex digit; switch to DEC to read the resulting 2-digit hex byte in base 10."
         }
       ]
     },
@@ -87,7 +87,7 @@
           "hint": "A right-justified mask of n bits equals 2^n − 1: ten consecutive 1-bits form binary 0011 1111 1111."
         },
         {
-          "prompt": "Count the total number of set 1-bits (#B popcount) in your updated 16-bit status word 0x4A14. Enter the count in decimal.",
+          "prompt": "Count the total number of set 1-bits (#B popcount) in your updated 16-bit status word from Step 1. Enter the count in decimal.",
           "task_ids": [
             "base_n.bit_manipulation"
           ],
@@ -95,7 +95,7 @@
           "tolerance": 0,
           "unit": "bits",
           "answer_format": "number",
-          "hint": "Sum the 1-bits in each hex nibble of 0x4A14: 4 (0100 → 1), A (1010 → 2), 1 (0001 → 1), and 4 (0100 → 1)."
+          "hint": "Invoke your calculator's bit-count (#B / popcount) function on the updated status word from Step 1, or sum the 1-bits in each of its four hex nibbles."
         }
       ]
     },

@@ -1,0 +1,296 @@
+{
+  "version": "1.0.0",
+  "track": "base_n_capstones",
+  "lessons": [
+    {
+      "id": "bitfield-packing-unpacking-registers",
+      "title": "Bit-Field Packing & Unpacking (Hardware Registers)",
+      "track": "base_n_capstones",
+      "tier": "Core",
+      "order": 5,
+      "tags": [
+        "cs",
+        "circuits"
+      ],
+      "category": "Base-N & Multi-Skill Capstones",
+      "difficulty": "Intermediate",
+      "scenario": "A 16-bit SPI peripheral control register packs three fields into one word: [bits 15..12: 4-bit Device ID], [bits 11..4: 8-bit Payload], and [bits 3..0: 4-bit Mode]. Pack Device ID = 11, Payload = 165, and Mode = 3 into a single 16-bit control word, then unpack the middle 8-bit payload from an incoming telemetry word 0xD7E2 using a bitmask and right shift.",
+      "steps": [
+        {
+          "prompt": "Convert Device ID = 11 and Payload = 165 from DEC to HEX, shift Device ID left by 12 bits (<< 12) and Payload left by 4 bits (<< 4), and bitwise-OR them with Mode = 0x3. Enter the packed 16-bit control word in hexadecimal.",
+          "task_ids": [
+            "base_n.mode_convert",
+            "base_n.bit_shift_rotate",
+            "base_n.bitwise_logic"
+          ],
+          "expected_answer": "BA53",
+          "unit": "hex",
+          "answer_format": "hex",
+          "hint": "11 dec = 0xB and 165 dec = 0xA5. Shifting left by 12 and 4 bits aligns each field to its nibble slot before bitwise OR combines them: (0xB << 12) | (0xA5 << 4) | 0x3."
+        },
+        {
+          "prompt": "An incoming 16-bit telemetry word reads 0xD7E2. Isolate the middle 8-bit payload field (bits 11..4) by computing 0xD7E2 AND 0x0FF0 in HEX. Enter the masked hexadecimal value.",
+          "task_ids": [
+            "base_n.bitwise_logic"
+          ],
+          "expected_answer": "7E0",
+          "unit": "hex",
+          "answer_format": "hex",
+          "hint": "Bitwise AND with 0x0FF0 zeros out bits 15..12 and bits 3..0 while preserving the middle two hex digits unchanged."
+        },
+        {
+          "prompt": "Shift your masked value (0x07E0) right by 4 bits (>> 4) to align the 8-bit payload to bit 0, then convert the result to unsigned decimal (DEC).",
+          "task_ids": [
+            "base_n.bit_shift_rotate",
+            "base_n.mode_convert"
+          ],
+          "expected_answer": 126,
+          "tolerance": 0,
+          "unit": "dec",
+          "answer_format": "number",
+          "hint": "Right-shifting a hex value by 4 bits drops one trailing hex digit (0x07E0 >> 4 = 0x7E); switch to DEC to read 7×16 + 14."
+        }
+      ]
+    },
+    {
+      "id": "bit-manipulation-masks-popcount",
+      "title": "Bit Manipulation, Masks & Popcount",
+      "track": "base_n_capstones",
+      "tier": "Core",
+      "order": 6,
+      "tags": [
+        "cs",
+        "circuits"
+      ],
+      "category": "Base-N & Multi-Skill Capstones",
+      "difficulty": "Intermediate",
+      "scenario": "A 16-bit microcontroller status word reads 0x4294 (with bit 0 as the least-significant bit and bit 15 as the most-significant bit). Enable the interrupt-ready flag at bit 11 (SB), clear the latched fault flag at bit 7 (CB), synthesize a 10-bit right-justified mask (MASKR), and count the active 1-bits (#B popcount) in the updated register.",
+      "steps": [
+        {
+          "prompt": "Starting from 0x4294 in 16-bit HEX mode, set bit 11 (SB 11) and clear bit 7 (CB 7). Enter the resulting 16-bit status word in hexadecimal.",
+          "task_ids": [
+            "base_n.bit_manipulation"
+          ],
+          "expected_answer": "4A14",
+          "unit": "hex",
+          "answer_format": "hex",
+          "hint": "Setting bit 11 adds 0x0800 (turning the 2 nibble into A), and clearing bit 7 subtracts 0x0080 (turning the 9 nibble into 1)."
+        },
+        {
+          "prompt": "Generate a 10-bit right-justified bitmask (MASKR with n = 10, setting bits 9..0 to 1) in 16-bit HEX mode. Enter the hexadecimal mask value.",
+          "task_ids": [
+            "base_n.bit_masks"
+          ],
+          "expected_answer": "3FF",
+          "unit": "hex",
+          "answer_format": "hex",
+          "hint": "A right-justified mask of n bits equals 2^n − 1: ten consecutive 1-bits form binary 0011 1111 1111."
+        },
+        {
+          "prompt": "Count the total number of set 1-bits (#B popcount) in your updated 16-bit status word 0x4A14. Enter the count in decimal.",
+          "task_ids": [
+            "base_n.bit_manipulation"
+          ],
+          "expected_answer": 5,
+          "tolerance": 0,
+          "unit": "bits",
+          "answer_format": "number",
+          "hint": "Sum the 1-bits in each hex nibble of 0x4A14: 4 (0100 → 1), A (1010 → 2), 1 (0001 → 1), and 4 (0100 → 1)."
+        }
+      ]
+    },
+    {
+      "id": "arithmetic-vs-logical-shifts-overflow",
+      "title": "Arithmetic vs. Logical Shifts & Signed Overflow",
+      "track": "base_n_capstones",
+      "tier": "Applied",
+      "order": 7,
+      "tags": [
+        "cs"
+      ],
+      "category": "Base-N & Multi-Skill Capstones",
+      "difficulty": "Intermediate",
+      "scenario": "Fixed-width two's-complement CPUs distinguish Arithmetic Shift Right (ASR, which preserves the sign bit for signed division by powers of 2) from Logical Shift Right (SR, which shifts 0s into the most-significant bit). Working in 8-bit Signed Two's-Complement mode (WSIZE = 8, range −128 to +127), compare ASR and SR on −48 (0xD0), then observe signed overflow wrapping and the out-of-range flag (G) on 100 + 50.",
+      "steps": [
+        {
+          "prompt": "Configure 8-bit Signed Two's-Complement mode (WSIZE = 8, 2's). Enter −48 (0xD0) and perform an Arithmetic Shift Right (ASR) by 2 bits. Enter the resulting signed decimal value.",
+          "task_ids": [
+            "base_n.word_size_sign",
+            "base_n.bit_shift_rotate"
+          ],
+          "expected_answer": -12,
+          "tolerance": 0,
+          "unit": "dec",
+          "answer_format": "number",
+          "hint": "Each ASR replicates sign bit 7, effectively dividing a signed two's-complement integer by 2: −48 → −24 → −12 (0xD0 → 0xE8 → 0xF4)."
+        },
+        {
+          "prompt": "Re-enter −48 (0xD0) in 8-bit mode and perform a Logical Shift Right (SR) by 2 bits (zero-filling the top two bits). Enter the resulting hexadecimal value.",
+          "task_ids": [
+            "base_n.bit_shift_rotate"
+          ],
+          "expected_answer": "34",
+          "unit": "hex",
+          "answer_format": "hex",
+          "hint": "Logical SR shifts 0s into the high bits instead of copying the sign bit: binary 1101 0000 shifted right twice becomes 0011 0100."
+        },
+        {
+          "prompt": "In 8-bit Signed Two's-Complement DEC mode, add 100 + 50. The sum exceeds +127, setting the out-of-range/overflow status flag (G) and wrapping modulo 256. Enter the wrapped signed decimal result displayed (then inspect/clear the overflow flag).",
+          "task_ids": [
+            "base_n.word_size_sign",
+            "base_n.status_flags"
+          ],
+          "expected_answer": -106,
+          "tolerance": 0,
+          "unit": "dec",
+          "answer_format": "number",
+          "hint": "100 + 50 = 150 (0x96), which sets bit 7 and triggers signed overflow; in 8-bit two's-complement, 150 wraps to 150 − 256 = −106."
+        }
+      ]
+    },
+    {
+      "id": "double-word-math-memory-alignment",
+      "title": "Double-Word Arithmetic & Memory Alignment",
+      "track": "base_n_capstones",
+      "tier": "Applied",
+      "order": 8,
+      "tags": [
+        "cs"
+      ],
+      "category": "Base-N & Multi-Skill Capstones",
+      "difficulty": "Intermediate",
+      "scenario": "On a 16-bit unsigned architecture (WSIZE = 16, UNSGN), multiplying two large 16-bit integers overflows a single register unless you use double-word multiplication (DBL×) to preserve the full 32-bit product. Afterward, a flash storage driver writes to raw byte address 50,000 across 512-byte sectors and needs both the sector index and the intra-sector byte offset.",
+      "steps": [
+        {
+          "prompt": "Set 16-bit Unsigned mode (WSIZE = 16, UNSGN) and compute the full 32-bit unsigned double-word product of 0x9C40 (40,000) × 0x1388 (5,000) without truncation. Enter the complete 32-bit product in hexadecimal.",
+          "task_ids": [
+            "base_n.word_size_sign",
+            "base_n.double_math_remainder"
+          ],
+          "expected_answer": "BEBC200",
+          "unit": "hex",
+          "answer_format": "hex",
+          "hint": "40,000 × 5,000 = 200,000,000. On double-word calculators (DBL×), concatenate the upper 16-bit word (0x0BEB) and lower 16-bit word (0xC200) into one 32-bit hex value."
+        },
+        {
+          "prompt": "A firmware logger writes to raw byte address 50,000 inside flash memory divided into 512-byte sectors. Compute the integer remainder (RMD / MOD) of 50,000 ÷ 512 to find the exact byte offset within the sector.",
+          "task_ids": [
+            "base_n.double_math_remainder"
+          ],
+          "expected_answer": 336,
+          "tolerance": 0,
+          "unit": "bytes",
+          "answer_format": "number",
+          "hint": "Use integer remainder (RMD / IREM / MOD) with dividend 50,000 and divisor 512 (note 512 = 2^9, so the offset is also the lowest 9 bits of 50,000)."
+        },
+        {
+          "prompt": "Compute the truncating integer quotient of 50,000 ÷ 512 to determine the zero-based flash sector number containing byte address 50,000.",
+          "task_ids": [
+            "base_n.double_math_remainder"
+          ],
+          "expected_answer": 97,
+          "tolerance": 0,
+          "unit": "sector",
+          "answer_format": "number",
+          "hint": "Integer division discards the remainder: 50,000 = 97 × 512 + 336, placing byte 50,000 inside sector 97."
+        }
+      ]
+    },
+    {
+      "id": "ieee754-float-encoding-decoding",
+      "title": "IEEE-754 Single-Precision Float Encoding & Decoding",
+      "track": "base_n_capstones",
+      "tier": "Applied",
+      "order": 9,
+      "tags": [
+        "cs"
+      ],
+      "category": "Base-N & Multi-Skill Capstones",
+      "difficulty": "Advanced",
+      "scenario": "Embedded telemetry streams exchange real numbers as 32-bit IEEE-754 single-precision (binary32) words formatted as [1-bit sign s | 8-bit biased exponent e (bias 127) | 23-bit fraction f], representing (−1)^s × (1.f)_2 × 2^(e−127). Decode an incoming 32-bit calibration word and encode two sensor readings into their exact IEEE-754 hex representations.",
+      "steps": [
+        {
+          "prompt": "Decode the 32-bit IEEE-754 single-precision hex word 0xC1480000 into its exact decimal floating-point value.",
+          "task_ids": [
+            "base_n.ieee754_to_float"
+          ],
+          "expected_answer": -12.5,
+          "tolerance": 0.001,
+          "unit": "dec",
+          "answer_format": "number",
+          "hint": "0xC1480000 has sign bit s = 1 (negative), biased exponent e = 0x82 = 130 (unbiased +3), and mantissa 1.1001_2 = 1.5625, giving −1.5625 × 2^3."
+        },
+        {
+          "prompt": "Encode the decimal sensor temperature 27.75 into its exact 32-bit IEEE-754 single-precision hexadecimal word.",
+          "task_ids": [
+            "base_n.float_to_ieee754"
+          ],
+          "expected_answer": "41DE0000",
+          "unit": "hex",
+          "answer_format": "hex",
+          "hint": "27.75 = 11011.11_2 = 1.101111_2 × 2^4, so s = 0, biased exponent e = 127 + 4 = 131 (0x83), and the 23-bit fraction starts with 101111."
+        },
+        {
+          "prompt": "Encode the negative voltage offset −0.375 into its exact 32-bit IEEE-754 single-precision hexadecimal word.",
+          "task_ids": [
+            "base_n.float_to_ieee754"
+          ],
+          "expected_answer": "BEC00000",
+          "unit": "hex",
+          "answer_format": "hex",
+          "hint": "−0.375 = −3/8 = −1.5 × 2^(−2), so s = 1, biased exponent e = 127 − 2 = 125 (0x7D), and fraction f = 0.5 (MSB of fraction = 1)."
+        }
+      ]
+    },
+    {
+      "id": "hp16c-signature-float-hex-64bit-windows",
+      "title": "HP-16C Signature: FLOAT ↔ HEX Switching & 64-Bit Windows",
+      "track": "base_n_capstones",
+      "tier": "Capstone",
+      "order": 10,
+      "tags": [
+        "cs"
+      ],
+      "category": "Base-N & Multi-Skill Capstones",
+      "difficulty": "Advanced",
+      "target_calculators": [
+        "hp16c"
+      ],
+      "scenario": "Combine three signature HP-16C workflows in one capstone: drop into 56-bit decimal FLOAT mode to compute an ADC voltage scaling factor, switch back to 64-bit unsigned HEX mode and pan across 8-digit LCD windows (g < / f WINDOW) to read a 48-bit address sum, and chain Carry (Flag 4 / C) with the classic 0 g RLC + idiom for split multi-word addition.",
+      "steps": [
+        {
+          "prompt": "Switch into Floating-Point mode (f FLOAT 4) and compute the 12-bit ADC step size for a 5,000 mV reference: 5000 ÷ 4096. Enter the scaling factor in mV/LSB (rounded to 4 decimal places).",
+          "task_ids": [
+            "base_n.float_switch"
+          ],
+          "expected_answer": 1.2207,
+          "tolerance": 0.001,
+          "unit": "mV/LSB",
+          "answer_format": "number",
+          "hint": "Use f FLOAT 4 to enter decimal floating-point mode before dividing 5000 by 4096 (integer DEC mode would truncate 5000 ÷ 4096 to 1)."
+        },
+        {
+          "prompt": "Switch back to HEX integer mode, set 64-bit Unsigned word size (0 f WSIZE, f UNSGN), and add 0x1A2B90000000 + 0x05D48000007A. Use window scrolling (g < or f WINDOW 1) to read the upper window past the 8-digit LCD and enter the full 12-digit hex sum.",
+          "task_ids": [
+            "base_n.float_switch",
+            "base_n.window_scroll"
+          ],
+          "expected_answer": "20001000007A",
+          "unit": "hex",
+          "answer_format": "hex",
+          "hint": "Window 0 shows the rightmost 8 hex digits (.1000007A with a leading dot); pan left with g < (or f WINDOW 1) to read Window 1 (2000), which incremented via carry from the low 32 bits."
+        },
+        {
+          "prompt": "Set 32-bit Unsigned HEX mode (32 f WSIZE, f UNSGN) to perform a carry-chained 64-bit addition split into (High:Low) 32-bit words: (0x00001234 : 0xF0000010) + (0x00000005 : 0x20000008). Add the low words first (setting Carry C), then add the high words plus Carry via 0 g RLC +. Enter the resulting High 32-bit word in hexadecimal.",
+          "task_ids": [
+            "base_n.multiword_math"
+          ],
+          "expected_answer": "123A",
+          "unit": "hex",
+          "answer_format": "hex",
+          "hint": "Adding the low 32-bit words 0xF0000010 + 0x20000008 wraps to 0x10000018 and lights Carry (C = 1). Rotating 0 left through Carry (0 g RLC +) adds that 1 to 0x1234 + 0x0005."
+        }
+      ]
+    }
+  ]
+}

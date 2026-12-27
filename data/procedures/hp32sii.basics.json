@@ -1,0 +1,493 @@
+{
+  "calculator_id": "hp32sii",
+  "pack_name": "Basics, Stack, Display Formats, Variables & Memory",
+  "source": "HP 32SII RPN Scientific Calculator Owner's Manual (Ed. 5, Ch. 1–3, pp. 1–1 to 3–7)",
+  "procedures": [
+    {
+      "task_id": "basics.stack_manipulation",
+      "prerequisites": [
+        "Values loaded in the 4-level RPN operational stack (X, Y, Z, T)."
+      ],
+      "result_state": {
+        "Stack (X, Y, Z, T)": "Registers swapped, rolled, or prior X recovered from LASTx"
+      },
+      "hidden_registers_used": [
+        "LASTx"
+      ],
+      "notes": "The HP-32SII has a 1-line display showing only the X-register; rolling with R↓ / ↱ R↑ lets you inspect Y, Z, and T without losing values (pp. 2–1 to 2–10).",
+      "steps": [],
+      "branches": [
+        {
+          "id": "swap_xy",
+          "label": "Swap X and Y (x≷y)",
+          "description": "Exchange the X- and Y-registers to fix non-commutative operand order (−, ÷, yˣ, %CHG) (p. 2–4).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "SWAP",
+              "explain": "Press x≷y to exchange X and Y without affecting Z or T (p. 2–4).",
+              "lcd_preview": "12.0000"
+            }
+          ]
+        },
+        {
+          "id": "roll_stack",
+          "label": "Roll Stack Down (R↓) or Up (↱ R↑)",
+          "description": "Cycle all four stack registers X → T → Z → Y → X (or reverse) to review or reorder values (p. 2–3).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "RDOWN",
+              "explain": "Press R↓ to roll the stack down (Y moves into X; old X wraps to T) (p. 2–3).",
+              "lcd_preview": "8.0000"
+            },
+            {
+              "type": "key",
+              "key_id": "SHIFT_R",
+              "shift": "right",
+              "explain": "Press blue right-shift ↱ to access R↑ (roll up) (p. 2–3).",
+              "lcd_preview": "↱ 8.0000"
+            },
+            {
+              "type": "key",
+              "key_id": "RDOWN",
+              "shift": "right",
+              "function": "R↑",
+              "explain": "Press R↓ (↱ R↑) to roll the stack back up (T moves into X) (p. 2–3).",
+              "lcd_preview": "12.0000"
+            }
+          ]
+        },
+        {
+          "id": "recall_lastx",
+          "label": "Recover Prior X (↰ LASTx) & Clear X (C)",
+          "description": "Recall the previous X argument after a calculation or clear X to zero without lifting the stack (pp. 2–2, 2–8).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "C_ON",
+              "explain": "Press C (or ↰ CLEAR {x}) to clear X to 0.0000 and disable stack lift for the next entry (p. 2–2).",
+              "lcd_preview": "0.0000"
+            },
+            {
+              "type": "key",
+              "key_id": "SHIFT_L",
+              "shift": "left",
+              "explain": "Press orange left-shift ↰ for LASTx (p. 2–8).",
+              "lcd_preview": "↰ 0.0000"
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "shift": "left",
+              "function": "LASTx",
+              "explain": "Press ENTER (↰ LASTx) to push the previous X operand back into the display (p. 2–8).",
+              "lcd_preview": "3.1416"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "basics.display_formats",
+      "prerequisites": [
+        "Calculator in Run mode (decimal base)."
+      ],
+      "result_state": {
+        "Display Format": "Fixed, Scientific, Engineering, or ALL precision active (internal 12-digit precision preserved)"
+      },
+      "hidden_registers_used": [],
+      "notes": "Numbers are always stored to 12 digits (15 intermediate guard digits) regardless of display rounding. For 10 or 11 decimal places after FX/SC/EN, press '.' then 0 or 1 (pp. 1–14 to 1–16).",
+      "steps": [],
+      "branches": [
+        {
+          "id": "disp_fix_sci_eng",
+          "label": "Set FIX / SCI / ENG / ALL (↰ DISP)",
+          "description": "Choose Fixed, Scientific, Engineering, or ALL floating format from the DISP menu (pp. 1–15 to 1–16).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "SHIFT_L",
+              "shift": "left",
+              "explain": "Press orange left-shift ↰ to open the DISP menu (p. 1–15).",
+              "lcd_preview": "↰ 123.4568"
+            },
+            {
+              "type": "key",
+              "key_id": "EEX",
+              "shift": "left",
+              "function": "DISP",
+              "explain": "Press E (↰ DISP) to show FX SC EN ALL across the top menu keys (p. 1–15).",
+              "lcd_preview": "FX SC EN ALL"
+            },
+            {
+              "type": "menu_select",
+              "menu_row": [
+                "FX",
+                "SC",
+                "EN",
+                "ALL",
+                "",
+                ""
+              ],
+              "menu_index": 0,
+              "explain": "Press √x for {FX}, eˣ for {SC}, LN for {EN}, or yˣ for {ALL} (p. 1–15).",
+              "lcd_preview": "FIX _",
+              "key_id": "SQRT",
+              "menu_label": "FX (or SC / EN / ALL)"
+            },
+            {
+              "type": "input",
+              "label": "Digits (0–9, or .0 / .1 for 10–11)",
+              "explain": "Enter the digit count (skip if {ALL} was selected) to apply the format immediately (p. 1–15).",
+              "lcd_preview": "123.4568"
+            }
+          ]
+        },
+        {
+          "id": "show_full_digits",
+          "label": "Preview All 12 Significant Digits (↱ SHOW)",
+          "description": "Temporarily display the full 12-digit internal mantissa without altering the display format (p. 1–16).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "SHIFT_R",
+              "shift": "right",
+              "explain": "Press blue right-shift ↱ for SHOW (p. 1–16).",
+              "lcd_preview": "↱ 3.1416"
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "shift": "right",
+              "function": "SHOW",
+              "explain": "Press and hold ENTER (↱ SHOW) to inspect all 12 stored digits (p. 1–16).",
+              "lcd_preview": "3.14159265359"
+            }
+          ]
+        },
+        {
+          "id": "radix_mark",
+          "label": "Switch Decimal Period / Comma (↰ MODES)",
+          "description": "Swap '.' and ',' as the decimal radix mark and thousands separator (p. 1–14).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "SHIFT_L",
+              "shift": "left",
+              "explain": "Press ↰ then +/- (↰ MODES) to open the MODES menu (p. 1–14).",
+              "lcd_preview": "↰ 1,000.0000"
+            },
+            {
+              "type": "key",
+              "key_id": "CHS",
+              "shift": "left",
+              "function": "MODES",
+              "explain": "Display DG RD GR . , on the 1-line menu bar (pp. 1–6, 1–14).",
+              "lcd_preview": "DG RD GR . ,"
+            },
+            {
+              "type": "menu_select",
+              "menu_row": [
+                "DG",
+                "RD",
+                "GR",
+                ".",
+                ",",
+                ""
+              ],
+              "menu_index": 3,
+              "explain": "Press yˣ for {.} (US period decimal) or 1/x for {,} (European comma decimal) (p. 1–14).",
+              "lcd_preview": "1,000.0000",
+              "key_id": "YX",
+              "menu_label": ". (or ,)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "basics.angle_modes",
+      "prerequisites": [
+        "Calculator in Run mode."
+      ],
+      "result_state": {
+        "Angle Mode": "Degrees (no annunciator), Radians (RAD), or Grads (GRAD) selected"
+      },
+      "hidden_registers_used": [],
+      "notes": "Changing angular mode affects subsequent trig and polar/rectangular operations; it does not convert a number already in X (use ↰ →DEG / ↱ →RAD for conversion) (p. 4–3).",
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "SHIFT_L",
+          "shift": "left",
+          "explain": "Press orange left-shift ↰ for MODES (p. 4–3).",
+          "lcd_preview": "↰ 0.0000"
+        },
+        {
+          "type": "key",
+          "key_id": "CHS",
+          "shift": "left",
+          "function": "MODES",
+          "explain": "Press +/- (↰ MODES) to display DG RD GR . , (pp. 1–6, 4–3).",
+          "lcd_preview": "DG RD GR . ,"
+        }
+      ],
+      "branches": [
+        {
+          "id": "deg_mode",
+          "label": "Degrees Mode ({DG})",
+          "description": "Set decimal Degrees mode (360° per circle; no annunciator) (p. 4–3).",
+          "steps": [
+            {
+              "type": "menu_select",
+              "menu_row": [
+                "DG",
+                "RD",
+                "GR",
+                ".",
+                ",",
+                ""
+              ],
+              "menu_index": 0,
+              "explain": "Press √x ({DG}) to activate Degrees mode (p. 4–3).",
+              "lcd_preview": "0.0000",
+              "key_id": "SQRT",
+              "menu_label": "DG"
+            }
+          ]
+        },
+        {
+          "id": "rad_mode",
+          "label": "Radians Mode ({RD})",
+          "description": "Set Radians mode (2π rad per circle; RAD annunciator lights) (p. 4–3).",
+          "steps": [
+            {
+              "type": "menu_select",
+              "menu_row": [
+                "DG",
+                "RD",
+                "GR",
+                ".",
+                ",",
+                ""
+              ],
+              "menu_index": 1,
+              "explain": "Press eˣ ({RD}) to activate Radians mode (RAD annunciator appears) (p. 4–3).",
+              "lcd_preview": "RAD  0.0000",
+              "key_id": "EXP",
+              "menu_label": "RD"
+            }
+          ]
+        },
+        {
+          "id": "grad_mode",
+          "label": "Grads Mode ({GR})",
+          "description": "Set Grads mode (400 grads per circle; GRAD annunciator lights) (p. 4–3).",
+          "steps": [
+            {
+              "type": "menu_select",
+              "menu_row": [
+                "DG",
+                "RD",
+                "GR",
+                ".",
+                ",",
+                ""
+              ],
+              "menu_index": 2,
+              "explain": "Press LN ({GR}) to activate Grads mode (GRAD annunciator appears) (p. 4–3).",
+              "lcd_preview": "GRAD 0.0000",
+              "key_id": "LN",
+              "menu_label": "GR"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "basics.storage_recall_arithmetic",
+      "prerequisites": [
+        "Operand present in the X-register."
+      ],
+      "result_state": {
+        "Variables A–Z": "Variable stored, recalled, viewed, exchanged, or updated via direct STO/RCL arithmetic"
+      },
+      "hidden_registers_used": [
+        "A–Z",
+        "i / (i)"
+      ],
+      "notes": "Variables A–Z are auto-activated whenever the A..Z annunciator prompts for a letter. Variables X, Y, Z, and T are distinct from the 4-level RPN stack. Both STO arithmetic and RCL arithmetic are supported natively (pp. 3–1 to 3–7).",
+      "steps": [],
+      "branches": [
+        {
+          "id": "store_recall_view",
+          "label": "Store (STO), Recall (RCL), View (↱ VIEW) & Swap (↱ x≷)",
+          "description": "Save X to variable A–Z (or i), recall it, peek without touching the stack, or exchange X with a variable (pp. 3–1 to 3–6).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "STO",
+              "explain": "Press STO (displays 'STO _' with A..Z annunciator active) (p. 3–2).",
+              "lcd_preview": "A..Z STO _"
+            },
+            {
+              "type": "key",
+              "key_id": "SQRT",
+              "shift": "alpha",
+              "function": "A",
+              "explain": "Press a letter key (e.g., √x for A) to copy X into variable A (use RCL A to recall, ↱ VIEW A to peek, or ↱ x≷ A to swap) (pp. 3–2, 3–6).",
+              "lcd_preview": "6.0225E23"
+            }
+          ]
+        },
+        {
+          "id": "sto_arithmetic",
+          "label": "Storage Arithmetic (STO +, −, ×, ÷ var)",
+          "description": "Accumulate or update a variable in place (var ← var op X) without disturbing the stack (p. 3–4).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "STO",
+              "explain": "With the increment in X, press STO (p. 3–4).",
+              "lcd_preview": "A..Z STO _"
+            },
+            {
+              "type": "key",
+              "key_id": "ADD",
+              "explain": "Press +, −, ×, or ÷ to select storage arithmetic (p. 3–4).",
+              "lcd_preview": "A..Z STO+_"
+            },
+            {
+              "type": "key",
+              "key_id": "SQRT",
+              "shift": "alpha",
+              "function": "A",
+              "explain": "Press the target variable letter (e.g., A) to compute A ← A + X while leaving the stack intact (p. 3–4).",
+              "lcd_preview": "3.0000"
+            }
+          ]
+        },
+        {
+          "id": "rcl_arithmetic",
+          "label": "Recall Arithmetic (RCL +, −, ×, ÷ var)",
+          "description": "Compute X ← X op var directly in X without lifting the stack (saves program bytes too) (p. 3–5).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "RCL",
+              "explain": "With the first operand in X, press RCL (p. 3–5).",
+              "lcd_preview": "A..Z RCL _"
+            },
+            {
+              "type": "key",
+              "key_id": "DIV",
+              "explain": "Press +, −, ×, or ÷ to select recall arithmetic (p. 3–5).",
+              "lcd_preview": "A..Z RCL÷_"
+            },
+            {
+              "type": "key",
+              "key_id": "SQRT",
+              "shift": "alpha",
+              "function": "A",
+              "explain": "Press the variable letter (e.g., A) to replace X with X ÷ A without altering Y, Z, T, or A (p. 3–5).",
+              "lcd_preview": "0.2500"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "basics.memory_allocation",
+      "prerequisites": [
+        "Calculator in Run mode."
+      ],
+      "result_state": {
+        "Memory (384 Bytes)": "Free bytes checked, VAR/PGM catalogs browsed, or selected memory cleared"
+      },
+      "hidden_registers_used": [
+        "A–Z"
+      ],
+      "notes": "The HP-32SII dynamically shares 384 bytes of continuous memory across non-zero variables, equations, statistics registers (48 bytes when allocated), and program lines—no manual register partitioning is needed (pp. 1–20, 3–3).",
+      "steps": [],
+      "branches": [
+        {
+          "id": "check_mem_and_catalogs",
+          "label": "Inspect Free Memory & VAR/PGM Catalogs (↰ MEM)",
+          "description": "View remaining bytes and scroll non-zero variables or program labels (pp. 1–20, 3–3).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "SHIFT_L",
+              "shift": "left",
+              "explain": "Press ↰ then x≷y (↰ MEM) to show available bytes plus {VAR} and {PGM} catalogs (p. 1–20).",
+              "lcd_preview": "↰ 0.0000"
+            },
+            {
+              "type": "key",
+              "key_id": "SWAP",
+              "shift": "left",
+              "function": "MEM",
+              "explain": "Read available bytes on the left (out of 384.0 bytes max) (p. 1–20).",
+              "lcd_preview": "384.0 VAR PGM"
+            },
+            {
+              "type": "menu_select",
+              "menu_row": [
+                "384.0",
+                "",
+                "",
+                "VAR",
+                "",
+                "PGM"
+              ],
+              "menu_index": 3,
+              "explain": "Press yˣ ({VAR}) or Σ+ ({PGM}), scroll with ↰ ▼ / ↰ ▲, delete an entry with ↰ CLEAR, and exit with C (pp. 1–20, 3–3).",
+              "lcd_preview": "A=6.0225E23",
+              "key_id": "YX",
+              "menu_label": "VAR (or PGM)"
+            }
+          ]
+        },
+        {
+          "id": "clear_menu",
+          "label": "Clear X, Variables, All Memory, or Stats (↰ CLEAR)",
+          "description": "Use the CLEAR menu to wipe variables ({VARS}), statistics ({Σ}), or all user memory ({ALL}) (pp. 1–4, 1–20).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "SHIFT_L",
+              "shift": "left",
+              "explain": "Press ↰ then ← (↰ CLEAR) to open the CLEAR menu (p. 1–4).",
+              "lcd_preview": "↰ 0.0000"
+            },
+            {
+              "type": "key",
+              "key_id": "BACK",
+              "shift": "left",
+              "function": "CLEAR",
+              "explain": "Displays {x} {VARS} {ALL} {Σ} (p. 1–4).",
+              "lcd_preview": "x VARS ALL Σ"
+            },
+            {
+              "type": "menu_select",
+              "menu_row": [
+                "x",
+                "VARS",
+                "",
+                "ALL",
+                "",
+                "Σ"
+              ],
+              "menu_index": 1,
+              "explain": "Select {x}, {VARS}, {ALL} (prompts CLR ALL? {Y}/{N}), or {Σ} to clear statistics registers (pp. 1–4, 1–20).",
+              "lcd_preview": "0.0000",
+              "key_id": "EXP",
+              "menu_label": "VARS (or ALL / Σ)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

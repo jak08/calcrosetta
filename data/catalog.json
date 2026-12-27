@@ -223,6 +223,16 @@
         "data/procedures/fxcg100.finance.json",
         "data/procedures/fxcg100.base_n_prog.json"
       ]
+    },
+    {
+      "id": "hp32sii",
+      "hardware_file": "data/hardware/hp32sii.hardware.json",
+      "coverage_file": "data/coverage/hp32sii.coverage.json",
+      "procedure_files": [
+        "data/procedures/hp32sii.basics.json",
+        "data/procedures/hp32sii.trig.json",
+        "data/procedures/hp32sii.complex_vectors.json"
+      ]
     }
   ]
 }

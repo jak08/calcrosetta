@@ -1,0 +1,459 @@
+{
+  "calculator_id": "hp32sii",
+  "pack_name": "Complex Stack Operations, Coordinate Conversions & 2D/N-D Vectors",
+  "source": "HP 32SII RPN Scientific Calculator Owner's Manual (Ed. 5, Ch. 4 pp. 4–7 to 4–9, Ch. 9 pp. 9–1 to 9–7, Ch. 11 pp. 11–11 to 11–13)",
+  "procedures": [
+    {
+      "task_id": "complex.enter_and_inspect",
+      "prerequisites": [
+        "No special Complex mode needed—complex numbers use pairs of real stack registers (Y = Im, X = Re)."
+      ],
+      "result_state": {
+        "Complex Stack (Y, X)": "Real part in X (displayed), imaginary part in Y (inspect with x≷y)"
+      },
+      "hidden_registers_used": [
+        "LASTx"
+      ],
+      "notes": "Always enter the imaginary part first (Y), then ENTER, then the real part (X). Prefix unary complex functions (+/−, 1/x, LN, eˣ, SIN, COS, TAN) with ↰ CMPLX (STO key) (pp. 9–1 to 9–3).",
+      "steps": [
+        {
+          "type": "input",
+          "label": "Imaginary part b (e.g., 3)",
+          "explain": "Enter the imaginary part b first so it lifts into Y (p. 9–1).",
+          "lcd_preview": "3_"
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "explain": "Press ENTER to move the imaginary part into Y (p. 9–1).",
+          "lcd_preview": "3.0000"
+        },
+        {
+          "type": "input",
+          "label": "Real part a (e.g., 2)",
+          "explain": "Enter the real part a into X — stack now holds z = 2 + 3i (p. 9–1).",
+          "lcd_preview": "2_"
+        }
+      ],
+      "branches": [
+        {
+          "id": "inspect_re_im",
+          "label": "Inspect Imaginary Part (x≷y)",
+          "description": "Toggle between real part (X) and imaginary part (Y) on the 1-line display (p. 9–2).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "SWAP",
+              "explain": "Press x≷y to view the imaginary part (press x≷y again to restore Re in X, Im in Y) (p. 9–2).",
+              "lcd_preview": "3.0000"
+            }
+          ]
+        },
+        {
+          "id": "unary_cmplx_fn",
+          "label": "Apply Unary Complex Function (↰ CMPLX + 1/x, LN, eˣ, SIN…)",
+          "description": "Evaluate −z, 1/z, ln(z), e^z, sin(z), cos(z), or tan(z) on (Y, X) (p. 9–3).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "SHIFT_L",
+              "shift": "left",
+              "explain": "Press orange left-shift ↰ for CMPLX (p. 9–3).",
+              "lcd_preview": "↰ 2"
+            },
+            {
+              "type": "key",
+              "key_id": "STO",
+              "shift": "left",
+              "function": "CMPLX",
+              "explain": "Press STO (↰ CMPLX) to arm complex execution (p. 9–3).",
+              "lcd_preview": "CMPLX 2.0000"
+            },
+            {
+              "type": "key",
+              "key_id": "SIN",
+              "explain": "Press SIN (or COS, TAN, 1/x, LN, eˣ, +/−); real result appears in X, press x≷y for Im (p. 9–3).",
+              "lcd_preview": "9.1545"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "complex.arithmetic",
+      "prerequisites": [
+        "Two complex numbers z₁ = x₁ + iy₁ and z₂ = x₂ + iy₂ ready."
+      ],
+      "result_state": {
+        "Stack (T, Z, Y, X)": "Result Re in X, Im in Y (first operand z₁ replicated in Z and T)"
+      },
+      "hidden_registers_used": [
+        "LASTx"
+      ],
+      "notes": "Two-complex-number operations consume all four stack levels: T=y₁, Z=x₁, Y=y₂, X=x₂. Supported binary operators after ↰ CMPLX are +, −, ×, ÷, and yˣ (z₁^z₂) (pp. 9–2, 9–4).",
+      "steps": [
+        {
+          "type": "input",
+          "label": "y₁ ENTER x₁ ENTER (e.g., 4 ENTER 2 ENTER)",
+          "explain": "Load z₁ = x₁ + iy₁ with imaginary part first, pressing ENTER after both y₁ and x₁ (p. 9–4).",
+          "lcd_preview": "2.0000"
+        },
+        {
+          "type": "input",
+          "label": "y₂ ENTER x₂ (e.g., 5 ENTER 3)",
+          "explain": "Load z₂ = x₂ + iy₂ into Y and X (now T=4, Z=2, Y=5, X=3) (pp. 9–1, 9–4).",
+          "lcd_preview": "3_"
+        },
+        {
+          "type": "key",
+          "key_id": "SHIFT_L",
+          "shift": "left",
+          "explain": "Press orange left-shift ↰ for CMPLX (p. 9–4).",
+          "lcd_preview": "↰ 3"
+        },
+        {
+          "type": "key",
+          "key_id": "STO",
+          "shift": "left",
+          "function": "CMPLX",
+          "explain": "Press STO (↰ CMPLX) to arm a binary complex operation (p. 9–4).",
+          "lcd_preview": "CMPLX 3.0000"
+        },
+        {
+          "type": "key",
+          "key_id": "ADD",
+          "explain": "Press +, −, ×, ÷, or yˣ (for z₁^z₂); displays real part Re = 5.0000 (p. 9–4).",
+          "lcd_preview": "5.0000"
+        },
+        {
+          "type": "key",
+          "key_id": "SWAP",
+          "explain": "Press x≷y to read the imaginary part Im = 9.0000 (z = 5 + 9i) (p. 9–2).",
+          "lcd_preview": "9.0000"
+        }
+      ]
+    },
+    {
+      "task_id": "complex.polar_rect",
+      "prerequisites": [
+        "Set angular mode via ↰ MODES ({DG} or {RD}) to match your phasor angle units."
+      ],
+      "result_state": {
+        "Stack (Y, X)": "Converted between rectangular (Y=b, X=a) and polar/phasor (Y=θ, X=r)"
+      },
+      "hidden_registers_used": [
+        "LASTx"
+      ],
+      "notes": "Because HP-32SII's ↰ CMPLX operations work in rectangular form, convert polar phasors θ ENTER r with ↱ →y,x before complex math, and convert results back with ↰ →θ,r (pp. 9–6 to 9–7).",
+      "steps": [],
+      "branches": [
+        {
+          "id": "rect_to_polar",
+          "label": "Rectangular (a + bi) → Polar (r∠θ) via ↰ →θ,r",
+          "description": "Convert Y=b, X=a into magnitude r (in X) and angle θ (in Y, within −180°..+180°) (pp. 4–7, 9–7).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Im b ENTER Re a (e.g., 4 ENTER 3)",
+              "explain": "Place imaginary part b in Y and real part a in X (p. 4–8).",
+              "lcd_preview": "3_"
+            },
+            {
+              "type": "key",
+              "key_id": "SHIFT_L",
+              "shift": "left",
+              "explain": "Press orange left-shift ↰ for →θ,r (p. 4–8).",
+              "lcd_preview": "↰ 3"
+            },
+            {
+              "type": "key",
+              "key_id": "N4",
+              "shift": "left",
+              "function": "→θ,r",
+              "explain": "Press 4 (↰ →θ,r) to display magnitude r = 5.0000 in X (p. 4–8).",
+              "lcd_preview": "5.0000"
+            },
+            {
+              "type": "key",
+              "key_id": "SWAP",
+              "explain": "Press x≷y to read angle θ = 53.1301° (in Y) (p. 4–8).",
+              "lcd_preview": "53.1301"
+            }
+          ]
+        },
+        {
+          "id": "polar_to_rect",
+          "label": "Polar (r∠θ) → Rectangular (a + bi) via ↱ →y,x",
+          "description": "Convert Y=θ, X=r into real part a (in X) and imaginary part b (in Y) (pp. 4–8, 9–6).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Angle θ ENTER Magnitude r (e.g., 30 ENTER 10)",
+              "explain": "Enter angle θ first (ENTER into Y), then magnitude r into X (p. 4–8).",
+              "lcd_preview": "10_"
+            },
+            {
+              "type": "key",
+              "key_id": "SHIFT_R",
+              "shift": "right",
+              "explain": "Press blue right-shift ↱ for →y,x (p. 4–8).",
+              "lcd_preview": "↱ 10"
+            },
+            {
+              "type": "key",
+              "key_id": "N4",
+              "shift": "right",
+              "function": "→y,x",
+              "explain": "Press 4 (↱ →y,x) to display real part a = 8.6603 in X (p. 4–8).",
+              "lcd_preview": "8.6603"
+            },
+            {
+              "type": "key",
+              "key_id": "SWAP",
+              "explain": "Press x≷y to inspect imaginary part b = 5.0000 (in Y) (p. 4–8).",
+              "lcd_preview": "5.0000"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "vectors.polar_to_rect",
+      "prerequisites": [
+        "Confirm angular mode (↰ MODES → {DG} or {RD})."
+      ],
+      "result_state": {
+        "Stack (Y, X)": "x-component in X and y-component in Y"
+      },
+      "hidden_registers_used": [
+        "LASTx"
+      ],
+      "notes": "Remember the HP-32SII stack order: angle θ goes in Y (enter first) and radius r goes in X. Pressing ↱ →y,x replaces X with r·cos(θ) and Y with r·sin(θ) (pp. 4–7 to 4–9).",
+      "steps": [
+        {
+          "type": "input",
+          "label": "Angle θ (e.g., -36.5)",
+          "explain": "Enter vector angle θ (use +/− for negative angles) (p. 4–9).",
+          "lcd_preview": "-36.5_"
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "explain": "Press ENTER to lift θ into the Y-register (p. 4–9).",
+          "lcd_preview": "-36.5000"
+        },
+        {
+          "type": "input",
+          "label": "Magnitude r (e.g., 77.8)",
+          "explain": "Enter polar magnitude r into the X-register (p. 4–9).",
+          "lcd_preview": "77.8_"
+        },
+        {
+          "type": "key",
+          "key_id": "SHIFT_R",
+          "shift": "right",
+          "explain": "Press blue right-shift ↱ for →y,x (p. 4–9).",
+          "lcd_preview": "↱ 77.8"
+        },
+        {
+          "type": "key",
+          "key_id": "N4",
+          "shift": "right",
+          "function": "→y,x",
+          "explain": "Press 4 (↱ →y,x) to compute x = r·cos(θ) = 62.5396 in X (p. 4–9).",
+          "lcd_preview": "62.5396"
+        },
+        {
+          "type": "key",
+          "key_id": "SWAP",
+          "explain": "Press x≷y to read y = r·sin(θ) = −46.2775 (press x≷y again to restore x in X) (p. 4–9).",
+          "lcd_preview": "-46.2775"
+        }
+      ]
+    },
+    {
+      "task_id": "vectors.sum_resultant",
+      "prerequisites": [
+        "Set angular mode via ↰ MODES ({DG} or {RD})."
+      ],
+      "result_state": {
+        "Stack (Y, X)": "Resultant magnitude R in X and resultant angle θ in Y"
+      },
+      "hidden_registers_used": [
+        "Σx (reg 29)",
+        "Σy (reg 30)"
+      ],
+      "notes": "Two native RPN methods on the HP-32SII: chain polar vectors directly on the stack with ↱ →y,x and ↰ CMPLX + (p. 9–7), or accumulate (x, y) pairs with Σ+ and recall Σy and Σx via ↱ SUMS (pp. 4–8, 11–11).",
+      "steps": [],
+      "branches": [
+        {
+          "id": "cmplx_chain_sum",
+          "label": "Direct Stack Method (↱ →y,x & ↰ CMPLX +)",
+          "description": "Add polar vectors one after another without touching statistics registers (p. 9–7).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "θ₁ ENTER r₁ (e.g., 62 ENTER 185)",
+              "explain": "Enter the first polar vector and press ↱ →y,x to convert it to (y₁, x₁) (p. 9–7).",
+              "lcd_preview": "86.8522"
+            },
+            {
+              "type": "input",
+              "label": "θ₂ ENTER r₂ ↱ →y,x (e.g., 143 ENTER 170 ↱ →y,x)",
+              "explain": "Enter and convert the second vector (stack now holds y₁, x₁, y₂, x₂) (p. 9–7).",
+              "lcd_preview": "-135.7680"
+            },
+            {
+              "type": "key",
+              "key_id": "SHIFT_L",
+              "shift": "left",
+              "explain": "Press ↰ STO (↰ CMPLX) then + to sum both components in one operation (repeat for extra vectors) (p. 9–7).",
+              "lcd_preview": "-48.9158"
+            },
+            {
+              "type": "key",
+              "key_id": "N4",
+              "shift": "left",
+              "function": "→θ,r",
+              "explain": "Press ↰ 4 (↰ →θ,r) to convert the resultant back to polar (R in X; press x≷y for θ) (p. 9–7).",
+              "lcd_preview": "270.1190"
+            }
+          ]
+        },
+        {
+          "id": "sigma_sum_resultant",
+          "label": "Summation Register Method (Σ+ & ↱ SUMS)",
+          "description": "Accumulate arbitrarily many vectors into Σx and Σy, then convert back to polar (pp. 11–2, 11–11).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "BACK",
+              "shift": "left",
+              "function": "CLEAR",
+              "explain": "Press ↰ CLEAR and select {Σ} (key Σ+) to zero the statistics registers (p. 11–2).",
+              "lcd_preview": "x VARS ALL Σ"
+            },
+            {
+              "type": "input",
+              "label": "For each vector: θ ENTER r ↱ →y,x Σ+",
+              "explain": "Convert each polar vector (or enter y ENTER x directly) and press Σ+ to accumulate Σx and Σy (p. 11–2).",
+              "lcd_preview": "3.0000"
+            },
+            {
+              "type": "key",
+              "key_id": "SIGMA_PLUS",
+              "shift": "right",
+              "function": "SUMS",
+              "explain": "Press ↱ Σ+ (↱ SUMS) to display n x y x² y² xy (p. 11–4).",
+              "lcd_preview": "n x y x² y² xy"
+            },
+            {
+              "type": "menu_select",
+              "menu_row": [
+                "n",
+                "x",
+                "y",
+                "x²",
+                "y²",
+                "xy"
+              ],
+              "menu_index": 2,
+              "explain": "Recall {y} (LN) first into Y, then press ↱ SUMS and recall {x} (eˣ) into X (p. 11–11).",
+              "lcd_preview": "-48.9158",
+              "key_id": "LN",
+              "menu_label": "y (then ↱ SUMS → x)"
+            },
+            {
+              "type": "key",
+              "key_id": "N4",
+              "shift": "left",
+              "function": "→θ,r",
+              "explain": "Press ↰ 4 (↰ →θ,r) to obtain resultant magnitude R in X and angle θ in Y (x≷y) (p. 4–8).",
+              "lcd_preview": "270.1190"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "engineering.dot_product",
+      "prerequisites": [
+        "Two equal-length real vectors a = (a₁, …, aₙ) and b = (b₁, …, bₙ) ready."
+      ],
+      "result_state": {
+        "X-Register": "Dot product a · b = Σ(aₖ·bₖ) recalled from Σxy (register 33)"
+      },
+      "hidden_registers_used": [
+        "n (reg 28)",
+        "Σx (reg 29)",
+        "Σy (reg 30)",
+        "Σx² (reg 31)",
+        "Σy² (reg 32)",
+        "Σxy (reg 33)"
+      ],
+      "notes": "Because Σ+ simultaneously accumulates Σxy, Σx², and Σy², you can also read vector magnitudes √(Σx²) and √(Σy²) from the same ↱ SUMS menu to compute the angle between vectors (pp. 11–4, 11–13).",
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "SHIFT_L",
+          "shift": "left",
+          "explain": "Press ↰ ← (↰ CLEAR) and select {Σ} (key Σ+) to zero all 6 summation registers (p. 1–4).",
+          "lcd_preview": "x VARS ALL Σ"
+        },
+        {
+          "type": "menu_select",
+          "menu_row": [
+            "x",
+            "VARS",
+            "",
+            "ALL",
+            "",
+            "Σ"
+          ],
+          "menu_index": 5,
+          "explain": "Clears n, Σx, Σy, Σx², Σy², and Σxy (p. 1–4).",
+          "lcd_preview": "0.0000",
+          "key_id": "SIGMA_PLUS",
+          "menu_label": "Σ"
+        },
+        {
+          "type": "input",
+          "label": "For each k: bₖ ENTER aₖ Σ+",
+          "explain": "Enter each paired component (e.g., 4 ENTER 1 Σ+, 5 ENTER 2 Σ+, 6 ENTER 3 Σ+); display shows count n (p. 11–2).",
+          "lcd_preview": "3.0000"
+        },
+        {
+          "type": "key",
+          "key_id": "SHIFT_R",
+          "shift": "right",
+          "explain": "Press blue right-shift ↱ for SUMS (p. 11–4).",
+          "lcd_preview": "↱ 3.0000"
+        },
+        {
+          "type": "key",
+          "key_id": "SIGMA_PLUS",
+          "shift": "right",
+          "function": "SUMS",
+          "explain": "Press Σ+ (↱ SUMS) to display n x y x² y² xy (p. 11–4).",
+          "lcd_preview": "n x y x² y² xy"
+        },
+        {
+          "type": "menu_select",
+          "menu_row": [
+            "n",
+            "x",
+            "y",
+            "x²",
+            "y²",
+            "xy"
+          ],
+          "menu_index": 5,
+          "explain": "Press Σ+ ({xy}) to recall Σxy = a·b (1·4 + 2·5 + 3·6 = 32.0000) (pp. 11–4, 11–13).",
+          "lcd_preview": "32.0000",
+          "key_id": "SIGMA_PLUS",
+          "menu_label": "xy"
+        }
+      ]
+    }
+  ]
+}

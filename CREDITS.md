@@ -10,6 +10,7 @@ Keystroke sequences, soft-menu paths, display conventions, and hidden register l
 - **HP-12C:** *HP 12c Financial Calculator User's Guide (5th Ed.)* (plus HP-12C Owner's Handbook & Solutions Handbook)
 - **HP-15C:** *HP 15c Collector's Edition Owner's Handbook* and *HP 15c Advanced Functions Handbook*
 - **HP-16C:** *HP 16c Collector's Edition Computer Scientist Owner's Handbook (Ed. 2)*
+- **HP-32SII:** *HP 32SII RPN Scientific Calculator Owner's Manual (Ed. 5, HP Part No. 00032-90068)*
 - **HP-35s:** *HP 35s Scientific Calculator User's Guide (1st Ed.)*
 - **HP-42S:** *HP-42S RPN Scientific Calculator Owner's Manual (7th Ed.)*
 - **HP 50g:** *HP 50g Graphing Calculator User's Guide*

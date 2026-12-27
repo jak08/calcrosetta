@@ -1,0 +1,728 @@
+{
+  "calculator_id": "hp32sii",
+  "pack_name": "Real-Number Functions, Trig, Fractions, Percent & Unit Conversions",
+  "source": "HP 32SII RPN Scientific Calculator Owner's Manual (Ed. 5, Ch. 4–5, pp. 4–1 to 5–8)",
+  "procedures": [
+    {
+      "task_id": "trig.logs_powers_parts",
+      "prerequisites": [
+        "Calculator in Run mode (decimal base)."
+      ],
+      "result_state": {
+        "X-Register": "Logarithm, exponential, power/root, or number part (IP, FP, ABS, RND) computed"
+      },
+      "hidden_registers_used": [
+        "LASTx"
+      ],
+      "notes": "For yˣ and ˣ√y, enter base y first (ENTER), then exponent/root index x. Number parts IP, FP, and ABS live in the ↱ PARTS menu; ↰ RND rounds X internally to the active display format (pp. 4–1 to 4–2, 4–14).",
+      "steps": [],
+      "branches": [
+        {
+          "id": "logs_exponentials",
+          "label": "Logs & Exponentials (LN, eˣ, ↰ LOG, ↰ 10ˣ)",
+          "description": "Compute natural and base-10 logs and antilogs on X (p. 4–1).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Enter x (e.g., 100)",
+              "explain": "Key in the operand x into the X-register (p. 4–1).",
+              "lcd_preview": "100_"
+            },
+            {
+              "type": "key",
+              "key_id": "SHIFT_L",
+              "shift": "left",
+              "explain": "Press LN or eˣ directly for natural log/exp, or press ↰ for LOG / 10ˣ (p. 4–1).",
+              "lcd_preview": "↰ 100"
+            },
+            {
+              "type": "key",
+              "key_id": "LN",
+              "shift": "left",
+              "function": "LOG",
+              "explain": "Press LN (↰ LOG) for log₁₀(x) (or eˣ for ↰ 10ˣ) (p. 4–1).",
+              "lcd_preview": "2.0000"
+            }
+          ]
+        },
+        {
+          "id": "powers_roots",
+          "label": "Powers & Roots (yˣ, ↰ ˣ√y, √x, ↰ x², 1/x)",
+          "description": "Compute yˣ, xth root ˣ√y, square root, square, and reciprocal (p. 4–2).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Base y (e.g., 27)",
+              "explain": "Enter the base y first (p. 4–2).",
+              "lcd_preview": "27_"
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Press ENTER to lift y into the Y-register (p. 4–2).",
+              "lcd_preview": "27.0000"
+            },
+            {
+              "type": "input",
+              "label": "Exponent or root index x (e.g., 3)",
+              "explain": "Enter x into the X-register (p. 4–2).",
+              "lcd_preview": "3_"
+            },
+            {
+              "type": "key",
+              "key_id": "SHIFT_L",
+              "shift": "left",
+              "explain": "Press yˣ directly for yˣ, or press ↰ then yˣ for ˣ√y (p. 4–2).",
+              "lcd_preview": "↰ 3"
+            },
+            {
+              "type": "key",
+              "key_id": "YX",
+              "shift": "left",
+              "function": "ˣ√y",
+              "explain": "Press yˣ (↰ ˣ√y) to evaluate ³√27 = 3.0000 (p. 4–2).",
+              "lcd_preview": "3.0000"
+            }
+          ]
+        },
+        {
+          "id": "parts_and_rnd",
+          "label": "Number Parts (↱ PARTS: IP, FP, ABS) & ↰ RND",
+          "description": "Extract integer part, fractional part, absolute value, or round X internally to display precision (p. 4–14).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "SHIFT_R",
+              "shift": "right",
+              "explain": "With x in display, press blue right-shift ↱ then √x (↱ PARTS) (p. 4–14).",
+              "lcd_preview": "↱ -14.2300"
+            },
+            {
+              "type": "key",
+              "key_id": "SQRT",
+              "shift": "right",
+              "function": "PARTS",
+              "explain": "Opens IP FP ABS across the first three soft keys (p. 4–14).",
+              "lcd_preview": "IP FP ABS"
+            },
+            {
+              "type": "menu_select",
+              "menu_row": [
+                "IP",
+                "FP",
+                "ABS",
+                "",
+                "",
+                ""
+              ],
+              "menu_index": 2,
+              "explain": "Press √x ({IP}), eˣ ({FP}), or LN ({ABS}) — or press ↰ RCL (↰ RND) to round X to display digits (p. 4–14).",
+              "lcd_preview": "14.2300",
+              "key_id": "LN",
+              "menu_label": "IP (or FP / ABS)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "trig.hyperbolics",
+      "prerequisites": [
+        "Argument x entered in the X-register."
+      ],
+      "result_state": {
+        "X-Register": "Hyperbolic (sinh, cosh, tanh) or inverse hyperbolic (asinh, acosh, atanh) computed"
+      },
+      "hidden_registers_used": [
+        "LASTx"
+      ],
+      "notes": "Hyperbolic functions are independent of the angular mode (DEG/RAD/GRAD). Prefix with ↰ HYP before SIN/COS/TAN or ↰ ASIN/↰ ACOS/↰ ATAN (p. 4–5).",
+      "steps": [
+        {
+          "type": "input",
+          "label": "Enter argument x (e.g., 1.5)",
+          "explain": "Type the real argument x into X (p. 4–5).",
+          "lcd_preview": "1.5_"
+        },
+        {
+          "type": "key",
+          "key_id": "SHIFT_L",
+          "shift": "left",
+          "explain": "Press orange left-shift ↰ for HYP (p. 4–5).",
+          "lcd_preview": "↰ 1.5"
+        },
+        {
+          "type": "key",
+          "key_id": "RDOWN",
+          "shift": "left",
+          "function": "HYP",
+          "explain": "Press R↓ (↰ HYP) to arm the hyperbolic prefix (p. 4–5).",
+          "lcd_preview": "HYP 1.5000"
+        }
+      ],
+      "branches": [
+        {
+          "id": "forward_hyp",
+          "label": "Forward Hyperbolic (sinh / cosh / tanh)",
+          "description": "Press SIN, COS, or TAN immediately after ↰ HYP (p. 4–5).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "SIN",
+              "explain": "Press SIN for sinh(x), COS for cosh(x), or TAN for tanh(x) (p. 4–5).",
+              "lcd_preview": "2.1293"
+            }
+          ]
+        },
+        {
+          "id": "inverse_hyp",
+          "label": "Inverse Hyperbolic (sinh⁻¹ / cosh⁻¹ / tanh⁻¹)",
+          "description": "Press ↰ ASIN, ↰ ACOS, or ↰ ATAN immediately after ↰ HYP (p. 4–5).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "SHIFT_L",
+              "shift": "left",
+              "explain": "Press ↰ again to select inverse hyperbolic (p. 4–5).",
+              "lcd_preview": "↰ HYP 1.5"
+            },
+            {
+              "type": "key",
+              "key_id": "SIN",
+              "shift": "left",
+              "function": "ASIN",
+              "explain": "Press SIN (↰ ASIN) for asinh(x), COS (↰ ACOS) for acosh(x), or TAN (↰ ATAN) for atanh(x) (p. 4–5).",
+              "lcd_preview": "1.1948"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "trig.hms_conversion",
+      "prerequisites": [
+        "Angle or time value entered in X (H.MMSSss format for HMS)."
+      ],
+      "result_state": {
+        "X-Register": "Converted between H.MMSSss and decimal hours/degrees, or between degrees and radians"
+      },
+      "hidden_registers_used": [
+        "LASTx"
+      ],
+      "notes": "HP-32SII encodes hours/degrees-minutes-seconds as H.MMSSss (e.g., 12°30'45\" is 12.3045). Use ↰ →HR / ↱ →HMS on key 5 and ↰ →DEG / ↱ →RAD on key 6 (pp. 4–9 to 4–10).",
+      "steps": [],
+      "branches": [
+        {
+          "id": "hms_to_hr",
+          "label": "HMS → Decimal Hours/Degrees (↰ →HR)",
+          "description": "Convert H.MMSSss into decimal hours or decimal degrees (p. 4–9).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Enter H.MMSSss (e.g., 12.3045)",
+              "explain": "Type degrees/hours, decimal point, 2-digit minutes, and 2-digit seconds (p. 4–9).",
+              "lcd_preview": "12.3045_"
+            },
+            {
+              "type": "key",
+              "key_id": "SHIFT_L",
+              "shift": "left",
+              "explain": "Press orange left-shift ↰ for →HR (p. 4–10).",
+              "lcd_preview": "↰ 12.3045"
+            },
+            {
+              "type": "key",
+              "key_id": "N5",
+              "shift": "left",
+              "function": "→HR",
+              "explain": "Press 5 (↰ →HR) to convert to decimal hours/degrees (p. 4–10).",
+              "lcd_preview": "12.5125"
+            }
+          ]
+        },
+        {
+          "id": "hr_to_hms",
+          "label": "Decimal Hours/Degrees → HMS (↱ →HMS)",
+          "description": "Convert decimal hours/degrees into H.MMSSss format (p. 4–10).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Enter decimal value (e.g., 12.5125)",
+              "explain": "Type the decimal hours or degrees into X (p. 4–10).",
+              "lcd_preview": "12.5125_"
+            },
+            {
+              "type": "key",
+              "key_id": "SHIFT_R",
+              "shift": "right",
+              "explain": "Press blue right-shift ↱ for →HMS (p. 4–10).",
+              "lcd_preview": "↱ 12.5125"
+            },
+            {
+              "type": "key",
+              "key_id": "N5",
+              "shift": "right",
+              "function": "→HMS",
+              "explain": "Press 5 (↱ →HMS) to format as H.MMSSss (12.3045 = 12°30'45\") (p. 4–10).",
+              "lcd_preview": "12.3045"
+            }
+          ]
+        },
+        {
+          "id": "deg_rad_convert",
+          "label": "Degrees ↔ Radians (↰ →DEG / ↱ →RAD)",
+          "description": "Convert the numeric value in X between degrees and radians without changing the active angular mode (p. 4–10).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Enter angle (e.g., 180)",
+              "explain": "Enter the angle value to convert (p. 4–10).",
+              "lcd_preview": "180_"
+            },
+            {
+              "type": "key",
+              "key_id": "SHIFT_R",
+              "shift": "right",
+              "explain": "Press ↱ for →RAD (or ↰ for →DEG) on key 6 (p. 4–10).",
+              "lcd_preview": "↱ 180"
+            },
+            {
+              "type": "key",
+              "key_id": "N6",
+              "shift": "right",
+              "function": "→RAD",
+              "explain": "Press 6 (↱ →RAD) to convert 180° to π radians (3.1416) (p. 4–10).",
+              "lcd_preview": "3.1416"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "trig.combinatorics_random",
+      "prerequisites": [
+        "Non-negative integers n and r ready (or non-integer x−1 for Gamma)."
+      ],
+      "result_state": {
+        "X-Register": "Factorial / Gamma, Combinations Cn,r, Permutations Pn,r, or uniform random number in [0, 1) computed"
+      },
+      "hidden_registers_used": [
+        "LASTx"
+      ],
+      "notes": "On the HP-32SII, ↰ x! supports integer factorials up to 253! AND real non-integer Gamma via Γ(x) = (x−1)! (p. 4–11). In the ↱ PROB menu (Cn,r Pn,r SD R), Cn,r is under √x, Pn,r under LN, SD under 1/x, and R under Σ+ (pp. 1–6, 4–12).",
+      "steps": [],
+      "branches": [
+        {
+          "id": "factorial_gamma",
+          "label": "Factorial (n!) & Gamma Γ(x) = (x−1)! (↰ x!)",
+          "description": "Evaluate n! for integers 0 ≤ n ≤ 253 or Γ(x) by entering x−1 then ↰ x! (p. 4–11).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Enter n (or x−1 for Gamma)",
+              "explain": "Key in n (e.g., 6 for 6!, or 2.5 for Γ(3.5)) (p. 4–11).",
+              "lcd_preview": "6_"
+            },
+            {
+              "type": "key",
+              "key_id": "SHIFT_L",
+              "shift": "left",
+              "explain": "Press orange left-shift ↰ for x! (p. 4–11).",
+              "lcd_preview": "↰ 6"
+            },
+            {
+              "type": "key",
+              "key_id": "INV",
+              "shift": "left",
+              "function": "x!",
+              "explain": "Press 1/x (↰ x!) to compute 6! = 720.0000 (p. 4–11).",
+              "lcd_preview": "720.0000"
+            }
+          ]
+        },
+        {
+          "id": "comb_perm",
+          "label": "Combinations {Cn,r} & Permutations {Pn,r} (↱ PROB)",
+          "description": "Enter n ENTER r, open ↱ PROB, and choose {Cn,r} or {Pn,r} (pp. 1–6, 4–12).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Enter n (e.g., 28)",
+              "explain": "Type total items n into X (p. 1–6).",
+              "lcd_preview": "28_"
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Press ENTER to push n into Y (p. 1–6).",
+              "lcd_preview": "28.0000"
+            },
+            {
+              "type": "input",
+              "label": "Enter r (e.g., 4)",
+              "explain": "Type selection size r into X (p. 1–6).",
+              "lcd_preview": "4_"
+            },
+            {
+              "type": "key",
+              "key_id": "SHIFT_R",
+              "shift": "right",
+              "explain": "Press blue right-shift ↱ for PROB (p. 4–12).",
+              "lcd_preview": "↱ 4"
+            },
+            {
+              "type": "key",
+              "key_id": "EXP",
+              "shift": "right",
+              "function": "PROB",
+              "explain": "Press eˣ (↱ PROB) to display Cn,r Pn,r SD R (p. 1–6).",
+              "lcd_preview": "Cn,r Pn,r SD R"
+            },
+            {
+              "type": "menu_select",
+              "menu_row": [
+                "Cn,r",
+                "",
+                "Pn,r",
+                "",
+                "SD",
+                "R"
+              ],
+              "menu_index": 2,
+              "explain": "Press √x for {Cn,r} or LN for {Pn,r} (P(28,4) = 491,400) (pp. 1–6, 4–12).",
+              "lcd_preview": "491,400.0000",
+              "key_id": "LN",
+              "menu_label": "Pn,r (or Cn,r)"
+            }
+          ]
+        },
+        {
+          "id": "random_seed",
+          "label": "Seed ({SD}) & Generate Random Number ({R})",
+          "description": "Seed the Knuth pseudo-random generator with {SD} and draw uniform numbers in [0, 1) with {R} (p. 4–12).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "SHIFT_R",
+              "shift": "right",
+              "explain": "Press ↱ then eˣ (↱ PROB) (p. 4–12).",
+              "lcd_preview": "↱ 0.0000"
+            },
+            {
+              "type": "key",
+              "key_id": "EXP",
+              "shift": "right",
+              "function": "PROB",
+              "explain": "Opens Cn,r Pn,r SD R (p. 4–12).",
+              "lcd_preview": "Cn,r Pn,r SD R"
+            },
+            {
+              "type": "menu_select",
+              "menu_row": [
+                "Cn,r",
+                "",
+                "Pn,r",
+                "",
+                "SD",
+                "R"
+              ],
+              "menu_index": 5,
+              "explain": "Press Σ+ ({R}) to push a random value in [0, 1) (or 1/x {SD} first to seed from X) (p. 4–12).",
+              "lcd_preview": "0.6184",
+              "key_id": "SIGMA_PLUS",
+              "menu_label": "R (or SD)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "trig.fractions_pfactor_gcd",
+      "prerequisites": [
+        "Calculator in decimal base (Base-10)."
+      ],
+      "result_state": {
+        "Fraction Mode": "Mixed/improper fractions entered with '.', toggled via ↰ FDISP, and denominator capped with ↱ /c"
+      },
+      "hidden_registers_used": [],
+      "notes": "Native fraction entry & display (up to denominator 4095) is a signature HP-32SII feature (Ch. 5, pp. 5–1 to 5–8). Up/down arrows (▲/▼) indicate when the true decimal sits slightly above or below the displayed fraction. Prime factorization and GCD/LCM are not built-in keys on the HP-32SII.",
+      "steps": [],
+      "branches": [
+        {
+          "id": "enter_and_toggle_frac",
+          "label": "Enter Fractions (a . b . c) & Toggle ↰ FDISP",
+          "description": "Type mixed (1 . 3 . 4) or proper (. 3 . 4) fractions using '.' twice and toggle fraction vs decimal display (pp. 5–1 to 5–2).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Enter 1 . 3 . 4 (for 1 3/4)",
+              "explain": "Use the '.' key (labeled a b/c) twice to enter whole, numerator, and denominator—auto-enables Fraction mode (pp. 5–1 to 5–2).",
+              "lcd_preview": "1 3/4"
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "explain": "Press ENTER to complete the fraction (reduces automatically; e.g., 54/12 → 4 1/2) (pp. 5–2 to 5–3).",
+              "lcd_preview": "1 3/4"
+            },
+            {
+              "type": "key",
+              "key_id": "SHIFT_L",
+              "shift": "left",
+              "explain": "Press ↰ then '.' (↰ FDISP) to toggle between Fraction and Decimal display at any time (p. 5–2).",
+              "lcd_preview": "↰ 1 3/4"
+            },
+            {
+              "type": "key",
+              "key_id": "DOT",
+              "shift": "left",
+              "function": "FDISP",
+              "explain": "Toggles 1 3/4 ↔ 1.7500 without losing internal 12-digit precision (p. 5–2).",
+              "lcd_preview": "1.7500"
+            }
+          ]
+        },
+        {
+          "id": "set_max_denom",
+          "label": "Set Max / Fixed Denominator (n ↱ /c & Flags 8/9)",
+          "description": "Force fractions to 1/16, 1/32, or any denominator up to 4095 (ideal for imperial shop math) (pp. 5–5 to 5–8).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Max denominator (e.g., 16)",
+              "explain": "Enter the desired maximum denominator (1 to 4095; default 4095) (p. 5–6).",
+              "lcd_preview": "16_"
+            },
+            {
+              "type": "key",
+              "key_id": "SHIFT_R",
+              "shift": "right",
+              "explain": "Press blue right-shift ↱ for /c (p. 5–6).",
+              "lcd_preview": "↱ 16"
+            },
+            {
+              "type": "key",
+              "key_id": "DOT",
+              "shift": "right",
+              "function": "/c",
+              "explain": "Press '.' (↱ /c) to set max denominator = 16 and enable Fraction mode (set Flag 8 for factors of 16, or Flag 9 for fixed /16) (pp. 5–6 to 5–7).",
+              "lcd_preview": "▲ 2 3/4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "finance.percent_change",
+      "prerequisites": [
+        "Base value and percentage (or new value) ready."
+      ],
+      "result_state": {
+        "Stack (Y, X)": "Percentage amount or % change in X with base value preserved in Y"
+      },
+      "hidden_registers_used": [
+        "LASTx"
+      ],
+      "notes": "Both ↱ % and ↱ %CHG preserve the base number in Y, letting you press + or − immediately afterward for markup or discount totals (pp. 1–14, 4–5 to 4–6).",
+      "steps": [],
+      "branches": [
+        {
+          "id": "percent_of_and_markup",
+          "label": "Percent of Base & Markup/Discount (↱ %)",
+          "description": "Enter base ENTER rate ↱ % (then + for markup or − for discount) (p. 4–5).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Base value (e.g., 250)",
+              "explain": "Type the base amount and press ENTER to place it in Y (p. 4–5).",
+              "lcd_preview": "250.0000"
+            },
+            {
+              "type": "input",
+              "label": "Rate % (e.g., 15)",
+              "explain": "Type the percentage rate into X (p. 4–5).",
+              "lcd_preview": "15_"
+            },
+            {
+              "type": "key",
+              "key_id": "SHIFT_R",
+              "shift": "right",
+              "explain": "Press blue right-shift ↱ for % (p. 4–5).",
+              "lcd_preview": "↱ 15"
+            },
+            {
+              "type": "key",
+              "key_id": "COS",
+              "shift": "right",
+              "function": "%",
+              "explain": "Press COS (↱ %) to compute 15% of 250 = 37.5000 (250 stays in Y; press + for 287.50 or − for 212.50) (p. 4–5).",
+              "lcd_preview": "37.5000"
+            }
+          ]
+        },
+        {
+          "id": "percent_change",
+          "label": "Percent Change from Old to New (↱ %CHG)",
+          "description": "Enter old ENTER new ↱ %CHG to compute 100·(new − old)/old (pp. 1–14, 4–6).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Old value (e.g., 8)",
+              "explain": "Type the original/base value and press ENTER (p. 1–14).",
+              "lcd_preview": "8.0000"
+            },
+            {
+              "type": "input",
+              "label": "New value (e.g., 5)",
+              "explain": "Type the new value into X (p. 1–14).",
+              "lcd_preview": "5_"
+            },
+            {
+              "type": "key",
+              "key_id": "SHIFT_R",
+              "shift": "right",
+              "explain": "Press blue right-shift ↱ for %CHG (p. 1–14).",
+              "lcd_preview": "↱ 5"
+            },
+            {
+              "type": "key",
+              "key_id": "TAN",
+              "shift": "right",
+              "function": "%CHG",
+              "explain": "Press TAN (↱ %CHG) to compute −37.5000% (old value remains in Y) (pp. 1–14, 4–6).",
+              "lcd_preview": "-37.5000"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "graphing.units_convert",
+      "prerequisites": [
+        "Numeric measurement entered in the X-register."
+      ],
+      "result_state": {
+        "X-Register": "Value converted directly between SI and US/Imperial units"
+      },
+      "hidden_registers_used": [
+        "LASTx"
+      ],
+      "notes": "The HP-32SII provides 4 built-in bidirectional unit conversion pairs on row 6 (keys 1, 2, 3, −): kg↔lb, °C↔°F, cm↔in, and L↔US gal. Left-shift (↰) converts to metric; right-shift (↱) converts to US/Imperial (p. 4–11).",
+      "steps": [],
+      "branches": [
+        {
+          "id": "length_cm_in",
+          "label": "Length: cm ↔ in (↰ →cm / ↱ →in on Key 3)",
+          "description": "Convert inches to cm (↰ →cm) or cm to inches (↱ →in) (p. 4–11).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Enter length (e.g., 100 cm)",
+              "explain": "Enter the measurement into X (p. 4–11).",
+              "lcd_preview": "100_"
+            },
+            {
+              "type": "key",
+              "key_id": "SHIFT_R",
+              "shift": "right",
+              "explain": "Press ↱ for →in (or ↰ for →cm) (p. 4–11).",
+              "lcd_preview": "↱ 100"
+            },
+            {
+              "type": "key",
+              "key_id": "N3",
+              "shift": "right",
+              "function": "→in",
+              "explain": "Press 3 (↱ →in) to convert 100 cm → 39.3701 in (p. 4–11).",
+              "lcd_preview": "39.3701"
+            }
+          ]
+        },
+        {
+          "id": "mass_kg_lb",
+          "label": "Mass: kg ↔ lb (↰ →kg / ↱ →lb on Key 1)",
+          "description": "Convert pounds to kg (↰ →kg) or kg to pounds (↱ →lb) (p. 4–11).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Enter mass (e.g., 1 lb)",
+              "explain": "Enter mass into X (p. 4–11).",
+              "lcd_preview": "1_"
+            },
+            {
+              "type": "key",
+              "key_id": "SHIFT_L",
+              "shift": "left",
+              "explain": "Press ↰ for →kg (or ↱ for →lb) (p. 4–11).",
+              "lcd_preview": "↰ 1"
+            },
+            {
+              "type": "key",
+              "key_id": "N1",
+              "shift": "left",
+              "function": "→kg",
+              "explain": "Press 1 (↰ →kg) to convert 1 lb → 0.4536 kg (p. 4–11).",
+              "lcd_preview": "0.4536"
+            }
+          ]
+        },
+        {
+          "id": "temp_c_f",
+          "label": "Temperature: °C ↔ °F (↰ →°C / ↱ →°F on Key 2)",
+          "description": "Convert °F to °C (↰ →°C) or °C to °F (↱ →°F) (p. 4–11).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Enter temperature (e.g., 100 °C)",
+              "explain": "Enter temperature into X (p. 4–11).",
+              "lcd_preview": "100_"
+            },
+            {
+              "type": "key",
+              "key_id": "SHIFT_R",
+              "shift": "right",
+              "explain": "Press ↱ for →°F (or ↰ for →°C) (p. 4–11).",
+              "lcd_preview": "↱ 100"
+            },
+            {
+              "type": "key",
+              "key_id": "N2",
+              "shift": "right",
+              "function": "→°F",
+              "explain": "Press 2 (↱ →°F) to convert 100 °C → 212.0000 °F (p. 4–11).",
+              "lcd_preview": "212.0000"
+            }
+          ]
+        },
+        {
+          "id": "vol_l_gal",
+          "label": "Volume: L ↔ US gal (↰ →l / ↱ →gal on Key −)",
+          "description": "Convert US gallons to liters (↰ →l) or liters to US gallons (↱ →gal) (p. 4–11).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Enter volume (e.g., 1 gal)",
+              "explain": "Enter volume into X (p. 4–11).",
+              "lcd_preview": "1_"
+            },
+            {
+              "type": "key",
+              "key_id": "SHIFT_L",
+              "shift": "left",
+              "explain": "Press ↰ for →l (or ↱ for →gal) (p. 4–11).",
+              "lcd_preview": "↰ 1"
+            },
+            {
+              "type": "key",
+              "key_id": "SUB",
+              "shift": "left",
+              "function": "→l",
+              "explain": "Press − (↰ →l) to convert 1 US gal → 3.7854 L (p. 4–11).",
+              "lcd_preview": "3.7854"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "calculator_id": "hp32sii",
+  "manual_title": "HP 32SII RPN Scientific Calculator Owner's Manual (Ed. 5, HP Part No. 00032-90068)",
+  "total_manual_pages": 374,
+  "not_supported_tasks": [
+    "basics.stored_operations",
+    "trig.ratio_proportion",
+    "trig.physical_constants",
+    "stats.distributions",
+    "stats.list_formulas",
+    "stats.spreadsheet",
+    "stats.math_box_qr",
+    "matrices.dimension",
+    "matrices.enter_elements",
+    "matrices.determinant",
+    "matrices.inverse",
+    "matrices.solve_linear_system",
+    "matrices.complex_matrices",
+    "matrices.lu_norms_residuals",
+    "matrices.eigenvalues",
+    "solver.nonlinear_systems",
+    "solver.double_integration",
+    "solver.function_table",
+    "solver.inequalities",
+    "solver.equation_library",
+    "cas.symbolic_diff_int",
+    "cas.simplify_expand_factor",
+    "cas.equation_writer",
+    "cas.trig_exp_rewrite",
+    "cas.polynomial_arithmetic",
+    "cas.limits_series_sums",
+    "cas.odes_laplace_fft",
+    "graphing.plot_2d",
+    "graphing.polar_parametric_conic",
+    "graphing.plot_3d",
+    "finance.tvm_clear",
+    "finance.tvm_payment",
+    "finance.tvm_pv_fv",
+    "finance.tvm_beg_end",
+    "finance.amortization",
+    "finance.cashflow_npv_irr",
+    "finance.depreciation",
+    "finance.bond_price_yield",
+    "finance.date_math",
+    "finance.tvm_n_and_i",
+    "finance.simple_interest",
+    "finance.odd_period_tvm",
+    "finance.cashflow_review_edit",
+    "finance.apr_with_fees",
+    "finance.balloon_and_deferred",
+    "finance.mirr_after_tax",
+    "finance.leasing_advance",
+    "finance.rate_conversion",
+    "finance.bonds_30_360"
+  ],
+  "chapters": [
+    {
+      "chapter": "Ch. 1–3: Getting Started, RPN Stack, Display Formats, Variables & Memory",
+      "tier": 1,
+      "planned_tasks": [
+        {
+          "title": "4-Level RPN Stack Manipulation (x≷y, R↓, ↱ R↑, ↰ LASTx & Clear X)",
+          "task_id": "basics.stack_manipulation"
+        },
+        {
+          "title": "Display Formats (↰ DISP: FX/SC/EN/ALL, ↱ SHOW 12-Digit & Radix ./,)",
+          "task_id": "basics.display_formats"
+        },
+        {
+          "title": "Angle Modes (↰ MODES: DG, RD, GR)",
+          "task_id": "basics.angle_modes"
+        },
+        {
+          "title": "Named Variables (A–Z, i), ↱ VIEW, ↱ x≷ & STO/RCL Arithmetic",
+          "task_id": "basics.storage_recall_arithmetic"
+        },
+        {
+          "title": "384-Byte Memory Status (↰ MEM: VAR/PGM Catalogs) & ↰ CLEAR Menu",
+          "task_id": "basics.memory_allocation"
+        }
+      ]
+    },
+    {
+      "chapter": "Ch. 4–5: Real-Number Functions, Trig, Fractions, Percent & Unit Conversions",
+      "tier": 1,
+      "planned_tasks": [
+        {
+          "title": "Logs, Exponentials, Powers/Roots & ↱ PARTS (IP/FP/ABS) / ↰ RND",
+          "task_id": "trig.logs_powers_parts"
+        },
+        {
+          "title": "Hyperbolic & Inverse Hyperbolic Functions (↰ HYP + SIN/COS/TAN/ASIN/ACOS/ATAN)",
+          "task_id": "trig.hyperbolics"
+        },
+        {
+          "title": "Time/HMS Conversions (↰ →HR / ↱ →HMS) & Angle Conversions (↰ →DEG / ↱ →RAD)",
+          "task_id": "trig.hms_conversion"
+        },
+        {
+          "title": "Factorial/Gamma (↰ x!) & Probability Menu (↱ PROB: Cn,r, Pn,r, SD, R)",
+          "task_id": "trig.combinatorics_random"
+        },
+        {
+          "title": "Native Fractions (a b/c via '.', ↰ FDISP, ↱ /c Max Denom & Flags 8/9)",
+          "task_id": "trig.fractions_pfactor_gcd"
+        },
+        {
+          "title": "Percentage Amount (↱ %) & Percent Change (↱ %CHG)",
+          "task_id": "finance.percent_change"
+        },
+        {
+          "title": "Built-In Unit Conversions (kg↔lb, °C↔°F, cm↔in, L↔gal)",
+          "task_id": "graphing.units_convert"
+        }
+      ]
+    },
+    {
+      "chapter": "Ch. 4, Ch. 9 & Ch. 11: Complex Stack, Polar/Rect Conversions & Vectors",
+      "tier": 1,
+      "planned_tasks": [
+        {
+          "title": "Complex Stack Entry (Im ENTER Re), Inspection (x≷y) & Unary ↰ CMPLX Functions",
+          "task_id": "complex.enter_and_inspect"
+        },
+        {
+          "title": "Binary Complex Arithmetic & Power (↰ CMPLX +, −, ×, ÷, yˣ)",
+          "task_id": "complex.arithmetic"
+        },
+        {
+          "title": "Complex Polar ↔ Rectangular Conversion (↰ →θ,r & ↱ →y,x)",
+          "task_id": "complex.polar_rect"
+        },
+        {
+          "title": "Polar to Rectangular Coordinates (θ ENTER r → ↱ →y,x)",
+          "task_id": "vectors.polar_to_rect"
+        },
+        {
+          "title": "2D Vector Resultant (↰ CMPLX + Chain & Σ+ / ↱ SUMS)",
+          "task_id": "vectors.sum_resultant"
+        },
+        {
+          "title": "Vector Dot Product via Σ+ & ↱ SUMS {xy} (Reg 33)",
+          "task_id": "engineering.dot_product"
+        }
+      ]
+    }
+  ]
+}

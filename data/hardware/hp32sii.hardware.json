@@ -1,0 +1,560 @@
+{
+  "id": "hp32sii",
+  "name": "HP-32SII",
+  "brand": "Hewlett-Packard",
+  "year": 1991,
+  "paradigm": "RPN",
+  "summary": "Classic 1991 Pioneer-series RPN scientific calculator with a 1-line 12-character dot-matrix LCD, 6 top-row soft-menu keys, dual orange left-shift (↰) and blue right-shift (↱) layers, native fractions (a b/c & /c), algebraic Equation List with SOLVE & ∫FN, complex stack operations, base-N arithmetic, and 384 bytes of continuous memory.",
+  "archetype": "scientific",
+  "recommended_tracks": [
+    "foundations",
+    "trig_vectors",
+    "algebra",
+    "stats_prob",
+    "linear_algebra",
+    "calculus_graphing",
+    "finance",
+    "base_n_capstones"
+  ],
+  "dimensions": {
+    "orientation": "portrait",
+    "width_mm": 80,
+    "height_mm": 148,
+    "max_width_px": 390
+  },
+  "theme": {
+    "body_bg": "#1b1d21",
+    "bezel_bg": "#252930",
+    "key_bg": "#121417",
+    "key_text": "#f3f4f6",
+    "accent": "#fb923c"
+  },
+  "display": {
+    "type": "dot-matrix",
+    "lines": 1,
+    "has_soft_menus": true,
+    "soft_menu_slots": 6,
+    "default_text": "0.0000",
+    "bg_color": "#a8b698",
+    "text_color": "#141d12",
+    "font_style": "dot-matrix",
+    "annunciators": [
+      "↰",
+      "↱",
+      "A..Z",
+      "RAD",
+      "GRAD",
+      "EQN",
+      "PRGM",
+      "H/O/B"
+    ],
+    "text_align": "right"
+  },
+  "shift_layers": {
+    "left": {
+      "label": "↰",
+      "color": "#fb923c",
+      "position": "above"
+    },
+    "right": {
+      "label": "↱",
+      "color": "#38bdf8",
+      "position": "above"
+    },
+    "alpha": {
+      "label": "A..Z",
+      "color": "#cbd5e1",
+      "position": "below"
+    }
+  },
+  "grid": {
+    "columns": 30,
+    "row_height_px": 50
+  },
+  "register_map": [
+    {
+      "register": "A–Z",
+      "meaning": "26 named variables (allocated dynamically from 384 bytes when non-zero; X, Y, Z, T vars are separate from stack)",
+      "recall_hint": "RCL A..Z, ↱ VIEW A..Z, or ↰ MEM → VAR"
+    },
+    {
+      "register": "i / (i)",
+      "meaning": "Index variable i (on '.' key) and indirect pointer (i) (on R/S key) referencing A–Z (1–26) and stats regs (28–33)",
+      "recall_hint": "STO i / RCL (i)"
+    },
+    {
+      "register": "LASTx",
+      "meaning": "Last X-register argument prior to most numeric operations",
+      "recall_hint": "↰ LASTx (ENTER key)"
+    },
+    {
+      "register": "n (reg 28)",
+      "meaning": "Statistical item count",
+      "recall_hint": "↱ SUMS → n"
+    },
+    {
+      "register": "Σx (reg 29)",
+      "meaning": "Sum of accumulated x-values",
+      "recall_hint": "↱ SUMS → x"
+    },
+    {
+      "register": "Σy (reg 30)",
+      "meaning": "Sum of accumulated y-values",
+      "recall_hint": "↱ SUMS → y"
+    },
+    {
+      "register": "Σx² (reg 31)",
+      "meaning": "Sum of squared x-values",
+      "recall_hint": "↱ SUMS → x²"
+    },
+    {
+      "register": "Σy² (reg 32)",
+      "meaning": "Sum of squared y-values",
+      "recall_hint": "↱ SUMS → y²"
+    },
+    {
+      "register": "Σxy (reg 33)",
+      "meaning": "Sum of x·y products (2D/N-D dot product)",
+      "recall_hint": "↱ SUMS → xy"
+    }
+  ],
+  "keys": [
+    {
+      "id": "SQRT",
+      "label": "√x",
+      "row": 1,
+      "col": 1,
+      "col_span": 5,
+      "soft_menu_index": 0,
+      "shifts": {
+        "left": "x²",
+        "right": "PARTS",
+        "alpha": "A"
+      }
+    },
+    {
+      "id": "EXP",
+      "label": "eˣ",
+      "row": 1,
+      "col": 6,
+      "col_span": 5,
+      "soft_menu_index": 1,
+      "shifts": {
+        "left": "10ˣ",
+        "right": "PROB",
+        "alpha": "B"
+      }
+    },
+    {
+      "id": "LN",
+      "label": "LN",
+      "row": 1,
+      "col": 11,
+      "col_span": 5,
+      "soft_menu_index": 2,
+      "shifts": {
+        "left": "LOG",
+        "right": "L.R.",
+        "alpha": "C"
+      }
+    },
+    {
+      "id": "YX",
+      "label": "yˣ",
+      "row": 1,
+      "col": 16,
+      "col_span": 5,
+      "soft_menu_index": 3,
+      "shifts": {
+        "left": "ˣ√y",
+        "right": "x̄,ȳ",
+        "alpha": "D"
+      }
+    },
+    {
+      "id": "INV",
+      "label": "1/x",
+      "row": 1,
+      "col": 21,
+      "col_span": 5,
+      "soft_menu_index": 4,
+      "shifts": {
+        "left": "x!",
+        "right": "S,σ",
+        "alpha": "E"
+      }
+    },
+    {
+      "id": "SIGMA_PLUS",
+      "label": "Σ+",
+      "row": 1,
+      "col": 26,
+      "col_span": 5,
+      "soft_menu_index": 5,
+      "shifts": {
+        "left": "Σ−",
+        "right": "SUMS",
+        "alpha": "F"
+      }
+    },
+    {
+      "id": "STO",
+      "label": "STO",
+      "row": 2,
+      "col": 1,
+      "col_span": 5,
+      "shifts": {
+        "left": "CMPLX",
+        "right": "EQN",
+        "alpha": "G"
+      }
+    },
+    {
+      "id": "RCL",
+      "label": "RCL",
+      "row": 2,
+      "col": 6,
+      "col_span": 5,
+      "shifts": {
+        "left": "RND",
+        "right": "SCRL",
+        "alpha": "H"
+      }
+    },
+    {
+      "id": "RDOWN",
+      "label": "R↓",
+      "row": 2,
+      "col": 11,
+      "col_span": 5,
+      "shifts": {
+        "left": "HYP",
+        "right": "R↑",
+        "alpha": "I"
+      }
+    },
+    {
+      "id": "SIN",
+      "label": "SIN",
+      "row": 2,
+      "col": 16,
+      "col_span": 5,
+      "shifts": {
+        "left": "ASIN",
+        "right": "π",
+        "alpha": "J"
+      }
+    },
+    {
+      "id": "COS",
+      "label": "COS",
+      "row": 2,
+      "col": 21,
+      "col_span": 5,
+      "shifts": {
+        "left": "ACOS",
+        "right": "%",
+        "alpha": "K"
+      }
+    },
+    {
+      "id": "TAN",
+      "label": "TAN",
+      "row": 2,
+      "col": 26,
+      "col_span": 5,
+      "shifts": {
+        "left": "ATAN",
+        "right": "%CHG",
+        "alpha": "L"
+      }
+    },
+    {
+      "id": "ENTER",
+      "label": "ENTER",
+      "row": 3,
+      "col": 1,
+      "col_span": 10,
+      "style": "enter",
+      "shifts": {
+        "left": "LASTx",
+        "right": "SHOW",
+        "alpha": "M"
+      }
+    },
+    {
+      "id": "SWAP",
+      "label": "x≷y",
+      "row": 3,
+      "col": 11,
+      "col_span": 5,
+      "shifts": {
+        "left": "MEM",
+        "right": "x≷",
+        "alpha": "N"
+      }
+    },
+    {
+      "id": "CHS",
+      "label": "+/−",
+      "row": 3,
+      "col": 16,
+      "col_span": 5,
+      "shifts": {
+        "left": "MODES",
+        "right": "(",
+        "alpha": "O"
+      }
+    },
+    {
+      "id": "EEX",
+      "label": "E",
+      "row": 3,
+      "col": 21,
+      "col_span": 5,
+      "shifts": {
+        "left": "DISP",
+        "right": ")",
+        "alpha": "P"
+      }
+    },
+    {
+      "id": "BACK",
+      "label": "←",
+      "row": 3,
+      "col": 26,
+      "col_span": 5,
+      "shifts": {
+        "left": "CLEAR",
+        "right": "="
+      }
+    },
+    {
+      "id": "XEQ",
+      "label": "XEQ",
+      "row": 4,
+      "col": 1,
+      "col_span": 6,
+      "shifts": {
+        "left": "GTO",
+        "right": "FN="
+      }
+    },
+    {
+      "id": "N7",
+      "label": "7",
+      "row": 4,
+      "col": 7,
+      "col_span": 6,
+      "shifts": {
+        "left": "▼",
+        "right": "SOLVE",
+        "alpha": "Q"
+      }
+    },
+    {
+      "id": "N8",
+      "label": "8",
+      "row": 4,
+      "col": 13,
+      "col_span": 6,
+      "shifts": {
+        "left": "▲",
+        "right": "∫",
+        "alpha": "R"
+      }
+    },
+    {
+      "id": "N9",
+      "label": "9",
+      "row": 4,
+      "col": 19,
+      "col_span": 6,
+      "shifts": {
+        "left": "ISG",
+        "right": "DSE",
+        "alpha": "S"
+      }
+    },
+    {
+      "id": "DIV",
+      "label": "÷",
+      "row": 4,
+      "col": 25,
+      "col_span": 6,
+      "shifts": {
+        "left": "x?y",
+        "right": "x?0"
+      }
+    },
+    {
+      "id": "SHIFT_L",
+      "label": "↰",
+      "row": 5,
+      "col": 1,
+      "col_span": 6,
+      "is_shift": "left",
+      "style": "shift-orange"
+    },
+    {
+      "id": "N4",
+      "label": "4",
+      "row": 5,
+      "col": 7,
+      "col_span": 6,
+      "shifts": {
+        "left": "→θ,r",
+        "right": "→y,x",
+        "alpha": "T"
+      }
+    },
+    {
+      "id": "N5",
+      "label": "5",
+      "row": 5,
+      "col": 13,
+      "col_span": 6,
+      "shifts": {
+        "left": "→HR",
+        "right": "→HMS",
+        "alpha": "U"
+      }
+    },
+    {
+      "id": "N6",
+      "label": "6",
+      "row": 5,
+      "col": 19,
+      "col_span": 6,
+      "shifts": {
+        "left": "→DEG",
+        "right": "→RAD",
+        "alpha": "V"
+      }
+    },
+    {
+      "id": "MUL",
+      "label": "×",
+      "row": 5,
+      "col": 25,
+      "col_span": 6,
+      "shifts": {
+        "left": "BASE",
+        "right": "FLAGS"
+      }
+    },
+    {
+      "id": "SHIFT_R",
+      "label": "↱",
+      "row": 6,
+      "col": 1,
+      "col_span": 6,
+      "is_shift": "right",
+      "style": "shift-g"
+    },
+    {
+      "id": "N1",
+      "label": "1",
+      "row": 6,
+      "col": 7,
+      "col_span": 6,
+      "shifts": {
+        "left": "→kg",
+        "right": "→lb",
+        "alpha": "W"
+      }
+    },
+    {
+      "id": "N2",
+      "label": "2",
+      "row": 6,
+      "col": 13,
+      "col_span": 6,
+      "shifts": {
+        "left": "→°C",
+        "right": "→°F",
+        "alpha": "X"
+      }
+    },
+    {
+      "id": "N3",
+      "label": "3",
+      "row": 6,
+      "col": 19,
+      "col_span": 6,
+      "shifts": {
+        "left": "→cm",
+        "right": "→in",
+        "alpha": "Y"
+      }
+    },
+    {
+      "id": "SUB",
+      "label": "−",
+      "row": 6,
+      "col": 25,
+      "col_span": 6,
+      "shifts": {
+        "left": "→l",
+        "right": "→gal"
+      }
+    },
+    {
+      "id": "C_ON",
+      "label": "C / ON",
+      "row": 7,
+      "col": 1,
+      "col_span": 6,
+      "shifts": {
+        "right": "OFF"
+      }
+    },
+    {
+      "id": "N0",
+      "label": "0",
+      "row": 7,
+      "col": 7,
+      "col_span": 6,
+      "shifts": {
+        "left": "INPUT",
+        "right": "VIEW",
+        "alpha": "Z"
+      }
+    },
+    {
+      "id": "DOT",
+      "label": ". a b/c",
+      "row": 7,
+      "col": 13,
+      "col_span": 6,
+      "shifts": {
+        "left": "FDISP",
+        "right": "/c",
+        "alpha": "i"
+      }
+    },
+    {
+      "id": "RS",
+      "label": "R/S",
+      "row": 7,
+      "col": 19,
+      "col_span": 6,
+      "shifts": {
+        "left": "PRGM",
+        "right": "PSE",
+        "alpha": "(i)"
+      }
+    },
+    {
+      "id": "ADD",
+      "label": "+",
+      "row": 7,
+      "col": 25,
+      "col_span": 6,
+      "shifts": {
+        "left": "LBL",
+        "right": "RTN"
+      }
+    }
+  ]
+}

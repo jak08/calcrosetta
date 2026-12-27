@@ -1,0 +1,302 @@
+{
+  "version": "1.0.0",
+  "track": "finance",
+  "lessons": [
+    {
+      "id": "true-apr-loan-fees-points",
+      "title": "True APR with Upfront Loan Fees & Points",
+      "track": "finance",
+      "tier": "Core",
+      "order": 6,
+      "tags": [
+        "finance"
+      ],
+      "category": "Finance & Time Value",
+      "difficulty": "Intermediate",
+      "scenario": "A borrower takes out a $300,000, 30-year fixed-rate mortgage (360 monthly payments, END mode) at a contractual note rate of 6.5% APR. At closing, the lender charges 2 discount points (2% of face principal) plus $1,800 in flat origination fees. Compute the contractual monthly payment on the face loan amount, then deduct the upfront points and fees from PV to solve for the true effective annual APR.",
+      "steps": [
+        {
+          "prompt": "Clear TVM registers, verify END mode, enter N = 360, annual note rate = 6.5% (6.5 ÷ 12 per month), PV = 300,000, FV = 0, and solve for the contractual monthly payment magnitude (enter as a positive dollar amount).",
+          "task_ids": [
+            "finance.tvm_clear",
+            "finance.tvm_payment"
+          ],
+          "expected_answer": 1896.2,
+          "tolerance": 0.05,
+          "unit": "$",
+          "answer_format": "number",
+          "hint": "Keep PV positive (+300,000) and FV = 0 with monthly compounding (P/YR = 12 or periodic rate i = 6.5 ÷ 12), then solve for PMT and enter its positive magnitude."
+        },
+        {
+          "prompt": "Keep your contractual monthly payment, N = 360, and FV = 0 unchanged. Deduct 2 discount points (2% of the $300,000 face principal) and the $1,800 origination fee from PV to reflect net borrower proceeds, then solve for the true annual APR (in %).",
+          "task_ids": [
+            "finance.apr_with_fees"
+          ],
+          "expected_answer": 6.76,
+          "tolerance": 0.02,
+          "unit": "%",
+          "answer_format": "number",
+          "hint": "Net borrower proceeds equal Face PV − (2% of Face PV) − $1,800 = $292,200. Store that reduced PV (keeping PMT negative) and solve for annual I% (or periodic i × 12)."
+        }
+      ]
+    },
+    {
+      "id": "short-term-notes-simple-interest",
+      "title": "Short-Term Notes: Simple Interest (360 vs. 365-Day)",
+      "track": "finance",
+      "tier": "Core",
+      "order": 7,
+      "tags": [
+        "finance"
+      ],
+      "category": "Finance & Time Value",
+      "difficulty": "Beginner",
+      "scenario": "A wholesale distributor finances a $30,000 inventory invoice with a short-term commercial note issued on April 10, 2025 and maturing on August 8, 2025 at a 9.0% annual simple interest rate. Find the exact calendar day count between the issue and maturity dates, then compare ordinary (360-day commercial basis) simple interest against exact (365-day basis) simple interest.",
+      "steps": [
+        {
+          "prompt": "Compute the exact actual number of calendar days between April 10, 2025 and August 8, 2025.",
+          "task_ids": [
+            "finance.date_math"
+          ],
+          "expected_answer": 120,
+          "tolerance": 0.01,
+          "unit": "days",
+          "answer_format": "number",
+          "hint": "Check your calculator's date format (M.DY vs. D.MY) and read the Actual calendar day count between the two dates rather than the 30/360 count."
+        },
+        {
+          "prompt": "Using the exact actual calendar day count you just found, compute the ordinary (360-day basis) simple interest accrued on the $30,000 note at 9.0% annual interest.",
+          "task_ids": [
+            "finance.simple_interest"
+          ],
+          "expected_answer": 900,
+          "tolerance": 0.1,
+          "unit": "$",
+          "answer_format": "number",
+          "hint": "Ordinary commercial simple interest equals Principal × Rate × (Days / 360); enter days in n, annual rate in i, negative principal in PV, and invoke simple interest."
+        },
+        {
+          "prompt": "For the same $30,000 note, actual day count, and 9.0% annual rate, inspect or compute the exact (365-day basis) simple interest accrued.",
+          "task_ids": [
+            "finance.simple_interest"
+          ],
+          "expected_answer": 887.67,
+          "tolerance": 0.1,
+          "unit": "$",
+          "answer_format": "number",
+          "hint": "Exact simple interest uses a 365-day year: Principal × Rate × (Days / 365), which is slightly lower than the 360-day commercial basis."
+        }
+      ]
+    },
+    {
+      "id": "bond-valuation-price-accrued-ytm",
+      "title": "Bond Valuation: Clean Price, Accrued Interest & YTM",
+      "track": "finance",
+      "tier": "Applied",
+      "order": 8,
+      "tags": [
+        "finance"
+      ],
+      "category": "Finance & Time Value",
+      "difficulty": "Intermediate",
+      "scenario": "A U.S. Treasury note pays a 6.0% annual coupon (semi-annual payments, Actual/Actual day-count convention, $100 par redemption) and matures on November 15, 2030. You settle a purchase between coupon dates on August 14, 2025 when the market Yield to Maturity (YTM) is 5.0%. Compute the quoted clean price and accrued interest per $100 par, then solve the YTM if the market quote shifts to 96.50.",
+      "steps": [
+        {
+          "prompt": "Clear financial registers, configure Actual/Actual semi-annual bond mode with annual coupon = 6.0%, annual YTM = 5.0%, settlement = August 14, 2025, and maturity = November 15, 2030, then solve for the quoted clean bond price per $100 par.",
+          "task_ids": [
+            "finance.tvm_clear",
+            "finance.bond_price_yield"
+          ],
+          "expected_answer": 104.56,
+          "tolerance": 0.05,
+          "unit": "% par",
+          "answer_format": "number",
+          "hint": "Because the 6.0% coupon exceeds the 5.0% market yield, the bond trades at a premium above 100. Verify your calculator's date format before running Bond Price."
+        },
+        {
+          "prompt": "For the same 6.0% semi-annual Treasury note settled on August 14, 2025 and maturing on November 15, 2030, inspect or compute the accrued interest per $100 par.",
+          "task_ids": [
+            "finance.bond_price_yield"
+          ],
+          "expected_answer": 1.48,
+          "tolerance": 0.02,
+          "unit": "% par",
+          "answer_format": "number",
+          "hint": "Accrued interest is the earned share of the current $3.00 semi-annual coupon from May 15, 2025 to August 14, 2025 (91 actual days out of the 184-day coupon period)."
+        },
+        {
+          "prompt": "Suppose the market price of this same 6.0% Treasury note (settled August 14, 2025, maturing November 15, 2030) falls to a clean quote of 96.50 per $100 par. Solve for its new Yield to Maturity (YTM, in %).",
+          "task_ids": [
+            "finance.bond_price_yield"
+          ],
+          "expected_answer": 6.8,
+          "tolerance": 0.03,
+          "unit": "%",
+          "answer_format": "number",
+          "hint": "Enter clean quote 96.50 as Price (PV) while keeping coupon = 6.0% and the same settlement and maturity dates, then solve for YTM — a discount price below par implies YTM > 6.0%."
+        }
+      ]
+    },
+    {
+      "id": "depreciation-schedules-sl-soyd-db",
+      "title": "Depreciation Schedules: SL vs. SOYD vs. DB",
+      "track": "finance",
+      "tier": "Applied",
+      "order": 9,
+      "tags": [
+        "finance"
+      ],
+      "category": "Finance & Time Value",
+      "difficulty": "Intermediate",
+      "scenario": "A manufacturing plant purchases a $120,000 commercial machine with a $15,000 salvage value and a 6-year useful life. Compare Year-2 depreciation expense across Straight-Line (SL), Sum-of-the-Years'-Digits (SOYD), and 200% Declining Balance (DB), then check the remaining depreciable value (RDV) immediately after Year 2 under 200% Declining Balance.",
+      "steps": [
+        {
+          "prompt": "Enter Cost (Basis) = $120,000, Salvage = $15,000, and Useful Life = 6 years, then compute Year-2 Straight-Line (SL) depreciation expense.",
+          "task_ids": [
+            "finance.depreciation"
+          ],
+          "expected_answer": 17500,
+          "tolerance": 0.5,
+          "unit": "$",
+          "answer_format": "number",
+          "hint": "Straight-Line divides the total depreciable base (Cost − Salvage = $105,000) equally across all 6 years."
+        },
+        {
+          "prompt": "For the same $120,000 machine ($15,000 salvage, 6-year life), compute Year-2 depreciation expense using Sum-of-the-Years'-Digits (SOYD).",
+          "task_ids": [
+            "finance.depreciation"
+          ],
+          "expected_answer": 25000,
+          "tolerance": 0.5,
+          "unit": "$",
+          "answer_format": "number",
+          "hint": "With a 6-year life, the sum of digits is 1+2+3+4+5+6 = 21; Year 2 depreciates (5 / 21) of the $105,000 depreciable base."
+        },
+        {
+          "prompt": "For the same $120,000 machine ($15,000 salvage, 6-year life), compute Year-2 depreciation expense using 200% Declining Balance (DB factor = 200%).",
+          "task_ids": [
+            "finance.depreciation"
+          ],
+          "expected_answer": 26666.67,
+          "tolerance": 0.5,
+          "unit": "$",
+          "answer_format": "number",
+          "hint": "200% DB applies a rate of 2 / 6 = 1/3 to beginning book value each year: Year 1 takes 1/3 of $120,000, and Year 2 takes 1/3 of the remaining book value."
+        },
+        {
+          "prompt": "Under 200% Declining Balance (DB), inspect or compute the Remaining Depreciable Value (RDV) immediately after Year 2.",
+          "task_ids": [
+            "finance.depreciation"
+          ],
+          "expected_answer": 38333.33,
+          "tolerance": 1.0,
+          "unit": "$",
+          "answer_format": "number",
+          "hint": "Remaining Depreciable Value equals (Cost − Salvage) minus cumulative depreciation through Year 2 (distinct from book value, which still includes the $15,000 salvage)."
+        }
+      ]
+    },
+    {
+      "id": "hp12c-signature-odd-period-leasing",
+      "title": "HP-12C Signature: Odd-Period TVM & Commercial Leasing",
+      "track": "finance",
+      "tier": "Applied",
+      "order": 10,
+      "tags": [
+        "finance"
+      ],
+      "category": "Finance & Time Value",
+      "difficulty": "Advanced",
+      "target_calculators": [
+        "hp12c"
+      ],
+      "scenario": "Master two hallmark HP-12C commercial finance workflows: first, value a monthly installment note with a fractional odd first period using Compound Odd-Period mode (STO EEX → 'C' annunciator); next, structure a 36-month $30,000 commercial equipment lease featuring 2 advance payments at closing and a $4,000 residual buyout, then verify lessor yield on a quoted advance-payment lease.",
+      "steps": [
+        {
+          "prompt": "Clear financial registers (f FIN), set g END, and turn ON Compound Odd-Period mode (STO EEX so 'C' appears). A note pays 24 regular monthly installments of $2,500 (PMT = −2500, FV = 0) at 15.0% APR (1.25%/month) following an odd first period of 15 days out of a 30-day month (n = 24.5). Solve for the Present Value (PV) of the note.",
+          "task_ids": [
+            "finance.odd_period_tvm"
+          ],
+          "expected_answer": 51241.32,
+          "tolerance": 0.25,
+          "unit": "$",
+          "answer_format": "number",
+          "hint": "With 'C' lit and n = 24.5, HP-12C discounts the 24-payment ordinary annuity by an additional compound odd-period factor (1 + 0.0125)^0.5 rather than simple interest."
+        },
+        {
+          "prompt": "Toggle 'C' off (STO EEX), clear registers (f FIN, g END), and structure a 36-month $30,000 equipment lease at 9.0% APR (0.75%/month) with 2 advance payments due at closing (34 regular monthly payments remaining) and a $4,000 residual buyout at Month 36. Solve for the required monthly lease payment magnitude.",
+          "task_ids": [
+            "finance.leasing_advance"
+          ],
+          "expected_answer": 844.28,
+          "tolerance": 0.1,
+          "unit": "$",
+          "answer_format": "number",
+          "hint": "Discount the $4,000 Month-36 residual back to t = 0 and subtract from $30,000; then find the PV of a $1 payment over n = 34 months, add 2 for the closing advance payments, and divide the net cost by that factor."
+        },
+        {
+          "prompt": "Evaluate a separate 36-month $30,000 equipment lease with zero residual (FV = 0), 2 advance payments collected at closing (34 regular monthly payments remaining), and a quoted payment of $925/month. Solve for the lessor's annual yield (in %, i × 12).",
+          "task_ids": [
+            "finance.leasing_advance"
+          ],
+          "expected_answer": 7.76,
+          "tolerance": 0.03,
+          "unit": "%",
+          "answer_format": "number",
+          "hint": "Set n = 34, PMT = +925, FV = 0, and net closing outlay PV = −30,000 + 2 × 925 = −28,150, then solve for periodic i and multiply by 12."
+        }
+      ]
+    },
+    {
+      "id": "hp12c-signature-mirr-30-360-bonds",
+      "title": "HP-12C Signature: MIRR & 30/360 Corporate Bonds",
+      "track": "finance",
+      "tier": "Capstone",
+      "order": 11,
+      "tags": [
+        "finance"
+      ],
+      "category": "Finance & Time Value",
+      "difficulty": "Advanced",
+      "target_calculators": [
+        "hp12c"
+      ],
+      "scenario": "Complete the HP-12C Part III institutional capstone with two specialized workflows: compute the Modified Internal Rate of Return (MIRR) for a 4-year capital project with a mid-project overhaul outflow (CF₀ = −$100,000, CF₁ = +$45,000, CF₂ = −$20,000, CF₃ = +$65,000, CF₄ = +$70,000) using a 7.0% financing rate and an 11.0% reinvestment rate; then value a 6.5% semi-annual corporate bond maturing October 15, 2030 settled June 15, 2025 on a 30/360 day-count basis.",
+      "steps": [
+        {
+          "prompt": "Clear registers (f REG). For the 4-year project (CF₀ = −$100,000, CF₁ = +$45,000, CF₂ = −$20,000, CF₃ = +$65,000, CF₄ = +$70,000), discount negative outflows at 7.0% into PV, compound positive inflows at 11.0% to Year 4 into FV, and solve for the annual Modified IRR (MIRR, in %).",
+          "task_ids": [
+            "finance.mirr_after_tax"
+          ],
+          "expected_answer": 14.75,
+          "tolerance": 0.05,
+          "unit": "%",
+          "answer_format": "number",
+          "hint": "Separate outflows (discounted at 7% to t = 0) from inflows (compounded at 11% to t = 4), set PMT = 0 and n = 4, and solve for i: (FV_pos / |PV_neg|)^(1/4) − 1."
+        },
+        {
+          "prompt": "A 6.5% semi-annual corporate bond ($100 par redemption) matures on October 15, 2030 and settles on June 15, 2025 under the 30/360 day-count convention (180 days per semi-annual coupon period; prior coupon was April 15, 2025). Compute the accrued interest per $100 par on a 30/360 basis.",
+          "task_ids": [
+            "finance.bonds_30_360"
+          ],
+          "expected_answer": 1.08,
+          "tolerance": 0.02,
+          "unit": "% par",
+          "answer_format": "number",
+          "hint": "Under 30/360, April 15 to June 15 is 60 days out of a 180-day coupon period (1/3 of the $3.25 semi-annual coupon)."
+        },
+        {
+          "prompt": "For this same 6.5% semi-annual corporate bond (settled June 15, 2025, maturing October 15, 2030) priced on a 30/360 day-count basis at a 7.2% annual YTM (3.6% semi-annual), compute the quoted clean price per $100 par.",
+          "task_ids": [
+            "finance.bonds_30_360"
+          ],
+          "expected_answer": 96.93,
+          "tolerance": 0.05,
+          "unit": "% par",
+          "answer_format": "number",
+          "hint": "30/360 days from June 15, 2025 to October 15, 2030 equal 1,920 days (10⅔ semi-annual periods, 11 remaining coupons). Discount all remaining coupons and $100 par at 3.6%/period (with 'C' mode ON) to get the dirty price, then subtract 30/360 accrued interest."
+        }
+      ]
+    }
+  ]
+}

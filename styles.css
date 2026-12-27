@@ -2245,6 +2245,399 @@ body {
 }
 
 /* ==========================================================================
+   Printable 1-Page Pocket Cheat Sheet Modal
+   ========================================================================== */
+.modal-dialog-cheatsheet {
+  width: min(1180px, 100%);
+  max-height: min(90vh, 900px);
+}
+.cheatsheet-modal-header {
+  align-items: center;
+  flex-wrap: wrap;
+}
+.cheatsheet-modal-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.cheatsheet-calc-select {
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.cheatsheet-calc-select:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+.cheatsheet-print-btn {
+  background: #2563eb;
+  border-color: #3b82f6;
+  color: #ffffff;
+  font-weight: 700;
+}
+.cheatsheet-print-btn:hover {
+  background: #1d4ed8;
+  border-color: #60a5fa;
+}
+.cheatsheet-modal-body {
+  background: #0b1120;
+  padding: 16px 20px 22px;
+}
+.cheatsheet-sheet {
+  background: #ffffff;
+  color: #0f172a;
+  border-radius: 10px;
+  padding: 16px 18px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  font-size: 11px;
+  line-height: 1.38;
+}
+.cs-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+  border-bottom: 2px solid #0f172a;
+}
+.cs-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.cs-calc-name {
+  font-size: 17px;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.01em;
+}
+.cs-meta-pill {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+}
+.cs-subtitle {
+  font-size: 10.5px;
+  color: #475569;
+  margin-top: 2px;
+}
+.cs-shift-legend {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.cs-shift-label-head {
+  font-size: 9.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #64748b;
+  letter-spacing: 0.04em;
+}
+.cs-shift-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 700;
+  border: 1px solid rgba(15, 23, 42, 0.2);
+}
+.cs-registers {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 7px 9px;
+  margin-bottom: 10px;
+}
+.cs-section-heading {
+  font-size: 9.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #334155;
+  margin-bottom: 5px;
+}
+.cs-reg-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+}
+.cs-reg-item {
+  font-size: 9.5px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #1e293b;
+}
+.cs-reg-item strong {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: #0f172a;
+}
+.cs-columns {
+  column-count: 2;
+  column-gap: 14px;
+}
+@media (max-width: 820px) {
+  .cs-columns {
+    column-count: 1;
+  }
+}
+.cs-cat-block {
+  break-inside: avoid;
+  page-break-inside: avoid;
+  margin-bottom: 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #ffffff;
+}
+.cs-cat-title {
+  background: #0f172a;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 4px 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.cs-cat-count {
+  font-weight: 600;
+  opacity: 0.78;
+  font-size: 9.5px;
+}
+.cs-proc-list {
+  padding: 3px 7px 4px;
+}
+.cs-proc-row {
+  padding: 3.5px 0;
+  border-bottom: 1px solid #e2e8f0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 3px 5px;
+  break-inside: avoid;
+}
+.cs-proc-row:last-child {
+  border-bottom: none;
+}
+.cs-task-title {
+  font-weight: 700;
+  color: #0f172a;
+  font-size: 10px;
+}
+.cs-arrow {
+  color: #64748b;
+  font-size: 9.5px;
+  font-weight: 700;
+}
+.cs-seq {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2.5px;
+}
+.cs-branch-sep {
+  color: #94a3b8;
+  font-weight: 700;
+  margin: 0 2px;
+}
+.cs-branch-tag {
+  font-size: 9px;
+  font-weight: 700;
+  color: #9a3412;
+  background: #fff7ed;
+  border: 1px solid #fdba74;
+  border-radius: 3px;
+  padding: 0 4px;
+}
+.cs-key {
+  display: inline-block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 0.5px 4px;
+  border-radius: 3px;
+  background: #f1f5f9;
+  color: #0f172a;
+  border: 1px solid #94a3b8;
+  line-height: 1.3;
+}
+.cs-key-input {
+  background: #ecfdf5;
+  color: #065f46;
+  border-color: #34d399;
+  border-style: dashed;
+  font-family: inherit;
+  font-weight: 600;
+}
+.cs-key-menu {
+  background: #fff7ed;
+  color: #9a3412;
+  border-color: #fb923c;
+}
+.cs-key-note {
+  background: #f8fafc;
+  color: #475569;
+  border-color: #cbd5e1;
+  font-family: inherit;
+  font-style: italic;
+  font-weight: 500;
+}
+.cs-footer {
+  margin-top: 8px;
+  padding-top: 5px;
+  border-top: 1px dashed #cbd5e1;
+  font-size: 9px;
+  color: #64748b;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* ==========================================================================
+   Progress Backup & Restore Modal
+   ========================================================================== */
+.backup-modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.backup-summary-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.backup-summary-headline {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #f8fafc;
+}
+.backup-summary-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.backup-calc-chip {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: #7dd3fc;
+}
+.backup-section {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 13px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.backup-section-title {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #94a3b8;
+}
+.backup-section-desc {
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.45;
+  margin: 0;
+}
+.backup-section-desc code {
+  font-size: 11.5px;
+  color: #cbd5e1;
+  background: rgba(148, 163, 184, 0.12);
+  padding: 1px 4px;
+  border-radius: 4px;
+}
+.backup-options {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--text);
+}
+.backup-radio,
+.backup-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+.backup-import-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 2px;
+}
+.backup-primary-btn {
+  align-self: flex-start;
+  background: #2563eb;
+  border-color: #3b82f6;
+  color: #ffffff;
+  font-weight: 700;
+}
+.backup-primary-btn:hover {
+  background: #1d4ed8;
+}
+.backup-secondary-btn {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(16, 185, 129, 0.45);
+  color: #6ee7b7;
+  font-weight: 700;
+  cursor: pointer;
+}
+.backup-secondary-btn:hover {
+  background: rgba(16, 185, 129, 0.24);
+  border-color: #34d399;
+}
+.backup-danger-btn {
+  background: transparent;
+  border-color: rgba(248, 113, 113, 0.35);
+  color: #fca5a5;
+  font-size: 12px;
+}
+.backup-danger-btn:hover,
+.backup-danger-btn.is-armed {
+  background: rgba(239, 68, 68, 0.18);
+  border-color: #f87171;
+  color: #fecaca;
+}
+
+/* ==========================================================================
    Compact Cheat-Sheet / Print & PDF Stylesheet
    ========================================================================== */
 @media print {
@@ -2508,5 +2901,92 @@ body {
     color: #64748b;
     border-top: 1px dashed #cbd5e1;
     padding-top: 4px;
+  }
+
+  /* Dedicated 1–2 page ink-friendly print layout when Pocket Cheat Sheet is open */
+  body.cheatsheet-open .topbar,
+  body.cheatsheet-open .workspace,
+  body.cheatsheet-open #coverageModal,
+  body.cheatsheet-open #shortcutsModal,
+  body.cheatsheet-open #backupModal,
+  body.cheatsheet-open .cheatsheet-modal-header,
+  body.cheatsheet-open .toast {
+    display: none !important;
+  }
+  body.cheatsheet-open #cheatSheetModal {
+    display: block !important;
+    position: static !important;
+    inset: auto !important;
+    background: #ffffff !important;
+    backdrop-filter: none !important;
+    padding: 0 !important;
+  }
+  body.cheatsheet-open .modal-dialog-cheatsheet {
+    width: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background: #ffffff !important;
+    overflow: visible !important;
+    display: block !important;
+  }
+  body.cheatsheet-open .cheatsheet-modal-body {
+    background: #ffffff !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+  body.cheatsheet-open .cheatsheet-sheet {
+    padding: 0 !important;
+    border-radius: 0 !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    font-size: 8.5px !important;
+    line-height: 1.28 !important;
+  }
+  body.cheatsheet-open .cs-header {
+    padding-bottom: 5px !important;
+    margin-bottom: 6px !important;
+  }
+  body.cheatsheet-open .cs-calc-name {
+    font-size: 14px !important;
+  }
+  body.cheatsheet-open .cs-registers {
+    padding: 5px 7px !important;
+    margin-bottom: 7px !important;
+  }
+  body.cheatsheet-open .cs-reg-item {
+    font-size: 8px !important;
+    padding: 0.5px 4px !important;
+  }
+  body.cheatsheet-open .cs-columns {
+    column-count: 2 !important;
+    column-gap: 10px !important;
+  }
+  body.cheatsheet-open .cs-cat-block {
+    margin-bottom: 6px !important;
+    border-color: #94a3b8 !important;
+  }
+  body.cheatsheet-open .cs-cat-title {
+    font-size: 8.5px !important;
+    padding: 2.5px 6px !important;
+  }
+  body.cheatsheet-open .cs-proc-list {
+    padding: 2px 5px 3px !important;
+  }
+  body.cheatsheet-open .cs-proc-row {
+    padding: 2px 0 !important;
+    gap: 2px 4px !important;
+  }
+  body.cheatsheet-open .cs-task-title {
+    font-size: 8.5px !important;
+  }
+  body.cheatsheet-open .cs-key {
+    font-size: 7.5px !important;
+    padding: 0 3px !important;
+  }
+  body.cheatsheet-open .cs-branch-tag {
+    font-size: 7.5px !important;
+    padding: 0 3px !important;
   }
 }

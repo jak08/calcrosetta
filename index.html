@@ -51,15 +51,23 @@
             <span class="tools-menu-icon" aria-hidden="true">🔗</span>
             <span>Copy Link</span>
           </button>
-          <button type="button" id="printBtn" class="tools-menu-item" role="menuitem" title="Print or save compact cheat-sheet as PDF">
+          <button type="button" id="printBtn" class="tools-menu-item" role="menuitem" title="Print or save current view as PDF">
             <span class="tools-menu-icon" aria-hidden="true">🖨</span>
             <span>Print / PDF</span>
+          </button>
+          <button type="button" id="openCheatSheetBtn" class="tools-menu-item" role="menuitem" title="Generate a compact 1-page printable Pocket Cheat Sheet for any calculator">
+            <span class="tools-menu-icon" aria-hidden="true">🪪</span>
+            <span>Pocket Cheat Sheet</span>
           </button>
           <button type="button" id="openCoverageBtn" class="tools-menu-item" role="menuitem" title="View manual coverage progress and missing chapters per calculator">
             <span class="tools-menu-icon" aria-hidden="true">📊</span>
             <span>Coverage</span>
           </button>
           <div class="tools-menu-divider" role="separator"></div>
+          <button type="button" id="openBackupModalBtn" class="tools-menu-item" role="menuitem" title="Export or restore your per-calculator lesson progress and preferences as JSON">
+            <span class="tools-menu-icon" aria-hidden="true">💾</span>
+            <span>Export / Import Progress</span>
+          </button>
           <label class="tools-menu-item" role="menuitem" title="Drop in any hardware, procedure, coverage, or lessons JSON file at runtime without rebuilding">
             <span class="tools-menu-icon" aria-hidden="true">＋</span>
             <span>Load Local JSON Pack</span>
@@ -230,6 +238,74 @@
           <div class="shortcut-row">
             <div class="shortcut-keys"><kbd>H</kbd></div>
             <div class="shortcut-desc">Toggle the conceptual <strong>💡 Hint</strong> on the active / first incomplete step</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Printable 1-Page Pocket Cheat Sheet Modal -->
+  <div id="cheatSheetModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="cheatSheetModalTitle">
+    <div class="modal-dialog modal-dialog-cheatsheet">
+      <div class="modal-header cheatsheet-modal-header">
+        <div>
+          <h2 id="cheatSheetModalTitle">🪪 Pocket Cheat Sheet</h2>
+          <p id="cheatSheetModalSubtitle" class="modal-subtitle">Compact 1-page printable quick reference for all supported procedures &amp; registers</p>
+        </div>
+        <div class="cheatsheet-modal-actions">
+          <select id="cheatSheetCalcSelect" class="cheatsheet-calc-select" aria-label="Select calculator for cheat sheet"></select>
+          <button type="button" id="printCheatSheetBtn" class="btn cheatsheet-print-btn">🖨 Print / Save 1-Page PDF</button>
+          <button type="button" id="closeCheatSheetBtn" class="modal-close-btn" aria-label="Close pocket cheat sheet">×</button>
+        </div>
+      </div>
+      <div class="modal-body cheatsheet-modal-body">
+        <div id="cheatSheetContent" class="cheatsheet-sheet"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Progress Backup & Restore Modal -->
+  <div id="backupModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="backupModalTitle">
+    <div class="modal-dialog modal-dialog-compact">
+      <div class="modal-header">
+        <div>
+          <h2 id="backupModalTitle">💾 Export / Import Progress</h2>
+          <p class="modal-subtitle">Back up or restore your per-calculator lesson completions and workspace preferences</p>
+        </div>
+        <button type="button" id="closeBackupBtn" class="modal-close-btn" aria-label="Close progress backup modal">×</button>
+      </div>
+      <div class="modal-body backup-modal-body">
+        <div id="backupSummaryCard" class="backup-summary-card"></div>
+
+        <div class="backup-section">
+          <div class="backup-section-title">Export Snapshot</div>
+          <p class="backup-section-desc">Downloads a timestamped <code>.json</code> snapshot containing <code>calcrosetta_lesson_progress_v2</code> and <code>calcrosetta_prefs_v1</code>.</p>
+          <button type="button" id="exportProgressBtn" class="btn backup-primary-btn">⬇ Export Progress (.json)</button>
+        </div>
+
+        <div class="backup-section">
+          <div class="backup-section-title">Import Snapshot</div>
+          <p class="backup-section-desc">Select a previously exported CalcRosetta progress <code>.json</code> file to restore completions across calculators.</p>
+          <div class="backup-options">
+            <label class="backup-radio">
+              <input type="radio" name="importProgressMode" value="merge" checked />
+              <span><strong>Merge</strong> with existing completions</span>
+            </label>
+            <label class="backup-radio">
+              <input type="radio" name="importProgressMode" value="replace" />
+              <span><strong>Replace</strong> all saved completions</span>
+            </label>
+            <label class="backup-checkbox">
+              <input type="checkbox" id="importIncludePrefs" checked />
+              <span>Also restore workspace preferences (selected calculator &amp; filters)</span>
+            </label>
+          </div>
+          <div class="backup-import-actions">
+            <label class="btn backup-secondary-btn" for="importProgressInput">
+              ⬆ Import Progress (.json)
+              <input type="file" id="importProgressInput" accept=".json,application/json" hidden />
+            </label>
+            <button type="button" id="clearProgressBtn" class="btn backup-danger-btn" title="Clear local per-calculator lesson completions">Clear Local Progress</button>
           </div>
         </div>
       </div>

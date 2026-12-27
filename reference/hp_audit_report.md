@@ -15,9 +15,10 @@
 | **HP-42S** (`hp42s`) | 101 | 44 | 0 | 6 | 1 | 0 | 2 |
 | **HP 50g** (`hp50g`) | 157 | 73 | 4 | 2 | 0 | 0 | 0 |
 | **HP Prime** (`hpprime`) | 133 | 83 | 1 | 0 | 8 | 3 | 11 |
+| **HP-32SII** (`hp32sii`) | 91 | 37 | 1 | 3 | 0 | 0 | 0 |
 
 - **Mapped canonical tasks audited:** 81 / 101
-- **Exact potential missing features:** 6 (plus 13 broad/partial)
+- **Exact potential missing features:** 7 (plus 16 broad/partial)
 - **Exact potential over-claims / upstream omissions:** 12 (plus 4 broad/partial)
 - **Guided lesson capability flags:** 17 task-level + 4 prompt-math heuristic flags across 58 lessons
 
@@ -157,4 +158,22 @@
 - **[Task conflict | full]** `bit-manipulation-masks-popcount` (Bit Manipulation, Masks & Popcount): `base_n.bit_manipulation` (missing `bit-set-clear-test`=Absent, `bit-count`=Absent); `base_n.bit_masks` (missing `bit-masks`=Absent)
 - **[Task conflict | partial]** `arithmetic-vs-logical-shifts-overflow` (Arithmetic vs. Logical Shifts & Signed Overflow): `base_n.word_size_sign` (missing `selectable-word-size-1-64-bits`=Absent, `selectable-complement-mode-1-s-2-s-unsigned`=Absent)
 - **[Task conflict | full]** `double-word-math-memory-alignment` (Double-Word Arithmetic & Memory Alignment): `base_n.word_size_sign` (missing `selectable-word-size-1-64-bits`=Absent, `selectable-complement-mode-1-s-2-s-unsigned`=Absent)
+
+## HP-32SII (`hp32sii` ← `HP-32SII`)
+
+### 1. Potential Missing Features (Reference says YES, CalcRosetta lacks procedure)
+**High-confidence (exact mapping):**
+- `cas.equation_writer` (Build Expressions in the Equation Writer) — in `not_supported_tasks`; Ref: `equation-writer`=Yes. _Interactive equation writer / algebraic equation editor._
+**Context-dependent (broad mapping):**
+- `programming.custom_menus` (Custom & Programmable Soft Menus (CUSTOM / VARMENU / MENU)) — in `not_supported_tasks`; Ref: `softkeys-labeled-by-display-menus`=Yes. _Soft-key display menus / programmable custom menus._
+- `solver.double_integration` (Nested / Double Integration & Improper Integrals) — in `not_supported_tasks`; Ref: `numeric-integration`=Yes. _Double/nested numerical integration._
+- `solver.nonlinear_systems` (Solving Systems of Nonlinear Equations) — in `not_supported_tasks`; Ref: `solver-root-finder`=Yes. _Nonlinear system solving via nested SOLVE / MSLV / multi-equation solver._
+
+### 2. Potential Over-Claims or Upstream Omissions (CalcRosetta has procedure, Reference says NO/Option)
+- None.
+
+### 3. Guided Lessons Cross-Check
+- **[Exclusion review]** `embedded-register-bitmasking` (Embedded Register Bitmasking): in `exclude_calculators`, no heuristic mismatch detected.
+- **[Exclusion review]** `signed-twos-comp-wordsize-remainder` (Signed Two's-Complement, Word Size & Integer Remainder): in `exclude_calculators`, no heuristic mismatch detected.
+- **[Exclusion review]** `bitfield-packing-unpacking-registers` (Bit-Field Packing & Unpacking (Hardware Registers)): in `exclude_calculators`, no heuristic mismatch detected.
 

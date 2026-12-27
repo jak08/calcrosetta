@@ -2561,215 +2561,228 @@ function renderCoverageModal() {
   const calcs = Object.values(state.hardware).sort((a, b) =>
     compareTextNatural(a.brand, b.brand) || compareTextNatural(a.name, b.name)
   );
-  let totalPages = 0;
+  const categories = state.tasksDoc?.categories || [];
+  const allTasks = state.tasksDoc?.tasks || [];
+
   let totalProcs = 0;
   for (const hw of calcs) {
     totalProcs += Object.keys(state.procedures[hw.id] || {}).length;
-    if (state.coverage[hw.id] && state.coverage[hw.id].total_manual_pages) {
-      totalPages += state.coverage[hw.id].total_manual_pages;
-    }
   }
+
   subtitle.textContent =
-    `${calcs.length} calculators · ${totalProcs} documented procedures · ${totalPages.toLocaleString()} manual pages tracked · Click any calculator to inspect chapters`;
+    `${calcs.length} calculators · ${allTasks.length} tasks · ${totalProcs} documented procedures · Click any ✓ cell to open that procedure`;
 
   body.innerHTML = "";
-  const grid = document.createElement("div");
-  grid.className = "cov-grid";
 
-  const tierLabels = { 1: "Tier 1 · Core", 2: "Tier 2 · Signature", 3: "Tier 3 · Reference" };
-
+  // 1. Calculator Overview Cards (Name, Input Style, Archetype, Supported Procedures count)
+  const overviewWrap = document.createElement("div");
+  overviewWrap.className = "matrix-calc-strip";
   for (const hw of calcs) {
-    const stats = computeCalculatorCoverage(hw.id);
-    const isExpanded = state.expandedCoverageCalcs.has(hw.id);
+    const procCount = Object.keys(state.procedures[hw.id] || {}).length;
+    const archKey = hw.archetype || "scientific";
+    const archLabel = ARCHETYPE_LABELS[archKey] || "Scientific";
 
     const card = document.createElement("div");
-    card.className = "cov-card" + (isExpanded ? " is-expanded" : "");
-    card.dataset.calcId = hw.id;
+    card.className = "matrix-calc-card";
 
-    const trigger = document.createElement("button");
-    trigger.type = "button";
-    trigger.className = "cov-card-trigger";
-    trigger.setAttribute("aria-expanded", String(isExpanded));
-    trigger.onclick = () => {
-      if (state.expandedCoverageCalcs.has(hw.id)) {
-        state.expandedCoverageCalcs.delete(hw.id);
-      } else {
-        state.expandedCoverageCalcs.add(hw.id);
-      }
-      renderCoverageModal();
-    };
+    const top = document.createElement("div");
+    top.className = "matrix-calc-top";
+    const nameEl = document.createElement("span");
+    nameEl.className = "matrix-calc-name";
+    nameEl.textContent = hw.name;
+    const archEl = document.createElement("span");
+    archEl.className = `archetype-badge archetype-${archKey}`;
+    archEl.textContent = archLabel;
+    top.append(nameEl, archEl);
 
-    const head = document.createElement("div");
-    head.className = "cov-card-head";
+    const meta = document.createElement("div");
+    meta.className = "matrix-calc-meta";
+    const brandSpan = document.createElement("span");
+    brandSpan.textContent = hw.brand;
+    const paradigmSpan = document.createElement("span");
+    paradigmSpan.className = "matrix-paradigm-pill";
+    paradigmSpan.textContent = hw.paradigm;
+    const countSpan = document.createElement("span");
+    countSpan.className = "matrix-proc-count";
+    countSpan.textContent = `${procCount} procedures`;
+    meta.append(brandSpan, paradigmSpan, countSpan);
 
-    const titleWrap = document.createElement("div");
-    const titleRow = document.createElement("div");
-    titleRow.className = "cov-card-title-row";
+    card.append(top, meta);
+    overviewWrap.appendChild(card);
+  }
+  body.appendChild(overviewWrap);
 
-    const titleEl = document.createElement("span");
-    titleEl.className = "cov-card-title";
-    titleEl.textContent = hw.name;
+  // 2. Filter Bar (Search + Category filter)
+  const filterBar = document.createElement("div");
+  filterBar.className = "matrix-filter-bar";
 
-    const badge = document.createElement("span");
-    badge.className = "paradigm-badge";
-    badge.textContent = hw.paradigm;
+  const searchBox = document.createElement("input");
+  searchBox.type = "text";
+  searchBox.className = "matrix-search-input";
+  searchBox.placeholder = "Filter tasks by name or keyword...";
+  searchBox.setAttribute("aria-label", "Filter matrix tasks");
+  searchBox.value = state.matrixSearch || "";
 
-    titleRow.append(titleEl, badge);
-
-    const metaEl = document.createElement("div");
-    metaEl.className = "cov-card-meta";
-    metaEl.textContent = stats.cov
-      ? `${stats.cov.manual_title} (${stats.cov.total_manual_pages} pp.)`
-      : `${hw.brand}${hw.year ? " · " + hw.year : ""} (no coverage manifest loaded)`;
-
-    titleWrap.append(titleRow, metaEl);
-
-    const chev = document.createElement("span");
-    chev.className = "cov-chevron";
-    chev.textContent = "▸";
-
-    head.append(titleWrap, chev);
-
-    const bars = document.createElement("div");
-    bars.className = "cov-bars";
-    const barDefs = [
-      { label: "Rosetta Parity (Supported Canonical)", data: stats.parity, cls: "bar-parity" },
-      { label: "Core + Signature (Tier 1–2 Manual)", data: stats.t12, cls: "bar-tier12" },
-      { label: "Full Manual (All Tiers)", data: stats.full, cls: "bar-full" }
-    ];
-    for (const b of barDefs) {
-      const row = document.createElement("div");
-      row.className = "cov-bar-row";
-
-      const lbl = document.createElement("div");
-      lbl.className = "cov-bar-label";
-      const lblName = document.createElement("span");
-      lblName.textContent = b.label;
-      const lblVal = document.createElement("span");
-      lblVal.className = "cov-bar-val";
-      lblVal.textContent = `${b.data.pct.toFixed(1)}% (${b.data.done}/${b.data.total})`;
-      lbl.append(lblName, lblVal);
-
-      const track = document.createElement("div");
-      track.className = "cov-track";
-      const fill = document.createElement("div");
-      fill.className = `cov-fill ${b.cls}`;
-      fill.style.width = `${Math.min(100, Math.max(0, b.data.pct)).toFixed(1)}%`;
-      track.appendChild(fill);
-
-      row.append(lbl, track);
-      bars.appendChild(row);
-    }
-
-    trigger.append(head, bars);
-    card.appendChild(trigger);
-
-    // Expandable Chapter-by-Chapter Checklist
-    const details = document.createElement("div");
-    details.className = "cov-details";
-
-    if (stats.chapters.length > 0) {
-      const chGrid = document.createElement("div");
-      chGrid.className = "cov-chapters";
-
-      for (const ch of stats.chapters) {
-        const chBox = document.createElement("div");
-        chBox.className = "cov-chapter";
-
-        const chHead = document.createElement("div");
-        chHead.className = "cov-chapter-head";
-
-        const chTitle = document.createElement("div");
-        chTitle.className = "cov-chapter-title";
-        chTitle.textContent = ch.chapter;
-
-        const chBadges = document.createElement("div");
-        chBadges.className = "cov-chapter-badges";
-
-        const tierPill = document.createElement("span");
-        tierPill.className = `tier-pill tier-${ch.tier}`;
-        tierPill.textContent = tierLabels[ch.tier] || `Tier ${ch.tier}`;
-
-        const frac = document.createElement("span");
-        frac.className = "cov-chapter-frac";
-        frac.textContent = `${ch.done}/${ch.total}`;
-
-        chBadges.append(tierPill, frac);
-        chHead.append(chTitle, chBadges);
-        chBox.appendChild(chHead);
-
-        const ul = document.createElement("ul");
-        ul.className = "cov-task-list";
-
-        for (const item of ch.items) {
-          const li = document.createElement("li");
-          li.className = "cov-task-item " + (item.isDone ? "is-done" : "is-todo");
-
-          const icon = document.createElement("span");
-          icon.className = "cov-check";
-          icon.textContent = item.isDone ? "✓" : "○";
-          li.appendChild(icon);
-
-          if (item.isDone && item.taskId) {
-            const jumpBtn = document.createElement("button");
-            jumpBtn.type = "button";
-            jumpBtn.className = "cov-task-jump";
-            jumpBtn.textContent = item.title;
-            jumpBtn.title = `Open ${item.taskId} on ${hw.name}`;
-            jumpBtn.onclick = () => {
-              const taskObj = state.tasksDoc.tasks.find(t => t.id === item.taskId);
-              if (!state.activeSlots.slice(0, state.compareCount).includes(hw.id)) {
-                state.activeSlots[0] = hw.id;
-              }
-              state.selectedTaskId = item.taskId;
-              state.stepIndex = {};
-              if (taskObj) state.expandedCategories.add(taskObj.category);
-              document.getElementById("coverageModal").classList.add("hidden");
-              syncUrlHash();
-              renderSidebar();
-              renderStage();
-            };
-            li.appendChild(jumpBtn);
-          } else {
-            const textSpan = document.createElement("span");
-            textSpan.textContent = item.title;
-            if (item.inCanonical) {
-              const tag = document.createElement("span");
-              tag.className = "cov-task-tag";
-              tag.textContent = "missing proc";
-              textSpan.appendChild(tag);
-            }
-            li.appendChild(textSpan);
-          }
-
-          ul.appendChild(li);
-        }
-
-        chBox.appendChild(ul);
-        chGrid.appendChild(chBox);
-      }
-
-      details.appendChild(chGrid);
-
-      if (stats.notSupportedCount > 0) {
-        const na = document.createElement("div");
-        na.className = "cov-na-note";
-        na.textContent =
-          `${stats.notSupportedCount} canonical task(s) marked N/A for ${hw.name} hardware (excluded from Rosetta Parity denominator).`;
-        details.appendChild(na);
-      }
-    } else {
-      const empty = document.createElement("div");
-      empty.className = "cov-na-note";
-      empty.textContent = `No coverage manifest loaded for ${hw.name}.`;
-      details.appendChild(empty);
-    }
-
-    card.appendChild(details);
-    grid.appendChild(card);
+  const catSelect = document.createElement("select");
+  catSelect.className = "matrix-cat-select";
+  catSelect.setAttribute("aria-label", "Filter matrix by category");
+  const allOpt = document.createElement("option");
+  allOpt.value = "all";
+  allOpt.textContent = `All Categories (${allTasks.length})`;
+  catSelect.appendChild(allOpt);
+  for (const cat of categories) {
+    const count = allTasks.filter(t => t.category === cat.id).length;
+    const opt = document.createElement("option");
+    opt.value = cat.id;
+    opt.textContent = `${cat.label} (${count})`;
+    if (state.matrixCategory === cat.id) opt.selected = true;
+    catSelect.appendChild(opt);
   }
 
-  body.appendChild(grid);
+  filterBar.append(searchBox, catSelect);
+  body.appendChild(filterBar);
+
+  // 3. Interactive Task-by-Task Support Matrix Table
+  const tableWrap = document.createElement("div");
+  tableWrap.className = "matrix-table-wrap";
+  body.appendChild(tableWrap);
+
+  const openTaskCell = (task, calcId) => {
+    if (state.appMode !== "explore") {
+      setAppMode("explore");
+    }
+    if (calcId && !state.activeSlots.slice(0, state.compareCount).includes(calcId)) {
+      state.activeSlots[0] = calcId;
+    }
+    state.selectedTaskId = task.id;
+    state.stepIndex = {};
+    state.expandedCategories.add(task.category);
+    document.getElementById("coverageModal").classList.add("hidden");
+    saveUserPrefs();
+    syncUrlHash();
+    renderSidebar();
+    renderStage();
+  };
+
+  const renderMatrixTable = () => {
+    const q = (state.matrixSearch || "").trim().toLowerCase();
+    const tokens = q ? q.split(/\s+/).filter(Boolean) : [];
+    const activeCat = state.matrixCategory || "all";
+
+    const byCat = new Map();
+    for (const cat of categories) byCat.set(cat.id, { category: cat, tasks: [] });
+    for (const task of allTasks) {
+      if (activeCat !== "all" && task.category !== activeCat) continue;
+      const catObj = byCat.get(task.category)?.category || { id: task.category, label: task.category };
+      if (tokens.length > 0 && !taskMatchesTokens(task, catObj, tokens)) continue;
+      if (!byCat.has(task.category)) {
+        byCat.set(task.category, { category: catObj, tasks: [] });
+      }
+      byCat.get(task.category).tasks.push(task);
+    }
+
+    const groups = [...byCat.values()].filter(g => g.tasks.length > 0);
+    tableWrap.innerHTML = "";
+
+    if (groups.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "empty-state";
+      empty.textContent = "No tasks match your filter.";
+      tableWrap.appendChild(empty);
+      return;
+    }
+
+    const table = document.createElement("table");
+    table.className = "matrix-table";
+
+    const thead = document.createElement("thead");
+    const headTr = document.createElement("tr");
+    const taskTh = document.createElement("th");
+    taskTh.className = "matrix-col-task";
+    taskTh.textContent = "Task";
+    headTr.appendChild(taskTh);
+
+    for (const hw of calcs) {
+      const th = document.createElement("th");
+      th.className = "matrix-col-calc";
+      const procCount = Object.keys(state.procedures[hw.id] || {}).length;
+      const archLabel = ARCHETYPE_LABELS[hw.archetype] || "Scientific";
+      th.title = `${hw.name} (${hw.brand} · ${hw.paradigm} · ${archLabel} · ${procCount} procedures)`;
+      const shortName = document.createElement("div");
+      shortName.className = "matrix-th-name";
+      shortName.textContent = hw.name.replace(" (2nd Ed.)", "").replace(" MathPrint", "");
+      const subCount = document.createElement("div");
+      subCount.className = "matrix-th-count";
+      subCount.textContent = String(procCount);
+      th.append(shortName, subCount);
+      headTr.appendChild(th);
+    }
+    thead.appendChild(headTr);
+    table.appendChild(thead);
+
+    const tbody = document.createElement("tbody");
+    for (const { category, tasks } of groups) {
+      const catTr = document.createElement("tr");
+      catTr.className = "matrix-cat-row";
+      const catTd = document.createElement("td");
+      catTd.colSpan = calcs.length + 1;
+      catTd.textContent = `${category.label || category.id} (${tasks.length})`;
+      catTr.appendChild(catTd);
+      tbody.appendChild(catTr);
+
+      for (const task of tasks) {
+        const tr = document.createElement("tr");
+        const nameTd = document.createElement("td");
+        nameTd.className = "matrix-task-cell";
+        const taskBtn = document.createElement("button");
+        taskBtn.type = "button";
+        taskBtn.className = "matrix-task-btn";
+        taskBtn.textContent = task.title;
+        taskBtn.title = `Open "${task.title}" in Explore Tasks`;
+        taskBtn.onclick = () => openTaskCell(task, null);
+        nameTd.appendChild(taskBtn);
+        tr.appendChild(nameTd);
+
+        for (const hw of calcs) {
+          const td = document.createElement("td");
+          td.className = "matrix-support-cell";
+          const supported = Boolean(state.procedures[hw.id] && state.procedures[hw.id][task.id]);
+          if (supported) {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "matrix-check-btn";
+            btn.textContent = "✓";
+            btn.title = `Open "${task.title}" on ${hw.name}`;
+            btn.setAttribute("aria-label", `Supported on ${hw.name} — open procedure`);
+            btn.onclick = () => openTaskCell(task, hw.id);
+            td.appendChild(btn);
+          } else {
+            const dash = document.createElement("span");
+            dash.className = "matrix-dash";
+            dash.textContent = "—";
+            dash.title = `Not supported on ${hw.name}`;
+            td.appendChild(dash);
+          }
+          tr.appendChild(td);
+        }
+        tbody.appendChild(tr);
+      }
+    }
+
+    table.appendChild(tbody);
+    tableWrap.appendChild(table);
+  };
+
+  searchBox.addEventListener("input", (e) => {
+    state.matrixSearch = e.target.value;
+    renderMatrixTable();
+  });
+  catSelect.addEventListener("change", (e) => {
+    state.matrixCategory = e.target.value;
+    renderMatrixTable();
+  });
+
+  renderMatrixTable();
 }
 
 // ==========================================================================

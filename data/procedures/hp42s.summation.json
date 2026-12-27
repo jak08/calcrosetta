@@ -239,6 +239,7 @@
           "key_id": "SIGMA_PLUS",
           "shift": "shift",
           "function": "Σ-",
+          "lcd_preview": "y: 42.0000\nx: 2.0000",
           "explain": "Removes the pair from the summation registers."
         }
       ],
@@ -297,6 +298,7 @@
             ""
           ],
           "menu_index": 2,
+          "lcd_preview": "y: 41.2500\nx: 25.5000",
           "explain": "Selects MEAN (3rd soft key) to put x̄ in X and ȳ in Y."
         }
       ],
@@ -348,6 +350,7 @@
             ""
           ],
           "menu_index": 4,
+          "lcd_preview": "y: 6.3246\nx: 4.1833",
           "explain": "Selects SDEV (5th soft key) to put sx in X and sy in Y."
         }
       ],
@@ -429,6 +432,7 @@
             "MODL"
           ],
           "menu_index": 2,
+          "lcd_preview": "y: 1.2500\nx: 2.5000",
           "explain": "Press SLOPE for m, or YINT (4th soft key) for b."
         }
       ],
@@ -450,6 +454,7 @@
         {
           "type": "input",
           "label": "Key in target x",
+          "lcd_preview": "y: 0.0000\nx: 7.0000",
           "explain": "Enter the target x-value in X."
         },
         {
@@ -500,6 +505,7 @@
             "MODL"
           ],
           "menu_index": 1,
+          "lcd_preview": "y: 7.0000\nx: 18.7500",
           "explain": "Predicts ŷ in X. Press CORR (5th soft key) for correlation r."
         }
       ],
@@ -517,16 +523,19 @@
         {
           "type": "input",
           "label": "Key in angle θ",
+          "lcd_preview": "y: 0.0000\nx: 30.0000",
           "explain": "Angle goes into Y first."
         },
         {
           "type": "key",
           "key_id": "ENTER",
+          "lcd_preview": "y: 30.0000\nx: 30.0000",
           "explain": "Lift θ into Y."
         },
         {
           "type": "input",
           "label": "Key in magnitude r",
+          "lcd_preview": "y: 30.0000\nx: 10.0000",
           "explain": "Magnitude stays in X."
         },
         {
@@ -562,6 +571,7 @@
             "→POL"
           ],
           "menu_index": 4,
+          "lcd_preview": "y: 5.0000\nx: 8.6603",
           "explain": "Selects →REC (5th soft key) to put x in X and y in Y."
         }
       ],
@@ -800,6 +810,7 @@
         {
           "type": "key",
           "key_id": "NUM_5",
+          "lcd_preview": "y: 0.0000\nx: 32.0000",
           "explain": "RCL 15 directly returns Σ(aᵢ·bᵢ), the exact dot product."
         }
       ],
@@ -833,6 +844,7 @@
         {
           "type": "key",
           "key_id": "NUM_2",
+          "lcd_preview": "y: 0.0000\nx: 116.0000",
           "explain": "Places Σx² in X."
         },
         {
@@ -848,16 +860,19 @@
         {
           "type": "key",
           "key_id": "NUM_6",
+          "lcd_preview": "y: 116.0000\nx: 4.0000",
           "explain": "Places n in X."
         },
         {
           "type": "key",
           "key_id": "DIV",
+          "lcd_preview": "y: 0.0000\nx: 29.0000",
           "explain": "Computes mean square Σx² / n."
         },
         {
           "type": "key",
           "key_id": "SQRT",
+          "lcd_preview": "y: 0.0000\nx: 5.3852",
           "explain": "Takes square root to produce RMS."
         }
       ],
@@ -912,6 +927,7 @@
             ""
           ],
           "menu_index": 3,
+          "lcd_preview": "y: 0.0000\nx: 5.4000",
           "explain": "Selects WMEAN (4th soft key) to compute Σxy / Σx directly."
         }
       ],

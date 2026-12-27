@@ -105,6 +105,7 @@
           "key_id": "SIGMA_PLUS",
           "shift": "g",
           "function": "Σ-",
+          "lcd_preview": "2.0000",
           "explain": "Subtracts the pair from R2–R7 and decrements n."
         }
       ],
@@ -140,6 +141,7 @@
           "key_id": "NUM_0",
           "shift": "g",
           "function": "x̄",
+          "lcd_preview": "25.5000",
           "explain": "Computes mean of x in X and mean of y in Y."
         }
       ],
@@ -169,6 +171,7 @@
           "key_id": "DOT",
           "shift": "g",
           "function": "s",
+          "lcd_preview": "4.1833",
           "explain": "Computes sample standard deviation sx in X and sy in Y."
         }
       ],
@@ -198,6 +201,7 @@
           "key_id": "SIGMA_PLUS",
           "shift": "f",
           "function": "L.R.",
+          "lcd_preview": "1.2500",
           "explain": "Calculates linear regression y = mx + b."
         }
       ],
@@ -220,6 +224,7 @@
         {
           "type": "input",
           "label": "Key in target x",
+          "lcd_preview": "7.0000",
           "explain": "Enter the x-value you want to predict y for."
         },
         {
@@ -232,6 +237,7 @@
           "key_id": "DOT",
           "shift": "f",
           "function": "ŷ,r",
+          "lcd_preview": "18.7500",
           "explain": "Computes forecasted ŷ in X and correlation coefficient r in Y."
         }
       ],
@@ -250,16 +256,19 @@
         {
           "type": "input",
           "label": "Key in angle θ",
+          "lcd_preview": "30.0000",
           "explain": "Angle goes into Y first."
         },
         {
           "type": "key",
           "key_id": "ENTER",
+          "lcd_preview": "30.0000",
           "explain": "Lift θ into the Y register."
         },
         {
           "type": "input",
           "label": "Key in magnitude r",
+          "lcd_preview": "10.0000",
           "explain": "Magnitude stays in X."
         },
         {
@@ -272,6 +281,7 @@
           "key_id": "NUM_1",
           "shift": "f",
           "function": "→R",
+          "lcd_preview": "8.6603",
           "explain": "Converts polar (r, θ) to rectangular x (in X) and y (in Y)."
         }
       ],
@@ -299,6 +309,7 @@
         {
           "type": "key",
           "key_id": "NUM_5",
+          "lcd_preview": "12.5000",
           "explain": "RCL 5 pulls Σy into X."
         },
         {
@@ -309,6 +320,7 @@
         {
           "type": "key",
           "key_id": "NUM_3",
+          "lcd_preview": "21.6506",
           "explain": "RCL 3 pulls Σx into X."
         },
         {
@@ -321,6 +333,7 @@
           "key_id": "NUM_1",
           "shift": "g",
           "function": "→P",
+          "lcd_preview": "25.0000",
           "explain": "Converts (Σx, Σy) back to polar resultant."
         }
       ],
@@ -352,6 +365,7 @@
         {
           "type": "key",
           "key_id": "NUM_7",
+          "lcd_preview": "32.0000",
           "explain": "RCL 7 directly returns Σ(aᵢ·bᵢ), the exact dot product."
         }
       ],
@@ -381,6 +395,7 @@
         {
           "type": "key",
           "key_id": "NUM_4",
+          "lcd_preview": "116.0000",
           "explain": "Places Σx² in X."
         },
         {
@@ -391,16 +406,19 @@
         {
           "type": "key",
           "key_id": "NUM_2",
+          "lcd_preview": "4.0000",
           "explain": "Places n in X (lifting Σx² to Y)."
         },
         {
           "type": "key",
           "key_id": "DIV",
+          "lcd_preview": "29.0000",
           "explain": "Computes mean square Σx² / n."
         },
         {
           "type": "key",
           "key_id": "SQRT",
+          "lcd_preview": "5.3852",
           "explain": "Takes square root to produce RMS."
         }
       ],
@@ -430,6 +448,7 @@
         {
           "type": "key",
           "key_id": "NUM_7",
+          "lcd_preview": "540.0000",
           "explain": "Places Σxy in X."
         },
         {
@@ -440,11 +459,13 @@
         {
           "type": "key",
           "key_id": "NUM_3",
+          "lcd_preview": "100.0000",
           "explain": "Places Σx in X."
         },
         {
           "type": "key",
           "key_id": "DIV",
+          "lcd_preview": "5.4000",
           "explain": "Divides Σxy by Σx for the weighted mean / 1D centroid."
         }
       ],

@@ -48,7 +48,7 @@
           aria-label="More tools"
           aria-haspopup="menu"
           aria-expanded="false"
-          title="More tools (Copy Link, Print / PDF, Pocket Cheat Sheet, Coverage, Export / Import Progress, Load JSON Pack)"
+          title="More tools (Copy Link, Print / PDF, Pocket Cheat Sheet, Calculator Matrix, Export / Import Progress, Load JSON Pack)"
         >⋯</button>
         <div id="toolsMenuDropdown" class="tools-menu-dropdown hidden" role="menu" aria-label="Tools menu">
           <button type="button" id="copyLinkBtn" class="tools-menu-item" role="menuitem" title="Copy shareable link for this view">
@@ -63,9 +63,9 @@
             <span class="tools-menu-icon" aria-hidden="true">🪪</span>
             <span>Pocket Cheat Sheet</span>
           </button>
-          <button type="button" id="openCoverageBtn" class="tools-menu-item" role="menuitem" title="View manual coverage progress and missing chapters per calculator">
+          <button type="button" id="openCoverageBtn" class="tools-menu-item" role="menuitem" title="Compare supported features and procedures across all calculators">
             <span class="tools-menu-icon" aria-hidden="true">📊</span>
-            <span>Coverage</span>
+            <span>Calculator Matrix</span>
           </button>
           <div class="tools-menu-divider" role="separator"></div>
           <button type="button" id="openBackupModalBtn" class="tools-menu-item" role="menuitem" title="Export or restore your per-calculator lesson progress and preferences as JSON">
@@ -164,17 +164,17 @@
     </section>
   </main>
 
-  <!-- Manual Coverage Dashboard Modal -->
+  <!-- Calculator Feature Matrix Modal -->
   <div id="coverageModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="coverageModalTitle">
-    <div class="modal-dialog">
+    <div class="modal-dialog modal-dialog-matrix">
       <div class="modal-header">
         <div>
-          <h2 id="coverageModalTitle">Manual Coverage Dashboard</h2>
+          <h2 id="coverageModalTitle">📊 Calculator Feature Matrix</h2>
           <p id="coverageModalSubtitle" class="modal-subtitle"></p>
         </div>
-        <button type="button" id="closeCoverageBtn" class="modal-close-btn" aria-label="Close coverage dashboard">×</button>
+        <button type="button" id="closeCoverageBtn" class="modal-close-btn" aria-label="Close calculator feature matrix">×</button>
       </div>
-      <div id="coverageModalBody" class="modal-body"></div>
+      <div id="coverageModalBody" class="modal-body matrix-modal-body"></div>
     </div>
   </div>
 

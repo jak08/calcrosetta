@@ -5,6 +5,17 @@
   "year": 2015,
   "paradigm": "Natural-VPAM",
   "summary": "ClassWiz 1st-Generation Natural Textbook Display scientific calculator (552 functions) with high-res 4-line dot-matrix LCD, 12 icon MENU modes (1–9, A–C), direct OPTN, CALC/SOLVE, ∫□, S⇔D, SHIFT 7 CONST / SHIFT 8 CONV, 4×4 matrices, 3D vectors, 45×5 spreadsheet, and SHIFT OPTN QR code generation.",
+  "archetype": "scientific",
+  "recommended_tracks": [
+    "foundations",
+    "trig_vectors",
+    "algebra",
+    "stats_prob",
+    "linear_algebra",
+    "calculus_graphing",
+    "finance",
+    "base_n_capstones"
+  ],
   "dimensions": {
     "orientation": "portrait",
     "width_mm": 77,

@@ -5,6 +5,11 @@
   "year": 1982,
   "paradigm": "RPN",
   "summary": "Classic landscape Voyager computer-scientist RPN calculator supporting HEX/DEC/OCT/BIN integer arithmetic, variable 1–64 bit word size, 1's/2's Complement & Unsigned modes, bitwise logic, shifts/rotates, bit masks, 8-digit window scrolling, double-precision math, 56-bit floating-point mode, and 203-byte keystroke programming.",
+  "archetype": "programmer",
+  "recommended_tracks": [
+    "base_n_capstones",
+    "foundations"
+  ],
   "dimensions": {
     "orientation": "landscape",
     "width_mm": 128,

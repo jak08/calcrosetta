@@ -52,6 +52,19 @@ def main():
         if t.get("category") not in cat_ids:
             errors.append(f"UNKNOWN CATEGORY '{t.get('category')}' for task '{tid}'")
 
+    valid_tracks = {
+        "foundations",
+        "algebra",
+        "trig_vectors",
+        "stats_prob",
+        "finance",
+        "calculus_graphing",
+        "linear_algebra",
+        "base_n_capstones",
+    }
+    valid_archetypes = {"scientific", "graphing", "financial", "programmer", "cas"}
+    catalog_calc_ids = {c.get("id") for c in catalog.get("calculators", []) if isinstance(c, dict) and c.get("id")}
+
     coverage_rows = []
 
     for calc_entry in catalog.get("calculators", []):
@@ -61,6 +74,25 @@ def main():
             continue
         if hw.get("id") != cid:
             errors.append(f"ID MISMATCH in {calc_entry['hardware_file']}: expected '{cid}', got '{hw.get('id')}'")
+
+        arch = hw.get("archetype")
+        if arch is not None and arch not in valid_archetypes:
+            errors.append(
+                f"INVALID archetype '{arch}' in {calc_entry['hardware_file']} "
+                f"(expected one of {sorted(valid_archetypes)})"
+            )
+        rec_tracks = hw.get("recommended_tracks")
+        if rec_tracks is not None:
+            if not isinstance(rec_tracks, list) or not all(isinstance(rt, str) for rt in rec_tracks):
+                errors.append(f"INVALID recommended_tracks in {calc_entry['hardware_file']}: must be an array of track ID strings")
+            else:
+                seen_rt = set()
+                for rt in rec_tracks:
+                    if rt not in valid_tracks:
+                        errors.append(f"UNKNOWN recommended_tracks entry '{rt}' in {calc_entry['hardware_file']} (valid: {sorted(valid_tracks)})")
+                    elif rt in seen_rt:
+                        errors.append(f"DUPLICATE recommended_tracks entry '{rt}' in {calc_entry['hardware_file']}")
+                    seen_rt.add(rt)
 
         dims = hw.get("dimensions")
         if dims is not None:
@@ -287,16 +319,6 @@ def main():
     if catalog.get("lessons_file") and catalog["lessons_file"] not in lesson_paths:
         lesson_paths.append(catalog["lessons_file"])
 
-    valid_tracks = {
-        "foundations",
-        "algebra",
-        "trig_vectors",
-        "stats_prob",
-        "finance",
-        "calculus_graphing",
-        "linear_algebra",
-        "base_n_capstones",
-    }
     valid_tiers = {"Foundations", "Core", "Applied", "Capstone"}
     seen_lesson_ids = set()
     total_lessons_validated = 0
@@ -344,6 +366,14 @@ def main():
             diff = lesson.get("difficulty")
             if diff is not None and diff not in ("Beginner", "Intermediate", "Advanced"):
                 errors.append(f"INVALID lesson.difficulty '{diff}' in {lessons_file} -> {lid}")
+            target_calcs = lesson.get("target_calculators")
+            if target_calcs is not None:
+                if not isinstance(target_calcs, list) or not all(isinstance(tc, str) and tc.strip() for tc in target_calcs):
+                    errors.append(f"INVALID lesson.target_calculators in {lessons_file} -> {lid}: must be array of calculator ID strings")
+                else:
+                    for tc in target_calcs:
+                        if tc not in catalog_calc_ids:
+                            errors.append(f"UNKNOWN target_calculators entry '{tc}' in {lessons_file} -> {lid} (not in catalog.json)")
             lsteps = lesson.get("steps")
             if not isinstance(lsteps, list) or len(lsteps) == 0:
                 errors.append(f"INVALID lesson.steps in {lessons_file} -> {lid}: must be non-empty array")

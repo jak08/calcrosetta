@@ -5,6 +5,17 @@
   "year": 2015,
   "paradigm": "Natural-VPAM",
   "summary": "Color backlit graphing calculator (OS 5.7) with MathPrint™ and Classic entry modes, 2nd (blue) and ALPHA (green) shift layers, 2D Function/Parametric/Polar/Sequence graphing, Lists & Statistics, Probability Distributions, Matrices, Numeric Solver/Calculus, Finance & PlySmlt2/SciTools Apps, and TI-Basic programming.",
+  "archetype": "graphing",
+  "recommended_tracks": [
+    "foundations",
+    "algebra",
+    "calculus_graphing",
+    "stats_prob",
+    "finance",
+    "trig_vectors",
+    "linear_algebra",
+    "base_n_capstones"
+  ],
   "dimensions": {
     "orientation": "portrait",
     "width_mm": 84,

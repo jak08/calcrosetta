@@ -5,6 +5,17 @@
   "year": 2006,
   "paradigm": "RPN",
   "summary": "Flagship RPL/CAS graphing calculator supporting both RPN/RPL (infinite stack) and Algebraic operating modes—procedures here are documented in RPN mode by default. Features a 131×80 graphing LCD with 6-slot soft menus, white Left-Shift (↰), orange Right-Shift (↱), yellow ALPHA, Equation Writer (EQW), Matrix Writer (MTRW), full symbolic CAS, physical units, and User RPL programming.",
+  "archetype": "cas",
+  "recommended_tracks": [
+    "foundations",
+    "algebra",
+    "calculus_graphing",
+    "linear_algebra",
+    "trig_vectors",
+    "stats_prob",
+    "finance",
+    "base_n_capstones"
+  ],
   "dimensions": {
     "orientation": "portrait",
     "width_mm": 87,

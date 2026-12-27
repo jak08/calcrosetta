@@ -40,6 +40,34 @@
     "summary": {
       "type": "string"
     },
+    "archetype": {
+      "type": "string",
+      "enum": [
+        "scientific",
+        "graphing",
+        "financial",
+        "programmer",
+        "cas"
+      ],
+      "description": "Primary calculator archetype used for tailored curriculum presentation and mastery badges."
+    },
+    "recommended_tracks": {
+      "type": "array",
+      "description": "Ordered list of Guided Lesson track IDs defining the recommended sidebar track order for this calculator.",
+      "items": {
+        "type": "string",
+        "enum": [
+          "foundations",
+          "algebra",
+          "trig_vectors",
+          "stats_prob",
+          "finance",
+          "calculus_graphing",
+          "linear_algebra",
+          "base_n_capstones"
+        ]
+      }
+    },
     "dimensions": {
       "type": "object",
       "description": "Physical chassis dimensions and recommended rendering width cap to preserve realistic proportions.",

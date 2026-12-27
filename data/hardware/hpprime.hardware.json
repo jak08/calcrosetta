@@ -5,6 +5,17 @@
   "year": 2013,
   "paradigm": "Algebraic",
   "summary": "HP's flagship color-touchscreen CAS graphing calculator. Supports Textbook, Algebraic, and RPN entry in Home view plus a dedicated exact symbolic CAS view, 18 built-in HP Apps (Function, Advanced Graphing, 3D, Geometry, Spreadsheet, Statistics 1Var/2Var, Inference, Solve, Linear/Triangle Solvers, Finance), Units, Base-N integer arithmetic, and HP PPL programming.",
+  "archetype": "cas",
+  "recommended_tracks": [
+    "foundations",
+    "algebra",
+    "calculus_graphing",
+    "linear_algebra",
+    "trig_vectors",
+    "stats_prob",
+    "finance",
+    "base_n_capstones"
+  ],
   "dimensions": {
     "orientation": "portrait",
     "width_mm": 89,
@@ -114,7 +125,9 @@
       "col": 1,
       "col_span": 5,
       "style": "dark",
-      "shifts": { "shift": "Info" }
+      "shifts": {
+        "shift": "Info"
+      }
     },
     {
       "id": "SYMB",
@@ -123,7 +136,9 @@
       "col": 6,
       "col_span": 5,
       "style": "dark",
-      "shifts": { "shift": "Setup" }
+      "shifts": {
+        "shift": "Setup"
+      }
     },
     {
       "id": "UP",
@@ -140,7 +155,9 @@
       "col": 21,
       "col_span": 5,
       "style": "dark",
-      "shifts": { "shift": "User" }
+      "shifts": {
+        "shift": "User"
+      }
     },
     {
       "id": "ESC",
@@ -149,9 +166,10 @@
       "col": 26,
       "col_span": 5,
       "style": "dark",
-      "shifts": { "shift": "Clear" }
+      "shifts": {
+        "shift": "Clear"
+      }
     },
-
     {
       "id": "HOME",
       "label": "Home",
@@ -160,7 +178,9 @@
       "col_span": 5,
       "row_span": 2,
       "style": "dark",
-      "shifts": { "shift": "Settings" }
+      "shifts": {
+        "shift": "Settings"
+      }
     },
     {
       "id": "PLOT",
@@ -169,7 +189,9 @@
       "col": 6,
       "col_span": 5,
       "style": "dark",
-      "shifts": { "shift": "Setup" }
+      "shifts": {
+        "shift": "Setup"
+      }
     },
     {
       "id": "LEFT",
@@ -194,7 +216,9 @@
       "col": 21,
       "col_span": 5,
       "style": "dark",
-      "shifts": { "shift": "Copy" }
+      "shifts": {
+        "shift": "Copy"
+      }
     },
     {
       "id": "CAS",
@@ -204,9 +228,10 @@
       "col_span": 5,
       "row_span": 2,
       "style": "dark",
-      "shifts": { "shift": "Settings" }
+      "shifts": {
+        "shift": "Settings"
+      }
     },
-
     {
       "id": "NUM",
       "label": "Num",
@@ -214,7 +239,9 @@
       "col": 6,
       "col_span": 5,
       "style": "dark",
-      "shifts": { "shift": "Setup" }
+      "shifts": {
+        "shift": "Setup"
+      }
     },
     {
       "id": "DOWN",
@@ -231,16 +258,20 @@
       "col": 21,
       "col_span": 5,
       "style": "dark",
-      "shifts": { "shift": "Paste" }
+      "shifts": {
+        "shift": "Paste"
+      }
     },
-
     {
       "id": "VARS",
       "label": "Vars",
       "row": 4,
       "col": 1,
       "col_span": 5,
-      "shifts": { "shift": "Chars", "alpha": "A" }
+      "shifts": {
+        "shift": "Chars",
+        "alpha": "A"
+      }
     },
     {
       "id": "TOOLBOX",
@@ -248,7 +279,10 @@
       "row": 4,
       "col": 6,
       "col_span": 5,
-      "shifts": { "shift": "Mem", "alpha": "B" }
+      "shifts": {
+        "shift": "Mem",
+        "alpha": "B"
+      }
     },
     {
       "id": "TEMPL",
@@ -256,7 +290,10 @@
       "row": 4,
       "col": 11,
       "col_span": 5,
-      "shifts": { "shift": "Units", "alpha": "C" }
+      "shifts": {
+        "shift": "Units",
+        "alpha": "C"
+      }
     },
     {
       "id": "XTTN",
@@ -264,7 +301,10 @@
       "row": 4,
       "col": 16,
       "col_span": 5,
-      "shifts": { "shift": "Define", "alpha": "D" }
+      "shifts": {
+        "shift": "Define",
+        "alpha": "D"
+      }
     },
     {
       "id": "ABC",
@@ -272,7 +312,10 @@
       "row": 4,
       "col": 21,
       "col_span": 5,
-      "shifts": { "shift": "° ′ ″", "alpha": "E" }
+      "shifts": {
+        "shift": "° ′ ″",
+        "alpha": "E"
+      }
     },
     {
       "id": "BKSP",
@@ -280,16 +323,20 @@
       "row": 4,
       "col": 26,
       "col_span": 5,
-      "shifts": { "shift": "Del" }
+      "shifts": {
+        "shift": "Del"
+      }
     },
-
     {
       "id": "POW",
       "label": "xʸ",
       "row": 5,
       "col": 1,
       "col_span": 5,
-      "shifts": { "shift": "ˣ√y", "alpha": "F" }
+      "shifts": {
+        "shift": "ˣ√y",
+        "alpha": "F"
+      }
     },
     {
       "id": "SIN",
@@ -297,7 +344,10 @@
       "row": 5,
       "col": 6,
       "col_span": 5,
-      "shifts": { "shift": "ASIN", "alpha": "G" }
+      "shifts": {
+        "shift": "ASIN",
+        "alpha": "G"
+      }
     },
     {
       "id": "COS",
@@ -305,7 +355,10 @@
       "row": 5,
       "col": 11,
       "col_span": 5,
-      "shifts": { "shift": "ACOS", "alpha": "H" }
+      "shifts": {
+        "shift": "ACOS",
+        "alpha": "H"
+      }
     },
     {
       "id": "TAN",
@@ -313,7 +366,10 @@
       "row": 5,
       "col": 16,
       "col_span": 5,
-      "shifts": { "shift": "ATAN", "alpha": "I" }
+      "shifts": {
+        "shift": "ATAN",
+        "alpha": "I"
+      }
     },
     {
       "id": "LN",
@@ -321,7 +377,10 @@
       "row": 5,
       "col": 21,
       "col_span": 5,
-      "shifts": { "shift": "eˣ", "alpha": "J" }
+      "shifts": {
+        "shift": "eˣ",
+        "alpha": "J"
+      }
     },
     {
       "id": "LOG",
@@ -329,16 +388,21 @@
       "row": 5,
       "col": 26,
       "col_span": 5,
-      "shifts": { "shift": "10ˣ", "alpha": "K" }
+      "shifts": {
+        "shift": "10ˣ",
+        "alpha": "K"
+      }
     },
-
     {
       "id": "SQ",
       "label": "x²",
       "row": 6,
       "col": 1,
       "col_span": 5,
-      "shifts": { "shift": "√x", "alpha": "L" }
+      "shifts": {
+        "shift": "√x",
+        "alpha": "L"
+      }
     },
     {
       "id": "NEG",
@@ -346,7 +410,10 @@
       "row": 6,
       "col": 6,
       "col_span": 5,
-      "shifts": { "shift": "|x|", "alpha": "M" }
+      "shifts": {
+        "shift": "|x|",
+        "alpha": "M"
+      }
     },
     {
       "id": "PAREN",
@@ -354,7 +421,10 @@
       "row": 6,
       "col": 11,
       "col_span": 5,
-      "shifts": { "shift": "(,)", "alpha": "N" }
+      "shifts": {
+        "shift": "(,)",
+        "alpha": "N"
+      }
     },
     {
       "id": "COMMA",
@@ -362,7 +432,10 @@
       "row": 6,
       "col": 16,
       "col_span": 5,
-      "shifts": { "shift": "Eval", "alpha": "O" }
+      "shifts": {
+        "shift": "Eval",
+        "alpha": "O"
+      }
     },
     {
       "id": "ENTER",
@@ -371,16 +444,20 @@
       "col": 21,
       "col_span": 10,
       "style": "enter",
-      "shifts": { "shift": "≈" }
+      "shifts": {
+        "shift": "≈"
+      }
     },
-
     {
       "id": "EEX",
       "label": "EEX",
       "row": 7,
       "col": 1,
       "col_span": 6,
-      "shifts": { "shift": "Sto▸", "alpha": "P" }
+      "shifts": {
+        "shift": "Sto▸",
+        "alpha": "P"
+      }
     },
     {
       "id": "NUM_7",
@@ -389,7 +466,10 @@
       "col": 7,
       "col_span": 6,
       "style": "accent",
-      "shifts": { "shift": "List", "alpha": "Q" }
+      "shifts": {
+        "shift": "List",
+        "alpha": "Q"
+      }
     },
     {
       "id": "NUM_8",
@@ -398,7 +478,10 @@
       "col": 13,
       "col_span": 6,
       "style": "accent",
-      "shifts": { "shift": "{ }", "alpha": "R" }
+      "shifts": {
+        "shift": "{ }",
+        "alpha": "R"
+      }
     },
     {
       "id": "NUM_9",
@@ -407,7 +490,10 @@
       "col": 19,
       "col_span": 6,
       "style": "accent",
-      "shifts": { "shift": "!,∞,…", "alpha": "S" }
+      "shifts": {
+        "shift": "!,∞,…",
+        "alpha": "S"
+      }
     },
     {
       "id": "DIV",
@@ -415,9 +501,11 @@
       "row": 7,
       "col": 25,
       "col_span": 6,
-      "shifts": { "shift": "x⁻¹", "alpha": "T" }
+      "shifts": {
+        "shift": "x⁻¹",
+        "alpha": "T"
+      }
     },
-
     {
       "id": "ALPHA",
       "label": "ALPHA",
@@ -426,7 +514,9 @@
       "col_span": 6,
       "is_shift": "alpha",
       "style": "shift-orange",
-      "shifts": { "shift": "alpha" }
+      "shifts": {
+        "shift": "alpha"
+      }
     },
     {
       "id": "NUM_4",
@@ -435,7 +525,10 @@
       "col": 7,
       "col_span": 6,
       "style": "accent",
-      "shifts": { "shift": "Matrix", "alpha": "U" }
+      "shifts": {
+        "shift": "Matrix",
+        "alpha": "U"
+      }
     },
     {
       "id": "NUM_5",
@@ -444,7 +537,10 @@
       "col": 13,
       "col_span": 6,
       "style": "accent",
-      "shifts": { "shift": "[ ]", "alpha": "V" }
+      "shifts": {
+        "shift": "[ ]",
+        "alpha": "V"
+      }
     },
     {
       "id": "NUM_6",
@@ -453,7 +549,10 @@
       "col": 19,
       "col_span": 6,
       "style": "accent",
-      "shifts": { "shift": "≤,≥,≠", "alpha": "W" }
+      "shifts": {
+        "shift": "≤,≥,≠",
+        "alpha": "W"
+      }
     },
     {
       "id": "MUL",
@@ -461,9 +560,11 @@
       "row": 8,
       "col": 25,
       "col_span": 6,
-      "shifts": { "shift": "∠", "alpha": "X" }
+      "shifts": {
+        "shift": "∠",
+        "alpha": "X"
+      }
     },
-
     {
       "id": "SHIFT",
       "label": "Shift",
@@ -480,7 +581,10 @@
       "col": 7,
       "col_span": 6,
       "style": "accent",
-      "shifts": { "shift": "Program", "alpha": "Y" }
+      "shifts": {
+        "shift": "Program",
+        "alpha": "Y"
+      }
     },
     {
       "id": "NUM_2",
@@ -489,7 +593,10 @@
       "col": 13,
       "col_span": 6,
       "style": "accent",
-      "shifts": { "shift": "i", "alpha": "Z" }
+      "shifts": {
+        "shift": "i",
+        "alpha": "Z"
+      }
     },
     {
       "id": "NUM_3",
@@ -498,7 +605,10 @@
       "col": 19,
       "col_span": 6,
       "style": "accent",
-      "shifts": { "shift": "π", "alpha": "#" }
+      "shifts": {
+        "shift": "π",
+        "alpha": "#"
+      }
     },
     {
       "id": "SUB",
@@ -506,16 +616,20 @@
       "row": 9,
       "col": 25,
       "col_span": 6,
-      "shifts": { "shift": "Base", "alpha": ":" }
+      "shifts": {
+        "shift": "Base",
+        "alpha": ":"
+      }
     },
-
     {
       "id": "ON",
       "label": "On",
       "row": 10,
       "col": 1,
       "col_span": 6,
-      "shifts": { "shift": "Off" }
+      "shifts": {
+        "shift": "Off"
+      }
     },
     {
       "id": "NUM_0",
@@ -524,7 +638,10 @@
       "col": 7,
       "col_span": 6,
       "style": "accent",
-      "shifts": { "shift": "Notes", "alpha": "\"\"" }
+      "shifts": {
+        "shift": "Notes",
+        "alpha": "\"\""
+      }
     },
     {
       "id": "DOT",
@@ -533,7 +650,9 @@
       "col": 13,
       "col_span": 6,
       "style": "accent",
-      "shifts": { "shift": "=" }
+      "shifts": {
+        "shift": "="
+      }
     },
     {
       "id": "SPC",
@@ -542,7 +661,9 @@
       "col": 19,
       "col_span": 6,
       "style": "accent",
-      "shifts": { "shift": "_" }
+      "shifts": {
+        "shift": "_"
+      }
     },
     {
       "id": "ADD",
@@ -550,7 +671,10 @@
       "row": 10,
       "col": 25,
       "col_span": 6,
-      "shifts": { "shift": "Ans", "alpha": ";" }
+      "shifts": {
+        "shift": "Ans",
+        "alpha": ";"
+      }
     }
   ]
 }

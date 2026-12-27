@@ -5,6 +5,17 @@
   "year": 2025,
   "paradigm": "Natural-VPAM",
   "summary": "2nd Edition ClassWiz Natural Textbook Display scientific calculator with high-resolution 4-gradation dot-matrix LCD, numbered menu shortcuts, SHIFT+CATALOG quick list, instant FORMAT exact/decimal toggle, 9 persistent variables (A–F, x, y, z), 4×4 matrices, 3D vectors, and Equation/Solver apps.",
+  "archetype": "scientific",
+  "recommended_tracks": [
+    "foundations",
+    "trig_vectors",
+    "algebra",
+    "stats_prob",
+    "linear_algebra",
+    "calculus_graphing",
+    "finance",
+    "base_n_capstones"
+  ],
   "dimensions": {
     "orientation": "portrait",
     "width_mm": 77,

@@ -2,8 +2,17 @@
  * CalcRosetta — Modular Data-Driven Calculator Engine
  * Loads hardware layouts and procedure packs dynamically at runtime (no recompile needed).
  */
-const COMPLETED_LESSONS_STORAGE_KEY = "calcrosetta_completed_lessons_v1";
+const LEGACY_COMPLETED_LESSONS_STORAGE_KEY = "calcrosetta_completed_lessons_v1";
+const LESSON_PROGRESS_STORAGE_KEY = "calcrosetta_lesson_progress_v2";
 const PREFS_STORAGE_KEY = "calcrosetta_prefs_v1";
+
+const ARCHETYPE_LABELS = {
+  financial: "Financial",
+  programmer: "Programmer",
+  cas: "CAS",
+  graphing: "Graphing",
+  scientific: "Scientific"
+};
 
 const LESSON_TRACKS = [
   { id: "foundations", num: 1, label: "Foundations & Entry Fluency" },
@@ -44,10 +53,10 @@ const state = {
   lessonFilterTrack: "all",
   lessonFilterTier: "all",
   lessonFilterTag: "all",
-  supportedOnlyLessons: false,
+  supportedOnlyLessons: true,
   lastActiveHelpStepKey: null,
-  completedLessons: new Set(),
-  lessonStepState: {}       // `${lessonId}::${stepIdx}` -> { value, status, feedback, hintOpen, helpOpen, helpTaskIdx, helpStepIdx, helpBranchId }
+  lessonProgressByCalc: {}, // { [calcId]: { [lessonId]: true } }
+  lessonStepState: {}       // `${calcId}::${lessonId}::${stepIdx}` -> { value, status, feedback, hintOpen, helpOpen, helpTaskIdx, helpStepIdx, helpBranchId }
 };
 
 function loadUserPrefs() {
@@ -118,7 +127,6 @@ function saveUserPrefs() {
 }
 
 async function init() {
-  loadCompletedLessons();
   await loadInitialData();
   ensureActiveSlots(3);
   if (!state.lessonCalcId) {
@@ -127,14 +135,21 @@ async function init() {
   // Priority order on load: URL hash -> saved localStorage prefs -> clean defaults (explore, 1-up)
   const restoredFromPrefs = loadUserPrefs();
   const restoredFromHash = applyUrlHash();
+  loadLessonProgress(getActiveLessonCalcId());
   if (!state.selectedTaskId) {
     const firstTask = getFirstTaskInCategoryOrder();
     if (firstTask) state.selectedTaskId = firstTask.id;
   }
-  if (!state.selectedLessonId && state.lessonsDoc?.lessons?.length) {
-    const ordered = getVisibleLessonsOrdered();
-    const fallback = ordered.length > 0 ? ordered : getAllLessonsOrdered();
-    if (fallback.length > 0) state.selectedLessonId = fallback[0].id;
+  if (state.lessonsDoc?.lessons?.length) {
+    const activeCalc = getActiveLessonCalcId();
+    const eligible = getAllLessonsOrdered(activeCalc);
+    const ordered = getVisibleLessonsOrdered(activeCalc);
+    const curLesson = eligible.find(l => l.id === state.selectedLessonId);
+    const needsFallback = !curLesson || (state.supportedOnlyLessons && !restoredFromHash && !ordered.some(l => l.id === state.selectedLessonId));
+    if (needsFallback) {
+      const fallback = ordered.length > 0 ? ordered : eligible;
+      if (fallback.length > 0) state.selectedLessonId = fallback[0].id;
+    }
   }
   if ((!restoredFromHash && !restoredFromPrefs) || state.expandedCategories.size === 0) {
     initDefaultExpandedCategories();
@@ -303,12 +318,16 @@ function registerLessonsPack(doc) {
   const byId = new Map((state.lessonsDoc.lessons || []).map(l => [l.id, l]));
   for (const lesson of doc.lessons) {
     if (lesson && lesson.id) {
+      const normalizedTargets = Array.isArray(lesson.target_calculators)
+        ? lesson.target_calculators.filter(tc => typeof tc === "string" && tc.trim())
+        : [];
       byId.set(lesson.id, {
         ...lesson,
         track: lesson.track || doc.track || "foundations",
         tier: lesson.tier || "Core",
         order: Number.isInteger(lesson.order) ? lesson.order : 999,
-        tags: Array.isArray(lesson.tags) ? lesson.tags : []
+        tags: Array.isArray(lesson.tags) ? lesson.tags : [],
+        target_calculators: normalizedTargets.length > 0 ? normalizedTargets : undefined
       });
     }
   }
@@ -2625,31 +2644,102 @@ function renderCoverageModal() {
 // Calculator-in-Hand Guided Lessons Engine (100% Data-Driven)
 // ==========================================================================
 
-function loadCompletedLessons() {
-  state.completedLessons = new Set();
+function loadLessonProgress(migrationCalcId) {
+  state.lessonProgressByCalc = {};
   try {
-    const raw = window.localStorage.getItem(COMPLETED_LESSONS_STORAGE_KEY);
-    if (!raw) return;
-    const parsed = JSON.parse(raw);
-    if (Array.isArray(parsed)) {
-      parsed.forEach(id => {
-        if (typeof id === "string" && id.trim()) state.completedLessons.add(id);
-      });
+    const rawV2 = window.localStorage.getItem(LESSON_PROGRESS_STORAGE_KEY);
+    if (rawV2) {
+      const parsed = JSON.parse(rawV2);
+      if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+        for (const [cid, lessonMap] of Object.entries(parsed)) {
+          if (!cid || !lessonMap || typeof lessonMap !== "object" || Array.isArray(lessonMap)) continue;
+          const clean = {};
+          for (const [lid, done] of Object.entries(lessonMap)) {
+            if (lid && done === true) clean[lid] = true;
+          }
+          if (Object.keys(clean).length > 0) {
+            state.lessonProgressByCalc[cid] = clean;
+          }
+        }
+      }
+      return;
+    }
+
+    // One-time migration from legacy flat v1 completions into the active calculator
+    const rawV1 = window.localStorage.getItem(LEGACY_COMPLETED_LESSONS_STORAGE_KEY);
+    if (!rawV1 || !migrationCalcId) return;
+    const legacyList = JSON.parse(rawV1);
+    if (Array.isArray(legacyList) && legacyList.length > 0) {
+      const migrated = {};
+      for (const id of legacyList) {
+        if (typeof id === "string" && id.trim()) migrated[id] = true;
+      }
+      if (Object.keys(migrated).length > 0) {
+        state.lessonProgressByCalc[migrationCalcId] = migrated;
+        saveLessonProgress();
+      }
     }
   } catch (_) {
     // localStorage unavailable in sandboxed mode
   }
 }
 
-function saveCompletedLessons() {
+function saveLessonProgress() {
   try {
     window.localStorage.setItem(
-      COMPLETED_LESSONS_STORAGE_KEY,
-      JSON.stringify([...state.completedLessons])
+      LESSON_PROGRESS_STORAGE_KEY,
+      JSON.stringify(state.lessonProgressByCalc)
     );
   } catch (_) {
     // ignore quota / sandbox errors
   }
+}
+
+function isLessonCompleted(lessonId, calcId = getActiveLessonCalcId()) {
+  if (!calcId || !lessonId) return false;
+  return Boolean(state.lessonProgressByCalc[calcId] && state.lessonProgressByCalc[calcId][lessonId]);
+}
+
+function markLessonCompleted(lessonId, calcId = getActiveLessonCalcId()) {
+  if (!calcId || !lessonId) return;
+  if (!state.lessonProgressByCalc[calcId]) {
+    state.lessonProgressByCalc[calcId] = {};
+  }
+  state.lessonProgressByCalc[calcId][lessonId] = true;
+  saveLessonProgress();
+}
+
+function isLessonTargetedForCalc(lesson, calcId) {
+  if (!lesson || !Array.isArray(lesson.target_calculators) || lesson.target_calculators.length === 0) {
+    return true;
+  }
+  return Boolean(calcId && lesson.target_calculators.includes(calcId));
+}
+
+function isSignatureLesson(lesson) {
+  return Boolean(lesson && Array.isArray(lesson.target_calculators) && lesson.target_calculators.length > 0);
+}
+
+function getOrderedTracksForCalc(calcId = getActiveLessonCalcId()) {
+  const hw = calcId ? state.hardware[calcId] : null;
+  const recommended = Array.isArray(hw?.recommended_tracks) ? hw.recommended_tracks : [];
+  const byId = new Map(LESSON_TRACKS.map(t => [t.id, t]));
+  const ordered = [];
+  const seen = new Set();
+
+  for (const tid of recommended) {
+    if (byId.has(tid) && !seen.has(tid)) {
+      ordered.push(byId.get(tid));
+      seen.add(tid);
+    }
+  }
+  for (const tr of LESSON_TRACKS) {
+    if (!seen.has(tr.id)) {
+      ordered.push(tr);
+      seen.add(tr.id);
+    }
+  }
+  return ordered;
 }
 
 function applyAppModeVisibility() {
@@ -2687,9 +2777,10 @@ function getTrackMeta(trackId) {
   return LESSON_TRACKS.find(t => t.id === trackId) || { id: trackId, num: 9, label: trackId || "General" };
 }
 
-function getAllLessonsOrdered() {
-  const lessons = state.lessonsDoc?.lessons || [];
-  const trackOrder = new Map(LESSON_TRACKS.map((t, idx) => [t.id, idx]));
+function getAllLessonsOrdered(calcId = getActiveLessonCalcId()) {
+  const lessons = (state.lessonsDoc?.lessons || []).filter(l => isLessonTargetedForCalc(l, calcId));
+  const orderedTracks = getOrderedTracksForCalc(calcId);
+  const trackOrder = new Map(orderedTracks.map((t, idx) => [t.id, idx]));
   return [...lessons].sort((a, b) => {
     const ta = trackOrder.has(a.track) ? trackOrder.get(a.track) : 99;
     const tb = trackOrder.has(b.track) ? trackOrder.get(b.track) : 99;
@@ -2708,9 +2799,8 @@ function getActiveLessonCalcId() {
   return state.activeSlots[0];
 }
 
-function getVisibleLessonsOrdered() {
-  const calcId = getActiveLessonCalcId();
-  return getAllLessonsOrdered().filter(l => {
+function getVisibleLessonsOrdered(calcId = getActiveLessonCalcId()) {
+  return getAllLessonsOrdered(calcId).filter(l => {
     if (state.lessonFilterTrack !== "all" && l.track !== state.lessonFilterTrack) return false;
     if (state.lessonFilterTier !== "all" && l.tier !== state.lessonFilterTier) return false;
     if (state.lessonFilterTag !== "all" && !(l.tags || []).includes(state.lessonFilterTag)) return false;
@@ -2764,18 +2854,18 @@ function stepActiveLessonHelpDrawer(delta) {
   if (state.lastActiveHelpStepKey && state.lastActiveHelpStepKey.startsWith(`${lesson.id}::`)) {
     const parsedIdx = Number(state.lastActiveHelpStepKey.slice(lesson.id.length + 2));
     if (Number.isInteger(parsedIdx) && parsedIdx >= 0 && parsedIdx < lesson.steps.length) {
-      if (getLessonStepState(lesson.id, parsedIdx).helpOpen) {
+      if (getLessonStepState(lesson.id, parsedIdx, calcId).helpOpen) {
         targetIdx = parsedIdx;
       }
     }
   }
   if (targetIdx === -1) {
-    targetIdx = lesson.steps.findIndex((_, idx) => getLessonStepState(lesson.id, idx).helpOpen);
+    targetIdx = lesson.steps.findIndex((_, idx) => getLessonStepState(lesson.id, idx, calcId).helpOpen);
   }
   if (targetIdx === -1) return false;
 
   const step = lesson.steps[targetIdx];
-  const st = getLessonStepState(lesson.id, targetIdx);
+  const st = getLessonStepState(lesson.id, targetIdx, calcId);
   const taskIds = step.task_ids || [];
   const activeTaskId = taskIds[st.helpTaskIdx] || taskIds[0];
   const { resolvedSteps } = getResolvedLessonDrawerSteps(calcId, activeTaskId, st.helpBranchId);
@@ -2794,14 +2884,15 @@ function toggleActiveLessonStepHint() {
   const lessons = state.lessonsDoc?.lessons || [];
   const lesson = lessons.find(l => l.id === state.selectedLessonId);
   if (!lesson || !Array.isArray(lesson.steps) || lesson.steps.length === 0) return;
+  const calcId = getActiveLessonCalcId();
 
-  let targetIdx = lesson.steps.findIndex((s, idx) => Boolean(s.hint) && getLessonStepState(lesson.id, idx).status !== "correct");
+  let targetIdx = lesson.steps.findIndex((s, idx) => Boolean(s.hint) && getLessonStepState(lesson.id, idx, calcId).status !== "correct");
   if (targetIdx === -1) {
     targetIdx = lesson.steps.findIndex(s => Boolean(s.hint));
   }
   if (targetIdx === -1) return;
 
-  const st = getLessonStepState(lesson.id, targetIdx);
+  const st = getLessonStepState(lesson.id, targetIdx, calcId);
   st.hintOpen = !st.hintOpen;
   renderLessonStage();
 }
@@ -2810,11 +2901,12 @@ function populateLessonFilters() {
   const trackSelect = document.getElementById("lessonTrackFilter");
   const tierSelect = document.getElementById("lessonTierFilter");
   const tagSelect = document.getElementById("lessonTagFilter");
-  const lessons = state.lessonsDoc?.lessons || [];
   const calcId = getActiveLessonCalcId();
+  const eligibleLessons = getAllLessonsOrdered(calcId);
+  const orderedTracks = getOrderedTracksForCalc(calcId);
   const baseLessons = (state.supportedOnlyLessons && calcId)
-    ? lessons.filter(l => getLessonCompatibility(l, calcId).status !== "none")
-    : lessons;
+    ? eligibleLessons.filter(l => getLessonCompatibility(l, calcId).status !== "none")
+    : eligibleLessons;
 
   if (trackSelect) {
     const countsByTrack = new Map();
@@ -2822,7 +2914,7 @@ function populateLessonFilters() {
       countsByTrack.set(l.track, (countsByTrack.get(l.track) || 0) + 1);
     }
     trackSelect.innerHTML = `<option value="all">All 8 Tracks (${baseLessons.length})</option>`;
-    for (const tr of LESSON_TRACKS) {
+    for (const tr of orderedTracks) {
       const cnt = countsByTrack.get(tr.id) || 0;
       const opt = document.createElement("option");
       opt.value = tr.id;
@@ -2838,7 +2930,7 @@ function populateLessonFilters() {
 
   if (tagSelect) {
     const tagSet = new Set();
-    for (const l of lessons) {
+    for (const l of eligibleLessons) {
       for (const tg of l.tags || []) tagSet.add(tg);
     }
     const sortedTags = [...tagSet].sort(compareTextNatural);
@@ -2853,8 +2945,8 @@ function populateLessonFilters() {
   }
 }
 
-function getLessonStepState(lessonId, stepIdx) {
-  const key = `${lessonId}::${stepIdx}`;
+function getLessonStepState(lessonId, stepIdx, calcId = getActiveLessonCalcId()) {
+  const key = `${calcId || "default"}::${lessonId}::${stepIdx}`;
   if (!state.lessonStepState[key]) {
     state.lessonStepState[key] = {
       value: "",
@@ -2986,6 +3078,65 @@ function openTaskInRosetta(taskId, calcId) {
   setAppMode("explore");
 }
 
+function renderLessonMasteryCard(calcId) {
+  const cardEl = document.getElementById("lessonMasteryCard");
+  if (!cardEl) return;
+  const hw = calcId ? state.hardware[calcId] : null;
+  if (!hw) {
+    cardEl.innerHTML = "";
+    cardEl.classList.add("hidden");
+    return;
+  }
+  cardEl.classList.remove("hidden");
+  cardEl.innerHTML = "";
+
+  const eligibleLessons = getAllLessonsOrdered(calcId);
+  const supportedLessons = eligibleLessons.filter(l => getLessonCompatibility(l, calcId).status !== "none");
+  const masteryPool = supportedLessons.length > 0 ? supportedLessons : eligibleLessons;
+  const doneCount = masteryPool.filter(l => isLessonCompleted(l.id, calcId)).length;
+  const totalCount = masteryPool.length;
+  const pct = totalCount > 0 ? Math.round((doneCount / totalCount) * 100) : 0;
+  const isComplete = totalCount > 0 && doneCount === totalCount;
+
+  const topRow = document.createElement("div");
+  topRow.className = "lesson-mastery-top";
+
+  const calcName = document.createElement("span");
+  calcName.className = "lesson-mastery-calc";
+  calcName.textContent = hw.name;
+  topRow.appendChild(calcName);
+
+  const archKey = typeof hw.archetype === "string" ? hw.archetype.toLowerCase() : "";
+  if (archKey && ARCHETYPE_LABELS[archKey]) {
+    const archBadge = document.createElement("span");
+    archBadge.className = `archetype-badge archetype-${archKey}`;
+    archBadge.textContent = ARCHETYPE_LABELS[archKey];
+    topRow.appendChild(archBadge);
+  }
+
+  const metaRow = document.createElement("div");
+  metaRow.className = "lesson-mastery-meta";
+
+  const labelEl = document.createElement("span");
+  labelEl.className = "lesson-mastery-label";
+  labelEl.textContent = `${hw.name} Mastery: ${doneCount} / ${totalCount}`;
+
+  const pctEl = document.createElement("span");
+  pctEl.className = "lesson-mastery-pct" + (isComplete ? " is-complete" : "");
+  pctEl.textContent = `${pct}%`;
+
+  metaRow.append(labelEl, pctEl);
+
+  const bar = document.createElement("div");
+  bar.className = "lesson-mastery-bar";
+  const fill = document.createElement("div");
+  fill.className = "lesson-mastery-bar-fill" + (isComplete ? " is-complete" : "");
+  fill.style.width = `${pct}%`;
+  bar.appendChild(fill);
+
+  cardEl.append(topRow, metaRow, bar);
+}
+
 function renderLessonsSidebar() {
   const listEl = document.getElementById("lessonList");
   const statsEl = document.getElementById("lessonsSidebarStats");
@@ -2993,12 +3144,18 @@ function renderLessonsSidebar() {
   listEl.innerHTML = "";
 
   const calcId = getActiveLessonCalcId();
-  const allLessons = getAllLessonsOrdered();
-  const filtered = getVisibleLessonsOrdered();
+  renderLessonMasteryCard(calcId);
 
-  const doneCount = allLessons.filter(l => state.completedLessons.has(l.id)).length;
+  const allLessons = getAllLessonsOrdered(calcId);
+  const filtered = getVisibleLessonsOrdered(calcId);
+  const orderedTracks = getOrderedTracksForCalc(calcId);
+
+  const baseForStats = (state.supportedOnlyLessons && calcId)
+    ? allLessons.filter(l => getLessonCompatibility(l, calcId).status !== "none")
+    : allLessons;
+  const doneCount = baseForStats.filter(l => isLessonCompleted(l.id, calcId)).length;
   if (statsEl) {
-    statsEl.textContent = `${filtered.length} of ${allLessons.length} lessons · ${doneCount}/${allLessons.length} completed`;
+    statsEl.textContent = `${filtered.length} of ${baseForStats.length} lessons · ${doneCount}/${baseForStats.length} completed`;
   }
 
   if (filtered.length === 0) {
@@ -3030,7 +3187,7 @@ function renderLessonsSidebar() {
     return;
   }
 
-  for (const track of LESSON_TRACKS) {
+  for (const track of orderedTracks) {
     const allInTrack = allLessons.filter(l => l.track === track.id);
     const matchingInTrack = filtered.filter(l => l.track === track.id);
     if (matchingInTrack.length === 0) continue;
@@ -3038,7 +3195,7 @@ function renderLessonsSidebar() {
     const trackBase = (state.supportedOnlyLessons && calcId)
       ? allInTrack.filter(l => getLessonCompatibility(l, calcId).status !== "none")
       : allInTrack;
-    const trackDone = trackBase.filter(l => state.completedLessons.has(l.id)).length;
+    const trackDone = trackBase.filter(l => isLessonCompleted(l.id, calcId)).length;
     const trackTotal = trackBase.length;
     const pct = trackTotal > 0 ? Math.round((trackDone / trackTotal) * 100) : 0;
 
@@ -3074,7 +3231,7 @@ function renderLessonsSidebar() {
 
     for (const lesson of matchingInTrack) {
       const isSelected = lesson.id === state.selectedLessonId;
-      const isDone = state.completedLessons.has(lesson.id);
+      const isDone = isLessonCompleted(lesson.id, calcId);
       const compat = getLessonCompatibility(lesson, calcId);
 
       const btn = document.createElement("button");
@@ -3095,7 +3252,7 @@ function renderLessonsSidebar() {
         const doneBadge = document.createElement("span");
         doneBadge.className = "lesson-done-badge";
         doneBadge.textContent = "✓";
-        doneBadge.title = "Lesson completed";
+        doneBadge.title = `Completed on ${state.hardware[calcId]?.name || calcId}`;
         topRow.appendChild(doneBadge);
       }
 
@@ -3107,6 +3264,14 @@ function renderLessonsSidebar() {
       tierTag.className = `lesson-tier-tag tier-${tierSlug}`;
       tierTag.textContent = lesson.tier || "Core";
       metaRow.appendChild(tierTag);
+
+      if (isSignatureLesson(lesson)) {
+        const sigTag = document.createElement("span");
+        sigTag.className = "lesson-signature-badge";
+        sigTag.textContent = "★ Signature";
+        sigTag.title = "Hardware-specific signature lesson";
+        metaRow.appendChild(sigTag);
+      }
 
       for (const tg of (lesson.tags || []).slice(0, 2)) {
         const tagEl = document.createElement("span");
@@ -3304,17 +3469,19 @@ function renderLessonStage() {
   if (!container) return;
   container.innerHTML = "";
 
-  const lessons = state.lessonsDoc?.lessons || [];
-  const lesson = lessons.find(l => l.id === state.selectedLessonId) || lessons[0];
+  const calcId = getActiveLessonCalcId();
+  state.lessonCalcId = calcId;
+  const hw = state.hardware[calcId];
+
+  const eligibleLessons = getAllLessonsOrdered(calcId);
+  const visibleLessons = getVisibleLessonsOrdered(calcId);
+  const lesson = eligibleLessons.find(l => l.id === state.selectedLessonId) || visibleLessons[0] || eligibleLessons[0];
   if (!lesson) {
     container.innerHTML = `<div class="empty-state">No Guided Lessons loaded yet.</div>`;
     return;
   }
   state.selectedLessonId = lesson.id;
 
-  const calcId = getActiveLessonCalcId();
-  state.lessonCalcId = calcId;
-  const hw = state.hardware[calcId];
   const compat = getLessonCompatibility(lesson, calcId);
 
   // Lesson Header Card + "My Calculator" Selector
@@ -3338,8 +3505,11 @@ function renderLessonStage() {
   badgesRow.innerHTML =
     `<span class="lesson-cat-tag">Track ${trackMeta.num} · ${trackMeta.label}</span>` +
     `<span class="lesson-tier-tag tier-${tierSlug}">${tierLabel}</span>` +
+    (isSignatureLesson(lesson)
+      ? `<span class="lesson-signature-badge" title="Hardware-specific signature lesson">★ Signature</span>`
+      : "") +
     tagPillsHtml +
-    (state.completedLessons.has(lesson.id)
+    (isLessonCompleted(lesson.id, calcId)
       ? `<span class="lesson-completed-pill">✓ Completed</span>`
       : "");
 
@@ -3369,18 +3539,18 @@ function renderLessonStage() {
   calcSelect.className = "calc-select";
   populateCalculatorSelect(calcSelect, calcId);
   calcSelect.onchange = (e) => {
-    state.lessonCalcId = e.target.value;
-    // Reset per-step drawer stepper indices cleanly for the newly selected machine
-    (lesson.steps || []).forEach((_, idx) => {
-      const st = getLessonStepState(lesson.id, idx);
-      st.helpStepIdx = 0;
-      st.helpBranchId = null;
-    });
+    const nextCalcId = e.target.value;
+    state.lessonCalcId = nextCalcId;
+    state.lastActiveHelpStepKey = null;
     populateLessonFilters();
-    if (state.supportedOnlyLessons) {
-      const visible = getVisibleLessonsOrdered();
-      if (visible.length > 0 && !visible.some(l => l.id === state.selectedLessonId)) {
-        state.selectedLessonId = visible[0].id;
+    const nextVisible = getVisibleLessonsOrdered(nextCalcId);
+    const nextEligible = getAllLessonsOrdered(nextCalcId);
+    const curStillVisible = nextVisible.some(l => l.id === state.selectedLessonId);
+    const curStillEligible = nextEligible.some(l => l.id === state.selectedLessonId);
+    if (!curStillEligible || (state.supportedOnlyLessons && !curStillVisible)) {
+      const fallback = nextVisible.length > 0 ? nextVisible : nextEligible;
+      if (fallback.length > 0) {
+        state.selectedLessonId = fallback[0].id;
       }
     }
     saveUserPrefs();
@@ -3417,11 +3587,10 @@ function renderLessonStage() {
   headerCard.appendChild(headerTop);
   container.appendChild(headerCard);
 
-  // Check if all steps are solved
-  const allStepsSolved = lesson.steps.every((_, idx) => getLessonStepState(lesson.id, idx).status === "correct");
-  if (allStepsSolved && !state.completedLessons.has(lesson.id)) {
-    state.completedLessons.add(lesson.id);
-    saveCompletedLessons();
+  // Check if all steps are solved on this calculator
+  const allStepsSolved = lesson.steps.every((_, idx) => getLessonStepState(lesson.id, idx, calcId).status === "correct");
+  if (allStepsSolved && !isLessonCompleted(lesson.id, calcId)) {
+    markLessonCompleted(lesson.id, calcId);
     renderLessonsSidebar();
   }
 
@@ -3436,7 +3605,7 @@ function renderLessonStage() {
     resetBtn.textContent = "↺ Reset Lesson";
     resetBtn.onclick = () => {
       lesson.steps.forEach((_, idx) => {
-        delete state.lessonStepState[`${lesson.id}::${idx}`];
+        delete state.lessonStepState[`${calcId}::${lesson.id}::${idx}`];
       });
       renderLessonStage();
     };
@@ -3449,7 +3618,7 @@ function renderLessonStage() {
   stepsList.className = "lesson-steps-list";
 
   lesson.steps.forEach((step, idx) => {
-    const st = getLessonStepState(lesson.id, idx);
+    const st = getLessonStepState(lesson.id, idx, calcId);
     const stepCard = document.createElement("div");
     stepCard.className = "lesson-step-card" +
       (st.status === "correct" ? " is-correct" : "") +
@@ -3503,10 +3672,9 @@ function renderLessonStage() {
       const result = checkLessonStepAnswer(step, st.value);
       st.status = result.ok ? "correct" : "wrong";
       st.feedback = result.message;
-      const nowAllDone = lesson.steps.every((_, sIdx) => getLessonStepState(lesson.id, sIdx).status === "correct");
+      const nowAllDone = lesson.steps.every((_, sIdx) => getLessonStepState(lesson.id, sIdx, calcId).status === "correct");
       if (nowAllDone) {
-        state.completedLessons.add(lesson.id);
-        saveCompletedLessons();
+        markLessonCompleted(lesson.id, calcId);
         renderLessonsSidebar();
       }
       renderLessonStage();

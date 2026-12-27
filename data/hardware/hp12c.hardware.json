@@ -5,6 +5,12 @@
   "year": 1981,
   "paradigm": "RPN",
   "summary": "Iconic landscape Voyager financial RPN calculator with gold (f) and blue (g) shift layers, dedicated TVM registers (n, i, PV, PMT, FV), discounted cash flow (NPV/IRR), bonds, depreciation, calendar math, R1–R6 statistics with built-in weighted mean, and keystroke programming.",
+  "archetype": "financial",
+  "recommended_tracks": [
+    "finance",
+    "stats_prob",
+    "foundations"
+  ],
   "dimensions": {
     "orientation": "landscape",
     "width_mm": 128,

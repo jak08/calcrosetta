@@ -91,6 +91,14 @@
             ],
             "description": "Optional legacy difficulty badge."
           },
+          "target_calculators": {
+            "type": "array",
+            "description": "Optional list of calculator IDs for hardware-specific Signature lessons. Omit for universal lessons available to all compatible calculators.",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9_-]+$"
+            }
+          },
           "scenario": {
             "type": "string"
           },

@@ -5,6 +5,17 @@
   "year": 2018,
   "paradigm": "Algebraic",
   "summary": "4-line MathPrint algebraic scientific calculator (EOS) with single blue 2nd shift layer, multi-tap trig/variable/constant keys, Data Editor lists (L1–L3), 3×3 matrices/vectors, and built-in numeric, polynomial, and linear system solvers.",
+  "archetype": "scientific",
+  "recommended_tracks": [
+    "foundations",
+    "trig_vectors",
+    "algebra",
+    "stats_prob",
+    "linear_algebra",
+    "calculus_graphing",
+    "finance",
+    "base_n_capstones"
+  ],
   "dimensions": {
     "orientation": "portrait",
     "width_mm": 80,

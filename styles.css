@@ -1607,6 +1607,112 @@ body {
   display: none;
 }
 
+.lesson-mastery-card {
+  background: linear-gradient(180deg, rgba(30, 41, 59, 0.72), rgba(15, 23, 42, 0.78));
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.lesson-mastery-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.lesson-mastery-calc {
+  font-size: 13px;
+  font-weight: 800;
+  color: #f8fafc;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.archetype-badge {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.45px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.archetype-badge.archetype-financial {
+  background: rgba(16, 185, 129, 0.16);
+  border-color: rgba(52, 211, 153, 0.45);
+  color: #6ee7b7;
+}
+.archetype-badge.archetype-programmer {
+  background: rgba(139, 92, 246, 0.18);
+  border-color: rgba(167, 139, 250, 0.48);
+  color: #ddd6fe;
+}
+.archetype-badge.archetype-cas {
+  background: rgba(14, 165, 233, 0.18);
+  border-color: rgba(56, 189, 248, 0.48);
+  color: #7dd3fc;
+}
+.archetype-badge.archetype-graphing {
+  background: rgba(59, 130, 246, 0.18);
+  border-color: rgba(96, 165, 250, 0.48);
+  color: #93c5fd;
+}
+.archetype-badge.archetype-scientific {
+  background: rgba(245, 158, 11, 0.15);
+  border-color: rgba(251, 191, 36, 0.42);
+  color: #fde68a;
+}
+.lesson-mastery-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11.5px;
+  color: #cbd5e1;
+}
+.lesson-mastery-label {
+  font-weight: 600;
+}
+.lesson-mastery-pct {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--accent);
+}
+.lesson-mastery-pct.is-complete {
+  color: #6ee7b7;
+}
+.lesson-mastery-bar {
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.18);
+  overflow: hidden;
+}
+.lesson-mastery-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #3b82f6, #38bdf8);
+  transition: width 0.24s ease;
+}
+.lesson-mastery-bar-fill.is-complete {
+  background: linear-gradient(90deg, #10b981, #34d399);
+}
+.lesson-signature-badge {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.25px;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: rgba(234, 179, 8, 0.16);
+  border: 1px solid rgba(250, 204, 21, 0.48);
+  color: #fde047;
+  white-space: nowrap;
+}
+
 .lesson-filter-stack {
   display: flex;
   flex-direction: column;

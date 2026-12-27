@@ -216,7 +216,12 @@
         "data/procedures/fxcg100.basics.json",
         "data/procedures/fxcg100.algebra.json",
         "data/procedures/fxcg100.trig.json",
-        "data/procedures/fxcg100.complex_vectors.json"
+        "data/procedures/fxcg100.complex_vectors.json",
+        "data/procedures/fxcg100.stats_lists.json",
+        "data/procedures/fxcg100.matrices.json",
+        "data/procedures/fxcg100.graphing.json",
+        "data/procedures/fxcg100.finance.json",
+        "data/procedures/fxcg100.base_n_prog.json"
       ]
     }
   ]

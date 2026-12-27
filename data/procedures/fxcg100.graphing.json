@@ -1,0 +1,212 @@
+{
+  "calculator_id": "fxcg100",
+  "pack_name": "2D Graphing, Polar/Parametric/Conics & 3D Surface Plotting",
+  "source": "Casio fx-CG100 Software Version 2.20 User's Guide (Graph&Table pp. 77–91, Conic Graphs pp. 96–99, 3D Graph pp. 100–110)",
+  "procedures": [
+    {
+      "task_id": "graphing.plot_2d",
+      "prerequisites": [
+        "Open HOME → Graph&Table."
+      ],
+      "result_state": {
+        "2D Graph": "2D curve y = f(x) plotted on the color Graph tab with View Window, Trace, and Graph Solve available"
+      },
+      "hidden_registers_used": [
+        "y1–y20"
+      ],
+      "notes": "Pressing ►| from the Function tab opens View Window (unless SET → Show V-Win Settings is off) and draws the Graph tab. All analysis features sit under TOOLS (pp. 77–87).",
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "HOME",
+          "explain": "Press HOME, highlight [Graph&Table], and press OK to open the Function tab (p. 77).",
+          "lcd_preview": "Graph&Table [Function]\ny1=_\ny2=\ny3="
+        },
+        {
+          "type": "input",
+          "label": "Enter f(x) using x,θ,T,Y → EXE",
+          "explain": "Type the expression (e.g., x³−2x−1 using x,θ,T,Y) into y1= and press EXE (pp. 77, 86).",
+          "lcd_preview": "Graph&Table [Function]\ny1=x³−2x−1 [On]\ny2="
+        },
+        {
+          "type": "key",
+          "key_id": "TAB_RIGHT",
+          "explain": "Press ►| (or highlight [Graph] → OK) to open View Window and render the Graph tab (p. 82).",
+          "lcd_preview": "Graph&Table [Graph]\n[Color 2D curve y1=x³−2x−1]"
+        }
+      ],
+      "branches": [
+        {
+          "id": "vwin_zoom_pan",
+          "label": "Adjust Window, Zoom & Pan (TOOLS)",
+          "description": "Configure X/Y min-max bounds, Zoom presets, or drag-pan the canvas (pp. 83–84).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "TOOLS",
+              "explain": "On the Graph tab, press TOOLS → [View Window] (or [Zoom] / [Pan]) to adjust axes and framing (pp. 83–84).",
+              "lcd_preview": "View Window\nXmin : -6.3   Xmax : 6.3\nYmin : -3.1   Ymax : 3.1"
+            }
+          ]
+        },
+        {
+          "id": "trace_and_gsolve",
+          "label": "Trace & Graph Solve (Root / Max / Min / Intersect)",
+          "description": "Inspect coordinates or compute exact numerical roots, extrema, intercepts, and intersections (pp. 85–87).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "TOOLS",
+              "explain": "Press TOOLS → [Graph Solve] → pick [Root], [Maximum], [Minimum], [Y-Intercept], or [Intersection] (or TOOLS → [Trace]) (pp. 85–87).",
+              "lcd_preview": "Graph Solve [Root]\nX=1.61803399   Y=0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "graphing.polar_parametric_conic",
+      "prerequisites": [
+        "Angle mode set appropriately in SET → Angle (Radian or Degree)."
+      ],
+      "result_state": {
+        "Polar / Param / Conic": "Polar curve r(θ), parametric curve (xt, yt), or conic section graphed with domain/analysis tools"
+      },
+      "hidden_registers_used": [
+        "y1–y20"
+      ],
+      "notes": "Polar and parametric curves are plotted inside Graph&Table via TOOLS → Type, while standard parabolas, circles, ellipses, and hyperbolas have dedicated templates and focus/vertex/asymptote solvers in the Conic Graphs app (pp. 78, 96–99).",
+      "steps": [],
+      "branches": [
+        {
+          "id": "polar_graph",
+          "label": "Polar Curve r = f(θ) (Graph&Table → TOOLS → Type → r=)",
+          "description": "Switch a Graph&Table slot to polar coordinates and adjust θmin/θmax/θpitch in View Window (pp. 78, 83).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "HOME",
+              "explain": "Open HOME → [Graph&Table], highlight a slot, and press TOOLS → [Type] → [r=] → OK (p. 78).",
+              "lcd_preview": "Graph&Table [Function]\nr1=_"
+            },
+            {
+              "type": "input",
+              "label": "Enter r(θ) (x,θ,T,Y inserts θ) → EXE",
+              "explain": "Type the polar function (e.g., 4cos(θ); x,θ,T,Y automatically enters θ), press EXE, then ►| to draw (pp. 78, 82).",
+              "lcd_preview": "Graph&Table [Graph]\n[Polar circle r1=4cos(θ)]"
+            }
+          ]
+        },
+        {
+          "id": "parametric_graph",
+          "label": "Parametric Curve (xt, yt) (Graph&Table → TOOLS → Type → Param)",
+          "description": "Enter paired x(T) and y(T) expressions and plot over Tmin..Tmax (pp. 78, 83).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "TOOLS",
+              "explain": "In Graph&Table [Function], press TOOLS → [Type] → [Param] → OK (p. 78).",
+              "lcd_preview": "Graph&Table [Function]\nxt1=_\nyt1="
+            },
+            {
+              "type": "input",
+              "label": "Enter xt1 & yt1 (x,θ,T,Y inserts T) → ►|",
+              "explain": "Enter xt1 and yt1 (e.g., 3cos(T) and 2sin(T)), then press ►| to draw (set T range in TOOLS → View Window) (pp. 78, 83).",
+              "lcd_preview": "Graph&Table [Graph]\n[Parametric ellipse]"
+            }
+          ]
+        },
+        {
+          "id": "conic_graphs_app",
+          "label": "Conic Graphs App (Parabola / Circle / Ellipse / Hyperbola)",
+          "description": "Use built-in Cartesian, Polar, or Parametric conic templates and inspect Focus/Vertex/Center/Eccentricity (pp. 96–99).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "HOME",
+              "explain": "Open HOME → [Conic Graphs] → select coordinate system ([Cartesian], [Polar], or [Parametric]) → OK (p. 96).",
+              "lcd_preview": "Conic Graphs [Equation]\n> X=AY²+BY+C\n  (X-H)²+(Y-K)²=R²\n  (X-H)²/A²+(Y-K)²/B²=1"
+            },
+            {
+              "type": "input",
+              "label": "Pick template & enter coefficients → ►|",
+              "explain": "Choose a conic equation, type its coefficients (EXE after each), and press ►| to graph (use TOOLS → Graph Solve for Focus/Vertex) (pp. 96–98).",
+              "lcd_preview": "Conic Graphs [Graph]\nX=2Y²+Y-1\nVertex=(-1.125, -0.25)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "graphing.plot_3d",
+      "prerequisites": [
+        "Open HOME → 3D Graph."
+      ],
+      "result_state": {
+        "3D Graph": "3D surface or geometric object rendered in color with interactive D-pad rotation, cross-sections, and intersection/relationship analysis"
+      },
+      "hidden_registers_used": [],
+      "notes": "Supports up to 3 simultaneous 3D objects (Line, Plane, Sphere, Cylinder, Cone templates or Z=f(X,Y) / Parametric surfaces). Includes fx-CG100-exclusive 3D Line/Plane Relationship analysis (parallel, orthogonal, skew, intersecting) and cross-section slicing (pp. 100–108).",
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "HOME",
+          "explain": "Press HOME, highlight [3D Graph], and press OK to open the Function tab (p. 100).",
+          "lcd_preview": "3D Graph [Function]\n> 1:\n  2:\n  3:"
+        }
+      ],
+      "branches": [
+        {
+          "id": "surface_z_xy",
+          "label": "Plot Explicit Surface Z = f(X, Y)",
+          "description": "Manually enter a 3D surface Z(X,Y), adjust X/Y/Z bounds and grid density, and rotate in 3D (pp. 101, 106).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "OK",
+              "explain": "On a blank slot, press OK (or TOOLS → [Enter Equation]) and select [Z=] (p. 101).",
+              "lcd_preview": "Enter Equation\n> Z=\n  Parametric\n  Templates"
+            },
+            {
+              "type": "input",
+              "label": "Enter f(X,Y) (e.g., X²+Y²−3) → EXE",
+              "explain": "Type the surface expression using x,θ,T,Y (X) and ALPHA − (Y), then press EXE (p. 101).",
+              "lcd_preview": "3D Graph [Function]\n1: Z=X²+Y²−3 [On]"
+            },
+            {
+              "type": "key",
+              "key_id": "TAB_RIGHT",
+              "explain": "Press ►| to configure 3D View Window (X/Y/Z min, max, Grid) and render the surface (pp. 101, 106).",
+              "lcd_preview": "3D Graph [Graph]\n[Color 3D Paraboloid]\nUse ◄ ► ▲ ▼ to rotate"
+            },
+            {
+              "type": "key",
+              "key_id": "RIGHT",
+              "explain": "Use ◄ / ► / ▲ / ▼ to rotate the 3D box interactively, or press TOOLS → [Graph Solve] → [Draw Cross Section] to slice along X, Y, or Z (pp. 105–107).",
+              "lcd_preview": "3D Graph [Rotated View]\nCross Section: Z=0"
+            }
+          ]
+        },
+        {
+          "id": "templates_3d",
+          "label": "Built-In 3D Templates (Line / Plane / Sphere / Cylinder / Cone)",
+          "description": "Plot 3D solids/planes by parameter and test line/plane intersections or relationships (pp. 100, 108).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "TOOLS",
+              "explain": "Press TOOLS → [Enter Equation] → [Templates] and choose [Line], [Plane], [Sphere], [Cylinder], or [Cone] (pp. 100, 108).",
+              "lcd_preview": "Templates\n  Line\n  Plane\n> Sphere\n  Cylinder / Cone"
+            },
+            {
+              "type": "input",
+              "label": "Enter center/radius or coefficients → ►|",
+              "explain": "Enter parameters (e.g., Sphere a=0, b=0, c=0, r=2) with EXE, then press ►| to draw (use TOOLS → Graph Solve → Relationship for 2 lines/planes) (pp. 100, 108).",
+              "lcd_preview": "3D Graph [Graph]\n[3D Sphere r=2]"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

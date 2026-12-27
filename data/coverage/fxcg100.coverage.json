@@ -14,11 +14,29 @@
     "cas.trig_exp_rewrite",
     "cas.polynomial_arithmetic",
     "cas.limits_series_sums",
-    "cas.odes_laplace_fft"
+    "cas.odes_laplace_fft",
+    "finance.odd_period_tvm",
+    "finance.mirr_after_tax",
+    "finance.leasing_advance",
+    "base_n.word_size_sign",
+    "base_n.bit_shift_rotate",
+    "base_n.bit_manipulation",
+    "base_n.bit_masks",
+    "base_n.window_scroll",
+    "base_n.double_math_remainder",
+    "base_n.float_switch",
+    "base_n.status_flags",
+    "base_n.float_math",
+    "base_n.multiword_math",
+    "base_n.checksum_loop",
+    "base_n.ieee754_to_float",
+    "base_n.float_to_ieee754",
+    "programming.single_step",
+    "programming.indirect_addressing"
   ],
   "chapters": [
     {
-      "chapter": "Basic Operations, Settings, Variables & Memory App (pp. 7–24, 211–215)",
+      "chapter": "Basic Operations, Settings, Variables & Memory App (pp. 7–24, 246–254)",
       "tier": 1,
       "planned_tasks": [
         {
@@ -98,7 +116,7 @@
           "task_id": "solver.numerical_integration"
         },
         {
-          "title": "2-Variable Nonlinear Systems via Graph&Table & TOOLS → Analyze → Intersection",
+          "title": "2-Variable Nonlinear Systems via Graph&Table & TOOLS → Graph Solve → Intersection",
           "task_id": "solver.nonlinear_systems"
         },
         {
@@ -116,7 +134,7 @@
       ]
     },
     {
-      "chapter": "Calculate App: Complex Numbers & Vector Operations (pp. 35–38, 43–49)",
+      "chapter": "Calculate App: Complex Numbers & Vector Operations (pp. 22–25, 279–282)",
       "tier": 1,
       "planned_tasks": [
         {
@@ -136,12 +154,228 @@
           "task_id": "vectors.polar_to_rect"
         },
         {
-          "title": "Vector Editor (CATALOG → Vector Vct A–Z), Addition, Norm, UnitV & Angle",
+          "title": "Vector Editor (Calculate Vector Tab, Vct A–Z), Addition, Norm, UnitV & Angle",
           "task_id": "vectors.sum_resultant"
         },
         {
           "title": "Vector Dot Product (DotP) & 2D/3D Cross Product (CrossP)",
           "task_id": "engineering.dot_product"
+        }
+      ]
+    },
+    {
+      "chapter": "Calculate App: Matrices — Real & Complex Mat A–Z, Det, Inverse & Rref (pp. 25–27, 280–281)",
+      "tier": 1,
+      "planned_tasks": [
+        {
+          "title": "Dimension Matrices (Matrix Tab → TOOLS → Dimension & Dim Command)",
+          "task_id": "matrices.dimension"
+        },
+        {
+          "title": "Enter Matrix Elements (Matrix Editor & Inline TOOLS → m×n Template)",
+          "task_id": "matrices.enter_elements"
+        },
+        {
+          "title": "Matrix Determinant (CAT → Matrix → Det)",
+          "task_id": "matrices.determinant"
+        },
+        {
+          "title": "Matrix Inverse (Mat A⁻¹ via CAT → Matrix → ⁻¹)",
+          "task_id": "matrices.inverse"
+        },
+        {
+          "title": "Transpose (Trn), Row Echelon (Ref/Rref), Identity, Augment & Row Operations",
+          "task_id": "matrices.lu_norms_residuals"
+        },
+        {
+          "title": "Complex Matrices (a+bi Entries, Arithmetic & Elementwise Conjg/Abs/ReP/ImP)",
+          "task_id": "matrices.complex_matrices"
+        }
+      ]
+    },
+    {
+      "chapter": "Statistics, Distribution, Spreadsheet & Prob Sim Apps (pp. 31–76, 195–199, 282–285)",
+      "tier": 1,
+      "planned_tasks": [
+        {
+          "title": "Clear Statistical Lists (Statistics → TOOLS → Delete → One List / All Lists)",
+          "task_id": "summation.clear"
+        },
+        {
+          "title": "Enter Two-Variable Data in List 1 & List 2 (List Editor)",
+          "task_id": "summation.add_pair"
+        },
+        {
+          "title": "Edit or Delete Observations (TOOLS → Edit / Delete → One Value)",
+          "task_id": "summation.undo_pair"
+        },
+        {
+          "title": "Arithmetic Mean (1-Variable & 2-Variable Summary Statistics)",
+          "task_id": "stats.mean"
+        },
+        {
+          "title": "Sample & Population Standard Deviation (sx, σx & StdDev Command)",
+          "task_id": "stats.sdev"
+        },
+        {
+          "title": "Linear & Nonlinear Regression (Summary Statistics & Save Regression Equation)",
+          "task_id": "stats.linear_regression"
+        },
+        {
+          "title": "Forecast ŷ & x̂ (CAT → Statistics → ŷ & Graph Solve → Calculate Y)",
+          "task_id": "stats.forecast_y"
+        },
+        {
+          "title": "Probability Distributions, Hypothesis Tests & Confidence Intervals (Distribution & Statistics Apps)",
+          "task_id": "stats.distributions"
+        },
+        {
+          "title": "List Formulas, Multi-List Sorting, Sequences (Seq) & Aggregations (Sum/Cuml/ΔList)",
+          "task_id": "stats.list_formulas"
+        },
+        {
+          "title": "2D Spreadsheet (26×999 Formulas, Fill, Absolute Refs, Range Functions & CSV)",
+          "task_id": "stats.spreadsheet"
+        },
+        {
+          "title": "Probability Simulation App (Coin Toss, Dice Roll, Spinner, Marble, Card Draw & List Export)",
+          "task_id": "stats.math_box_qr"
+        },
+        {
+          "title": "Root Mean Square (RMS) via √(Mean(List 1²))",
+          "task_id": "engineering.rms"
+        },
+        {
+          "title": "Weighted Mean via 1Var Freq = List 2",
+          "task_id": "engineering.weighted_mean"
+        }
+      ]
+    },
+    {
+      "chapter": "Graph&Table, Conic Graphs & 3D Graph Apps (pp. 77–110)",
+      "tier": 1,
+      "planned_tasks": [
+        {
+          "title": "2D Function Graphing, View Window, Zoom/Pan, Trace & Graph Solve",
+          "task_id": "graphing.plot_2d"
+        },
+        {
+          "title": "Polar (r=), Parametric (xt,yt) & Conic Graphs App (Cartesian/Polar/Parametric)",
+          "task_id": "graphing.polar_parametric_conic"
+        },
+        {
+          "title": "3D Surface Plotting (Z=f(X,Y), Solid Templates, Rotation, Cross Section & Relationship)",
+          "task_id": "graphing.plot_3d"
+        }
+      ]
+    },
+    {
+      "chapter": "Financial App: TVM, Simple Interest, Amortization, Cash Flow, Depreciation & Bonds (pp. 148–158)",
+      "tier": 2,
+      "planned_tasks": [
+        {
+          "title": "Clear & Configure Financial TVM Fields (Compound Interest)",
+          "task_id": "finance.tvm_clear"
+        },
+        {
+          "title": "Loan & Mortgage Payment (Compound Interest → Solve for PMT)",
+          "task_id": "finance.tvm_payment"
+        },
+        {
+          "title": "Present Value & Future Value (Compound Interest → Solve for PV / FV)",
+          "task_id": "finance.tvm_pv_fv"
+        },
+        {
+          "title": "Annuity Timing Mode (Financial Settings → Payment Point: Beginning / End)",
+          "task_id": "finance.tvm_beg_end"
+        },
+        {
+          "title": "Solve for Term (n) & Interest Rate (I%) (Compound Interest)",
+          "task_id": "finance.tvm_n_and_i"
+        },
+        {
+          "title": "Simple Interest (Simple Interest → SI / FV on 365 & 360-Day Basis)",
+          "task_id": "finance.simple_interest"
+        },
+        {
+          "title": "Loan Amortization Schedule (Amortization → BAL, INT, PRN, ΣINT, ΣPRN)",
+          "task_id": "finance.amortization"
+        },
+        {
+          "title": "Uneven Cash Flows — NPV, IRR, PBP & NFV (Cash Flow)",
+          "task_id": "finance.cashflow_npv_irr"
+        },
+        {
+          "title": "Review & Edit Cash Flow Lists (Cash Flow → List Editor)",
+          "task_id": "finance.cashflow_review_edit"
+        },
+        {
+          "title": "Nominal ↔ Effective Rate Conversion (Conversion → EFF / APR)",
+          "task_id": "finance.rate_conversion"
+        },
+        {
+          "title": "Calendar Arithmetic — Days Between Dates & Future Date (Days Calculation)",
+          "task_id": "finance.date_math"
+        },
+        {
+          "title": "Depreciation Schedules — SL, FP, SYD & DB (Depreciation)",
+          "task_id": "finance.depreciation"
+        },
+        {
+          "title": "Bond Clean Price, Accrued Interest, Cost & YTM (Bond Calculation)",
+          "task_id": "finance.bond_price_yield"
+        },
+        {
+          "title": "30/360 Day-Basis Corporate/Municipal Bonds (Number of Days/Year: 360 + Bond)",
+          "task_id": "finance.bonds_30_360"
+        },
+        {
+          "title": "True APR with Upfront Points & Origination Fees (2-Step Compound Interest)",
+          "task_id": "finance.apr_with_fees"
+        },
+        {
+          "title": "Balloon Loans & Deferred Annuities (Compound Interest)",
+          "task_id": "finance.balloon_and_deferred"
+        }
+      ]
+    },
+    {
+      "chapter": "Base-N App: 32-Bit Simultaneous Radix Conversions & Bitwise Logic (pp. 145–147)",
+      "tier": 2,
+      "planned_tasks": [
+        {
+          "title": "Convert & Batch-Display Hex, Dec, Oct & Bin (FORMAT & Base Prefixes d/h/b/o)",
+          "task_id": "base_n.mode_convert"
+        },
+        {
+          "title": "Bitwise Logic (and, or, xor, xnor, Not, Neg via CAT → Logic Operation)",
+          "task_id": "base_n.bitwise_logic"
+        }
+      ]
+    },
+    {
+      "chapter": "Python App: MicroPython Editor, Shell, casioplot, matplotlib & turtle (pp. 123–144)",
+      "tier": 3,
+      "planned_tasks": [
+        {
+          "title": "Create & Manage MicroPython Scripts & Functions (Editor, File Menu & Auto-Indent)",
+          "task_id": "programming.mode_and_labels"
+        },
+        {
+          "title": "Run Scripts & Call Functions Interactively in Shell (►| / TOOLS → Run & VAR)",
+          "task_id": "programming.run_and_call"
+        },
+        {
+          "title": "Conditionals (if/elif/else), Loops (for/while) & Boolean Flags in MicroPython",
+          "task_id": "programming.conditionals_and_flags"
+        },
+        {
+          "title": "Interactive Console Menus (input/print) & Real-Time Key Polling (casioplot.getkey)",
+          "task_id": "programming.custom_menus"
+        },
+        {
+          "title": "Color LCD Graphics & Plots (casioplot, matplotlib.pyplot & turtle)",
+          "task_id": "programming.print_graphics"
         }
       ]
     }

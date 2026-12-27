@@ -1,0 +1,580 @@
+{
+  "calculator_id": "fxcg100",
+  "pack_name": "Financial App (TVM, Simple Interest, Amortization, Cash Flow, Depreciation & Bonds)",
+  "source": "Casio fx-CG100 Software Version 2.20 User's Guide (Financial App pp. 148–158)",
+  "procedures": [
+    {
+      "task_id": "finance.tvm_clear",
+      "prerequisites": [
+        "Open HOME → Financial → Compound Interest."
+      ],
+      "result_state": {
+        "TVM Setup": "TVM fields (n, I%, PV, PMT, FV, P/Y, C/Y) verified/zeroed and Payment Point configured before solving"
+      },
+      "hidden_registers_used": [],
+      "notes": "In the fx-CG100 Financial app, you select the mode on the Financial tab (or via TOOLS → Mode on the Setup tab) and explicitly enter 0 into any unused cash-flow field (pp. 149–150).",
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "HOME",
+          "explain": "Press HOME, highlight [Financial], and press OK to open the Financial tab (p. 148).",
+          "lcd_preview": "Financial [Financial]\n  Simple Interest\n> Compound Interest\n  Cash Flow\n  Amortization"
+        },
+        {
+          "type": "key",
+          "key_id": "OK",
+          "explain": "Select [Compound Interest] and press OK (or ►|) to open the Setup tab (p. 150).",
+          "lcd_preview": "Compound Interest [Setup]\nn   = 0    I%  = 0\nPV  = 0    PMT = 0\nFV  = 0    P/Y = 12  C/Y = 12"
+        },
+        {
+          "type": "input",
+          "label": "Zero unused fields & verify P/Y, C/Y",
+          "explain": "Overwrite unused n, I%, PV, PMT, or FV fields with 0 and set P/Y and C/Y (e.g., 12 for monthly) (pp. 150, 154).",
+          "lcd_preview": "Compound Interest [Setup]\nn=0  I%=0  PV=0\nPMT=0  FV=0  P/Y=12"
+        }
+      ]
+    },
+    {
+      "task_id": "finance.tvm_payment",
+      "prerequisites": [
+        "Open HOME → Financial → Compound Interest; confirm SET → Payment Point (End or Beginning)."
+      ],
+      "result_state": {
+        "Payment (PMT)": "Periodic loan or mortgage payment PMT calculated on Setup tab"
+      },
+      "hidden_registers_used": [],
+      "notes": "Cash-flow sign convention: money received (loan principal PV) is positive (+), and money paid out (PMT) returns negative (−). Enter annual nominal I% directly—the app applies P/Y and C/Y automatically (p. 154).",
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "HOME",
+          "explain": "Open HOME → [Financial] → [Compound Interest] → OK (pp. 149–150).",
+          "lcd_preview": "Compound Interest [Setup]\nn=0  I%=0  PV=0\nPMT=0  FV=0  P/Y=12"
+        },
+        {
+          "type": "input",
+          "label": "Enter n, I%, PV, FV=0, P/Y, C/Y",
+          "explain": "Type total payments n (e.g., 360), annual I% (e.g., 6.5), loan PV (+300000), FV = 0, and P/Y = C/Y = 12 (EXE after each) (pp. 150, 154).",
+          "lcd_preview": "Compound Interest [Setup]\nn=360   I%=6.5\nPV=300000  FV=0\nP/Y=12  C/Y=12"
+        },
+        {
+          "type": "key",
+          "key_id": "TOOLS",
+          "explain": "Highlight [PMT] and press OK (or press TOOLS → [Solve for] → [Payment] → OK) to compute PMT (pp. 149, 154).",
+          "lcd_preview": "Compound Interest [Setup]\nPMT = -1896.20407"
+        }
+      ]
+    },
+    {
+      "task_id": "finance.tvm_pv_fv",
+      "prerequisites": [
+        "Open HOME → Financial → Compound Interest."
+      ],
+      "result_state": {
+        "PV / FV": "Present Value (PV) or Future Value (FV) calculated for lump sums or periodic annuities"
+      },
+      "hidden_registers_used": [],
+      "notes": "Press ►| after solving to view the cash-flow diagram on the Graph tab and use TOOLS → Trace to inspect PV, PMT, and FV (p. 149).",
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "HOME",
+          "explain": "Open HOME → [Financial] → [Compound Interest] → OK (p. 150).",
+          "lcd_preview": "Compound Interest [Setup]\nn=0  I%=0  PV=0\nPMT=0  FV=0  P/Y=1"
+        }
+      ],
+      "branches": [
+        {
+          "id": "solve_fv",
+          "label": "Solve for Future Value (FV)",
+          "description": "Find ending balance FV from n, I%, PV, and PMT (p. 154).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Enter n, I%, PV (−), PMT (−), P/Y, C/Y",
+              "explain": "Enter deposit outflows as negative (SHIFT − [(−)]), set P/Y and C/Y, then highlight [FV] or TOOLS → [Solve for] → [Future Value] (pp. 149, 154).",
+              "lcd_preview": "Compound Interest [Setup]\nn=120  I%=6  PV=-10000\nFV = 18193.9673"
+            }
+          ]
+        },
+        {
+          "id": "solve_pv",
+          "label": "Solve for Present Value (PV)",
+          "description": "Discount a future lump sum or annuity stream back to today's PV (p. 154).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Enter n, I%, PMT, FV, P/Y, C/Y",
+              "explain": "Enter future inflows/outflows with consistent signs, then highlight [PV] or TOOLS → [Solve for] → [Present Value] (pp. 149, 154).",
+              "lcd_preview": "Compound Interest [Setup]\nn=60  I%=5  FV=25000\nPV = -19480.0445"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "finance.tvm_beg_end",
+      "prerequisites": [
+        "Open HOME → Financial."
+      ],
+      "result_state": {
+        "Payment Point": "Payment timing switched between End (ordinary annuity) and Beginning (annuity due)"
+      },
+      "hidden_registers_used": [],
+      "notes": "SET → Payment Point governs both Compound Interest and Amortization calculations (p. 158).",
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "SETTINGS",
+          "explain": "Inside the Financial app, press SET to open Financial Settings (p. 158).",
+          "lcd_preview": "Settings\n> Payment Point     : End\n  Number of Days/Year: 365\n  Interest Paid     : Semi-annually"
+        },
+        {
+          "type": "key",
+          "key_id": "OK",
+          "explain": "Press OK on [Payment Point] (p. 158).",
+          "lcd_preview": "Payment Point\n  Beginning\n> End"
+        },
+        {
+          "type": "input",
+          "label": "Select Beginning or End → OK",
+          "explain": "Choose [Beginning] (annuity due / leases) or [End] (ordinary mortgages/loans), press OK, then ↩ (BACK) (p. 158).",
+          "lcd_preview": "Settings\n> Payment Point     : Beginning"
+        }
+      ]
+    },
+    {
+      "task_id": "finance.tvm_n_and_i",
+      "prerequisites": [
+        "Open HOME → Financial → Compound Interest."
+      ],
+      "result_state": {
+        "Term (n) / Rate (I%)": "Number of periods n or annual nominal interest rate I% solved numerically"
+      },
+      "hidden_registers_used": [],
+      "notes": "I% is solved via Newton's method—ensure cash flows include at least one positive (+) and one negative (−) sign (p. 154).",
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "HOME",
+          "explain": "Open HOME → [Financial] → [Compound Interest] → OK (p. 150).",
+          "lcd_preview": "Compound Interest [Setup]\nn=0  I%=0  PV=0\nPMT=0  FV=0"
+        }
+      ],
+      "branches": [
+        {
+          "id": "solve_n",
+          "label": "Solve for Term (n)",
+          "description": "Compute total compounding/payment periods needed to reach FV or pay off PV (p. 154).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Enter I%, PV, PMT, FV, P/Y, C/Y → Solve n",
+              "explain": "Fill all known fields with opposite inflow/outflow signs, then press TOOLS → [Solve for] → [Payment Period (n)] → OK (pp. 149, 154).",
+              "lcd_preview": "Compound Interest [Setup]\nn = 60.0000"
+            }
+          ]
+        },
+        {
+          "id": "solve_i",
+          "label": "Solve for Annual Rate (I%)",
+          "description": "Compute the implied nominal annual interest rate I% (p. 154).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Enter n, PV, PMT, FV, P/Y, C/Y → Solve I%",
+              "explain": "Fill all known fields with opposite signs, then press TOOLS → [Solve for] → [Interest Rate (I%)] → OK (pp. 149, 154).",
+              "lcd_preview": "Compound Interest [Setup]\nI% = 6.5000"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "finance.simple_interest",
+      "prerequisites": [
+        "Open HOME → Financial → Simple Interest."
+      ],
+      "result_state": {
+        "Simple Interest": "Simple Interest (SI) and Simple Future Value (FV = PV + SI) calculated on 365- or 360-day basis"
+      },
+      "hidden_registers_used": [],
+      "notes": "Configure SET → Number of Days/Year to 365 (exact) or 360 (ordinary commercial basis) before solving (pp. 148–149, 158).",
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "SETTINGS",
+          "explain": "In Financial, press SET → [Number of Days/Year] → pick [365] or [360] → OK → ↩ (BACK) (pp. 149, 158).",
+          "lcd_preview": "Settings\nNumber of Days/Year : 365"
+        },
+        {
+          "type": "key",
+          "key_id": "OK",
+          "explain": "Select [Simple Interest] on the Financial tab and press OK (p. 148).",
+          "lcd_preview": "Simple Interest [Setup]\nn  = 0  (days)\nI% = 0\nPV = 0"
+        },
+        {
+          "type": "input",
+          "label": "Enter days n, annual I%, principal PV (−)",
+          "explain": "Input days n (e.g., 730), annual rate I% (5), and PV (-3000), pressing EXE after each (p. 148).",
+          "lcd_preview": "Simple Interest [Setup]\nn=730   I%=5   PV=-3000"
+        },
+        {
+          "type": "key",
+          "key_id": "TOOLS",
+          "explain": "Press TOOLS → [Solve for] → [Simple Interest (SI)] or [Future Value (SI)] → OK (or highlight Execute → OK) (p. 149).",
+          "lcd_preview": "Simple Interest [Setup]\nSI = 300\nFV = 3300"
+        }
+      ]
+    },
+    {
+      "task_id": "finance.amortization",
+      "prerequisites": [
+        "Open HOME → Financial → Amortization (with SET → Payment Point set to End or Beginning)."
+      ],
+      "result_state": {
+        "Amortization": "Remaining balance (BAL), period interest/principal (INT, PRN), and cumulative totals (ΣINT, ΣPRN) computed across [PM1, PM2]"
+      },
+      "hidden_registers_used": [],
+      "notes": "Compound Interest values carry over automatically into Amortization; set PM1 and PM2 to inspect any single payment or multi-payment window (pp. 149, 156).",
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "HOME",
+          "explain": "Open HOME → [Financial] → [Amortization] → OK (p. 149).",
+          "lcd_preview": "Amortization [Setup]\nPM1 = 1    PM2 = 12\nI%  = 6.5  PV = 300000\nPMT = -1896.204"
+        },
+        {
+          "type": "input",
+          "label": "Set PM1, PM2 and verify I%, PV, PMT, P/Y, C/Y",
+          "explain": "Enter start payment PM1 (e.g., 1) and end payment PM2 (e.g., 12), plus loan parameters (p. 156).",
+          "lcd_preview": "Amortization [Setup]\nPM1=1   PM2=12\nP/Y=12  C/Y=12"
+        },
+        {
+          "type": "key",
+          "key_id": "TOOLS",
+          "explain": "Press TOOLS → [Solve for] and pick [BAL], [INT], [PRN], [ΣINT], or [ΣPRN] → OK (or press ►| to graph amortization) (pp. 149, 156).",
+          "lcd_preview": "Amortization [Setup]\nBAL  = 296649.31\nΣINT = -19403.76\nΣPRN = -3350.69"
+        }
+      ]
+    },
+    {
+      "task_id": "finance.cashflow_npv_irr",
+      "prerequisites": [
+        "Cash-flow stream stored in a List variable (e.g., List 1 starting with CF0, CF1, CF2, …)."
+      ],
+      "result_state": {
+        "Cash Flow": "NPV, IRR, Payback Period (PBP), and Net Future Value (NFV) computed for up to 255 cash flows"
+      },
+      "hidden_registers_used": [
+        "List 1–26"
+      ],
+      "notes": "Row 1 of the cash-flow list is CF0 (initial investment, negative). Enter annual/periodic discount rate I% before solving NPV, PBP, or NFV (pp. 149, 155).",
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "HOME",
+          "explain": "Open HOME → [Financial] → [Cash Flow] → OK (p. 149).",
+          "lcd_preview": "Cash Flow [Setup]\nI%   = 8\nCash : List 1"
+        },
+        {
+          "type": "input",
+          "label": "Enter discount rate I% & choose Cash List",
+          "explain": "Enter discount rate I% and select the Cash list (choose [List Editor] if entering CF0..CFn now) (pp. 149, 155).",
+          "lcd_preview": "Cash Flow [Setup]\nI%   = 8\nCash : List 1"
+        },
+        {
+          "type": "key",
+          "key_id": "TOOLS",
+          "explain": "Press TOOLS → [Solve for] and choose [Net Present Value (NPV)], [Internal Rate of Return (IRR)], [Payback Period (PBP)], or [Net Future Value (NFV)] (pp. 149, 155).",
+          "lcd_preview": "Cash Flow [Setup]\nNPV = 4285.19\nIRR = 12.64%"
+        }
+      ]
+    },
+    {
+      "task_id": "finance.cashflow_review_edit",
+      "prerequisites": [
+        "Open HOME → Financial → Cash Flow."
+      ],
+      "result_state": {
+        "Cash Flow List": "Individual cash-flow entries reviewed, edited, inserted, or deleted in List Editor"
+      },
+      "hidden_registers_used": [
+        "List 1–26"
+      ],
+      "notes": "Because Cash Flow reads directly from List 1–List 26, edits made via List Editor immediately update subsequent NPV/IRR calculations (pp. 33, 155).",
+      "steps": [
+        {
+          "type": "input",
+          "label": "Highlight Cash line → OK → List Editor",
+          "explain": "On the Cash Flow Setup tab, highlight [Cash], press OK, and select [List Editor] to inspect CF0..CFn (pp. 33, 57).",
+          "lcd_preview": "List Editor\n    List 1\n1   -10000  (CF0)\n2    3500   (CF1)\n3    4200   (CF2)"
+        },
+        {
+          "type": "key",
+          "key_id": "TOOLS",
+          "explain": "Overwrite any cell directly (or press TOOLS → [Edit] / [Insert] / [Delete]) and press ↩ (BACK) to return and re-solve (p. 33).",
+          "lcd_preview": "List Editor\n2   [3800]  (updated CF1)"
+        }
+      ]
+    },
+    {
+      "task_id": "finance.rate_conversion",
+      "prerequisites": [
+        "Open HOME → Financial → Conversion."
+      ],
+      "result_state": {
+        "Rate Conversion": "Nominal APR converted to Effective Annual Rate (EFF) or vice versa for n compoundings/year"
+      },
+      "hidden_registers_used": [],
+      "notes": "Both EFF and APR lines act as input and output fields; for continuous compounding use e^(r)−1 in Calculate (pp. 150–151).",
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "HOME",
+          "explain": "Open HOME → [Financial] → [Conversion] → OK (p. 150).",
+          "lcd_preview": "Conversion [Setup]\nn   = 6\nI%  = 5   (EFF or APR)"
+        }
+      ],
+      "branches": [
+        {
+          "id": "apr_to_eff",
+          "label": "Nominal APR → Effective Rate (EFF)",
+          "description": "Find the true annual effective yield given compounding frequency n and nominal APR (p. 151).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Enter n & APR → TOOLS → Solve for EFF",
+              "explain": "Input compounding periods/year n (e.g., 12) and APR (e.g., 6), then press TOOLS → [Solve for] → [Effective Interest Rate] → OK (p. 151).",
+              "lcd_preview": "Conversion [Setup]\nn   = 12   APR = 6\nEFF = 6.16778119"
+            }
+          ]
+        },
+        {
+          "id": "eff_to_apr",
+          "label": "Effective Rate (EFF) → Nominal APR",
+          "description": "Find the nominal APR matching a target effective annual rate EFF (pp. 150–151).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Enter n & EFF → TOOLS → Solve for APR",
+              "explain": "Input compounding periods/year n (e.g., 6) and EFF (e.g., 5), then press TOOLS → [Solve for] → [Annual Percent Rate] → OK (pp. 150–151).",
+              "lcd_preview": "Conversion [Setup]\nn   = 6    EFF = 5\nAPR = 4.89890785"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "finance.date_math",
+      "prerequisites": [
+        "Open HOME → Financial → Days Calculation; set SET → Number of Days/Year (365 actual or 360)."
+      ],
+      "result_state": {
+        "Days Calculation": "Exact days between two calendar dates or future/past date offset computed"
+      },
+      "hidden_registers_used": [],
+      "notes": "Respects leap years automatically in 365-day mode and 30/360 convention in 360-day mode (pp. 149, 158).",
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "HOME",
+          "explain": "Open HOME → [Financial] → [Days Calculation] → OK (p. 149).",
+          "lcd_preview": "Days Calculation [Setup]\nd1 = 06/01/2024\nd2 = 12/15/2028\nD  = 0"
+        },
+        {
+          "type": "input",
+          "label": "Enter d1 and d2 (or d1 and day offset D)",
+          "explain": "Input two calendar dates d1 and d2 to count days, or input d1 and day count D to find date d2 (p. 149).",
+          "lcd_preview": "Days Calculation [Setup]\nd1 = 01/15/2026\nd2 = 07/15/2026"
+        },
+        {
+          "type": "key",
+          "key_id": "TOOLS",
+          "explain": "Press TOOLS → [Solve for] → [Number of Days] (or [Date]) → OK (p. 149).",
+          "lcd_preview": "Days Calculation [Setup]\nD = 181 days"
+        }
+      ]
+    },
+    {
+      "task_id": "finance.depreciation",
+      "prerequisites": [
+        "Open HOME → Financial → Depreciation."
+      ],
+      "result_state": {
+        "Depreciation": "Annual depreciation and Remaining Depreciable Value (RDV) computed under SL, FP, SYD, or DB"
+      },
+      "hidden_registers_used": [],
+      "notes": "Supports Straight-Line (SL), Fixed-Percent (FP), Sum-of-the-Years'-Digits (SYD), and Declining Balance (DB). Set Y-1 = 12 for a full first year (pp. 151–152, 157).",
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "HOME",
+          "explain": "Open HOME → [Financial] → [Depreciation] → OK (p. 151).",
+          "lcd_preview": "Depreciation [Setup]\nn=5  I%=200  PV=12000\nFV=0  j=1  Y-1=12"
+        },
+        {
+          "type": "input",
+          "label": "Enter life n, cost PV, salvage FV, year j, Y-1",
+          "explain": "Enter useful life n, DB factor I% (e.g., 200 for 200% DB), cost PV, salvage FV, target year j, and first-year months Y-1 (pp. 151–152).",
+          "lcd_preview": "Depreciation [Setup]\nn=6  I%=200  PV=120000\nFV=15000  j=2  Y-1=12"
+        },
+        {
+          "type": "key",
+          "key_id": "TOOLS",
+          "explain": "Press TOOLS → [Solve for] → choose [Straight-Line], [Fixed-Percent], [Sum-of-the-Years'-Digits], or [Declining Balance] → OK (p. 152).",
+          "lcd_preview": "Depreciation [Setup]\nSYD = 25000\nRDV = 50000"
+        }
+      ]
+    },
+    {
+      "task_id": "finance.bond_price_yield",
+      "prerequisites": [
+        "Open HOME → Financial → Bond Calculation; set SET → Interest Paid (Semi-annually / Annually) & Number of Days/Year (365)."
+      ],
+      "result_state": {
+        "Bond Calculation": "Bond clean price (PRC), accrued interest (INT), full dirty cost (CST), or Yield to Maturity (YLD) computed"
+      },
+      "hidden_registers_used": [],
+      "notes": "Press TOOLS → Display Memorandum on the Bond Setup tab to inspect day counts (A, B, D, N) and press TOOLS → Show Coupon Payment Day to scroll coupon dates (pp. 152–153, 158).",
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "SETTINGS",
+          "explain": "In Financial, press SET and confirm [Number of Days/Year: 365] and [Interest Paid: Semi-annually] (or Annually) (pp. 152, 158).",
+          "lcd_preview": "Settings\nNumber of Days/Year : 365\nInterest Paid : Semi-annually"
+        },
+        {
+          "type": "key",
+          "key_id": "OK",
+          "explain": "Select [Bond Calculation] → OK and enter settlement d1, maturity d2, redemption RDV (100), and coupon CPN% (p. 152).",
+          "lcd_preview": "Bond Calculation [Setup]\nd1=06/01/2024  d2=12/15/2028\nRDV=100  CPN=3"
+        }
+      ],
+      "branches": [
+        {
+          "id": "bond_price",
+          "label": "Solve Clean Price (PRC), Accrued Interest (INT) & Cost (CST)",
+          "description": "Enter target yield YLD% and compute PRC, INT, and dirty price CST per 100 par (pp. 152–153).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Enter YLD% → TOOLS → Solve for Bond's Price",
+              "explain": "Input annual yield YLD% (e.g., 4) and press TOOLS → [Solve for] → [Bond's Price] → OK (pp. 152–153).",
+              "lcd_preview": "Bond Calculation [Setup]\nPRC = -95.8878\nINT = -1.3852\nCST = -97.2730"
+            }
+          ]
+        },
+        {
+          "id": "bond_ytm",
+          "label": "Solve Yield to Maturity (YLD%)",
+          "description": "Enter market clean price PRC (negative) and solve for annual YTM (pp. 152–153).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Enter PRC (−) → TOOLS → Solve for Annual Yield",
+              "explain": "Input market clean price PRC as negative (e.g., -96.5) and press TOOLS → [Solve for] → [Annual Yield] → OK (p. 153).",
+              "lcd_preview": "Bond Calculation [Setup]\nYLD = 3.8512%"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "finance.bonds_30_360",
+      "prerequisites": [
+        "Open HOME → Financial → Bond Calculation."
+      ],
+      "result_state": {
+        "30/360 Bond": "Corporate or municipal bond priced on a 30/360 day-count basis"
+      },
+      "hidden_registers_used": [],
+      "notes": "Switching SET → Number of Days/Year from 365 to 360 automatically switches Bond Calculation to the 30/360 corporate/municipal convention (pp. 152, 158).",
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "SETTINGS",
+          "explain": "In Financial, press SET → [Number of Days/Year] → [360] → OK, and confirm [Interest Paid] (Semi-annually or Annually) (p. 158).",
+          "lcd_preview": "Settings\nNumber of Days/Year : 360\nInterest Paid : Semi-annually"
+        },
+        {
+          "type": "input",
+          "label": "Enter d1, d2, RDV, CPN, YLD → Solve PRC",
+          "explain": "Open [Bond Calculation], enter settlement d1, maturity d2, RDV, CPN%, and YLD% (or PRC), then press TOOLS → [Solve for] → [Bond's Price] (pp. 152–153).",
+          "lcd_preview": "Bond Calculation [360]\nPRC = -95.9104\nINT = -1.3833"
+        }
+      ]
+    },
+    {
+      "task_id": "finance.apr_with_fees",
+      "prerequisites": [
+        "Open HOME → Financial → Compound Interest (Payment Point: End)."
+      ],
+      "result_state": {
+        "True APR": "True effective annual APR solved after deducting upfront points and origination fees from net loan proceeds"
+      },
+      "hidden_registers_used": [],
+      "notes": "Standard two-step Truth-in-Lending workflow: (1) solve contractual PMT on full principal, (2) reduce PV by points + fees and re-solve I% (p. 154).",
+      "steps": [
+        {
+          "type": "input",
+          "label": "Step 1: Enter n, contractual I%, full PV, FV=0 → Solve PMT",
+          "explain": "In Compound Interest, enter n (360), note rate I% (6.5), full principal PV (300000), FV=0, P/Y=C/Y=12, and solve for PMT (p. 154).",
+          "lcd_preview": "Compound Interest [Setup]\nPV  = 300000\nPMT = -1896.20407"
+        },
+        {
+          "type": "input",
+          "label": "Step 2: Replace PV with (PV − points − fees)",
+          "explain": "Overwrite PV with net proceeds received (e.g., 300000 − 6000 − 1800 = 292200) while keeping n, PMT, and FV unchanged (p. 154).",
+          "lcd_preview": "Compound Interest [Setup]\nPV  = 292200\nPMT = -1896.20407"
+        },
+        {
+          "type": "key",
+          "key_id": "TOOLS",
+          "explain": "Press TOOLS → [Solve for] → [Interest Rate (I%)] → OK to obtain the true APR including fees (p. 154).",
+          "lcd_preview": "Compound Interest [Setup]\nI% = 6.7518%  (True APR)"
+        }
+      ]
+    },
+    {
+      "task_id": "finance.balloon_and_deferred",
+      "prerequisites": [
+        "Open HOME → Financial → Compound Interest."
+      ],
+      "result_state": {
+        "Balloon / Deferred": "Balloon payment balance or deferred annuity PV computed"
+      },
+      "hidden_registers_used": [],
+      "notes": "Both balloon mortgages and deferred annuities use the 5-variable Compound Interest solver in 1 or 2 stages (p. 154).",
+      "steps": [],
+      "branches": [
+        {
+          "id": "balloon_balance",
+          "label": "Balloon Loan Balance After k Payments",
+          "description": "Compute remaining balloon FV after k payments of a longer-amortization loan (p. 154).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Solve full-term PMT, then change n to k → Solve FV",
+              "explain": "Solve PMT for the full amortization term (e.g., n=360), overwrite n with the balloon cutoff (e.g., 60), and press TOOLS → [Solve for] → [Future Value] (p. 154).",
+              "lcd_preview": "Compound Interest [Setup]\nn=60  PMT=-1896.20\nFV = -278412.55 (Balloon)"
+            }
+          ]
+        },
+        {
+          "id": "deferred_annuity",
+          "label": "Deferred Annuity Present Value (2-Stage)",
+          "description": "Discount an annuity to the start of payouts, then discount that lump sum across the deferral period (p. 154).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Stage 1: Solve annuity PV at payout start",
+              "explain": "Enter payout count n, I%, PMT, FV=0 and solve PV; then set PMT=0, move that value into FV, set n = deferral periods, and solve PV again (p. 154).",
+              "lcd_preview": "Compound Interest [Setup]\nStage 2 PV = -64128.40"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

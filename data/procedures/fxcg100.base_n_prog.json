@@ -1,0 +1,311 @@
+{
+  "calculator_id": "fxcg100",
+  "pack_name": "Base-N App & MicroPython Programming",
+  "source": "Casio fx-CG100 Software Version 2.20 User's Guide (Base-N App pp. 145–147, Python App pp. 123–144)",
+  "procedures": [
+    {
+      "task_id": "base_n.mode_convert",
+      "prerequisites": [
+        "Open HOME → Base-N."
+      ],
+      "result_state": {
+        "Base-N Display": "32-bit signed two's-complement integer converted and batch-displayed simultaneously in Hex, Dec, Oct, and Bin"
+      },
+      "hidden_registers_used": [
+        "Ans"
+      ],
+      "notes": "Unlike the fx-CG50 (where Base-N was a Run-Matrix setup mode), the fx-CG100 provides a dedicated Base-N app that batch-displays Hex, Dec, Oct, and Bin results simultaneously on every EXE press (32-bit two's complement; pp. 145–147).",
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "HOME",
+          "explain": "Press HOME, highlight [Base-N], and press OK to open the Base-N app (p. 145).",
+          "lcd_preview": "Base-N [Decimal]\n_\nHex: 0  Dec: 0\nOct: 0  Bin: 0"
+        },
+        {
+          "type": "key",
+          "key_id": "FORMAT",
+          "explain": "Press FORMAT repeatedly to cycle input radix: [Decimal] → [Hexadecimal] → [Binary] → [Octal] (p. 145).",
+          "lcd_preview": "Base-N [Hexadecimal]\n_"
+        }
+      ],
+      "branches": [
+        {
+          "id": "batch_convert",
+          "label": "Enter Value & Batch-Display All 4 Bases",
+          "description": "Enter a number in the active base (A–F via x,θ,T,Y..e□ or CAT → Hex Value) and view Hex/Dec/Oct/Bin together (p. 145).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Enter integer (e.g., 1F in Hex) → EXE",
+              "explain": "Type digits (hex A–F on row 4 keys or CAT → [Hex Value]) and press EXE to display all 4 bases at once (p. 145).",
+              "lcd_preview": "Base-N [Hexadecimal]\n1F\nHex: 1F       Dec: 31\nOct: 37       Bin: 11111"
+            }
+          ]
+        },
+        {
+          "id": "mixed_base_prefix",
+          "label": "Mixed-Base Expression with Prefixes (d / h / b / o)",
+          "description": "Mix Decimal, Hex, Binary, and Octal operands in one expression via CAT → Base Prefix (p. 145).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "CATALOG",
+              "explain": "Press CAT → [Base Prefix] and pick [d], [h], [b], or [o] before each operand (e.g., 10 + h10 + b10) (p. 145).",
+              "lcd_preview": "Base-N [Decimal]\n10+h10+b10"
+            },
+            {
+              "type": "key",
+              "key_id": "EXE",
+              "explain": "Press EXE to evaluate and display the mixed-base sum in Hex, Dec, Oct, and Bin (p. 145).",
+              "lcd_preview": "Base-N [Decimal]\nHex: 1C       Dec: 28\nOct: 34       Bin: 11100"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "base_n.bitwise_logic",
+      "prerequisites": [
+        "Open HOME → Base-N and select input radix with FORMAT."
+      ],
+      "result_state": {
+        "Bitwise Logic": "32-bit bitwise logic or two's/one's complement result displayed in Hex, Dec, Oct, and Bin"
+      },
+      "hidden_registers_used": [
+        "Ans"
+      ],
+      "notes": "Neg() returns 32-bit two's complement; Not() returns 32-bit one's complement (bitwise inversion); and/or/xor/xnor operate bit-by-bit (p. 146).",
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "FORMAT",
+          "explain": "In Base-N, press FORMAT to pick the input base (e.g., [Hexadecimal]) (p. 146).",
+          "lcd_preview": "Base-N [Hexadecimal]\n_"
+        },
+        {
+          "type": "input",
+          "label": "First operand (e.g., 120)",
+          "explain": "Enter the first integer operand (skip for unary Neg() or Not()) (p. 146).",
+          "lcd_preview": "Base-N [Hexadecimal]\n120_"
+        },
+        {
+          "type": "key",
+          "key_id": "CATALOG",
+          "explain": "Press CAT → [Logic Operation] and choose [and], [or], [xor], [xnor], [Not()], or [Neg()] → OK (p. 146).",
+          "lcd_preview": "Logic Operation\n> and   or   xor\n  xnor  Not()  Neg()"
+        },
+        {
+          "type": "input",
+          "label": "Second operand (e.g., AD) → EXE",
+          "explain": "Type the second operand (e.g., AD) and press EXE to view the bitwise result across all 4 bases (p. 146).",
+          "lcd_preview": "Base-N [Hexadecimal]\n120 and AD\nHex: 20       Dec: 32\nOct: 40       Bin: 100000"
+        }
+      ]
+    },
+    {
+      "task_id": "programming.mode_and_labels",
+      "prerequisites": [
+        "Open HOME → Python."
+      ],
+      "result_state": {
+        "Python Editor": "MicroPython (.py) script created/saved with reusable def functions and auto-indented blocks"
+      },
+      "hidden_registers_used": [],
+      "notes": "Unlike the fx-CG50, the fx-CG100 removes Classic Casio Basic and standardizes exclusively on MicroPython 1.9.4 (up to 300 lines × 255 chars per file). Editor boots in lowercase alpha-lock; press ALPHA to toggle uppercase/off, and CAT for Python keywords/modules (pp. 123–126).",
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "HOME",
+          "explain": "Press HOME, highlight [Python], and press OK to open the Editor (defaults to module.py) (pp. 123–124).",
+          "lcd_preview": "Python [Editor: module.py]\n1  _"
+        },
+        {
+          "type": "key",
+          "key_id": "TOOLS",
+          "explain": "Press TOOLS → [File] → [New] (or [Open] / [Save As]) to create or manage named .py scripts (p. 124).",
+          "lcd_preview": "File\n> New\n  Open\n  Save As"
+        },
+        {
+          "type": "key",
+          "key_id": "CATALOG",
+          "explain": "Press CAT → [Built-in] → [def] (or type def f(x): with EXE for automatic 2-space indent after ':') (pp. 123, 126).",
+          "lcd_preview": "Python [Editor: module.py]\n1  def f(x):\n2    return x*x + 1"
+        }
+      ]
+    },
+    {
+      "task_id": "programming.run_and_call",
+      "prerequisites": [
+        "MicroPython script open in HOME → Python Editor."
+      ],
+      "result_state": {
+        "Python Shell": "Script executed in interactive MicroPython Shell with user-defined functions callable via VAR"
+      },
+      "hidden_registers_used": [],
+      "notes": "Pressing ►| or TOOLS → Run switches to Shell and runs the file; pressing VAR inside Shell lists top-level functions and variables from the executed script for instant invocation (pp. 123, 125, 127).",
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "TAB_RIGHT",
+          "explain": "From Editor, press ►| (or TOOLS → [Run]) to save and execute the script in Shell (p. 125).",
+          "lcd_preview": "Save before running?\n  [Yes]   [No]   [Cancel]"
+        },
+        {
+          "type": "key",
+          "key_id": "OK",
+          "explain": "Select [Yes] → OK to launch Shell and load all definitions into the Shell heap (pp. 125, 127).",
+          "lcd_preview": "Python [Shell]\n>>> # module.py loaded\n>>> _"
+        },
+        {
+          "type": "key",
+          "key_id": "VARIABLE",
+          "explain": "Press VAR to pick a defined function (e.g., f()), supply arguments, and press EXE (press ↩ BACK to return to Editor) (pp. 123, 127).",
+          "lcd_preview": "Python [Shell]\n>>> f(5)\n26\n>>> _"
+        }
+      ]
+    },
+    {
+      "task_id": "programming.conditionals_and_flags",
+      "prerequisites": [
+        "MicroPython script open in HOME → Python Editor."
+      ],
+      "result_state": {
+        "Python Control Flow": "Branching (if/elif/else), bounded/conditional loops (for/while), and boolean flag logic written and run in MicroPython"
+      },
+      "hidden_registers_used": [],
+      "notes": "Insert comparison operators (<, >, ==, !=) via CAT → Symbol or TOOLS → Character Select; pressing EXE after ':' auto-indents by 2 spaces (pp. 123, 125–126).",
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "CATALOG",
+          "explain": "In Python Editor, press CAT → [Built-in] to insert structured blocks: [if], [elif], [else], [for], or [while] (p. 126).",
+          "lcd_preview": "Python [Editor: newton.py]\n1  def root(n):\n2    x = n / 2\n3    for i in range(10):"
+        },
+        {
+          "type": "input",
+          "label": "Add condition / boolean flag & body",
+          "explain": "Write loop/branch statements and boolean flags (e.g., converged = abs(nx-x) < 1e-9; if converged: break) (pp. 123, 126).",
+          "lcd_preview": "4      nx = 0.5*(x + n/x)\n5      if abs(nx-x) < 1e-9:\n6        return nx\n7      x = nx"
+        },
+        {
+          "type": "key",
+          "key_id": "TAB_RIGHT",
+          "explain": "Press ►| to execute in Shell and test with multiple inputs (p. 125).",
+          "lcd_preview": "Python [Shell]\n>>> root(2)\n1.414213562373095"
+        }
+      ]
+    },
+    {
+      "task_id": "programming.custom_menus",
+      "prerequisites": [
+        "MicroPython script open in HOME → Python Editor."
+      ],
+      "result_state": {
+        "Menu / Key Polling": "Interactive menu loop built using Shell input()/print() or real-time keypad polling via casioplot.getkey()"
+      },
+      "hidden_registers_used": [],
+      "notes": "Unlike Classic Casio Basic's Menu command (absent on fx-CG100), MicroPython supports both text-based Shell menus with input() and direct non-blocking keypad code polling via casioplot.getkey() (pp. 126, 142).",
+      "steps": [],
+      "branches": [
+        {
+          "id": "shell_input_menu",
+          "label": "Console Numbered Menu (print + input)",
+          "description": "Display a numbered menu in Shell and dispatch based on user choice (p. 126).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "CATALOG",
+              "explain": "In Python Editor, insert print() and input() via CAT → [Built-in] to prompt for an option (1, 2, 3) and branch with if/elif (p. 126).",
+              "lcd_preview": "Python [Shell]\n1: Area  2: Volume\nChoice? 1"
+            }
+          ]
+        },
+        {
+          "id": "casioplot_getkey",
+          "label": "Real-Time Key Polling (casioplot.getkey())",
+          "description": "Read physical calculator key matrix codes directly inside a Python loop (p. 142).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "CATALOG",
+              "explain": "Press CAT → [casioplot] → import casioplot and call k = getkey() to poll hardware key codes (e.g., 31–95) without pausing for EXE (p. 142).",
+              "lcd_preview": "from casioplot import *\nwhile True:\n  k = getkey()\n  if k == 71: break"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "programming.print_graphics",
+      "prerequisites": [
+        "MicroPython script open in HOME → Python Editor."
+      ],
+      "result_state": {
+        "Drawing Screen": "Custom color graphics, plots, or turtle drawings rendered on the fx-CG100 high-resolution LCD"
+      },
+      "hidden_registers_used": [],
+      "notes": "Built-in graphics modules include casioplot (pixel/text drawing + RGB tuples), matplotlib.pyplot (line/scatter/bar plots with axes & grid), and turtle (vector turtle graphics). Press ↩ BACK to return from the drawing screen to Shell (pp. 128–143).",
+      "steps": [],
+      "branches": [
+        {
+          "id": "casioplot_pixels",
+          "label": "Pixel & Text Canvas (casioplot)",
+          "description": "Draw RGB pixels and small/medium/large text directly on the color display (pp. 141–143).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "CATALOG",
+              "explain": "Press CAT → [casioplot] to insert from casioplot import *, set_pixel(x,y,(r,g,b)), draw_string(), and show_screen() (pp. 141–143).",
+              "lcd_preview": "from casioplot import *\ndraw_string(20,20,\"OK\",(0,128,128),\"large\")\nshow_screen()"
+            },
+            {
+              "type": "key",
+              "key_id": "TAB_RIGHT",
+              "explain": "Press ►| to run and view the color drawing screen (press ↩ BACK to return to Shell) (pp. 125, 141).",
+              "lcd_preview": "[Drawing Screen]\nOK  (teal large text)"
+            }
+          ]
+        },
+        {
+          "id": "matplotlib_pyplot",
+          "label": "Data Charts & Plots (matplotlib.pyplot)",
+          "description": "Plot arrays with matplotlib.pyplot (plot, scatter, bar, grid, show) directly on the calculator (pp. 128–133).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "CATALOG",
+              "explain": "Press CAT → [matplotlib.pyplot] to insert plot(), scatter(), bar(), grid(), and show() (p. 128).",
+              "lcd_preview": "import matplotlib.pyplot as plt\nplt.plot([0,1,2,3],[0,1,4,9])\nplt.show()"
+            },
+            {
+              "type": "key",
+              "key_id": "TAB_RIGHT",
+              "explain": "Press ►| to execute and display the matplotlib figure (press ↩ BACK to return) (pp. 125, 128).",
+              "lcd_preview": "[matplotlib Drawing Screen]\n[Color line plot y=x²]"
+            }
+          ]
+        },
+        {
+          "id": "turtle_graphics",
+          "label": "Turtle Graphics (turtle Module)",
+          "description": "Draw geometric paths, polygons, and colored circles with forward/right/pencolor/circle (pp. 134–140).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "CATALOG",
+              "explain": "Press CAT → [turtle] to insert from turtle import *, pencolor(), forward(), right(), and circle() (pp. 135–137).",
+              "lcd_preview": "from turtle import *\npencolor(\"blue\")\nfor i in range(4):\n  forward(50); right(90)"
+            },
+            {
+              "type": "key",
+              "key_id": "TAB_RIGHT",
+              "explain": "Press ►| to watch the turtle render the shape on the color canvas (p. 125).",
+              "lcd_preview": "[Turtle Canvas]\n[Blue 50×50 square]"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

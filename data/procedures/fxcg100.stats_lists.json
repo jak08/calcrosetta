@@ -1,0 +1,772 @@
+{
+  "calculator_id": "fxcg100",
+  "pack_name": "Statistics, Lists, Distribution, Spreadsheet & Prob Sim",
+  "source": "Casio fx-CG100 Software Version 2.20 User's Guide (Statistics pp. 31–54, Distribution pp. 55–58, Spreadsheet pp. 59–76, Prob Sim pp. 195–199, Catalog pp. 282–285)",
+  "procedures": [
+    {
+      "task_id": "summation.clear",
+      "prerequisites": [
+        "Open HOME → Statistics (List Editor tab shows List 1–List 26)."
+      ],
+      "result_state": {
+        "List Editor": "Selected list (or all lists) cleared in List Editor"
+      },
+      "hidden_registers_used": [
+        "List 1–26"
+      ],
+      "notes": "Unlike RPN summation registers, the fx-CG100 stores datasets in persistent List 1–List 26 variables shared across Statistics, Calculate, Distribution, and Graph&Table (p. 33).",
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "HOME",
+          "explain": "Press HOME, highlight [Statistics], and press OK to open the List Editor tab (p. 31).",
+          "lcd_preview": "Statistics [List Editor]\n    List 1  List 2  List 3\n1   10      24      _\n2   20      41"
+        },
+        {
+          "type": "key",
+          "key_id": "TOOLS",
+          "explain": "Press TOOLS to open the List Editor tool menu (p. 33).",
+          "lcd_preview": "Tools\n> Delete\n  Insert\n  Edit\n  Sort/Jump"
+        }
+      ],
+      "branches": [
+        {
+          "id": "clear_one_list",
+          "label": "Clear Single List (TOOLS → Delete → One List)",
+          "description": "Erase all values in the currently highlighted list column without affecting other lists (p. 33).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Select Delete → One List",
+              "explain": "Highlight [Delete] → OK → [One List] → OK while the cursor is in the target list (e.g., List 1) (p. 33).",
+              "lcd_preview": "Delete List 1?\n  [Yes]   [No]"
+            },
+            {
+              "type": "key",
+              "key_id": "OK",
+              "explain": "Confirm [Yes] to clear the entire column (p. 33).",
+              "lcd_preview": "Statistics [List Editor]\n    List 1  List 2  List 3\n1   _       24"
+            }
+          ]
+        },
+        {
+          "id": "clear_all_lists",
+          "label": "Clear All Lists (TOOLS → Delete → All Lists)",
+          "description": "Wipe every list variable in List Editor at once before starting a new study (p. 33).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Select Delete → All Lists",
+              "explain": "Highlight [Delete] → OK → [All Lists] → OK to clear List 1 through List 26 (p. 33).",
+              "lcd_preview": "Delete All Lists?\n  [Yes]   [No]"
+            },
+            {
+              "type": "key",
+              "key_id": "OK",
+              "explain": "Confirm [Yes] to empty all lists (p. 33).",
+              "lcd_preview": "Statistics [List Editor]\n    List 1  List 2  List 3\n1   _"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "summation.add_pair",
+      "prerequisites": [
+        "Open HOME → Statistics (List Editor tab) with cleared List 1 and List 2."
+      ],
+      "result_state": {
+        "List 1 & List 2": "Paired (x, y) observations stored in List 1 (XList) and List 2 (YList)"
+      },
+      "hidden_registers_used": [
+        "List 1–26"
+      ],
+      "notes": "Each list holds up to 999 elements. You can also assign optional frequency weights in List 3 (p. 32).",
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "HOME",
+          "explain": "Open HOME → [Statistics] → OK to display the List Editor tab (p. 31).",
+          "lcd_preview": "Statistics [List Editor]\n    List 1  List 2\n1   _"
+        },
+        {
+          "type": "input",
+          "label": "Enter x values in List 1",
+          "explain": "Type each x value and press EXE (cursor advances down List 1 automatically) (p. 32).",
+          "lcd_preview": "Statistics [List Editor]\n    List 1  List 2\n1   2\n2   4\n3   6"
+        },
+        {
+          "type": "key",
+          "key_id": "RIGHT",
+          "explain": "Press ► to move into List 2 and scroll to row 1 (p. 32).",
+          "lcd_preview": "Statistics [List Editor]\n    List 1  List 2\n1   2       _\n2   4\n3   6"
+        },
+        {
+          "type": "input",
+          "label": "Enter y values in List 2",
+          "explain": "Type each paired y value and press EXE (List 1 and List 2 must have equal length for 2-Var/Regression) (p. 32).",
+          "lcd_preview": "Statistics [List Editor]\n    List 1  List 2\n1   2       5.1\n2   4       8.9\n3   6       13.2"
+        }
+      ]
+    },
+    {
+      "task_id": "summation.undo_pair",
+      "prerequisites": [
+        "Open HOME → Statistics (List Editor tab) with data in List 1 / List 2."
+      ],
+      "result_state": {
+        "List Editor": "Erroneous cell edited in place or deleted with remaining rows shifted up"
+      },
+      "hidden_registers_used": [
+        "List 1–26"
+      ],
+      "notes": "Deleting a cell in List 1 shifts subsequent rows up in List 1 only—delete the corresponding row in List 2 as well to keep (x, y) pairs aligned (p. 33).",
+      "steps": [
+        {
+          "type": "input",
+          "label": "Highlight wrong cell",
+          "explain": "Use the arrow keys to highlight the erroneous value in List Editor (p. 33).",
+          "lcd_preview": "Statistics [List Editor]\n    List 1  List 2\n2   [40]    8.9"
+        }
+      ],
+      "branches": [
+        {
+          "id": "overwrite_or_edit",
+          "label": "Edit or Overwrite Cell (TOOLS → Edit)",
+          "description": "Replace a typo in place without shifting row indices (p. 33).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "TOOLS",
+              "explain": "Press TOOLS and select [Edit] (or simply type the replacement number directly) (p. 33).",
+              "lcd_preview": "Edit Cell: List 1[2]\n40_"
+            },
+            {
+              "type": "key",
+              "key_id": "EXE",
+              "explain": "Press EXE to save the corrected value in place (p. 33).",
+              "lcd_preview": "Statistics [List Editor]\n    List 1  List 2\n2   4       8.9"
+            }
+          ]
+        },
+        {
+          "id": "delete_cell",
+          "label": "Delete Observation (TOOLS → Delete → One Value)",
+          "description": "Remove an extra observation and shift lower rows up (repeat on List 2 for paired data) (p. 33).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "TOOLS",
+              "explain": "Press TOOLS to open the List Editor menu (p. 33).",
+              "lcd_preview": "Tools\n> Delete\n  Insert\n  Edit"
+            },
+            {
+              "type": "input",
+              "label": "Delete → One Value",
+              "explain": "Select [Delete] → [One Value] → OK to remove the cell and shift lower rows up (p. 33).",
+              "lcd_preview": "Statistics [List Editor]\n    List 1  List 2\n2   6       13.2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "stats.mean",
+      "prerequisites": [
+        "Data entered in List 1 (1-Var) or List 1 & List 2 (2-Var) in Statistics."
+      ],
+      "result_state": {
+        "Summary Statistics": "Sample mean x̄ (and ȳ for 2-Variable) displayed on Results tab and stored in Statistics variables"
+      },
+      "hidden_registers_used": [
+        "List 1–26"
+      ],
+      "notes": "Summary statistics (x̄, Σx, ȳ, n, etc.) remain recallable in Calculate via CAT → Variable Data → Statistics (pp. 36, 292).",
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "TAB_RIGHT",
+          "explain": "From List Editor, press ►| to open the Select Type menu (p. 31).",
+          "lcd_preview": "Select Type\n> Calculate Summary Statistics\n  Draw Statistics Graph\n  Hypothesis Test"
+        },
+        {
+          "type": "key",
+          "key_id": "OK",
+          "explain": "Press OK on [Calculate Summary Statistics] (p. 34).",
+          "lcd_preview": "Summary Statistics\n> 1-Variable\n  2-Variable\n  Linear Regression(ax+b)"
+        }
+      ],
+      "branches": [
+        {
+          "id": "one_var_mean",
+          "label": "1-Variable Mean (x̄)",
+          "description": "Compute x̄, Σx, Σx², quartiles, median, and mode for List 1 (pp. 35–36).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "OK",
+              "explain": "Select [1-Variable], confirm 1Var XList (List 1) and 1Var Freq (1), then highlight [Execute] → OK (pp. 35–36).",
+              "lcd_preview": "1-Variable [Results]\nx̄    = 4\nΣx   = 12\nΣx²  = 56\nn    = 3"
+            }
+          ]
+        },
+        {
+          "id": "two_var_mean",
+          "label": "2-Variable Means (x̄, ȳ)",
+          "description": "Compute paired x̄, ȳ, Σx, Σy, and Σxy for List 1 and List 2 (pp. 35–36).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "DOWN",
+              "explain": "Highlight [2-Variable] and press OK (p. 35).",
+              "lcd_preview": "2-Variable [Setup]\n2Var XList : List 1\n2Var YList : List 2\n2Var Freq  : 1\n[Execute]"
+            },
+            {
+              "type": "key",
+              "key_id": "OK",
+              "explain": "Highlight [Execute] and press OK to view x̄ and scroll down for ȳ (p. 36).",
+              "lcd_preview": "2-Variable [Results]\nx̄    = 4\nȳ    = 9.06666667\nΣxy  = 125\nn    = 3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "stats.sdev",
+      "prerequisites": [
+        "Data stored in List 1 (and optionally List 2)."
+      ],
+      "result_state": {
+        "Standard Deviation": "Sample standard deviation sx (n−1) and population σx (n) computed"
+      },
+      "hidden_registers_used": [
+        "List 1–26"
+      ],
+      "notes": "Both sx (sample, n−1 denominator) and σx (population, n denominator) appear together on the Results tab. You can also call StdDev(List 1) directly in Calculate (pp. 36, 283).",
+      "steps": [],
+      "branches": [
+        {
+          "id": "stats_app_sdev",
+          "label": "Statistics App (1-Variable / 2-Variable Results)",
+          "description": "Read sx and σx directly from the Summary Statistics Results tab (pp. 35–36).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "TAB_RIGHT",
+              "explain": "From Statistics List Editor, press ►| → [Calculate Summary Statistics] → [1-Variable] (or [2-Variable]) (p. 35).",
+              "lcd_preview": "1-Variable [Setup]\n1Var XList : List 1\n1Var Freq  : 1\n[Execute]"
+            },
+            {
+              "type": "key",
+              "key_id": "OK",
+              "explain": "Highlight [Execute] and press OK to inspect σx and sx (p. 36).",
+              "lcd_preview": "1-Variable [Results]\nx̄    = 4\nσx   = 1.63299316\nsx   = 2\nn    = 3"
+            }
+          ]
+        },
+        {
+          "id": "calc_app_stddev",
+          "label": "Calculate App Command (StdDev(List 1))",
+          "description": "Evaluate sample standard deviation inline in Calculate via CATALOG → Statistics (p. 283).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "CATALOG",
+              "explain": "In Calculate, press CAT → [Statistics] → [StdDev()] → OK (p. 283).",
+              "lcd_preview": "Calculate [Calculation]\nStdDev(_)"
+            },
+            {
+              "type": "key",
+              "key_id": "VARIABLE",
+              "explain": "Press VAR → [List] → [List 1], close with ), and press EXE (p. 283).",
+              "lcd_preview": "Calculate [Calculation]\nStdDev(List 1)\n                      2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "stats.linear_regression",
+      "prerequisites": [
+        "Paired (x, y) data stored in List 1 and List 2 in Statistics."
+      ],
+      "result_state": {
+        "Regression Fit": "Regression parameters (a, b, r, r², MSe) displayed and optionally saved into Graph&Table y1"
+      },
+      "hidden_registers_used": [
+        "List 1–26",
+        "y1–y20"
+      ],
+      "notes": "Supports Linear (ax+b and a+bx), Med-Med, Quadratic, Cubic, Quartic, Logarithmic, Exponential (a·e^bx and a·b^x), Power, Sinusoidal, and Logistic regressions (p. 35).",
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "TAB_RIGHT",
+          "explain": "From List Editor, press ►| → [Calculate Summary Statistics] → OK (p. 35).",
+          "lcd_preview": "Summary Statistics\n  1-Variable\n  2-Variable\n> Linear Regression(ax+b)"
+        }
+      ],
+      "branches": [
+        {
+          "id": "linear_ax_b",
+          "label": "Linear Regression (y = ax + b)",
+          "description": "Fit a least-squares line and read slope a, intercept b, r, r², and MSe (pp. 35–36).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Select Linear Regression(ax+b)",
+              "explain": "Highlight [Linear Regression(ax+b)] → OK, verify XList = List 1 and YList = List 2, and select [Execute] (p. 35).",
+              "lcd_preview": "LinearReg(ax+b) [Results]\na    = 2.025\nb    = 0.96666667\nr    = 0.9994466\nr²   = 0.9988935"
+            },
+            {
+              "type": "key",
+              "key_id": "TOOLS",
+              "explain": "Optionally press TOOLS → [Save Regression Equation] to copy the fitted formula into Graph&Table y1 (p. 40).",
+              "lcd_preview": "Save Regression Equation\nSelect destination:\n> y1="
+            }
+          ]
+        },
+        {
+          "id": "nonlinear_models",
+          "label": "Nonlinear Models (Quad / Cubic / Exp / Power / Logistic)",
+          "description": "Fit polynomial, exponential, power, logarithmic, sinusoidal, or logistic curves (p. 35).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Choose model (e.g., Quadratic / Exp)",
+              "explain": "Scroll down the Summary Statistics list to pick Quadratic, Cubic, Exp, Power, Sinusoidal, or Logistic Regression → OK (p. 35).",
+              "lcd_preview": "QuadraticReg [Results]\ny = ax² + bx + c\na = 0.0625\nb = 1.525\nc = 1.8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "stats.forecast_y",
+      "prerequisites": [
+        "Linear (or Log/Exp/Power) regression already computed in Statistics."
+      ],
+      "result_state": {
+        "Forecast (ŷ / x̂)": "Predicted ŷ (or x̂) computed from the active regression model and r inspected"
+      },
+      "hidden_registers_used": [
+        "List 1–26"
+      ],
+      "notes": "Estimated values (x̂, ŷ) in Calculate apply to Linear, Log, Exp, and Power models; for Quadratic/Cubic/Sinusoidal/Logistic, save the equation to y1 and evaluate y1(x) (p. 283).",
+      "steps": [],
+      "branches": [
+        {
+          "id": "calc_y_hat",
+          "label": "Predict ŷ / x̂ in Calculate (CAT → Statistics → ŷ)",
+          "description": "Use the post-regression ŷ or x̂ operator directly in Calculate (p. 283).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "HOME",
+              "explain": "Press HOME → [Calculate] → OK (regression results stay in memory) (p. 283).",
+              "lcd_preview": "Calculate [Calculation]\n_"
+            },
+            {
+              "type": "input",
+              "label": "Target x value (e.g., 5)",
+              "explain": "Enter the target x value to forecast (p. 283).",
+              "lcd_preview": "Calculate [Calculation]\n5_"
+            },
+            {
+              "type": "key",
+              "key_id": "CATALOG",
+              "explain": "Press CAT → [Statistics] → [ŷ] (or [x̂] for inverse prediction) → OK (p. 283).",
+              "lcd_preview": "Calculate [Calculation]\n5ŷ_"
+            },
+            {
+              "type": "key",
+              "key_id": "EXE",
+              "explain": "Press EXE to compute the predicted ŷ value (p. 283).",
+              "lcd_preview": "Calculate [Calculation]\n5ŷ\n             11.0916667"
+            }
+          ]
+        },
+        {
+          "id": "graph_solve_ycal",
+          "label": "Graph Solve Forecast on Regression Plot",
+          "description": "Predict y for any x interactively on the Regression Graph tab (p. 43).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "TOOLS",
+              "explain": "On the Regression Graph tab in Statistics, press TOOLS → [Graph Solve] → [Calculate Y] (p. 43).",
+              "lcd_preview": "Graph Solve\n  Trace\n> Calculate Y\n  Calculate X"
+            },
+            {
+              "type": "input",
+              "label": "Enter x value → OK",
+              "explain": "Enter the target x value and press OK to jump the crosshair to (x, ŷ) (p. 43).",
+              "lcd_preview": "Regression Graph\nX=5   Y=11.0916667"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "stats.distributions",
+      "prerequisites": [
+        "Distribution parameters (μ, σ, n, p, λ) or sample summary/list data ready."
+      ],
+      "result_state": {
+        "Distribution / Test": "Probability, inverse quantile, test statistic/p-value, or confidence interval displayed"
+      },
+      "hidden_registers_used": [
+        "List 1–26"
+      ],
+      "notes": "The fx-CG100 provides a dedicated Distribution app (with live shaded density curves and Save Probabilities in List) plus full Hypothesis Tests & Confidence Intervals inside Statistics, and inline commands under CAT → Distribution (pp. 44–58, 285).",
+      "steps": [],
+      "branches": [
+        {
+          "id": "distribution_app",
+          "label": "Distribution App (Normal / Binomial / Poisson / t / χ² / F)",
+          "description": "Compute PDF, CDF, and Inverse probabilities with shaded distribution curves (pp. 55–58).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "HOME",
+              "explain": "Press HOME, highlight [Distribution], and press OK (p. 55).",
+              "lcd_preview": "Distribution [Select]\n> Normal\n  Binomial\n  Poisson\n  Student-t"
+            },
+            {
+              "type": "input",
+              "label": "Choose distribution & CDF/PDF/Inv",
+              "explain": "Select the distribution (e.g., Normal → Normal CD, Binomial → Binomial CD, or Inverse Normal) → OK (pp. 55–56).",
+              "lcd_preview": "Normal CD [Setup]\nData  : Variable\nLower : -1\nUpper : 1\nσ : 1   μ : 0"
+            },
+            {
+              "type": "key",
+              "key_id": "OK",
+              "explain": "Enter parameters, highlight [Execute] → OK (or ►| for shaded curve) to display p, zLow, and zUp (pp. 56–58).",
+              "lcd_preview": "Normal CD [Result]\np     = 0.68268949\nzLow  = -1\nzUp   = 1"
+            }
+          ]
+        },
+        {
+          "id": "hypothesis_tests_ci",
+          "label": "Hypothesis Tests & Confidence Intervals (Statistics App)",
+          "description": "Run Z, t, χ², F, Proportion, LinearReg t-tests, ANOVA, and Z/t/Prop intervals (pp. 44–54).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "HOME",
+              "explain": "Open HOME → [Statistics], press ►|, and select [Hypothesis Test] or [Confidence Interval] (pp. 31, 44, 51).",
+              "lcd_preview": "Select Type\n  Calculate Summary Statistics\n> Hypothesis Test\n  Confidence Interval"
+            },
+            {
+              "type": "input",
+              "label": "Pick test (e.g., 1-Sample t) & enter stats",
+              "explain": "Choose Data (Variable or List), set alternative hypothesis (≠, <, >) or C-Level, and enter inputs (pp. 47–51).",
+              "lcd_preview": "1-Sample t Test [Result]\nt   = 2.4494897\np   = 0.03678\ndf  = 9"
+            }
+          ]
+        },
+        {
+          "id": "calculate_dist_catalog",
+          "label": "Inline Distribution Commands (Calculate → CAT → Distribution)",
+          "description": "Call NormPD, NormCD, InvNormCD, BinomialPD/CD, or PoissonPD/CD inline in Calculate (p. 285).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "CATALOG",
+              "explain": "In Calculate, press CAT → [Distribution] → select command (e.g., NormCD() or BinomialPD()) → OK (p. 285).",
+              "lcd_preview": "Calculate [Calculation]\nNormCD(-1,1,1,0)\n            0.682689492"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "stats.list_formulas",
+      "prerequisites": [
+        "Open Statistics (List Editor) or Calculate app."
+      ],
+      "result_state": {
+        "List Operations": "List populated by formula/sequence, sorted, or aggregated with Sum/Cuml/ΔList"
+      },
+      "hidden_registers_used": [
+        "List 1–26",
+        "List Ans"
+      ],
+      "notes": "Up to 6 lists can be sorted simultaneously based on a chosen base list via TOOLS → Sort/Jump (p. 34). CSV import/export is also available via TOOLS → CSV (p. 296).",
+      "steps": [],
+      "branches": [
+        {
+          "id": "list_header_formula",
+          "label": "Compute List from Formula (List 1+2 → List 2)",
+          "description": "Populate an entire list column from a list expression in List Editor or Calculate (p. 33).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Highlight List 2 header cell",
+              "explain": "In Statistics List Editor, move up onto the [List 2] header row (p. 33).",
+              "lcd_preview": "Statistics [List Editor]\nList 2 = _"
+            },
+            {
+              "type": "key",
+              "key_id": "VARIABLE",
+              "explain": "Press VAR → [List] → [List 1], append an operation (e.g., +2 or ×2), and press EXE (p. 33).",
+              "lcd_preview": "Statistics [List Editor]\n    List 1  List 2\n1   2       4\n2   4       6"
+            }
+          ]
+        },
+        {
+          "id": "sort_lists",
+          "label": "Sort Lists Ascending / Descending (TOOLS → Sort/Jump)",
+          "description": "Sort 1 to 6 linked lists by a chosen base list (p. 34).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "TOOLS",
+              "explain": "In List Editor, press TOOLS → [Sort/Jump] → [Sort Ascending] (or [Sort Descending]) (p. 34).",
+              "lcd_preview": "Sort Ascending\nHow many lists? (1–6): 2\nBase List: 1"
+            },
+            {
+              "type": "key",
+              "key_id": "OK",
+              "explain": "Enter the list count and list numbers, pressing OK to sort all linked columns together (p. 34).",
+              "lcd_preview": "Statistics [List Editor]\nSorted List 1 (Asc)"
+            }
+          ]
+        },
+        {
+          "id": "seq_sum_cuml",
+          "label": "Sequences & Aggregations (Seq, Sum, Cuml, ΔList)",
+          "description": "Generate sequences and compute list sums, products, cumulative sums, or first differences in Calculate (pp. 282–283).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "CATALOG",
+              "explain": "In Calculate, press CAT → [Statistics] → pick [Seq(,,,,)], [Sum()], [Prod()], [Cuml()], or [ΔList] (pp. 282–283).",
+              "lcd_preview": "Calculate [Calculation]\nSeq(x²,x,1,5,1)\n          {1,4,9,16,25}"
+            },
+            {
+              "type": "key",
+              "key_id": "EXE",
+              "explain": "Press EXE (or append SHIFT x,θ,T,Y [→] VAR → List → List 1 to save the result) (p. 282).",
+              "lcd_preview": "Calculate [Calculation]\nSum(List 1)\n                     55"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "stats.spreadsheet",
+      "prerequisites": [
+        "Open HOME → Spreadsheet."
+      ],
+      "result_state": {
+        "Spreadsheet": "2D spreadsheet populated with formulas, Fill ranges, and summary functions (up to 26×999 cells, ~30 KB)"
+      },
+      "hidden_registers_used": [
+        "List 1–26"
+      ],
+      "notes": "Press SHIFT ( [=] to start a formula; use CAT → Spreadsheet for Sum/Mean/Min/Max/CellIf and $ for absolute references. Supports CSV import/export (pp. 59–76, 296).",
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "HOME",
+          "explain": "Press HOME, highlight [Spreadsheet], and press OK (p. 59).",
+          "lcd_preview": "Spreadsheet\n     A     B     C\n1    10    _\n2    20"
+        }
+      ],
+      "branches": [
+        {
+          "id": "cell_formula",
+          "label": "Enter Cell Formula (=A1×2, =Sum(A1:A5))",
+          "description": "Type relative or absolute ($A$1) formulas and range functions directly into a cell (pp. 61–62).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "shift": "shift",
+              "explain": "Press SHIFT then ( [=] to begin a formula in the active cell (p. 62).",
+              "lcd_preview": "B1: =_"
+            },
+            {
+              "type": "key",
+              "key_id": "LPAREN",
+              "shift": "shift",
+              "explain": "Insert '=' then type the expression (e.g., ALPHA A 1 × 2, or CAT → Spreadsheet → Sum(A1:A5)) (p. 62).",
+              "lcd_preview": "B1: =A1×2"
+            },
+            {
+              "type": "key",
+              "key_id": "EXE",
+              "explain": "Press EXE to evaluate and store the formula (p. 62).",
+              "lcd_preview": "Spreadsheet\n     A     B     C\n1    10    20\n2    20    _"
+            }
+          ]
+        },
+        {
+          "id": "fill_range",
+          "label": "Batch Fill Formula Across Range (TOOLS → Fill)",
+          "description": "Replicate a relative formula across a column or block in one step (p. 62).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "TOOLS",
+              "explain": "Press TOOLS → [Fill] to open the Fill dialog (p. 62).",
+              "lcd_preview": "Fill\nFormula    : =A1×2\nCell Range : B1:B10\n[Execute]"
+            },
+            {
+              "type": "input",
+              "label": "Enter Formula & Cell Range → Execute",
+              "explain": "Enter the formula (starting with SHIFT ( [=]) and target range (using SHIFT , [:]), then highlight [Execute] → OK (p. 62).",
+              "lcd_preview": "Spreadsheet\n     A     B\n1    10    20\n2    20    40\n3    30    60"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "stats.math_box_qr",
+      "prerequisites": [
+        "Open HOME → Prob Sim (Probability Simulation app)."
+      ],
+      "result_state": {
+        "Prob Sim": "Simulated trials (up to 999) graphed as a live color bar chart/table and optionally exported to List variables"
+      },
+      "hidden_registers_used": [
+        "List 1–26"
+      ],
+      "notes": "The fx-CG100 replaces ClassWiz QR codes with the full-color on-device Prob Sim app supporting Coin Toss, Dice Roll (4/6/8/12/20-sided), Spinner, Marble Grab, Card Draw, and Random Numbers—complete with custom outcome bias, bar chart Trace, and List export (pp. 195–199).",
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "HOME",
+          "explain": "Press HOME, highlight [Prob Sim], and press OK to open the Probability tab (p. 195).",
+          "lcd_preview": "Prob Sim [Probability]\n> Coin Toss\n  Dice Roll\n  Spinner\n  Marble Grab\n  Card Draw"
+        }
+      ],
+      "branches": [
+        {
+          "id": "dice_coin_sim",
+          "label": "Run Dice Roll / Coin Toss / Spinner Simulation (1–999 Trials)",
+          "description": "Configure trials, dice faces (4/6/8/12/20) or coin count, optional bias, and run the simulation (pp. 195–198).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Pick simulation type → OK",
+              "explain": "Highlight [Dice Roll] or [Coin Toss] and press OK (or ►|) to open the Setup tab (p. 195).",
+              "lcd_preview": "Dice Roll [Setup]\n# of Trials : 100\nDice        : 2\nDie Sides   : 6\nRefresh     : After 20"
+            },
+            {
+              "type": "key",
+              "key_id": "TAB_RIGHT",
+              "explain": "Set trial count (1–999), dice/coin options, or Bias, then press ►| to run and open the Result tab (pp. 195–197).",
+              "lcd_preview": "Dice Roll [Result]\n[Bar Chart: Sums 2..12]\nTrial 100/100 Complete"
+            }
+          ]
+        },
+        {
+          "id": "trace_and_store",
+          "label": "Trace Frequencies & Export Results to List (TOOLS)",
+          "description": "Inspect empirical bar frequencies/probabilities and export trial outcomes to List 1–26 for Statistics analysis (pp. 197–199).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "TOOLS",
+              "explain": "On the Result tab, press TOOLS → [Results Display] → [Graph] (or [Graph+Table]), then TOOLS → [Trace] to inspect frequency & probability per bar (pp. 197, 199).",
+              "lcd_preview": "Dice Roll [Graph | Trace]\nSum=7   Freq=18\nProb=0.18 (18.0%)"
+            },
+            {
+              "type": "input",
+              "label": "TOOLS → Store → choose List",
+              "explain": "Press TOOLS → [Store] and pick a destination List variable to export the raw simulation outcomes (pp. 197–198).",
+              "lcd_preview": "Store Results\nStore in: List 1\n[OK]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "engineering.rms",
+      "prerequisites": [
+        "Samples stored in List 1 (via Statistics List Editor or Calculate)."
+      ],
+      "result_state": {
+        "RMS Result": "Root Mean Square √(Σx²/n) displayed in Calculate"
+      },
+      "hidden_registers_used": [
+        "List 1–26"
+      ],
+      "notes": "Computes exact RMS √(Mean(List 1²)) directly in Calculate without overwriting List 1, or via √(Σx²/n) from Statistics summary variables (pp. 36, 282, 292).",
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "HOME",
+          "explain": "Open HOME → [Calculate] → OK (p. 16).",
+          "lcd_preview": "Calculate [Calculation]\n_"
+        },
+        {
+          "type": "key",
+          "key_id": "SQRT",
+          "explain": "Press √□ to open the square-root template (p. 21).",
+          "lcd_preview": "Calculate [Calculation]\n√(_)"
+        },
+        {
+          "type": "key",
+          "key_id": "CATALOG",
+          "explain": "Press CAT → [Statistics] → [Mean()] → OK (p. 282).",
+          "lcd_preview": "Calculate [Calculation]\n√(Mean(_))"
+        },
+        {
+          "type": "key",
+          "key_id": "VARIABLE",
+          "explain": "Press VAR → [List] → [List 1] → OK, then press x² to square every element inside Mean() (pp. 28, 282).",
+          "lcd_preview": "Calculate [Calculation]\n√(Mean(List 1²))"
+        },
+        {
+          "type": "key",
+          "key_id": "EXE",
+          "explain": "Press EXE to evaluate the RMS value (press FORMAT if a decimal approximation is preferred) (p. 282).",
+          "lcd_preview": "Calculate [Calculation]\n√(Mean(List 1²))\n             4.320493799"
+        }
+      ]
+    },
+    {
+      "task_id": "engineering.weighted_mean",
+      "prerequisites": [
+        "Data values stored in List 1 and corresponding weights/frequencies stored in List 2."
+      ],
+      "result_state": {
+        "Weighted Mean": "Weighted average x̄ = Σ(wᵢ·xᵢ)/Σwᵢ displayed on 1-Variable Results tab"
+      },
+      "hidden_registers_used": [
+        "List 1–26"
+      ],
+      "notes": "Assigning a list to 1Var Freq in Statistics supports both integer frequencies and non-integer decimal weights (pp. 32, 35).",
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "HOME",
+          "explain": "Open HOME → [Statistics], enter data values in List 1 and weights in List 2 (p. 32).",
+          "lcd_preview": "Statistics [List Editor]\n    List 1  List 2\n1   85      0.3\n2   92      0.7"
+        },
+        {
+          "type": "key",
+          "key_id": "TAB_RIGHT",
+          "explain": "Press ►| → [Calculate Summary Statistics] → [1-Variable] → OK (p. 35).",
+          "lcd_preview": "1-Variable [Setup]\n1Var XList : List 1\n1Var Freq  : 1\n[Execute]"
+        },
+        {
+          "type": "input",
+          "label": "Set 1Var Freq to List 2",
+          "explain": "Highlight [1Var Freq] → OK → select [List 2] → OK (p. 35).",
+          "lcd_preview": "1-Variable [Setup]\n1Var XList : List 1\n1Var Freq  : List 2\n[Execute]"
+        },
+        {
+          "type": "key",
+          "key_id": "OK",
+          "explain": "Highlight [Execute] and press OK to display the weighted mean x̄ (p. 36).",
+          "lcd_preview": "1-Variable [Results]\nx̄    = 89.9\nΣx   = 89.9\nn    = 1"
+        }
+      ]
+    }
+  ]
+}

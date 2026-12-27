@@ -1,0 +1,321 @@
+{
+  "calculator_id": "fxcg100",
+  "pack_name": "Matrix Calculations (Real & Complex Matrices)",
+  "source": "Casio fx-CG100 Software Version 2.20 User's Guide (Calculate Matrix Tab pp. 25–27, Catalog Matrix pp. 280–281, CSV p. 296, Errors p. 301)",
+  "procedures": [
+    {
+      "task_id": "matrices.dimension",
+      "prerequisites": [
+        "Open HOME → Calculate."
+      ],
+      "result_state": {
+        "Matrix Dimension": "Matrix variable Mat A–Z allocated to m×n dimensions (up to 999×999)"
+      },
+      "hidden_registers_used": [
+        "Mat A–Z",
+        "List Ans"
+      ],
+      "notes": "Up to 26 named matrices (Mat A–Z) plus Mat Ans are available; a 1×n or m×1 matrix can also be assigned to a vector variable (p. 26).",
+      "steps": [],
+      "branches": [
+        {
+          "id": "matrix_tab_dim",
+          "label": "Matrix Tab Editor (|◄ → TOOLS → Dimension)",
+          "description": "Allocate dimensions visually from the Matrix tab inside Calculate (p. 25).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "TAB_LEFT",
+              "explain": "From Calculate [Calculation], press |◄ to switch to the Matrix tab (p. 25).",
+              "lcd_preview": "Calculate [Matrix]\n> Mat A : None\n  Mat B : None\n  Mat C : None"
+            },
+            {
+              "type": "key",
+              "key_id": "TOOLS",
+              "explain": "Highlight [Mat A] and press TOOLS → [Dimension] → OK (p. 25).",
+              "lcd_preview": "Dimension (Mat A)\nRows    : 2\nColumns : 2\n[OK]"
+            },
+            {
+              "type": "input",
+              "label": "Rows EXE Cols EXE OK",
+              "explain": "Type row count → EXE, column count → EXE, then press OK to open the dimensioned grid (p. 25).",
+              "lcd_preview": "Mat A [2×2]\n     1     2\n1    0     0\n2    0     0"
+            }
+          ]
+        },
+        {
+          "id": "dim_command",
+          "label": "Inline Dim Command ({m,n} → Dim(Mat A))",
+          "description": "Dimension or inspect a matrix programmatically on the Calculation tab (p. 281).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "{rows,cols}",
+              "explain": "Insert curly braces via CAT → [Statistics] → [{}] and type rows,cols (e.g., {2,3}) (pp. 281–282).",
+              "lcd_preview": "Calculate [Calculation]\n{2,3}_"
+            },
+            {
+              "type": "key",
+              "key_id": "X_THETA_T_Y",
+              "shift": "shift",
+              "explain": "Press SHIFT then x,θ,T,Y (→), then CAT → [Matrix] → [Dim()] → VAR → [Matrix] → [Mat A] ) EXE (p. 281).",
+              "lcd_preview": "Calculate [Calculation]\n{2,3}→Dim(Mat A)\n                   {2,3}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "matrices.enter_elements",
+      "prerequisites": [
+        "Matrix variable dimensioned in Calculate [Matrix] tab (or use inline m×n template)."
+      ],
+      "result_state": {
+        "Matrix Data": "Matrix elements stored in row-major order and ready for algebra"
+      },
+      "hidden_registers_used": [
+        "Mat A–Z"
+      ],
+      "notes": "You can overwrite a single entry from the Calculation tab using value → Mat A[row,col] with SHIFT 4 ([) and SHIFT 5 (]) (p. 26).",
+      "steps": [],
+      "branches": [
+        {
+          "id": "editor_row_major",
+          "label": "Matrix Editor (Row-Major Input)",
+          "description": "Type elements sequentially across rows in the Matrix tab editor (p. 25).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "TAB_LEFT",
+              "explain": "In Calculate, press |◄ to open the Matrix tab, highlight [Mat A], and press OK (p. 25).",
+              "lcd_preview": "Mat A [2×2]\n     1     2\n1   [0]    0\n2    0     0"
+            },
+            {
+              "type": "input",
+              "label": "Enter elements with EXE",
+              "explain": "Type each entry and press EXE (advances left-to-right across each row) (p. 25).",
+              "lcd_preview": "Mat A [2×2]\n     1     2\n1    1     3\n2    2     4"
+            },
+            {
+              "type": "key",
+              "key_id": "BACK",
+              "explain": "Press ↩ (BACK) or OK to save and return to the Matrix list, then ►| for Calculation (p. 25).",
+              "lcd_preview": "Calculate [Matrix]\n> Mat A : 2×2\n  Mat B : None"
+            }
+          ]
+        },
+        {
+          "id": "inline_template",
+          "label": "Inline 2D Matrix Template (TOOLS → m×n)",
+          "description": "Enter a quick ad-hoc matrix directly inside a Calculation expression (p. 27).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "TOOLS",
+              "explain": "On the Calculation tab, press TOOLS → [m×n], pick dimensions (e.g., 2×2), and press OK (p. 27).",
+              "lcd_preview": "Calculate [Calculation]\n[[□  □]\n [□  □]]"
+            },
+            {
+              "type": "input",
+              "label": "Fill entries → EXE",
+              "explain": "Fill cells with arrow keys, optionally store via SHIFT x,θ,T,Y (→) VAR → Matrix → Mat A, and press EXE (p. 27).",
+              "lcd_preview": "Calculate [Calculation]\n[[1  3]\n [2  4]]→Mat A"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "matrices.determinant",
+      "prerequisites": [
+        "Square real matrix stored in Mat A (e.g., 2×2 [[1,3],[2,4]])."
+      ],
+      "result_state": {
+        "Determinant": "Scalar determinant det(Mat A) displayed and stored in Ans"
+      },
+      "hidden_registers_used": [
+        "Mat A–Z",
+        "Ans"
+      ],
+      "notes": "Requires a square matrix with real entries; precision is ±1 in the least significant digit (pp. 27, 280).",
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "CATALOG",
+          "explain": "In Calculate [Calculation], press CAT → [Matrix] → [Det()] → OK (p. 280).",
+          "lcd_preview": "Calculate [Calculation]\nDet(_)"
+        },
+        {
+          "type": "key",
+          "key_id": "VARIABLE",
+          "explain": "Press VAR → [Matrix] → [Mat A] → OK to insert Mat A (pp. 27, 280).",
+          "lcd_preview": "Calculate [Calculation]\nDet(Mat A_"
+        },
+        {
+          "type": "key",
+          "key_id": "RPAREN",
+          "explain": "Close the parenthesis with ).",
+          "lcd_preview": "Calculate [Calculation]\nDet(Mat A)_"
+        },
+        {
+          "type": "key",
+          "key_id": "EXE",
+          "explain": "Press EXE to evaluate the determinant (p. 280).",
+          "lcd_preview": "Calculate [Calculation]\nDet(Mat A)\n                     -2"
+        }
+      ]
+    },
+    {
+      "task_id": "matrices.inverse",
+      "prerequisites": [
+        "Nonsingular square real matrix stored in Mat A."
+      ],
+      "result_state": {
+        "Inverse Matrix": "Inverse matrix Mat A⁻¹ displayed and stored in Mat Ans"
+      },
+      "hidden_registers_used": [
+        "Mat A–Z",
+        "Mat Ans"
+      ],
+      "notes": "Because the fx-CG100 has no dedicated x⁻¹ key on the faceplate, insert ⁻¹ via CAT → Matrix → ⁻¹ (or x□ SHIFT − 1) (p. 280).",
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "VARIABLE",
+          "explain": "In Calculate [Calculation], press VAR → [Matrix] → [Mat A] → OK (p. 27).",
+          "lcd_preview": "Calculate [Calculation]\nMat A_"
+        },
+        {
+          "type": "key",
+          "key_id": "CATALOG",
+          "explain": "Press CAT → [Matrix] → [⁻¹] → OK (or press x□, SHIFT − [(−)], 1) (p. 280).",
+          "lcd_preview": "Calculate [Calculation]\nMat A⁻¹_"
+        },
+        {
+          "type": "key",
+          "key_id": "EXE",
+          "explain": "Press EXE to compute Mat A⁻¹ (stored in Mat Ans; press FORMAT to toggle exact fractions vs decimals) (p. 280).",
+          "lcd_preview": "Calculate [Calculation]\nMat A⁻¹\n [[-2   3/2]\n  [ 1  -1/2]]"
+        }
+      ]
+    },
+    {
+      "task_id": "matrices.complex_matrices",
+      "prerequisites": [
+        "Open Calculate and set SET → Complex Mode → a+bi (or r∠θ) (p. 266)."
+      ],
+      "result_state": {
+        "Complex Matrix": "Complex matrix entries stored and evaluated via matrix arithmetic or elementwise complex functions"
+      },
+      "hidden_registers_used": [
+        "Mat A–Z",
+        "Mat Ans"
+      ],
+      "notes": "The fx-CG100 natively stores complex numbers (a+bi) inside Mat A–Z and supports complex matrix addition, subtraction, multiplication, scalar operations, transpose, and elementwise Abs/Arg/Conjg/ReP/ImP (pp. 27, 296). Det, Mat⁻¹, Ref, and Rref require real matrices and raise 'Complex Number In Matrix' (p. 301).",
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "SETTINGS",
+          "explain": "Press SET → [Complex Mode] → [a+bi] (or [r∠θ]) → OK so complex entries are enabled (p. 266).",
+          "lcd_preview": "Settings\nComplex Mode : a+bi"
+        },
+        {
+          "type": "key",
+          "key_id": "TAB_LEFT",
+          "explain": "Press |◄ to switch to the Matrix tab, dimension Mat A, and open it (p. 25).",
+          "lcd_preview": "Mat A [2×2]\n     1      2\n1   [0]     0\n2    0      0"
+        },
+        {
+          "type": "input",
+          "label": "Enter a+bi entries (SHIFT 9 for i)",
+          "explain": "Enter complex entries using SHIFT 9 (i) and press EXE after each cell (pp. 22, 25, 27).",
+          "lcd_preview": "Mat A [2×2]\n1   1+i    2\n2   0      3-2i"
+        }
+      ],
+      "branches": [
+        {
+          "id": "complex_mat_arith",
+          "label": "Complex Matrix Arithmetic (Mat A × Mat B, Trn)",
+          "description": "Add, subtract, multiply, scale, or transpose complex matrices on the Calculation tab (p. 27).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "TAB_RIGHT",
+              "explain": "Return to Calculation with ►|, recall Mat A and Mat B via VAR → [Matrix], and press EXE (p. 27).",
+              "lcd_preview": "Calculate [Calculation]\nMat A+Mat B\n [[2+i   3 ]\n  [1     4-2i]]"
+            }
+          ]
+        },
+        {
+          "id": "complex_mat_elementwise",
+          "label": "Elementwise Conjugate / Abs / ReP / ImP (CAT → Complex Number)",
+          "description": "Apply Conjg(), Abs(), Arg(), ReP(), or ImP() element-by-element to a complex matrix (pp. 27, 281).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "CATALOG",
+              "explain": "Press CAT → [Complex Number] → select [Conjg()] (or [Abs()], [ReP()], [ImP()]) → VAR → [Matrix] → [Mat A] ) EXE (pp. 27, 281).",
+              "lcd_preview": "Calculate [Calculation]\nConjg(Mat A)\n [[1-i   2   ]\n  [0     3+2i]]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "matrices.lu_norms_residuals",
+      "prerequisites": [
+        "Real matrix stored in Mat A (and Mat B if augmenting)."
+      ],
+      "result_state": {
+        "Matrix Transform": "Transpose, Row Echelon (Ref/Rref), Identity, Augment, or elementary row operation stored in Mat Ans / Mat A"
+      },
+      "hidden_registers_used": [
+        "Mat A–Z",
+        "Mat Ans"
+      ],
+      "notes": "All matrix transformations live under CAT → Matrix (Trn, Identity, Ref, Rref, Augment, Fill), while interactive Gaussian row operations (Swap, *Row, *Row+, Row+) live under TOOLS → Row Operation inside the Matrix Editor (pp. 25, 280–281).",
+      "steps": [],
+      "branches": [
+        {
+          "id": "transpose_and_identity",
+          "label": "Transpose (Trn) & Identity Matrix (Identity)",
+          "description": "Compute Aᵀ (works on matrices and vectors) or build an n×n identity matrix (p. 280).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "CATALOG",
+              "explain": "In Calculate, press CAT → [Matrix] → [Trn()] (or [Identity()]) → OK (p. 280).",
+              "lcd_preview": "Calculate [Calculation]\nTrn(Mat A)\n [[1  2]\n  [3  4]]"
+            }
+          ]
+        },
+        {
+          "id": "ref_rref",
+          "label": "Row Echelon (Ref) & Reduced Row Echelon (Rref)",
+          "description": "Perform Gaussian / Gauss-Jordan elimination on an augmented or coefficient matrix (p. 280).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "CATALOG",
+              "explain": "Press CAT → [Matrix] → [Rref()] (or [Ref()]) → VAR → [Matrix] → [Mat A] ) EXE (p. 280).",
+              "lcd_preview": "Calculate [Calculation]\nRref(Mat A)\n [[1  0  -1]\n  [0  1   2]]"
+            }
+          ]
+        },
+        {
+          "id": "augment_and_row_ops",
+          "label": "Augment(Mat A, Mat B) & Interactive Row Operations",
+          "description": "Join matrices horizontally with Augment() or step through Swap / *Row / *Row+ in the Matrix Editor (pp. 25, 281).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "CATALOG",
+              "explain": "In Calculate, use CAT → [Matrix] → [Augment(,)] for [A | B]; or open Mat A in Matrix tab and press TOOLS → [Row Operation] (pp. 25, 281).",
+              "lcd_preview": "Row Operation\n> Swap\n  *Row\n  *Row+\n  Row+"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

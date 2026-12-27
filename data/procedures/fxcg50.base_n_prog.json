@@ -1,0 +1,683 @@
+{
+  "pack_id": "fxcg50.base_n_prog",
+  "calculator_id": "fxcg50",
+  "topic": "Base-N Integer Arithmetic & Bitwise Logic (Dec/Hex/Bin/Oct), Casio Basic Programming & MicroPython Scripts",
+  "manual_reference": "Casio fx-CG50 Software Version 3.70/3.80 User's Guide: Ch. 2, Sec. 7 Base-N Calculations (pp. 2-39 to 2-41), Ch. 8 Programming (pp. 8-1 to 8-28), Ch. 17 Python (pp. 17-1 to 17-24)",
+  "procedures": [
+    {
+      "task_id": "base_n.mode_convert",
+      "prerequisites": [
+        "In Run-Matrix (MENU → 1), switch Setup → Mode from Comp to Dec, Hex, Bin, or Oct. Supports integers only (Hex 8 digits / Bin 16 digits / Oct 11 digits / Dec 10 digits, 2's complement negatives; pp. 2-39 to 2-41)."
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "lcd_preview": "[S] Run-Matrix (Comp)",
+          "explain": "In Run-Matrix, press SHIFT MENU (SET UP) to switch into Base-N integer mode (p. 2-40)."
+        },
+        {
+          "type": "key",
+          "key_id": "MENU",
+          "shift": "shift",
+          "function": "SET UP",
+          "lcd_preview": "Set Up\n Input/Output :Math\n>Mode         :Comp\nComp|Dec|Hex|Bin|Oct",
+          "explain": "Scroll ▼ to Mode to reveal Comp, Dec, Hex, Bin, and Oct on F1–F5 (p. 2-40)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F3",
+          "menu_label": "Hex",
+          "menu_row": [
+            "Comp",
+            "Dec",
+            "Hex",
+            "Bin",
+            "Oct",
+            ""
+          ],
+          "menu_index": 2,
+          "lcd_preview": "Set Up\n>Mode         :Hex\nComp|Dec|Hex|Bin|Oct",
+          "explain": "Press F2 (Dec), F3 (Hex), F4 (Bin), or F5 (Oct) to set the default integer base, then press EXIT (p. 2-40)."
+        },
+        {
+          "type": "key",
+          "key_id": "EXIT",
+          "lcd_preview": "Run-Matrix (Hex)\n_\nd~o | LOGIC | DISPLAY",
+          "explain": "Press EXIT; Base-N mode displays the F1 (d~o), F2 (LOGIC), and F3 (DISPLAY) soft-menu bar (p. 2-40)."
+        }
+      ],
+      "branches": [
+        {
+          "id": "convert_display_base",
+          "label": "Convert Result to Another Base (F3 DISPLAY → ▷Dec/▷Hex/▷Bin/▷Oct)",
+          "summary": "Enter an integer in the current base + EXE, then press F3 (DISPLAY) to convert the result to Dec, Hex, Bin, or Oct.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "integer value (hex digits A–F via X,θ,T..tan directly without ALPHA) + EXE",
+              "lcd_preview": "Run-Matrix (Hex)\nFF\n                 FFh",
+              "explain": "Type the integer value and press EXE (in Hex mode, keys X,θ,T through tan enter hex digits A–F directly; pp. 2-39 to 2-40)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F3",
+              "menu_label": "DISPLAY",
+              "menu_row": [
+                "d~o",
+                "LOGIC",
+                "DISPLAY",
+                "",
+                "",
+                ""
+              ],
+              "menu_index": 2,
+              "lcd_preview": "Run-Matrix (Hex)\nFF               FFh\n▷Dec | ▷Hex | ▷Bin | ▷Oct",
+              "explain": "Press F3 (DISPLAY) to open base-conversion commands (p. 2-41)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F3",
+              "menu_label": "▷Bin",
+              "menu_row": [
+                "▷Dec",
+                "▷Hex",
+                "▷Bin",
+                "▷Oct",
+                "",
+                ""
+              ],
+              "menu_index": 2,
+              "lcd_preview": "Run-Matrix (Hex)\n▷Bin\n         0000000011111111b",
+              "explain": "Press F1 (▷Dec), F2 (▷Hex), F3 (▷Bin), or F4 (▷Oct) + EXE to convert the displayed value (return to normal math via SHIFT MENU → Mode → F1 Comp; p. 2-41)."
+            }
+          ],
+          "result_state": {
+            "Display": "Integer converted cleanly into target base"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "Remember to switch Setup → Mode back to Comp (F1) when finished so scientific functions and OPTN menus reappear (p. 1-30)."
+        },
+        {
+          "id": "mixed_base_prefix",
+          "label": "Mixed-Base Input Prefixes (F1 d~o → d / h / b / o)",
+          "summary": "Mix decimal, hex, binary, and octal literals inside one expression using F1 (d~o) prefixes.",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "F1",
+              "menu_label": "d~o",
+              "menu_row": [
+                "d~o",
+                "LOGIC",
+                "DISPLAY",
+                "",
+                "",
+                ""
+              ],
+              "menu_index": 0,
+              "lcd_preview": "Run-Matrix (Hex)\n_\nd | h | b | o",
+              "explain": "Press F1 (d~o) to prefix any individual operand with its base (p. 2-40)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F1",
+              "menu_label": "d",
+              "menu_row": [
+                "d",
+                "h",
+                "b",
+                "o",
+                "",
+                ""
+              ],
+              "menu_index": 0,
+              "lcd_preview": "Run-Matrix (Hex)\nd123\n                 7Bh",
+              "explain": "Press F1 (d), F2 (h), F3 (b), or F4 (o), type the digits, and press EXE to evaluate in the active default base (p. 2-40)."
+            }
+          ],
+          "result_state": {
+            "Ans": "Mixed-base literal or expression evaluated in active base"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "Mixed prefixes allow expressions like h1A + b1010 + d5 in a single line (p. 2-40)."
+        }
+      ],
+      "result_state": {
+        "Base-N": "HEX, DEC, OCT, and BIN integers converted cleanly"
+      },
+      "hidden_registers_used": [
+        "Ans"
+      ],
+      "notes": "For 64-bit / arbitrary-precision base conversion or bit shifts, you can also use the built-in MicroPython SHELL (MENU → H → F4 SHELL: hex(), bin(), <<, >>)."
+    },
+    {
+      "task_id": "base_n.bitwise_logic",
+      "prerequisites": [
+        "In Run-Matrix Base-N mode (SHIFT MENU → Mode: Dec/Hex/Bin/Oct), press F2 (LOGIC) for bitwise Neg (2's comp), Not (1's comp), and, or, xor, and xnor (pp. 2-40 to 2-41)."
+      ],
+      "steps": [
+        {
+          "type": "menu_select",
+          "key_id": "F2",
+          "menu_label": "LOGIC",
+          "menu_row": [
+            "d~o",
+            "LOGIC",
+            "DISPLAY",
+            "",
+            "",
+            ""
+          ],
+          "menu_index": 1,
+          "lcd_preview": "Run-Matrix (Hex)\n_\nNeg | Not | and | or | xor | xnor",
+          "explain": "In Run-Matrix Base-N mode, press F2 (LOGIC) to show all six bitwise operators on F1–F6 (p. 2-40)."
+        }
+      ],
+      "branches": [
+        {
+          "id": "binary_bitwise_ops",
+          "label": "Bitwise AND / OR / XOR / XNOR (F3–F6)",
+          "summary": "Enter the first integer, choose F3 (and), F4 (or), F5 (xor), or F6 (xnor), enter the second integer, and press EXE.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "first integer (e.g. 120 in Hex)",
+              "lcd_preview": "Run-Matrix (Hex)\n120_",
+              "explain": "Type the left integer operand in the active base (or with a d~o prefix; p. 2-41)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F3",
+              "menu_label": "and",
+              "menu_row": [
+                "Neg",
+                "Not",
+                "and",
+                "or",
+                "xor",
+                "xnor"
+              ],
+              "menu_index": 2,
+              "lcd_preview": "Run-Matrix (Hex)\n120 and AD_",
+              "explain": "Press F3 (and), F4 (or), F5 (xor), or F6 (xnor), enter the right operand (e.g. AD), and press EXE (p. 2-41)."
+            },
+            {
+              "type": "key",
+              "key_id": "EXE",
+              "lcd_preview": "Run-Matrix (Hex)\n120 and AD\n                 20h",
+              "explain": "Press EXE to compute the exact bitwise result (p. 2-41)."
+            }
+          ],
+          "result_state": {
+            "Ans": "Bitwise AND, OR, XOR, or XNOR result"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "Do not confuse Base-N bitwise and/or/xor with Comp-mode OPTN → LOGIC Boolean And/Or/Xor (which return only 0 or 1; p. 2-24)."
+        },
+        {
+          "id": "unary_not_neg",
+          "label": "1's Complement (F2 Not) & 2's Complement (F1 Neg)",
+          "summary": "Compute bitwise complement (Not) or arithmetic two's-complement negation (Neg) on any integer.",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "F1",
+              "menu_label": "Neg",
+              "menu_row": [
+                "Neg",
+                "Not",
+                "and",
+                "or",
+                "xor",
+                "xnor"
+              ],
+              "menu_index": 0,
+              "lcd_preview": "Run-Matrix (Bin)\nNeg 110010_",
+              "explain": "Press F1 (Neg) for two's-complement negation or F2 (Not) for bitwise one's-complement inversion, then enter the integer (p. 2-41)."
+            },
+            {
+              "type": "key",
+              "key_id": "EXE",
+              "lcd_preview": "Run-Matrix (Bin)\nNeg 110010\n    1111111111001110b",
+              "explain": "Press EXE to display the negated or inverted bit pattern (p. 2-41)."
+            }
+          ],
+          "result_state": {
+            "Ans": "1's-complement (Not) or 2's-complement (Neg) integer"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "Native Base-N mode does not provide hardware bit-shift or bit-mask keys (use MicroPython MENU → H for arbitrary <<, >>, &, |, ^ bit operations)."
+        }
+      ],
+      "result_state": {
+        "Bitwise": "Bitwise logic operation completed in Dec/Hex/Bin/Oct"
+      },
+      "hidden_registers_used": [
+        "Ans"
+      ],
+      "notes": "Press F3 (DISPLAY) → ▷Bin after a Hex bitwise calculation to inspect the exact resulting bits."
+    },
+    {
+      "task_id": "programming.mode_and_labels",
+      "prerequisites": [
+        "The fx-CG50 supports two full built-in programming environments: Casio Basic (MENU → B on log key, Line I/O) and MicroPython 1.9.4 (MENU → H on S⇔D key, up to 300 lines/script; pp. 8-1 to 8-3, 17-1 to 17-4)."
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "casio_basic_new",
+          "label": "Casio Basic: New Program, Labels & Return (MENU → B)",
+          "summary": "Create a named program file (up to 8 chars) in Program mode, insert Lbl/Goto/Return/prompts (?) via SHIFT VARS (PRGM), and exit to save.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "MENU",
+              "lcd_preview": "MAIN MENU\n[Select Program icon B]",
+              "explain": "Press MENU and press log (shortcut B) to open the Program file list (pp. 1-4, 8-1)."
+            },
+            {
+              "type": "key",
+              "key_id": "LOG",
+              "shift": "alpha",
+              "function": "B",
+              "lcd_preview": "Program List\n OCTA          64\nEXE|EDIT|NEW|DEL|DEL-A|▷",
+              "explain": "Enter Program mode (press F3 NEW for a new program or F2 EDIT to modify an existing one; p. 8-2)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F3",
+              "menu_label": "NEW",
+              "menu_row": [
+                "EXE",
+                "EDIT",
+                "NEW",
+                "DEL",
+                "DEL-A",
+                "▷"
+              ],
+              "menu_index": 2,
+              "lcd_preview": "Program Name\n [OCTA    ]\nRUN | BASE | [Lock] | SYM",
+              "explain": "Type a 1–8 character name (Alpha Lock is active automatically; select F1 RUN for normal math or F2 BASE for Base-N programs) and press EXE (pp. 8-2 to 8-3)."
+            },
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "lcd_preview": "[S] ====OCTA====\n_",
+              "explain": "Inside the editor, press SHIFT VARS (PRGM) to insert commands such as ? (input), ◢ (disp pause), Lbl, Goto, Prog, and Return (p. 8-3)."
+            },
+            {
+              "type": "key",
+              "key_id": "VARS",
+              "shift": "shift",
+              "function": "PRGM",
+              "lcd_preview": "====OCTA====\nLbl 1:?→A:2√(3)A²◢\nCOM|CTL|JUMP| ? | ◢ | ▷",
+              "explain": "Use F3 (JUMP) → Lbl/Goto, F4 (?) for variable prompt, F5 (◢) to display & pause, F2 (CTL) → Return, and EXE for newlines; press EXIT when done (pp. 8-2 to 8-3)."
+            }
+          ],
+          "result_state": {
+            "Program": "Casio Basic program saved automatically in Main Memory"
+          },
+          "hidden_registers_used": [
+            "A–Z"
+          ],
+          "notes": "Up to 61 KB of Main Memory is available for Casio Basic programs (Hardware Guide, p. EN-9)."
+        },
+        {
+          "id": "micropython_new",
+          "label": "MicroPython: New .py Script & def Functions (MENU → H)",
+          "summary": "Create a .py script in the built-in Python app, write functions and loops with catalog/ALPHA input, and save automatically in Flash.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "MENU",
+              "lcd_preview": "MAIN MENU\n[Select Python icon H]",
+              "explain": "Press MENU and press S⇔D (shortcut H) to open the MicroPython app (pp. 1-4, 17-1)."
+            },
+            {
+              "type": "key",
+              "key_id": "SD",
+              "shift": "alpha",
+              "function": "H",
+              "lcd_preview": "Python File List\n>demo.py\nRUN|OPEN|NEW|SHELL|DEL|▷",
+              "explain": "Press F3 (NEW) to create a new .py file (or F2 OPEN to edit an existing script; p. 17-4)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F3",
+              "menu_label": "NEW",
+              "menu_row": [
+                "RUN",
+                "OPEN",
+                "NEW",
+                "SHELL",
+                "DEL",
+                "▷"
+              ],
+              "menu_index": 2,
+              "lcd_preview": "Script Editor (1/1)\ndef f(x):\n  return x**2+1\nRUN|CHAR|A⇔a|CATALOG| |",
+              "explain": "Name the script + EXE, then write Python code (use F3 A⇔a for lowercase, F4 CATALOG for keywords/math/random/casioplot, and SHIFT 5 FORMAT or spaces for indentation; p. 17-4)."
+            }
+          ],
+          "result_state": {
+            ".py File": "MicroPython script saved in 16 MB Storage Memory (Flash)"
+          },
+          "hidden_registers_used": [],
+          "notes": "Scripts support math, random, time, turtle, and casioplot modules (up to 300 lines per .py file; p. 17-4)."
+        }
+      ],
+      "result_state": {
+        "Program / Script": "Casio Basic or MicroPython routine authored and saved"
+      },
+      "hidden_registers_used": [
+        "A–Z"
+      ],
+      "notes": "Casio Basic edits live in Main Memory (RAM); Python scripts live in Storage Memory (Flash) and survive RAM resets."
+    },
+    {
+      "task_id": "programming.run_and_call",
+      "prerequisites": [
+        "Save a Casio Basic program in MENU → B (Program) or a .py script in MENU → H (Python). Run interactively, resume after ◢ pauses with EXE, or invoke subroutines via Prog \"NAME\" (pp. 8-2, 17-4)."
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "run_casio_basic",
+          "label": "Run Casio Basic Program & Call Subroutines (F1 EXE / Prog \"NAME\")",
+          "summary": "Highlight a program in MENU → B and press F1 (EXE), resume after ◢ halts with EXE, or call subroutines via Prog \"NAME\".",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "MENU",
+              "lcd_preview": "MAIN MENU\n[Select Program icon B]",
+              "explain": "Press MENU → log (B) to open the Program file list (p. 8-2)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F1",
+              "menu_label": "EXE",
+              "menu_row": [
+                "EXE",
+                "EDIT",
+                "NEW",
+                "DEL",
+                "DEL-A",
+                "▷"
+              ],
+              "menu_index": 0,
+              "lcd_preview": "?\n7\n             169.7409791\n[Disp pause ◢ — press EXE]",
+              "explain": "Highlight your program and press F1 (EXE) (or EXE); enter prompted values for ?, press EXE to resume past every ◢ output pause, and press AC/ON to abort an infinite loop (p. 8-2)."
+            },
+            {
+              "type": "key",
+              "key_id": "EXE",
+              "lcd_preview": "             161.6918056\n             - Done -\n[Or call Prog \"OCTA\" in Run-Matrix]",
+              "explain": "Press EXE to finish (from Run-Matrix or another program, insert Prog from SHIFT VARS PRGM → F2 CTL → F1 Prog followed by \"NAME\" to call as a subroutine; p. 8-2)."
+            }
+          ],
+          "result_state": {
+            "Execution": "Casio Basic program or subroutine executed cleanly"
+          },
+          "hidden_registers_used": [
+            "A–Z",
+            "Ans"
+          ],
+          "notes": "Pressing EXE again on the '- Done -' screen immediately re-runs the same program (p. 8-2)."
+        },
+        {
+          "id": "run_micropython",
+          "label": "Run MicroPython Script & Interactive SHELL (MENU → H → RUN / SHELL)",
+          "summary": "Execute a saved .py file with F1 (RUN) (or F2 RUN inside the editor) and inspect or call its functions live inside the Python SHELL.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "MENU",
+              "lcd_preview": "MAIN MENU\n[Select Python icon H]",
+              "explain": "Press MENU → S⇔D (H) to open Python (p. 17-4)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F1",
+              "menu_label": "RUN",
+              "menu_row": [
+                "RUN",
+                "OPEN",
+                "NEW",
+                "SHELL",
+                "DEL",
+                "▷"
+              ],
+              "menu_index": 0,
+              "lcd_preview": ">>> # Running demo.py\n>>> f(5)\n26\n>>> _",
+              "explain": "Highlight your script and press F1 (RUN) to execute it in the SHELL (all top-level functions remain callable at the >>> prompt; press F4 SHELL for a blank REPL; p. 17-4)."
+            }
+          ],
+          "result_state": {
+            "SHELL": "MicroPython script executed with interactive >>> REPL ready"
+          },
+          "hidden_registers_used": [],
+          "notes": "If a syntax/runtime error appears in red in SHELL, press EXIT to jump straight back to the script editor (p. 17-4)."
+        }
+      ],
+      "result_state": {
+        "Run / Call": "Program or script executed and subroutines invoked cleanly"
+      },
+      "hidden_registers_used": [
+        "A–Z"
+      ],
+      "notes": "Unlike HP keystroke calculators, Casio Basic does not provide single-step (SST) debugging—insert temporary ◢ display pauses or print() statements in Python."
+    },
+    {
+      "task_id": "programming.conditionals_and_flags",
+      "prerequisites": [
+        "Open a Casio Basic program in Program Editor (MENU → B → F2 EDIT / F3 NEW) and press SHIFT VARS (PRGM) for If/Then/Else, For/While/Do loops, relational tests, and Isz/Dsz counters (pp. 8-3, 8-11 to 8-17)."
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "lcd_preview": "[S] ====LOOP====\n_",
+          "explain": "Inside the Casio Basic Program Editor, press SHIFT VARS (PRGM) (p. 8-3)."
+        },
+        {
+          "type": "key",
+          "key_id": "VARS",
+          "shift": "shift",
+          "function": "PRGM",
+          "lcd_preview": "====LOOP====\n_\nCOM | CTL | JUMP | ? | ◢ | ▷",
+          "explain": "Open the PRGM command bar: F1 (COM) holds If/For/While/Do; F3 (JUMP) holds =>, Lbl, Goto, Isz, Dsz; F6 (▷) → F3 (REL) holds =, ≠, >, <, ≥, ≤ (p. 8-3)."
+        }
+      ],
+      "branches": [
+        {
+          "id": "if_then_else",
+          "label": "Conditionals (If~Then~Else~IfEnd & => Jump)",
+          "summary": "Build structured If/Then/Else/IfEnd blocks from F1 (COM) with relational operators (=, ≠, >, <, ≥, ≤) from F6 (▷) → F3 (REL).",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "F1",
+              "menu_label": "COM",
+              "menu_row": [
+                "COM",
+                "CTL",
+                "JUMP",
+                "?",
+                "◢",
+                "▷"
+              ],
+              "menu_index": 0,
+              "lcd_preview": "====TEST====\nIf A>0\nThen 1→F\nElse 0→F\nIfEnd\nIf|Then|Else|IfEnd| |▷",
+              "explain": "Press F1 (COM) for If, Then, Else, IfEnd (press F6 ▷ → F3 REL for =, ≠, >, <, ≥, ≤; use an Alpha variable such as F = 0/1 as a boolean flag since Casio Basic has no numbered hardware flags; pp. 8-3, 8-12)."
+            }
+          ],
+          "result_state": {
+            "Branching": "Structured conditional block or single-line cond=>stmt jump authored"
+          },
+          "hidden_registers_used": [
+            "A–Z"
+          ],
+          "notes": "For a compact one-line conditional, use F3 (JUMP) → F3 (=>): e.g., X<0=>Goto 1 executes Goto 1 only when X < 0."
+        },
+        {
+          "id": "for_while_loops",
+          "label": "Counted & Conditional Loops (For~Next, While, Do~LpWhile, Dsz)",
+          "summary": "Insert For~To~Step~Next, While~WhileEnd, or Do~LpWhile loops from F1 (COM) → F6 (▷), or count-and-skip via Dsz/Isz.",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "F1",
+              "menu_label": "COM",
+              "menu_row": [
+                "COM",
+                "CTL",
+                "JUMP",
+                "?",
+                "◢",
+                "▷"
+              ],
+              "menu_index": 0,
+              "lcd_preview": "====SUM====\n0→S\nFor 1→I To N\nS+I²→S\nNext\nFor|To|Step|Next|While|▷",
+              "explain": "Press F1 (COM) → F6 (▷) to insert For / To / Step / Next, While / WhileEnd, or Do / LpWhile (press F2 CTL → Break to exit early; pp. 8-14 to 8-15)."
+            }
+          ],
+          "result_state": {
+            "Loop": "Iterative loop executes until termination condition or Break"
+          },
+          "hidden_registers_used": [
+            "A–Z"
+          ],
+          "notes": "In MicroPython (MENU → H), standard Python if/elif/else, for i in range(...):, and while loops are also natively available."
+        }
+      ],
+      "result_state": {
+        "Control Flow": "Conditionals, variable flags, and loops authored in Casio Basic or Python"
+      },
+      "hidden_registers_used": [
+        "A–Z"
+      ],
+      "notes": "Use F3 (JUMP) → Isz / Dsz for classic increment/decrement-and-skip-if-zero register loops (p. 8-17)."
+    },
+    {
+      "task_id": "programming.custom_menus",
+      "prerequisites": [
+        "In Casio Basic (MENU → B), use Menu \"Title\", \"Item 1\", Lbl1, ... to display interactive numbered menus and Getkey to handle custom keystrokes (Ch. 8, pp. 8-17, 8-22)."
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "lcd_preview": "[S] ====TOOL====\n_",
+          "explain": "Inside the Casio Basic Program Editor, press SHIFT VARS (PRGM) (p. 8-3)."
+        },
+        {
+          "type": "key",
+          "key_id": "VARS",
+          "shift": "shift",
+          "function": "PRGM",
+          "lcd_preview": "====TOOL====\n_\nCOM | CTL | JUMP | ? | ◢ | ▷",
+          "explain": "Open PRGM, press F1 (COM) → F6 (▷) → F6 (▷) (or SHIFT 4 CATALOG) to insert Menu, or F6 (▷) → F4 (I/O) for Getkey (pp. 8-17, 8-22)."
+        },
+        {
+          "type": "input",
+          "label": "Menu \"CALC\",\"AREA\",1,\"VOL\",2 then Lbl 1 ... Lbl 2 ...",
+          "lcd_preview": "====TOOL====\nMenu \"CALC\",\"AREA\",1,\"VOL\",2\nLbl 1:πR²◢:Stop\nLbl 2:(4/3)πR³◢",
+          "explain": "Define up to 9 labeled menu choices in Menu \"Title\", \"Label1\", Lbl1, ...; running the program displays a native Casio numbered menu screen that jumps directly to the chosen Lbl (p. 8-17)."
+        }
+      ],
+      "result_state": {
+        "Interactive Menu": "Program renders a native numbered selection menu routing to target labels"
+      },
+      "hidden_registers_used": [
+        "A–Z"
+      ],
+      "notes": "For real-time key detection (including F1–F6 key codes 79–29), poll Getkey inside a Do~LpWhile loop (p. 8-22)."
+    },
+    {
+      "task_id": "programming.print_graphics",
+      "prerequisites": [
+        "Draw color pixel graphics, lines, circles, and text programmatically via Casio Basic (ClrGraph, PxlOn, PlotOn, F-Line, Text, Locate) OR MicroPython's built-in casioplot module (set_pixel, draw_string, show_screen; pp. 8-19 to 8-23, 17-18)."
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "basic_graphics",
+          "label": "Casio Basic Graphics (ClrGraph, PxlOn, F-Line, Text)",
+          "summary": "Clear the graphics canvas and plot colored pixels, lines, and text strings from SHIFT F4 (SKETCH) commands inside a program.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "lcd_preview": "[S] ====DRAW====\n_",
+              "explain": "Inside the Casio Basic Program Editor, press SHIFT VARS (PRGM) → F6 (▷) → F1 (CLR) for ClrGraph/ClrText, or SHIFT F4 (SKETCH) for PlotOn/PxlOn/F-Line/Text (pp. 8-19, 8-23)."
+            },
+            {
+              "type": "input",
+              "label": "ClrGraph:ViewWindow 0,10,1,0,10,1:F-Line 1,1,9,8:Text 5,5,\"OK\"",
+              "lcd_preview": "====DRAW====\nClrGraph\nF-Line 1,1,9,8\nPxlOn 30,60\nText 5,5,\"OK\"",
+              "explain": "Insert drawing commands (add color prefixes via SHIFT 5 FORMAT inside Program mode for 7-color lines/text; p. 8-28) and run with F1 (EXE)."
+            }
+          ],
+          "result_state": {
+            "Graphics Screen": "Color lines, pixels, and text rendered on the 384×216 LCD"
+          },
+          "hidden_registers_used": [],
+          "notes": "Press SHIFT 7 (CAPTURE) anywhere to save a color screenshot (.bmp) to Storage Memory (p. 1-39)."
+        },
+        {
+          "id": "python_casioplot",
+          "label": "MicroPython RGB Graphics (from casioplot import *)",
+          "summary": "Plot full 24-bit RGB pixels and text strings in MicroPython using set_pixel(x, y, (r, g, b)), draw_string(), and show_screen().",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "MENU",
+              "lcd_preview": "MAIN MENU\n[Select Python icon H]",
+              "explain": "Open Python (MENU → H) and create/open a .py script (p. 17-18)."
+            },
+            {
+              "type": "input",
+              "label": "from casioplot import *\nset_pixel(192,96,(0,128,255))\ndraw_string(10,10,\"Hi\")\nshow_screen()",
+              "lcd_preview": "Script Editor (casioplot)\nfrom casioplot import *\nclear_screen()\ndraw_string(10,10,\"Hi\",(0,0,255))\nshow_screen()",
+              "explain": "Import casioplot (available via F4 CATALOG), call set_pixel(x, y, (r,g,b)) and draw_string(), and call show_screen() to flush the 384×192 color canvas (p. 17-18)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F1",
+              "menu_label": "RUN",
+              "menu_row": [
+                "RUN",
+                "CHAR",
+                "A⇔a",
+                "CATALOG",
+                "",
+                ""
+              ],
+              "menu_index": 0,
+              "lcd_preview": "[Color RGB graphics canvas\n rendered by casioplot]",
+              "explain": "Press F1 (RUN) to render the graphics canvas (press EXIT to return to SHELL/Editor; p. 17-18)."
+            }
+          ],
+          "result_state": {
+            "RGB Canvas": "Full-color pixel graphics and text rendered via casioplot"
+          },
+          "hidden_registers_used": [],
+          "notes": "The fx-CG50 has no HP-style IR printer hardware; graphics output targets the color LCD, BMP screen captures (SHIFT 7), or USB PC transfer (Ch. 13)."
+        }
+      ],
+      "result_state": {
+        "Graphics": "Programmatic LCD graphics rendered in Casio Basic or MicroPython"
+      },
+      "hidden_registers_used": [],
+      "notes": "You can also plot over custom background images using MENU → K (Picture Plot) or Graph Setup → Background (Ch. 15)."
+    }
+  ]
+}

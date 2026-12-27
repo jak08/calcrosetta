@@ -1,0 +1,1303 @@
+{
+  "pack_id": "fxcg50.finance",
+  "calculator_id": "fxcg50",
+  "topic": "Financial App: Simple & Compound TVM, Amortization, Cash Flow (NPV/IRR/PBP/NFV), Rate Conversion, Day/Date Math, Depreciation & Bonds (Actual/360)",
+  "manual_reference": "Casio fx-CG50 Software Version 3.70/3.80 User's Guide: Ch. 1 Setup (p. 1-38), Ch. 7 Financial Calculation (pp. 7-1 to 7-19)",
+  "procedures": [
+    {
+      "task_id": "finance.tvm_clear",
+      "prerequisites": [
+        "Open the Financial app (MENU → C on ln key). The fx-CG50 retains TVM fields persistently across sessions; zero unused fields (especially FV or PMT) before solving (User's Guide, pp. 7-5 to 7-6)."
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "MENU",
+          "lcd_preview": "MAIN MENU\n[Select Financial icon C]",
+          "explain": "Press MENU and press ln (shortcut C) to open the Financial app (pp. 1-4, 7-1)."
+        },
+        {
+          "type": "key",
+          "key_id": "LN",
+          "shift": "alpha",
+          "function": "C",
+          "lcd_preview": "Financial\nF1:Simple Interest\nF2:Compound Interest\nF3:Cash Flow  F4:Amortization\nSIMPLE|COMPND|CASH|AMORTZN|CONVERT|▷",
+          "explain": "Enter the Financial 1 menu screen (p. 7-1)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F2",
+          "menu_label": "COMPND",
+          "menu_row": [
+            "SIMPLE",
+            "COMPND",
+            "CASH",
+            "AMORTZN",
+            "CONVERT",
+            "▷"
+          ],
+          "menu_index": 1,
+          "lcd_preview": "Compound Interest\n n=0  I%=0  PV=0\n PMT=0  FV=0\n P/Y=12  C/Y=12\nn | I% | PV | PMT | FV | AMORTZN",
+          "explain": "Press F2 (COMPND) and explicitly enter 0 + EXE into every unused TVM field (n, I%, PV, PMT, FV) and verify P/Y and C/Y (check SHIFT MENU SET UP for Payment: END/BEGIN; pp. 7-5 to 7-6)."
+        }
+      ],
+      "result_state": {
+        "TVM": "Unused Compound Interest fields zeroed and P/Y, C/Y, Payment verified"
+      },
+      "hidden_registers_used": [],
+      "notes": "Remember cash-flow sign convention: money received (inflow/loan) is +, money paid out (deposit/payment) is − (p. 7-5)."
+    },
+    {
+      "task_id": "finance.tvm_payment",
+      "prerequisites": [
+        "Open Financial (MENU → C) → F2 (COMPND). Verify Payment timing (END for loans, BEGIN for leases) in SHIFT MENU (SET UP) (pp. 7-5 to 7-6)."
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "MENU",
+          "lcd_preview": "MAIN MENU\n[Select Financial icon C]",
+          "explain": "Press MENU and press ln (shortcut C) to enter Financial mode (p. 7-5)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F2",
+          "menu_label": "COMPND",
+          "menu_row": [
+            "SIMPLE",
+            "COMPND",
+            "CASH",
+            "AMORTZN",
+            "CONVERT",
+            "▷"
+          ],
+          "menu_index": 1,
+          "lcd_preview": "Compound Interest\n n  = 360\n I% = 6.5\n PV = 300000\n PMT= 0   FV = 0\n P/Y= 12  C/Y= 12\nn | I% | PV | PMT | FV | AMORTZN",
+          "explain": "Press F2 (COMPND) to open the Compound Interest TVM form (p. 7-5)."
+        },
+        {
+          "type": "input",
+          "label": "n, I% (annual), PV (+), FV (0), P/Y, C/Y (EXE each)",
+          "lcd_preview": "Compound Interest\n n  = 360   I% = 6.5\n PV = 300000 FV = 0\n P/Y= 12    C/Y= 12\nn | I% | PV | PMT | FV | AMORTZN",
+          "explain": "Enter total periods n, annual nominal rate I%, loan principal PV (+), ending balance FV (0 for full payoff), and P/Y & C/Y (e.g. 12 for monthly; p. 7-5)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F4",
+          "menu_label": "PMT",
+          "menu_row": [
+            "n",
+            "I%",
+            "PV",
+            "PMT",
+            "FV",
+            "AMORTZN"
+          ],
+          "menu_index": 3,
+          "lcd_preview": "Compound Interest\n PMT = -1896.20407\n\nREPEAT | AMORTZN | GRAPH",
+          "explain": "Press F4 (PMT) to solve for the periodic payment (negative indicates cash outflow; press F2 AMORTZN to jump directly into amortization or F3 GRAPH to plot; p. 7-6)."
+        }
+      ],
+      "result_state": {
+        "PMT": "Periodic payment computed and stored in TVM memory"
+      },
+      "hidden_registers_used": [],
+      "notes": "I% is always entered as an ANNUAL nominal percentage (e.g. 6.5 for 6.5% APR); P/Y and C/Y handle periodic scaling automatically (p. 7-5)."
+    },
+    {
+      "task_id": "finance.tvm_pv_fv",
+      "prerequisites": [
+        "Open Financial (MENU → C) → F2 (COMPND) with Payment (END/BEGIN) checked in SHIFT MENU (SET UP) (pp. 7-5 to 7-6)."
+      ],
+      "steps": [
+        {
+          "type": "menu_select",
+          "key_id": "F2",
+          "menu_label": "COMPND",
+          "menu_row": [
+            "SIMPLE",
+            "COMPND",
+            "CASH",
+            "AMORTZN",
+            "CONVERT",
+            "▷"
+          ],
+          "menu_index": 1,
+          "lcd_preview": "Compound Interest\n n   = 120\n I%  = 7\n PV  = -5000\n PMT = -200\n P/Y = 12  C/Y = 12\nn | I% | PV | PMT | FV | AMORTZN",
+          "explain": "From Financial 1, press F2 (COMPND) to open the TVM form (p. 7-5)."
+        }
+      ],
+      "branches": [
+        {
+          "id": "solve_fv",
+          "label": "Solve Future Value (F5 FV)",
+          "summary": "Enter n, annual I%, initial deposit PV (−), periodic deposit PMT (− or 0), P/Y, and C/Y, then press F5 (FV).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "n, I%, PV (−), PMT (− or 0), P/Y, C/Y",
+              "lcd_preview": "Compound Interest\n n=120  I%=7  PV=-5000\n PMT=-200  P/Y=12 C/Y=12",
+              "explain": "Fill n, annual I%, PV (negative for deposit), PMT (negative for regular deposits or 0 for lump sum), P/Y, and C/Y (p. 7-5)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F5",
+              "menu_label": "FV",
+              "menu_row": [
+                "n",
+                "I%",
+                "PV",
+                "PMT",
+                "FV",
+                "AMORTZN"
+              ],
+              "menu_index": 4,
+              "lcd_preview": "Compound Interest\n FV = 44665.28091\n\nREPEAT | AMORTZN | GRAPH",
+              "explain": "Press F5 (FV) to compute the accumulated future value (p. 7-6)."
+            }
+          ],
+          "result_state": {
+            "FV": "Future Value computed and stored"
+          },
+          "hidden_registers_used": [],
+          "notes": "Deposits (outflows) are entered negative so the final maturity balance FV appears positive (p. 7-6)."
+        },
+        {
+          "id": "solve_pv",
+          "label": "Solve Present Value (F3 PV)",
+          "summary": "Enter n, annual I%, PMT, target FV, P/Y, and C/Y, then press F3 (PV).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "n, I%, PMT, FV, P/Y, C/Y",
+              "lcd_preview": "Compound Interest\n n=60  I%=6  PMT=-450\n FV=0  P/Y=12 C/Y=12",
+              "explain": "Enter n, annual I%, PMT, target FV, P/Y, and C/Y (p. 7-5)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F3",
+              "menu_label": "PV",
+              "menu_row": [
+                "n",
+                "I%",
+                "PV",
+                "PMT",
+                "FV",
+                "AMORTZN"
+              ],
+              "menu_index": 2,
+              "lcd_preview": "Compound Interest\n PV = 23276.50236\n\nREPEAT | AMORTZN | GRAPH",
+              "explain": "Press F3 (PV) to solve for the discounted present value (p. 7-6)."
+            }
+          ],
+          "result_state": {
+            "PV": "Present Value computed and stored"
+          },
+          "hidden_registers_used": [],
+          "notes": "For Canadian mortgages (monthly payments, semiannual compounding), set P/Y = 12 and C/Y = 2 (p. 7-5)."
+        }
+      ],
+      "result_state": {
+        "TVM": "Present Value or Future Value solved cleanly"
+      },
+      "hidden_registers_used": [],
+      "notes": "Press F1 (REPEAT) on any result screen to tweak a single parameter and re-solve (p. 7-6)."
+    },
+    {
+      "task_id": "finance.tvm_beg_end",
+      "prerequisites": [
+        "Open Financial mode (MENU → C) and open Financial Setup via SHIFT MENU (SET UP) to switch Payment between BEGIN (annuity due) and END (ordinary annuity) (pp. 1-38, 7-2)."
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "lcd_preview": "[S] Financial",
+          "explain": "Inside the Financial app (MENU → C), press SHIFT MENU (SET UP) (p. 1-38)."
+        },
+        {
+          "type": "key",
+          "key_id": "MENU",
+          "shift": "shift",
+          "function": "SET UP",
+          "lcd_preview": "Set Up (Financial)\n>Payment     :End\n Date Mode   :365\n Periods/YR. :Semi\nBEGIN | END",
+          "explain": "Highlight Payment at the top of Financial Setup (p. 1-38)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F1",
+          "menu_label": "BEGIN",
+          "menu_row": [
+            "BEGIN",
+            "END",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "menu_index": 0,
+          "lcd_preview": "Set Up (Financial)\n>Payment     :Begin\n Date Mode   :365\nBEGIN | END",
+          "explain": "Press F1 (BEGIN) for payments in advance (leases/annuities due) or F2 (END) for ordinary loans/mortgages, then press EXIT (pp. 1-38, 7-2)."
+        }
+      ],
+      "result_state": {
+        "Payment": "Annuity timing switched between BEGIN and END for COMPND and AMORTZN"
+      },
+      "hidden_registers_used": [],
+      "notes": "The active setting (End or Begin) stays saved in Financial Setup—remember to switch back to END for standard mortgages (p. 7-10)."
+    },
+    {
+      "task_id": "finance.tvm_n_and_i",
+      "prerequisites": [
+        "Open Financial (MENU → C) → F2 (COMPND). Ensure PV and PMT/FV follow opposite cash-flow signs so Newton's method converges cleanly (pp. 7-5 to 7-6)."
+      ],
+      "steps": [
+        {
+          "type": "menu_select",
+          "key_id": "F2",
+          "menu_label": "COMPND",
+          "menu_row": [
+            "SIMPLE",
+            "COMPND",
+            "CASH",
+            "AMORTZN",
+            "CONVERT",
+            "▷"
+          ],
+          "menu_index": 1,
+          "lcd_preview": "Compound Interest\nn | I% | PV | PMT | FV | AMORTZN",
+          "explain": "In Financial 1, press F2 (COMPND) (p. 7-5)."
+        }
+      ],
+      "branches": [
+        {
+          "id": "solve_n",
+          "label": "Solve for Number of Periods (F1 n)",
+          "summary": "Enter annual I%, PV, PMT, FV, P/Y, and C/Y with proper cash-flow signs, then press F1 (n).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "I%, PV, PMT, FV, P/Y, C/Y",
+              "lcd_preview": "Compound Interest\n I%=6  PV=25000\n PMT=-600  FV=0\n P/Y=12  C/Y=12",
+              "explain": "Fill annual I%, PV, PMT, FV, P/Y, and C/Y (ensure signs reflect inflows + vs. outflows −; p. 7-5)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F1",
+              "menu_label": "n",
+              "menu_row": [
+                "n",
+                "I%",
+                "PV",
+                "PMT",
+                "FV",
+                "AMORTZN"
+              ],
+              "menu_index": 0,
+              "lcd_preview": "Compound Interest\n n = 46.842748\n\nREPEAT | AMORTZN | GRAPH",
+              "explain": "Press F1 (n) to compute the exact number of payment periods (divide by P/Y for years; p. 7-6)."
+            }
+          ],
+          "result_state": {
+            "n": "Exact period count solved"
+          },
+          "hidden_registers_used": [],
+          "notes": "Fractional n indicates a smaller final payment in the last period."
+        },
+        {
+          "id": "solve_i",
+          "label": "Solve for Annual Nominal Interest Rate (F2 I%)",
+          "summary": "Enter n, PV, PMT, FV, P/Y, and C/Y with opposite cash-flow signs, then press F2 (I%).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "n, PV, PMT, FV, P/Y, C/Y",
+              "lcd_preview": "Compound Interest\n n=60  PV=25000\n PMT=-483.32  FV=0\n P/Y=12  C/Y=12",
+              "explain": "Enter n, PV (+), PMT (−), FV, P/Y, and C/Y (p. 7-5)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F2",
+              "menu_label": "I%",
+              "menu_row": [
+                "n",
+                "I%",
+                "PV",
+                "PMT",
+                "FV",
+                "AMORTZN"
+              ],
+              "menu_index": 1,
+              "lcd_preview": "Compound Interest\n I% = 5.999999\n\nREPEAT | AMORTZN | GRAPH",
+              "explain": "Press F2 (I%) to solve for the annual nominal percentage rate via Newton's method (p. 7-5)."
+            }
+          ],
+          "result_state": {
+            "I%": "Annual nominal interest rate (%) solved"
+          },
+          "hidden_registers_used": [],
+          "notes": "Because I% is already annualized using C/Y, no manual ×12 multiplication is needed."
+        }
+      ],
+      "result_state": {
+        "TVM": "Term n or annual interest rate I% computed"
+      },
+      "hidden_registers_used": [],
+      "notes": "If a Ma ERROR occurs while solving I%, verify that PV and PMT/FV do not all have the same sign (p. 7-6)."
+    },
+    {
+      "task_id": "finance.simple_interest",
+      "prerequisites": [
+        "Open Financial (MENU → C). Set Setup → Date Mode to 365 (exact) or 360 (ordinary/commercial) via SHIFT MENU (SET UP) before opening F1 (SIMPLE) (pp. 1-38, 7-3)."
+      ],
+      "steps": [
+        {
+          "type": "menu_select",
+          "key_id": "F1",
+          "menu_label": "SIMPLE",
+          "menu_row": [
+            "SIMPLE",
+            "COMPND",
+            "CASH",
+            "AMORTZN",
+            "CONVERT",
+            "▷"
+          ],
+          "menu_index": 0,
+          "lcd_preview": "Simple Interest (360)\n n  = 90\n I% = 8\n PV = -10000\nSI | SFV",
+          "explain": "From Financial 1 (after setting Setup Date Mode: 365 or 360), press F1 (SIMPLE) (p. 7-3)."
+        },
+        {
+          "type": "input",
+          "label": "n (days), I% (annual %), PV (−principal)",
+          "lcd_preview": "Simple Interest (360)\n n  = 90\n I% = 8\n PV = -10000\nSI | SFV",
+          "explain": "Enter days n, annual rate I%, and principal PV (negative for investment/loan outlay so SI and SFV return positive; p. 7-3)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F1",
+          "menu_label": "SI",
+          "menu_row": [
+            "SI",
+            "SFV",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "menu_index": 0,
+          "lcd_preview": "Simple Interest (360)\n SI = 200\n[F2 SFV = 10200]\nREPEAT | GRAPH",
+          "explain": "Press F1 (SI) for accrued simple interest or F2 (SFV) for principal + interest total (press SHIFT MENU → Date Mode to compare 360 vs. 365; p. 7-3)."
+        }
+      ],
+      "result_state": {
+        "SI / SFV": "Simple interest and total payoff calculated on 360- or 365-day basis"
+      },
+      "hidden_registers_used": [],
+      "notes": "Press F2 (GRAPH) then SHIFT F1 (Trace) + ► to step across PV, SI, and SFV visually (p. 7-4)."
+    },
+    {
+      "task_id": "finance.amortization",
+      "prerequisites": [
+        "Solve or enter loan terms (n, I%, PV, PMT, FV, P/Y, C/Y) in Financial → F2 (COMPND), then press F6 (AMORTZN) or open F4 (AMORTZN) from Financial 1 (pp. 7-9 to 7-11)."
+      ],
+      "steps": [
+        {
+          "type": "menu_select",
+          "key_id": "F4",
+          "menu_label": "AMORTZN",
+          "menu_row": [
+            "SIMPLE",
+            "COMPND",
+            "CASH",
+            "AMORTZN",
+            "CONVERT",
+            "▷"
+          ],
+          "menu_index": 3,
+          "lcd_preview": "Amortization\n PM1 = 1   PM2 = 12\n n   = 360 I%  = 6.5\n PV  = 300000\n PMT = -1896.204\nBAL|INT|PRN|ΣINT|ΣPRN|COMPND",
+          "explain": "Open Amortization via F4 (AMORTZN) (or F6 AMORTZN directly from COMPND so all TVM fields carry over; pp. 7-6, 7-10)."
+        },
+        {
+          "type": "input",
+          "label": "PM1 (start payment) EXE, PM2 (end payment) EXE",
+          "lcd_preview": "Amortization\n PM1 = 1\n PM2 = 12\nBAL|INT|PRN|ΣINT|ΣPRN|COMPND",
+          "explain": "Set PM1 and PM2 to the payment range to amortize (e.g. PM1=1, PM2=12 for Year 1; p. 7-10)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F4",
+          "menu_label": "ΣINT",
+          "menu_row": [
+            "BAL",
+            "INT",
+            "PRN",
+            "ΣINT",
+            "ΣPRN",
+            "COMPND"
+          ],
+          "menu_index": 3,
+          "lcd_preview": "Amortization (1–12)\n ΣINT = -19398.58\n[F5 ΣPRN = -3355.87\n F1 BAL  = 296644.13]\nREPEAT | COMPND | GRAPH",
+          "explain": "Press F1 (BAL) for balance after PM2, F2 (INT) / F3 (PRN) for payment PM1 alone, or F4 (ΣINT) / F5 (ΣPRN) for cumulative interest and principal across PM1..PM2 (p. 7-11)."
+        }
+      ],
+      "result_state": {
+        "BAL, ΣINT, ΣPRN": "Remaining balance, interest, and principal reduction calculated without altering PV or n"
+      },
+      "hidden_registers_used": [],
+      "notes": "Press F3 (GRAPH) → SHIFT F1 (Trace) + ► to walk payment-by-payment through INT and PRN across the entire loan (p. 7-11)."
+    },
+    {
+      "task_id": "finance.cashflow_npv_irr",
+      "prerequisites": [
+        "Enter CF₀, CF₁, CF₂, … (up to 255 entries, using negative for outflows and positive for inflows) into a List (e.g. List 1), then open Financial → F3 (CASH) (pp. 7-7 to 7-8)."
+      ],
+      "steps": [
+        {
+          "type": "menu_select",
+          "key_id": "F3",
+          "menu_label": "CASH",
+          "menu_row": [
+            "SIMPLE",
+            "COMPND",
+            "CASH",
+            "AMORTZN",
+            "CONVERT",
+            "▷"
+          ],
+          "menu_index": 2,
+          "lcd_preview": "Cash Flow\n I%  = 10\n Csh = List 1\nNPV|IRR|PBP|NFV|▷LIST|LIST",
+          "explain": "From Financial 1, press F3 (CASH) (press F5 ▷LIST first if you have not yet entered CF₀, CF₁, … into List 1; p. 7-8)."
+        },
+        {
+          "type": "input",
+          "label": "discount rate I% EXE, confirm Csh = List 1 (via F6 LIST)",
+          "lcd_preview": "Cash Flow\n I%  = 10\n Csh = List 1\nNPV|IRR|PBP|NFV|▷LIST|LIST",
+          "explain": "Enter discount rate I% (per period) and verify Csh points to your cash-flow List via F6 (LIST) (p. 7-8)."
+        }
+      ],
+      "branches": [
+        {
+          "id": "calc_npv_nfv_pbp",
+          "label": "Compute NPV, NFV & Payback Period (F1 NPV / F3 PBP / F4 NFV)",
+          "summary": "Press F1 (NPV) for Net Present Value, F3 (PBP) for discounted Payback Period, or F4 (NFV) for Net Future Value.",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "F1",
+              "menu_label": "NPV",
+              "menu_row": [
+                "NPV",
+                "IRR",
+                "PBP",
+                "NFV",
+                "▷LIST",
+                "LIST"
+              ],
+              "menu_index": 0,
+              "lcd_preview": "Cash Flow\n NPV = 14271.56\n\nREPEAT | GRAPH",
+              "explain": "Press F1 (NPV), F3 (PBP), or F4 (NFV) to evaluate the uneven cash-flow stream at rate I% (p. 7-8)."
+            }
+          ],
+          "result_state": {
+            "NPV / NFV / PBP": "Discounted cash flow appraisal computed"
+          },
+          "hidden_registers_used": [
+            "List 1–26 / ListAns"
+          ],
+          "notes": "Include 0 entries explicitly in List 1 for any period with zero cash flow (no separate Nj frequency column)."
+        },
+        {
+          "id": "calc_irr",
+          "label": "Compute Internal Rate of Return (F2 IRR)",
+          "summary": "Press F2 (IRR) to solve for the periodic discount rate making NPV = 0.",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "F2",
+              "menu_label": "IRR",
+              "menu_row": [
+                "NPV",
+                "IRR",
+                "PBP",
+                "NFV",
+                "▷LIST",
+                "LIST"
+              ],
+              "menu_index": 1,
+              "lcd_preview": "Cash Flow\n IRR = 16.4823%\n\nREPEAT | GRAPH",
+              "explain": "Press F2 (IRR) to find the internal rate of return where NPV(IRR) = 0 (p. 7-8)."
+            }
+          ],
+          "result_state": {
+            "IRR": "Periodic internal rate of return (%) computed"
+          },
+          "hidden_registers_used": [
+            "List 1–26 / ListAns"
+          ],
+          "notes": "At least one sign change (e.g. negative CF₀ followed by positive inflows) is required for a valid IRR."
+        }
+      ],
+      "result_state": {
+        "Cash Flow": "NPV, IRR, PBP, or NFV computed from List 1–26"
+      },
+      "hidden_registers_used": [
+        "List 1–26 / ListAns"
+      ],
+      "notes": "Supports up to 255 cash flows (CF₀ through CF₂₅₄) stored persistently in any List 1–26 (p. 7-7)."
+    },
+    {
+      "task_id": "finance.cashflow_review_edit",
+      "prerequisites": [
+        "In Financial → F3 (CASH), press F5 (▷LIST) to jump directly into the List Editor holding CF₀ (row 1), CF₁ (row 2), …, edit/insert/delete any entry, and press EXIT to return (p. 7-8)."
+      ],
+      "steps": [
+        {
+          "type": "menu_select",
+          "key_id": "F3",
+          "menu_label": "CASH",
+          "menu_row": [
+            "SIMPLE",
+            "COMPND",
+            "CASH",
+            "AMORTZN",
+            "CONVERT",
+            "▷"
+          ],
+          "menu_index": 2,
+          "lcd_preview": "Cash Flow\n I%  = 10\n Csh = List 1\nNPV|IRR|PBP|NFV|▷LIST|LIST",
+          "explain": "Open Cash Flow via F3 (CASH) (p. 7-8)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F5",
+          "menu_label": "▷LIST",
+          "menu_row": [
+            "NPV",
+            "IRR",
+            "PBP",
+            "NFV",
+            "▷LIST",
+            "LIST"
+          ],
+          "menu_index": 4,
+          "lcd_preview": "Cash Flow List\n  List 1\n1  -50000  (CF₀)\n2   18000  (CF₁)\n3   22000  (CF₂)\nEDIT|DEL|DEL-A|INS",
+          "explain": "Press F5 (▷LIST) to inspect every stored cash flow in tabular order (row 1 = CF₀, row 2 = CF₁, …; p. 7-8)."
+        },
+        {
+          "type": "input",
+          "label": "scroll ▲/▼ → overwrite value + EXE (or F2 DEL / F4 INS)",
+          "lcd_preview": "Cash Flow List\n  List 1\n1  -50000\n2   20000  (edited)\n3   22000",
+          "explain": "Highlight any cash-flow row, type the updated amount + EXE (or use DEL / INS), then press EXIT to return to CASH and re-run NPV/IRR (p. 7-8)."
+        }
+      ],
+      "result_state": {
+        "List 1–26": "Cash-flow series updated cleanly without re-entering unchanged periods"
+      },
+      "hidden_registers_used": [
+        "List 1–26 / ListAns"
+      ],
+      "notes": "You can maintain multiple project scenarios in List 1, List 2, List 3 and switch between them using F6 (LIST) on the CASH screen."
+    },
+    {
+      "task_id": "finance.rate_conversion",
+      "prerequisites": [
+        "Use Financial (MENU → C) → F5 (CONVERT) for nominal APR ↔ effective EAR (finite compoundings n), or Run-Matrix (e^(r) − 1)×100 for continuous compounding (p. 7-12)."
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "apr_eff_convert",
+          "label": "Nominal APR ↔ Effective EAR (Financial → F5 CONVERT)",
+          "summary": "Enter compoundings per year n and interest rate I%, then press F1 (▷EFF) or F2 (▷APR).",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "F5",
+              "menu_label": "CONVERT",
+              "menu_row": [
+                "SIMPLE",
+                "COMPND",
+                "CASH",
+                "AMORTZN",
+                "CONVERT",
+                "▷"
+              ],
+              "menu_index": 4,
+              "lcd_preview": "Conversion\n n  = 12\n I% = 6\n▷EFF | ▷APR",
+              "explain": "From Financial 1, press F5 (CONVERT) (p. 7-12)."
+            },
+            {
+              "type": "input",
+              "label": "n (compoundings/yr, e.g. 12) EXE, I% (e.g. 6) EXE",
+              "lcd_preview": "Conversion\n n  = 12\n I% = 6\n▷EFF | ▷APR",
+              "explain": "Enter number of compounding periods per year n and annual percentage I% (p. 7-12)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F1",
+              "menu_label": "▷EFF",
+              "menu_row": [
+                "▷EFF",
+                "▷APR",
+                "",
+                "",
+                "",
+                ""
+              ],
+              "menu_index": 0,
+              "lcd_preview": "Conversion\n EFF = 6.16778119\n\nREPEAT",
+              "explain": "Press F1 (▷EFF) to convert nominal APR → effective annual yield, or F2 (▷APR) to convert EAR → nominal APR (p. 7-12)."
+            }
+          ],
+          "result_state": {
+            "EFF / APR": "Converted annual rate (%) displayed"
+          },
+          "hidden_registers_used": [],
+          "notes": "Formula used: EFF = [(1 + (APR/100)/n)ⁿ − 1] × 100 (p. 7-12)."
+        },
+        {
+          "id": "continuous_ear",
+          "label": "Continuous Compounding EAR = (eʳ − 1)×100 (Run-Matrix)",
+          "summary": "Compute continuous effective yield in Run-Matrix using SHIFT ln (eˣ) − 1.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "lcd_preview": "[S] Run-Matrix (Math)\n(",
+              "explain": "In Run-Matrix, open ( and press SHIFT ln (eˣ) (p. 2-16)."
+            },
+            {
+              "type": "key",
+              "key_id": "LN",
+              "shift": "shift",
+              "function": "eˣ",
+              "lcd_preview": "Run-Matrix (Math)\n(e^(0.06)−1)×100\n          6.183654655",
+              "explain": "Enter decimal rate r (e.g. 0.06), subtract 1, multiply by 100, and press EXE (for inverse continuous nominal rate, run ln(1 + EAR/100)×100; p. 2-16)."
+            }
+          ],
+          "result_state": {
+            "Ans": "Continuous effective annual yield (%)"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "Continuous compounding represents the limit of F5 (CONVERT) as n → ∞."
+        }
+      ],
+      "result_state": {
+        "Rate Conversion": "Nominal APR, effective EAR, or continuous yield computed"
+      },
+      "hidden_registers_used": [],
+      "notes": "Both discrete and continuous conversions preserve 15-digit internal precision."
+    },
+    {
+      "task_id": "finance.date_math",
+      "prerequisites": [
+        "Open Financial (MENU → C) → F6 (▷) → F2 (DAYS). Supports actual 365-day calendar (1901–2099) and 360-day commercial count (via SHIFT MENU → Date Mode; pp. 7-14 to 7-15)."
+      ],
+      "steps": [
+        {
+          "type": "menu_select",
+          "key_id": "F6",
+          "menu_label": "▷",
+          "menu_row": [
+            "SIMPLE",
+            "COMPND",
+            "CASH",
+            "AMORTZN",
+            "CONVERT",
+            "▷"
+          ],
+          "menu_index": 5,
+          "lcd_preview": "Financial 2\nF1:Margin   F2:Days\nF3:Deprec   F4:Bond\nMARGIN|DAYS|DEPREC|BOND| |▷",
+          "explain": "From Financial 1, press F6 (▷) to display Financial 2 (p. 7-14)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F2",
+          "menu_label": "DAYS",
+          "menu_row": [
+            "MARGIN",
+            "DAYS",
+            "DEPREC",
+            "BOND",
+            "",
+            "▷"
+          ],
+          "menu_index": 1,
+          "lcd_preview": "Day Calculation (365)\n d1 = 01/15/2026\n d2 = 04/15/2026\n D  = 0\nPRD | d1+D | d1−D",
+          "explain": "Press F2 (DAYS) to open the calendar arithmetic screen (p. 7-14)."
+        }
+      ],
+      "branches": [
+        {
+          "id": "days_between",
+          "label": "Days Between Two Dates (F1 PRD)",
+          "summary": "Enter d1 and d2 (month, day, year — EXE after each), then press F1 (PRD) for exact (365) or 30/360 days.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "d1 (M EXE D EXE YYYY EXE), d2 (M EXE D EXE YYYY EXE)",
+              "lcd_preview": "Day Calculation (365)\n d1 = 01/15/2026\n d2 = 04/15/2026\nPRD | d1+D | d1−D",
+              "explain": "Highlight d1, type month/day/year (EXE each), then do the same for d2 (p. 7-14)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F1",
+              "menu_label": "PRD",
+              "menu_row": [
+                "PRD",
+                "d1+D",
+                "d1−D",
+                "",
+                "",
+                ""
+              ],
+              "menu_index": 0,
+              "lcd_preview": "Day Calculation (365)\n PRD = 90\n\nREPEAT",
+              "explain": "Press F1 (PRD) to compute d2 − d1 according to Setup Date Mode (365 actual or 360 commercial; pp. 7-14 to 7-15)."
+            }
+          ],
+          "result_state": {
+            "PRD": "Exact actual or 30/360 day count between d1 and d2"
+          },
+          "hidden_registers_used": [],
+          "notes": "In 360 Date Mode, day 31 and the last day of February are adjusted to day 30 automatically (p. 7-15)."
+        },
+        {
+          "id": "offset_future_date",
+          "label": "Future or Past Date by D Days (F2 d1+D / F3 d1−D)",
+          "summary": "With Setup Date Mode set to 365, enter start date d1 and day offset D, then press F2 (d1+D) or F3 (d1−D).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "d1 (M/D/YYYY) and D (number of days, e.g. 120)",
+              "lcd_preview": "Day Calculation (365)\n d1 = 01/15/2026\n D  = 120\nPRD | d1+D | d1−D",
+              "explain": "Enter d1 and day count D (note: Date Mode must be 365; d1±D raises an error in 360 mode; p. 7-14)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F2",
+              "menu_label": "d1+D",
+              "menu_row": [
+                "PRD",
+                "d1+D",
+                "d1−D",
+                "",
+                "",
+                ""
+              ],
+              "menu_index": 1,
+              "lcd_preview": "Day Calculation (365)\n d2 = 05/15/2026 (FRI)\n\nREPEAT",
+              "explain": "Press F2 (d1+D) for a future date or F3 (d1−D) for a past date (weekday is shown alongside the resulting date; p. 7-14)."
+            }
+          ],
+          "result_state": {
+            "Date": "Resulting calendar date and day of week displayed"
+          },
+          "hidden_registers_used": [],
+          "notes": "Valid calendar range spans January 1, 1901 through December 31, 2099 (p. 7-14)."
+        }
+      ],
+      "result_state": {
+        "Calendar": "Day count (actual/360) or offset date computed"
+      },
+      "hidden_registers_used": [],
+      "notes": "Date input always prompts Month → Day → Year with EXE after each part (p. 7-14)."
+    },
+    {
+      "task_id": "finance.depreciation",
+      "prerequisites": [
+        "Open Financial (MENU → C) → F6 (▷) → F3 (DEPREC). Supports Straight-Line (SL), Fixed-Percent (FP), Sum-of-Years'-Digits (SYD), and Declining Balance (DB), including partial first-year months (Y-1) plus full Table & Graph schedules (pp. 7-15 to 7-17)."
+      ],
+      "steps": [
+        {
+          "type": "menu_select",
+          "key_id": "F6",
+          "menu_label": "▷",
+          "menu_row": [
+            "SIMPLE",
+            "COMPND",
+            "CASH",
+            "AMORTZN",
+            "CONVERT",
+            "▷"
+          ],
+          "menu_index": 5,
+          "lcd_preview": "Financial 2\nMARGIN|DAYS|DEPREC|BOND| |▷",
+          "explain": "From Financial 1, press F6 (▷) to display Financial 2 (p. 7-16)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F3",
+          "menu_label": "DEPREC",
+          "menu_row": [
+            "MARGIN",
+            "DAYS",
+            "DEPREC",
+            "BOND",
+            "",
+            "▷"
+          ],
+          "menu_index": 2,
+          "lcd_preview": "Depreciation\n n  = 6     I% = 200\n PV = 120000 FV = 15000\n j  = 2     Y-1 = 12\nSL | FP | SYD | DB",
+          "explain": "Press F3 (DEPREC) to open the Depreciation parameter form (p. 7-16)."
+        },
+        {
+          "type": "input",
+          "label": "n (life), I% (DB factor e.g. 200), PV (cost), FV (salvage), j (year), Y-1 (1–12 mo)",
+          "lcd_preview": "Depreciation\n n  = 6     I% = 200\n PV = 120000 FV = 15000\n j  = 2     Y-1 = 12\nSL | FP | SYD | DB",
+          "explain": "Enter useful life n, DB factor I% (e.g. 200 for double-declining), cost PV, salvage FV, target year j, and first-year months Y-1 (12 for full year; p. 7-16)."
+        }
+      ],
+      "branches": [
+        {
+          "id": "depr_sl",
+          "label": "Straight-Line (F1 SL)",
+          "summary": "Calculate Year-j straight-line depreciation and remaining depreciable value (RDV).",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "F1",
+              "menu_label": "SL",
+              "menu_row": [
+                "SL",
+                "FP",
+                "SYD",
+                "DB",
+                "",
+                ""
+              ],
+              "menu_index": 0,
+              "lcd_preview": "Depreciation (SL)\n SL  = 17500\n RDV = 70000\nREPEAT | TABLE | GRAPH",
+              "explain": "Press F1 (SL) for Year-j depreciation and RDV; press F2 (TABLE) for the complete multi-year schedule or F3 (GRAPH) to plot (p. 7-17)."
+            }
+          ],
+          "result_state": {
+            "SL, RDV": "Straight-line charge and remaining depreciable value displayed"
+          },
+          "hidden_registers_used": [],
+          "notes": "RDV equals remaining depreciable value (Book Value − Salvage FV)."
+        },
+        {
+          "id": "depr_syd",
+          "label": "Sum-of-the-Years'-Digits (F3 SYD)",
+          "summary": "Calculate Year-j accelerated SYD depreciation and remaining depreciable value.",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "F3",
+              "menu_label": "SYD",
+              "menu_row": [
+                "SL",
+                "FP",
+                "SYD",
+                "DB",
+                "",
+                ""
+              ],
+              "menu_index": 2,
+              "lcd_preview": "Depreciation (SYD)\n SYD = 25000\n RDV = 50000\nREPEAT | TABLE | GRAPH",
+              "explain": "Press F3 (SYD) for Sum-of-the-Years'-Digits depreciation; press F2 (TABLE) to inspect every year j = 1..n (p. 7-17)."
+            }
+          ],
+          "result_state": {
+            "SYD, RDV": "SYD depreciation and remaining depreciable value displayed"
+          },
+          "hidden_registers_used": [],
+          "notes": "Set Y-1 < 12 to automatically handle partial-year first-period depreciation across n+1 tax years (p. 7-16)."
+        },
+        {
+          "id": "depr_db_fp",
+          "label": "Declining Balance (F4 DB) & Fixed-Percent (F2 FP)",
+          "summary": "Calculate Year-j declining-balance depreciation using factor I% (e.g. 200% DB) or Fixed-Percent method.",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "F4",
+              "menu_label": "DB",
+              "menu_row": [
+                "SL",
+                "FP",
+                "SYD",
+                "DB",
+                "",
+                ""
+              ],
+              "menu_index": 3,
+              "lcd_preview": "Depreciation (DB)\n DB  = 26666.67\n RDV = 38333.33\nREPEAT | TABLE | GRAPH",
+              "explain": "Press F4 (DB) for Declining Balance (with factor I% = 200 for 200% DB) or F2 (FP) for Fixed-Percent; press F2 (TABLE) to view all years (p. 7-17)."
+            }
+          ],
+          "result_state": {
+            "DB, RDV": "Declining-balance charge and remaining depreciable value displayed"
+          },
+          "hidden_registers_used": [],
+          "notes": "Press F2 (TABLE) on any depreciation result to inspect annual depreciation and book-value progression side by side (p. 7-17)."
+        }
+      ],
+      "result_state": {
+        "Depreciation": "SL, FP, SYD, or DB schedule computed cleanly"
+      },
+      "hidden_registers_used": [],
+      "notes": "The fx-CG50 includes a built-in TABLE and GRAPH view for all four depreciation methods (p. 7-17)."
+    },
+    {
+      "task_id": "finance.bond_price_yield",
+      "prerequisites": [
+        "Open Financial (MENU → C) and verify SHIFT MENU (SET UP): Date Mode = 365 (actual/actual Treasury) and Periods/YR. = Semi (or Annual), then open F6 (▷) → F4 (BOND) (pp. 1-38, 7-17 to 7-19)."
+      ],
+      "steps": [
+        {
+          "type": "menu_select",
+          "key_id": "F6",
+          "menu_label": "▷",
+          "menu_row": [
+            "SIMPLE",
+            "COMPND",
+            "CASH",
+            "AMORTZN",
+            "CONVERT",
+            "▷"
+          ],
+          "menu_index": 5,
+          "lcd_preview": "Financial 2\nMARGIN|DAYS|DEPREC|BOND| |▷",
+          "explain": "From Financial 1, press F6 (▷) to display Financial 2 (p. 7-18)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F4",
+          "menu_label": "BOND",
+          "menu_row": [
+            "MARGIN",
+            "DAYS",
+            "DEPREC",
+            "BOND",
+            "",
+            "▷"
+          ],
+          "menu_index": 3,
+          "lcd_preview": "Bond (365 / Semi)\n d1=06/15/2026  d2=12/01/2031\n RDV=100  CPN=5.5\n PRC=0    YLD=6.2\nPRC | YLD",
+          "explain": "Press F4 (BOND) to open the Bond Valuation form (dates allowed: Jan 1, 1902 – Dec 31, 2097; pp. 7-18 to 7-19)."
+        }
+      ],
+      "branches": [
+        {
+          "id": "bond_price",
+          "label": "Compute Clean Price, Accrued Interest & Cost (F1 PRC)",
+          "summary": "Enter purchase date d1, maturity date d2, redemption RDV (100), coupon CPN (%), and desired yield YLD (%), then press F1 (PRC).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "d1, d2, RDV (100), CPN (%), YLD (%)",
+              "lcd_preview": "Bond (365 / Semi)\n d1=06/15/2026 d2=12/01/2031\n RDV=100 CPN=5.5 YLD=6.2\nPRC | YLD",
+              "explain": "Fill d1 (settlement), d2 (redemption), RDV (100 per $100 par), annual coupon rate CPN%, and annual yield YLD% (p. 7-19)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F1",
+              "menu_label": "PRC",
+              "menu_row": [
+                "PRC",
+                "YLD",
+                "",
+                "",
+                "",
+                ""
+              ],
+              "menu_index": 0,
+              "lcd_preview": "Bond Result\n PRC = -96.7623\n INT = -0.2104\n CST = -96.9727\nREPEAT | GRAPH | MEMO",
+              "explain": "Press F1 (PRC) to view clean price PRC, accrued interest INT, and dirty/invoice price CST = PRC + INT (press F3 MEMO to inspect coupon count N and day counts A, B, D; p. 7-19)."
+            }
+          ],
+          "result_state": {
+            "PRC, INT, CST": "Clean price, accrued interest, and total invoice cost per $100 par displayed"
+          },
+          "hidden_registers_used": [],
+          "notes": "PRC, INT, and CST are shown negative (purchase outflow) per Casio cash-flow sign convention (p. 7-19)."
+        },
+        {
+          "id": "bond_ytm",
+          "label": "Compute Yield to Maturity (F2 YLD)",
+          "summary": "Enter d1, d2, RDV, CPN, and quoted clean price PRC (negative purchase price), then press F2 (YLD).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "d1, d2, RDV (100), CPN (%), PRC (−clean price)",
+              "lcd_preview": "Bond (365 / Semi)\n d1=06/15/2026 d2=12/01/2031\n RDV=100 CPN=5.5 PRC=-95.25\nPRC | YLD",
+              "explain": "Enter settlement d1, maturity d2, RDV (100), coupon CPN%, and quoted clean price PRC (entered negative as purchase outflow; p. 7-19)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F2",
+              "menu_label": "YLD",
+              "menu_row": [
+                "PRC",
+                "YLD",
+                "",
+                "",
+                "",
+                ""
+              ],
+              "menu_index": 1,
+              "lcd_preview": "Bond Result\n YLD = 6.5482%\n\nREPEAT | GRAPH | MEMO",
+              "explain": "Press F2 (YLD) to solve annual Yield to Maturity via Newton's method (p. 7-19)."
+            }
+          ],
+          "result_state": {
+            "YLD": "Annual Yield to Maturity (%) solved cleanly"
+          },
+          "hidden_registers_used": [],
+          "notes": "Press F2 (GRAPH) to plot the bond price-versus-yield convexity curve (p. 7-19)."
+        }
+      ],
+      "result_state": {
+        "Bond": "Bond clean price, accrued interest, dirty cost, or YTM computed"
+      },
+      "hidden_registers_used": [],
+      "notes": "F3 (MEMO) displays exact PRD, remaining coupons N, accrued days A, days to next coupon B, and coupon period days D (p. 7-19)."
+    },
+    {
+      "task_id": "finance.bonds_30_360",
+      "prerequisites": [
+        "Unlike calculators restricted to actual/actual bonds, the fx-CG50 natively supports 30/360 corporate/municipal bond pricing and YTM by switching Financial Setup → Date Mode to 360 (pp. 1-38, 7-15, 7-17 to 7-19)."
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "lcd_preview": "[S] Financial",
+          "explain": "Inside the Financial app (MENU → C), press SHIFT MENU (SET UP) to switch day-count convention (p. 1-38)."
+        },
+        {
+          "type": "key",
+          "key_id": "MENU",
+          "shift": "shift",
+          "function": "SET UP",
+          "lcd_preview": "Set Up (Financial)\n Payment     :End\n>Date Mode   :365\n Periods/YR. :Semi\n365 | 360",
+          "explain": "Scroll ▼ to Date Mode (and confirm Periods/YR. = Semi for semiannual corporate coupons, or Annual for annual; p. 1-38)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F2",
+          "menu_label": "360",
+          "menu_row": [
+            "365",
+            "360",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "menu_index": 1,
+          "lcd_preview": "Set Up (Financial)\n>Date Mode   :360\n Periods/YR. :Semi",
+          "explain": "Press F2 (360) to activate 30/360 corporate/municipal day-count rules, then press EXIT (pp. 1-38, 7-15)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F6",
+          "menu_label": "▷",
+          "menu_row": [
+            "SIMPLE",
+            "COMPND",
+            "CASH",
+            "AMORTZN",
+            "CONVERT",
+            "▷"
+          ],
+          "menu_index": 5,
+          "lcd_preview": "Financial 2\nMARGIN|DAYS|DEPREC|BOND| |▷",
+          "explain": "Press F6 (▷) → F4 (BOND) to open the Bond screen in 30/360 mode (p. 7-18)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F4",
+          "menu_label": "BOND",
+          "menu_row": [
+            "MARGIN",
+            "DAYS",
+            "DEPREC",
+            "BOND",
+            "",
+            "▷"
+          ],
+          "menu_index": 3,
+          "lcd_preview": "Bond (360 / Semi)\n d1=04/15/2026 d2=10/15/2031\n RDV=100 CPN=6.0 YLD=5.4\nPRC | YLD",
+          "explain": "Enter d1, d2, RDV (100), CPN%, and either YLD% (then F1 PRC) or negative PRC (then F2 YLD) to compute 30/360 price/yield (pp. 7-18 to 7-19)."
+        }
+      ],
+      "result_state": {
+        "30/360 Bond": "Corporate/municipal bond clean price, accrued interest, or YTM computed on 30/360 basis"
+      },
+      "hidden_registers_used": [],
+      "notes": "Press F3 (MEMO) on the result screen to verify D = 180 days per semiannual coupon period under 360 Date Mode (p. 7-19)."
+    },
+    {
+      "task_id": "finance.apr_with_fees",
+      "prerequisites": [
+        "Open Financial (MENU → C) → F2 (COMPND) with Payment: END. Computing true APR with points/fees is a clean 2-step Compound Interest workflow (pp. 7-5 to 7-6)."
+      ],
+      "steps": [
+        {
+          "type": "menu_select",
+          "key_id": "F2",
+          "menu_label": "COMPND",
+          "menu_row": [
+            "SIMPLE",
+            "COMPND",
+            "CASH",
+            "AMORTZN",
+            "CONVERT",
+            "▷"
+          ],
+          "menu_index": 1,
+          "lcd_preview": "Compound Interest\n n=360  I%=6.5\n PV=300000  FV=0\n P/Y=12  C/Y=12\nn | I% | PV | PMT | FV | AMORTZN",
+          "explain": "Enter contractual loan terms (n, note rate I%, full face principal PV, FV = 0, P/Y = C/Y = 12) and press F4 (PMT) to find the contractual monthly payment (p. 7-5)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F4",
+          "menu_label": "PMT",
+          "menu_row": [
+            "n",
+            "I%",
+            "PV",
+            "PMT",
+            "FV",
+            "AMORTZN"
+          ],
+          "menu_index": 3,
+          "lcd_preview": "Compound Interest\n PMT = -1896.20407\n\nREPEAT | AMORTZN | GRAPH",
+          "explain": "Press F1 (REPEAT) to return to the TVM input form with PMT already stored (p. 7-6)."
+        },
+        {
+          "type": "input",
+          "label": "reduce PV to net proceeds (PV − points − fees) + EXE",
+          "lcd_preview": "Compound Interest\n n=360  PV=292200\n PMT=-1896.204  FV=0\nn | I% | PV | PMT | FV | AMORTZN",
+          "explain": "Highlight PV and replace it with net loan proceeds (e.g. 300000 − 6000 − 1800 = 292200; you can type the subtraction directly in the PV cell + EXE; p. 7-5)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F2",
+          "menu_label": "I%",
+          "menu_row": [
+            "n",
+            "I%",
+            "PV",
+            "PMT",
+            "FV",
+            "AMORTZN"
+          ],
+          "menu_index": 1,
+          "lcd_preview": "Compound Interest\n I% = 6.734766%\n\nREPEAT | AMORTZN | GRAPH",
+          "explain": "Press F2 (I%) to solve directly for the true effective annual APR including upfront fees and discount points (p. 7-5)."
+        }
+      ],
+      "result_state": {
+        "I%": "True regulatory APR (%) incorporating upfront points and origination fees"
+      },
+      "hidden_registers_used": [],
+      "notes": "Keeping PMT unchanged while reducing PV to net borrower proceeds solves the exact Truth-in-Lending APR."
+    },
+    {
+      "task_id": "finance.balloon_and_deferred",
+      "prerequisites": [
+        "Open Financial (MENU → C) → F2 (COMPND) to solve balloon payoff balances, discounted mortgage prices/yields, or two-stage deferred annuities (pp. 7-5 to 7-6)."
+      ],
+      "steps": [
+        {
+          "type": "menu_select",
+          "key_id": "F2",
+          "menu_label": "COMPND",
+          "menu_row": [
+            "SIMPLE",
+            "COMPND",
+            "CASH",
+            "AMORTZN",
+            "CONVERT",
+            "▷"
+          ],
+          "menu_index": 1,
+          "lcd_preview": "Compound Interest\nn | I% | PV | PMT | FV | AMORTZN",
+          "explain": "Open Compound Interest TVM via F2 (COMPND) (p. 7-5)."
+        }
+      ],
+      "branches": [
+        {
+          "id": "balloon_balance",
+          "label": "Balloon Loan Payoff (Solve PMT on Full Term → Set n = Balloon Term → F5 FV)",
+          "summary": "Find the amortizing PMT on the full schedule (e.g. n = 360), press REPEAT, change n to the balloon date (e.g. 60), and press F5 (FV).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "full n (360), I%, PV, FV=0 → F4 (PMT) → F1 (REPEAT) → set n=60",
+              "lcd_preview": "Compound Interest\n n=60  I%=6.5  PV=300000\n PMT=-1896.204\nn | I% | PV | PMT | FV | AMORTZN",
+              "explain": "Solve contractual PMT for the amortization schedule, press F1 (REPEAT), and overwrite n with the balloon maturity period (e.g. 60 months; p. 7-6)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F5",
+              "menu_label": "FV",
+              "menu_row": [
+                "n",
+                "I%",
+                "PV",
+                "PMT",
+                "FV",
+                "AMORTZN"
+              ],
+              "menu_index": 4,
+              "lcd_preview": "Compound Interest\n FV = -279681.53\n\nREPEAT | AMORTZN | GRAPH",
+              "explain": "Press F5 (FV) to compute the exact lump-sum balloon balance due at period n (to price/yield a discounted mortgage, enter the balloon FV + remaining n and solve PV or I%; p. 7-6)."
+            }
+          ],
+          "result_state": {
+            "FV": "Balloon payoff amount due at maturity"
+          },
+          "hidden_registers_used": [],
+          "notes": "For a discounted mortgage bought at price P, keep remaining n, PMT, and balloon FV, enter PV = −P, and press F2 (I%) for investor yield."
+        },
+        {
+          "id": "deferred_annuity",
+          "label": "Deferred Annuity Present Value (Two-Stage Discounting)",
+          "summary": "Compute the PV of the payout annuity at the end of the deferral period, then discount that lump sum back across the k deferral periods with PMT = 0.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Stage 1: payout n, I%, PMT, FV=0 → F3 (PV)",
+              "lcd_preview": "Stage 1 (Payout Annuity)\n n=120  I%=6  PMT=1000\n PV = -90073.45",
+              "explain": "First solve F3 (PV) for the payout phase; copy that value into FV, set PMT = 0, and enter n = deferral periods k (p. 7-6)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F3",
+              "menu_label": "PV",
+              "menu_row": [
+                "n",
+                "I%",
+                "PV",
+                "PMT",
+                "FV",
+                "AMORTZN"
+              ],
+              "menu_index": 2,
+              "lcd_preview": "Stage 2 (Deferral k=60)\n FV=90073.45  PMT=0\n PV = -66778.10",
+              "explain": "Press F3 (PV) in Stage 2 to discount the lump sum back to today (t = 0; p. 7-6)."
+            }
+          ],
+          "result_state": {
+            "PV": "Today's present value of the deferred annuity"
+          },
+          "hidden_registers_used": [],
+          "notes": "Check whether the first payout occurs at the start or end of period k+1 when picking BEGIN vs. END in Stage 1."
+        }
+      ],
+      "result_state": {
+        "TVM": "Balloon payoff, discounted mortgage yield, or deferred annuity PV solved"
+      },
+      "hidden_registers_used": [],
+      "notes": "All intermediate results stay available inside COMPND via F1 (REPEAT)."
+    }
+  ]
+}

@@ -1,0 +1,377 @@
+{
+  "calculator_id": "fxcg50",
+  "manual_title": "Casio fx-CG50 Hardware User's Guide & Software Version 3.70/3.80 User's Guide",
+  "total_manual_pages": 677,
+  "not_supported_tasks": [
+    "basics.stored_operations",
+    "trig.ratio_proportion",
+    "trig.physical_constants",
+    "stats.math_box_qr",
+    "matrices.eigenvalues",
+    "solver.double_integration",
+    "solver.equation_library",
+    "cas.symbolic_diff_int",
+    "cas.simplify_expand_factor",
+    "cas.equation_writer",
+    "cas.trig_exp_rewrite",
+    "cas.polynomial_arithmetic",
+    "cas.limits_series_sums",
+    "cas.odes_laplace_fft",
+    "finance.odd_period_tvm",
+    "finance.mirr_after_tax",
+    "finance.leasing_advance",
+    "base_n.word_size_sign",
+    "base_n.bit_shift_rotate",
+    "base_n.bit_manipulation",
+    "base_n.bit_masks",
+    "base_n.window_scroll",
+    "base_n.double_math_remainder",
+    "base_n.float_switch",
+    "base_n.status_flags",
+    "base_n.float_math",
+    "base_n.multiword_math",
+    "base_n.checksum_loop",
+    "base_n.ieee754_to_float",
+    "base_n.float_to_ieee754",
+    "programming.single_step",
+    "programming.indirect_addressing"
+  ],
+  "chapters": [
+    {
+      "chapter": "Ch. 1 & 11–12: Basic Operation, Setup, Variables & Memory Manager",
+      "tier": 1,
+      "planned_tasks": [
+        {
+          "title": "History Recall, Ans & Clipboard Copy/Paste/Undo",
+          "task_id": "basics.stack_manipulation"
+        },
+        {
+          "title": "Display Formats (Fix/Sci/Norm/Eng, Math/Line I/O & S⇔D)",
+          "task_id": "basics.display_formats"
+        },
+        {
+          "title": "Angle Modes (Deg/Rad/Gra & OPTN ANGLE Overrides)",
+          "task_id": "basics.angle_modes"
+        },
+        {
+          "title": "Alpha Variables (A–Z, r, θ), Variable Arithmetic & FUNCMEM",
+          "task_id": "basics.storage_recall_arithmetic"
+        },
+        {
+          "title": "Memory Manager (Main/Flash/Backup) & System Reset",
+          "task_id": "basics.memory_allocation"
+        }
+      ]
+    },
+    {
+      "chapter": "Ch. 2 (Sec. 4 & 10): Math, Trig, Hyperbolics, DMS, Prob & Metric Conversion",
+      "tier": 1,
+      "planned_tasks": [
+        {
+          "title": "Logs (log/ln/logab), Powers/Roots & OPTN NUMERIC (Abs/Int/Frac/Rnd)",
+          "task_id": "trig.logs_powers_parts"
+        },
+        {
+          "title": "Hyperbolic & Inverse Hyperbolic Functions (OPTN HYPERBL)",
+          "task_id": "trig.hyperbolics"
+        },
+        {
+          "title": "DMS/HMS Input, ▷DMS & Degree/Radian/Grad Conversions (OPTN ANGLE)",
+          "task_id": "trig.hms_conversion"
+        },
+        {
+          "title": "Combinatorics (x!, nPr, nCr) & Random Generators (OPTN PROB)",
+          "task_id": "trig.combinatorics_random"
+        },
+        {
+          "title": "Fractions (□/□, S⇔D, Simp), GCD/LCM/MOD & Finite Summation Σ(",
+          "task_id": "trig.fractions_pfactor_gcd"
+        },
+        {
+          "title": "Percentage Amount, Markup/Discount, Δ% & % of Total",
+          "task_id": "finance.percent_change"
+        },
+        {
+          "title": "Built-In Metric Unit Conversions (OPTN CONVERT: 11 Categories)",
+          "task_id": "graphing.units_convert"
+        }
+      ]
+    },
+    {
+      "chapter": "Ch. 2 (Sec. 5), Ch. 4 & Ch. 5: Equations, Solvers, Calculus, Tables & Inequalities",
+      "tier": 1,
+      "planned_tasks": [
+        {
+          "title": "Simultaneous Linear Equations (Equation SIMUL 2–6 Unknowns & Mat A⁻¹B)",
+          "task_id": "matrices.solve_linear_system"
+        },
+        {
+          "title": "Root Finding (Equation POLY 2nd–6th, SOLVER & Run-Matrix SolveN)",
+          "task_id": "solver.find_root"
+        },
+        {
+          "title": "Definite Integration (∫dx), 1st/2nd Derivatives (d/dx, d²/dx²) & G-Solve ∫dx",
+          "task_id": "solver.numerical_integration"
+        },
+        {
+          "title": "2-Variable Nonlinear Systems via Graph Mode & G-Solve INTSECT",
+          "task_id": "solver.nonlinear_systems"
+        },
+        {
+          "title": "Formula Evaluation via Alpha Vars, Equation SOLVER & Y1(x)",
+          "task_id": "solver.expr_eval"
+        },
+        {
+          "title": "Function Tables (Table Mode: Start/End/Step, List Input & Ask-x Edit)",
+          "task_id": "solver.function_table"
+        },
+        {
+          "title": "Shaded 2D Inequalities (Graph TYPE Y>/Y</Y≥/Y≤ & Intsect/Union Shading)",
+          "task_id": "solver.inequalities"
+        }
+      ]
+    },
+    {
+      "chapter": "Ch. 2 (Sec. 6 & 9): Complex Numbers & Vectors",
+      "tier": 1,
+      "planned_tasks": [
+        {
+          "title": "Complex Mode (a+bi / r∠θ), i Entry & OPTN COMPLEX (Abs/Arg/Conjg/ReP/ImP)",
+          "task_id": "complex.enter_and_inspect"
+        },
+        {
+          "title": "Complex Rectangular & Polar/Phasor Arithmetic (SHIFT 0 i & SHIFT ∠)",
+          "task_id": "complex.arithmetic"
+        },
+        {
+          "title": "Complex Polar ↔ Rectangular Conversion (▷r∠θ & ▷a+bi)",
+          "task_id": "complex.polar_rect"
+        },
+        {
+          "title": "Coordinate Conversion Pol(x,y) & Rec(r,θ) via OPTN ANGLE",
+          "task_id": "vectors.polar_to_rect"
+        },
+        {
+          "title": "Vector Editor (Vct A–Z), Vector Addition, Norm, UnitV & Angle",
+          "task_id": "vectors.sum_resultant"
+        },
+        {
+          "title": "Vector Dot Product (DotP) & 2D/3D Cross Product (CrossP)",
+          "task_id": "engineering.dot_product"
+        }
+      ]
+    },
+    {
+      "chapter": "Ch. 2 (Sec. 8): Matrices (Mat A–Z, Determinants, Inverses, Ref/Rref & Complex Matrices)",
+      "tier": 1,
+      "planned_tasks": [
+        {
+          "title": "Dimension Matrices (▷MAT/VCT → DIM & Dim Command)",
+          "task_id": "matrices.dimension"
+        },
+        {
+          "title": "Enter Matrix Elements (Matrix Editor & Math 2D Templates)",
+          "task_id": "matrices.enter_elements"
+        },
+        {
+          "title": "Matrix Determinant (OPTN MAT/VCT → Det)",
+          "task_id": "matrices.determinant"
+        },
+        {
+          "title": "Matrix Inverse (Mat A⁻¹ via SHIFT x⁻¹)",
+          "task_id": "matrices.inverse"
+        },
+        {
+          "title": "Transpose (Trn), Row Echelon (Ref/Rref), Augment & Matrix Norm",
+          "task_id": "matrices.lu_norms_residuals"
+        },
+        {
+          "title": "Complex Matrices (a+bi Elements & Elementwise Abs/Arg/Conjg/ReP/ImP)",
+          "task_id": "matrices.complex_matrices"
+        }
+      ]
+    },
+    {
+      "chapter": "Ch. 3, Ch. 6, Ch. 9 & Ch. 18: Lists, Statistics, Regression, Distributions & Spreadsheet",
+      "tier": 1,
+      "planned_tasks": [
+        {
+          "title": "Clear Statistical Lists (Statistics → F6 ▷ → DEL-A)",
+          "task_id": "summation.clear"
+        },
+        {
+          "title": "Enter Two-Variable Data in List 1 & List 2",
+          "task_id": "summation.add_pair"
+        },
+        {
+          "title": "Edit or Delete Statistical Observations (EDIT / DEL)",
+          "task_id": "summation.undo_pair"
+        },
+        {
+          "title": "Arithmetic Mean (1-VAR & 2-VAR Summary Statistics)",
+          "task_id": "stats.mean"
+        },
+        {
+          "title": "Sample & Population Standard Deviation (sx, σx)",
+          "task_id": "stats.sdev"
+        },
+        {
+          "title": "Linear & Nonlinear Regression (CALC → REG & COPY to Y1)",
+          "task_id": "stats.linear_regression"
+        },
+        {
+          "title": "Forecast ŷ & Correlation r (OPTN STAT ŷ & G-Solv Y-CAL)",
+          "task_id": "stats.forecast_y"
+        },
+        {
+          "title": "Distributions, Hypothesis Tests & Confidence Intervals (DIST / TEST / INTR & App I)",
+          "task_id": "stats.distributions"
+        },
+        {
+          "title": "List Formulas, Sequences (Seq), Sorting & Sum List (OPTN LIST)",
+          "task_id": "stats.list_formulas"
+        },
+        {
+          "title": "2D Spreadsheet (26×999 Formulas, GRAB, $A$1, CellSum & FILL)",
+          "task_id": "stats.spreadsheet"
+        },
+        {
+          "title": "Root Mean Square (RMS) via √(Mean(List 1²)) or VARS STAT",
+          "task_id": "engineering.rms"
+        },
+        {
+          "title": "Weighted Mean via 1Var Freq = List 2",
+          "task_id": "engineering.weighted_mean"
+        }
+      ]
+    },
+    {
+      "chapter": "Ch. 5 & Ch. 16: 2D Graphing, Polar/Parametric/Conics & 3D Surface Plotting",
+      "tier": 1,
+      "planned_tasks": [
+        {
+          "title": "2D Function Graphing, V-Window, Trace & G-Solve (ROOT/MAX/MIN/INTSECT)",
+          "task_id": "graphing.plot_2d"
+        },
+        {
+          "title": "Polar (r=), Parametric (Xt,Yt) & Conic Sections App (MENU → 9)",
+          "task_id": "graphing.polar_parametric_conic"
+        },
+        {
+          "title": "3D Surface Plotting (Z=f(x,y) & Plane/Sphere/Cylinder/Cone Templates, MENU → L)",
+          "task_id": "graphing.plot_3d"
+        }
+      ]
+    },
+    {
+      "chapter": "Ch. 7: Financial App (TVM, Simple Interest, Amortization, Cash Flow, Depreciation & Bonds)",
+      "tier": 2,
+      "planned_tasks": [
+        {
+          "title": "Clear & Configure Financial TVM Fields (COMPND)",
+          "task_id": "finance.tvm_clear"
+        },
+        {
+          "title": "Loan & Mortgage Payment (COMPND → PMT)",
+          "task_id": "finance.tvm_payment"
+        },
+        {
+          "title": "Present Value & Future Value (COMPND → PV / FV)",
+          "task_id": "finance.tvm_pv_fv"
+        },
+        {
+          "title": "Annuity Timing Mode (Financial Setup → Payment: BEGIN / END)",
+          "task_id": "finance.tvm_beg_end"
+        },
+        {
+          "title": "Solve for Term (n) & Interest Rate (I%) (COMPND)",
+          "task_id": "finance.tvm_n_and_i"
+        },
+        {
+          "title": "Simple Interest (SIMPLE → SI / SFV on 365 & 360-Day Basis)",
+          "task_id": "finance.simple_interest"
+        },
+        {
+          "title": "Loan Amortization Schedule (AMORTZN → BAL, INT, PRN, ΣINT, ΣPRN)",
+          "task_id": "finance.amortization"
+        },
+        {
+          "title": "Uneven Cash Flows — NPV, IRR, PBP & NFV (CASH)",
+          "task_id": "finance.cashflow_npv_irr"
+        },
+        {
+          "title": "Review & Edit Cash Flow Lists (CASH → ▷LIST)",
+          "task_id": "finance.cashflow_review_edit"
+        },
+        {
+          "title": "Nominal ↔ Effective Rate Conversion (CONVERT → ▷EFF / ▷APR & Continuous)",
+          "task_id": "finance.rate_conversion"
+        },
+        {
+          "title": "Calendar Arithmetic — Days Between Dates & Future Date (DAYS)",
+          "task_id": "finance.date_math"
+        },
+        {
+          "title": "Depreciation Schedules — SL, FP, SYD & DB with Table/Graph (DEPREC)",
+          "task_id": "finance.depreciation"
+        },
+        {
+          "title": "Bond Clean Price, Accrued Interest & Yield to Maturity (BOND)",
+          "task_id": "finance.bond_price_yield"
+        },
+        {
+          "title": "30/360 Day-Basis Corporate/Municipal Bonds (Date Mode: 360 + BOND)",
+          "task_id": "finance.bonds_30_360"
+        },
+        {
+          "title": "True APR with Upfront Points & Origination Fees (2-Step COMPND)",
+          "task_id": "finance.apr_with_fees"
+        },
+        {
+          "title": "Balloon Loans, Discounted Mortgages & Deferred Annuities (COMPND)",
+          "task_id": "finance.balloon_and_deferred"
+        }
+      ]
+    },
+    {
+      "chapter": "Ch. 2 (Sec. 7): Base-N Integer Conversions & Bitwise Logic",
+      "tier": 2,
+      "planned_tasks": [
+        {
+          "title": "Switch & Convert Between Dec, Hex, Bin & Oct (SET UP Mode, d~o & DISPLAY)",
+          "task_id": "base_n.mode_convert"
+        },
+        {
+          "title": "Bitwise Logic (Neg, Not, and, or, xor, xnor via LOGIC Menu)",
+          "task_id": "base_n.bitwise_logic"
+        }
+      ]
+    },
+    {
+      "chapter": "Ch. 8 & Ch. 17: Casio Basic Programming & MicroPython Scripts",
+      "tier": 3,
+      "planned_tasks": [
+        {
+          "title": "Create Casio Basic Programs (Labels/Return) & MicroPython Scripts",
+          "task_id": "programming.mode_and_labels"
+        },
+        {
+          "title": "Run Programs, Subroutines (Prog \"NAME\") & Python SHELL",
+          "task_id": "programming.run_and_call"
+        },
+        {
+          "title": "Conditionals (If/Then/Else, =>) & Loops (For/While/Do/Dsz)",
+          "task_id": "programming.conditionals_and_flags"
+        },
+        {
+          "title": "Interactive Numbered Menus (Menu) & Key Polling (Getkey)",
+          "task_id": "programming.custom_menus"
+        },
+        {
+          "title": "Color LCD Graphics (Casio Basic SKETCH & MicroPython casioplot)",
+          "task_id": "programming.print_graphics"
+        }
+      ]
+    }
+  ]
+}

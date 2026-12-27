@@ -1,0 +1,1162 @@
+{
+  "pack_id": "fxcg50.algebra",
+  "calculator_id": "fxcg50",
+  "topic": "Equation App (Simultaneous, Polynomial 2nd–6th, Multi-Var Solver), SolveN, Numerical Calculus, Function Tables & Inequalities",
+  "manual_reference": "Casio fx-CG50 Software Version 3.70/3.80 User's Guide: Ch. 2 Numerical Calculations (pp. 2-25 to 2-35), Ch. 4 Equation Calculations (pp. 4-1 to 4-5), Ch. 5 Graphing, Tables & G-Solve (pp. 5-14 to 5-17, 5-32 to 5-34, 5-56 to 5-57)",
+  "procedures": [
+    {
+      "task_id": "matrices.solve_linear_system",
+      "prerequisites": [
+        "Equation app solves linear systems with 2 to 6 unknowns directly (MENU → A → F1 SIMUL), or solve A·X = B in Run-Matrix via Mat A⁻¹ × Mat B (User's Guide, pp. 4-1 to 4-2)."
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "equation_simul",
+          "label": "Equation App: Simultaneous Linear (2–6 Unknowns)",
+          "summary": "Enter coefficients of a₁x + b₁y + … = c₁ in Equation → SIMUL and press F1 (SOLVE) for exact solutions.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "MENU",
+              "lcd_preview": "MAIN MENU\n[Select Equation icon A]",
+              "explain": "Press MENU to display the Main Menu (p. 4-1)."
+            },
+            {
+              "type": "key",
+              "key_id": "X_THETA_T",
+              "shift": "alpha",
+              "function": "A",
+              "lcd_preview": "Equation\nSelect Type\nF1:Simultaneous\nF2:Polynomial\nF3:Solver\nSIMUL|POLY|SOLVER",
+              "explain": "Press X,θ,T (shortcut A) or scroll to Equation and press EXE (pp. 1-4, 4-1)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F1",
+              "menu_label": "SIMUL",
+              "menu_row": [
+                "SIMUL",
+                "POLY",
+                "SOLVER",
+                "",
+                "",
+                ""
+              ],
+              "menu_index": 0,
+              "lcd_preview": "Simultaneous\nNumber of Unknowns?\n2 | 3 | 4 | 5 | 6",
+              "explain": "Press F1 (SIMUL) for simultaneous linear equations (p. 4-1)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F2",
+              "menu_label": "3",
+              "menu_row": [
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                ""
+              ],
+              "menu_index": 1,
+              "lcd_preview": "anX+bnY+cnZ=dn\n   a    b    c    d\n1 [4   1   -2   -1]\n2 [1   6    3    1]\n3 [-5  4    1   -7]\nSOLVE|DELETE|CLEAR",
+              "explain": "Choose 2–6 unknowns (F1=2, F2=3, F3=4, F4=5, F5=6; p. 4-2)."
+            },
+            {
+              "type": "input",
+              "label": "row coefficients (EXE after each)",
+              "lcd_preview": "anX+bnY+cnZ=dn\n1 [ 4   1  -2  -1]\n2 [ 1   6   3   1]\n3 [-5   4   1  -7]\nSOLVE|DELETE|CLEAR",
+              "explain": "Key in each row's coefficients a, b, c, d pressing EXE after each entry (press F3 CLEAR to zero all cells; p. 4-1)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F1",
+              "menu_label": "SOLVE",
+              "menu_row": [
+                "SOLVE",
+                "DELETE",
+                "CLEAR",
+                "",
+                "",
+                ""
+              ],
+              "menu_index": 0,
+              "lcd_preview": "Simultaneous Result\n X =  1\n Y = -1\n Z =  2\nREPEAT",
+              "explain": "Press F1 (SOLVE) to compute (X, Y, Z); press F1 (REPEAT) to edit coefficients and re-solve (p. 4-2)."
+            }
+          ],
+          "result_state": {
+            "Solution": "Exact or 10-digit solution vector (or No Solution / Infinitely Many Solutions)"
+          },
+          "hidden_registers_used": [],
+          "notes": "Equations must be written in standard form a₁x + b₁y + … = c₁ with constants on the right side (p. 4-1)."
+        },
+        {
+          "id": "matrix_inverse_solve",
+          "label": "Run-Matrix: Matrix Equation Mat A⁻¹ × Mat B",
+          "summary": "For larger systems or reusable matrix variables, solve A·X = B directly in Run-Matrix using Mat A⁻¹ × Mat B.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "lcd_preview": "[S] Run-Matrix (Math)\n_",
+              "explain": "In Run-Matrix (with Mat A and Mat B already defined via F3 ▷MAT/VCT), press SHIFT (p. 2-49)."
+            },
+            {
+              "type": "key",
+              "key_id": "N2",
+              "shift": "shift",
+              "function": "Mat",
+              "lcd_preview": "Run-Matrix (Math)\nMat _",
+              "explain": "Press 2 (Mat) to insert the Mat prefix, then ALPHA A (p. 2-49)."
+            },
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "lcd_preview": "[S] Run-Matrix (Math)\nMat A_",
+              "explain": "Press SHIFT then ) (x⁻¹) to take the inverse of Mat A (p. 2-52)."
+            },
+            {
+              "type": "key",
+              "key_id": "RPAREN",
+              "shift": "shift",
+              "function": "x⁻¹",
+              "lcd_preview": "Run-Matrix (Math)\nMat A⁻¹_",
+              "explain": "Press ) (x⁻¹) to invert Mat A (p. 2-52)."
+            },
+            {
+              "type": "key",
+              "key_id": "MUL",
+              "lcd_preview": "Run-Matrix (Math)\nMat A⁻¹×Mat B_",
+              "explain": "Press × then SHIFT 2 (Mat) ALPHA B (p. 2-52)."
+            },
+            {
+              "type": "key",
+              "key_id": "EXE",
+              "lcd_preview": "MatAns\n[[ 1]\n [-1]\n [ 2]]",
+              "explain": "Press EXE to compute X = A⁻¹B into MatAns (use OPTN → F2 MAT/VCT → F6 → F5 Rref for augmented-matrix reduction; p. 2-57)."
+            }
+          ],
+          "result_state": {
+            "MatAns": "Solution column vector X stored in MatAns"
+          },
+          "hidden_registers_used": [
+            "Mat A–Z / MatAns"
+          ],
+          "notes": "For underdetermined or rectangular systems, use Rref(Mat C) from OPTN → MAT/VCT → ▷ → Rref."
+        }
+      ],
+      "result_state": {
+        "Linear System": "Solved via Equation SIMUL (2–6 unknowns) or Run-Matrix Mat A⁻¹×Mat B"
+      },
+      "hidden_registers_used": [
+        "Mat A–Z / MatAns"
+      ],
+      "notes": "Equation SIMUL automatically detects No Solution and Infinitely Many Solutions with parametric formulas (p. 4-2)."
+    },
+    {
+      "task_id": "solver.find_root",
+      "prerequisites": [
+        "The fx-CG50 offers three dedicated root solvers: Equation → POLY (degree 2–6), Equation → SOLVER (multi-variable Newton), and Run-Matrix SolveN() (up to 10 roots; pp. 2-27, 4-3 to 4-5)."
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "equation_poly",
+          "label": "Polynomial Roots: Degree 2–6 (Equation → POLY)",
+          "summary": "Find all real (and complex, when Complex Mode = a+bi) roots of a polynomial up to degree 6.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "MENU",
+              "lcd_preview": "MAIN MENU\n[Select Equation icon A]",
+              "explain": "Press MENU and open Equation (shortcut A on X,θ,T; p. 4-3)."
+            },
+            {
+              "type": "key",
+              "key_id": "X_THETA_T",
+              "shift": "alpha",
+              "function": "A",
+              "lcd_preview": "Equation\nSelect Type\nSIMUL|POLY|SOLVER",
+              "explain": "Enter the Equation app (p. 4-3)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F2",
+              "menu_label": "POLY",
+              "menu_row": [
+                "SIMUL",
+                "POLY",
+                "SOLVER",
+                "",
+                "",
+                ""
+              ],
+              "menu_index": 1,
+              "lcd_preview": "Polynomial\nDegree?\n2 | 3 | 4 | 5 | 6",
+              "explain": "Press F2 (POLY) to solve high-order polynomial equations (p. 4-3)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F2",
+              "menu_label": "3",
+              "menu_row": [
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                ""
+              ],
+              "menu_index": 1,
+              "lcd_preview": "aX³+bX²+cX+d=0\n  a    b    c    d\n[ 1   -2   -1    2]\nSOLVE|DELETE|CLEAR",
+              "explain": "Select the polynomial degree (F1=2 through F5=6; p. 4-3)."
+            },
+            {
+              "type": "input",
+              "label": "coefficients a, b, c, ... (EXE each)",
+              "lcd_preview": "aX³+bX²+cX+d=0\n[ 1   -2   -1    2]\nSOLVE|DELETE|CLEAR",
+              "explain": "Enter coefficients in descending power order, pressing EXE after each (p. 4-3)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F1",
+              "menu_label": "SOLVE",
+              "menu_row": [
+                "SOLVE",
+                "DELETE",
+                "CLEAR",
+                "",
+                "",
+                ""
+              ],
+              "menu_index": 0,
+              "lcd_preview": "Polynomial Result\n X1 =  2\n X2 =  1\n X3 = -1\nREPEAT",
+              "explain": "Press F1 (SOLVE) to list all roots (set Setup Complex Mode to a+bi to see complex conjugate roots; pp. 4-3 to 4-4)."
+            }
+          ],
+          "result_state": {
+            "Roots": "All roots X1..Xn displayed (exact fractions/radicals or decimals)"
+          },
+          "hidden_registers_used": [],
+          "notes": "Set Setup → Complex Mode to a+bi or r∠θ if you want non-real complex roots displayed alongside real roots (p. 4-4)."
+        },
+        {
+          "id": "equation_solver",
+          "label": "Multi-Variable Newton Solver (Equation → SOLVER)",
+          "summary": "Type any equation LHS = RHS, fill known variables and optional Lower/Upper bounds, highlight the unknown, and press F6 (SOLVE).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "MENU",
+              "lcd_preview": "MAIN MENU\n[Select Equation icon A]",
+              "explain": "Press MENU and open Equation (shortcut A; p. 4-4)."
+            },
+            {
+              "type": "key",
+              "key_id": "X_THETA_T",
+              "shift": "alpha",
+              "function": "A",
+              "lcd_preview": "Equation\nSelect Type\nSIMUL|POLY|SOLVER",
+              "explain": "Open the Equation mode screen (p. 4-4)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F3",
+              "menu_label": "SOLVER",
+              "menu_row": [
+                "SIMUL",
+                "POLY",
+                "SOLVER",
+                "",
+                "",
+                ""
+              ],
+              "menu_index": 2,
+              "lcd_preview": "Solver\nEq:_",
+              "explain": "Press F3 (SOLVER) to enter the interactive equation solver (p. 4-4)."
+            },
+            {
+              "type": "input",
+              "label": "equation (use SHIFT • for =)",
+              "lcd_preview": "Solver\nEq:H=V×T−0.5×G×T²\n[Press EXE]",
+              "explain": "Type the equation using SHIFT • (=) and ALPHA letters (if = is omitted, =0 is assumed), then press EXE (p. 4-4)."
+            },
+            {
+              "type": "input",
+              "label": "known values & initial guess",
+              "lcd_preview": "Eq:H=V×T−0.5×G×T²\n H=14\n>V=0\n T=2   G=9.8\n Lower=-9E99 Upper=9E99\nREPEAT|   |   |   |   |SOLVE",
+              "explain": "Enter each known variable (and optional Lower/Upper search bounds), then highlight the unknown variable to solve for (p. 4-5)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F6",
+              "menu_label": "SOLVE",
+              "menu_row": [
+                "REPEAT",
+                "",
+                "",
+                "",
+                "",
+                "SOLVE"
+              ],
+              "menu_index": 5,
+              "lcd_preview": "Eq:H=V×T−0.5×G×T²\n V=16.8\n Lft=14\n Rgt=14\nREPEAT",
+              "explain": "Press F6 (SOLVE) to run Newton's method and verify convergence via Lft = Rgt (p. 4-5)."
+            }
+          ],
+          "result_state": {
+            "Solved Variable": "Updated in Alpha memory with Lft/Rgt verification"
+          },
+          "hidden_registers_used": [
+            "A–Z"
+          ],
+          "notes": "Tighten Lower and Upper bounds to isolate a specific root when an equation has multiple solutions (p. 4-5)."
+        },
+        {
+          "id": "solven_runmat",
+          "label": "Multi-Root Numerical Solver (Run-Matrix SolveN)",
+          "summary": "Call SolveN(expr=rhs, var, lower, upper) from OPTN → CALC to find up to 10 real roots at once in ListAns.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "OPTN",
+              "lcd_preview": "Run-Matrix (Math)\n_\nLIST|MAT/VCT|COMPLEX|CALC|STAT|▷",
+              "explain": "In Run-Matrix, press OPTN to open the calculation option menu (p. 2-27)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F4",
+              "menu_label": "CALC",
+              "menu_row": [
+                "LIST",
+                "MAT/VCT",
+                "COMPLEX",
+                "CALC",
+                "STAT",
+                "▷"
+              ],
+              "menu_index": 3,
+              "lcd_preview": "Run-Matrix (Math)\n_\nSolve|d/dx|d²/dx²|∫dx|SolveN|▷",
+              "explain": "Press F4 (CALC) to open the numerical calculus & solver menu (p. 2-25)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F5",
+              "menu_label": "SolveN",
+              "menu_row": [
+                "Solve",
+                "d/dx",
+                "d²/dx²",
+                "∫dx",
+                "SolveN",
+                "▷"
+              ],
+              "menu_index": 4,
+              "lcd_preview": "Run-Matrix (Math)\nSolveN(_",
+              "explain": "Press F5 (SolveN) to insert SolveN( (finds up to 10 roots in an optional [lower, upper] range; pp. 2-27 to 2-28)."
+            },
+            {
+              "type": "input",
+              "label": "f(x)=0 [, X, lo, hi])",
+              "lcd_preview": "Run-Matrix (Math)\nSolveN(X²−5X−6)",
+              "explain": "Enter the equation (use X,θ,T for X; optional , X, lower, upper), close parenthesis, and press EXE (p. 2-28)."
+            },
+            {
+              "type": "key",
+              "key_id": "EXE",
+              "lcd_preview": "Run-Matrix (Math)\nSolveN(X²−5X−6)\n             {-1, 6}",
+              "explain": "Press EXE (then EXIT if the 'More solutions may exist.' notice appears) to view the root list in ListAns (p. 2-28)."
+            }
+          ],
+          "result_state": {
+            "ListAns": "Up to 10 numerical roots returned as a list"
+          },
+          "hidden_registers_used": [
+            "List 1–26 / ListAns"
+          ],
+          "notes": "SolveN is ideal for transcendental equations (e.g. sin(X)=0.5) over a bounded interval [a, b] (p. 2-28)."
+        }
+      ],
+      "result_state": {
+        "Root Finding": "Solved via POLY (2nd–6th), multi-var SOLVER, or Run-Matrix SolveN"
+      },
+      "hidden_registers_used": [
+        "A–Z",
+        "List 1–26 / ListAns"
+      ],
+      "notes": "You can also locate roots visually on any plotted curve via Graph → SHIFT F5 (G-Solv) → F1 (ROOT) (p. 5-57)."
+    },
+    {
+      "task_id": "solver.numerical_integration",
+      "prerequisites": [
+        "Set Angle to Rad (SHIFT MENU) before integrating or differentiating trig functions. Integration uses Gauss-Kronrod quadrature (default tol = 1×10⁻⁵; pp. 2-28 to 2-33)."
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "math_integral",
+          "label": "Definite Integral ∫ₐᵇ f(x) dx (Run-Matrix)",
+          "summary": "Insert the 2D textbook integral template via F4 (MATH) → ▷ → F1 (∫dx) or OPTN → F4 (CALC) → F4 (∫dx).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "OPTN",
+              "lcd_preview": "Run-Matrix (Math / Rad)\n_\nLIST|MAT/VCT|COMPLEX|CALC|STAT|▷",
+              "explain": "In Run-Matrix, press OPTN (or press F4 MATH → F6 ▷ directly on the blank Math screen; pp. 1-17, 2-31)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F4",
+              "menu_label": "CALC",
+              "menu_row": [
+                "LIST",
+                "MAT/VCT",
+                "COMPLEX",
+                "CALC",
+                "STAT",
+                "▷"
+              ],
+              "menu_index": 3,
+              "lcd_preview": "Run-Matrix (Math / Rad)\n_\nSolve|d/dx|d²/dx²|∫dx|SolveN|▷",
+              "explain": "Press F4 (CALC) to open the calculus soft menu (p. 2-31)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F4",
+              "menu_label": "∫dx",
+              "menu_row": [
+                "Solve",
+                "d/dx",
+                "d²/dx²",
+                "∫dx",
+                "SolveN",
+                "▷"
+              ],
+              "menu_index": 3,
+              "lcd_preview": "Run-Matrix (Math / Rad)\n∫[_^_] ( □ ) dx",
+              "explain": "Press F4 (∫dx) to insert the definite integral template (in Line mode, syntax is ∫(f(x), a, b, tol); p. 2-31)."
+            },
+            {
+              "type": "input",
+              "label": "f(x) → ► → a → ▲ → b",
+              "lcd_preview": "Run-Matrix (Math / Rad)\n∫[1^5] (2X²+3X+4) dx",
+              "explain": "Type integrand f(X) using X,θ,T, press ► to enter lower limit a, then ▲ to enter upper limit b (p. 2-31)."
+            },
+            {
+              "type": "key",
+              "key_id": "EXE",
+              "lcd_preview": "Run-Matrix (Math / Rad)\n∫[1^5] (2X²+3X+4) dx\n               134.6666667",
+              "explain": "Press EXE to compute the definite integral (press S⇔D if displayed as a fraction; p. 2-31)."
+            }
+          ],
+          "result_state": {
+            "Ans": "Numerical definite integral ∫ₐᵇ f(x) dx"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "Nested ∫dx inside ∫dx is not allowed (p. 2-33). For custom tolerance, switch Setup Input/Output to Line and pass ∫(f(x), a, b, tol)."
+        },
+        {
+          "id": "derivative_d_dx",
+          "label": "1st & 2nd Numerical Derivative (d/dx, d²/dx²)",
+          "summary": "Evaluate f'(a) or f''(a) at a point x = a using OPTN → CALC → F2 (d/dx) or F3 (d²/dx²).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "OPTN",
+              "lcd_preview": "Run-Matrix (Math / Rad)\n_\nLIST|MAT/VCT|COMPLEX|CALC|STAT|▷",
+              "explain": "In Run-Matrix, press OPTN (or F4 MATH → F4 d/dx / F5 d²/dx² directly in Math mode; pp. 1-17, 2-28)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F4",
+              "menu_label": "CALC",
+              "menu_row": [
+                "LIST",
+                "MAT/VCT",
+                "COMPLEX",
+                "CALC",
+                "STAT",
+                "▷"
+              ],
+              "menu_index": 3,
+              "lcd_preview": "Run-Matrix (Math / Rad)\n_\nSolve|d/dx|d²/dx²|∫dx|SolveN|▷",
+              "explain": "Press F4 (CALC) to access numerical derivatives (p. 2-28)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F2",
+              "menu_label": "d/dx",
+              "menu_row": [
+                "Solve",
+                "d/dx",
+                "d²/dx²",
+                "∫dx",
+                "SolveN",
+                "▷"
+              ],
+              "menu_index": 1,
+              "lcd_preview": "Run-Matrix (Math / Rad)\nd/dx( □ )|x=□",
+              "explain": "Press F2 (d/dx) for first derivative or F3 (d²/dx²) for second derivative (pp. 2-28 to 2-30)."
+            },
+            {
+              "type": "input",
+              "label": "f(x) → ► → point a",
+              "lcd_preview": "Run-Matrix (Math / Rad)\nd/dx(X³+4X²+X−6)|x=3",
+              "explain": "Type f(X), press ► to move to the evaluation point box, and enter x = a (p. 2-29)."
+            },
+            {
+              "type": "key",
+              "key_id": "EXE",
+              "lcd_preview": "Run-Matrix (Math / Rad)\nd/dx(X³+4X²+X−6)|x=3\n                   52",
+              "explain": "Press EXE to compute f'(a) (p. 2-29)."
+            }
+          ],
+          "result_state": {
+            "Ans": "Numerical derivative f'(a) or f''(a)"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "You can also graph derivatives directly by entering Y2 = d/dx(Y1) in Graph mode (p. 2-29)."
+        },
+        {
+          "id": "gsolv_integral",
+          "label": "Graphical Area & Integration (Graph → G-Solv → ∫dx)",
+          "summary": "Shade and integrate a plotted curve between manual bounds, roots, or curve intersections in Graph mode.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "lcd_preview": "[S] Graph Screen\n[Curve Y1 plotted]",
+              "explain": "After plotting Y1 (and optionally Y2) in Graph mode (MENU → 5 → F6 DRAW), press SHIFT (p. 5-56)."
+            },
+            {
+              "type": "key",
+              "key_id": "F5",
+              "shift": "shift",
+              "function": "G-Solv",
+              "lcd_preview": "Graph G-Solve\nROOT|MAX|MIN|Y-ICEPT|INTSECT|▷",
+              "explain": "Press F5 (G-Solv) to open Graph Analysis (p. 5-56)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F6",
+              "menu_label": "▷",
+              "menu_row": [
+                "ROOT",
+                "MAX",
+                "MIN",
+                "Y-ICEPT",
+                "INTSECT",
+                "▷"
+              ],
+              "menu_index": 5,
+              "lcd_preview": "Graph G-Solve\nY-CAL|X-CAL|∫dx",
+              "explain": "Press F6 (▷) to reach the second page of G-Solve (p. 5-56)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F3",
+              "menu_label": "∫dx",
+              "menu_row": [
+                "Y-CAL",
+                "X-CAL",
+                "∫dx",
+                "",
+                "",
+                ""
+              ],
+              "menu_index": 2,
+              "lcd_preview": "Graph ∫dx\n∫dx|ROOT|INTSECT|MIXED",
+              "explain": "Press F3 (∫dx), then pick F1 (∫dx) for custom lower/upper bounds, F2 (ROOT) between zeros, F3 (INTSECT) between two curves, or F4 (MIXED) (p. 5-56)."
+            }
+          ],
+          "result_state": {
+            "Graph": "Shaded region with both signed ∫dx and total Area displayed"
+          },
+          "hidden_registers_used": [
+            "Y1–Y20"
+          ],
+          "notes": "Graphical G-Solve ∫dx reports both the signed integral and the absolute geometric area simultaneously (p. 5-56)."
+        }
+      ],
+      "result_state": {
+        "Calculus": "Definite integral or 1st/2nd derivative computed numerically"
+      },
+      "hidden_registers_used": [
+        "Ans",
+        "Y1–Y20"
+      ],
+      "notes": "Press AC/ON during a long integration to interrupt it cleanly (p. 2-32)."
+    },
+    {
+      "task_id": "solver.nonlinear_systems",
+      "prerequisites": [
+        "Equation → SIMUL is linear-only; solve 2-variable nonlinear systems f₁(x,y)=0, f₂(x,y)=0 graphically via Graph mode (MENU → 5) + G-Solve INTSECT (User's Guide, pp. 5-56 to 5-57)."
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "MENU",
+          "lcd_preview": "MAIN MENU\n[Select Graph icon 5]",
+          "explain": "Press MENU and press 5 to enter Graph mode (p. 1-3)."
+        },
+        {
+          "type": "key",
+          "key_id": "N5",
+          "lcd_preview": "Graph Func :Y=\nY1=\nY2=\nSELECT|DELETE|TYPE|TOOL|MODIFY|DRAW",
+          "explain": "Open the Graph relation list (ensure Type is Y= via F3 TYPE → F1 Y=; p. 5-14)."
+        },
+        {
+          "type": "input",
+          "label": "Y1 = g₁(X) EXE, then Y2 = g₂(X) EXE",
+          "lcd_preview": "Graph Func :Y=\nY1=X²−4\nY2=2X−1\nSELECT|DELETE|TYPE|TOOL|MODIFY|DRAW",
+          "explain": "Solve each equation for y and enter both expressions into Y1 and Y2, pressing EXE after each (p. 5-14)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F6",
+          "menu_label": "DRAW",
+          "menu_row": [
+            "SELECT",
+            "DELETE",
+            "TYPE",
+            "TOOL",
+            "MODIFY",
+            "DRAW"
+          ],
+          "menu_index": 5,
+          "lcd_preview": "[2D Graph showing Y1 & Y2\n crossing at two points]",
+          "explain": "Press F6 (DRAW) to plot both curves (adjust window via SHIFT F3 V-Window or SHIFT F2 Zoom → F5 AUTO if needed; p. 5-57)."
+        },
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "lcd_preview": "[S] Graph Screen",
+          "explain": "Press SHIFT to open G-Solve above F5 (p. 5-57)."
+        },
+        {
+          "type": "key",
+          "key_id": "F5",
+          "shift": "shift",
+          "function": "G-Solv",
+          "lcd_preview": "Graph G-Solve\nROOT|MAX|MIN|Y-ICEPT|INTSECT|▷",
+          "explain": "Press F5 (G-Solv) to display Graph Analysis commands (p. 5-57)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F5",
+          "menu_label": "INTSECT",
+          "menu_row": [
+            "ROOT",
+            "MAX",
+            "MIN",
+            "Y-ICEPT",
+            "INTSECT",
+            "▷"
+          ],
+          "menu_index": 4,
+          "lcd_preview": "INTERSECTION\nX = -1   Y = -3\n[Press ► for next: X=3, Y=5]",
+          "explain": "Press F5 (INTSECT) to jump to the first intersection (if 3+ curves are active, pick two with ▲/▼ + EXE). Press ► / ◄ to step to every other intersection in the viewport (p. 5-57)."
+        }
+      ],
+      "result_state": {
+        "X, Y": "Intersection coordinates displayed and stored in variables X and Y"
+      },
+      "hidden_registers_used": [
+        "Y1–Y20",
+        "A–Z"
+      ],
+      "notes": "Equation → SIMUL only supports linear systems; for 2-variable nonlinear systems, Graph + G-Solve INTSECT finds all intersections in the viewing window (or eliminate y and pass a single equation to SolveN in Run-Matrix)."
+    },
+    {
+      "task_id": "solver.expr_eval",
+      "prerequisites": [
+        "Evaluate formulas repeatedly via stored Alpha variables on Run-Matrix, multi-variable Equation → SOLVER, or Graph Y1(x) / Table Ask-x (pp. 2-7 to 2-10, 4-4 to 4-5, 5-32)."
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "sto_eval_runmat",
+          "label": "Assign Variables & Evaluate in Run-Matrix (→ + Expr)",
+          "summary": "Store inputs into Alpha variables with →, then enter and evaluate your formula (re-edit variable assignments in History to re-run).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "val1 → ALPHA A EXE, val2 → ALPHA B EXE",
+              "lcd_preview": "Run-Matrix (Math)\n3→A                 3\n4→B                 4",
+              "explain": "Store each parameter value into an Alpha variable using → (p. 2-7)."
+            },
+            {
+              "type": "input",
+              "label": "expression (e.g. √(A²+B²))",
+              "lcd_preview": "Run-Matrix (Math)\n√(A²+B²)_",
+              "explain": "Type the multi-variable expression using ALPHA variable letters (p. 2-7)."
+            },
+            {
+              "type": "key",
+              "key_id": "EXE",
+              "lcd_preview": "Run-Matrix (Math)\n√(A²+B²)\n                    5",
+              "explain": "Press EXE to evaluate; press ▲ to edit A or B in Math History and automatically recalculate (pp. 1-24, 2-7)."
+            }
+          ],
+          "result_state": {
+            "Ans": "Evaluated expression result using current A–Z values"
+          },
+          "hidden_registers_used": [
+            "A–Z",
+            "Ans"
+          ],
+          "notes": "In Math mode, editing an earlier assignment line like 3→A in History automatically cascades to the formula below it (p. 1-24)."
+        },
+        {
+          "id": "equation_solver_eval",
+          "label": "Prompted Variable Table (Equation → SOLVER)",
+          "summary": "Enter Y = expr in Equation → SOLVER to get a clean prompted list of every variable, type inputs, highlight Y, and press F6 (SOLVE).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "MENU",
+              "lcd_preview": "MAIN MENU\n[Select Equation icon A]",
+              "explain": "Press MENU and open Equation (shortcut A; p. 4-4)."
+            },
+            {
+              "type": "key",
+              "key_id": "X_THETA_T",
+              "shift": "alpha",
+              "function": "A",
+              "lcd_preview": "Equation\nSIMUL|POLY|SOLVER",
+              "explain": "Enter Equation mode (p. 4-4)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F3",
+              "menu_label": "SOLVER",
+              "menu_row": [
+                "SIMUL",
+                "POLY",
+                "SOLVER",
+                "",
+                "",
+                ""
+              ],
+              "menu_index": 2,
+              "lcd_preview": "Solver\nEq:Y=3A²−2B+1",
+              "explain": "Press F3 (SOLVER), enter Output = formula (using SHIFT • for =), and press EXE to generate the variable prompt table (p. 4-4)."
+            },
+            {
+              "type": "input",
+              "label": "fill A, B values → highlight Y",
+              "lcd_preview": "Eq:Y=3A²−2B+1\n>Y=0\n A=2\n B=5\nREPEAT|   |   |   |   |SOLVE",
+              "explain": "Enter values for each input variable (A, B, ...), then move the cursor onto the output variable Y (p. 4-5)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F6",
+              "menu_label": "SOLVE",
+              "menu_row": [
+                "REPEAT",
+                "",
+                "",
+                "",
+                "",
+                "SOLVE"
+              ],
+              "menu_index": 5,
+              "lcd_preview": "Eq:Y=3A²−2B+1\n Y=3\n Lft=3   Rgt=3\nREPEAT",
+              "explain": "Press F6 (SOLVE) to evaluate Y; press F1 (REPEAT) to test new inputs (p. 4-5)."
+            }
+          ],
+          "result_state": {
+            "Variables": "All formula variables updated in Alpha memory"
+          },
+          "hidden_registers_used": [
+            "A–Z"
+          ],
+          "notes": "Equation → SOLVER acts like a prompted CALC screen and can also invert the formula to solve for any input variable."
+        },
+        {
+          "id": "func_y1_eval",
+          "label": "Call Stored Graph Function Y1(x) in Run-Matrix",
+          "summary": "Recall Y1 from VARS → GRAPH and pass any argument Y1(a) directly on the Run-Matrix screen.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "VARS",
+              "lcd_preview": "Run-Matrix (Math)\n_\nV-WIN|FACTOR|STAT|GRAPH|DYNA|▷",
+              "explain": "With a function saved in Y1 (via Graph or Table), press VARS in Run-Matrix (p. 1-31)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F4",
+              "menu_label": "GRAPH",
+              "menu_row": [
+                "V-WIN",
+                "FACTOR",
+                "STAT",
+                "GRAPH",
+                "DYNA",
+                "▷"
+              ],
+              "menu_index": 3,
+              "lcd_preview": "Run-Matrix (Math)\n_\nY | r | Xt | Yt | X",
+              "explain": "Press F4 (GRAPH) to access stored graph functions (p. 5-14)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F1",
+              "menu_label": "Y",
+              "menu_row": [
+                "Y",
+                "r",
+                "Xt",
+                "Yt",
+                "X",
+                ""
+              ],
+              "menu_index": 0,
+              "lcd_preview": "Run-Matrix (Math)\nY_",
+              "explain": "Press F1 (Y), type the slot number (e.g. 1), and open parentheses with your input value (p. 5-14)."
+            },
+            {
+              "type": "input",
+              "label": "1(value) (e.g. 1(2.5))",
+              "lcd_preview": "Run-Matrix (Math)\nY1(2.5)\n                16.75",
+              "explain": "Type 1(2.5) and press EXE to evaluate Y1 at x = 2.5 (you can also pass a list like Y1({1,2,3}); p. 5-14)."
+            }
+          ],
+          "result_state": {
+            "Ans": "Value of Y1(a) returned cleanly on Run-Matrix"
+          },
+          "hidden_registers_used": [
+            "Y1–Y20",
+            "Ans"
+          ],
+          "notes": "Passing a list such as Y1({1, 2.5, 4}) evaluates Y1 at every point in one step into ListAns."
+        }
+      ],
+      "result_state": {
+        "Expression Evaluation": "Evaluated via Alpha variables, Equation SOLVER table, or Y1(x)"
+      },
+      "hidden_registers_used": [
+        "A–Z",
+        "Y1–Y20"
+      ],
+      "notes": "You can also overwrite any X cell directly inside the Table app (MENU → 7) for ad-hoc Ask-x evaluation (p. 5-34)."
+    },
+    {
+      "task_id": "solver.function_table",
+      "prerequisites": [
+        "Table mode (MENU → 7) shares Y1–Y20 with Graph mode and supports Start/End/Step ranges, List-driven x inputs, interactive X cell editing, and optional dY/dX columns (pp. 5-32 to 5-34)."
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "MENU",
+          "lcd_preview": "MAIN MENU\n[Select Table icon 7]",
+          "explain": "Press MENU and press 7 to open the Table app (p. 5-32)."
+        },
+        {
+          "type": "key",
+          "key_id": "N7",
+          "lcd_preview": "Table Func :Y=\nY1=\nY2=\nSELECT|DELETE|TYPE|STYLE|SET|TABLE",
+          "explain": "Enter Table mode; highlight Y1 (and Y2 if needed), type your function(s) using X,θ,T, and press EXE (p. 5-32)."
+        },
+        {
+          "type": "input",
+          "label": "Y1 = f(X) EXE [, Y2 = g(X) EXE]",
+          "lcd_preview": "Table Func :Y=\nY1=3X²−2\nY2=2X+1\nSELECT|DELETE|TYPE|STYLE|SET|TABLE",
+          "explain": "Store up to 20 functions; press F1 (SELECT) to toggle which functions appear in the table (p. 5-33)."
+        }
+      ],
+      "branches": [
+        {
+          "id": "range_table",
+          "label": "Auto Range Table (F5 SET → F6 TABLE)",
+          "summary": "Configure Start, End, and Step values via F5 (SET) and press F6 (TABLE) to generate the numeric table.",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "F5",
+              "menu_label": "SET",
+              "menu_row": [
+                "SELECT",
+                "DELETE",
+                "TYPE",
+                "STYLE",
+                "SET",
+                "TABLE"
+              ],
+              "menu_index": 4,
+              "lcd_preview": "Table Setting\n Start :-3\n End   :3\n Step  :1",
+              "explain": "Press F5 (SET) to set Start, End, and Step for X (p. 5-32)."
+            },
+            {
+              "type": "input",
+              "label": "Start EXE, End EXE, Step EXE",
+              "lcd_preview": "Table Setting\n Start :-3\n End   :3\n Step  :1",
+              "explain": "Key in Start, End, and Step (EXE after each), then press EXIT (p. 5-32)."
+            },
+            {
+              "type": "key",
+              "key_id": "EXIT",
+              "lcd_preview": "Table Func :Y=\nY1=3X²−2\nSELECT|DELETE|TYPE|STYLE|SET|TABLE",
+              "explain": "Press EXIT to return to the Table relation list (p. 5-32)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F6",
+              "menu_label": "TABLE",
+              "menu_row": [
+                "SELECT",
+                "DELETE",
+                "TYPE",
+                "STYLE",
+                "SET",
+                "TABLE"
+              ],
+              "menu_index": 5,
+              "lcd_preview": "  X    Y1    Y2\n -3    25    -5\n -2    10    -3\n -1     1    -1\nFORMULA|DELETE|ROW|EDIT|GPH-CON|GPH-PLT",
+              "explain": "Press F6 (TABLE) to display the tabulated values; press F5 (GPH-CON) or F6 (GPH-PLT) to plot the table (pp. 5-33 to 5-34)."
+            }
+          ],
+          "result_state": {
+            "Table": "Auto-generated X, Y1, Y2 table over [Start, End] by Step"
+          },
+          "hidden_registers_used": [
+            "Y1–Y20"
+          ],
+          "notes": "Highlight any X cell in the table and type a new number directly + EXE to evaluate ad-hoc Ask-x inputs on the fly (p. 5-34)."
+        },
+        {
+          "id": "list_and_edit_x",
+          "label": "Custom X Values (Ask-x Edit or List Input)",
+          "summary": "Feed a custom List 1–26 of x-values via Setup → Variable: LIST, or overwrite/add rows directly in the table.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "lcd_preview": "[S] Table Func :Y=",
+              "explain": "From the Table relation list, press SHIFT MENU (SET UP) to switch X input from Range to a custom List (p. 5-33)."
+            },
+            {
+              "type": "key",
+              "key_id": "MENU",
+              "shift": "shift",
+              "function": "SET UP",
+              "lcd_preview": "Set Up (Table)\nDerivative :Off\n>Variable  :Range\nRANG|LIST",
+              "explain": "Open Table Setup and scroll ▼ to Variable (p. 5-33)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F2",
+              "menu_label": "LIST",
+              "menu_row": [
+                "RANG",
+                "LIST",
+                "",
+                "",
+                "",
+                ""
+              ],
+              "menu_index": 1,
+              "lcd_preview": "Select List (1–26)\nList Number: 1\n[Press EXE then EXIT]",
+              "explain": "Press F2 (LIST), enter the List number (e.g. 1) + EXE, then press EXIT and F6 (TABLE) to evaluate at every X in that list (p. 5-33)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F6",
+              "menu_label": "TABLE",
+              "menu_row": [
+                "SELECT",
+                "DELETE",
+                "TYPE",
+                "STYLE",
+                "SET",
+                "TABLE"
+              ],
+              "menu_index": 5,
+              "lcd_preview": "  X    Y1\n 0.5  -1.25\n 2.5  16.75\nFORMULA|DELETE|ROW|EDIT|GPH-CON|GPH-PLT",
+              "explain": "Press F6 (TABLE); use F3 (ROW) → ADD/INSERT or type directly over any X cell + EXE to test arbitrary X values (p. 5-34)."
+            }
+          ],
+          "result_state": {
+            "Table": "Custom x-values evaluated immediately"
+          },
+          "hidden_registers_used": [
+            "Y1–Y20",
+            "List 1–26 / ListAns"
+          ],
+          "notes": "Set Setup → Derivative: On before pressing F6 (TABLE) to add an automatic dY/dX derivative column (p. 5-34)."
+        }
+      ],
+      "result_state": {
+        "Table": "Numeric table generated from Range or List with interactive X editing"
+      },
+      "hidden_registers_used": [
+        "Y1–Y20"
+      ],
+      "notes": "Use F3 (TYPE) on the Table relation list to tabulate Polar (r=) or Parametric (Xt/Yt) functions as well (p. 5-34)."
+    },
+    {
+      "task_id": "solver.inequalities",
+      "prerequisites": [
+        "Graph mode (MENU → 5) natively graphs shaded inequalities Y>, Y<, Y≥, Y≤ (and X>, X<, X≥, X≤) with Intersection vs. Union shading and G-Solve corner intersections (pp. 1-36, 1-38, 5-17, 5-57)."
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "MENU",
+          "lcd_preview": "MAIN MENU\n[Select Graph icon 5]",
+          "explain": "Press MENU and press 5 to open Graph mode (p. 1-3)."
+        },
+        {
+          "type": "key",
+          "key_id": "N5",
+          "lcd_preview": "Graph Func :Y=\nY1=\nSELECT|DELETE|TYPE|TOOL|MODIFY|DRAW",
+          "explain": "Open the Graph relation list (p. 5-14)."
+        }
+      ],
+      "branches": [
+        {
+          "id": "enter_ineq_graph",
+          "label": "Plot Shaded Inequalities (TYPE → ▷ → Y>, Y<, Y≥, Y≤)",
+          "summary": "Switch the relation type to an inequality, enter the boundary expression(s), and draw the shaded feasible region.",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "F3",
+              "menu_label": "TYPE",
+              "menu_row": [
+                "SELECT",
+                "DELETE",
+                "TYPE",
+                "TOOL",
+                "MODIFY",
+                "DRAW"
+              ],
+              "menu_index": 2,
+              "lcd_preview": "Graph Func\nY= | r= | Param | X= | CONVERT | ▷",
+              "explain": "Press F3 (TYPE) to change the function/inequality relation type (p. 5-17)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F6",
+              "menu_label": "▷",
+              "menu_row": [
+                "Y=",
+                "r=",
+                "Param",
+                "X=",
+                "CONVERT",
+                "▷"
+              ],
+              "menu_index": 5,
+              "lcd_preview": "Graph Func\nY> | Y< | Y≥ | Y≤ |   | ▷",
+              "explain": "Press F6 (▷) to reveal Y>, Y<, Y≥, Y≤ (press F6 ▷ again for vertical X>, X<, X≥, X≤ inequalities; p. 1-36)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F4",
+              "menu_label": "Y≤",
+              "menu_row": [
+                "Y>",
+                "Y<",
+                "Y≥",
+                "Y≤",
+                "",
+                "▷"
+              ],
+              "menu_index": 3,
+              "lcd_preview": "Graph Func :Y≤\nY1≤_",
+              "explain": "Select F1 (Y>), F2 (Y<), F3 (Y≥), or F4 (Y≤) (strict >/< draw dashed boundaries; ≥/≤ draw solid lines; p. 1-36)."
+            },
+            {
+              "type": "input",
+              "label": "boundary expr (e.g. 6−X EXE, Y2≤8−2X EXE)",
+              "lcd_preview": "Graph Func\nY1≤6−X\nY2≤8−2X\nSELECT|DELETE|TYPE|TOOL|MODIFY|DRAW",
+              "explain": "Enter each inequality expression and press EXE (to convert an existing Y= line to an inequality, use F3 TYPE → F5 CONVERT; p. 5-17)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F6",
+              "menu_label": "DRAW",
+              "menu_row": [
+                "SELECT",
+                "DELETE",
+                "TYPE",
+                "TOOL",
+                "MODIFY",
+                "DRAW"
+              ],
+              "menu_index": 5,
+              "lcd_preview": "[Shaded feasible region\n with boundary lines]",
+              "explain": "Press F6 (DRAW) to plot the shaded region; press SHIFT F5 (G-Solv) → F5 (INTSECT) to inspect exact boundary intersections (pp. 5-56 to 5-57)."
+            }
+          ],
+          "result_state": {
+            "Graph": "Shaded inequality region plotted with G-Solve intersection support"
+          },
+          "hidden_registers_used": [
+            "Y1–Y20"
+          ],
+          "notes": "For 1D polynomial inequalities (e.g. ax²+bx+c ≥ 0), plot Y1 ≥ ax²+bx+c or find roots with Equation → POLY and inspect sign intervals."
+        },
+        {
+          "id": "intsect_vs_union",
+          "label": "Choose Intersection vs. Union Shading (SET UP → Ineq Type)",
+          "summary": "Configure Graph Setup → Ineq Type so overlapping inequalities shade only their common feasible region (Intsect) or all regions (Union).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "lcd_preview": "[S] Graph Func",
+              "explain": "From Graph mode, press SHIFT MENU (SET UP) to open Graph Setup (p. 1-38)."
+            },
+            {
+              "type": "key",
+              "key_id": "MENU",
+              "shift": "shift",
+              "function": "SET UP",
+              "lcd_preview": "Set Up (Graph)\n>Ineq Type   :Intsect\nIntsect | Union",
+              "explain": "Scroll ▼ to Ineq Type on the Graph Setup screen (p. 1-38)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F1",
+              "menu_label": "Intsect",
+              "menu_row": [
+                "Intsect",
+                "Union",
+                "",
+                "",
+                "",
+                ""
+              ],
+              "menu_index": 0,
+              "lcd_preview": "Set Up (Graph)\n>Ineq Type   :Intsect\n[Only common feasible region shaded]",
+              "explain": "Press F1 (Intsect) to shade only where all inequalities hold simultaneously (ideal for linear programming), or F2 (Union) to shade every inequality individually, then EXIT and F6 (DRAW) (p. 1-38)."
+            }
+          ],
+          "result_state": {
+            "Ineq Type": "Intersection or Union shading applied on redraw"
+          },
+          "hidden_registers_used": [
+            "Y1–Y20"
+          ],
+          "notes": "Intsect mode makes multi-constraint feasible regions immediately readable without overlapping color clutter (p. 1-38)."
+        }
+      ],
+      "result_state": {
+        "Inequalities": "Shaded 2D inequalities plotted with Intersection/Union control"
+      },
+      "hidden_registers_used": [
+        "Y1–Y20"
+      ],
+      "notes": "Unlike Casio's non-graphing ClassWiz calculators, the fx-CG50 solves inequalities visually in Graph mode rather than a separate Inequality text app."
+    }
+  ]
+}

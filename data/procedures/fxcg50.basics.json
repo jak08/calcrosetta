@@ -1,0 +1,754 @@
+{
+  "pack_id": "fxcg50.basics",
+  "calculator_id": "fxcg50",
+  "topic": "Run-Matrix History, Ans, Clipboard, Display/Angle Setup, Alpha Variables, Function Memory & Memory Manager",
+  "manual_reference": "Casio fx-CG50 Software Version 3.70/3.80 User's Guide: Ch. 1 Basic Operation (pp. 1-3 to 1-38), Ch. 2 Manual Calculations (pp. 2-1 to 2-13), Ch. 11 Memory Manager (p. 11-1), Ch. 12 System Manager (p. 12-5)",
+  "procedures": [
+    {
+      "task_id": "basics.stack_manipulation",
+      "prerequisites": [
+        "Open Run-Matrix from the Main Menu (MENU → 1). Math Input/Output keeps a 30-entry History; Line mode uses Multi-Replay (User's Guide, pp. 1-9 to 1-12, 1-24)."
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "math_history",
+          "label": "History Recall & Live Edit (▲ / ▼)",
+          "summary": "Scroll up through up to 30 prior Math-mode expressions, edit a past line, and press EXE to recalculate the chain.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "UP",
+              "lcd_preview": "Run-Matrix (Math / Deg)\n1+2                 3\nAns×2               6\n[▲ highlights 1+2]",
+              "explain": "Press ▲ in Run-Matrix to scroll up into calculation History (or Multi-Replay after AC/ON in Line mode; pp. 1-10, 1-24)."
+            },
+            {
+              "type": "key",
+              "key_id": "LEFT",
+              "lcd_preview": "Run-Matrix (Math / Deg)\n1+2|\nAns×2               6",
+              "explain": "Use ◄ / ► to position the cursor inside the recalled expression (use DEL or SHIFT DEL INS to edit; p. 1-24)."
+            },
+            {
+              "type": "key",
+              "key_id": "EXE",
+              "lcd_preview": "Run-Matrix (Math / Deg)\n1+3                 4\nAns×2               8",
+              "explain": "Press EXE to re-evaluate the edited expression; in Math mode, downstream Ans lines recalculate automatically (p. 1-24)."
+            }
+          ],
+          "result_state": {
+            "History": "Up to 30 expression/result pairs retained in Math mode"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "In Line input/output mode, pressing ► places the cursor at the start of the last line and ◄ places it at the end (p. 1-9)."
+        },
+        {
+          "id": "ans_continuous",
+          "label": "Answer Memory & Continuous Calc (SHIFT Ans)",
+          "summary": "Recall the previous result with SHIFT (−) (Ans) or press any operator (+, −, ×, ÷) directly to chain onto Ans.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "lcd_preview": "[S] Run-Matrix (Math)\n789−_",
+              "explain": "Press yellow SHIFT to access the Ans legend above (−) (p. 2-11)."
+            },
+            {
+              "type": "key",
+              "key_id": "NEG",
+              "shift": "shift",
+              "function": "Ans",
+              "lcd_preview": "Run-Matrix (Math)\n789−Ans_",
+              "explain": "Press (−) to insert Ans (holds the latest 15-digit result even after AC/ON or power-off; p. 2-11)."
+            },
+            {
+              "type": "key",
+              "key_id": "EXE",
+              "lcd_preview": "Run-Matrix (Math)\n789−Ans\n                  210",
+              "explain": "Press EXE to compute the result and update Ans (p. 2-11)."
+            }
+          ],
+          "result_state": {
+            "Ans": "Updated with the latest evaluated result"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "Pressing +, −, ×, ÷, x², or ^ immediately after EXE automatically prepends Ans for continuous calculations (p. 2-11)."
+        },
+        {
+          "id": "clip_paste_undo",
+          "label": "Copy/Paste Clipboard & UNDO (CLIP / PASTE / UNDO)",
+          "summary": "Highlight any expression range with SHIFT 8 (CLIP), copy via F1, paste via SHIFT 9 (PASTE), or undo an edit with ALPHA DEL.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "lcd_preview": "[S] Run-Matrix\n2×sin(45)+3_",
+              "explain": "Move the cursor to the start or end of the sub-expression, then press SHIFT (p. 1-11)."
+            },
+            {
+              "type": "key",
+              "key_id": "N8",
+              "shift": "shift",
+              "function": "CLIP",
+              "lcd_preview": "[CLIP] Run-Matrix\n2×[sin(45)]+3\nCOPY | CUT",
+              "explain": "Press 8 (CLIP) and sweep ◄ / ► over the characters you want to copy or cut (p. 1-11)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F1",
+              "menu_label": "COPY",
+              "menu_row": [
+                "COPY",
+                "CUT",
+                "",
+                "",
+                "",
+                ""
+              ],
+              "menu_index": 0,
+              "lcd_preview": "Run-Matrix\n2×sin(45)+3\n[Copied to Clipboard]",
+              "explain": "Press F1 (COPY) to copy the selection to the clipboard (or F2 CUT; p. 1-11)."
+            },
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "lcd_preview": "[S] Run-Matrix\n5+_",
+              "explain": "Move the cursor to the target spot and press SHIFT (p. 1-12)."
+            },
+            {
+              "type": "key",
+              "key_id": "N9",
+              "shift": "shift",
+              "function": "PASTE",
+              "lcd_preview": "Run-Matrix\n5+sin(45)_",
+              "explain": "Press 9 (PASTE) to insert the clipboard text; press ALPHA DEL (UNDO) if you need to revert an edit (pp. 1-12, 1-22)."
+            }
+          ],
+          "result_state": {
+            "Clipboard": "Reusable across Run-Matrix, Graph, Table, and Program editors"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "Press ALPHA DEL (UNDO) right after an accidental deletion or paste to restore the prior edit line (p. 1-22)."
+        }
+      ],
+      "result_state": {
+        "History / Ans": "30-entry Math History, persistent Ans, and system-wide CLIP/PASTE"
+      },
+      "hidden_registers_used": [
+        "Ans"
+      ],
+      "notes": "Unlike RPN calculators with a 4-level stack, the fx-CG50 pairs Natural Textbook History with persistent Ans and full Clipboard copy/paste."
+    },
+    {
+      "task_id": "basics.display_formats",
+      "prerequisites": [
+        "In Run-Matrix (MENU → 1), open Setup via SHIFT MENU (SET UP) to configure Input/Output, Display rounding, Engineering mode, and Fraction format (pp. 1-35 to 1-36, 2-12 to 2-13)."
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "lcd_preview": "[S] Run-Matrix (Math)",
+          "explain": "Press yellow SHIFT to access SET UP above MENU (p. 1-35)."
+        },
+        {
+          "type": "key",
+          "key_id": "MENU",
+          "shift": "shift",
+          "function": "SET UP",
+          "lcd_preview": "Set Up\nInput/Output :Math\nMode         :Comp\nFrac Result  :d/c\nAngle        :Deg\nDisplay      :Norm1",
+          "explain": "Press MENU (SET UP) to open the active mode's Setup screen (p. 1-35)."
+        }
+      ],
+      "branches": [
+        {
+          "id": "fix_sci_norm",
+          "label": "Fix / Sci / Norm 1 & 2",
+          "summary": "Scroll to Display and select F1 (Fix n), F2 (Sci n), or F3 (Norm 1/2).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "DOWN",
+              "lcd_preview": "Set Up\n>Display     :Norm1\nFix | Sci | Norm | Eng",
+              "explain": "Use ▼ to highlight Display on the Setup screen (p. 2-12)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F1",
+              "menu_label": "Fix",
+              "menu_row": [
+                "Fix",
+                "Sci",
+                "Norm",
+                "Eng",
+                "",
+                ""
+              ],
+              "menu_index": 0,
+              "lcd_preview": "Set Up\nDisplay      :Fix _\n[Enter n = 0..9]",
+              "explain": "Press F1 (Fix) for fixed decimals, F2 (Sci) for significant digits (0 = 10 digits), or F3 (Norm) to toggle Norm1/Norm2 (pp. 2-12 to 2-13)."
+            },
+            {
+              "type": "input",
+              "label": "n (0–9)",
+              "lcd_preview": "Set Up\nDisplay      :Fix 2",
+              "explain": "Enter the digit count n (0–9) and press EXE to confirm (not required for Norm; p. 2-12)."
+            },
+            {
+              "type": "key",
+              "key_id": "EXIT",
+              "lcd_preview": "Run-Matrix (Math / Fix2)\n_",
+              "explain": "Press EXIT to return to Run-Matrix with the new rounding active (p. 1-35)."
+            }
+          ],
+          "result_state": {
+            "Display": "Fix n, Sci n, or Norm 1/2 active in status bar"
+          },
+          "hidden_registers_used": [],
+          "notes": "Norm 1 uses scientific notation for |x| < 10⁻² or |x| ≥ 10¹⁰; Norm 2 uses |x| < 10⁻⁹ or |x| ≥ 10¹⁰ (p. 2-13)."
+        },
+        {
+          "id": "eng_mode",
+          "label": "Engineering Mode & Metric Prefixes (Eng / ENG-SYM)",
+          "summary": "Toggle Engineering prefix display (/E) in Setup, or shift exponents by ±3 with OPTN → ENG-SYM.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "DOWN",
+              "lcd_preview": "Set Up\n>Display     :Norm1\nFix | Sci | Norm | Eng",
+              "explain": "Scroll down to Display on the Setup screen (p. 2-13)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F4",
+              "menu_label": "Eng",
+              "menu_row": [
+                "Fix",
+                "Sci",
+                "Norm",
+                "Eng",
+                "",
+                ""
+              ],
+              "menu_index": 3,
+              "lcd_preview": "Set Up\nDisplay      :Norm1/E\n[Status bar shows /E]",
+              "explain": "Press F4 (Eng) to toggle Engineering display mode (auto-formats 2000 as 2k, 0.005 as 5m; p. 2-13)."
+            },
+            {
+              "type": "key",
+              "key_id": "EXIT",
+              "lcd_preview": "Run-Matrix (Math / Norm1/E)\n2000 → 2k",
+              "explain": "Press EXIT; you can also type prefixes (m, μ, n, p, k, M, G) or shift by ×10±3 via OPTN → F6 (▷) → F6 (▷) → F1 (ENG-SYM) (pp. 2-15, 2-23)."
+            }
+          ],
+          "result_state": {
+            "Display": "Engineering notation (/E) enabled with SI prefix symbols (f through E)"
+          },
+          "hidden_registers_used": [],
+          "notes": "After any result, OPTN → ▷ → ▷ → ENG-SYM → ▷ → ▷ gives F2 (◄ENG) and F3 (ENG►) to shift the decimal by 3 places (p. 2-23)."
+        },
+        {
+          "id": "math_line_sd",
+          "label": "Math/Line I/O & Exact ↔ Decimal (S⇔D)",
+          "summary": "Switch between Natural Textbook (Math) and single-line (Line) display in Setup, and toggle exact/decimal results with S⇔D.",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "F1",
+              "menu_label": "Math",
+              "menu_row": [
+                "Math",
+                "Line",
+                "",
+                "",
+                "",
+                ""
+              ],
+              "menu_index": 0,
+              "lcd_preview": "Set Up\n>Input/Output :Math\nMath | Line",
+              "explain": "At the top Input/Output row, press F1 (Math) for 2D textbook fractions/radicals or F2 (Line) for single-line input (p. 1-35)."
+            },
+            {
+              "type": "key",
+              "key_id": "EXIT",
+              "lcd_preview": "Run-Matrix (Math)\n√(8)\n                 2√2",
+              "explain": "Press EXIT to return to Run-Matrix (p. 1-35)."
+            },
+            {
+              "type": "key",
+              "key_id": "SD",
+              "lcd_preview": "Run-Matrix (Math)\n√(8)\n         2.828427125",
+              "explain": "Press S⇔D after any exact fraction, π, or radical result to toggle between Standard (exact) and Decimal display (p. 1-25)."
+            }
+          ],
+          "result_state": {
+            "I/O & Output": "Math/Line mode set; S⇔D toggles exact vs. decimal anytime"
+          },
+          "hidden_registers_used": [],
+          "notes": "Press SHIFT S⇔D (a b/c ⇔ d/c) to toggle a displayed fraction between mixed and improper form (p. 2-23)."
+        }
+      ],
+      "result_state": {
+        "Setup": "Display format, Engineering /E, and Math/Line I/O configured"
+      },
+      "hidden_registers_used": [],
+      "notes": "Internal precision is always 15-digit mantissa regardless of Fix/Sci display rounding; use OPTN → ▷ → NUMERIC → Rnd to round internally (p. 2-1)."
+    },
+    {
+      "task_id": "basics.angle_modes",
+      "prerequisites": [
+        "Check the top status bar in Run-Matrix for Deg, Rad, or Gra (User's Guide, pp. 1-5, 1-36, 2-12, 2-15)."
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "setup_angle",
+          "label": "Change Default Angle Unit (SET UP → Angle)",
+          "summary": "Switch the global angle unit between Degrees (Deg), Radians (Rad), and Grads (Gra) in Setup.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "lcd_preview": "[S] Run-Matrix (Math / Deg)",
+              "explain": "Press yellow SHIFT to open Setup (p. 1-35)."
+            },
+            {
+              "type": "key",
+              "key_id": "MENU",
+              "shift": "shift",
+              "function": "SET UP",
+              "lcd_preview": "Set Up\nInput/Output :Math\nMode         :Comp\nAngle        :Deg",
+              "explain": "Press MENU (SET UP) to open the Setup menu (p. 2-12)."
+            },
+            {
+              "type": "key",
+              "key_id": "DOWN",
+              "lcd_preview": "Set Up\n>Angle       :Deg\nDeg | Rad | Gra",
+              "explain": "Press ▼ until Angle is highlighted (p. 2-12)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F2",
+              "menu_label": "Rad",
+              "menu_row": [
+                "Deg",
+                "Rad",
+                "Gra",
+                "",
+                "",
+                ""
+              ],
+              "menu_index": 1,
+              "lcd_preview": "Set Up\n>Angle       :Rad\nDeg | Rad | Gra",
+              "explain": "Press F1 (Deg), F2 (Rad), or F3 (Gra) to set the default angle unit (p. 2-12)."
+            },
+            {
+              "type": "key",
+              "key_id": "EXIT",
+              "lcd_preview": "Run-Matrix (Math / Rad)\n_",
+              "explain": "Press EXIT to return to Run-Matrix; the top status bar reflects Rad (p. 2-12)."
+            }
+          ],
+          "result_state": {
+            "Angle": "Global angle mode switched to Deg, Rad, or Gra"
+          },
+          "hidden_registers_used": [],
+          "notes": "Always set Angle to Rad when computing trigonometric derivatives or integrals (pp. 2-29, 2-32)."
+        },
+        {
+          "id": "override_unit",
+          "label": "Per-Value Angle Override (OPTN → ANGLE → ° / r / g)",
+          "summary": "Append °, r, or g to a single angle value to override the current global angle mode without changing Setup.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "angle value (e.g. π/6)",
+              "lcd_preview": "Run-Matrix (Math / Deg)\nsin(π/6_",
+              "explain": "Type the angle expression inside your trig function or standalone (p. 2-15)."
+            },
+            {
+              "type": "key",
+              "key_id": "OPTN",
+              "lcd_preview": "Run-Matrix (Math / Deg)\nsin(π/6_\nLIST|MAT/VCT|COMPLEX|CALC|STAT|▷",
+              "explain": "Press OPTN to open the Run-Matrix option soft menu (p. 1-30)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F6",
+              "menu_label": "▷",
+              "menu_row": [
+                "LIST",
+                "MAT/VCT",
+                "COMPLEX",
+                "CALC",
+                "STAT",
+                "▷"
+              ],
+              "menu_index": 5,
+              "lcd_preview": "Run-Matrix (Math / Deg)\nsin(π/6_\nCONVERT|HYPERBL|PROB|NUMERIC|ANGLE|▷",
+              "explain": "Press F6 (▷) to advance to the second OPTN soft-menu page (p. 2-15)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F5",
+              "menu_label": "ANGLE",
+              "menu_row": [
+                "CONVERT",
+                "HYPERBL",
+                "PROB",
+                "NUMERIC",
+                "ANGLE",
+                "▷"
+              ],
+              "menu_index": 4,
+              "lcd_preview": "Run-Matrix (Math / Deg)\nsin(π/6_\n° | r | g | °'\" | °'\" | ▷",
+              "explain": "Press F5 (ANGLE) to display angle unit override symbols (p. 2-15)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F2",
+              "menu_label": "r",
+              "menu_row": [
+                "°",
+                "r",
+                "g",
+                "°'\"",
+                "°'\"",
+                "▷"
+              ],
+              "menu_index": 1,
+              "lcd_preview": "Run-Matrix (Math / Deg)\nsin((π/6)ʳ)\n                  0.5",
+              "explain": "Press F1 (°), F2 (r), or F3 (g) to tag the value, close parentheses, and press EXE (p. 2-15)."
+            }
+          ],
+          "result_state": {
+            "Result": "Angle evaluated in tagged unit while preserving global Setup"
+          },
+          "hidden_registers_used": [],
+          "notes": "Typing a value followed by F2 (r) in Deg mode directly converts radians into degrees on EXE (p. 2-15)."
+        }
+      ],
+      "result_state": {
+        "Angle Mode": "Configured globally via SET UP or overridden per value via OPTN → ANGLE"
+      },
+      "hidden_registers_used": [],
+      "notes": "Global Angle applies across Run-Matrix, Graph, Table, Complex (r∠θ), and Vector Angle() calculations."
+    },
+    {
+      "task_id": "basics.storage_recall_arithmetic",
+      "prerequisites": [
+        "Run-Matrix (MENU → 1) has 28 persistent Alpha variables: A–Z plus r and θ (X and x map to the same variable; pp. 2-7 to 2-10)."
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "store_recall_vars",
+          "label": "Store & Recall Alpha Variables (→ ALPHA A..Z)",
+          "summary": "Assign any value or expression result to A–Z, r, or θ with the → key and recall it in subsequent expressions.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "value (e.g. 193.2)",
+              "lcd_preview": "Run-Matrix (Math)\n193.2_",
+              "explain": "Enter the number or expression you want to store (p. 2-7)."
+            },
+            {
+              "type": "key",
+              "key_id": "STORE",
+              "lcd_preview": "Run-Matrix (Math)\n193.2→_",
+              "explain": "Press → (assignment arrow) to specify the destination variable (p. 2-8)."
+            },
+            {
+              "type": "key",
+              "key_id": "ALPHA",
+              "lcd_preview": "[A] Run-Matrix (Math)\n193.2→_",
+              "explain": "Press red ALPHA to select an alphabetic variable letter (p. 2-8)."
+            },
+            {
+              "type": "key",
+              "key_id": "X_THETA_T",
+              "shift": "alpha",
+              "function": "A",
+              "lcd_preview": "Run-Matrix (Math)\n193.2→A_",
+              "explain": "Press the target letter key (here A on X,θ,T; p. 2-8)."
+            },
+            {
+              "type": "key",
+              "key_id": "EXE",
+              "lcd_preview": "Run-Matrix (Math)\n193.2→A\n                193.2",
+              "explain": "Press EXE to store 193.2 in A; recall it anytime via ALPHA A (p. 2-7)."
+            }
+          ],
+          "result_state": {
+            "A–Z, r, θ": "Stored value retained across power-off"
+          },
+          "hidden_registers_used": [
+            "A–Z"
+          ],
+          "notes": "In Math mode, storing to a variable also updates Ans; in Line mode, Ans is left unchanged (p. 2-11)."
+        },
+        {
+          "id": "update_variable",
+          "label": "Update / Accumulate Variable (A + k → A)",
+          "summary": "Perform register arithmetic by recalling the variable, applying +, −, ×, or ÷, and assigning back with →.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "ALPHA",
+              "lcd_preview": "[A] Run-Matrix (Math)\n_",
+              "explain": "Press ALPHA to recall the variable you want to update (p. 2-8)."
+            },
+            {
+              "type": "key",
+              "key_id": "X_THETA_T",
+              "shift": "alpha",
+              "function": "A",
+              "lcd_preview": "Run-Matrix (Math)\nA_",
+              "explain": "Press the variable key (e.g. A; p. 2-8)."
+            },
+            {
+              "type": "key",
+              "key_id": "ADD",
+              "lcd_preview": "Run-Matrix (Math)\nA+_",
+              "explain": "Press the desired operator (+, −, ×, or ÷; p. 2-8)."
+            },
+            {
+              "type": "input",
+              "label": "delta (e.g. 456)",
+              "lcd_preview": "Run-Matrix (Math)\nA+456_",
+              "explain": "Enter the operand to combine with the stored value (p. 2-8)."
+            },
+            {
+              "type": "key",
+              "key_id": "STORE",
+              "lcd_preview": "Run-Matrix (Math)\nA+456→_",
+              "explain": "Press → to write the updated result back into the variable (or another variable such as B; p. 2-8)."
+            },
+            {
+              "type": "key",
+              "key_id": "ALPHA",
+              "lcd_preview": "[A] Run-Matrix (Math)\nA+456→_",
+              "explain": "Press ALPHA followed by the destination letter, then EXE (p. 2-8)."
+            },
+            {
+              "type": "key",
+              "key_id": "X_THETA_T",
+              "shift": "alpha",
+              "function": "A",
+              "lcd_preview": "Run-Matrix (Math)\nA+456→A\n                649.2",
+              "explain": "Press the target variable key and EXE to overwrite A with the new sum (p. 2-8)."
+            }
+          ],
+          "result_state": {
+            "A": "Updated in place (A ← A + delta)"
+          },
+          "hidden_registers_used": [
+            "A–Z"
+          ],
+          "notes": "To clear or initialize multiple variables at once, use 0 → A~Z (insert ~ from SHIFT 4 CATALOG; p. 2-8)."
+        },
+        {
+          "id": "func_memory",
+          "label": "Store & Recall Reusable Formulas (FUNCMEM, Line Mode)",
+          "summary": "In Line I/O mode, save frequently used multi-variable expressions in Function Memory (fn1–fn20) via OPTN → FUNCMEM.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "formula (e.g. (A+B)(A−B))",
+              "lcd_preview": "Run-Matrix (Line)\n(A+B)(A−B)_",
+              "explain": "With Setup Input/Output set to Line, type the expression to save (FUNCMEM is hidden in Math mode; pp. 1-30, 2-9)."
+            },
+            {
+              "type": "key",
+              "key_id": "OPTN",
+              "lcd_preview": "Run-Matrix (Line)\n(A+B)(A−B)_\nLIST|MAT/VCT|COMPLEX|CALC|STAT|▷",
+              "explain": "Press OPTN, then press F6 (▷) twice to reach page 3 (p. 2-9)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F6",
+              "menu_label": "▷",
+              "menu_row": [
+                "LIST",
+                "MAT/VCT",
+                "COMPLEX",
+                "CALC",
+                "STAT",
+                "▷"
+              ],
+              "menu_index": 5,
+              "lcd_preview": "Run-Matrix (Line)\n(A+B)(A−B)_\nCONVERT|HYPERBL|PROB|NUMERIC|ANGLE|▷",
+              "explain": "Press F6 (▷) once to page 2 (p. 2-9)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F6",
+              "menu_label": "▷",
+              "menu_row": [
+                "CONVERT",
+                "HYPERBL",
+                "PROB",
+                "NUMERIC",
+                "ANGLE",
+                "▷"
+              ],
+              "menu_index": 5,
+              "lcd_preview": "Run-Matrix (Line)\n(A+B)(A−B)_\nENG-SYM|PICTURE|FUNCMEM|LOGIC|CAPTURE|▷",
+              "explain": "Press F6 (▷) a second time to reveal FUNCMEM (p. 2-9)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F3",
+              "menu_label": "FUNCMEM",
+              "menu_row": [
+                "ENG-SYM",
+                "PICTURE",
+                "FUNCMEM",
+                "LOGIC",
+                "CAPTURE",
+                "▷"
+              ],
+              "menu_index": 2,
+              "lcd_preview": "Run-Matrix (Line)\n(A+B)(A−B)_\nSTORE|RECALL|fn|SEE",
+              "explain": "Press F3 (FUNCMEM), then F1 (STORE) + slot number (1–20) + EXE to save; use F2 (RECALL) or F3 (fn) to reuse (pp. 2-9 to 2-10)."
+            }
+          ],
+          "result_state": {
+            "FUNCMEM": "Expression saved to fn1..fn20 for instant recall"
+          },
+          "hidden_registers_used": [
+            "A–Z"
+          ],
+          "notes": "For Math-mode persistent formulas, store expressions in Y1–Y20 (Graph/Table) or Equation → SOLVER (p. 2-9)."
+        }
+      ],
+      "result_state": {
+        "Variables": "28 persistent Alpha registers (A–Z, r, θ) plus Function Memory slots"
+      },
+      "hidden_registers_used": [
+        "A–Z",
+        "r, θ"
+      ],
+      "notes": "Variables X (ALPHA +) and x (X,θ,T) share the exact same memory location (p. 2-8)."
+    },
+    {
+      "task_id": "basics.memory_allocation",
+      "prerequisites": [
+        "The fx-CG50 separates volatile RAM (Main Memory, ~61 KB) from 16 MB Flash (Storage Memory). Use Memory (F) to inspect/backup and System (G) to reset (pp. 11-1, 12-5)."
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "memory_manager",
+          "label": "Inspect Main & Flash Memory (MENU → Memory)",
+          "summary": "Check free bytes in Main Memory and Storage Memory, delete unused items, or back up Main Memory to Flash.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "MENU",
+              "lcd_preview": "MAIN MENU\n[Select Memory icon F]",
+              "explain": "Press MENU to open the Main Menu icon grid (p. 11-1)."
+            },
+            {
+              "type": "key",
+              "key_id": "TAN",
+              "shift": "alpha",
+              "function": "F",
+              "lcd_preview": "Memory Manager\nF1:Main Memory\nF2:Storage Memory\nF3:Backup  F4:Optimization\nMAIN|STRGMEM|BACKUP|OPT",
+              "explain": "Press TAN (icon shortcut F, or scroll to Memory and press EXE) to open Memory Manager (pp. 1-4, 11-1)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F1",
+              "menu_label": "MAIN",
+              "menu_row": [
+                "MAIN",
+                "STRGMEM",
+                "BACKUP",
+                "OPT",
+                "",
+                ""
+              ],
+              "menu_index": 0,
+              "lcd_preview": "Main Memory   61440 Bytes Free\n>ALPHA MEM    ...\n LIST / MAT / PRGM\nSELECT|SEARCH|DEL",
+              "explain": "Press F1 (MAIN) to inspect/delete variables, lists, matrices, or programs—or press F2 (STRGMEM) for 16 MB flash files and F3 (BACKUP) to snapshot RAM (p. 11-1)."
+            }
+          ],
+          "result_state": {
+            "Memory": "Main Memory and Storage Memory usage displayed"
+          },
+          "hidden_registers_used": [],
+          "notes": "Main Memory holds variables, matrices, lists, graphs, and Casio Basic programs; Storage Memory holds eActivities, Python scripts, and backups (p. 11-1)."
+        },
+        {
+          "id": "system_reset",
+          "label": "Reset Setup or Clear Memory (MENU → System → RESET)",
+          "summary": "Initialize Setup defaults, clear Main Memory, or perform a full reset from the System Manager.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "MENU",
+              "lcd_preview": "MAIN MENU\n[Select System icon G]",
+              "explain": "Press MENU to open the Main Menu (p. 12-1)."
+            },
+            {
+              "type": "key",
+              "key_id": "FRAC",
+              "shift": "alpha",
+              "function": "G",
+              "lcd_preview": "System Manager\nF1:Display  F2:Power\nF3:Language F4:Version\nF5:Reset    F6:OS Update",
+              "explain": "Press □/□ (icon shortcut G, or scroll to System and press EXE) to open System Manager (pp. 1-4, 12-1)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F5",
+              "menu_label": "RESET",
+              "menu_row": [
+                "DISP",
+                "POWER",
+                "LANG",
+                "VER",
+                "RESET",
+                "▷"
+              ],
+              "menu_index": 4,
+              "lcd_preview": "Reset\nF1:Setup Data\nF2:Main Memories\nF3:Add-In  F4:Storage Mem\nSETUP|MAIN|ADD-IN|STRGMEM|A&S|▷",
+              "explain": "Press F5 (RESET) to choose what to clear (p. 12-5)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F2",
+              "menu_label": "MAIN",
+              "menu_row": [
+                "SETUP",
+                "MAIN",
+                "ADD-IN",
+                "STRGMEM",
+                "A&S",
+                "▷"
+              ],
+              "menu_index": 1,
+              "lcd_preview": "Reset Main Memories?\nYes : [F1]\nNo  : [F6]\nYes |   |   |   |   | No",
+              "explain": "Press F1 (SETUP) to restore defaults only, F2 (MAIN) to wipe RAM variables/programs, or F6 (▷) → F2 (ALL) for a complete wipe, then confirm with F1 (Yes) (p. 12-5)."
+            }
+          ],
+          "result_state": {
+            "System": "Selected memory area cleanly initialized"
+          },
+          "hidden_registers_used": [],
+          "notes": "Deleting Main Memory (F2) preserves Storage Memory files, Python scripts, and saved backups (p. 12-5)."
+        }
+      ],
+      "result_state": {
+        "Memory Manager": "RAM & Flash inspected, backed up, or reset cleanly"
+      },
+      "hidden_registers_used": [],
+      "notes": "Before exams or major cleanups, use Memory Manager F3 (BACKUP) to save Main Memory to Flash (p. 11-1)."
+    }
+  ]
+}

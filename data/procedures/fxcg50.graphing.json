@@ -1,0 +1,423 @@
+{
+  "pack_id": "fxcg50.graphing",
+  "calculator_id": "fxcg50",
+  "topic": "2D Function Graphing & G-Solve, Polar/Parametric/Conic Graphs & Interactive 3D Surface Plotting",
+  "manual_reference": "Casio fx-CG50 Software Version 3.70/3.80 User's Guide: Ch. 5 Graphing (pp. 5-1 to 5-17, 5-50 to 5-57), Ch. 16 3D Graph Function (pp. 16-1 to 16-14)",
+  "procedures": [
+    {
+      "task_id": "graphing.plot_2d",
+      "prerequisites": [
+        "Open Graph mode (MENU → 5). Store up to 20 functions in Y1–Y20, configure V-Window (SHIFT F3) or Zoom (SHIFT F2), draw (F6), and analyze via Trace (SHIFT F1) or G-Solv (SHIFT F5) (pp. 5-5 to 5-17, 5-54 to 5-57)."
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "MENU",
+          "lcd_preview": "MAIN MENU\n[Select Graph icon 5]",
+          "explain": "Press MENU and press 5 to open Graph mode (p. 1-3)."
+        },
+        {
+          "type": "key",
+          "key_id": "N5",
+          "lcd_preview": "Graph Func :Y=\nY1=\nY2=\nSELECT|DELETE|TYPE|TOOL|MODIFY|DRAW",
+          "explain": "Highlight Y1 (ensure Type is Y= via F3 TYPE → F1 Y=; p. 5-14)."
+        },
+        {
+          "type": "input",
+          "label": "f(X) using X,θ,T + EXE (e.g. X³−4X)",
+          "lcd_preview": "Graph Func :Y=\nY1=X³−4X\nSELECT|DELETE|TYPE|TOOL|MODIFY|DRAW",
+          "explain": "Type your function with X,θ,T and press EXE (use F1 SELECT to toggle graphs on/off, or SHIFT 5 FORMAT to change line color/style; pp. 5-15 to 5-16)."
+        }
+      ],
+      "branches": [
+        {
+          "id": "vwin_draw_trace",
+          "label": "Set V-Window, Draw & Trace (SHIFT F3 → F6 DRAW → Trace)",
+          "summary": "Choose Initial/Trig/Standard viewing bounds in V-Window, draw the graph with F6, and trace coordinates with SHIFT F1.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "lcd_preview": "[S] Graph Func :Y=\nY1=X³−4X",
+              "explain": "Press SHIFT F3 (V-Window) to configure Xmin/Xmax and Ymin/Ymax (p. 5-5)."
+            },
+            {
+              "type": "key",
+              "key_id": "F3",
+              "shift": "shift",
+              "function": "V-Window",
+              "lcd_preview": "View Window\n Xmin :-6.3   Xmax :6.3\n Ymin :-3.1   Ymax :3.1\nINIT|TRIG|STD|STO|RCL",
+              "explain": "Enter custom bounds or press F1 (INIT), F2 (TRIG), or F3 (STD for [−10,10]), then press EXIT (p. 5-5)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F6",
+              "menu_label": "DRAW",
+              "menu_row": [
+                "SELECT",
+                "DELETE",
+                "TYPE",
+                "TOOL",
+                "MODIFY",
+                "DRAW"
+              ],
+              "menu_index": 5,
+              "lcd_preview": "[Color 2D graph of Y1=X³−4X\n drawn on axes]",
+              "explain": "Press F6 (DRAW) to plot (use SHIFT F2 Zoom → F5 AUTO for automatic Y-scaling, or SHIFT F1 Trace + ◄/► to trace coordinates; pp. 5-8, 5-54)."
+            }
+          ],
+          "result_state": {
+            "Graph": "2D function plotted with custom or preset V-Window"
+          },
+          "hidden_registers_used": [
+            "Y1–Y20"
+          ],
+          "notes": "Set Setup → Derivative: On to display live dY/dX slope alongside (X, Y) during Trace (p. 5-55)."
+        },
+        {
+          "id": "gsolv_roots_extrema",
+          "label": "Analyze Roots, Extrema, Intercepts & Intersections (SHIFT F5 G-Solv)",
+          "summary": "Find exact zeros (ROOT), local maxima (MAX), minima (MIN), y-intercept (Y-ICEPT), or curve intersections (INTSECT) on the plotted graph.",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "F6",
+              "menu_label": "DRAW",
+              "menu_row": [
+                "SELECT",
+                "DELETE",
+                "TYPE",
+                "TOOL",
+                "MODIFY",
+                "DRAW"
+              ],
+              "menu_index": 5,
+              "lcd_preview": "[Color 2D graph of Y1=X³−4X]",
+              "explain": "Draw the graph first with F6 (DRAW) (p. 5-56)."
+            },
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "lcd_preview": "[S] Graph Screen",
+              "explain": "Press SHIFT F5 (G-Solv) to open Graph Analysis (p. 5-56)."
+            },
+            {
+              "type": "key",
+              "key_id": "F5",
+              "shift": "shift",
+              "function": "G-Solv",
+              "lcd_preview": "Graph G-Solve\nROOT|MAX|MIN|Y-ICEPT|INTSECT|▷",
+              "explain": "Open the G-Solve soft menu (p. 5-56)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F1",
+              "menu_label": "ROOT",
+              "menu_row": [
+                "ROOT",
+                "MAX",
+                "MIN",
+                "Y-ICEPT",
+                "INTSECT",
+                "▷"
+              ],
+              "menu_index": 0,
+              "lcd_preview": "ROOT\nX = -2   Y = 0\n[Press ► for X=0, then X=2]",
+              "explain": "Press F1 (ROOT), F2 (MAX), F3 (MIN), F4 (Y-ICEPT), or F5 (INTSECT); press ► / ◄ to cycle through multiple solutions in the window (pp. 5-56 to 5-57)."
+            }
+          ],
+          "result_state": {
+            "X, Y": "Analyzed root/extremum/intersection displayed and saved to X and Y"
+          },
+          "hidden_registers_used": [
+            "Y1–Y20",
+            "A–Z"
+          ],
+          "notes": "Pressing F6 (▷) inside G-Solve reveals Y-CAL, X-CAL, and graphical ∫dx area integration (p. 5-56)."
+        }
+      ],
+      "result_state": {
+        "2D Graph": "Plotted, scaled, traced, and analyzed via G-Solve"
+      },
+      "hidden_registers_used": [
+        "Y1–Y20"
+      ],
+      "notes": "Press F5 (MODIFY) on the Graph list (for functions with parameters A, B, C) to interactively vary coefficients with ◄/► and watch the curve morph live (p. 5-38)."
+    },
+    {
+      "task_id": "graphing.polar_parametric_conic",
+      "prerequisites": [
+        "Use Graph mode (MENU → 5) → F3 (TYPE) for Polar (r=) and Parametric (Param) curves, or the dedicated Conic Graphs app (MENU → 9) for parabolas, circles, ellipses, and hyperbolas (pp. 5-14, 5-50 to 5-51)."
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "polar_parametric_graph",
+          "label": "Polar (r=) & Parametric (Xt, Yt) Curves (Graph → F3 TYPE)",
+          "summary": "Switch Graph function type to r= or Param via F3 (TYPE), enter r(θ) or (Xt(T), Yt(T)) using X,θ,T, set T,θ bounds in V-Window, and press F6 (DRAW).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "MENU",
+              "lcd_preview": "MAIN MENU\n[Select Graph icon 5]",
+              "explain": "Press MENU and press 5 to open Graph mode (p. 5-14)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F3",
+              "menu_label": "TYPE",
+              "menu_row": [
+                "SELECT",
+                "DELETE",
+                "TYPE",
+                "TOOL",
+                "MODIFY",
+                "DRAW"
+              ],
+              "menu_index": 2,
+              "lcd_preview": "Graph TYPE\nY= | r= | Param | X= | CONVERT | ▷",
+              "explain": "Press F3 (TYPE) to switch coordinate types (you can mix Y=, r=, Param, and X= in the same Y1–Y20 list; p. 5-14)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F3",
+              "menu_label": "Param",
+              "menu_row": [
+                "Y=",
+                "r=",
+                "Param",
+                "X=",
+                "CONVERT",
+                "▷"
+              ],
+              "menu_index": 2,
+              "lcd_preview": "Graph Func :Param\nXt1=3sin T\nYt1=3cos T\nSELECT|DELETE|TYPE|TOOL|MODIFY|DRAW",
+              "explain": "Press F2 (r=) for Polar r(θ) or F3 (Param) for Parametric (Xt, Yt); X,θ,T automatically inserts θ or T (p. 5-14)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F6",
+              "menu_label": "DRAW",
+              "menu_row": [
+                "SELECT",
+                "DELETE",
+                "TYPE",
+                "TOOL",
+                "MODIFY",
+                "DRAW"
+              ],
+              "menu_index": 5,
+              "lcd_preview": "[Color Polar / Parametric curve\n plotted cleanly]",
+              "explain": "Press F6 (DRAW) (scroll down inside SHIFT F3 V-Window to adjust T,θ min/max/pitch for smoother curves; p. 5-6)."
+            }
+          ],
+          "result_state": {
+            "Graph": "Polar or parametric curve plotted in color"
+          },
+          "hidden_registers_used": [
+            "Y1–Y20"
+          ],
+          "notes": "In Polar/Parametric mode, pressing SHIFT F1 (Trace) shows both (X, Y) and the parameter T or θ (and dY/dX if Derivative is On)."
+        },
+        {
+          "id": "conic_graphs_app",
+          "label": "Conic Sections App (MENU → 9: Circle, Ellipse, Parabola, Hyperbola)",
+          "summary": "Open Conic Graphs (MENU → 9), pick a standard-form template, enter coefficients, draw, and use G-Solv for Focus, Vertex, Center, Eccentricity, and Asymptotes.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "MENU",
+              "lcd_preview": "MAIN MENU\n[Select Conic Graphs icon 9]",
+              "explain": "Press MENU and press 9 to enter Conic Graphs (p. 5-50)."
+            },
+            {
+              "type": "key",
+              "key_id": "N9",
+              "lcd_preview": "Conic Graphs\n X=A(Y−K)²+H\n (X−H)²/A²+(Y−K)²/B²=1\n (X−H)²+(Y−K)²=R²\nRECT | POL | PARAM",
+              "explain": "Choose F1 (RECT), F2 (POL), or F3 (PARAM) for coordinate form, scroll to the conic template (parabola, circle, ellipse, hyperbola), and press EXE (p. 5-50)."
+            },
+            {
+              "type": "input",
+              "label": "coefficients (e.g. A=4, B=2, H=1, K=-1)",
+              "lcd_preview": "(X−H)²/A²+(Y−K)²/B²=1\n A = 4   B = 2\n H = 1   K = -1\nDRAW |   |   |   | MODIFY",
+              "explain": "Enter the conic coefficients pressing EXE after each (p. 5-51)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F6",
+              "menu_label": "DRAW",
+              "menu_row": [
+                "",
+                "",
+                "",
+                "",
+                "MODIFY",
+                "DRAW"
+              ],
+              "menu_index": 5,
+              "lcd_preview": "[Ellipse plotted in color]\n[Press SHIFT F5 G-Solv:\n FOCI | SYM | VTX | CNTR | ECC]",
+              "explain": "Press F6 (DRAW) to plot the conic, then press SHIFT F5 (G-Solv) to read Foci, Vertices, Center, Radius, Directrix, Asymptotes, and Eccentricity directly (p. 5-51)."
+            }
+          ],
+          "result_state": {
+            "Conic Graph": "Conic plotted with dedicated geometric G-Solve properties"
+          },
+          "hidden_registers_used": [],
+          "notes": "Conic Graphs G-Solve computes exact foci, vertices, center, radius, directrix, and eccentricity automatically."
+        }
+      ],
+      "result_state": {
+        "Specialized 2D Plots": "Polar, parametric, or conic section plotted and analyzed"
+      },
+      "hidden_registers_used": [
+        "Y1–Y20"
+      ],
+      "notes": "Use MENU → 6 (Dyna Graph) for animated parameter sweeps and MENU → 8 (Recursion) for sequences and cobweb plots."
+    },
+    {
+      "task_id": "graphing.plot_3d",
+      "prerequisites": [
+        "Open the built-in 3D Graph app (MENU → L on → key). Supports up to 3 simultaneous 3D objects: Z=f(x,y) surfaces, Parametric (X,Y,Z)(S,T), Solids of Rotation, and geometric templates (Line, Plane, Sphere, Cylinder, Cone) (pp. 16-1 to 16-14)."
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "MENU",
+          "lcd_preview": "MAIN MENU\n[Select 3D Graph icon L]",
+          "explain": "Press MENU and press → (shortcut L, or scroll to 3D Graph and press EXE; pp. 1-4, 16-1)."
+        },
+        {
+          "type": "key",
+          "key_id": "STORE",
+          "shift": "alpha",
+          "function": "L",
+          "lcd_preview": "3D Graph\n1:None\n2:None\n3:None\nSELECT|DELETE|TYPE|3D-GMEM| |DRAW",
+          "explain": "Open the 3D Graph function list (up to 3 simultaneous surfaces/objects; p. 16-6)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F3",
+          "menu_label": "TYPE",
+          "menu_row": [
+            "SELECT",
+            "DELETE",
+            "TYPE",
+            "3D-GMEM",
+            "",
+            "DRAW"
+          ],
+          "menu_index": 2,
+          "lcd_preview": "3D Graph Type\nLine | Plane | Sphere | Cylinder | Cone\nTemplate|Z=|Param|Rotate",
+          "explain": "Press F3 (TYPE) (or ►) to open the 3D object selection screen (pp. 16-8 to 16-9)."
+        }
+      ],
+      "branches": [
+        {
+          "id": "surface_z_eq",
+          "label": "3D Surface z = f(x, y) (F2 Z= → F6 DRAW → REPLAY Rotate)",
+          "summary": "Enter an explicit surface Z = f(X, Y), configure 3D V-Window bounds & grid density, plot in color, and rotate interactively with REPLAY.",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "F2",
+              "menu_label": "Z=",
+              "menu_row": [
+                "Template",
+                "Z=",
+                "Param",
+                "Rotate",
+                "",
+                ""
+              ],
+              "menu_index": 1,
+              "lcd_preview": "3D Graph Z=\n Z = _\n[Use X,θ,T for X, ALPHA − for Y]",
+              "explain": "Press F2 (Z=) for an explicit surface z = f(x, y) (or F3 Param for (X,Y,Z)(S,T), or F4 Rotate for solids of revolution; p. 16-9)."
+            },
+            {
+              "type": "input",
+              "label": "f(X, Y) (e.g. X²+Y²) → EXE → F6 (SET)",
+              "lcd_preview": "3D Graph\n1:Z=X²+Y²\n2:None\nSELECT|DELETE|TYPE|3D-GMEM| |DRAW",
+              "explain": "Enter the surface formula, press EXE, and press F6 (SET) to return to the 3D list (press SHIFT F3 V-Window to adjust X/Y/Z min/max and Xgrid/Ygrid; p. 16-4)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F6",
+              "menu_label": "DRAW",
+              "menu_row": [
+                "SELECT",
+                "DELETE",
+                "TYPE",
+                "3D-GMEM",
+                "",
+                "DRAW"
+              ],
+              "menu_index": 5,
+              "lcd_preview": "[3D Color Surface Z=X²+Y²]\n[Use ▲▼◄► to rotate;\n OPTN → F2 ROTATE for auto-spin;\n SHIFT F1 Trace for (X,Y,Z)]",
+              "explain": "Press F6 (DRAW) to render the color 3D surface; use ▲/▼/◄/► to rotate freely, • to toggle Axes/Box, SHIFT F1 (Trace) to inspect (X, Y, Z), or OPTN → F2 (ROTATE) to auto-rotate (pp. 16-1, 16-14)."
+            }
+          ],
+          "result_state": {
+            "3D Graph": "Color 3D surface rendered with interactive REPLAY rotation and Trace"
+          },
+          "hidden_registers_used": [],
+          "notes": "Press SHIFT F5 (G-Solv) on 3D graphs to analyze intersections, cross-sections (X=/Y=/Z= slices), and line/plane relations."
+        },
+        {
+          "id": "templates_3d",
+          "label": "3D Geometric Templates (Plane, Sphere, Cylinder, Cone, Line)",
+          "summary": "Select a built-in 3D template (Plane, Sphere, Cylinder, Cone, or Line), enter its center/radius/equation coefficients, and draw.",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "F1",
+              "menu_label": "Template",
+              "menu_row": [
+                "Template",
+                "Z=",
+                "Param",
+                "Rotate",
+                "",
+                ""
+              ],
+              "menu_index": 0,
+              "lcd_preview": "3D Templates\n1:Line   2:Plane\n3:Sphere 4:Cylinder\n5:Cone\n[Select with ▲/▼ + EXE]",
+              "explain": "Press F1 (Template), highlight Line, Plane, Sphere, Cylinder, or Cone, and press EXE (p. 16-9)."
+            },
+            {
+              "type": "input",
+              "label": "coefficients (e.g. Sphere center x0,y0,z0 & radius R) → F6 SET",
+              "lcd_preview": "Sphere: (X−x0)²+(Y−y0)²+(Z−z0)²=R²\n x0=0  y0=0  z0=0  R=2\nSET",
+              "explain": "Enter the geometric parameters (or switch equation vs. vector form via F1 EXPRESS / F2 VECTOR for lines/planes), then press F6 (SET) (p. 16-9)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F6",
+              "menu_label": "DRAW",
+              "menu_row": [
+                "SELECT",
+                "DELETE",
+                "TYPE",
+                "3D-GMEM",
+                "",
+                "DRAW"
+              ],
+              "menu_index": 5,
+              "lcd_preview": "[3D Shaded Sphere / Solid]\n[Use ▲▼◄► to rotate;\n F4 3D-GMEM saves scene]",
+              "explain": "Press F6 (DRAW) to render the 3D solid (combine up to 3 objects such as a Sphere + intersecting Plane to visualize their intersection curve; pp. 16-1, 16-14)."
+            }
+          ],
+          "result_state": {
+            "3D Solid": "Geometric 3D template rendered and rotatable in real time"
+          },
+          "hidden_registers_used": [],
+          "notes": "Use F4 (3D-GMEM) → F1 (STORE) on the 3D function list to save up to 20 complete 3D scenes with their view windows (p. 16-8)."
+        }
+      ],
+      "result_state": {
+        "3D Surface": "Interactive 3D graph plotted with rotation, Trace, and G-Solve"
+      },
+      "hidden_registers_used": [],
+      "notes": "In 3D V-Window (SHIFT F3), set Xgrid/Ygrid between 2 and 50 (higher grid = smoother mesh, slower draw; p. 16-4)."
+    }
+  ]
+}

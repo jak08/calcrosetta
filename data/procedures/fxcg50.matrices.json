@@ -1,0 +1,660 @@
+{
+  "pack_id": "fxcg50.matrices",
+  "calculator_id": "fxcg50",
+  "topic": "Matrix Editor (Mat A–Z up to 999×999), Determinants, Inverses, Transpose, Row Echelon (Ref/Rref), Norms & Complex Matrices",
+  "manual_reference": "Casio fx-CG50 Software Version 3.70/3.80 User's Guide: Ch. 2, Sec. 8 Matrix Calculations (pp. 2-42 to 2-58)",
+  "procedures": [
+    {
+      "task_id": "matrices.dimension",
+      "prerequisites": [
+        "Run-Matrix (MENU → 1) stores 26 named matrices (Mat A–Z, up to 999×999) plus MatAns. Dimension matrices in the Matrix Editor (F3 ▷MAT/VCT) or via Dim command (pp. 2-42 to 2-43, 2-51)."
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "matrix_editor_dim",
+          "label": "Matrix Editor (F3 ▷MAT/VCT → F3 DIM)",
+          "summary": "Open the Matrix Editor from Run-Matrix, highlight Mat A–Z, specify m rows and n columns, and allocate a zero-initialized matrix.",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "F3",
+              "menu_label": "▷MAT/VCT",
+              "menu_row": [
+                "JUMP",
+                "DEL",
+                "▷MAT/VCT",
+                "MATH",
+                "",
+                ""
+              ],
+              "menu_index": 2,
+              "lcd_preview": "Matrix Editor\n>Mat A :None\n Mat B :None\n Mat C :None\nDELETE|DEL-ALL|DIM|CSV| |M⇔V",
+              "explain": "On the blank Run-Matrix screen, press F3 (▷MAT/VCT) to open the Matrix Editor (if Vector Editor appears, press F6 M⇔V; pp. 2-42 to 2-43)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F3",
+              "menu_label": "DIM",
+              "menu_row": [
+                "DELETE",
+                "DEL-ALL",
+                "DIM",
+                "CSV",
+                "",
+                "M⇔V"
+              ],
+              "menu_index": 2,
+              "lcd_preview": "Matrix A Dimension\n m (rows) : 2\n n (cols) : 3\n[Press EXE to open cells]",
+              "explain": "Highlight Mat A (or jump by pressing ALPHA + letter), press F3 (DIM) (or EXE directly), enter rows m + EXE and columns n + EXE (p. 2-43)."
+            },
+            {
+              "type": "key",
+              "key_id": "EXE",
+              "lcd_preview": "Mat A (2×3)\n    1    2    3\n1 [ 0    0    0 ]\n2 [ 0    0    0 ]\nROW-OP|ROW|COLUMN|EDIT",
+              "explain": "Press EXE to confirm dimensions; all cells initialize to 0 (note: redimensioning an existing matrix clears its contents; p. 2-43)."
+            }
+          ],
+          "result_state": {
+            "Mat A–Z": "m × n matrix allocated and opened for element entry"
+          },
+          "hidden_registers_used": [
+            "Mat A–Z / MatAns"
+          ],
+          "notes": "Press F1 (DELETE) or F2 (DEL-ALL) on the Matrix Editor list to free memory from old matrices (p. 2-43)."
+        },
+        {
+          "id": "dim_command_runmat",
+          "label": "Inspect or Set Dimensions via Dim (OPTN → MAT/VCT → ▷ → Dim)",
+          "summary": "Check an existing matrix's {m, n} size with Dim Mat A or assign {m, n} → Dim Mat A directly in Run-Matrix.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "OPTN",
+              "lcd_preview": "Run-Matrix (Math)\n_\nLIST|MAT/VCT|COMPLEX|CALC|STAT|▷",
+              "explain": "In Run-Matrix, press OPTN → F2 (MAT/VCT) → F6 (▷) to display Dim (p. 2-51)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F2",
+              "menu_label": "MAT/VCT",
+              "menu_row": [
+                "LIST",
+                "MAT/VCT",
+                "COMPLEX",
+                "CALC",
+                "STAT",
+                "▷"
+              ],
+              "menu_index": 1,
+              "lcd_preview": "Run-Matrix (Math)\n_\nMat|M→L|Det|Trn|Aug|▷",
+              "explain": "Press F2 (MAT/VCT) then F6 (▷) (p. 2-51)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F6",
+              "menu_label": "▷",
+              "menu_row": [
+                "Mat",
+                "M→L",
+                "Det",
+                "Trn",
+                "Aug",
+                "▷"
+              ],
+              "menu_index": 5,
+              "lcd_preview": "Run-Matrix (Math)\n_\nIden|Dim|Fill|Ref|Rref|▷",
+              "explain": "Press F6 (▷) to reveal Iden, Dim, Fill, Ref, and Rref (p. 2-51)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F2",
+              "menu_label": "Dim",
+              "menu_row": [
+                "Iden",
+                "Dim",
+                "Fill",
+                "Ref",
+                "Rref",
+                "▷"
+              ],
+              "menu_index": 1,
+              "lcd_preview": "Run-Matrix (Math)\nDim Mat A\n              {2, 3}",
+              "explain": "Press F2 (Dim) followed by SHIFT 2 (Mat) ALPHA A + EXE to inspect size (or {2,3} → Dim Mat B to allocate programmatically; p. 2-51)."
+            }
+          ],
+          "result_state": {
+            "ListAns": "Matrix dimensions {m, n} returned or applied"
+          },
+          "hidden_registers_used": [
+            "Mat A–Z / MatAns",
+            "List 1–26 / ListAns"
+          ],
+          "notes": "For quick small matrices in Math mode, F4 (MATH) → F1 (MAT/VCT) inserts 2×2, 3×3, or m×n templates inline (p. 1-17)."
+        }
+      ],
+      "result_state": {
+        "Matrix Size": "Matrix dimensioned cleanly in Mat A–Z"
+      },
+      "hidden_registers_used": [
+        "Mat A–Z / MatAns"
+      ],
+      "notes": "Use F1 (Iden) n → Mat A to create an n×n identity matrix in one step (p. 2-50)."
+    },
+    {
+      "task_id": "matrices.enter_elements",
+      "prerequisites": [
+        "Dimension a matrix in Run-Matrix → F3 (▷MAT/VCT), or enter inline 2D matrices via F4 (MATH) → F1 (MAT/VCT) (pp. 1-17, 2-43 to 2-44, 2-50)."
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "editor_row_major",
+          "label": "Sequential Row-Major Entry in Matrix Editor",
+          "summary": "Key elements across each row inside the Matrix Editor (EXE advances right and wraps to the next row), then press EXIT twice.",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "F3",
+              "menu_label": "▷MAT/VCT",
+              "menu_row": [
+                "JUMP",
+                "DEL",
+                "▷MAT/VCT",
+                "MATH",
+                "",
+                ""
+              ],
+              "menu_index": 2,
+              "lcd_preview": "Matrix Editor\n>Mat A :2×3\nDELETE|DEL-ALL|DIM|CSV| |M⇔V",
+              "explain": "Open Matrix Editor via F3 (▷MAT/VCT), highlight the dimensioned matrix, and press EXE (p. 2-43)."
+            },
+            {
+              "type": "input",
+              "label": "a₁₁ EXE, a₁₂ EXE, ..., aₘₙ EXE",
+              "lcd_preview": "Mat A (2×3)\n    1    2    3\n1 [ 1    2    3 ]\n2 [ 4    5    6 ]\nROW-OP|ROW|COLUMN|EDIT",
+              "explain": "Type each entry and press EXE; the cursor automatically advances left-to-right across each row and wraps to the next row (use F1 ROW-OP / F2 ROW / F3 COLUMN to insert or swap rows; pp. 2-43 to 2-44)."
+            },
+            {
+              "type": "key",
+              "key_id": "EXIT",
+              "lcd_preview": "Run-Matrix (Math)\n_",
+              "explain": "Press EXIT twice to return to Run-Matrix with Mat A saved (p. 2-43)."
+            }
+          ],
+          "result_state": {
+            "Mat A–Z": "All matrix entries stored persistently in Main Memory"
+          },
+          "hidden_registers_used": [
+            "Mat A–Z / MatAns"
+          ],
+          "notes": "To update a single cell from Run-Matrix without opening the editor, run value → Mat A[row, col] (using SHIFT + / − for [ ]; p. 2-52)."
+        },
+        {
+          "id": "math_template_inline",
+          "label": "Inline 2D Matrix Input (F4 MATH → F1 MAT/VCT)",
+          "summary": "Insert a 2×2, 3×3, or m×n textbook matrix directly on Run-Matrix and optionally store it with → Mat A.",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "F4",
+              "menu_label": "MATH",
+              "menu_row": [
+                "JUMP",
+                "DEL",
+                "▷MAT/VCT",
+                "MATH",
+                "",
+                ""
+              ],
+              "menu_index": 3,
+              "lcd_preview": "Run-Matrix (Math)\n_\nMAT/VCT|logab|Abs|d/dx|d²/dx²|▷",
+              "explain": "In Run-Matrix Math mode, press F4 (MATH) (p. 1-17)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F1",
+              "menu_label": "MAT/VCT",
+              "menu_row": [
+                "MAT/VCT",
+                "logab",
+                "Abs",
+                "d/dx",
+                "d²/dx²",
+                "▷"
+              ],
+              "menu_index": 0,
+              "lcd_preview": "Run-Matrix (Math)\n_\n2×2 | 3×3 | m×n | 2×1 | 3×1 | ▷",
+              "explain": "Press F1 (MAT/VCT), select 2×2 (F1), 3×3 (F2), or m×n (F3), fill entries with REPLAY arrows, and optionally assign → SHIFT 2 (Mat) ALPHA A + EXE (p. 1-17)."
+            }
+          ],
+          "result_state": {
+            "Run-Matrix / Mat A": "Inline 2D matrix evaluated or stored in Mat A"
+          },
+          "hidden_registers_used": [
+            "Mat A–Z / MatAns"
+          ],
+          "notes": "In Line mode or programs, bracket syntax [[1,3,5][2,4,6]] → Mat A enters a matrix on one line (p. 2-50)."
+        }
+      ],
+      "result_state": {
+        "Matrix Data": "Elements stored cleanly in Mat A–Z"
+      },
+      "hidden_registers_used": [
+        "Mat A–Z / MatAns"
+      ],
+      "notes": "Matrix cells accept fractions, radicals, expressions, and complex numbers (a+bi; pp. 2-42, 2-58)."
+    },
+    {
+      "task_id": "matrices.determinant",
+      "prerequisites": [
+        "Store a square n×n matrix in Mat A (via F3 ▷MAT/VCT). Non-square matrices produce a Dimension ERROR (User's Guide, p. 2-54)."
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "OPTN",
+          "lcd_preview": "Run-Matrix (Math)\n_\nLIST|MAT/VCT|COMPLEX|CALC|STAT|▷",
+          "explain": "In Run-Matrix, press OPTN to open Matrix commands (p. 2-54)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F2",
+          "menu_label": "MAT/VCT",
+          "menu_row": [
+            "LIST",
+            "MAT/VCT",
+            "COMPLEX",
+            "CALC",
+            "STAT",
+            "▷"
+          ],
+          "menu_index": 1,
+          "lcd_preview": "Run-Matrix (Math)\n_\nMat|M→L|Det|Trn|Aug|▷",
+          "explain": "Press F2 (MAT/VCT) to reveal Det at F3 (p. 2-54)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F3",
+          "menu_label": "Det",
+          "menu_row": [
+            "Mat",
+            "M→L",
+            "Det",
+            "Trn",
+            "Aug",
+            "▷"
+          ],
+          "menu_index": 2,
+          "lcd_preview": "Run-Matrix (Math)\nDet _",
+          "explain": "Press F3 (Det) to insert the determinant command (p. 2-54)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F1",
+          "menu_label": "Mat",
+          "menu_row": [
+            "Mat",
+            "M→L",
+            "Det",
+            "Trn",
+            "Aug",
+            "▷"
+          ],
+          "menu_index": 0,
+          "lcd_preview": "Run-Matrix (Math)\nDet Mat A_",
+          "explain": "Press F1 (Mat) (or SHIFT 2 Mat) followed by ALPHA A (X,θ,T) (p. 2-54)."
+        },
+        {
+          "type": "key",
+          "key_id": "EXE",
+          "lcd_preview": "Run-Matrix (Math)\nDet Mat A\n                   -9",
+          "explain": "Press EXE to compute det(A) without modifying Mat A (p. 2-54)."
+        }
+      ],
+      "result_state": {
+        "Ans": "Scalar determinant det(A) displayed in Ans; Mat A unchanged"
+      },
+      "hidden_registers_used": [
+        "Mat A–Z / MatAns",
+        "Ans"
+      ],
+      "notes": "Det works directly on inline 2D matrices as well (Det [[1,2][3,4]] → −2)."
+    },
+    {
+      "task_id": "matrices.inverse",
+      "prerequisites": [
+        "Store a nonsingular square matrix (det A ≠ 0) in Mat A via F3 (▷MAT/VCT). Use SHIFT ) (x⁻¹) on Mat A (User's Guide, p. 2-56)."
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "lcd_preview": "[S] Run-Matrix (Math)\n_",
+          "explain": "In Run-Matrix, press SHIFT 2 (Mat) (or OPTN → F2 MAT/VCT → F1 Mat; p. 2-56)."
+        },
+        {
+          "type": "key",
+          "key_id": "N2",
+          "shift": "shift",
+          "function": "Mat",
+          "lcd_preview": "Run-Matrix (Math)\nMat _",
+          "explain": "Insert Mat, then press ALPHA + matrix letter (e.g. ALPHA A; p. 2-56)."
+        },
+        {
+          "type": "key",
+          "key_id": "ALPHA",
+          "lcd_preview": "[A] Run-Matrix (Math)\nMat _",
+          "explain": "Press ALPHA then X,θ,T (A) (p. 2-56)."
+        },
+        {
+          "type": "key",
+          "key_id": "X_THETA_T",
+          "shift": "alpha",
+          "function": "A",
+          "lcd_preview": "Run-Matrix (Math)\nMat A_",
+          "explain": "Specify Mat A (p. 2-56)."
+        },
+        {
+          "type": "key",
+          "key_id": "SHIFT",
+          "lcd_preview": "[S] Run-Matrix (Math)\nMat A_",
+          "explain": "Press SHIFT ) (x⁻¹) to invert Mat A (do not use ^−1; p. 2-56)."
+        },
+        {
+          "type": "key",
+          "key_id": "RPAREN",
+          "shift": "shift",
+          "function": "x⁻¹",
+          "lcd_preview": "Run-Matrix (Math)\nMat A⁻¹_",
+          "explain": "Insert the matrix inverse exponent ⁻¹ (p. 2-56)."
+        },
+        {
+          "type": "key",
+          "key_id": "EXE",
+          "lcd_preview": "MatAns\n[[ -2     1  ]\n [  1.5 -0.5 ]]",
+          "explain": "Press EXE to compute A⁻¹ into MatAns (use ▲/▼/◄/► to inspect exact fraction/decimal cells, or store via MatAns → Mat B; pp. 2-56, 2-58)."
+        }
+      ],
+      "result_state": {
+        "MatAns": "Inverse matrix A⁻¹ stored in MatAns (Mat A preserved)"
+      },
+      "hidden_registers_used": [
+        "Mat A–Z / MatAns"
+      ],
+      "notes": "Singular matrices (det A = 0) raise a Ma ERROR (p. 2-56). Matrix powers (Mat A², Mat A^3) also work directly (p. 2-57)."
+    },
+    {
+      "task_id": "matrices.lu_norms_residuals",
+      "prerequisites": [
+        "Use OPTN → F2 (MAT/VCT) for Transpose (Trn), Row Echelon (Ref), Reduced Row Echelon (Rref), Augment (Aug), and Frobenius/Euclidean Norm (Norm; pp. 2-52, 2-55 to 2-56, 2-63)."
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "OPTN",
+          "lcd_preview": "Run-Matrix (Math)\n_\nLIST|MAT/VCT|COMPLEX|CALC|STAT|▷",
+          "explain": "In Run-Matrix, press OPTN to open the Matrix/Vector menu (p. 2-55)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F2",
+          "menu_label": "MAT/VCT",
+          "menu_row": [
+            "LIST",
+            "MAT/VCT",
+            "COMPLEX",
+            "CALC",
+            "STAT",
+            "▷"
+          ],
+          "menu_index": 1,
+          "lcd_preview": "Run-Matrix (Math)\n_\nMat|M→L|Det|Trn|Aug|▷",
+          "explain": "Press F2 (MAT/VCT) for Trn (F4) and Aug (F5) on page 1, or F6 (▷) for Ref/Rref and Norm (pp. 2-55 to 2-56)."
+        }
+      ],
+      "branches": [
+        {
+          "id": "transpose_augment",
+          "label": "Transpose (Trn) & Augment (Aug)",
+          "summary": "Compute Aᵀ with F4 (Trn) or build an augmented matrix [A | B] with F5 (Aug).",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "F4",
+              "menu_label": "Trn",
+              "menu_row": [
+                "Mat",
+                "M→L",
+                "Det",
+                "Trn",
+                "Aug",
+                "▷"
+              ],
+              "menu_index": 3,
+              "lcd_preview": "Run-Matrix (Math)\nTrn Mat A\n[[ 1  3  5 ]\n [ 2  4  6 ]]",
+              "explain": "Press F4 (Trn) Mat A + EXE for Aᵀ (or F5 Aug(Mat A, Mat B) to concatenate columns for Gaussian elimination; pp. 2-52, 2-55)."
+            }
+          ],
+          "result_state": {
+            "MatAns": "Transposed or augmented matrix stored in MatAns"
+          },
+          "hidden_registers_used": [
+            "Mat A–Z / MatAns"
+          ],
+          "notes": "Compute normal-equation matrices cleanly via (Trn Mat A)×Mat A."
+        },
+        {
+          "id": "ref_rref",
+          "label": "Gaussian Elimination (Ref & Rref)",
+          "summary": "Reduce any matrix or augmented system to Row Echelon Form (Ref) or Reduced Row Echelon Form (Rref) on page 2.",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "F6",
+              "menu_label": "▷",
+              "menu_row": [
+                "Mat",
+                "M→L",
+                "Det",
+                "Trn",
+                "Aug",
+                "▷"
+              ],
+              "menu_index": 5,
+              "lcd_preview": "Run-Matrix (Math)\n_\nIden|Dim|Fill|Ref|Rref|▷",
+              "explain": "Press F6 (▷) to display Ref (F4) and Rref (F5) (pp. 2-55 to 2-56)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F5",
+              "menu_label": "Rref",
+              "menu_row": [
+                "Iden",
+                "Dim",
+                "Fill",
+                "Ref",
+                "Rref",
+                "▷"
+              ],
+              "menu_index": 4,
+              "lcd_preview": "Run-Matrix (Math)\nRref Mat A\n[[ 1  0  -1 ]\n [ 0  1   2 ]]",
+              "explain": "Press F4 (Ref) for upper-triangular echelon form or F5 (Rref) for reduced row echelon form, followed by SHIFT 2 (Mat) ALPHA A + EXE (pp. 2-55 to 2-56)."
+            }
+          ],
+          "result_state": {
+            "MatAns": "Echelon / RREF matrix stored in MatAns"
+          },
+          "hidden_registers_used": [
+            "Mat A–Z / MatAns"
+          ],
+          "notes": "The fx-CG50 does not have a single-command LU factorization output; use Ref for Gaussian elimination and compute residuals directly via Mat B − Mat A×Mat X."
+        },
+        {
+          "id": "matrix_norm",
+          "label": "Frobenius Matrix Norm (▷ × 3 → Norm()",
+          "summary": "Compute the Euclidean/Frobenius norm ‖A‖_F = √(Σ|aᵢⱼ|²) using Norm( on page 4 of MAT/VCT.",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "F6",
+              "menu_label": "▷",
+              "menu_row": [
+                "Mat",
+                "M→L",
+                "Det",
+                "Trn",
+                "Aug",
+                "▷"
+              ],
+              "menu_index": 5,
+              "lcd_preview": "Run-Matrix (Math)\n_\nIden|Dim|Fill|Ref|Rref|▷",
+              "explain": "Press F6 (▷) three times across MAT/VCT pages to reach Norm( on page 4 (p. 2-63)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F1",
+              "menu_label": "Norm(",
+              "menu_row": [
+                "Norm(",
+                "",
+                "",
+                "",
+                "",
+                "▷"
+              ],
+              "menu_index": 0,
+              "lcd_preview": "Run-Matrix (Math)\nNorm(Mat A)\n          9.539392014",
+              "explain": "Press F1 (Norm(), enter SHIFT 2 (Mat) ALPHA A, close ), and press EXE (p. 2-63)."
+            }
+          ],
+          "result_state": {
+            "Ans": "Matrix Frobenius norm ‖A‖_F computed in Ans"
+          },
+          "hidden_registers_used": [
+            "Mat A–Z / MatAns",
+            "Ans"
+          ],
+          "notes": "Norm(Mat B − Mat A×Mat X) gives the Euclidean residual error of a linear-system solution in one line (p. 2-63)."
+        }
+      ],
+      "result_state": {
+        "Matrix Analysis": "Transpose, Ref/Rref, Augment, or Frobenius Norm computed"
+      },
+      "hidden_registers_used": [
+        "Mat A–Z / MatAns"
+      ],
+      "notes": "Use M→L (F2 on page 1) to extract any matrix column into a List for plotting or stats (p. 2-49)."
+    },
+    {
+      "task_id": "matrices.complex_matrices",
+      "prerequisites": [
+        "Set Setup → Complex Mode to a+bi (or r∠θ). The fx-CG50 natively allows complex elements (a+bi) inside Mat A–Z and supports complex matrix arithmetic plus elementwise Abs, Arg, Conjg, ReP, and ImP (pp. 2-42, 2-58)."
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "enter_complex_matrix",
+          "label": "Enter & Operate on Complex Matrices (a+bi Cells)",
+          "summary": "Store complex elements using SHIFT 0 (i) in Matrix Editor or inline brackets, then add, multiply, transpose, or invert Mat A.",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "F3",
+              "menu_label": "▷MAT/VCT",
+              "menu_row": [
+                "JUMP",
+                "DEL",
+                "▷MAT/VCT",
+                "MATH",
+                "",
+                ""
+              ],
+              "menu_index": 2,
+              "lcd_preview": "Matrix Editor\n>Mat D :2×2\nDELETE|DEL-ALL|DIM|CSV| |M⇔V",
+              "explain": "Open Matrix Editor (F3 ▷MAT/VCT), dimension Mat D (e.g. 2×2), and press EXE (pp. 2-42 to 2-43)."
+            },
+            {
+              "type": "input",
+              "label": "complex cells using SHIFT 0 (i) (e.g. -1+i, 1+i)",
+              "lcd_preview": "Mat D (2×2)\n1 [ -1+i    1+i  ]\n2 [  1+i   -2+2i ]\n[Press EXIT twice]",
+              "explain": "Type complex entries directly with SHIFT 0 (i) and press EXE after each cell, then EXIT twice back to Run-Matrix (p. 2-58)."
+            },
+            {
+              "type": "key",
+              "key_id": "EXE",
+              "lcd_preview": "Run-Matrix (Math / a+bi)\nMat D⁻¹\n[[ -0.4-0.4i  -0.2-0.2i ]\n [ -0.2-0.2i  -0.2+0.2i ]]",
+              "explain": "Run standard matrix operations (+, −, ×, Det, Trn, Mat D⁻¹) directly on complex matrices in Run-Matrix (pp. 2-42, 2-58)."
+            }
+          ],
+          "result_state": {
+            "MatAns": "Complex matrix result stored in MatAns"
+          },
+          "hidden_registers_used": [
+            "Mat A–Z / MatAns"
+          ],
+          "notes": "Caution: saving a complex matrix to CSV extracts only the real parts (p. 2-49)."
+        },
+        {
+          "id": "complex_matrix_funcs",
+          "label": "Elementwise Abs, Arg, Conjg, ReP & ImP on Matrices",
+          "summary": "Apply OPTN → F3 (COMPLEX) commands (Abs, Arg, Conjg, ReP, ImP) across every cell of a complex matrix at once.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "OPTN",
+              "lcd_preview": "Run-Matrix (Math / a+bi)\n_\nLIST|MAT/VCT|COMPLEX|CALC|STAT|▷",
+              "explain": "In Run-Matrix, press OPTN → F3 (COMPLEX) (p. 2-58)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F3",
+              "menu_label": "COMPLEX",
+              "menu_row": [
+                "LIST",
+                "MAT/VCT",
+                "COMPLEX",
+                "CALC",
+                "STAT",
+                "▷"
+              ],
+              "menu_index": 2,
+              "lcd_preview": "Run-Matrix (Math / a+bi)\n_\ni | Abs | Arg | Conjg |   | ▷",
+              "explain": "Select F2 (Abs), F3 (Arg), F4 (Conjg), or F6 (▷) → F1 (ReP) / F2 (ImP) (p. 2-58)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F4",
+              "menu_label": "Conjg",
+              "menu_row": [
+                "i",
+                "Abs",
+                "Arg",
+                "Conjg",
+                "",
+                "▷"
+              ],
+              "menu_index": 3,
+              "lcd_preview": "Run-Matrix (Math / a+bi)\nConjg Mat D\n[[ -1-i    1-i  ]\n [  1-i   -2-2i ]]",
+              "explain": "Follow with SHIFT 2 (Mat) ALPHA D and press EXE (compute Hermitian conjugate via Trn Conjg Mat D; p. 2-58)."
+            }
+          ],
+          "result_state": {
+            "MatAns": "Elementwise complex transform stored in MatAns"
+          },
+          "hidden_registers_used": [
+            "Mat A–Z / MatAns"
+          ],
+          "notes": "All six complex functions (i, Abs, Arg, Conjg, ReP, ImP) also work elementwise on complex vectors Vct A–Z (p. 2-58)."
+        }
+      ],
+      "result_state": {
+        "Complex Matrix": "Complex matrix entered and evaluated natively"
+      },
+      "hidden_registers_used": [
+        "Mat A–Z / MatAns"
+      ],
+      "notes": "No real-block partitioning is required on the fx-CG50—complex matrices are supported directly in Mat A–Z (p. 2-42)."
+    }
+  ]
+}

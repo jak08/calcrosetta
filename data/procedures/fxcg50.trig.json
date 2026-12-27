@@ -1,0 +1,1125 @@
+{
+  "pack_id": "fxcg50.trig",
+  "calculator_id": "fxcg50",
+  "topic": "Logarithms, Powers/Roots, Number Parts, Hyperbolics, DMS/Angle Conversions, Combinatorics/Random, Fractions/GCD/LCM/Σ, Percentages & Metric Conversions",
+  "manual_reference": "Casio fx-CG50 Software Version 3.70/3.80 User's Guide: Ch. 1 Math Input/Output (pp. 1-16 to 1-17), Ch. 2 Function, Numerical & Metric Conversion Calculations (pp. 2-14 to 2-26, 2-33 to 2-34, 2-64 to 2-66)",
+  "procedures": [
+    {
+      "task_id": "trig.logs_powers_parts",
+      "prerequisites": [
+        "Run-Matrix (MENU → 1) with Setup Mode: Comp. Use F4 (MATH) in Math mode or OPTN → ▷ → NUMERIC for Abs/Int/Frac/Rnd (pp. 1-16 to 1-17, 2-14 to 2-17)."
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "logs_exponentials",
+          "label": "Logs & Antilogs (log, ln, logₐb, 10ˣ, eˣ)",
+          "summary": "Use log / ln directly, SHIFT log (10ˣ) / SHIFT ln (eˣ) for antilogs, and F4 (MATH) → F2 (logab) for arbitrary bases.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "LOG",
+              "lcd_preview": "Run-Matrix (Math)\nlog 1.23\n          0.08990511144",
+              "explain": "Press log for base-10 or ln for natural log; press SHIFT log (10ˣ) or SHIFT ln (eˣ) for exponentials (p. 2-16)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F4",
+              "menu_label": "MATH",
+              "menu_row": [
+                "JUMP",
+                "DEL",
+                "▷MAT/VCT",
+                "MATH",
+                "",
+                ""
+              ],
+              "menu_index": 3,
+              "lcd_preview": "Run-Matrix (Math)\n_\nMAT/VCT|logab|Abs|d/dx|d²/dx²|▷",
+              "explain": "For an arbitrary-base logarithm logₐ(b) in Math mode, press F4 (MATH) (in Line mode, use OPTN → F4 CALC → F6 ▷ → F4 logab; pp. 1-17, 2-16)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F2",
+              "menu_label": "logab",
+              "menu_row": [
+                "MAT/VCT",
+                "logab",
+                "Abs",
+                "d/dx",
+                "d²/dx²",
+                "▷"
+              ],
+              "menu_index": 1,
+              "lcd_preview": "Run-Matrix (Math)\nlog_□(□)",
+              "explain": "Press F2 (logab) to insert the 2D base-a logarithm template (p. 2-16)."
+            },
+            {
+              "type": "input",
+              "label": "base → ► → argument (e.g. 2 ► 8)",
+              "lcd_preview": "Run-Matrix (Math)\nlog₂(8)\n                    3",
+              "explain": "Type the base, press ►, type the argument, and press EXE (p. 2-16)."
+            }
+          ],
+          "result_state": {
+            "Ans": "Logarithm or exponential result evaluated"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "In Math mode, log₂(8) renders in textbook subscript notation; press ► to step out of the argument box (p. 1-17)."
+        },
+        {
+          "id": "powers_roots",
+          "label": "Powers, Roots & Reciprocals (x², ^, √, ³√, ˣ√, x⁻¹)",
+          "summary": "Raise numbers to any power with x² or ^, and take square, cube, nth roots, or reciprocals via SHIFT legends.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "lcd_preview": "[S] Run-Matrix (Math)\n_",
+              "explain": "Press yellow SHIFT to access √ (on x²), ˣ√ (on ^), ³√ (on ( ), or x⁻¹ (on ) ) (pp. 1-16, 2-17)."
+            },
+            {
+              "type": "key",
+              "key_id": "POW",
+              "shift": "shift",
+              "function": "ˣ√",
+              "lcd_preview": "Run-Matrix (Math)\n□√(□)",
+              "explain": "Press ^ (ˣ√) for an nth-root template (or SHIFT x² for √, SHIFT ( for ³√, SHIFT ) for x⁻¹; pp. 1-16, 2-17)."
+            },
+            {
+              "type": "input",
+              "label": "index → ► → radicand (e.g. 7 ► 123)",
+              "lcd_preview": "Run-Matrix (Math)\n⁷√(123)\n          1.988647795",
+              "explain": "Enter the root index, press ► to enter the radicand, and press EXE (p. 1-25)."
+            }
+          ],
+          "result_state": {
+            "Ans": "Power, root, or reciprocal evaluated (exact radical if applicable)"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "Wrap negative bases in parentheses when raising to even powers: (−3)^4 = 81 vs. −3^4 = −81 (p. 2-16)."
+        },
+        {
+          "id": "abs_int_frac_rnd",
+          "label": "Abs, Int, Frac, Intg & Rnd (OPTN → NUMERIC)",
+          "summary": "Extract absolute value, integer/fractional parts, floor (Intg), or internal rounding (Rnd/RndFix) via OPTN → ▷ → NUMERIC.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "OPTN",
+              "lcd_preview": "Run-Matrix (Math)\n_\nLIST|MAT/VCT|COMPLEX|CALC|STAT|▷",
+              "explain": "Press OPTN (for Abs alone in Math mode, F4 MATH → F3 Abs is an even faster shortcut; pp. 1-17, 2-14)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F6",
+              "menu_label": "▷",
+              "menu_row": [
+                "LIST",
+                "MAT/VCT",
+                "COMPLEX",
+                "CALC",
+                "STAT",
+                "▷"
+              ],
+              "menu_index": 5,
+              "lcd_preview": "Run-Matrix (Math)\n_\nCONVERT|HYPERBL|PROB|NUMERIC|ANGLE|▷",
+              "explain": "Press F6 (▷) to display the second page of OPTN (p. 2-14)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F4",
+              "menu_label": "NUMERIC",
+              "menu_row": [
+                "CONVERT",
+                "HYPERBL",
+                "PROB",
+                "NUMERIC",
+                "ANGLE",
+                "▷"
+              ],
+              "menu_index": 3,
+              "lcd_preview": "Run-Matrix (Math)\n_\nAbs|Int|Frac|Rnd|Intg|▷",
+              "explain": "Press F4 (NUMERIC) for F1 (Abs), F2 (Int), F3 (Frac), F4 (Rnd), F5 (Intg), and F6 (▷) → F1 (RndFix) (p. 2-14)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F2",
+              "menu_label": "Int",
+              "menu_row": [
+                "Abs",
+                "Int",
+                "Frac",
+                "Rnd",
+                "Intg",
+                "▷"
+              ],
+              "menu_index": 1,
+              "lcd_preview": "Run-Matrix (Math)\nInt −3.5\n                   -3",
+              "explain": "Select the desired numeric function, enter the value, and press EXE (Int −3.5 = −3 truncates toward zero; Intg −3.5 = −4 takes floor; p. 2-17)."
+            }
+          ],
+          "result_state": {
+            "Ans": "Absolute value, integer/fractional part, floor, or rounded value computed"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "Rnd rounds internal precision to the current Fix/Sci display setting; RndFix(x, n) rounds x directly to n decimal places (p. 2-14)."
+        }
+      ],
+      "result_state": {
+        "Math Functions": "Logs, powers, roots, and numeric parts evaluated in Run-Matrix"
+      },
+      "hidden_registers_used": [
+        "Ans"
+      ],
+      "notes": "Standard trig (sin, cos, tan) and inverse trig (SHIFT sin⁻¹, cos⁻¹, tan⁻¹) sit directly on keypad row 4 (p. 2-16)."
+    },
+    {
+      "task_id": "trig.hyperbolics",
+      "prerequisites": [
+        "Hyperbolic and inverse hyperbolic functions are in OPTN → F6 (▷) → F2 (HYPERBL) and do not depend on the Deg/Rad/Gra angle mode (pp. 2-14, 2-17)."
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "OPTN",
+          "lcd_preview": "Run-Matrix (Math)\n_\nLIST|MAT/VCT|COMPLEX|CALC|STAT|▷",
+          "explain": "In Run-Matrix, press OPTN to display the option soft menu (p. 2-14)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F6",
+          "menu_label": "▷",
+          "menu_row": [
+            "LIST",
+            "MAT/VCT",
+            "COMPLEX",
+            "CALC",
+            "STAT",
+            "▷"
+          ],
+          "menu_index": 5,
+          "lcd_preview": "Run-Matrix (Math)\n_\nCONVERT|HYPERBL|PROB|NUMERIC|ANGLE|▷",
+          "explain": "Press F6 (▷) to advance to the second OPTN page (p. 2-17)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F2",
+          "menu_label": "HYPERBL",
+          "menu_row": [
+            "CONVERT",
+            "HYPERBL",
+            "PROB",
+            "NUMERIC",
+            "ANGLE",
+            "▷"
+          ],
+          "menu_index": 1,
+          "lcd_preview": "Run-Matrix (Math)\n_\nsinh|cosh|tanh|sinh⁻¹|cosh⁻¹|tanh⁻¹",
+          "explain": "Press F2 (HYPERBL) to display all six hyperbolic functions on F1–F6 (p. 2-14)."
+        }
+      ],
+      "branches": [
+        {
+          "id": "hyperbolic",
+          "label": "Hyperbolic (sinh, cosh, tanh)",
+          "summary": "Select F1 (sinh), F2 (cosh), or F3 (tanh), enter x, and press EXE.",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "F1",
+              "menu_label": "sinh",
+              "menu_row": [
+                "sinh",
+                "cosh",
+                "tanh",
+                "sinh⁻¹",
+                "cosh⁻¹",
+                "tanh⁻¹"
+              ],
+              "menu_index": 0,
+              "lcd_preview": "Run-Matrix (Math)\nsinh _",
+              "explain": "Press F1 (sinh), F2 (cosh), or F3 (tanh) (p. 2-17)."
+            },
+            {
+              "type": "input",
+              "label": "value (e.g. 3.6)",
+              "lcd_preview": "Run-Matrix (Math)\nsinh 3.6_",
+              "explain": "Enter the argument (wrap multi-term arguments in parentheses; p. 2-17)."
+            },
+            {
+              "type": "key",
+              "key_id": "EXE",
+              "lcd_preview": "Run-Matrix (Math)\nsinh 3.6\n          18.28545536",
+              "explain": "Press EXE to compute the hyperbolic value (p. 2-17)."
+            }
+          ],
+          "result_state": {
+            "Ans": "sinh(x), cosh(x), or tanh(x) evaluated"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "Hyperbolic functions are unaffected by Deg/Rad/Gra angle settings."
+        },
+        {
+          "id": "inverse_hyperbolic",
+          "label": "Inverse Hyperbolic (sinh⁻¹, cosh⁻¹, tanh⁻¹)",
+          "summary": "Select F4 (sinh⁻¹), F5 (cosh⁻¹), or F6 (tanh⁻¹), enter x, and press EXE.",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "F5",
+              "menu_label": "cosh⁻¹",
+              "menu_row": [
+                "sinh",
+                "cosh",
+                "tanh",
+                "sinh⁻¹",
+                "cosh⁻¹",
+                "tanh⁻¹"
+              ],
+              "menu_index": 4,
+              "lcd_preview": "Run-Matrix (Math)\ncosh⁻¹ _",
+              "explain": "Press F4 (sinh⁻¹), F5 (cosh⁻¹), or F6 (tanh⁻¹) (p. 2-17)."
+            },
+            {
+              "type": "input",
+              "label": "value (e.g. 20/15)",
+              "lcd_preview": "Run-Matrix (Math)\ncosh⁻¹(20/15)_",
+              "explain": "Enter the value (domain: cosh⁻¹ requires x ≥ 1; tanh⁻¹ requires |x| < 1; p. 2-17)."
+            },
+            {
+              "type": "key",
+              "key_id": "EXE",
+              "lcd_preview": "Run-Matrix (Math)\ncosh⁻¹(20/15)\n          0.7953654612",
+              "explain": "Press EXE to compute the inverse hyperbolic result (p. 2-17)."
+            }
+          ],
+          "result_state": {
+            "Ans": "sinh⁻¹(x), cosh⁻¹(x), or tanh⁻¹(x) evaluated"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "In Math mode, stacked fractions like 20/15 via □/□ work directly after cosh⁻¹ (p. 2-17)."
+        }
+      ],
+      "result_state": {
+        "Hyperbolics": "Evaluated via OPTN → ▷ → HYPERBL"
+      },
+      "hidden_registers_used": [
+        "Ans"
+      ],
+      "notes": "All six hyperbolic commands stay on the bottom soft-menu bar until you press EXIT."
+    },
+    {
+      "task_id": "trig.hms_conversion",
+      "prerequisites": [
+        "Sexagesimal (DMS/HMS) entry, conversion, and degree/radian/grad tags live in OPTN → F6 (▷) → F5 (ANGLE) (User's Guide, p. 2-15)."
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "OPTN",
+          "lcd_preview": "Run-Matrix (Math / Deg)\n_\nLIST|MAT/VCT|COMPLEX|CALC|STAT|▷",
+          "explain": "In Run-Matrix, press OPTN to open the option menu (p. 2-15)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F6",
+          "menu_label": "▷",
+          "menu_row": [
+            "LIST",
+            "MAT/VCT",
+            "COMPLEX",
+            "CALC",
+            "STAT",
+            "▷"
+          ],
+          "menu_index": 5,
+          "lcd_preview": "Run-Matrix (Math / Deg)\n_\nCONVERT|HYPERBL|PROB|NUMERIC|ANGLE|▷",
+          "explain": "Press F6 (▷) to reach the second page of OPTN (p. 2-15)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F5",
+          "menu_label": "ANGLE",
+          "menu_row": [
+            "CONVERT",
+            "HYPERBL",
+            "PROB",
+            "NUMERIC",
+            "ANGLE",
+            "▷"
+          ],
+          "menu_index": 4,
+          "lcd_preview": "Run-Matrix (Math / Deg)\n_\n° | r | g | °'\" | °'\" | ▷",
+          "explain": "Press F5 (ANGLE) to reveal angle unit tags and DMS/HMS tools (p. 2-15)."
+        }
+      ],
+      "branches": [
+        {
+          "id": "enter_dms",
+          "label": "Enter & Add DMS / HMS Values (F4 ° ' \")",
+          "summary": "Tag degrees/hours, minutes, and seconds using F4 (° ' \") and press EXE to evaluate in decimal (or F5 to view as DMS).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "D → F4 → M → F4 → S → F4 (e.g. 2°20'30\")",
+              "lcd_preview": "Run-Matrix (Math / Deg)\n2°20°30°+0°39°30°_",
+              "explain": "Press F4 (° ' \") after each degrees/hours, minutes, and seconds component (enter 0° if degrees = 0; p. 2-15)."
+            },
+            {
+              "type": "key",
+              "key_id": "EXE",
+              "lcd_preview": "Run-Matrix (Math / Deg)\n2°20'30\"+0°39'30\"\n                    3",
+              "explain": "Press EXE to compute the exact decimal sum (3.0 hours/degrees; p. 2-15)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F5",
+              "menu_label": "°'\"",
+              "menu_row": [
+                "°",
+                "r",
+                "g",
+                "°'\"",
+                "°'\"",
+                "▷"
+              ],
+              "menu_index": 4,
+              "lcd_preview": "Run-Matrix (Math / Deg)\n2°20'30\"+0°39'30\"\n            3°00'00\"",
+              "explain": "Press F5 (° ' \") on the displayed result to toggle between decimal and D°M'S\" format (p. 2-15)."
+            }
+          ],
+          "result_state": {
+            "Ans": "DMS/HMS value computed and toggled cleanly between decimal and D°M'S\""
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "F5 (° ' \") toggles the currently displayed result only after EXE has been pressed (p. 2-15)."
+        },
+        {
+          "id": "decimal_to_dms",
+          "label": "Convert Decimal → DMS (F6 ▷ → F3 ▷DMS)",
+          "summary": "Append ▷DMS from page 2 of the ANGLE menu to convert any decimal angle or hour value directly into D°M'S\".",
+          "steps": [
+            {
+              "type": "input",
+              "label": "decimal value (e.g. 2.255)",
+              "lcd_preview": "Run-Matrix (Math / Deg)\n2.255_",
+              "explain": "Type the decimal degrees or decimal hours value (p. 2-15)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F6",
+              "menu_label": "▷",
+              "menu_row": [
+                "°",
+                "r",
+                "g",
+                "°'\"",
+                "°'\"",
+                "▷"
+              ],
+              "menu_index": 5,
+              "lcd_preview": "Run-Matrix (Math / Deg)\n2.255_\nPol( | Rec( | ▷DMS",
+              "explain": "Press F6 (▷) inside the ANGLE menu to access ▷DMS (p. 2-15)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F3",
+              "menu_label": "▷DMS",
+              "menu_row": [
+                "Pol(",
+                "Rec(",
+                "▷DMS",
+                "",
+                "",
+                ""
+              ],
+              "menu_index": 2,
+              "lcd_preview": "Run-Matrix (Math / Deg)\n2.255▷DMS\n            2°15'18\"",
+              "explain": "Press F3 (▷DMS) then EXE to display 2°15'18\" (p. 2-15)."
+            }
+          ],
+          "result_state": {
+            "Display": "Decimal value formatted in D°M'S\" sexagesimal notation"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "▷DMS can be placed inline at the end of any expression before pressing EXE (p. 2-15)."
+        },
+        {
+          "id": "deg_rad_grad_convert",
+          "label": "Convert Degrees ↔ Radians ↔ Grads (° / r / g)",
+          "summary": "Set Setup Angle to the target unit, type the source angle, tag it with F1 (°), F2 (r), or F3 (g), and press EXE.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "source angle (e.g. 4.25)",
+              "lcd_preview": "Run-Matrix (Math / Deg)\n4.25_",
+              "explain": "Ensure Setup Angle is set to the desired output unit (e.g. Deg to convert radians → degrees), then enter the value (p. 2-15)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F2",
+              "menu_label": "r",
+              "menu_row": [
+                "°",
+                "r",
+                "g",
+                "°'\"",
+                "°'\"",
+                "▷"
+              ],
+              "menu_index": 1,
+              "lcd_preview": "Run-Matrix (Math / Deg)\n4.25ʳ_",
+              "explain": "Press F1 (°), F2 (r), or F3 (g) matching the input's source unit (p. 2-15)."
+            },
+            {
+              "type": "key",
+              "key_id": "EXE",
+              "lcd_preview": "Run-Matrix (Math / Deg)\n4.25ʳ\n          243.5070629",
+              "explain": "Press EXE to convert the tagged input into the current Setup Angle unit (p. 2-15)."
+            }
+          ],
+          "result_state": {
+            "Ans": "Angle converted into active Setup unit"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "Mixed-unit sums like 47.3° + 82.5ʳ work directly on one line when tagged with ° and r (p. 2-15)."
+        }
+      ],
+      "result_state": {
+        "Angle / DMS": "Sexagesimal DMS/HMS and Deg/Rad/Gra conversions completed"
+      },
+      "hidden_registers_used": [
+        "Ans"
+      ],
+      "notes": "Notice F4 (° ' \") is for inputting DMS segments while F5 (° ' \") toggles an evaluated result."
+    },
+    {
+      "task_id": "trig.combinatorics_random",
+      "prerequisites": [
+        "Combinatorics (x!, nPr, nCr) and all 6 random generators (Ran#, RanInt#, RanNorm#, RanBin#, RanList#, RanSamp#) live in OPTN → F6 (▷) → F3 (PROB) (pp. 2-14, 2-18 to 2-22)."
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "OPTN",
+          "lcd_preview": "Run-Matrix (Math)\n_\nLIST|MAT/VCT|COMPLEX|CALC|STAT|▷",
+          "explain": "In Run-Matrix, press OPTN (p. 2-14)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F6",
+          "menu_label": "▷",
+          "menu_row": [
+            "LIST",
+            "MAT/VCT",
+            "COMPLEX",
+            "CALC",
+            "STAT",
+            "▷"
+          ],
+          "menu_index": 5,
+          "lcd_preview": "Run-Matrix (Math)\n_\nCONVERT|HYPERBL|PROB|NUMERIC|ANGLE|▷",
+          "explain": "Press F6 (▷) to reach page 2 of OPTN (p. 2-22)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F3",
+          "menu_label": "PROB",
+          "menu_row": [
+            "CONVERT",
+            "HYPERBL",
+            "PROB",
+            "NUMERIC",
+            "ANGLE",
+            "▷"
+          ],
+          "menu_index": 2,
+          "lcd_preview": "Run-Matrix (Math)\n_\nx! | nPr | nCr | RAND | P( | Q(",
+          "explain": "Press F3 (PROB) to display factorial, permutation, combination, and random menus (p. 2-14)."
+        }
+      ],
+      "branches": [
+        {
+          "id": "factorial_npr_ncr",
+          "label": "Factorial (x!), Permutations (nPr) & Combinations (nCr)",
+          "summary": "Enter n first, press F1 (x!), F2 (nPr), or F3 (nCr), enter r (for nPr/nCr), and press EXE.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "n (e.g. 10)",
+              "lcd_preview": "Run-Matrix (Math)\n10_",
+              "explain": "Type n before pressing F1 (x!), F2 (nPr), or F3 (nCr) (p. 2-22)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F3",
+              "menu_label": "nCr",
+              "menu_row": [
+                "x!",
+                "nPr",
+                "nCr",
+                "RAND",
+                "P(",
+                "▷"
+              ],
+              "menu_index": 2,
+              "lcd_preview": "Run-Matrix (Math)\n10C_",
+              "explain": "Press F1 (x!) for factorial, F2 (nPr) for permutations, or F3 (nCr) for combinations (p. 2-22)."
+            },
+            {
+              "type": "input",
+              "label": "r (e.g. 4, omit for x!)",
+              "lcd_preview": "Run-Matrix (Math)\n10C4_",
+              "explain": "Type r (skip for x!) and press EXE (p. 2-22)."
+            },
+            {
+              "type": "key",
+              "key_id": "EXE",
+              "lcd_preview": "Run-Matrix (Math)\n10C4\n                  210",
+              "explain": "Press EXE to compute nCr, nPr, or n! (up to 69!; p. 2-22)."
+            }
+          ],
+          "result_state": {
+            "Ans": "Exact integer permutation, combination, or factorial"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "n and r must be non-negative integers with n ≥ r (p. 2-22)."
+        },
+        {
+          "id": "random_numbers",
+          "label": "Random Numbers & Distributions (RAND → Ran# / RanInt# / RanNorm#)",
+          "summary": "Open F4 (RAND) for uniform Ran#, integer RanInt#(a,b[,n]), normal RanNorm#(σ,μ[,n]), binomial RanBin#, or list sampling RanSamp#.",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "F4",
+              "menu_label": "RAND",
+              "menu_row": [
+                "x!",
+                "nPr",
+                "nCr",
+                "RAND",
+                "P(",
+                "▷"
+              ],
+              "menu_index": 3,
+              "lcd_preview": "Run-Matrix (Math)\n_\nRan# | Int | Norm | Bin | List | Samp",
+              "explain": "Press F4 (RAND) to open all six random generators (pp. 2-18 to 2-21)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F2",
+              "menu_label": "Int",
+              "menu_row": [
+                "Ran#",
+                "Int",
+                "Norm",
+                "Bin",
+                "List",
+                "Samp"
+              ],
+              "menu_index": 1,
+              "lcd_preview": "Run-Matrix (Math)\nRanInt#(_",
+              "explain": "Press F1 (Ran#) for uniform [0,1) (or Ran# n to seed sequence 1–9), F2 (Int) for RanInt#(A,B[,n]), F3 (Norm) for RanNorm#(σ,μ[,n]), F4 (Bin) for RanBin#(n,p[,m]), F5 (List), or F6 (Samp) (pp. 2-18 to 2-21)."
+            },
+            {
+              "type": "input",
+              "label": "a, b [, count]) (e.g. 1, 6, 5)",
+              "lcd_preview": "Run-Matrix (Math)\nRanInt#(1,6,5)\n         {4, 2, 6, 1, 5}",
+              "explain": "Enter arguments separated by commas (optional count returns a list into ListAns) and press EXE (p. 2-19)."
+            }
+          ],
+          "result_state": {
+            "Ans / ListAns": "Single random variate or random list generated"
+          },
+          "hidden_registers_used": [
+            "Ans",
+            "List 1–26 / ListAns"
+          ],
+          "notes": "Caution: RanNorm#(σ, μ) takes standard deviation σ FIRST and mean μ SECOND (p. 2-20)."
+        }
+      ],
+      "result_state": {
+        "PROB": "Combinatorics or random sample generated"
+      },
+      "hidden_registers_used": [
+        "Ans",
+        "List 1–26 / ListAns"
+      ],
+      "notes": "Pressing EXE repeatedly after Ran# or RanInt# draws a fresh sample each time."
+    },
+    {
+      "task_id": "trig.fractions_pfactor_gcd",
+      "prerequisites": [
+        "Enter stacked fractions with □/□, mixed numbers with SHIFT □/□, GCD/LCM/MOD via OPTN → ▷ → NUMERIC → ▷, and finite sums Σ( via F4 (MATH) → ▷ → Σ( (pp. 1-16, 2-22 to 2-26, 2-33)."
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "fractions_mixed",
+          "label": "Fractions, Mixed Numbers & Manual Simplify (□/□, S⇔D, Simp)",
+          "summary": "Use □/□ or SHIFT □/□ to input fractions, S⇔D for decimal conversion, SHIFT S⇔D for mixed ↔ improper, and OPTN → CALC → Simp for step-by-step reduction.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "FRAC",
+              "lcd_preview": "Run-Matrix (Math)\n□/□",
+              "explain": "Press □/□ for an improper fraction template (or SHIFT □/□ for a mixed number ■ □/□; pp. 1-16, 2-23)."
+            },
+            {
+              "type": "input",
+              "label": "numerator → ▼ → denominator (e.g. 2 ▼ 5)",
+              "lcd_preview": "Run-Matrix (Math)\n2/5 + 3 1/4\n                73/20",
+              "explain": "Fill numerator, press ▼ for denominator, press ► to exit the fraction, and press EXE (p. 2-23)."
+            },
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "lcd_preview": "[S] Run-Matrix (Math)\n                73/20",
+              "explain": "Press S⇔D alone to toggle exact ↔ decimal (3.65), or press SHIFT S⇔D (a b/c ⇔ d/c) to toggle mixed ↔ improper (p. 2-23)."
+            },
+            {
+              "type": "key",
+              "key_id": "SD",
+              "shift": "shift",
+              "function": "a b/c⇔d/c",
+              "lcd_preview": "Run-Matrix (Math)\n                3 13/20",
+              "explain": "Press S⇔D to convert 73/20 ↔ 3 13/20 (set Setup → Simplify: Manual and use OPTN → CALC → ▷ → ▷ → F3 Simp to step through prime factors manually; pp. 2-23, 2-26)."
+            }
+          ],
+          "result_state": {
+            "Display": "Exact improper fraction, mixed number, or decimal toggled cleanly"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "The fx-CG50 does not have a one-key Pfactor prime-factorization command like ClassWiz (though Setup Simplify: Manual + Simp reveals prime divisors of fractions; p. 2-26)."
+        },
+        {
+          "id": "gcd_lcm_mod",
+          "label": "GCD, LCM, MOD & MOD_Exp (OPTN → NUMERIC → ▷)",
+          "summary": "Compute greatest common divisor, least common multiple, integer remainder, or modular exponentiation via OPTN → ▷ → NUMERIC → ▷.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "OPTN",
+              "lcd_preview": "Run-Matrix (Math)\n_\nLIST|MAT/VCT|COMPLEX|CALC|STAT|▷",
+              "explain": "In Run-Matrix, press OPTN (p. 2-22)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F6",
+              "menu_label": "▷",
+              "menu_row": [
+                "LIST",
+                "MAT/VCT",
+                "COMPLEX",
+                "CALC",
+                "STAT",
+                "▷"
+              ],
+              "menu_index": 5,
+              "lcd_preview": "Run-Matrix (Math)\n_\nCONVERT|HYPERBL|PROB|NUMERIC|ANGLE|▷",
+              "explain": "Press F6 (▷) to reach page 2 of OPTN (p. 2-22)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F4",
+              "menu_label": "NUMERIC",
+              "menu_row": [
+                "CONVERT",
+                "HYPERBL",
+                "PROB",
+                "NUMERIC",
+                "ANGLE",
+                "▷"
+              ],
+              "menu_index": 3,
+              "lcd_preview": "Run-Matrix (Math)\n_\nAbs|Int|Frac|Rnd|Intg|▷",
+              "explain": "Press F4 (NUMERIC), then press F6 (▷) to reach page 2 of NUMERIC (p. 2-22)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F6",
+              "menu_label": "▷",
+              "menu_row": [
+                "Abs",
+                "Int",
+                "Frac",
+                "Rnd",
+                "Intg",
+                "▷"
+              ],
+              "menu_index": 5,
+              "lcd_preview": "Run-Matrix (Math)\n_\nRndFix|GCD|LCM|MOD|MOD_Exp",
+              "explain": "Press F6 (▷) to reveal GCD, LCM, MOD, and MOD_Exp (p. 2-22)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F2",
+              "menu_label": "GCD",
+              "menu_row": [
+                "RndFix",
+                "GCD",
+                "LCM",
+                "MOD",
+                "MOD_Exp",
+                ""
+              ],
+              "menu_index": 1,
+              "lcd_preview": "Run-Matrix (Math)\nGCD(28,35)\n                    7",
+              "explain": "Press F2 (GCD), F3 (LCM), F4 (MOD), or F5 (MOD_Exp), enter comma-separated integer arguments, close ), and press EXE (p. 2-22)."
+            }
+          ],
+          "result_state": {
+            "Ans": "GCD, LCM, MOD, or modular power result computed"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "For integer quotient and remainder (Int÷ / Rmdr), use OPTN → F4 (CALC) → F6 (▷) → F6 (▷) → F1/F2 (p. 2-25)."
+        },
+        {
+          "id": "finite_summation",
+          "label": "Finite Series Summation Σ (F4 MATH → ▷ → Σ()",
+          "summary": "Evaluate Σ_{k=α}^{β} a_k using the 2D textbook summation template in Math mode (or OPTN → CALC → ▷ → Σ().",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "F4",
+              "menu_label": "MATH",
+              "menu_row": [
+                "JUMP",
+                "DEL",
+                "▷MAT/VCT",
+                "MATH",
+                "",
+                ""
+              ],
+              "menu_index": 3,
+              "lcd_preview": "Run-Matrix (Math)\n_\nMAT/VCT|logab|Abs|d/dx|d²/dx²|▷",
+              "explain": "On Run-Matrix in Math mode, press F4 (MATH) (or OPTN → F4 CALC → F6 ▷ → F3 Σ(; pp. 1-17, 2-33)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F6",
+              "menu_label": "▷",
+              "menu_row": [
+                "MAT/VCT",
+                "logab",
+                "Abs",
+                "d/dx",
+                "d²/dx²",
+                "▷"
+              ],
+              "menu_index": 5,
+              "lcd_preview": "Run-Matrix (Math)\n_\n∫dx | Σ( |",
+              "explain": "Press F6 (▷) to display ∫dx and Σ( (p. 1-17)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F2",
+              "menu_label": "Σ(",
+              "menu_row": [
+                "∫dx",
+                "Σ(",
+                "",
+                "",
+                "",
+                ""
+              ],
+              "menu_index": 1,
+              "lcd_preview": "Run-Matrix (Math)\nΣ_{□=□}^{□}(□)",
+              "explain": "Press F2 (Σ() to insert the 2D sigma template (p. 2-33)."
+            },
+            {
+              "type": "input",
+              "label": "term a_k → ► → index k → ► → start α → ► → end β",
+              "lcd_preview": "Run-Matrix (Math)\nΣ_{K=2}^{6}(K²−3K+5)\n                   55",
+              "explain": "Enter the general term (e.g. K²−3K+5 using ALPHA , for K), press ► to fill index variable, lower bound α, and upper bound β, then press EXE (p. 2-33)."
+            }
+          ],
+          "result_state": {
+            "Ans": "Finite sum evaluated (note: the index variable is overwritten with β+1)"
+          },
+          "hidden_registers_used": [
+            "Ans",
+            "A–Z"
+          ],
+          "notes": "Only one index variable may vary in Σ(, and nested Σ( inside Σ( is not permitted (pp. 2-33 to 2-34)."
+        }
+      ],
+      "result_state": {
+        "Number Theory & Series": "Fractions, GCD/LCM/MOD, or finite Σ summation computed"
+      },
+      "hidden_registers_used": [
+        "Ans"
+      ],
+      "notes": "Change Setup → Frac Result (d/c vs. a b/c) to pick the default fraction display style (p. 1-35)."
+    },
+    {
+      "task_id": "finance.percent_change",
+      "prerequisites": [
+        "The fx-CG50 omits a dedicated % key on the keypad; compute percentages directly in Run-Matrix (÷100 or ×0.01) or use Financial → Cost/Sell/Margin for retail markup/margin (pp. 2-1, 7-13)."
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "percent_markup_discount",
+          "label": "Percentage Amount, Markup & Discount (Run-Matrix)",
+          "summary": "Compute p% of a base value, apply a +p% markup (×(1+p/100)), or apply a −p% discount (×(1−p/100)) in Run-Matrix.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "base × (1 ± rate/100) (e.g. 240×(1−15/100))",
+              "lcd_preview": "Run-Matrix (Math)\n240×(1−15/100)_",
+              "explain": "Enter base × p ÷ 100 for a raw percentage, or base × (1 ± p ÷ 100) for net markup/discount (p. 2-1)."
+            },
+            {
+              "type": "key",
+              "key_id": "EXE",
+              "lcd_preview": "Run-Matrix (Math)\n240×(1−15/100)\n                  204",
+              "explain": "Press EXE to compute the exact net result (press S⇔D if displayed as a fraction; p. 2-1)."
+            }
+          ],
+          "result_state": {
+            "Ans": "Percentage amount or net marked-up/discounted total"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "For retail Cost, Selling Price, and Gross Margin %, open MENU → Financial (C) → F6 (▷) → F1 (MARGIN) (p. 7-13)."
+        },
+        {
+          "id": "percent_change_total",
+          "label": "Percent Change (Δ%) & Share of Total (%T)",
+          "summary": "Compute Δ% = (new − old) ÷ old × 100 or %T = part ÷ total × 100 directly using fraction template □/□.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "FRAC",
+              "lcd_preview": "Run-Matrix (Math)\n□/□",
+              "explain": "Press □/□ to start a clean stacked ratio (p. 1-16)."
+            },
+            {
+              "type": "input",
+              "label": "(new−old) ▼ old ► ×100 (or part ▼ total ► ×100)",
+              "lcd_preview": "Run-Matrix (Math)\n(138−120)/120 × 100_",
+              "explain": "Enter (new − old) over old for Δ%, or part over total for %T, press ► out of the fraction, and type ×100 (p. 2-1)."
+            },
+            {
+              "type": "key",
+              "key_id": "EXE",
+              "lcd_preview": "Run-Matrix (Math)\n(138−120)/120 × 100\n                   15",
+              "explain": "Press EXE to display the percentage change (+15%) or percentage share (p. 2-1)."
+            }
+          ],
+          "result_state": {
+            "Ans": "Percent change (Δ%) or percent of total (%T)"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "You can also pass a list {part1, part2, ...} ÷ total × 100 to calculate all shares of a total simultaneously."
+        }
+      ],
+      "result_state": {
+        "Percentages": "Markup, discount, Δ%, or % of total calculated cleanly"
+      },
+      "hidden_registers_used": [
+        "Ans"
+      ],
+      "notes": "Using the stacked □/□ fraction template prevents order-of-operations mistakes when dividing differences."
+    },
+    {
+      "task_id": "graphing.units_convert",
+      "prerequisites": [
+        "Metric Conversion is built directly into the fx-CG50 (OS 3.70/3.80) under OPTN → F6 (▷) → F1 (CONVERT) across 11 categories (no add-in needed; pp. 1-4, 2-64 to 2-66)."
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "scalar_unit_convert",
+          "label": "Convert a Single Measurement (value [unit1] ▷ [unit2])",
+          "summary": "Enter the numeric value, pick source unit from OPTN → ▷ → CONVERT, insert the ▷ arrow (F1), pick target unit in the same category, and press EXE.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "value (e.g. 50)",
+              "lcd_preview": "Run-Matrix (Math)\n50_",
+              "explain": "In Run-Matrix, enter the real number to convert (p. 2-65)."
+            },
+            {
+              "type": "key",
+              "key_id": "OPTN",
+              "lcd_preview": "Run-Matrix (Math)\n50_\nLIST|MAT/VCT|COMPLEX|CALC|STAT|▷",
+              "explain": "Press OPTN and advance with F6 (▷) to page 2 (p. 2-65)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F6",
+              "menu_label": "▷",
+              "menu_row": [
+                "LIST",
+                "MAT/VCT",
+                "COMPLEX",
+                "CALC",
+                "STAT",
+                "▷"
+              ],
+              "menu_index": 5,
+              "lcd_preview": "Run-Matrix (Math)\n50_\nCONVERT|HYPERBL|PROB|NUMERIC|ANGLE|▷",
+              "explain": "Press F6 (▷) to reveal CONVERT at F1 (p. 2-65)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F1",
+              "menu_label": "CONVERT",
+              "menu_row": [
+                "CONVERT",
+                "HYPERBL",
+                "PROB",
+                "NUMERIC",
+                "ANGLE",
+                "▷"
+              ],
+              "menu_index": 0,
+              "lcd_preview": "Run-Matrix (Math)\n50_\n▷ | LENGTH | AREA | VOLUME | TIME | ▷",
+              "explain": "Press F1 (CONVERT) to browse the 11 unit categories (F2 LENGTH..F5 TIME; press F6 ▷ for TMPR, VELOCITY, MASS, FORCE, PRESSURE, ENERGY, POWER; p. 2-64)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F2",
+              "menu_label": "LENGTH",
+              "menu_row": [
+                "▷",
+                "LENGTH",
+                "AREA",
+                "VOLUME",
+                "TIME",
+                "▷"
+              ],
+              "menu_index": 1,
+              "lcd_preview": "Run-Matrix (Math)\n50[cm]_\n[Select source unit from popup]",
+              "explain": "Select the category (e.g. F2 LENGTH) and pick the source unit (e.g. cm) from the numbered popup menu (p. 2-65)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F1",
+              "menu_label": "▷",
+              "menu_row": [
+                "▷",
+                "LENGTH",
+                "AREA",
+                "VOLUME",
+                "TIME",
+                "▷"
+              ],
+              "menu_index": 0,
+              "lcd_preview": "Run-Matrix (Math)\n50[cm]▷[in]_",
+              "explain": "Press F1 (▷) to insert the conversion arrow, then select the same category (F2 LENGTH) and pick the target unit (e.g. in; p. 2-65)."
+            },
+            {
+              "type": "key",
+              "key_id": "EXE",
+              "lcd_preview": "Run-Matrix (Math)\n50[cm]▷[in]\n          19.68503937",
+              "explain": "Press EXE to compute the converted measurement (p. 2-65)."
+            }
+          ],
+          "result_state": {
+            "Ans": "Converted value in target unit"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "Both units must belong to the same physical category or a Conversion ERROR occurs (p. 2-64)."
+        },
+        {
+          "id": "list_unit_convert",
+          "label": "Batch-Convert a List of Measurements ({a, b} [u1] ▷ [u2])",
+          "summary": "Pass a curly-brace list or List 1–26 before the CONVERT units to convert an entire dataset at once into ListAns.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "{val1, val2} (use SHIFT × for { and SHIFT ÷ for })",
+              "lcd_preview": "Run-Matrix (Math)\n{175,162}_",
+              "explain": "Enter a list of real numbers using SHIFT × ({) and SHIFT ÷ (}), or reference SHIFT 1 (List) + number (p. 2-65)."
+            },
+            {
+              "type": "key",
+              "key_id": "OPTN",
+              "lcd_preview": "Run-Matrix (Math)\n{175,162}_\nLIST|MAT/VCT|COMPLEX|CALC|STAT|▷",
+              "explain": "Press OPTN → F6 (▷) → F1 (CONVERT), choose the source unit (e.g. F3 AREA → m²), press F1 (▷), and choose the target unit (e.g. F3 AREA → ha; p. 2-65)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F6",
+              "menu_label": "▷",
+              "menu_row": [
+                "LIST",
+                "MAT/VCT",
+                "COMPLEX",
+                "CALC",
+                "STAT",
+                "▷"
+              ],
+              "menu_index": 5,
+              "lcd_preview": "Run-Matrix (Math)\n{175,162}_\nCONVERT|HYPERBL|PROB|NUMERIC|ANGLE|▷",
+              "explain": "Advance to page 2 and press F1 (CONVERT) (p. 2-65)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F1",
+              "menu_label": "CONVERT",
+              "menu_row": [
+                "CONVERT",
+                "HYPERBL",
+                "PROB",
+                "NUMERIC",
+                "ANGLE",
+                "▷"
+              ],
+              "menu_index": 0,
+              "lcd_preview": "Run-Matrix (Math)\n{175,162}[m²]▷[ha]\n        {0.0175, 0.0162}",
+              "explain": "Select source unit, F1 (▷), target unit, and press EXE to convert every element into ListAns (p. 2-65)."
+            }
+          ],
+          "result_state": {
+            "ListAns": "Every list element converted into the target unit"
+          },
+          "hidden_registers_used": [
+            "List 1–26 / ListAns"
+          ],
+          "notes": "List conversion requires real-valued lists only (no complex entries; p. 2-65)."
+        }
+      ],
+      "result_state": {
+        "Unit Conversion": "Scalar or list values converted across 11 physical categories"
+      },
+      "hidden_registers_used": [
+        "Ans",
+        "List 1–26 / ListAns"
+      ],
+      "notes": "Unlike HP 50g/Prime, Casio's CONVERT performs direct unit-to-unit conversion rather than carrying unit objects through compound algebraic expressions."
+    }
+  ]
+}

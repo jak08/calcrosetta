@@ -1,0 +1,834 @@
+{
+  "pack_id": "fxcg50.complex_vectors",
+  "calculator_id": "fxcg50",
+  "topic": "Complex Numbers (a+bi & r∠θ Modes, OPTN COMPLEX) & Vectors (Pol/Rec, Vector Editor, Vct Arithmetic, DotP, CrossP, Norm, Angle, UnitV)",
+  "manual_reference": "Casio fx-CG50 Software Version 3.70/3.80 User's Guide: Ch. 1 Setup (p. 1-36), Ch. 2 Coordinate Conversion (p. 2-21), Complex Number Calculations (pp. 2-35 to 2-38), Vector Calculations (pp. 2-59 to 2-63)",
+  "procedures": [
+    {
+      "task_id": "complex.enter_and_inspect",
+      "prerequisites": [
+        "Enable Complex Mode (a+bi or r∠θ) in SHIFT MENU (SET UP) so non-real roots and complex results display properly (User's Guide, pp. 1-36, 2-35 to 2-38)."
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "mode_and_entry",
+          "label": "Set Complex Mode & Enter a+bi / r∠θ (SET UP, SHIFT 0 i)",
+          "summary": "Switch Setup Complex Mode to a+bi or r∠θ, then enter i with SHIFT 0 (i) and polar angle with SHIFT X,θ,T (∠).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "lcd_preview": "[S] Run-Matrix (Math)",
+              "explain": "In Run-Matrix, press SHIFT MENU (SET UP) to configure Complex Mode (p. 2-35)."
+            },
+            {
+              "type": "key",
+              "key_id": "MENU",
+              "shift": "shift",
+              "function": "SET UP",
+              "lcd_preview": "Set Up\nAngle        :Deg\n>Complex Mode:Real\nReal | a+bi | r∠θ",
+              "explain": "Open Setup and scroll ▼ to Complex Mode (p. 1-36)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F2",
+              "menu_label": "a+bi",
+              "menu_row": [
+                "Real",
+                "a+bi",
+                "r∠θ",
+                "",
+                "",
+                ""
+              ],
+              "menu_index": 1,
+              "lcd_preview": "Set Up\n>Complex Mode:a+bi\nReal | a+bi | r∠θ",
+              "explain": "Press F2 (a+bi) for rectangular complex output or F3 (r∠θ) for polar phasor output, then press EXIT (pp. 1-36, 2-35)."
+            },
+            {
+              "type": "key",
+              "key_id": "EXIT",
+              "lcd_preview": "Run-Matrix (Math / a+bi)\n3+4_",
+              "explain": "Press EXIT to return to Run-Matrix and begin typing a+bi (p. 2-36)."
+            },
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "lcd_preview": "[S] Run-Matrix (Math / a+bi)\n3+4_",
+              "explain": "Press SHIFT 0 (i) to type the imaginary unit i (or OPTN → F3 COMPLEX → F1 i; p. 2-36)."
+            },
+            {
+              "type": "key",
+              "key_id": "N0",
+              "shift": "shift",
+              "function": "i",
+              "lcd_preview": "Run-Matrix (Math / a+bi)\n3+4i\n                 3+4i",
+              "explain": "Press 0 (i) then EXE to enter 3+4i (for polar input like 5∠53.13, use SHIFT X,θ,T for ∠; pp. 2-36 to 2-37)."
+            }
+          ],
+          "result_state": {
+            "Complex Mode": "a+bi or r∠θ active; imaginary unit i and ∠ available directly on keypad"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "Even in Real mode, typing i directly allows complex evaluation, though √(−1) produces Non-Real ERROR unless a+bi or r∠θ is selected (p. 2-35)."
+        },
+        {
+          "id": "inspect_parts_conjg",
+          "label": "Inspect Abs, Arg, Conjg, ReP & ImP (OPTN → COMPLEX)",
+          "summary": "Open OPTN → F3 (COMPLEX) to extract magnitude |z|, phase Arg(z), conjugate, real part ReP, or imaginary part ImP.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "OPTN",
+              "lcd_preview": "Run-Matrix (Math / a+bi)\n_\nLIST|MAT/VCT|COMPLEX|CALC|STAT|▷",
+              "explain": "Press OPTN in Run-Matrix to open the option menu (p. 2-36)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F3",
+              "menu_label": "COMPLEX",
+              "menu_row": [
+                "LIST",
+                "MAT/VCT",
+                "COMPLEX",
+                "CALC",
+                "STAT",
+                "▷"
+              ],
+              "menu_index": 2,
+              "lcd_preview": "Run-Matrix (Math / a+bi)\n_\ni | Abs | Arg | Conjg |   | ▷",
+              "explain": "Press F3 (COMPLEX): page 1 offers F1 (i), F2 (Abs), F3 (Arg), F4 (Conjg); press F6 (▷) for page 2 (ReP, ImP, ▷r∠θ, ▷a+bi; pp. 2-36 to 2-38)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F2",
+              "menu_label": "Abs",
+              "menu_row": [
+                "i",
+                "Abs",
+                "Arg",
+                "Conjg",
+                "",
+                "▷"
+              ],
+              "menu_index": 1,
+              "lcd_preview": "Run-Matrix (Math / a+bi)\nAbs (3+4i)\n                    5",
+              "explain": "Select F2 (Abs), F3 (Arg), F4 (Conjg), or F6 (▷) → F1 (ReP) / F2 (ImP), enter (a+bi), and press EXE (pp. 2-37 to 2-38)."
+            }
+          ],
+          "result_state": {
+            "Ans": "Extracted |z|, Arg(z), Conjg(z), Re(z), or Im(z)"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "Arg(z) returns phase in the active Setup Angle unit (Deg: −180° < θ ≤ 180°, Rad: −π < θ ≤ π; p. 2-35)."
+        }
+      ],
+      "result_state": {
+        "Complex Inspection": "Complex mode configured and parts/conjugate/magnitude inspected"
+      },
+      "hidden_registers_used": [
+        "Ans"
+      ],
+      "notes": "Complex numbers can be stored directly into standard Alpha variables A–Z via → (p. 2-36)."
+    },
+    {
+      "task_id": "complex.arithmetic",
+      "prerequisites": [
+        "Set Setup → Complex Mode to a+bi (rectangular) or r∠θ (polar/phasor) and verify Angle (Deg/Rad) for polar angles (pp. 2-36 to 2-37)."
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "rect_arithmetic",
+          "label": "Rectangular Arithmetic (+, −, ×, ÷, √, Powers)",
+          "summary": "Type complex expressions naturally with parentheses and SHIFT 0 (i), then press EXE.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "(1+2i)+(2+3i) or (3+4i)÷(1−2i)",
+              "lcd_preview": "Run-Matrix (Math / a+bi)\n(1+2i)+(2+3i)_",
+              "explain": "Wrap each complex operand in parentheses using ( ), +, −, ×, ÷, and SHIFT 0 (i) (p. 2-36)."
+            },
+            {
+              "type": "key",
+              "key_id": "EXE",
+              "lcd_preview": "Run-Matrix (Math / a+bi)\n(1+2i)+(2+3i)\n                 3+5i",
+              "explain": "Press EXE to compute the result (complex √, x², x⁻¹, ^, ln, log, eˣ, and 10ˣ are all supported directly; pp. 2-35 to 2-36)."
+            }
+          ],
+          "result_state": {
+            "Ans": "Complex arithmetic result displayed in active Complex Mode"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "You can mix rectangular (a+bi) and polar (r∠θ) operands in the same expression; output follows Setup Complex Mode."
+        },
+        {
+          "id": "polar_phasor_arithmetic",
+          "label": "Polar / Phasor Arithmetic (SHIFT X,θ,T ∠)",
+          "summary": "Enter phasors directly with r SHIFT X,θ,T (∠) θ and multiply, divide, or add them in Deg or Rad mode.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "magnitude r₁ (e.g. 2)",
+              "lcd_preview": "Run-Matrix (Math / Deg / r∠θ)\n2_",
+              "explain": "Enter the first phasor magnitude r₁ (set Setup Complex Mode to r∠θ if you want polar output automatically; p. 2-37)."
+            },
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "lcd_preview": "[S] Run-Matrix (Math / Deg / r∠θ)\n2_",
+              "explain": "Press yellow SHIFT to access the ∠ symbol above X,θ,T (p. 2-37)."
+            },
+            {
+              "type": "key",
+              "key_id": "X_THETA_T",
+              "shift": "shift",
+              "function": "∠",
+              "lcd_preview": "Run-Matrix (Math / Deg / r∠θ)\n2∠_",
+              "explain": "Press X,θ,T (∠) to insert the polar angle operator (p. 2-37)."
+            },
+            {
+              "type": "input",
+              "label": "θ₁ × r₂ ∠ θ₂ (e.g. 30×3∠45)",
+              "lcd_preview": "Run-Matrix (Math / Deg / r∠θ)\n2∠30×3∠45_",
+              "explain": "Finish typing the phasor expression (use parentheses around phasors when adding/subtracting or dividing; p. 2-37)."
+            },
+            {
+              "type": "key",
+              "key_id": "EXE",
+              "lcd_preview": "Run-Matrix (Math / Deg / r∠θ)\n2∠30×3∠45\n                 6∠75",
+              "explain": "Press EXE to compute 6∠75° directly (p. 2-37)."
+            }
+          ],
+          "result_state": {
+            "Ans": "Phasor result displayed in r∠θ (or a+bi)"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "Always check Deg vs. Rad in the status bar before entering phasor angles (p. 2-35)."
+        }
+      ],
+      "result_state": {
+        "Complex Arithmetic": "Rectangular or phasor calculation completed"
+      },
+      "hidden_registers_used": [
+        "Ans"
+      ],
+      "notes": "Complex matrices are not supported natively; use real 2n×2n block form or separate real/imag matrices if needed."
+    },
+    {
+      "task_id": "complex.polar_rect",
+      "prerequisites": [
+        "Append ▷r∠θ or ▷a+bi from OPTN → F3 (COMPLEX) → F6 (▷) to convert any complex expression or Ans regardless of Setup Complex Mode (p. 2-38)."
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "OPTN",
+          "lcd_preview": "Run-Matrix (Math / Deg)\n1+√(3)i_\nLIST|MAT/VCT|COMPLEX|CALC|STAT|▷",
+          "explain": "Enter the complex expression (or leave Ans from a prior calculation), then press OPTN (p. 2-38)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F3",
+          "menu_label": "COMPLEX",
+          "menu_row": [
+            "LIST",
+            "MAT/VCT",
+            "COMPLEX",
+            "CALC",
+            "STAT",
+            "▷"
+          ],
+          "menu_index": 2,
+          "lcd_preview": "Run-Matrix (Math / Deg)\n1+√(3)i_\ni | Abs | Arg | Conjg |   | ▷",
+          "explain": "Press F3 (COMPLEX) (p. 2-38)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F6",
+          "menu_label": "▷",
+          "menu_row": [
+            "i",
+            "Abs",
+            "Arg",
+            "Conjg",
+            "",
+            "▷"
+          ],
+          "menu_index": 5,
+          "lcd_preview": "Run-Matrix (Math / Deg)\n1+√(3)i_\nReP | ImP | ▷r∠θ | ▷a+bi",
+          "explain": "Press F6 (▷) to display page 2 of COMPLEX with ▷r∠θ and ▷a+bi (p. 2-38)."
+        }
+      ],
+      "branches": [
+        {
+          "id": "rect_to_polar",
+          "label": "Rectangular → Polar (F3 ▷r∠θ)",
+          "summary": "Append ▷r∠θ to convert a + bi into magnitude and angle r∠θ.",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "F3",
+              "menu_label": "▷r∠θ",
+              "menu_row": [
+                "ReP",
+                "ImP",
+                "▷r∠θ",
+                "▷a+bi",
+                "",
+                ""
+              ],
+              "menu_index": 2,
+              "lcd_preview": "Run-Matrix (Math / Deg)\n1+√(3)i▷r∠θ_",
+              "explain": "Press F3 (▷r∠θ) to append the polar conversion command (p. 2-38)."
+            },
+            {
+              "type": "key",
+              "key_id": "EXE",
+              "lcd_preview": "Run-Matrix (Math / Deg)\n1+√(3)i▷r∠θ\n                 2∠60",
+              "explain": "Press EXE to display the complex number in polar form r∠θ (p. 2-38)."
+            }
+          ],
+          "result_state": {
+            "Display": "Complex value displayed as r∠θ in active Angle unit"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "Works immediately on Ans as well: just press OPTN → COMPLEX → ▷ → ▷r∠θ → EXE."
+        },
+        {
+          "id": "polar_to_rect",
+          "label": "Polar → Rectangular (F4 ▷a+bi)",
+          "summary": "Append ▷a+bi to convert r∠θ into rectangular form a + bi.",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "F4",
+              "menu_label": "▷a+bi",
+              "menu_row": [
+                "ReP",
+                "ImP",
+                "▷r∠θ",
+                "▷a+bi",
+                "",
+                ""
+              ],
+              "menu_index": 3,
+              "lcd_preview": "Run-Matrix (Math / Deg)\n2∠60▷a+bi_",
+              "explain": "Press F4 (▷a+bi) to append the rectangular conversion command (p. 2-38)."
+            },
+            {
+              "type": "key",
+              "key_id": "EXE",
+              "lcd_preview": "Run-Matrix (Math / Deg)\n2∠60▷a+bi\n             1+√(3)i",
+              "explain": "Press EXE to display a + bi (press S⇔D to view decimal 1 + 1.732050808i; p. 2-38)."
+            }
+          ],
+          "result_state": {
+            "Display": "Complex value displayed in rectangular a + bi form"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "In Math mode, clean angles like 30°, 45°, 60° often return exact surd components such as √3."
+        }
+      ],
+      "result_state": {
+        "Conversion": "Complex number converted between a+bi and r∠θ"
+      },
+      "hidden_registers_used": [
+        "Ans"
+      ],
+      "notes": "Output angle θ uses the current Setup Angle unit (Deg, Rad, or Gra; p. 2-35)."
+    },
+    {
+      "task_id": "vectors.polar_to_rect",
+      "prerequisites": [
+        "Check Setup Angle (Deg/Rad/Gra). Pol(x,y) and Rec(r,θ) return a 2-element list {r, θ} or {x, y} in ListAns via OPTN → F6 (▷) → F5 (ANGLE) → F6 (▷) (p. 2-21)."
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "OPTN",
+          "lcd_preview": "Run-Matrix (Math / Deg)\n_\nLIST|MAT/VCT|COMPLEX|CALC|STAT|▷",
+          "explain": "In Run-Matrix, press OPTN (p. 2-21)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F6",
+          "menu_label": "▷",
+          "menu_row": [
+            "LIST",
+            "MAT/VCT",
+            "COMPLEX",
+            "CALC",
+            "STAT",
+            "▷"
+          ],
+          "menu_index": 5,
+          "lcd_preview": "Run-Matrix (Math / Deg)\n_\nCONVERT|HYPERBL|PROB|NUMERIC|ANGLE|▷",
+          "explain": "Press F6 (▷) to reach page 2 of OPTN (p. 2-21)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F5",
+          "menu_label": "ANGLE",
+          "menu_row": [
+            "CONVERT",
+            "HYPERBL",
+            "PROB",
+            "NUMERIC",
+            "ANGLE",
+            "▷"
+          ],
+          "menu_index": 4,
+          "lcd_preview": "Run-Matrix (Math / Deg)\n_\n° | r | g | °'\" | °'\" | ▷",
+          "explain": "Press F5 (ANGLE), then press F6 (▷) for page 2 (p. 2-21)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F6",
+          "menu_label": "▷",
+          "menu_row": [
+            "°",
+            "r",
+            "g",
+            "°'\"",
+            "°'\"",
+            "▷"
+          ],
+          "menu_index": 5,
+          "lcd_preview": "Run-Matrix (Math / Deg)\n_\nPol( | Rec( | ▷DMS",
+          "explain": "Press F6 (▷) to reveal Pol( and Rec( (p. 2-21)."
+        }
+      ],
+      "branches": [
+        {
+          "id": "polar_to_rect",
+          "label": "Polar → Rectangular (F2 Rec(r, θ))",
+          "summary": "Enter Rec(r, θ) to compute Cartesian components {x, y} in ListAns.",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "F2",
+              "menu_label": "Rec(",
+              "menu_row": [
+                "Pol(",
+                "Rec(",
+                "▷DMS",
+                "",
+                "",
+                ""
+              ],
+              "menu_index": 1,
+              "lcd_preview": "Run-Matrix (Math / Deg)\nRec(_",
+              "explain": "Press F2 (Rec() to insert polar-to-rectangular conversion (p. 2-21)."
+            },
+            {
+              "type": "input",
+              "label": "r , θ ) (e.g. 25, 56))",
+              "lcd_preview": "Run-Matrix (Math / Deg)\nRec(25,56)\nListAns: {13.9798, 20.7259}",
+              "explain": "Enter magnitude r, comma, angle θ, close ), and press EXE; element 1 is x and element 2 is y in ListAns (p. 2-21)."
+            }
+          ],
+          "result_state": {
+            "ListAns": "{x, y} stored in ListAns[1] and ListAns[2]"
+          },
+          "hidden_registers_used": [
+            "List 1–26 / ListAns"
+          ],
+          "notes": "Access individual components via ListAns[1] (x) and ListAns[2] (y), or store directly via Rec(25,56) → List 1."
+        },
+        {
+          "id": "rect_to_polar",
+          "label": "Rectangular → Polar (F1 Pol(x, y))",
+          "summary": "Enter Pol(x, y) to compute polar magnitude and angle {r, θ} in ListAns.",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "F1",
+              "menu_label": "Pol(",
+              "menu_row": [
+                "Pol(",
+                "Rec(",
+                "▷DMS",
+                "",
+                "",
+                ""
+              ],
+              "menu_index": 0,
+              "lcd_preview": "Run-Matrix (Math / Deg)\nPol(_",
+              "explain": "Press F1 (Pol() to insert rectangular-to-polar conversion (p. 2-21)."
+            },
+            {
+              "type": "input",
+              "label": "x , y ) (e.g. 14, 20.7))",
+              "lcd_preview": "Run-Matrix (Math / Deg)\nPol(14,20.7)\nListAns: {24.9898, 55.9284}",
+              "explain": "Enter x, comma, y, close ), and press EXE; element 1 is r and element 2 is θ (−180° < θ ≤ 180°; p. 2-21)."
+            }
+          ],
+          "result_state": {
+            "ListAns": "{r, θ} stored in ListAns[1] and ListAns[2]"
+          },
+          "hidden_registers_used": [
+            "List 1–26 / ListAns"
+          ],
+          "notes": "Unlike Casio ClassWiz calculators (which overwrite X and Y), the fx-CG50 returns Pol/Rec results cleanly in ListAns (p. 2-21)."
+        }
+      ],
+      "result_state": {
+        "ListAns": "Converted 2D coordinate pair returned in ListAns"
+      },
+      "hidden_registers_used": [
+        "List 1–26 / ListAns"
+      ],
+      "notes": "You can also convert polar ↔ rectangular vectors directly using complex numbers (r∠θ ▷a+bi and a+bi ▷r∠θ)."
+    },
+    {
+      "task_id": "vectors.sum_resultant",
+      "prerequisites": [
+        "Run-Matrix supports 26 named vectors (Vct A–Z, up to 999 elements as 1×n or m×1) plus VctAns. Enter them via F3 (▷MAT/VCT) → F6 (M⇔V) (pp. 2-59 to 2-63)."
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "enter_and_add_vectors",
+          "label": "Enter Vectors (▷MAT/VCT → M⇔V) & Compute Resultant (Vct A + Vct B)",
+          "summary": "Define Vct A and Vct B in the Vector Editor, exit to Run-Matrix, and sum them with OPTN → MAT/VCT → ▷ → ▷ → Vct.",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "F3",
+              "menu_label": "▷MAT/VCT",
+              "menu_row": [
+                "JUMP",
+                "DEL",
+                "▷MAT/VCT",
+                "MATH",
+                "",
+                ""
+              ],
+              "menu_index": 2,
+              "lcd_preview": "Matrix Editor\nMat A :None\nMat B :None\nDELETE|DEL-ALL|DIM|CSV| |M⇔V",
+              "explain": "On the blank Run-Matrix screen, press F3 (▷MAT/VCT) to open the Matrix/Vector Editor (p. 2-59)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F6",
+              "menu_label": "M⇔V",
+              "menu_row": [
+                "DELETE",
+                "DEL-ALL",
+                "DIM",
+                "CSV",
+                "",
+                "M⇔V"
+              ],
+              "menu_index": 5,
+              "lcd_preview": "Vector Editor\nVct A :None\nVct B :None\nDELETE|DEL-ALL|DIM| | |M⇔V",
+              "explain": "Press F6 (M⇔V) to switch from Matrix Editor to Vector Editor (p. 2-60)."
+            },
+            {
+              "type": "input",
+              "label": "highlight Vct A → EXE → dim (1×2 or 1×3) → components",
+              "lcd_preview": "Vct A (1×2)\n[ 3   4 ]\n[Press EXIT, repeat for Vct B, then EXIT]",
+              "explain": "Highlight Vct A, press EXE (or F3 DIM), enter dimensions (e.g. 1×2 or 1×3) + components, then repeat for Vct B and press EXIT back to Run-Matrix (p. 2-60)."
+            },
+            {
+              "type": "key",
+              "key_id": "OPTN",
+              "lcd_preview": "Run-Matrix (Math)\n_\nLIST|MAT/VCT|COMPLEX|CALC|STAT|▷",
+              "explain": "In Run-Matrix, press OPTN → F2 (MAT/VCT) → F6 (▷) → F6 (▷) to reach the Vector soft menu (p. 2-60)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F2",
+              "menu_label": "MAT/VCT",
+              "menu_row": [
+                "LIST",
+                "MAT/VCT",
+                "COMPLEX",
+                "CALC",
+                "STAT",
+                "▷"
+              ],
+              "menu_index": 1,
+              "lcd_preview": "Run-Matrix (Math)\n_\nMat|M→L|Det|Trn|Aug|▷",
+              "explain": "Press F2 (MAT/VCT), then press F6 (▷) twice to open Vct commands (p. 2-60)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F1",
+              "menu_label": "Vct",
+              "menu_row": [
+                "Vct",
+                "DotP(",
+                "CrossP(",
+                "Angle(",
+                "UnitV(",
+                "▷"
+              ],
+              "menu_index": 0,
+              "lcd_preview": "Run-Matrix (Math)\nVct A+Vct B\n              [ 4   6 ]",
+              "explain": "After pressing F6 (▷) twice, press F1 (Vct) ALPHA A + F1 (Vct) ALPHA B and press EXE to compute the resultant in VctAns (p. 2-62)."
+            }
+          ],
+          "result_state": {
+            "VctAns": "Resultant vector stored in VctAns (also accessible in MatAns)"
+          },
+          "hidden_registers_used": [
+            "Vct A–Z / VctAns"
+          ],
+          "notes": "For 2D polar vectors, you can also enter Vct A = [r₁cosθ₁, r₁sinθ₁] directly in Run-Matrix using SHIFT + ([) and SHIFT − (]) brackets → Vct A."
+        },
+        {
+          "id": "norm_unitv_angle",
+          "label": "Magnitude (Norm), Unit Vector (UnitV) & Angle Between Vectors",
+          "summary": "Compute vector magnitude Norm(, unit direction UnitV(, or angle Angle(Vct A, Vct B) from OPTN → MAT/VCT → ▷ → ▷.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "OPTN",
+              "lcd_preview": "Run-Matrix (Math)\n_\nLIST|MAT/VCT|COMPLEX|CALC|STAT|▷",
+              "explain": "In Run-Matrix, press OPTN → F2 (MAT/VCT) → F6 (▷) → F6 (▷) to display the Vector commands (p. 2-63)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F2",
+              "menu_label": "MAT/VCT",
+              "menu_row": [
+                "LIST",
+                "MAT/VCT",
+                "COMPLEX",
+                "CALC",
+                "STAT",
+                "▷"
+              ],
+              "menu_index": 1,
+              "lcd_preview": "Run-Matrix (Math)\n_\nVct|DotP(|CrossP(|Angle(|UnitV(|▷",
+              "explain": "Press F6 (▷) twice for Angle( (F4) and UnitV( (F5), or three times for Norm( (F1) (p. 2-63)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F1",
+              "menu_label": "Norm(",
+              "menu_row": [
+                "Norm(",
+                "",
+                "",
+                "",
+                "",
+                "▷"
+              ],
+              "menu_index": 0,
+              "lcd_preview": "Run-Matrix (Math)\nNorm(Vct A)\n          3.16227766",
+              "explain": "On page 4 (after 3× F6 ▷), press F1 (Norm(), enter Vct A (or VctAns), close ), and press EXE for Euclidean magnitude ‖v‖ (p. 2-63)."
+            }
+          ],
+          "result_state": {
+            "Ans / VctAns": "Magnitude ‖v‖, unit vector v̂, or inter-vector angle computed"
+          },
+          "hidden_registers_used": [
+            "Vct A–Z / VctAns",
+            "Ans"
+          ],
+          "notes": "Angle(Vct A, Vct B) returns the angle in the active Setup Angle unit (Deg, Rad, or Gra; p. 2-63)."
+        }
+      ],
+      "result_state": {
+        "Vectors": "2D/3D/N-D vectors entered, summed, and analyzed via Norm/Angle/UnitV"
+      },
+      "hidden_registers_used": [
+        "Vct A–Z / VctAns"
+      ],
+      "notes": "You can also enter inline row/column vectors on Run-Matrix via F4 (MATH) → F1 (MAT/VCT) → 2×1 / 3×1 / 1×2 / 1×3 (p. 1-17)."
+    },
+    {
+      "task_id": "engineering.dot_product",
+      "prerequisites": [
+        "Define equal-dimension vectors Vct A and Vct B via Run-Matrix F3 (▷MAT/VCT) → F6 (M⇔V) (up to 999 elements for DotP; 2D/3D for CrossP; pp. 2-60 to 2-63)."
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "OPTN",
+          "lcd_preview": "Run-Matrix (Math)\n_\nLIST|MAT/VCT|COMPLEX|CALC|STAT|▷",
+          "explain": "In Run-Matrix, press OPTN to open the option menu (p. 2-62)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F2",
+          "menu_label": "MAT/VCT",
+          "menu_row": [
+            "LIST",
+            "MAT/VCT",
+            "COMPLEX",
+            "CALC",
+            "STAT",
+            "▷"
+          ],
+          "menu_index": 1,
+          "lcd_preview": "Run-Matrix (Math)\n_\nMat|M→L|Det|Trn|Aug|▷",
+          "explain": "Press F2 (MAT/VCT) to open Matrix/Vector commands (p. 2-62)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F6",
+          "menu_label": "▷",
+          "menu_row": [
+            "Mat",
+            "M→L",
+            "Det",
+            "Trn",
+            "Aug",
+            "▷"
+          ],
+          "menu_index": 5,
+          "lcd_preview": "Run-Matrix (Math)\n_\nIden|Dim|Fill|Ref|Rref|▷",
+          "explain": "Press F6 (▷) once to page 2 (p. 2-62)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F6",
+          "menu_label": "▷",
+          "menu_row": [
+            "Iden",
+            "Dim",
+            "Fill",
+            "Ref",
+            "Rref",
+            "▷"
+          ],
+          "menu_index": 5,
+          "lcd_preview": "Run-Matrix (Math)\n_\nVct|DotP(|CrossP(|Angle(|UnitV(|▷",
+          "explain": "Press F6 (▷) a second time to display DotP( and CrossP( (p. 2-62)."
+        }
+      ],
+      "branches": [
+        {
+          "id": "dot_product",
+          "label": "N-Dimensional Dot Product (F2 DotP(Vct A, Vct B))",
+          "summary": "Compute the scalar inner product a · b = Σ aᵢbᵢ for any two equal-dimension vectors.",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "F2",
+              "menu_label": "DotP(",
+              "menu_row": [
+                "Vct",
+                "DotP(",
+                "CrossP(",
+                "Angle(",
+                "UnitV(",
+                "▷"
+              ],
+              "menu_index": 1,
+              "lcd_preview": "Run-Matrix (Math)\nDotP(_",
+              "explain": "Press F2 (DotP() to insert the dot product command (p. 2-62)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F1",
+              "menu_label": "Vct",
+              "menu_row": [
+                "Vct",
+                "DotP(",
+                "CrossP(",
+                "Angle(",
+                "UnitV(",
+                "▷"
+              ],
+              "menu_index": 0,
+              "lcd_preview": "Run-Matrix (Math)\nDotP(Vct A,Vct B)_",
+              "explain": "Press F1 (Vct) ALPHA A, press , (comma), then F1 (Vct) ALPHA B and close ) (p. 2-62)."
+            },
+            {
+              "type": "key",
+              "key_id": "EXE",
+              "lcd_preview": "Run-Matrix (Math)\nDotP(Vct A,Vct B)\n                   11",
+              "explain": "Press EXE to compute the scalar dot product (e.g. [1,2]·[3,4] = 11; p. 2-62)."
+            }
+          ],
+          "result_state": {
+            "Ans": "Scalar dot product a · b"
+          },
+          "hidden_registers_used": [
+            "Vct A–Z / VctAns",
+            "Ans"
+          ],
+          "notes": "DotP works on both row vectors (1×n) and column vectors (m×1) of matching dimension (p. 2-60)."
+        },
+        {
+          "id": "cross_product",
+          "label": "2D / 3D Cross Product (F3 CrossP(Vct A, Vct B))",
+          "summary": "Compute the 3D vector cross product a × b (2D vectors are automatically embedded in the xy-plane with z = 0).",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "F3",
+              "menu_label": "CrossP(",
+              "menu_row": [
+                "Vct",
+                "DotP(",
+                "CrossP(",
+                "Angle(",
+                "UnitV(",
+                "▷"
+              ],
+              "menu_index": 2,
+              "lcd_preview": "Run-Matrix (Math)\nCrossP(_",
+              "explain": "Press F3 (CrossP() to insert the cross product command (p. 2-63)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F1",
+              "menu_label": "Vct",
+              "menu_row": [
+                "Vct",
+                "DotP(",
+                "CrossP(",
+                "Angle(",
+                "UnitV(",
+                "▷"
+              ],
+              "menu_index": 0,
+              "lcd_preview": "Run-Matrix (Math)\nCrossP(Vct A,Vct B)_",
+              "explain": "Press F1 (Vct) ALPHA A, comma, F1 (Vct) ALPHA B, and close ) (p. 2-63)."
+            },
+            {
+              "type": "key",
+              "key_id": "EXE",
+              "lcd_preview": "Run-Matrix (Math)\nCrossP(Vct A,Vct B)\n            [ 0  0  -2 ]",
+              "explain": "Press EXE to compute the 3D cross product into VctAns (for [1,2]×[3,4], returns [0, 0, −2]; p. 2-63)."
+            }
+          ],
+          "result_state": {
+            "VctAns": "3D cross-product vector stored in VctAns"
+          },
+          "hidden_registers_used": [
+            "Vct A–Z / VctAns"
+          ],
+          "notes": "CrossP accepts 1×2, 1×3, 2×1, or 3×1 vectors of matching shape and returns a 3-element vector (p. 2-60)."
+        }
+      ],
+      "result_state": {
+        "Vector Products": "Dot product (Ans) or Cross product (VctAns) computed"
+      },
+      "hidden_registers_used": [
+        "Vct A–Z / VctAns",
+        "Ans"
+      ],
+      "notes": "Inline vector literals like DotP([[1,2]],[[3,4]]) also work directly without pre-storing Vct A/B."
+    }
+  ]
+}

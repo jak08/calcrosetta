@@ -2,7 +2,7 @@
 
 CalcRosetta is a side-by-side calculator workflow reference and hands-on lesson site.
 
-It is not a firmware emulator. Instead, you pick a math, engineering, finance, or programming task and step through the actual keystrokes, shift layers, soft menus, LCD readouts, and hidden registers across 11 calculators—HP RPN, Casio Natural-VPAM, and TI algebraic and graphing models—while working on your own physical calculator or emulator.
+It is not a firmware emulator. Instead, you pick a math, engineering, finance, or programming task and step through the actual keystrokes, shift layers, soft menus, LCD readouts, and hidden registers across 12 calculators—HP RPN, Casio Natural-VPAM, and TI algebraic and graphing models—while working on your own physical calculator or emulator.
 
 ## Quick Start
 
@@ -18,7 +18,7 @@ It is not a firmware emulator. Instead, you pick a math, engineering, finance, o
 
 - **Side-by-side comparison (1–3 calculators):** Compare workflows on 101 tasks across arithmetic, trigonometry, statistics, matrices, calculus, finance, base-N math, and programming, with interactive keypads, shift callouts, mode branches, hidden register maps, and synchronized stepping.
 - **Hands-on guided lessons:** 58 step-by-step practice lessons across 8 tracks (plus calculator-specific signature lessons) with numeric/hex answer checking, conceptual hints, collapsible keystroke drawers, and per-calculator progress tracking.
-- **Progress hub & feature matrix:** Track achievements and per-calculator lesson mastery, resume your next unfinished lesson in one click, and browse an interactive Tasks & Lessons matrix across all 11 models.
+- **Progress hub & feature matrix:** Track achievements and per-calculator lesson mastery, resume your next unfinished lesson in one click, and browse an interactive Tasks & Lessons matrix across all 12 models.
 - **Print, cheat sheets & local backup:** Open **Print & Cheat Sheets** from the `⋯` menu to print the active view or a compact 1-page pocket cheat sheet, and use **Settings & Data** to adjust defaults, load custom JSON packs, or export/import local progress as `.json`.
 
 ## Supported Calculators
@@ -36,6 +36,7 @@ It is not a firmware emulator. Instead, you pick a math, engineering, finance, o
 | **HP 50g** | Hewlett-Packard | RPN | CAS |
 | **HP Prime** | Hewlett-Packard | Algebraic | CAS |
 | **TI-84 Plus CE** | Texas Instruments | Natural-VPAM | Graphing |
+| **Casio fx-CG50** | Casio | Natural-VPAM | Graphing |
 
 ## Project Structure & Scripts
 

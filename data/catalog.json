@@ -191,6 +191,22 @@
         "data/procedures/ti84plusce.finance.json",
         "data/procedures/ti84plusce.programming.json"
       ]
+    },
+    {
+      "id": "fxcg50",
+      "hardware_file": "data/hardware/fxcg50.hardware.json",
+      "coverage_file": "data/coverage/fxcg50.coverage.json",
+      "procedure_files": [
+        "data/procedures/fxcg50.basics.json",
+        "data/procedures/fxcg50.algebra.json",
+        "data/procedures/fxcg50.trig.json",
+        "data/procedures/fxcg50.complex_vectors.json",
+        "data/procedures/fxcg50.stats_lists.json",
+        "data/procedures/fxcg50.matrices.json",
+        "data/procedures/fxcg50.graphing.json",
+        "data/procedures/fxcg50.finance.json",
+        "data/procedures/fxcg50.base_n_prog.json"
+      ]
     }
   ]
 }

@@ -1,0 +1,1220 @@
+{
+  "pack_id": "fxcg50.stats_lists",
+  "calculator_id": "fxcg50",
+  "topic": "Statistics Lists, 1-Var/2-Var Stats, Regression & Forecasting, Distributions, Hypothesis Tests/Intervals, List Formulas & 2D Spreadsheet",
+  "manual_reference": "Casio fx-CG50 Software Version 3.70/3.80 User's Guide: Ch. 3 List Function (pp. 3-1 to 3-17), Ch. 6 Statistical Graphs & Calculations (pp. 6-1 to 6-66), Ch. 9 Spreadsheet (pp. 9-1 to 9-20), Ch. 18 Distribution (pp. 18-1 to 18-11)",
+  "procedures": [
+    {
+      "task_id": "summation.clear",
+      "prerequisites": [
+        "Open Statistics mode (MENU → 2) to clear individual data lists (List 1–26) before entering a new dataset (User's Guide, pp. 3-4, 6-1)."
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "MENU",
+          "lcd_preview": "MAIN MENU\n[Select Statistics icon 2]",
+          "explain": "Press MENU and press 2 to enter the Statistics List Editor (p. 1-3)."
+        },
+        {
+          "type": "key",
+          "key_id": "N2",
+          "lcd_preview": "Statistics\n  List 1   List 2   List 3\n1  12.4     45.0\n2  18.1     52.3\nGRAPH|CALC|TEST|INTR|DIST|▷",
+          "explain": "Move the cursor into the list you want to clear (e.g. List 1), then press F6 (▷) to display list editing tools (p. 3-4)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F6",
+          "menu_label": "▷",
+          "menu_row": [
+            "GRAPH",
+            "CALC",
+            "TEST",
+            "INTR",
+            "DIST",
+            "▷"
+          ],
+          "menu_index": 5,
+          "lcd_preview": "Statistics\n  List 1   List 2   List 3\nTOOL|EDIT|DEL|DEL-A|INS|▷",
+          "explain": "Press F6 (▷) to show DEL and DEL-A (p. 3-4)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F4",
+          "menu_label": "DEL-A",
+          "menu_row": [
+            "TOOL",
+            "EDIT",
+            "DEL",
+            "DEL-A",
+            "INS",
+            "▷"
+          ],
+          "menu_index": 3,
+          "lcd_preview": "Delete All?\nYes : [F1]\nNo  : [F6]\nYes |   |   |   |   | No",
+          "explain": "Press F4 (DEL-A) to delete every cell in the active list column (repeat for List 2 if doing 2-variable data; p. 3-4)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F1",
+          "menu_label": "Yes",
+          "menu_row": [
+            "Yes",
+            "",
+            "",
+            "",
+            "",
+            "No"
+          ],
+          "menu_index": 0,
+          "lcd_preview": "Statistics\n  List 1   List 2   List 3\n1   _       45.0\nTOOL|EDIT|DEL|DEL-A|INS|▷",
+          "explain": "Press F1 (Yes) to clear the entire list cleanly (or use ClrList 1 in Run-Matrix; p. 3-4)."
+        }
+      ],
+      "result_state": {
+        "List 1–26": "Selected statistical list emptied and ready for new observations"
+      },
+      "hidden_registers_used": [
+        "List 1–26 / ListAns"
+      ],
+      "notes": "DEL-A clears only the highlighted list column, leaving other lists intact (p. 3-4)."
+    },
+    {
+      "task_id": "summation.add_pair",
+      "prerequisites": [
+        "In Statistics mode (MENU → 2), enter x-values in List 1 and paired y-values in List 2 (matching row lengths up to 999 pairs; pp. 3-1 to 3-2, 6-23)."
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "MENU",
+          "lcd_preview": "MAIN MENU\n[Select Statistics icon 2]",
+          "explain": "Press MENU and press 2 to open Statistics (p. 1-3)."
+        },
+        {
+          "type": "key",
+          "key_id": "N2",
+          "lcd_preview": "Statistics\n  List 1   List 2   List 3\n1   _\nGRAPH|CALC|TEST|INTR|DIST|▷",
+          "explain": "Start at row 1 of List 1 (p. 3-1)."
+        },
+        {
+          "type": "input",
+          "label": "x₁ EXE, x₂ EXE, ... in List 1",
+          "lcd_preview": "Statistics\n  List 1   List 2\n1   10       _\n2   20\n3   30",
+          "explain": "Enter every x-value down List 1 pressing EXE after each entry, then press ► to move to row 1 of List 2 (p. 3-1)."
+        },
+        {
+          "type": "key",
+          "key_id": "RIGHT",
+          "lcd_preview": "Statistics\n  List 1   List 2\n1   10       _\n2   20\n3   30",
+          "explain": "Press ► to move into List 2 (row 1) for paired y-values (p. 3-1)."
+        },
+        {
+          "type": "input",
+          "label": "y₁ EXE, y₂ EXE, ... in List 2",
+          "lcd_preview": "Statistics\n  List 1   List 2\n1   10       25\n2   20       41\n3   30       58",
+          "explain": "Enter the matching y-values down List 2 pressing EXE after each (verify 2Var XList=List 1 and 2Var YList=List 2 under F2 CALC → F6 SET; p. 6-23)."
+        }
+      ],
+      "result_state": {
+        "List 1, List 2": "Paired (x, y) dataset stored persistently for stats and regression"
+      },
+      "hidden_registers_used": [
+        "List 1–26 / ListAns"
+      ],
+      "notes": "Lists persist across power-off and are shared with Run-Matrix, Graph, Table, and Financial Cash Flow."
+    },
+    {
+      "task_id": "summation.undo_pair",
+      "prerequisites": [
+        "Open Statistics (MENU → 2) and navigate to the erroneous cell or row in List 1 / List 2 (User's Guide, pp. 3-3 to 3-4)."
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "overwrite_cell",
+          "label": "Edit or Overwrite a Single Cell",
+          "summary": "Highlight the bad entry in List 1 or List 2, type the corrected value, and press EXE.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "UP",
+              "lcd_preview": "Statistics\n  List 1   List 2\n1   10       25\n2  [22]      41\nGRAPH|CALC|TEST|INTR|DIST|▷",
+              "explain": "Use ▲ / ▼ / ◄ / ► to highlight the incorrect observation (p. 3-3)."
+            },
+            {
+              "type": "input",
+              "label": "corrected value + EXE",
+              "lcd_preview": "Statistics\n  List 1   List 2\n1   10       25\n2   20       41",
+              "explain": "Type the new value and press EXE (or press F6 ▷ → F2 EDIT to modify digits in place; p. 3-3)."
+            }
+          ],
+          "result_state": {
+            "List Cell": "Entry replaced cleanly without disturbing other rows"
+          },
+          "hidden_registers_used": [
+            "List 1–26 / ListAns"
+          ],
+          "notes": "Overwriting a cell preserves row alignment between List 1 and List 2."
+        },
+        {
+          "id": "delete_row_cell",
+          "label": "Delete an Entry (F6 ▷ → F3 DEL)",
+          "summary": "Remove an extra entry from List 1 (and its matching entry from List 2) so both lists stay the same length.",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "F6",
+              "menu_label": "▷",
+              "menu_row": [
+                "GRAPH",
+                "CALC",
+                "TEST",
+                "INTR",
+                "DIST",
+                "▷"
+              ],
+              "menu_index": 5,
+              "lcd_preview": "Statistics\n  List 1   List 2\n2  [99]     [99]\nTOOL|EDIT|DEL|DEL-A|INS|▷",
+              "explain": "Highlight the bad entry and press F6 (▷) to show DEL (p. 3-4)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F3",
+              "menu_label": "DEL",
+              "menu_row": [
+                "TOOL",
+                "EDIT",
+                "DEL",
+                "DEL-A",
+                "INS",
+                "▷"
+              ],
+              "menu_index": 2,
+              "lcd_preview": "Statistics\n  List 1   List 2\n1   10       25\n2   30       58\n[Delete matching cell in List 2 too]",
+              "explain": "Press F3 (DEL) to delete the highlighted cell and shift rows below up; press ► and press F3 (DEL) on the paired List 2 cell to keep lengths equal (p. 3-4)."
+            }
+          ],
+          "result_state": {
+            "List 1, List 2": "Erroneous pair removed with row alignment preserved"
+          },
+          "hidden_registers_used": [
+            "List 1–26 / ListAns"
+          ],
+          "notes": "Unequal List 1 and List 2 lengths trigger a Dim ERROR during 2-Var stats or regression."
+        }
+      ],
+      "result_state": {
+        "Dataset": "Corrected in place inside the Statistics List Editor"
+      },
+      "hidden_registers_used": [
+        "List 1–26 / ListAns"
+      ],
+      "notes": "Use F6 (▷) → F5 (INS) to insert a missing observation above the cursor (p. 3-4)."
+    },
+    {
+      "task_id": "stats.mean",
+      "prerequisites": [
+        "Data entered in List 1 (for 1-Var) or List 1 & List 2 (for 2-Var) inside Statistics mode (MENU → 2). Verify list assignments via F2 (CALC) → F6 (SET) (pp. 6-23 to 6-24)."
+      ],
+      "steps": [
+        {
+          "type": "menu_select",
+          "key_id": "F2",
+          "menu_label": "CALC",
+          "menu_row": [
+            "GRAPH",
+            "CALC",
+            "TEST",
+            "INTR",
+            "DIST",
+            "▷"
+          ],
+          "menu_index": 1,
+          "lcd_preview": "Statistics\n  List 1   List 2\n1-VAR|2-VAR|REG|   |   |SET",
+          "explain": "In Statistics mode, press F2 (CALC) to display 1-VAR, 2-VAR, REG, and SET (p. 6-23)."
+        }
+      ],
+      "branches": [
+        {
+          "id": "one_var_mean",
+          "label": "1-Variable Mean & Summary (F1 1-VAR)",
+          "summary": "Compute x̄, Σx, Σx², σx, sx, n, minX, Q1, Med, Q3, maxX, and Mode for List 1.",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "F1",
+              "menu_label": "1-VAR",
+              "menu_row": [
+                "1-VAR",
+                "2-VAR",
+                "REG",
+                "",
+                "",
+                "SET"
+              ],
+              "menu_index": 0,
+              "lcd_preview": "1-Variable\n x̄   = 20\n Σx  = 60\n Σx² = 1400\n σx  = 8.1649658\n sx  = 10     n = 3",
+              "explain": "Press F1 (1-VAR) to display x̄ and full 1-variable statistics; scroll ▼ to inspect quartiles (Q1, Med, Q3) and Mode (p. 6-23)."
+            }
+          ],
+          "result_state": {
+            "x̄, Σx, n": "Displayed and stored in VARS → F3 (STAT) → F1 (X)"
+          },
+          "hidden_registers_used": [
+            "List 1–26 / ListAns"
+          ],
+          "notes": "Recall x̄ directly in Run-Matrix via VARS → F3 (STAT) → F1 (X) → F2 (x̄) (p. 1-31)."
+        },
+        {
+          "id": "two_var_mean",
+          "label": "2-Variable Means (x̄, ȳ) & Sums (F2 2-VAR)",
+          "summary": "Compute paired x̄, ȳ, Σx, Σy, Σx², Σy², Σxy, sx, sy, and n from List 1 and List 2.",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "F2",
+              "menu_label": "2-VAR",
+              "menu_row": [
+                "1-VAR",
+                "2-VAR",
+                "REG",
+                "",
+                "",
+                "SET"
+              ],
+              "menu_index": 1,
+              "lcd_preview": "2-Variable\n x̄   = 20\n Σx  = 60    n = 3\n ȳ   = 41.3333333\n Σy  = 124   Σxy = 2810",
+              "explain": "Press F2 (2-VAR) and scroll ▼ to view both x̄ and ȳ along with Σx, Σy, Σxy, sx, and sy (p. 6-24)."
+            }
+          ],
+          "result_state": {
+            "x̄, ȳ, Σxy": "Displayed and stored in VARS → F3 (STAT) → X / Y"
+          },
+          "hidden_registers_used": [
+            "List 1–26 / ListAns"
+          ],
+          "notes": "Check F6 (SET) if your data sits in columns other than List 1 / List 2 or uses a non-unit Freq list (p. 6-23)."
+        }
+      ],
+      "result_state": {
+        "Means": "1-Var or 2-Var arithmetic means computed and stored in STAT variables"
+      },
+      "hidden_registers_used": [
+        "List 1–26 / ListAns"
+      ],
+      "notes": "Every computed statistic (n, x̄, ȳ, Σx, Σx², Σxy, sx, σx) is immediately callable in Run-Matrix via VARS → STAT (p. 1-31)."
+    },
+    {
+      "task_id": "stats.sdev",
+      "prerequisites": [
+        "Enter observations in List 1 (and List 2 for 2-Var) inside Statistics mode (MENU → 2). Sample standard deviation is labeled sx (n−1) and population standard deviation is σx (n) (pp. 6-23 to 6-24)."
+      ],
+      "steps": [
+        {
+          "type": "menu_select",
+          "key_id": "F2",
+          "menu_label": "CALC",
+          "menu_row": [
+            "GRAPH",
+            "CALC",
+            "TEST",
+            "INTR",
+            "DIST",
+            "▷"
+          ],
+          "menu_index": 1,
+          "lcd_preview": "Statistics\n1-VAR|2-VAR|REG|   |   |SET",
+          "explain": "In Statistics mode, press F2 (CALC) (p. 6-23)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F1",
+          "menu_label": "1-VAR",
+          "menu_row": [
+            "1-VAR",
+            "2-VAR",
+            "REG",
+            "",
+            "",
+            "SET"
+          ],
+          "menu_index": 0,
+          "lcd_preview": "1-Variable\n x̄   = 20\n σx  = 8.1649658\n sx  = 10\n n   = 3",
+          "explain": "Press F1 (1-VAR) (or F2 2-VAR for paired data) to display both population σx (n denominator) and sample sx (n−1 denominator; pp. 6-23 to 6-24)."
+        },
+        {
+          "type": "key",
+          "key_id": "DOWN",
+          "lcd_preview": "1-Variable\n sx  = 10\n n   = 3\n minX= 10   Q1 = 10\n Med = 20   Q3 = 30",
+          "explain": "Scroll ▼ to inspect sy (in 2-VAR) and the five-number summary (min, Q1, Med, Q3, max; p. 6-23)."
+        }
+      ],
+      "result_state": {
+        "sx, σx": "Sample (sx) and population (σx) standard deviations displayed and saved in VARS → STAT"
+      },
+      "hidden_registers_used": [
+        "List 1–26 / ListAns"
+      ],
+      "notes": "To use sx² (sample variance) in Run-Matrix, recall VARS → F3 (STAT) → F1 (X) → F6 (sx) and press x² (p. 1-31)."
+    },
+    {
+      "task_id": "stats.linear_regression",
+      "prerequisites": [
+        "Paired (x, y) data entered in List 1 and List 2 in Statistics mode (MENU → 2). Supports Linear (ax+b / a+bx), Quadratic, Cubic, Quartic, Log, Exp, Power, Sin, and Logistic models (pp. 6-24 to 6-25)."
+      ],
+      "steps": [
+        {
+          "type": "menu_select",
+          "key_id": "F2",
+          "menu_label": "CALC",
+          "menu_row": [
+            "GRAPH",
+            "CALC",
+            "TEST",
+            "INTR",
+            "DIST",
+            "▷"
+          ],
+          "menu_index": 1,
+          "lcd_preview": "Statistics\n1-VAR|2-VAR|REG|   |   |SET",
+          "explain": "In Statistics mode, press F2 (CALC) (p. 6-24)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F3",
+          "menu_label": "REG",
+          "menu_row": [
+            "1-VAR",
+            "2-VAR",
+            "REG",
+            "",
+            "",
+            "SET"
+          ],
+          "menu_index": 2,
+          "lcd_preview": "Statistics REG\nX | Med | X² | X³ | X⁴ | ▷",
+          "explain": "Press F3 (REG) to pick the regression family (press F6 ▷ for Log, Exp, Power, Sin, Logistic; p. 6-24)."
+        }
+      ],
+      "branches": [
+        {
+          "id": "linear_ax_b",
+          "label": "Linear Regression (F1 X → F1 ax+b / F2 a+bx)",
+          "summary": "Fit y = ax + b (or y = a + bx), inspect slope, intercept, r, r², and MSe, and optionally copy the equation to Graph Y1.",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "F1",
+              "menu_label": "X",
+              "menu_row": [
+                "X",
+                "Med",
+                "X²",
+                "X³",
+                "X⁴",
+                "▷"
+              ],
+              "menu_index": 0,
+              "lcd_preview": "LinearReg\nax+b | a+bx",
+              "explain": "Press F1 (X) to select Linear Regression (p. 6-24)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F1",
+              "menu_label": "ax+b",
+              "menu_row": [
+                "ax+b",
+                "a+bx",
+                "",
+                "",
+                "",
+                ""
+              ],
+              "menu_index": 0,
+              "lcd_preview": "LinearReg(ax+b)\n a   = 1.65\n b   = 8.3333333\n r   = 0.999733\n r²  = 0.999466\n MSe = 0.166667\nCOPY",
+              "explain": "Press F1 (ax+b) for slope a and intercept b (or F2 a+bx for stats convention); press F6 (COPY) to save the fitted model into Graph Y1–Y20 (pp. 6-24 to 6-25)."
+            }
+          ],
+          "result_state": {
+            "a, b, r, r², MSe": "Regression parameters displayed and stored in VARS → STAT → GRAPH"
+          },
+          "hidden_registers_used": [
+            "List 1–26 / ListAns",
+            "Y1–Y20"
+          ],
+          "notes": "Pressing F6 (COPY) stores the regression formula into any Y1–Y20 slot for graphing, tables, or Y1(x) evaluation."
+        },
+        {
+          "id": "nonlinear_reg",
+          "label": "Quadratic, Exponential, Log & Power Fits (REG → X² / ▷)",
+          "summary": "Fit polynomial (X², X³, X⁴), logarithmic (Log), exponential (aeᵇˣ / abˣ), power, or sinusoidal models with r² and MSe.",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "F6",
+              "menu_label": "▷",
+              "menu_row": [
+                "X",
+                "Med",
+                "X²",
+                "X³",
+                "X⁴",
+                "▷"
+              ],
+              "menu_index": 5,
+              "lcd_preview": "Statistics REG\nLog | Exp | Power | Sin | Logist",
+              "explain": "Choose F3 (X²)–F5 (X⁴) on page 1 for polynomials, or press F6 (▷) for Log, Exp (aeᵇˣ / abˣ), Power, Sin, and Logistic (p. 6-24)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F2",
+              "menu_label": "Exp",
+              "menu_row": [
+                "Log",
+                "Exp",
+                "Power",
+                "Sin",
+                "Logist",
+                ""
+              ],
+              "menu_index": 1,
+              "lcd_preview": "ExpReg(a·e^(bx))\n a   = 15.82\n b   = 0.0442\n r   = 0.9941\n r²  = 0.9882\nCOPY",
+              "explain": "Select F2 (Exp) → F1 (aeᵇˣ) or F2 (abˣ) (or any other curve family) to display coefficients, r², and MSe (pp. 6-24 to 6-25)."
+            }
+          ],
+          "result_state": {
+            "Curve Fit": "Nonlinear regression coefficients, r², and MSe computed"
+          },
+          "hidden_registers_used": [
+            "List 1–26 / ListAns",
+            "Y1–Y20"
+          ],
+          "notes": "Set Setup → Resid List: LIST before running REG to automatically store residuals into a chosen List (p. 1-36)."
+        }
+      ],
+      "result_state": {
+        "Regression": "Model fitted with correlation r, r², MSe, and optional COPY to Y1"
+      },
+      "hidden_registers_used": [
+        "List 1–26 / ListAns",
+        "Y1–Y20"
+      ],
+      "notes": "All regression coefficients (a, b, c, d, e, r, r², MSe) remain accessible in Run-Matrix via VARS → STAT → GRAPH (p. 1-31)."
+    },
+    {
+      "task_id": "stats.forecast_y",
+      "prerequisites": [
+        "Run a regression first in Statistics mode (MENU → 2 → F2 CALC → F3 REG). Forecast ŷ directly via OPTN → STAT in Run-Matrix, via copied Y1(x), or graphically via G-Solve Y-CAL (pp. 1-30 to 1-31, 6-26)."
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "runmat_yhat_xhat",
+          "label": "Run-Matrix Forecast (x₀ ŷ / y₀ x̂ via OPTN → STAT)",
+          "summary": "In Run-Matrix, type a target x value and append ŷ from OPTN → F5 (STAT) to predict ŷ immediately.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "target x (e.g. 25)",
+              "lcd_preview": "Run-Matrix (Math)\n25_",
+              "explain": "In Run-Matrix (after computing a regression in Statistics), type the target x value (p. 1-30)."
+            },
+            {
+              "type": "key",
+              "key_id": "OPTN",
+              "lcd_preview": "Run-Matrix (Math)\n25_\nLIST|MAT/VCT|COMPLEX|CALC|STAT|▷",
+              "explain": "Press OPTN to access the STAT forecasting menu (p. 1-30)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F5",
+              "menu_label": "STAT",
+              "menu_row": [
+                "LIST",
+                "MAT/VCT",
+                "COMPLEX",
+                "CALC",
+                "STAT",
+                "▷"
+              ],
+              "menu_index": 4,
+              "lcd_preview": "Run-Matrix (Math)\n25_\nx̂ | ŷ | DIST |   |   |",
+              "explain": "Press F5 (STAT) to reveal x̂ (F1) and ŷ (F2) (p. 1-30)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F2",
+              "menu_label": "ŷ",
+              "menu_row": [
+                "x̂",
+                "ŷ",
+                "DIST",
+                "",
+                "",
+                ""
+              ],
+              "menu_index": 1,
+              "lcd_preview": "Run-Matrix (Math)\n25ŷ\n                 49.5833333",
+              "explain": "Press F2 (ŷ) and press EXE to predict ŷ from the latest regression (or F1 x̂ to invert a target y; recall r via VARS → F3 STAT → F3 GRAPH → F6 ▷ → r; p. 1-31)."
+            }
+          ],
+          "result_state": {
+            "Ans": "Predicted ŷ (or inverse x̂) computed from active regression"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "If you used F6 (COPY) to save the regression into Y1, you can also evaluate Y1(25) directly via VARS → F4 (GRAPH) → F1 (Y)."
+        },
+        {
+          "id": "graph_ycal_forecast",
+          "label": "Graphical Regression Forecast (G-Solv → Y-CAL)",
+          "summary": "After drawing a regression graph in Statistics mode, press SHIFT F5 (G-Solv) → F1 (Y-CAL) and type x to plot and read ŷ.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "lcd_preview": "[S] Statistics Regression Graph",
+              "explain": "After plotting the scatter + regression curve in Statistics (F1 GRAPH → F1 GRAPH1 → F1 CALC → F2 X → F6 DRAW), press SHIFT (p. 6-26)."
+            },
+            {
+              "type": "key",
+              "key_id": "F5",
+              "shift": "shift",
+              "function": "G-Solv",
+              "lcd_preview": "Stat G-Solve\nY-CAL | X-CAL",
+              "explain": "Press F5 (G-Solv) to open Y-CAL and X-CAL (p. 6-26)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F1",
+              "menu_label": "Y-CAL",
+              "menu_row": [
+                "Y-CAL",
+                "X-CAL",
+                "",
+                "",
+                "",
+                ""
+              ],
+              "menu_index": 0,
+              "lcd_preview": "Enter X Value\nX = 25\n[Press EXE → Y = 49.5833]",
+              "explain": "Press F1 (Y-CAL) (or F2 X-CAL), enter the target x-value, and press EXE to display the forecasted coordinate on the regression line (p. 6-26)."
+            }
+          ],
+          "result_state": {
+            "Graph": "Forecasted point (x, ŷ) plotted and displayed on regression curve"
+          },
+          "hidden_registers_used": [
+            "List 1–26 / ListAns"
+          ],
+          "notes": "Typing another number while on the G-Solve screen immediately opens a fresh X prompt for rapid forecasting (p. 6-26)."
+        }
+      ],
+      "result_state": {
+        "Forecast": "Predicted ŷ and correlation r inspected cleanly"
+      },
+      "hidden_registers_used": [
+        "Ans",
+        "Y1–Y20"
+      ],
+      "notes": "Correlation coefficient r and r² are always shown directly on the REG results screen and stored under VARS → STAT → GRAPH (p. 6-25)."
+    },
+    {
+      "task_id": "stats.distributions",
+      "prerequisites": [
+        "Use either Statistics → F5 (DIST) / F3 (TEST) / F4 (INTR) OR the dedicated visual Distribution app (MENU → I) supporting Normal, Student-t, χ², F, Binomial, Poisson, Geometric, and Hypergeometric (pp. 6-33 to 6-66, 18-1 to 18-5)."
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "dist_app_visual",
+          "label": "Visual Distribution App (MENU → I: Normal, Binomial, Poisson, t)",
+          "summary": "Select one of 8 distributions in MENU → I, set Tail (X≤, ≤X≤, X≥, or X=) and parameters, and press EXE to calculate probability and plot the shaded curve.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "MENU",
+              "lcd_preview": "MAIN MENU\n[Select Distribution icon I]",
+              "explain": "Press MENU and open the Distribution app (shortcut I on ( key, or scroll to Distribution and press EXE; pp. 1-4, 18-1)."
+            },
+            {
+              "type": "key",
+              "key_id": "LPAREN",
+              "shift": "alpha",
+              "function": "I",
+              "lcd_preview": "Distribution\n1:Normal\n2:Student-t\n3:Chi-square  4:F\n5:Binomial    6:Poisson\n[Select & press EXE]",
+              "explain": "Select Normal, Student-t, Chi-square, F, Binomial, Poisson, Geometric, or Hypergeometric and press EXE (p. 18-1)."
+            },
+            {
+              "type": "input",
+              "label": "Tail (F1–F4), bounds/x, parameters (σ, μ or n, p)",
+              "lcd_preview": "Normal Distribution\n Tail  :Lower ≤ X ≤ Upper\n Lower :90   Upper :115\n σ     :15   μ     :100\n>Execute\nEXE | DETAIL",
+              "explain": "Choose Tail via F1 (X≤), F2 (≤X≤), F3 (X≥), or F4 (X= for discrete), fill parameters (note: σ before μ!), and highlight Execute (pp. 18-1, 18-5)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F1",
+              "menu_label": "EXE",
+              "menu_row": [
+                "EXE",
+                "DETAIL",
+                "",
+                "",
+                "",
+                ""
+              ],
+              "menu_index": 0,
+              "lcd_preview": "[Shaded Normal Bell Curve]\n p = 0.5888522\n zLow=-0.6667 zUp=1.000\n[Press OPTN → EDIT to invert p]",
+              "explain": "Press F1 (EXE) to compute the exact probability and draw the shaded distribution graph; highlight p and type a target probability to compute Inverse Normal/t/Binomial directly (pp. 18-1, 18-5)."
+            }
+          ],
+          "result_state": {
+            "Distribution Graph": "Probability (or inverse quantile x) computed with shaded visual plot"
+          },
+          "hidden_registers_used": [],
+          "notes": "The fx-CG50 Distribution app lets you overwrite p on the graph screen to solve inverse probabilities interactively."
+        },
+        {
+          "id": "stat_dist_menu",
+          "label": "Statistics DIST Menu (Npd / Ncd / InvN / Bpd / Bcd / Ppd / Pcd)",
+          "summary": "Access PDF, CDF, and Inverse calculations directly inside Statistics → F5 (DIST) for single values or entire Lists.",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "F5",
+              "menu_label": "DIST",
+              "menu_row": [
+                "GRAPH",
+                "CALC",
+                "TEST",
+                "INTR",
+                "DIST",
+                "▷"
+              ],
+              "menu_index": 4,
+              "lcd_preview": "Statistics DIST\nNORM | t | CHI | F | BINM | ▷",
+              "explain": "In Statistics (MENU → 2), press F5 (DIST): choose F1 (NORM), F2 (t), F3 (CHI), F4 (F), F5 (BINM), or F6 (▷) → F1 (POISN) / GEO / HGEO (p. 6-50)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F1",
+              "menu_label": "NORM",
+              "menu_row": [
+                "NORM",
+                "t",
+                "CHI",
+                "F",
+                "BINM",
+                "▷"
+              ],
+              "menu_index": 0,
+              "lcd_preview": "Normal DIST\nNpd | Ncd | InvN",
+              "explain": "Press F1 (Npd) for density, F2 (Ncd) for cumulative Normal CDF, or F3 (InvN) for Left/Right/Central inverse Normal (similarly Bpd/Bcd/InvB and Ppd/Pcd/InvP; p. 6-51)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F2",
+              "menu_label": "Ncd",
+              "menu_row": [
+                "Npd",
+                "Ncd",
+                "InvN",
+                "",
+                "",
+                ""
+              ],
+              "menu_index": 1,
+              "lcd_preview": "Normal C.D\n Data  :Variable\n Lower :90   Upper :115\n σ     :15   μ     :100\n Save Res:None\nCALC | DRAW",
+              "explain": "Select Data: Variable (or List), fill Lower, Upper, σ, μ, and press F1 (CALC) (or F6 DRAW) to compute p (p. 6-52)."
+            }
+          ],
+          "result_state": {
+            "p / z / x": "PDF, CDF, or inverse quantile calculated (optional Save Res to List)"
+          },
+          "hidden_registers_used": [
+            "List 1–26 / ListAns"
+          ],
+          "notes": "Caution: Casio's Normal menus ask for σ BEFORE μ (opposite of TI's μ, σ order)."
+        },
+        {
+          "id": "stat_test_intr",
+          "label": "Hypothesis Tests & Confidence Intervals (F3 TEST / F4 INTR)",
+          "summary": "Run 1-/2-sample Z, t, Proportion, χ² GOF/2-Way, and ANOVA tests (F3 TEST) or confidence intervals (F4 INTR).",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "F3",
+              "menu_label": "TEST",
+              "menu_row": [
+                "GRAPH",
+                "CALC",
+                "TEST",
+                "INTR",
+                "DIST",
+                "▷"
+              ],
+              "menu_index": 2,
+              "lcd_preview": "Statistics TEST\nZ | t | CHI | F | ANOVA",
+              "explain": "In Statistics (MENU → 2), press F3 (TEST) for hypothesis tests (Z, t, CHI, F, ANOVA) or F4 (INTR) for Z/t/Prop confidence intervals (pp. 6-33, 6-47)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F2",
+              "menu_label": "t",
+              "menu_row": [
+                "Z",
+                "t",
+                "CHI",
+                "F",
+                "ANOVA",
+                ""
+              ],
+              "menu_index": 1,
+              "lcd_preview": "t-Test\n1-S | 2-S | REG",
+              "explain": "Choose 1-Sample, 2-Sample, or Regression t-test, set Data: List or Variable, enter H₀ parameters and tail direction, and press F1 (CALC) or F6 (DRAW) (p. 6-37)."
+            }
+          ],
+          "result_state": {
+            "Test / Interval": "Test statistic (t/z/χ²/F), p-value, df, or CI endpoints displayed"
+          },
+          "hidden_registers_used": [
+            "List 1–26 / ListAns"
+          ],
+          "notes": "F6 (DRAW) plots the rejection region and p-value area directly for visual verification."
+        }
+      ],
+      "result_state": {
+        "Probability & Inference": "Distributions, tests, or confidence intervals computed"
+      },
+      "hidden_registers_used": [
+        "List 1–26 / ListAns"
+      ],
+      "notes": "Discrete distributions in MENU → I and F5 (DIST) include Binomial, Poisson, Geometric, and Hypergeometric."
+    },
+    {
+      "task_id": "stats.list_formulas",
+      "prerequisites": [
+        "Manipulate List 1–26 via Run-Matrix OPTN → F1 (LIST) (Seq, SortA/SortD, Sum, Prod, Cuml, ΔList, Mean, Med) or directly inside Statistics header formulas (pp. 3-1 to 3-16)."
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "list_header_formula",
+          "label": "Compute a List Formula (List 2 = f(List 1))",
+          "summary": "Highlight a list header (e.g. List 2) in Statistics or assign directly in Run-Matrix to transform every element in one command.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "UP",
+              "lcd_preview": "Statistics\n  List 1  [List 2]\n1   10\n2   20\nList 2=",
+              "explain": "In Statistics (MENU → 2), press ▲ onto the List 2 column header (or type directly in Run-Matrix using →; p. 3-13)."
+            },
+            {
+              "type": "input",
+              "label": "2×SHIFT 1 (List) 1 + 5 EXE",
+              "lcd_preview": "Statistics\n  List 1   List 2\n1   10       25\n2   20       45\n3   30       65",
+              "explain": "Type a formula referencing SHIFT 1 (List) 1 (e.g. 2×List 1+5) and press EXE to populate every row of List 2 (p. 3-13)."
+            }
+          ],
+          "result_state": {
+            "List 2": "Element-by-element formula results stored in List 2"
+          },
+          "hidden_registers_used": [
+            "List 1–26 / ListAns"
+          ],
+          "notes": "List arithmetic (+, −, ×, ÷, sin, √, ^) works elementwise across lists of matching lengths (p. 3-13)."
+        },
+        {
+          "id": "list_seq_sort_sum",
+          "label": "Sequence, Sort & Sum List (OPTN → F1 LIST)",
+          "summary": "Generate sequences with Seq(expr, var, start, end, step), sort with SortA/SortD, or compute Sum/Mean/Cuml via OPTN → F1 (LIST).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "OPTN",
+              "lcd_preview": "Run-Matrix (Math)\n_\nLIST|MAT/VCT|COMPLEX|CALC|STAT|▷",
+              "explain": "In Run-Matrix, press OPTN to access the LIST command menu (p. 3-7)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F1",
+              "menu_label": "LIST",
+              "menu_row": [
+                "LIST",
+                "MAT/VCT",
+                "COMPLEX",
+                "CALC",
+                "STAT",
+                "▷"
+              ],
+              "menu_index": 0,
+              "lcd_preview": "Run-Matrix (Math)\n_\nList|L→M|Dim|Fill|Seq|▷",
+              "explain": "Press F1 (LIST): page 1 has F5 (Seq); press F6 (▷) for Min/Max/Mean/Med/Augment; press F6 (▷) again for Sum/Prod/Cuml/Percent/ΔList (pp. 3-7 to 3-12)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F5",
+              "menu_label": "Seq",
+              "menu_row": [
+                "List",
+                "L→M",
+                "Dim",
+                "Fill",
+                "Seq",
+                "▷"
+              ],
+              "menu_index": 4,
+              "lcd_preview": "Run-Matrix (Math)\nSeq(X²,X,1,5,1)→List 1\n         {1,4,9,16,25}",
+              "explain": "Use F5 (Seq) for Seq(expr, X, start, end, step), or press F6 (▷) twice → F1 (Sum) to sum a list (use Statistics F6 ▷ → F1 TOOL → F1 SRT-A / F2 SRT-D to sort; pp. 3-7 to 3-11)."
+            }
+          ],
+          "result_state": {
+            "ListAns / Ans": "Generated sequence, sorted list, or list sum computed"
+          },
+          "hidden_registers_used": [
+            "List 1–26 / ListAns",
+            "Ans"
+          ],
+          "notes": "Up to 26 lists (List 1–26) across 6 List Files can be stored simultaneously (p. 3-17)."
+        }
+      ],
+      "result_state": {
+        "List Operations": "Formula, sequence, sort, or sum applied to List 1–26"
+      },
+      "hidden_registers_used": [
+        "List 1–26 / ListAns"
+      ],
+      "notes": "You can also import/export CSV files directly in Statistics via F6 (▷) → F1 (TOOL) → F5 (CSV) (p. 3-18)."
+    },
+    {
+      "task_id": "stats.spreadsheet",
+      "prerequisites": [
+        "Spreadsheet mode (MENU → 4) provides a full 26-column (A–Z) × 999-row color spreadsheet with relative/absolute ($A$1) formulas, GRAB, FILL, SEQ, CellSum/CellMean, and auto-save (pp. 9-1 to 9-15)."
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "MENU",
+          "lcd_preview": "MAIN MENU\n[Select Spreadsheet icon 4]",
+          "explain": "Press MENU and press 4 to open the Spreadsheet app (p. 9-1)."
+        },
+        {
+          "type": "key",
+          "key_id": "N4",
+          "lcd_preview": "Spreadsheet (SHEET)\n    A     B     C\n1  [10]   _\n2   20\nFILE|EDIT|DELETE|INSERT|CLEAR|▷",
+          "explain": "Navigate cells A1:Z999 with the REPLAY pad; type numbers or text and press EXE (p. 9-2)."
+        }
+      ],
+      "branches": [
+        {
+          "id": "cell_formula_abs",
+          "label": "Enter Formula, GRAB Reference & Absolute $A$1",
+          "summary": "Start any formula with SHIFT • (=), use F1 (GRAB) to pick cells, F2 ($) for absolute refs, and F5 (CELL) for CellSum/CellMean/CellMin/CellMax.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "lcd_preview": "[S] Spreadsheet\nB1: _",
+              "explain": "Highlight the target cell (e.g. B1) and press SHIFT • (=) to begin a formula (p. 9-3)."
+            },
+            {
+              "type": "key",
+              "key_id": "DOT",
+              "shift": "shift",
+              "function": "=",
+              "lcd_preview": "Spreadsheet\nB1: =_\nGRAB | $ | : | If | CELL | RELATNL",
+              "explain": "Press • (=); the formula soft-menu bar opens with GRAB, $, :, If, CELL, and RELATNL (p. 9-3)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F5",
+              "menu_label": "CELL",
+              "menu_row": [
+                "GRAB",
+                "$",
+                ":",
+                "If",
+                "CELL",
+                "RELATNL"
+              ],
+              "menu_index": 4,
+              "lcd_preview": "Spreadsheet\nB1: =CellSum(A1:A5)\n[Press EXE → 150]",
+              "explain": "Press F5 (CELL) for CellMin(, CellMax(, CellMean(, CellMedian(, CellSum(, CellProd(, or type =2×$A$1+A2 using F2 ($) and F1 (GRAB), then press EXE (p. 9-3)."
+            }
+          ],
+          "result_state": {
+            "Cell": "Dynamic formula evaluated (toggle Show Cell: Val/Form in SET UP)"
+          },
+          "hidden_registers_used": [],
+          "notes": "Auto Save automatically preserves spreadsheet edits; check Setup → Auto Calc: On so dependent cells update live (p. 1-38)."
+        },
+        {
+          "id": "fill_formula_range",
+          "label": "Batch Fill Formula Across Range (F2 EDIT → FILL)",
+          "summary": "Use F2 (EDIT) → F6 (▷) → F1 (FILL) (or COPY/PASTE) to propagate a formula across an entire column range like B1:B20.",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "F2",
+              "menu_label": "EDIT",
+              "menu_row": [
+                "FILE",
+                "EDIT",
+                "DELETE",
+                "INSERT",
+                "CLEAR",
+                "▷"
+              ],
+              "menu_index": 1,
+              "lcd_preview": "Spreadsheet EDIT\nCUT|COPY|CELL|JUMP|SEQ|▷",
+              "explain": "Press F2 (EDIT) to open Copy/Paste, Seq, Fill, and Sort tools (p. 9-2)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F6",
+              "menu_label": "▷",
+              "menu_row": [
+                "CUT",
+                "COPY",
+                "CELL",
+                "JUMP",
+                "SEQ",
+                "▷"
+              ],
+              "menu_index": 5,
+              "lcd_preview": "Spreadsheet EDIT\nFILL | SORTASC | SORTDES",
+              "explain": "Press F6 (▷) to reveal FILL, SORTASC, and SORTDES (p. 9-2)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F1",
+              "menu_label": "FILL",
+              "menu_row": [
+                "FILL",
+                "SORTASC",
+                "SORTDES",
+                "",
+                "",
+                ""
+              ],
+              "menu_index": 0,
+              "lcd_preview": "Fill Formula\n Formula : =2×A1−3\n Range   : B1:B20\n[Press EXE to fill]",
+              "explain": "Press F1 (FILL), enter Formula (relative refs auto-increment; $A$1 stays fixed) and target Range (using :), and press EXE (p. 9-12)."
+            }
+          ],
+          "result_state": {
+            "Range": "Formula filled and recalculated across the entire target range"
+          },
+          "hidden_registers_used": [],
+          "notes": "Press F6 (▷) from the main Spreadsheet bar to access GRAPH and CALC for direct spreadsheet statistics and regression (p. 9-27)."
+        }
+      ],
+      "result_state": {
+        "Spreadsheet": "26×999 grid calculated with formulas, ranges, and batch fill"
+      },
+      "hidden_registers_used": [],
+      "notes": "Use F1 (FILE) → F5 (CSV) to import/export spreadsheet tables as standard CSV files (p. 9-2)."
+    },
+    {
+      "task_id": "engineering.rms",
+      "prerequisites": [
+        "Store readings in List 1 (via Statistics MENU → 2 or Run-Matrix {x₁, x₂, ...} → List 1). Compute RMS = √(Σx² / n) via VARS → STAT or directly via Run-Matrix List commands (pp. 1-31, 3-11)."
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "list_rms_direct",
+          "label": "Direct List Formula √(Mean(List 1²)) in Run-Matrix",
+          "summary": "Compute the exact Root Mean Square of List 1 in one line using √(Mean(List 1²)) from OPTN → F1 (LIST).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "lcd_preview": "[S] Run-Matrix (Math)\n_",
+              "explain": "In Run-Matrix, press SHIFT x² (√) to start the square root (p. 2-17)."
+            },
+            {
+              "type": "key",
+              "key_id": "X2",
+              "shift": "shift",
+              "function": "√",
+              "lcd_preview": "Run-Matrix (Math)\n√(□)",
+              "explain": "Insert √( (p. 2-17)."
+            },
+            {
+              "type": "key",
+              "key_id": "OPTN",
+              "lcd_preview": "Run-Matrix (Math)\n√(_)\nLIST|MAT/VCT|COMPLEX|CALC|STAT|▷",
+              "explain": "Press OPTN → F1 (LIST) → F6 (▷) → F3 (Mean) to insert Mean( (p. 3-9)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F1",
+              "menu_label": "LIST",
+              "menu_row": [
+                "LIST",
+                "MAT/VCT",
+                "COMPLEX",
+                "CALC",
+                "STAT",
+                "▷"
+              ],
+              "menu_index": 0,
+              "lcd_preview": "Run-Matrix (Math)\n√(Mean(List 1²))\n          3.31662479",
+              "explain": "Press F6 (▷) → F3 (Mean), enter SHIFT 1 (List) 1 x², close ), and press EXE to compute RMS = √(Σx²/n) (p. 3-9)."
+            }
+          ],
+          "result_state": {
+            "Ans": "Root Mean Square √(Σx² / n) of List 1"
+          },
+          "hidden_registers_used": [
+            "List 1–26 / ListAns",
+            "Ans"
+          ],
+          "notes": "Mean(List 1²) computes (Σx²)/n directly without even needing to run 1-VAR first."
+        },
+        {
+          "id": "stat_vars_rms",
+          "label": "From 1-VAR Stat Registers √(Σx² ÷ n) (VARS → STAT)",
+          "summary": "After running 1-VAR in Statistics, recall Σx² and n from VARS → F3 (STAT) → F1 (X) in Run-Matrix.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "VARS",
+              "lcd_preview": "Run-Matrix (Math)\n√(_)\nV-WIN|FACTOR|STAT|GRAPH|DYNA|▷",
+              "explain": "Inside √(□/□) in Run-Matrix, press VARS to access stored 1-VAR sums (p. 1-31)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F3",
+              "menu_label": "STAT",
+              "menu_row": [
+                "V-WIN",
+                "FACTOR",
+                "STAT",
+                "GRAPH",
+                "DYNA",
+                "▷"
+              ],
+              "menu_index": 2,
+              "lcd_preview": "Run-Matrix (Math)\n√(_)\nX | Y | GRAPH | PTS",
+              "explain": "Press F3 (STAT) → F1 (X) to access n (F1) and Σx² (F4) (p. 1-31)."
+            },
+            {
+              "type": "menu_select",
+              "key_id": "F1",
+              "menu_label": "X",
+              "menu_row": [
+                "X",
+                "Y",
+                "GRAPH",
+                "PTS",
+                "",
+                ""
+              ],
+              "menu_index": 0,
+              "lcd_preview": "Run-Matrix (Math)\n√(Σx²/n)\n          3.31662479",
+              "explain": "Select F4 (Σx²) for the numerator, divide by F1 (n), and press EXE (p. 1-31)."
+            }
+          ],
+          "result_state": {
+            "Ans": "RMS value computed from accumulated 1-VAR registers"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "If your dataset has frequency weights in List 2, running 1-VAR with 1Var Freq = List 2 makes √(Σx²/n) automatically compute the weighted RMS."
+        }
+      ],
+      "result_state": {
+        "RMS": "Root Mean Square √(Σx² / n) computed cleanly"
+      },
+      "hidden_registers_used": [
+        "List 1–26 / ListAns",
+        "Ans"
+      ],
+      "notes": "Both methods keep full 15-digit internal precision."
+    },
+    {
+      "task_id": "engineering.weighted_mean",
+      "prerequisites": [
+        "Enter data values xᵢ in List 1 and non-negative weights/frequencies wᵢ in List 2 inside Statistics mode (MENU → 2), then assign 1Var Freq = List 2 (pp. 6-2, 6-23)."
+      ],
+      "steps": [
+        {
+          "type": "menu_select",
+          "key_id": "F2",
+          "menu_label": "CALC",
+          "menu_row": [
+            "GRAPH",
+            "CALC",
+            "TEST",
+            "INTR",
+            "DIST",
+            "▷"
+          ],
+          "menu_index": 1,
+          "lcd_preview": "Statistics\n1-VAR|2-VAR|REG|   |   |SET",
+          "explain": "In Statistics (with values in List 1 and weights in List 2), press F2 (CALC) (p. 6-23)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F6",
+          "menu_label": "SET",
+          "menu_row": [
+            "1-VAR",
+            "2-VAR",
+            "REG",
+            "",
+            "",
+            "SET"
+          ],
+          "menu_index": 5,
+          "lcd_preview": "1Var XList :List 1\n>1Var Freq :1\n2Var XList :List 1\n1 | LIST",
+          "explain": "Press F6 (SET) and scroll ▼ to 1Var Freq (default is 1; p. 6-23)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F2",
+          "menu_label": "LIST",
+          "menu_row": [
+            "1",
+            "LIST",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "menu_index": 1,
+          "lcd_preview": "Select List (1–26)\nList Number: 2\n[Press EXE then EXIT]",
+          "explain": "Press F2 (LIST), enter 2 (for List 2) + EXE, and press EXIT back to CALC (p. 6-23)."
+        },
+        {
+          "type": "menu_select",
+          "key_id": "F1",
+          "menu_label": "1-VAR",
+          "menu_row": [
+            "1-VAR",
+            "2-VAR",
+            "REG",
+            "",
+            "",
+            "SET"
+          ],
+          "menu_index": 0,
+          "lcd_preview": "1-Variable (Weighted)\n x̄   = 84.5\n Σx  = 845\n n   = 10   (= Σw)",
+          "explain": "Press F1 (1-VAR) to read the weighted mean x̄ = Σ(wᵢxᵢ)/Σwᵢ (non-integer positive weights are supported; remember to reset 1Var Freq back to 1 afterward; pp. 6-2, 6-23)."
+        }
+      ],
+      "result_state": {
+        "x̄": "Weighted mean (or 1D centroid) computed; n displays total weight Σwᵢ"
+      },
+      "hidden_registers_used": [
+        "List 1–26 / ListAns"
+      ],
+      "notes": "In Run-Matrix you can also evaluate Sum(List 1 × List 2) ÷ Sum(List 2) directly without modifying Statistics Freq settings."
+    }
+  ]
+}

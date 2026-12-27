@@ -1,0 +1,694 @@
+{
+  "id": "fxcg50",
+  "name": "Casio fx-CG50",
+  "brand": "Casio",
+  "year": 2017,
+  "paradigm": "Natural-VPAM",
+  "summary": "High-resolution 384×216 color graphing calculator (PRIZM series, OS 3.70/3.80) with Natural Textbook Display (Math/Line I/O), 6-key F1–F6 soft-menu bar, yellow SHIFT and red ALPHA layers, 4-way REPLAY pad, Run-Matrix, Equation (Simul/Poly/Solver), 2D/3D/Conic/Dynamic Graph, Table, Statistics, Distribution, Spreadsheet, Financial, Base-N, Metric Conversion, Casio Basic, and MicroPython.",
+  "archetype": "graphing",
+  "recommended_tracks": [
+    "foundations",
+    "algebra",
+    "calculus_graphing",
+    "stats_prob",
+    "finance",
+    "trig_vectors",
+    "linear_algebra",
+    "base_n_capstones"
+  ],
+  "dimensions": {
+    "orientation": "portrait",
+    "width_mm": 89,
+    "height_mm": 188.5,
+    "max_width_px": 405
+  },
+  "theme": {
+    "body_bg": "#151922",
+    "bezel_bg": "#0b0e14",
+    "key_bg": "#1e2430",
+    "key_text": "#f1f5f9",
+    "accent": "#facc15"
+  },
+  "display": {
+    "type": "graphing",
+    "lines": 8,
+    "has_soft_menus": true,
+    "soft_menu_slots": 6,
+    "default_text": "Run-Matrix (Math / Deg / Norm1)\n\n\n\n\n\n\n_",
+    "bg_color": "#f8fafc",
+    "text_color": "#0f172a",
+    "font_style": "graphing",
+    "text_align": "left",
+    "is_touchscreen": false,
+    "palette": {
+      "bg": "#f8fafc",
+      "text": "#0f172a",
+      "header_bg": "#1e3a5f",
+      "header_text": "#f8fafc",
+      "soft_bg": "#1e293b",
+      "soft_text": "#f8fafc",
+      "soft_active_bg": "#0284c7"
+    },
+    "annunciators": [
+      "S",
+      "A",
+      "Math",
+      "Deg",
+      "Rad",
+      "Norm1",
+      "d/c",
+      "Real"
+    ]
+  },
+  "shift_layers": {
+    "shift": {
+      "label": "SHIFT",
+      "color": "#facc15",
+      "position": "above"
+    },
+    "alpha": {
+      "label": "ALPHA",
+      "color": "#fb7185",
+      "position": "above"
+    }
+  },
+  "grid": {
+    "columns": 30,
+    "row_height_px": 44
+  },
+  "register_map": [
+    {
+      "register": "A–Z",
+      "meaning": "26 persistent Alpha numeric variables (15-digit mantissa; X and x share the same register)",
+      "recall_hint": "Store via value → ALPHA A..Z EXE; recall via ALPHA A..Z"
+    },
+    {
+      "register": "r, θ",
+      "meaning": "2 extra Alpha variables (28 total Alpha variables alongside A–Z)",
+      "recall_hint": "ALPHA x² (r) or ALPHA ^ (θ)"
+    },
+    {
+      "register": "Ans",
+      "meaning": "Most recent calculation result in Run-Matrix (persists across AC/ON and power-off)",
+      "recall_hint": "Press SHIFT (−) (Ans)"
+    },
+    {
+      "register": "List 1–26 / ListAns",
+      "meaning": "26 persistent data lists (up to 999 elements each) plus List Answer Memory",
+      "recall_hint": "Press SHIFT 1 (List) + 1..26 or MENU 2 (Statistics)"
+    },
+    {
+      "register": "Mat A–Z / MatAns",
+      "meaning": "26 persistent matrices (up to 999×999) plus Matrix Answer Memory",
+      "recall_hint": "Run-Matrix F3 (▷MAT/VCT) or SHIFT 2 (Mat) + ALPHA A..Z"
+    },
+    {
+      "register": "Vct A–Z / VctAns",
+      "meaning": "26 persistent vectors (m×1 or 1×n, up to 999 elements) plus Vector Answer Memory",
+      "recall_hint": "Run-Matrix F3 (▷MAT/VCT) → F6 (M⇔V) or OPTN → F2 (MAT/VCT) → F6 → F6 → F1 (Vct)"
+    },
+    {
+      "register": "Y1–Y20",
+      "meaning": "20 graph/table function slots (shared between Graph and Table modes)",
+      "recall_hint": "MENU 5 (Graph), MENU 7 (Table), or VARS → F4 (GRAPH) → F1 (Y)"
+    },
+    {
+      "register": "Str 1–20",
+      "meaning": "20 persistent string memories for programs and Line-mode output",
+      "recall_hint": "VARS → F6 (▷) → F5 (Str)"
+    }
+  ],
+  "keys": [
+    {
+      "id": "F1",
+      "label": "F1",
+      "row": 1,
+      "col": 1,
+      "col_span": 5,
+      "soft_menu_index": 0,
+      "style": "dark",
+      "shifts": {
+        "shift": "Trace"
+      }
+    },
+    {
+      "id": "F2",
+      "label": "F2",
+      "row": 1,
+      "col": 6,
+      "col_span": 5,
+      "soft_menu_index": 1,
+      "style": "dark",
+      "shifts": {
+        "shift": "Zoom"
+      }
+    },
+    {
+      "id": "F3",
+      "label": "F3",
+      "row": 1,
+      "col": 11,
+      "col_span": 5,
+      "soft_menu_index": 2,
+      "style": "dark",
+      "shifts": {
+        "shift": "V-Window"
+      }
+    },
+    {
+      "id": "F4",
+      "label": "F4",
+      "row": 1,
+      "col": 16,
+      "col_span": 5,
+      "soft_menu_index": 3,
+      "style": "dark",
+      "shifts": {
+        "shift": "Sketch"
+      }
+    },
+    {
+      "id": "F5",
+      "label": "F5",
+      "row": 1,
+      "col": 21,
+      "col_span": 5,
+      "soft_menu_index": 4,
+      "style": "dark",
+      "shifts": {
+        "shift": "G-Solv"
+      }
+    },
+    {
+      "id": "F6",
+      "label": "F6",
+      "row": 1,
+      "col": 26,
+      "col_span": 5,
+      "soft_menu_index": 5,
+      "style": "dark",
+      "shifts": {
+        "shift": "G↔T"
+      }
+    },
+    {
+      "id": "SHIFT",
+      "label": "SHIFT",
+      "row": 2,
+      "col": 1,
+      "col_span": 5,
+      "is_shift": "shift",
+      "style": "shift-f"
+    },
+    {
+      "id": "OPTN",
+      "label": "OPTN",
+      "row": 2,
+      "col": 6,
+      "col_span": 5,
+      "style": "dark"
+    },
+    {
+      "id": "VARS",
+      "label": "VARS",
+      "row": 2,
+      "col": 11,
+      "col_span": 5,
+      "style": "dark",
+      "shifts": {
+        "shift": "PRGM"
+      }
+    },
+    {
+      "id": "MENU",
+      "label": "MENU",
+      "row": 2,
+      "col": 16,
+      "col_span": 5,
+      "style": "dark",
+      "shifts": {
+        "shift": "SET UP"
+      }
+    },
+    {
+      "id": "LEFT",
+      "label": "◄",
+      "row": 2,
+      "row_span": 2,
+      "col": 21,
+      "col_span": 3,
+      "style": "dark"
+    },
+    {
+      "id": "UP",
+      "label": "▲",
+      "row": 2,
+      "col": 24,
+      "col_span": 4,
+      "style": "dark"
+    },
+    {
+      "id": "RIGHT",
+      "label": "►",
+      "row": 2,
+      "row_span": 2,
+      "col": 28,
+      "col_span": 3,
+      "style": "dark"
+    },
+    {
+      "id": "ALPHA",
+      "label": "ALPHA",
+      "row": 3,
+      "col": 1,
+      "col_span": 5,
+      "is_shift": "alpha",
+      "style": "shift-orange",
+      "shifts": {
+        "shift": "A-LOCK"
+      }
+    },
+    {
+      "id": "X2",
+      "label": "x²",
+      "row": 3,
+      "col": 6,
+      "col_span": 5,
+      "style": "dark",
+      "shifts": {
+        "shift": "√",
+        "alpha": "r"
+      }
+    },
+    {
+      "id": "POW",
+      "label": "^",
+      "row": 3,
+      "col": 11,
+      "col_span": 5,
+      "style": "dark",
+      "shifts": {
+        "shift": "ˣ√",
+        "alpha": "θ"
+      }
+    },
+    {
+      "id": "EXIT",
+      "label": "EXIT",
+      "row": 3,
+      "col": 16,
+      "col_span": 5,
+      "style": "dark",
+      "shifts": {
+        "shift": "QUIT"
+      }
+    },
+    {
+      "id": "DOWN",
+      "label": "▼",
+      "row": 3,
+      "col": 24,
+      "col_span": 4,
+      "style": "dark"
+    },
+    {
+      "id": "X_THETA_T",
+      "label": "X,θ,T",
+      "row": 4,
+      "col": 1,
+      "col_span": 5,
+      "style": "dark",
+      "shifts": {
+        "shift": "∠",
+        "alpha": "A"
+      }
+    },
+    {
+      "id": "LOG",
+      "label": "log",
+      "row": 4,
+      "col": 6,
+      "col_span": 5,
+      "style": "dark",
+      "shifts": {
+        "shift": "10ˣ",
+        "alpha": "B"
+      }
+    },
+    {
+      "id": "LN",
+      "label": "ln",
+      "row": 4,
+      "col": 11,
+      "col_span": 5,
+      "style": "dark",
+      "shifts": {
+        "shift": "eˣ",
+        "alpha": "C"
+      }
+    },
+    {
+      "id": "SIN",
+      "label": "sin",
+      "row": 4,
+      "col": 16,
+      "col_span": 5,
+      "style": "dark",
+      "shifts": {
+        "shift": "sin⁻¹",
+        "alpha": "D"
+      }
+    },
+    {
+      "id": "COS",
+      "label": "cos",
+      "row": 4,
+      "col": 21,
+      "col_span": 5,
+      "style": "dark",
+      "shifts": {
+        "shift": "cos⁻¹",
+        "alpha": "E"
+      }
+    },
+    {
+      "id": "TAN",
+      "label": "tan",
+      "row": 4,
+      "col": 26,
+      "col_span": 5,
+      "style": "dark",
+      "shifts": {
+        "shift": "tan⁻¹",
+        "alpha": "F"
+      }
+    },
+    {
+      "id": "FRAC",
+      "label": "□/□",
+      "row": 5,
+      "col": 1,
+      "col_span": 5,
+      "style": "dark",
+      "shifts": {
+        "shift": "■□/□",
+        "alpha": "G"
+      }
+    },
+    {
+      "id": "SD",
+      "label": "S⇔D",
+      "row": 5,
+      "col": 6,
+      "col_span": 5,
+      "style": "dark",
+      "shifts": {
+        "shift": "a b/c⇔d/c",
+        "alpha": "H"
+      }
+    },
+    {
+      "id": "LPAREN",
+      "label": "(",
+      "row": 5,
+      "col": 11,
+      "col_span": 5,
+      "style": "dark",
+      "shifts": {
+        "shift": "³√",
+        "alpha": "I"
+      }
+    },
+    {
+      "id": "RPAREN",
+      "label": ")",
+      "row": 5,
+      "col": 16,
+      "col_span": 5,
+      "style": "dark",
+      "shifts": {
+        "shift": "x⁻¹",
+        "alpha": "J"
+      }
+    },
+    {
+      "id": "COMMA",
+      "label": ",",
+      "row": 5,
+      "col": 21,
+      "col_span": 5,
+      "style": "dark",
+      "shifts": {
+        "shift": "APP↔",
+        "alpha": "K"
+      }
+    },
+    {
+      "id": "STORE",
+      "label": "→",
+      "row": 5,
+      "col": 26,
+      "col_span": 5,
+      "style": "dark",
+      "shifts": {
+        "shift": "eACT↔",
+        "alpha": "L"
+      }
+    },
+    {
+      "id": "N7",
+      "label": "7",
+      "row": 6,
+      "col": 1,
+      "col_span": 6,
+      "style": "accent",
+      "shifts": {
+        "shift": "CAPTURE",
+        "alpha": "M"
+      }
+    },
+    {
+      "id": "N8",
+      "label": "8",
+      "row": 6,
+      "col": 7,
+      "col_span": 6,
+      "style": "accent",
+      "shifts": {
+        "shift": "CLIP",
+        "alpha": "N"
+      }
+    },
+    {
+      "id": "N9",
+      "label": "9",
+      "row": 6,
+      "col": 13,
+      "col_span": 6,
+      "style": "accent",
+      "shifts": {
+        "shift": "PASTE",
+        "alpha": "O"
+      }
+    },
+    {
+      "id": "DEL",
+      "label": "DEL",
+      "row": 6,
+      "col": 19,
+      "col_span": 6,
+      "style": "dark",
+      "shifts": {
+        "shift": "INS",
+        "alpha": "UNDO"
+      }
+    },
+    {
+      "id": "AC_ON",
+      "label": "AC/ON",
+      "row": 6,
+      "col": 25,
+      "col_span": 6,
+      "style": "shift-g",
+      "shifts": {
+        "shift": "OFF"
+      }
+    },
+    {
+      "id": "N4",
+      "label": "4",
+      "row": 7,
+      "col": 1,
+      "col_span": 6,
+      "style": "accent",
+      "shifts": {
+        "shift": "CATALOG",
+        "alpha": "P"
+      }
+    },
+    {
+      "id": "N5",
+      "label": "5",
+      "row": 7,
+      "col": 7,
+      "col_span": 6,
+      "style": "accent",
+      "shifts": {
+        "shift": "FORMAT",
+        "alpha": "Q"
+      }
+    },
+    {
+      "id": "N6",
+      "label": "6",
+      "row": 7,
+      "col": 13,
+      "col_span": 6,
+      "style": "accent",
+      "shifts": {
+        "alpha": "R"
+      }
+    },
+    {
+      "id": "MUL",
+      "label": "×",
+      "row": 7,
+      "col": 19,
+      "col_span": 6,
+      "style": "dark",
+      "shifts": {
+        "shift": "{",
+        "alpha": "S"
+      }
+    },
+    {
+      "id": "DIV",
+      "label": "÷",
+      "row": 7,
+      "col": 25,
+      "col_span": 6,
+      "style": "dark",
+      "shifts": {
+        "shift": "}",
+        "alpha": "T"
+      }
+    },
+    {
+      "id": "N1",
+      "label": "1",
+      "row": 8,
+      "col": 1,
+      "col_span": 6,
+      "style": "accent",
+      "shifts": {
+        "shift": "List",
+        "alpha": "U"
+      }
+    },
+    {
+      "id": "N2",
+      "label": "2",
+      "row": 8,
+      "col": 7,
+      "col_span": 6,
+      "style": "accent",
+      "shifts": {
+        "shift": "Mat",
+        "alpha": "V"
+      }
+    },
+    {
+      "id": "N3",
+      "label": "3",
+      "row": 8,
+      "col": 13,
+      "col_span": 6,
+      "style": "accent",
+      "shifts": {
+        "alpha": "W"
+      }
+    },
+    {
+      "id": "ADD",
+      "label": "+",
+      "row": 8,
+      "col": 19,
+      "col_span": 6,
+      "style": "dark",
+      "shifts": {
+        "shift": "[",
+        "alpha": "X"
+      }
+    },
+    {
+      "id": "SUB",
+      "label": "−",
+      "row": 8,
+      "col": 25,
+      "col_span": 6,
+      "style": "dark",
+      "shifts": {
+        "shift": "]",
+        "alpha": "Y"
+      }
+    },
+    {
+      "id": "N0",
+      "label": "0",
+      "row": 9,
+      "col": 1,
+      "col_span": 6,
+      "style": "accent",
+      "shifts": {
+        "shift": "i",
+        "alpha": "Z"
+      }
+    },
+    {
+      "id": "DOT",
+      "label": "•",
+      "row": 9,
+      "col": 7,
+      "col_span": 6,
+      "style": "accent",
+      "shifts": {
+        "shift": "=",
+        "alpha": "SPACE"
+      }
+    },
+    {
+      "id": "EXP10",
+      "label": "×10ˣ",
+      "row": 9,
+      "col": 13,
+      "col_span": 6,
+      "style": "accent",
+      "shifts": {
+        "shift": "π",
+        "alpha": "\""
+      }
+    },
+    {
+      "id": "NEG",
+      "label": "(−)",
+      "row": 9,
+      "col": 19,
+      "col_span": 6,
+      "style": "accent",
+      "shifts": {
+        "shift": "Ans"
+      }
+    },
+    {
+      "id": "EXE",
+      "label": "EXE",
+      "row": 9,
+      "col": 25,
+      "col_span": 6,
+      "style": "enter",
+      "shifts": {
+        "shift": "↵"
+      }
+    }
+  ]
+}

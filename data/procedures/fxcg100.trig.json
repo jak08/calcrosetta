@@ -1,0 +1,659 @@
+{
+  "pack_id": "fxcg100.trig",
+  "calculator_id": "fxcg100",
+  "topic": "Logs/Powers/Parts, Hyperbolics, DMS/Angle Conversions, Combinatorics/Random, Fractions/Prime Factoring/GCD/Σ, Percentages, Unit Conversions & Database Physical Constants",
+  "manual_reference": "Casio fx-CG100 Software Version 2.20 User's Guide: Calculate App (pp. 18–22, 30), Database App (pp. 188–194), Catalog Menu Details (pp. 275–279, 289–291)",
+  "procedures": [
+    {
+      "task_id": "trig.logs_powers_parts",
+      "prerequisites": [
+        "Notice the ClassWiz CG keypad layout: e□, x², x□, √□ are primary on row 4; log (SHIFT x²), ln (SHIFT e□), log□ (SHIFT x□), and ˣ√□ (SHIFT √□) are teal SHIFT legends; Abs/Int/Frac/Intg/Rnd are in CATALOG → Numeric Calc (pp. 20–21, 278)."
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "logs_exponentials",
+          "label": "Logs & Exponentials (SHIFT x² log, SHIFT e□ ln, SHIFT x□ log□, e□)",
+          "summary": "Press SHIFT x² for log₁₀, SHIFT e□ for ln, SHIFT x□ for arbitrary-base logₐ(b), and e□ directly for eˣ.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "lcd_preview": "[S] Calculate [Calculation]\n_",
+              "explain": "Press teal SHIFT to access log (above x²), ln (above e□), or log□ (above x□; p. 20)."
+            },
+            {
+              "type": "key",
+              "key_id": "POW",
+              "shift": "shift",
+              "function": "log□",
+              "lcd_preview": "Calculate [Calculation]\nlog_□(□)",
+              "explain": "Press x□ (log□) for the 2D arbitrary-base logarithm template (or SHIFT x² for log, SHIFT e□ for ln, e□ for eˣ; p. 20)."
+            },
+            {
+              "type": "input",
+              "label": "base → ► → argument (e.g. 2 ► 8) + EXE",
+              "lcd_preview": "Calculate [Calculation]\nlog₂(8)\n                    3",
+              "explain": "Enter base, press ►, enter argument, and press EXE (for 10ˣ, type 10 x□ x or use ×10ˣ; pp. 20–21)."
+            }
+          ],
+          "result_state": {
+            "Ans": "Logarithm or exponential value computed"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "Unlike the fx-CG50, the fx-CG100 places eˣ as a primary key and puts log, ln, and logₐ(b) on teal SHIFT legends."
+        },
+        {
+          "id": "powers_roots",
+          "label": "Powers, Roots & Reciprocals (x², x□, √□, SHIFT √□ ˣ√□)",
+          "summary": "Compute squares, general powers, square roots, nth roots, and reciprocals (x□ −1) directly on row 4.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "lcd_preview": "[S] Calculate [Calculation]\n_",
+              "explain": "Press √□ directly for square root, x² for squaring, x□ for powers/reciprocals (x⁻¹), or teal SHIFT √□ for an nth root (p. 20)."
+            },
+            {
+              "type": "key",
+              "key_id": "SQRT",
+              "shift": "shift",
+              "function": "ˣ√□",
+              "lcd_preview": "Calculate [Calculation]\n□√(□)",
+              "explain": "Press √□ (ˣ√□) to insert the nth-root template (p. 7)."
+            },
+            {
+              "type": "input",
+              "label": "index → ► → radicand (e.g. 3 ► 8) + EXE",
+              "lcd_preview": "Calculate [Calculation]\n³√(8)\n                    2",
+              "explain": "Enter the root index, press ► to enter the radicand, and press EXE (press FORMAT for decimal if an exact surd is returned; pp. 7, 17)."
+            }
+          ],
+          "result_state": {
+            "Ans": "Power or root evaluated (exact radical if √π Result is On)"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "Use SHIFT − for unary minus (−) when entering negative exponents or negative bases."
+        },
+        {
+          "id": "abs_int_frac_rnd",
+          "label": "Abs, Int, Frac, Intg & Round Off (CATALOG → Numeric Calc)",
+          "summary": "Select Absolute Value, Integer Part, Fraction Part, Largest Integer (floor), or Round Off from CATALOG → Numeric Calc.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "CATALOG",
+              "lcd_preview": "Catalog → Numeric Calc\n GCD / LCM\n>Absolute Value |□|\n Integer Part (Int)\n Fraction Part (Frac)",
+              "explain": "Press CAT (CATALOG) → [Numeric Calc] to access Abs, Int, Frac, Round Off (Rnd), and Largest Integer (Intg) (p. 278)."
+            },
+            {
+              "type": "input",
+              "label": "pick function + OK, enter value (e.g. -3.5) + EXE",
+              "lcd_preview": "Calculate [Calculation]\nInt(-3.5)\n                   -3",
+              "explain": "Select the desired function + OK, type the argument, and press EXE (Int(-3.5) = -3 truncates toward zero; Intg(-3.5) = -4 takes floor; p. 278)."
+            }
+          ],
+          "result_state": {
+            "Ans": "Numeric part or rounded value computed"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "Round Off (Rnd) rounds Ans internally to match the active SETTINGS → Display Fix/Sci precision (p. 278)."
+        }
+      ],
+      "result_state": {
+        "Math Functions": "Logs, powers, roots, and numeric parts evaluated cleanly"
+      },
+      "hidden_registers_used": [
+        "Ans"
+      ],
+      "notes": "Standard trig (sin, cos, tan) and inverse trig (SHIFT sin⁻¹, cos⁻¹, tan⁻¹) sit directly on row 5 (p. 20)."
+    },
+    {
+      "task_id": "trig.hyperbolics",
+      "prerequisites": [
+        "Hyperbolic and inverse hyperbolic functions are accessed via CAT (CATALOG) → Hyperbolic/Trig and do not depend on the Deg/Rad/Gra angle setting (User's Guide, p. 289)."
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "CATALOG",
+          "lcd_preview": "Catalog\n>Hyperbolic/Trig\n 1:sinh  2:cosh  3:tanh\n 4:sinh⁻¹ 5:cosh⁻¹ 6:tanh⁻¹",
+          "explain": "In Calculate, press CAT (CATALOG) and open [Hyperbolic/Trig] (p. 289)."
+        }
+      ],
+      "branches": [
+        {
+          "id": "hyperbolic",
+          "label": "Hyperbolic (sinh, cosh, tanh)",
+          "summary": "Select sinh, cosh, or tanh from CATALOG → Hyperbolic/Trig, type x, and press EXE.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "pick sinh/cosh/tanh + OK, enter x (e.g. 3.6) + EXE",
+              "lcd_preview": "Calculate [Calculation]\nsinh(3.6)\n          18.28545536",
+              "explain": "Select sinh, cosh, or tanh + OK, enter the argument, close ), and press EXE (p. 289)."
+            }
+          ],
+          "result_state": {
+            "Ans": "sinh(x), cosh(x), or tanh(x) evaluated"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "Hyperbolic functions are independent of Degree/Radian/Gradian settings."
+        },
+        {
+          "id": "inverse_hyperbolic",
+          "label": "Inverse Hyperbolic (sinh⁻¹, cosh⁻¹, tanh⁻¹)",
+          "summary": "Select sinh⁻¹, cosh⁻¹, or tanh⁻¹ from CATALOG → Hyperbolic/Trig, type x, and press EXE.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "pick sinh⁻¹/cosh⁻¹/tanh⁻¹ + OK, enter x (e.g. 20/15) + EXE",
+              "lcd_preview": "Calculate [Calculation]\ncosh⁻¹(20/15)\n          0.7953654612",
+              "explain": "Select sinh⁻¹, cosh⁻¹ (x ≥ 1), or tanh⁻¹ (|x| < 1) + OK, enter the argument, close ), and press EXE (p. 289)."
+            }
+          ],
+          "result_state": {
+            "Ans": "sinh⁻¹(x), cosh⁻¹(x), or tanh⁻¹(x) evaluated"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "Pin frequently used hyperbolic functions in Catalog → History using TOOLS for quicker repeat access."
+        }
+      ],
+      "result_state": {
+        "Hyperbolics": "Evaluated via CATALOG → Hyperbolic/Trig"
+      },
+      "hidden_registers_used": [
+        "Ans"
+      ],
+      "notes": "The Catalog menu also stores recent functions under History for fast recall."
+    },
+    {
+      "task_id": "trig.hms_conversion",
+      "prerequisites": [
+        "The fx-CG100 has a direct teal SHIFT + (° ' \") key for DMS/HMS entry, SHIFT FORMAT → Sexagesimal for decimal → DMS conversion, and CATALOG → Angle/Coord/Sexa for °, r, g, and ▷DMS (pp. 18, 289)."
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "enter_dms_direct",
+          "label": "Enter & Add DMS / HMS (SHIFT + ° ' \")",
+          "summary": "Press SHIFT + (° ' \") after degrees/hours, minutes, and seconds, evaluate with EXE, and display as DMS via SHIFT FORMAT → Sexagesimal.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "lcd_preview": "[S] Calculate [Calculation | Deg]\n2_",
+              "explain": "Type degrees/hours (e.g. 2), then press teal SHIFT + (° ' \") (p. 289)."
+            },
+            {
+              "type": "key",
+              "key_id": "ADD",
+              "shift": "shift",
+              "function": "°'\"",
+              "lcd_preview": "Calculate [Calculation | Deg]\n2°20°30°+0°39°30°",
+              "explain": "Press + (° ' \") after each degrees, minutes, and seconds component (enter 0° if degrees = 0), then press EXE (p. 289)."
+            },
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "lcd_preview": "[S] Calculate [Calculation | Deg]\n                    3",
+              "explain": "Press SHIFT FORMAT to open the Format Menu and select [Sexagesimal] to format the result as 3°0'0\" (p. 18)."
+            },
+            {
+              "type": "key",
+              "key_id": "FORMAT",
+              "shift": "shift",
+              "function": "FMT Menu",
+              "lcd_preview": "Format Menu\n 1:Standard ↔ Decimal\n 2:Mixed ↔ Improper\n>3:Sexagesimal → 3°0'0\"",
+              "explain": "Select [Sexagesimal] + OK to toggle between decimal and D°M'S\" (p. 18)."
+            }
+          ],
+          "result_state": {
+            "Display": "Sexagesimal DMS/HMS calculated and toggled cleanly"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "Having ° ' \" right on SHIFT + makes DMS entry much faster than hunting through OPTN menus on the fx-CG50."
+        },
+        {
+          "id": "decimal_to_dms",
+          "label": "Convert Decimal ↔ DMS (SHIFT FORMAT → Sexagesimal / ▷DMS)",
+          "summary": "Evaluate any decimal angle/hour value and press SHIFT FORMAT → Sexagesimal (or append ▷DMS from CATALOG → Angle/Coord/Sexa).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "decimal degrees/hours (e.g. 2.255) + EXE",
+              "lcd_preview": "Calculate [Calculation | Deg]\n2.255\n                2.255",
+              "explain": "Enter the decimal value and press EXE (p. 18)."
+            },
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "lcd_preview": "[S] Calculate [Calculation | Deg]\n                2.255",
+              "explain": "Press SHIFT FORMAT → [Sexagesimal] + OK (or append CATALOG → Angle/Coord/Sexa → ▷DMS inline before EXE; pp. 18, 289)."
+            },
+            {
+              "type": "key",
+              "key_id": "FORMAT",
+              "shift": "shift",
+              "function": "FMT Menu",
+              "lcd_preview": "Calculate [Calculation | Deg]\n2.255\n            2°15'18\"",
+              "explain": "Select [Sexagesimal] + OK to display 2°15'18\"; press FORMAT to switch back to decimal (p. 18)."
+            }
+          ],
+          "result_state": {
+            "Display": "Decimal value formatted in D°M'S\""
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "Works identically for Degrees-Minutes-Seconds and Hours-Minutes-Seconds."
+        },
+        {
+          "id": "deg_rad_grad_convert",
+          "label": "Convert Degrees ↔ Radians ↔ Grads (CATALOG → Angle/Coord/Sexa)",
+          "summary": "Set SETTINGS → Angle to the target unit, enter the source angle, tag it with °, r, or g from CATALOG, and press EXE.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "source angle (e.g. π/2)",
+              "lcd_preview": "Calculate [Calculation | Deg]\nπ/2_",
+              "explain": "Ensure SETTINGS → Angle matches the desired output unit (e.g. Degree), then type the source angle (p. 289)."
+            },
+            {
+              "type": "key",
+              "key_id": "CATALOG",
+              "lcd_preview": "Catalog → Angle/Coord/Sexa\n 1:Degrees (°)\n>2:Radians (r)\n 3:Gradians (g)",
+              "explain": "Press CAT (CATALOG) → [Angle/Coord/Sexa] → select °, r, or g + OK (p. 289)."
+            },
+            {
+              "type": "key",
+              "key_id": "EXE",
+              "lcd_preview": "Calculate [Calculation | Deg]\n(π/2)ʳ\n                   90",
+              "explain": "Press EXE to convert the tagged angle into the active Angle mode (p. 289)."
+            }
+          ],
+          "result_state": {
+            "Ans": "Angle converted into active Settings unit"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "In Radian mode, entering 90° returns exact π/2 when √π Result is On (p. 289)."
+        }
+      ],
+      "result_state": {
+        "HMS / Angle": "DMS entry, conversion, and Deg/Rad/Gra conversion completed"
+      },
+      "hidden_registers_used": [
+        "Ans"
+      ],
+      "notes": "SHIFT 7 inserts π directly for exact radian angle expressions."
+    },
+    {
+      "task_id": "trig.combinatorics_random",
+      "prerequisites": [
+        "Factorials (!), Permutations (P), Combinations (C), and all random generators (Ran#, RanInt#, RanNorm#, RanBin#, RanList#, RanSamp#) live in CAT (CATALOG) → Probability (pp. 276–277)."
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "CATALOG",
+          "lcd_preview": "Catalog → Probability\n 1:Factorial (!)\n 2:Permutation (P)\n 3:Combination (C)\n 4:Random Number (Ran#)",
+          "explain": "In Calculate, press CAT (CATALOG) and open [Probability] (pp. 276–277)."
+        }
+      ],
+      "branches": [
+        {
+          "id": "factorial_npr_ncr",
+          "label": "Factorial (!), Permutations (nPr) & Combinations (nCr)",
+          "summary": "Enter n first, choose Factorial (!), Permutation (P), or Combination (C) from CATALOG → Probability, enter r, and press EXE.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "n → CAT [Probability] → ! / P / C → r (e.g. 10 C 4)",
+              "lcd_preview": "Calculate [Calculation]\n10C4_",
+              "explain": "Type n first, open CAT → [Probability], select !, P, or C + OK, and type r (omit r for !; pp. 276–277)."
+            },
+            {
+              "type": "key",
+              "key_id": "EXE",
+              "lcd_preview": "Calculate [Calculation]\n10C4\n                  210",
+              "explain": "Press EXE to compute nCr, nPr, or n! (p. 277)."
+            }
+          ],
+          "result_state": {
+            "Ans": "Exact permutation, combination, or factorial computed"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "n and r must be non-negative integers with n ≥ r."
+        },
+        {
+          "id": "random_generators",
+          "label": "Random Numbers & Samples (Ran#, RanInt#, RanNorm#, RanBin#)",
+          "summary": "Select Ran#, RanInt#(n,m[,a]), RanNorm#(σ,μ[,n]), RanBin#(n,p[,m]), or RanList# from CATALOG → Probability.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "pick RanInt# / Ran# / RanNorm# + args (e.g. RanInt#(1,6,5))",
+              "lcd_preview": "Calculate [Calculation]\nRanInt#(1,6,5)\n         {4, 2, 6, 1, 5}",
+              "explain": "Choose a generator from CAT → [Probability] + OK, enter comma-separated arguments (optional count returns a list in List Ans), and press EXE (p. 277)."
+            }
+          ],
+          "result_state": {
+            "Ans / List Ans": "Random scalar or random sample list generated"
+          },
+          "hidden_registers_used": [
+            "Ans",
+            "List 1–26 / List Ans"
+          ],
+          "notes": "Caution: RanNorm#(σ, μ) takes standard deviation σ first and mean μ second (p. 277)."
+        }
+      ],
+      "result_state": {
+        "Probability": "Combinatorics or random sample evaluated cleanly"
+      },
+      "hidden_registers_used": [
+        "Ans",
+        "List 1–26 / List Ans"
+      ],
+      "notes": "Pressing EXE again after Ran# or RanInt# generates a fresh random draw."
+    },
+    {
+      "task_id": "trig.fractions_pfactor_gcd",
+      "prerequisites": [
+        "Enter fractions with □/□ (mixed via SHIFT □/□), toggle exact/decimal with FORMAT, run built-in Prime Factorization via TOOLS, GCD/LCM/MOD via CATALOG → Numeric Calc, and Σ( via CATALOG → Function Analysis (pp. 16–18, 21, 275–278)."
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "fractions_and_pfactor",
+          "label": "Fractions, Mixed Numbers & Prime Factorization (□/□, FORMAT, TOOLS)",
+          "summary": "Enter stacked fractions with □/□ or SHIFT □/□, switch mixed/improper via SHIFT FORMAT, and prime-factor any integer result via TOOLS → Prime Factorization.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "FRAC",
+              "lcd_preview": "Calculate [Calculation]\n□/□",
+              "explain": "Press □/□ for an improper fraction (or SHIFT □/□ for a mixed number ■ □/□; p. 16)."
+            },
+            {
+              "type": "input",
+              "label": "fraction expression or integer to factor (e.g. 360 EXE)",
+              "lcd_preview": "Calculate [Calculation]\n360\n                  360",
+              "explain": "Enter your fraction sum (use FORMAT for decimal, SHIFT FORMAT → Mixed ↔ Improper for mixed form) OR enter a positive integer + EXE to prime-factor it (pp. 16–18)."
+            },
+            {
+              "type": "key",
+              "key_id": "TOOLS",
+              "lcd_preview": "Calculate Tools\n>Prime Factorization\n m×n Matrix/Vector\n Delete Line / Delete All",
+              "explain": "Press TOOLS → [Prime Factorization] + OK to factor the displayed integer into prime powers (e.g. 2³×3²×5; pp. 21–22)."
+            }
+          ],
+          "result_state": {
+            "Display": "Exact fraction/mixed number toggled or integer prime-factored"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "Unlike the fx-CG50, the fx-CG100 brings ClassWiz's built-in Prime Factorization directly into Calculate → TOOLS!"
+        },
+        {
+          "id": "gcd_lcm_mod",
+          "label": "GCD, LCM, MOD & MOD_Exp (CATALOG → Numeric Calc)",
+          "summary": "Compute greatest common divisor, least common multiple, integer remainder, or modular exponentiation from CATALOG → Numeric Calc.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "CATALOG",
+              "lcd_preview": "Catalog → Numeric Calc\n>1:GCD(,)\n 2:LCM(,)\n Remainder / MOD_Exp",
+              "explain": "Press CAT (CATALOG) → [Numeric Calc] and pick GCD, LCM, MOD, or MOD_Exp + OK (pp. 278–279)."
+            },
+            {
+              "type": "input",
+              "label": "integer arguments (e.g. GCD(28,35)) + EXE",
+              "lcd_preview": "Calculate [Calculation]\nGCD(28,35)\n                    7",
+              "explain": "Enter comma-separated integers, close ), and press EXE (p. 278)."
+            }
+          ],
+          "result_state": {
+            "Ans": "GCD, LCM, MOD, or MOD_Exp result computed"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "For manual step-by-step fraction reduction, set SETTINGS → Simplify: Manual and use CATALOG → Function Analysis → Simplification (p. 276)."
+        },
+        {
+          "id": "finite_summation",
+          "label": "Finite Series Summation Σ (CATALOG → Function Analysis → Σ)",
+          "summary": "Insert the 2D Σ template from CATALOG → Function Analysis → Summation (Σ) and fill expression, index, lower bound, and upper bound.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "CATALOG",
+              "lcd_preview": "Catalog → Function Analysis\n Integration (∫dx)\n>Summation (Σ)",
+              "explain": "Press CAT (CATALOG) → [Function Analysis] → [Summation (Σ)] + OK (p. 275)."
+            },
+            {
+              "type": "input",
+              "label": "term → ► → var → ► → start a → ▲ → end b (e.g. Σ_{x=2}^6(x²−3x+5))",
+              "lcd_preview": "Calculate [Calculation]\nΣ_{x=2}^{6}(x²−3x+5)\n                   55",
+              "explain": "Fill the general term, index variable, integer start a, and integer end b (a < b), then press EXE (p. 275)."
+            }
+          ],
+          "result_state": {
+            "Ans": "Finite sum evaluated"
+          },
+          "hidden_registers_used": [
+            "Ans",
+            "A–Z, r, θ"
+          ],
+          "notes": "Nested Σ inside Σ is not allowed (p. 275)."
+        }
+      ],
+      "result_state": {
+        "Number Theory & Series": "Fractions, prime factorization, GCD/LCM, or Σ evaluated"
+      },
+      "hidden_registers_used": [
+        "Ans"
+      ],
+      "notes": "Default fraction output style (improper vs. mixed) can be changed in SETTINGS → Fraction Result (p. 271)."
+    },
+    {
+      "task_id": "finance.percent_change",
+      "prerequisites": [
+        "Compute percentages, markups/discounts, Δ%, and % of total directly in Calculate (or use HOME → Financial → Cost/Sell/Margin for retail margin; pp. 16, 155)."
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "percent_markup_discount",
+          "label": "Percentage Amount, Markup & Discount (Calculate)",
+          "summary": "Compute p% of a base value, apply a +p% markup (×(1+p/100)), or apply a −p% discount (×(1−p/100)).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "base × (1 ± p/100) (e.g. 240×(1−15/100)) + EXE",
+              "lcd_preview": "Calculate [Calculation]\n240×(1−15/100)\n                  204",
+              "explain": "Enter base × (1 ± rate/100) and press EXE (press FORMAT if shown as a fraction; p. 16)."
+            }
+          ],
+          "result_state": {
+            "Ans": "Percentage amount or net marked-up/discounted total"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "For retail Cost, Selling Price, and Gross Margin %, open HOME → Financial → Cost/Sell/Margin."
+        },
+        {
+          "id": "percent_change_total",
+          "label": "Percent Change (Δ%) & Share of Total (%T)",
+          "summary": "Use the stacked □/□ fraction key to compute (new − old)/old × 100 or part/total × 100 cleanly.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "FRAC",
+              "lcd_preview": "Calculate [Calculation]\n□/□",
+              "explain": "Press □/□ to start a clean stacked ratio (p. 16)."
+            },
+            {
+              "type": "input",
+              "label": "(new−old) ▼ old ► ×100 (or part ▼ total ► ×100) + EXE",
+              "lcd_preview": "Calculate [Calculation]\n(138−120)/120 × 100\n                   15",
+              "explain": "Enter numerator and denominator, press ► out of the fraction, type ×100, and press EXE (p. 16)."
+            }
+          ],
+          "result_state": {
+            "Ans": "Percent change (Δ%) or percent of total (%T)"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "Works on lists as well: {part1, part2, ...} ÷ total × 100 computes every share in one step."
+        }
+      ],
+      "result_state": {
+        "Percentages": "Markup, discount, Δ%, or % of total calculated"
+      },
+      "hidden_registers_used": [
+        "Ans"
+      ],
+      "notes": "Press SHIFT EXE (≈) to force decimal output immediately on any fractional percentage."
+    },
+    {
+      "task_id": "graphing.units_convert",
+      "prerequisites": [
+        "Built-in Unit Conversions live under CAT (CATALOG) → Unit Conversions across 11 categories (Length, Area, Volume, Time, Temperature, Velocity, Mass, Force, Pressure, Energy, Power) for both scalars and lists (pp. 30, 291)."
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "scalar_unit_convert",
+          "label": "Convert a Single Measurement (value [u1] ▷ [u2])",
+          "summary": "Type the value, insert source unit from CATALOG → Unit Conversions, insert the ▷ arrow, insert target unit in the same category, and press EXE.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "value (e.g. 25.4)",
+              "lcd_preview": "Calculate [Calculation]\n25.4_",
+              "explain": "In Calculate, enter the numeric value to convert (p. 30)."
+            },
+            {
+              "type": "key",
+              "key_id": "CATALOG",
+              "lcd_preview": "Catalog → Unit Conversions\n ▷ (Convert Arrow)\n>Length → [cm]\n Area / Volume / Mass...",
+              "explain": "Press CAT (CATALOG) → [Unit Conversions] → category (e.g. Length) → source unit (e.g. [cm]) + OK (pp. 30, 291)."
+            },
+            {
+              "type": "key",
+              "key_id": "CATALOG",
+              "lcd_preview": "Calculate [Calculation]\n25.4[cm]▷[in]_",
+              "explain": "Press CAT → [Unit Conversions] → [▷] + OK, then CAT → [Unit Conversions] → same category → target unit (e.g. [in]) + OK (p. 30)."
+            },
+            {
+              "type": "key",
+              "key_id": "EXE",
+              "lcd_preview": "Calculate [Calculation]\n25.4[cm]▷[in]\n                   10",
+              "explain": "Press EXE to compute the exact converted value (p. 30)."
+            }
+          ],
+          "result_state": {
+            "Ans": "Measurement converted into target unit"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "Both units must belong to the same category or a Conversion ERROR occurs (p. 291)."
+        },
+        {
+          "id": "list_unit_convert",
+          "label": "Batch-Convert a List of Measurements ({a, b} [u1] ▷ [u2])",
+          "summary": "Enter a curly-brace list (via CATALOG → Statistics → { }) or VAR → List before the Unit Conversions commands to convert every element at once.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "{val₁, val₂} (e.g. {175, 162}) or VAR → List",
+              "lcd_preview": "Calculate [Calculation]\n{175,162}_",
+              "explain": "Enter a list of real numbers via CATALOG → [Statistics] → [{ }] or recall a stored List via VAR → [List] (p. 291)."
+            },
+            {
+              "type": "key",
+              "key_id": "CATALOG",
+              "lcd_preview": "Calculate [Calculation]\n{175,162}[m²]▷[ha]\n        {0.0175, 0.0162}",
+              "explain": "Append source unit, ▷ arrow, and target unit from CAT → [Unit Conversions], then press EXE to output the converted list into List Ans (p. 291)."
+            }
+          ],
+          "result_state": {
+            "List Ans": "Every list element converted cleanly"
+          },
+          "hidden_registers_used": [
+            "List 1–26 / List Ans"
+          ],
+          "notes": "Only real-valued lists are supported in Unit Conversions (p. 291)."
+        }
+      ],
+      "result_state": {
+        "Unit Conversion": "Scalar or list measurement converted via CATALOG → Unit Conversions"
+      },
+      "hidden_registers_used": [
+        "Ans",
+        "List 1–26 / List Ans"
+      ],
+      "notes": "Unlike HP CAS calculators, unit tags perform direct conversion rather than propagating composite dimensions."
+    },
+    {
+      "task_id": "trig.physical_constants",
+      "prerequisites": [
+        "The fx-CG100 includes a built-in Database app (HOME → Database) containing 2022 CODATA Fundamental Physical Constants (c, h, k, Nₐ, ε₀, μ₀, R, G, e, mₑ, …) and the IUPAC 2021 Periodic Table—all storable directly into Alpha variables A–Z (pp. 188–194)."
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "HOME",
+          "lcd_preview": "HOME\n[Select Database icon → OK]",
+          "explain": "Press HOME, highlight [Database], and press OK (p. 188)."
+        },
+        {
+          "type": "key",
+          "key_id": "OK",
+          "lcd_preview": "Database\n 1:Periodic Table\n>2:Physical Constants\n[Highlight & press OK]",
+          "explain": "Select [Physical Constants] (or [Periodic Table] for atomic weights) and press OK (pp. 188, 191)."
+        },
+        {
+          "type": "input",
+          "label": "browse category (Universal / Atomic / Physico-Chemical) + OK",
+          "lcd_preview": "Physical Constants [Universal]\n c  = 299792458 m/s\n μ₀ = 1.256637061E-6\n ε₀ = 8.854187818E-12",
+          "explain": "Use ▲ / ▼ (or ▲▲ / ▼▼) to highlight the desired CODATA 2022 constant (e.g. c, h, Nₐ, R, ε₀) and press OK to view its full value and SI units (pp. 191–192)."
+        },
+        {
+          "type": "key",
+          "key_id": "TOOLS",
+          "lcd_preview": "Database Tools\n>Store (to Alpha A–Z)\n Edit Value\n Initialize",
+          "explain": "Press TOOLS → [Store] + OK, pick a destination Alpha letter (A–Z) + OK, then return to HOME → Calculate and recall it with ALPHA letter or VAR → [Alpha] (pp. 191, 193)."
+        }
+      ],
+      "result_state": {
+        "A–Z": "Exact 2022 CODATA constant (or IUPAC atomic weight) stored in chosen Alpha variable"
+      },
+      "hidden_registers_used": [
+        "A–Z, r, θ"
+      ],
+      "notes": "Edited constants persist until you run TOOLS → [Initialize] inside the Database app (pp. 188, 193)."
+    }
+  ]
+}

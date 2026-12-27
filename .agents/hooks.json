@@ -1,0 +1,11 @@
+{
+  "calcrosetta-data-gate": {
+    "Stop": [
+      {
+        "type": "command",
+        "command": "../scripts/hook_validate_data.sh",
+        "timeout": 30
+      }
+    ]
+  }
+}

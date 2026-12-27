@@ -1,0 +1,436 @@
+{
+  "pack_id": "fxcg100.basics",
+  "calculator_id": "fxcg100",
+  "topic": "Calculate History, Ans, Clipboard, SETTINGS & FORMAT Key, Angle Modes, Alpha Variables (VAR) & Memory/System Apps",
+  "manual_reference": "Casio fx-CG100 Software Version 2.20 User's Guide: Basic App Operations (pp. 9–15), Calculate App (pp. 16–21), Memory App (p. 246), System App (p. 251), Settings Menu Details (pp. 266–272)",
+  "procedures": [
+    {
+      "task_id": "basics.stack_manipulation",
+      "prerequisites": [
+        "Open Calculate from HOME (HOME → Calculate). The Calculation tab retains up to 30 calculation/result pairs with live cascade recalculation, Ans via ALPHA FORMAT, and Clipboard copy/paste (User's Guide, pp. 11, 16–17)."
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "history_live_edit",
+          "label": "History Recall & Live Recalculation (▲ / ▼ / OK)",
+          "summary": "Scroll up through up to 30 prior calculations, edit any line in place, and press EXE to recalculate downstream Ans results automatically.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "UP",
+              "lcd_preview": "Calculate [Calculation]\n[1+2]               3\nAns×2               6\n[Press ◄/► to edit line]",
+              "explain": "Press ▲ / ▼ in Calculate to highlight any of the last 30 expressions (or highlight a numeric result and press OK to copy it to the clipboard; p. 17)."
+            },
+            {
+              "type": "key",
+              "key_id": "LEFT",
+              "lcd_preview": "Calculate [Calculation]\n1+2|\nAns×2               6",
+              "explain": "Press ◄ or ► to place the edit cursor inside the highlighted line (use ⌫ to delete or TOOLS → Delete Line / Delete All to clear history; p. 17)."
+            },
+            {
+              "type": "key",
+              "key_id": "EXE",
+              "lcd_preview": "Calculate [Calculation]\n1+3                 4\nAns×2               8",
+              "explain": "Press EXE to re-evaluate the edited line; every subsequent calculation that depends on Ans updates automatically (p. 17)."
+            }
+          ],
+          "result_state": {
+            "History": "Up to 30 calculation/result pairs retained and recalculated live"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "Press AC on a blank input line to clear the screen, or TOOLS → Delete All to purge all History (pp. 16–17)."
+        },
+        {
+          "id": "ans_continuous",
+          "label": "Recall Last Result (ALPHA FORMAT → Ans)",
+          "summary": "Insert the persistent Ans variable via ALPHA FORMAT, or press any operator (+, −, ×, ÷) directly after EXE for continuous calculation.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "ALPHA",
+              "lcd_preview": "[A] Calculate [Calculation]\n789−_",
+              "explain": "Press orange ALPHA to access the Ans legend printed above FORMAT (p. 16)."
+            },
+            {
+              "type": "key",
+              "key_id": "FORMAT",
+              "shift": "alpha",
+              "function": "Ans",
+              "lcd_preview": "Calculate [Calculation]\n789−Ans_",
+              "explain": "Press FORMAT (Ans) to insert the latest 15-digit result (p. 16)."
+            },
+            {
+              "type": "key",
+              "key_id": "EXE",
+              "lcd_preview": "Calculate [Calculation]\n789−Ans\n                  210",
+              "explain": "Press EXE to evaluate and overwrite Ans with the new result (p. 16)."
+            }
+          ],
+          "result_state": {
+            "Ans": "Latest calculation result inserted and updated"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "Pressing +, −, ×, ÷, x², or x□ on a fresh line automatically prepends Ans."
+        },
+        {
+          "id": "clipboard_copy_paste",
+          "label": "Clipboard Copy & Paste (SHIFT 0 CLIP / SHIFT • PASTE)",
+          "summary": "Select any range with SHIFT 0 (CLIP), choose Copy/Cut via OK, and insert anywhere with SHIFT • (PASTE).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "lcd_preview": "[S] Calculate [Calculation]\n2×sin(45)+3",
+              "explain": "Position the cursor at the start of the expression range and press teal SHIFT (p. 11)."
+            },
+            {
+              "type": "key",
+              "key_id": "N0",
+              "shift": "shift",
+              "function": "CLIP",
+              "lcd_preview": "[CLIP] Calculate\n2×[sin(45)]+3\n[Sweep ◄/► then OK → Copy/Cut]",
+              "explain": "Press 0 (CLIP), sweep ◄ / ► to highlight the selection, press OK, and pick [Copy] or [Cut] (p. 11)."
+            },
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "lcd_preview": "[S] Calculate [Calculation]\n5+_",
+              "explain": "Move the cursor to the destination (even inside another app) and press SHIFT (p. 11)."
+            },
+            {
+              "type": "key",
+              "key_id": "DOT",
+              "shift": "shift",
+              "function": "PASTE",
+              "lcd_preview": "Calculate [Calculation]\n5+sin(45)_",
+              "explain": "Press • (PASTE) to insert the clipboard contents (p. 11)."
+            }
+          ],
+          "result_state": {
+            "Clipboard": "Expression copied and pasted cleanly across apps"
+          },
+          "hidden_registers_used": [],
+          "notes": "You can also highlight a numeric result in History and press OK to copy it directly to the clipboard (p. 17)."
+        }
+      ],
+      "result_state": {
+        "History / Ans": "Live-editable 30-line History, ALPHA FORMAT (Ans), and Clipboard ready"
+      },
+      "hidden_registers_used": [
+        "Ans"
+      ],
+      "notes": "Use |◄ and ►| (Tab Left / Tab Right) inside Calculate to jump directly between Calculation, Vector, Matrix, and List tabs."
+    },
+    {
+      "task_id": "basics.display_formats",
+      "prerequisites": [
+        "Press FORMAT for an instant Standard (fraction/π/√) ↔ Decimal toggle, SHIFT FORMAT for the Format Menu (Mixed, Sexagesimal, ENG), and SETTINGS for Fix/Sci/Norm/√π Result (pp. 17–18, 270–272)."
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "format_key_and_menu",
+          "label": "Instant Standard ↔ Decimal & Format Menu (FORMAT / SHIFT FORMAT)",
+          "summary": "Press FORMAT to toggle exact vs. decimal (or SHIFT EXE for direct ≈ decimal), or press SHIFT FORMAT for Mixed/Improper, Sexagesimal, and ENG shifts.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "FORMAT",
+              "lcd_preview": "Calculate [Calculation]\n2÷√(2)\n                  √2\n[Press FORMAT → 1.414213562]",
+              "explain": "After any exact result, press FORMAT once to toggle between Standard (fraction/π/√) and Decimal (or press SHIFT EXE ≈ directly on evaluation; pp. 17, 272)."
+            },
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "lcd_preview": "[S] Calculate [Calculation]\n                  1.414213562",
+              "explain": "Press teal SHIFT then FORMAT to open the full Format Menu (swap single/shifted behavior anytime under SETTINGS → FORMAT Key; pp. 18, 272)."
+            },
+            {
+              "type": "key",
+              "key_id": "FORMAT",
+              "shift": "shift",
+              "function": "FMT Menu",
+              "lcd_preview": "Format Menu\n1:Standard ↔ Decimal\n2:Mixed ↔ Improper\n3:Sexagesimal\n4:ENG Notation\n5:Reverse ENG Notation",
+              "explain": "Choose 1–5 with ▲/▼ + OK (or number keys) to switch fraction styles, DMS, or shift ENG notation by ×10±3 (p. 18)."
+            }
+          ],
+          "result_state": {
+            "Display": "Result reformatted immediately without re-evaluating"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "In SETTINGS → [√π Result], toggle On (exact surds/π) vs. Off (decimal-only default; p. 271)."
+        },
+        {
+          "id": "settings_fix_sci_norm_eng",
+          "label": "Fix / Sci / Norm 1 & 2 / ENG Symbols (SETTINGS → Display)",
+          "summary": "Press SETTINGS, select Display, and choose Fix 0–9, Sci 0–9, Norm 1/2, or Engineering symbol display.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "SETTINGS",
+              "lcd_preview": "Settings\n Angle         :Degree\n>Display       :Norm1\n Complex Mode  :Real\n √π Result     :On",
+              "explain": "Press the dedicated SETTINGS key (row 2, col 1) to open the active app's Settings menu (p. 266)."
+            },
+            {
+              "type": "key",
+              "key_id": "OK",
+              "lcd_preview": "Display\n1:Fix0 – Fix9\n2:Sci0 – Sci9\n3:Norm1 / Norm2\n4:Eng (On / Off)",
+              "explain": "Highlight [Display], press OK (or ►), select Fix n, Sci n, Norm 1/2, or Eng, and press OK (p. 270)."
+            },
+            {
+              "type": "key",
+              "key_id": "BACK",
+              "lcd_preview": "Calculate [Calculation]\n[Fix2 / Sci3 / Norm1 active]",
+              "explain": "Press ↩ (BACK) to return to Calculate with the new rounding active (internal precision stays 15 digits; use CATALOG → Numeric Calc → Round Off for internal rounding; pp. 270, 278)."
+            }
+          ],
+          "result_state": {
+            "Display Setting": "Fix, Sci, Norm 1/2, or Eng prefix mode applied"
+          },
+          "hidden_registers_used": [],
+          "notes": "Norm 1 switches to scientific notation for |x| < 10⁻² or |x| ≥ 10¹⁰; Norm 2 switches for |x| < 10⁻⁹ or |x| ≥ 10¹⁰ (Hardware Guide, p. 15)."
+        }
+      ],
+      "result_state": {
+        "Display Format": "Exact/Decimal toggle, Format Menu, and Fix/Sci/Norm/Eng configured"
+      },
+      "hidden_registers_used": [],
+      "notes": "Under SETTINGS → [×10ˣ Key], you can choose whether ×10ˣ behaves as tightly bound scientific notation or ×10^ power (p. 271)."
+    },
+    {
+      "task_id": "basics.angle_modes",
+      "prerequisites": [
+        "Check the top status bar for Deg, Rad, or Gra. Change globally via SETTINGS → Angle, or override a single angle via CATALOG → Angle/Coord/Sexa (pp. 267, 289)."
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "settings_angle",
+          "label": "Change Default Angle Unit (SETTINGS → Angle)",
+          "summary": "Press SETTINGS, select Angle, and choose Degree, Radian, or Gradian.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "SETTINGS",
+              "lcd_preview": "Settings\n>Angle         :Degree\n Display       :Norm1\n Complex Mode  :Real",
+              "explain": "Press SETTINGS to open the General/App Settings screen (p. 266)."
+            },
+            {
+              "type": "key",
+              "key_id": "OK",
+              "lcd_preview": "Angle\n1:Degree\n2:Radian\n3:Gradian",
+              "explain": "Highlight [Angle], press OK (or ►), select Degree, Radian, or Gradian, and press OK (p. 267)."
+            },
+            {
+              "type": "key",
+              "key_id": "BACK",
+              "lcd_preview": "Calculate [Calculation | Rad]\n_",
+              "explain": "Press ↩ (BACK) to return to Calculate; the top status bar confirms the active angle unit (p. 267)."
+            }
+          ],
+          "result_state": {
+            "Angle": "Global angle unit switched to Degree, Radian, or Gradian"
+          },
+          "hidden_registers_used": [],
+          "notes": "Always switch Angle to Radian when computing trigonometric derivatives or integrals (pp. 274–275)."
+        },
+        {
+          "id": "override_angle_catalog",
+          "label": "Per-Value Angle Override (CATALOG → Angle/Coord/Sexa → ° / r / g)",
+          "summary": "Append °, r, or g from CATALOG to evaluate or convert a single angle without changing global Settings.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "angle value (e.g. 90)",
+              "lcd_preview": "Calculate [Calculation | Rad]\n90_",
+              "explain": "Type the angle value you want to tag (p. 289)."
+            },
+            {
+              "type": "key",
+              "key_id": "CATALOG",
+              "lcd_preview": "Catalog\n>Angle/Coord/Sexa\n 1:Degrees (°)\n 2:Radians (r)\n 3:Gradians (g)",
+              "explain": "Press CAT (CATALOG), select [Angle/Coord/Sexa], and choose °, r, or g + OK (p. 289)."
+            },
+            {
+              "type": "key",
+              "key_id": "EXE",
+              "lcd_preview": "Calculate [Calculation | Rad]\n90°\n                π/2",
+              "explain": "Press EXE to convert 90° directly to π/2 rad (or evaluate sin(90°) while staying in Radian mode; p. 289)."
+            }
+          ],
+          "result_state": {
+            "Ans": "Angle converted or evaluated in tagged unit"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "Recently used Catalog commands appear at the top under Catalog → History (Pin ★ via TOOLS for one-tap access)."
+        }
+      ],
+      "result_state": {
+        "Angle Mode": "Configured globally via SETTINGS or tagged per value via CATALOG"
+      },
+      "hidden_registers_used": [],
+      "notes": "Option Numbers (1–9) are shown next to menu items by default so you can press digits instead of scrolling (p. 272)."
+    },
+    {
+      "task_id": "basics.storage_recall_arithmetic",
+      "prerequisites": [
+        "The fx-CG100 has 28 persistent Alpha variables (A–Z, r, θ; X and x share the same register). Store via SHIFT x,θ,T,Y (→) and inspect/recall all variables via the dedicated VAR (VARIABLE) key (pp. 12, 19)."
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "store_alpha_var",
+          "label": "Store & Inspect Variables (SHIFT x,θ,T,Y → & VAR Key)",
+          "summary": "Assign any value or result to A–Z, r, or θ with SHIFT x,θ,T,Y (→) + ALPHA letter, or inspect every stored value with VAR.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "value or expression (e.g. 5)",
+              "lcd_preview": "Calculate [Calculation]\n5_",
+              "explain": "Enter the value or expression to store (p. 19)."
+            },
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "lcd_preview": "[S] Calculate [Calculation]\n5_",
+              "explain": "Press teal SHIFT to access the → assignment arrow above x,θ,T,Y (p. 19)."
+            },
+            {
+              "type": "key",
+              "key_id": "X_THETA_T_Y",
+              "shift": "shift",
+              "function": "→",
+              "lcd_preview": "Calculate [Calculation]\n5→_",
+              "explain": "Press x,θ,T,Y (→) to insert the store arrow (p. 19)."
+            },
+            {
+              "type": "key",
+              "key_id": "ALPHA",
+              "lcd_preview": "[A] Calculate [Calculation]\n5→_",
+              "explain": "Press orange ALPHA + letter (or press VAR → [Alpha] → pick letter; p. 19)."
+            },
+            {
+              "type": "key",
+              "key_id": "X_THETA_T_Y",
+              "shift": "alpha",
+              "function": "A",
+              "lcd_preview": "Calculate [Calculation]\n5→A\n                    5",
+              "explain": "Press A (on x,θ,T,Y) then EXE to store 5 in A (press VAR anytime to view/recall Alpha, Function, Vector, Matrix, and List variables with live previews; pp. 12, 19)."
+            }
+          ],
+          "result_state": {
+            "A–Z, r, θ": "Value stored persistently across apps and power-off"
+          },
+          "hidden_registers_used": [
+            "A–Z, r, θ"
+          ],
+          "notes": "Pressing VAR displays every variable alongside its current stored value—no guessing what is in A–Z (p. 12)."
+        },
+        {
+          "id": "update_var_arithmetic",
+          "label": "Register Arithmetic & Batch Assign (A + k → A / 10 → A~F)",
+          "summary": "Accumulate into a variable by recalling it, operating (+, −, ×, ÷), and storing back with SHIFT x,θ,T,Y (→), or batch-assign A~F.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "VARIABLE",
+              "lcd_preview": "Variable\n>1:Alpha (A=5, B=0...)\n 2:Function\n 3:Vector  4:Matrix\n 5:List",
+              "explain": "Press VAR → [Alpha] (or ALPHA A) to recall A into an expression (p. 12)."
+            },
+            {
+              "type": "input",
+              "label": "A + 456 → A (using SHIFT x,θ,T,Y for →)",
+              "lcd_preview": "Calculate [Calculation]\nA+456→A\n                  461",
+              "explain": "Type the operation and store back into A + EXE (to assign 10 to A through F at once, run 10→A~F using CATALOG → All → Symbol → ~; p. 19)."
+            }
+          ],
+          "result_state": {
+            "A": "Variable updated in place (A ← A + delta)"
+          },
+          "hidden_registers_used": [
+            "A–Z, r, θ"
+          ],
+          "notes": "For reusable formulas, store y1(x) in Graph&Table and recall via VAR → [Function] → y1 (p. 20)."
+        }
+      ],
+      "result_state": {
+        "Variables": "Alpha variables stored, updated, and inspected via VAR"
+      },
+      "hidden_registers_used": [
+        "A–Z, r, θ"
+      ],
+      "notes": "r and θ are accessible directly via SHIFT 1 (r) and SHIFT 2 (θ) as well as VAR → Alpha."
+    },
+    {
+      "task_id": "basics.memory_allocation",
+      "prerequisites": [
+        "The fx-CG100 separates Main Memory (RAM variables/apps) from 4.5 MB Storage Memory (Flash Python scripts/images/backups). Manage via HOME → Memory and reset via HOME → System (pp. 246, 251)."
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "memory_app",
+          "label": "Inspect & Backup Memory (HOME → Memory)",
+          "summary": "View Main Memory and Storage Memory tabs (switched with |◄ / ►|), delete unused data, or create a Main Memory backup in Flash.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "HOME",
+              "lcd_preview": "HOME\n[Scroll to Memory icon → OK]",
+              "explain": "Press HOME, highlight [Memory], and press OK (p. 246)."
+            },
+            {
+              "type": "key",
+              "key_id": "TAB_RIGHT",
+              "lcd_preview": "Memory [Main Memory | Storage Memory]\n ALPHA MEM / LIST / MAT\n EQUATION / FINANCE\n[Press TOOLS for Backup/Delete]",
+              "explain": "Use |◄ / ►| to toggle between Main Memory and Storage Memory tabs, and press TOOLS to delete selected items or save a Main Memory backup to Flash (p. 246)."
+            }
+          ],
+          "result_state": {
+            "Memory": "Main Memory and Storage Memory inspected or backed up"
+          },
+          "hidden_registers_used": [],
+          "notes": "Storage Memory retains .py scripts, images, and Main Memory backups even if batteries drain (p. 246)."
+        },
+        {
+          "id": "system_reset",
+          "label": "Reset Settings or Memory (HOME → System → Reset)",
+          "summary": "Open the System app to reset Settings, Main Memory, Storage Memory, Main&Storage, or Initialize All.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "HOME",
+              "lcd_preview": "HOME\n[Scroll to System icon → OK]",
+              "explain": "Press HOME, highlight [System], and press OK (p. 251)."
+            },
+            {
+              "type": "key",
+              "key_id": "OK",
+              "lcd_preview": "System → Reset\n1:Settings\n2:Main Memory\n3:Storage Memory\n4:Main&Storage\n5:Initialize All",
+              "explain": "Select [Reset], choose [Settings] (keeps data), [Main Memory] (clears RAM), [Storage Memory], or [Initialize All], and confirm [OK] (p. 251)."
+            }
+          ],
+          "result_state": {
+            "System": "Selected memory area or settings cleanly initialized"
+          },
+          "hidden_registers_used": [],
+          "notes": "Use HOME → Exam Mode for test-compliant temporary lockouts without erasing stored files (p. 255)."
+        }
+      ],
+      "result_state": {
+        "Memory & System": "RAM/Flash inspected, backed up, or reset cleanly"
+      },
+      "hidden_registers_used": [],
+      "notes": "Pressing the rear RESTART button reboots the OS while keeping saved Main Memory data intact (p. 15)."
+    }
+  ]
+}

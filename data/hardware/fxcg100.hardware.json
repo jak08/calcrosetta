@@ -1,0 +1,637 @@
+{
+  "id": "fxcg100",
+  "name": "Casio fx-CG100",
+  "brand": "Casio",
+  "year": 2025,
+  "paradigm": "Natural-VPAM",
+  "summary": "ClassWiz CG color graphing calculator (OS 2.20) replacing legacy F1–F6 function keys with ClassWiz tab/menu navigation: HOME, SETTINGS, BACK, OK, TAB LEFT/RIGHT (|◄ / ►|), PAGE UP/DOWN, VARIABLE, CATALOG, TOOLS, and FORMAT, plus teal-green SHIFT and orange ALPHA layers. Includes Calculate, Statistics, Distribution, Spreadsheet, Graph&Table, 3D Graph, Equation, Num Ineq, Base-N, Financial, Geometry, Database (Periodic Table & CODATA Constants), Prob Sim, and MicroPython.",
+  "archetype": "graphing",
+  "recommended_tracks": [
+    "foundations",
+    "algebra",
+    "calculus_graphing",
+    "stats_prob",
+    "finance",
+    "trig_vectors",
+    "linear_algebra",
+    "base_n_capstones"
+  ],
+  "dimensions": {
+    "orientation": "portrait",
+    "width_mm": 88,
+    "height_mm": 187.5,
+    "max_width_px": 405
+  },
+  "theme": {
+    "body_bg": "#14171d",
+    "bezel_bg": "#0a0c10",
+    "key_bg": "#1e222b",
+    "key_text": "#f1f5f9",
+    "accent": "#2dd4bf"
+  },
+  "display": {
+    "type": "graphing",
+    "lines": 8,
+    "has_soft_menus": false,
+    "soft_menu_slots": 0,
+    "default_text": "Calculate  [Calculation | Vector | Matrix | List]\n\n\n\n\n\n\n_",
+    "bg_color": "#f8fafc",
+    "text_color": "#0f172a",
+    "font_style": "graphing",
+    "text_align": "left",
+    "is_touchscreen": false,
+    "palette": {
+      "bg": "#f8fafc",
+      "text": "#0f172a",
+      "header_bg": "#111827",
+      "header_text": "#f8fafc",
+      "soft_bg": "#1e293b",
+      "soft_text": "#f8fafc",
+      "soft_active_bg": "#0d9488"
+    },
+    "annunciators": [
+      "S",
+      "A",
+      "Deg",
+      "Rad",
+      "Norm1",
+      "√π",
+      "Real"
+    ]
+  },
+  "shift_layers": {
+    "shift": {
+      "label": "SHIFT",
+      "color": "#2dd4bf",
+      "position": "above"
+    },
+    "alpha": {
+      "label": "ALPHA",
+      "color": "#fb923c",
+      "position": "above"
+    }
+  },
+  "grid": {
+    "columns": 30,
+    "row_height_px": 44
+  },
+  "register_map": [
+    {
+      "register": "A–Z, r, θ",
+      "meaning": "28 persistent Alpha numeric variables (15-digit mantissa; X and x share one register)",
+      "recall_hint": "Press VAR → Alpha, or store via value SHIFT x,θ,T,Y (→) ALPHA letter EXE"
+    },
+    {
+      "register": "Ans",
+      "meaning": "Most recent calculation result in Calculate (persists across AC and power-off)",
+      "recall_hint": "Press ALPHA FORMAT (Ans)"
+    },
+    {
+      "register": "List 1–26 / List Ans",
+      "meaning": "26 persistent data lists (up to 999 elements each) plus List Ans memory",
+      "recall_hint": "Press VAR → List, or use the List tab inside Calculate / Statistics"
+    },
+    {
+      "register": "Mat A–Z / Mat Ans",
+      "meaning": "26 persistent matrices (up to 999×999, real or complex) plus Mat Ans memory",
+      "recall_hint": "Press VAR → Matrix, or switch to the Matrix tab via ►| in Calculate"
+    },
+    {
+      "register": "Vct A–Z / Vct Ans",
+      "meaning": "26 persistent vectors (m×1 or 1×n, up to 999 elements) plus Vct Ans memory",
+      "recall_hint": "Press VAR → Vector, or switch to the Vector tab via ►| in Calculate"
+    },
+    {
+      "register": "y1–y20 / r / Xt,Yt",
+      "meaning": "20 shared Graph&Table function slots (callable in Calculate as y1(x))",
+      "recall_hint": "HOME → Graph&Table, or VAR → Function inside Calculate"
+    }
+  ],
+  "keys": [
+    {
+      "id": "ON",
+      "label": "ON",
+      "row": 1,
+      "col": 1,
+      "col_span": 5,
+      "style": "dark"
+    },
+    {
+      "id": "HOME",
+      "label": "HOME",
+      "row": 1,
+      "col": 6,
+      "col_span": 5,
+      "style": "dark"
+    },
+    {
+      "id": "TAB_LEFT",
+      "label": "|◄",
+      "row": 1,
+      "col": 11,
+      "col_span": 5,
+      "style": "dark"
+    },
+    {
+      "id": "UP",
+      "label": "▲",
+      "row": 1,
+      "col": 16,
+      "col_span": 5,
+      "style": "dark"
+    },
+    {
+      "id": "TAB_RIGHT",
+      "label": "►|",
+      "row": 1,
+      "col": 21,
+      "col_span": 5,
+      "style": "dark"
+    },
+    {
+      "id": "PAGE_UP",
+      "label": "▲▲",
+      "row": 1,
+      "col": 26,
+      "col_span": 5,
+      "style": "dark"
+    },
+    {
+      "id": "SETTINGS",
+      "label": "SET",
+      "row": 2,
+      "col": 1,
+      "col_span": 5,
+      "style": "dark"
+    },
+    {
+      "id": "BACK",
+      "label": "↩",
+      "row": 2,
+      "col": 6,
+      "col_span": 5,
+      "style": "dark"
+    },
+    {
+      "id": "LEFT",
+      "label": "◄",
+      "row": 2,
+      "col": 11,
+      "col_span": 5,
+      "style": "dark"
+    },
+    {
+      "id": "OK",
+      "label": "OK",
+      "row": 2,
+      "col": 16,
+      "col_span": 5,
+      "style": "enter"
+    },
+    {
+      "id": "RIGHT",
+      "label": "►",
+      "row": 2,
+      "col": 21,
+      "col_span": 5,
+      "style": "dark"
+    },
+    {
+      "id": "PAGE_DOWN",
+      "label": "▼▼",
+      "row": 2,
+      "col": 26,
+      "col_span": 5,
+      "style": "dark"
+    },
+    {
+      "id": "SHIFT",
+      "label": "SHIFT",
+      "row": 3,
+      "col": 1,
+      "col_span": 5,
+      "is_shift": "shift",
+      "style": "shift-g"
+    },
+    {
+      "id": "ALPHA",
+      "label": "ALPHA",
+      "row": 3,
+      "col": 6,
+      "col_span": 5,
+      "is_shift": "alpha",
+      "style": "shift-orange",
+      "shifts": {
+        "shift": "A-LOCK"
+      }
+    },
+    {
+      "id": "VARIABLE",
+      "label": "VAR",
+      "row": 3,
+      "col": 11,
+      "col_span": 5,
+      "style": "accent"
+    },
+    {
+      "id": "DOWN",
+      "label": "▼",
+      "row": 3,
+      "col": 16,
+      "col_span": 5,
+      "style": "dark"
+    },
+    {
+      "id": "CATALOG",
+      "label": "CAT",
+      "row": 3,
+      "col": 21,
+      "col_span": 5,
+      "style": "accent"
+    },
+    {
+      "id": "TOOLS",
+      "label": "TOOLS",
+      "row": 3,
+      "col": 26,
+      "col_span": 5,
+      "style": "accent"
+    },
+    {
+      "id": "X_THETA_T_Y",
+      "label": "x,θ,T,Y",
+      "row": 4,
+      "col": 1,
+      "col_span": 5,
+      "style": "accent",
+      "shifts": {
+        "shift": "→",
+        "alpha": "A"
+      }
+    },
+    {
+      "id": "FRAC",
+      "label": "□/□",
+      "row": 4,
+      "col": 6,
+      "col_span": 5,
+      "style": "accent",
+      "shifts": {
+        "shift": "■□/□",
+        "alpha": "B"
+      }
+    },
+    {
+      "id": "SQRT",
+      "label": "√□",
+      "row": 4,
+      "col": 11,
+      "col_span": 5,
+      "style": "accent",
+      "shifts": {
+        "shift": "ˣ√□",
+        "alpha": "C"
+      }
+    },
+    {
+      "id": "POW",
+      "label": "x□",
+      "row": 4,
+      "col": 16,
+      "col_span": 5,
+      "style": "accent",
+      "shifts": {
+        "shift": "log□",
+        "alpha": "D"
+      }
+    },
+    {
+      "id": "X2",
+      "label": "x²",
+      "row": 4,
+      "col": 21,
+      "col_span": 5,
+      "style": "accent",
+      "shifts": {
+        "shift": "log",
+        "alpha": "E"
+      }
+    },
+    {
+      "id": "EXP_E",
+      "label": "e□",
+      "row": 4,
+      "col": 26,
+      "col_span": 5,
+      "style": "accent",
+      "shifts": {
+        "shift": "ln",
+        "alpha": "F"
+      }
+    },
+    {
+      "id": "COMMA",
+      "label": ",",
+      "row": 5,
+      "col": 1,
+      "col_span": 5,
+      "style": "accent",
+      "shifts": {
+        "shift": ":",
+        "alpha": "G"
+      }
+    },
+    {
+      "id": "SIN",
+      "label": "sin",
+      "row": 5,
+      "col": 6,
+      "col_span": 5,
+      "style": "accent",
+      "shifts": {
+        "shift": "sin⁻¹",
+        "alpha": "H"
+      }
+    },
+    {
+      "id": "COS",
+      "label": "cos",
+      "row": 5,
+      "col": 11,
+      "col_span": 5,
+      "style": "accent",
+      "shifts": {
+        "shift": "cos⁻¹",
+        "alpha": "I"
+      }
+    },
+    {
+      "id": "TAN",
+      "label": "tan",
+      "row": 5,
+      "col": 16,
+      "col_span": 5,
+      "style": "accent",
+      "shifts": {
+        "shift": "tan⁻¹",
+        "alpha": "J"
+      }
+    },
+    {
+      "id": "LPAREN",
+      "label": "(",
+      "row": 5,
+      "col": 21,
+      "col_span": 5,
+      "style": "accent",
+      "shifts": {
+        "shift": "=",
+        "alpha": "K"
+      }
+    },
+    {
+      "id": "RPAREN",
+      "label": ")",
+      "row": 5,
+      "col": 26,
+      "col_span": 5,
+      "style": "accent",
+      "shifts": {
+        "alpha": "L"
+      }
+    },
+    {
+      "id": "N7",
+      "label": "7",
+      "row": 6,
+      "col": 1,
+      "col_span": 6,
+      "style": "accent",
+      "shifts": {
+        "shift": "π",
+        "alpha": "M"
+      }
+    },
+    {
+      "id": "N8",
+      "label": "8",
+      "row": 6,
+      "col": 7,
+      "col_span": 6,
+      "style": "accent",
+      "shifts": {
+        "shift": "∠",
+        "alpha": "N"
+      }
+    },
+    {
+      "id": "N9",
+      "label": "9",
+      "row": 6,
+      "col": 13,
+      "col_span": 6,
+      "style": "accent",
+      "shifts": {
+        "shift": "i",
+        "alpha": "O"
+      }
+    },
+    {
+      "id": "DEL",
+      "label": "⌫",
+      "row": 6,
+      "col": 19,
+      "col_span": 6,
+      "style": "accent",
+      "shifts": {
+        "shift": "INS"
+      }
+    },
+    {
+      "id": "AC",
+      "label": "AC",
+      "row": 6,
+      "col": 25,
+      "col_span": 6,
+      "style": "accent",
+      "shifts": {
+        "shift": "OFF"
+      }
+    },
+    {
+      "id": "N4",
+      "label": "4",
+      "row": 7,
+      "col": 1,
+      "col_span": 6,
+      "style": "accent",
+      "shifts": {
+        "shift": "[",
+        "alpha": "P"
+      }
+    },
+    {
+      "id": "N5",
+      "label": "5",
+      "row": 7,
+      "col": 7,
+      "col_span": 6,
+      "style": "accent",
+      "shifts": {
+        "shift": "]",
+        "alpha": "Q"
+      }
+    },
+    {
+      "id": "N6",
+      "label": "6",
+      "row": 7,
+      "col": 13,
+      "col_span": 6,
+      "style": "accent",
+      "shifts": {
+        "alpha": "R"
+      }
+    },
+    {
+      "id": "MUL",
+      "label": "×",
+      "row": 7,
+      "col": 19,
+      "col_span": 6,
+      "style": "accent",
+      "shifts": {
+        "alpha": "S"
+      }
+    },
+    {
+      "id": "DIV",
+      "label": "÷",
+      "row": 7,
+      "col": 25,
+      "col_span": 6,
+      "style": "accent",
+      "shifts": {
+        "alpha": "T"
+      }
+    },
+    {
+      "id": "N1",
+      "label": "1",
+      "row": 8,
+      "col": 1,
+      "col_span": 6,
+      "style": "accent",
+      "shifts": {
+        "shift": "r",
+        "alpha": "U"
+      }
+    },
+    {
+      "id": "N2",
+      "label": "2",
+      "row": 8,
+      "col": 7,
+      "col_span": 6,
+      "style": "accent",
+      "shifts": {
+        "shift": "θ",
+        "alpha": "V"
+      }
+    },
+    {
+      "id": "N3",
+      "label": "3",
+      "row": 8,
+      "col": 13,
+      "col_span": 6,
+      "style": "accent",
+      "shifts": {
+        "alpha": "W"
+      }
+    },
+    {
+      "id": "ADD",
+      "label": "+",
+      "row": 8,
+      "col": 19,
+      "col_span": 6,
+      "style": "accent",
+      "shifts": {
+        "shift": "°'\"",
+        "alpha": "X"
+      }
+    },
+    {
+      "id": "SUB",
+      "label": "−",
+      "row": 8,
+      "col": 25,
+      "col_span": 6,
+      "style": "accent",
+      "shifts": {
+        "shift": "(−)",
+        "alpha": "Y"
+      }
+    },
+    {
+      "id": "N0",
+      "label": "0",
+      "row": 9,
+      "col": 1,
+      "col_span": 6,
+      "style": "accent",
+      "shifts": {
+        "shift": "CLIP",
+        "alpha": "Z"
+      }
+    },
+    {
+      "id": "DOT",
+      "label": "•",
+      "row": 9,
+      "col": 7,
+      "col_span": 6,
+      "style": "accent",
+      "shifts": {
+        "shift": "PASTE",
+        "alpha": "SPACE"
+      }
+    },
+    {
+      "id": "EXP10",
+      "label": "×10ˣ",
+      "row": 9,
+      "col": 13,
+      "col_span": 6,
+      "style": "accent",
+      "shifts": {
+        "shift": "CAPTURE",
+        "alpha": "\""
+      }
+    },
+    {
+      "id": "FORMAT",
+      "label": "FORMAT",
+      "row": 9,
+      "col": 19,
+      "col_span": 6,
+      "style": "accent",
+      "shifts": {
+        "shift": "FMT Menu",
+        "alpha": "Ans"
+      }
+    },
+    {
+      "id": "EXE",
+      "label": "EXE",
+      "row": 9,
+      "col": 25,
+      "col_span": 6,
+      "style": "enter",
+      "shifts": {
+        "shift": "≈"
+      }
+    }
+  ]
+}

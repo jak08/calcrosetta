@@ -23,6 +23,7 @@ Keystroke sequences, soft-menu paths, display conventions, and hidden register l
 - **Casio fx-991EX:** *Casio fx-570EX / fx-991EX User's Guide (RJA532432-001V01)*
 - **Casio fx-9910CW (2nd Ed.):** *Casio fx-9910CW (2nd Edition) User's Guide*
 - **Casio fx-CG50:** *Casio fx-CG50 / fx-CG50 AU Hardware User's Guide* and *Software Version 3.70/3.80 User's Guide*
+- **Casio fx-CG100:** *Casio fx-CG100 / fx-1AU GRAPH Hardware User's Guide* and *Software Version 2.20 User's Guide*
 
 ## Community & Open-Source References
 

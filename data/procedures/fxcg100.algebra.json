@@ -1,0 +1,637 @@
+{
+  "pack_id": "fxcg100.algebra",
+  "calculator_id": "fxcg100",
+  "topic": "Equation App (Simultaneous, Polynomial 2nd–6th, Multi-Var Solver), Num Ineq App, SolveN, Numerical Calculus, Graph&Table & Nonlinear Intersections",
+  "manual_reference": "Casio fx-CG100 Software Version 2.20 User's Guide: Graph&Table App (pp. 77–91), Equation App (pp. 119–121), Num Ineq App (p. 122), Catalog Function Analysis (pp. 274–276)",
+  "procedures": [
+    {
+      "task_id": "matrices.solve_linear_system",
+      "prerequisites": [
+        "Solve 2–6 unknown linear systems directly in HOME → Equation → Simultaneous, or solve A·X = B in Calculate via Mat A⁻¹ × Mat B (User's Guide, pp. 119, 280)."
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "equation_simul",
+          "label": "Equation App: Simultaneous Linear (2–6 Unknowns)",
+          "summary": "Open HOME → Equation → Simultaneous, pick 2–6 unknowns, enter standard-form coefficients on the Editor tab, and press ►| or OK for the Result tab.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "HOME",
+              "lcd_preview": "HOME\n[Select Equation icon → OK]",
+              "explain": "Press HOME, highlight [Equation], and press OK (p. 119)."
+            },
+            {
+              "type": "key",
+              "key_id": "OK",
+              "lcd_preview": "Equation [Type]\n>1:Simultaneous\n 2:Polynomial\n 3:Solver",
+              "explain": "On the Type tab, select [Simultaneous] and press OK (or ►|), then choose [2 Unknowns] through [6 Unknowns] + OK (p. 119)."
+            },
+            {
+              "type": "input",
+              "label": "coefficients a, b, ..., c (EXE after each)",
+              "lcd_preview": "Equation [Editor]\n   x    y    =\n1 [ 2  -1    5 ]\n2 [ 1   2   10 ]",
+              "explain": "On the Editor tab, enter each coefficient in standard form a₁x + b₁y = c₁ pressing EXE after each cell (press TOOLS → Delete All to clear cells; p. 119)."
+            },
+            {
+              "type": "key",
+              "key_id": "TAB_RIGHT",
+              "lcd_preview": "Equation [Result]\n x = 4\n y = 3\n[Press FORMAT for Decimal]",
+              "explain": "Press ►| (or OK) to advance to the Result tab displaying exact or decimal solutions (press |◄ to edit and re-solve; p. 119)."
+            }
+          ],
+          "result_state": {
+            "Result Tab": "Exact fraction/radical or decimal solution vector (or No Solution / Infinitely Many Solutions)"
+          },
+          "hidden_registers_used": [],
+          "notes": "When SETTINGS → [√π Result] is On, rational solutions appear as exact fractions on the Result tab (p. 119)."
+        },
+        {
+          "id": "matrix_inverse_solve",
+          "label": "Calculate: Matrix Solve Mat A⁻¹ × Mat B",
+          "summary": "Recall Mat A and Mat B via VAR → Matrix and multiply Mat A⁻¹ × Mat B (using CATALOG → Matrix → Inverse Matrix).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "VARIABLE",
+              "lcd_preview": "Variable\n>Matrix → Mat A\n[Press OK]",
+              "explain": "In Calculate (with Mat A and Mat B stored on the Matrix tab), press VAR → [Matrix] → [Mat A] (p. 12)."
+            },
+            {
+              "type": "key",
+              "key_id": "CATALOG",
+              "lcd_preview": "Calculate [Calculation]\nMat A⁻¹×Mat B_",
+              "explain": "Insert ⁻¹ from CATALOG → [Matrix] → [Inverse Matrix], press ×, recall VAR → [Matrix] → [Mat B], and press EXE (p. 280)."
+            },
+            {
+              "type": "key",
+              "key_id": "EXE",
+              "lcd_preview": "Calculate [Calculation]\nMat A⁻¹×Mat B\n[[ 4 ]\n [ 3 ]]",
+              "explain": "Press EXE to compute X = A⁻¹B into Mat Ans (p. 280)."
+            }
+          ],
+          "result_state": {
+            "Mat Ans": "Solution column vector stored in Mat Ans"
+          },
+          "hidden_registers_used": [
+            "Mat A–Z / Mat Ans"
+          ],
+          "notes": "For augmented-matrix row reduction, use CATALOG → [Matrix] → [Reduced Row Echelon Form] (Rref)."
+        }
+      ],
+      "result_state": {
+        "Linear System": "Solved via Equation Simultaneous (2–6 unknowns) or Mat A⁻¹×Mat B"
+      },
+      "hidden_registers_used": [
+        "Mat A–Z / Mat Ans"
+      ],
+      "notes": "Tab navigation (|◄ and ►|) replaces the fx-CG50's F1–F6 REPEAT/SOLVE workflow cleanly."
+    },
+    {
+      "task_id": "solver.find_root",
+      "prerequisites": [
+        "Find polynomial roots (degree 2–6) in Equation → Polynomial, single multi-variable roots in Equation → Solver, or up to 10 numerical roots in Calculate via CATALOG → Function Analysis → SolveN (pp. 119–121, 275)."
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "equation_poly",
+          "label": "Polynomial Roots: Degree 2–6 (Equation → Polynomial)",
+          "summary": "Select Polynomial and degree 2–6 in the Equation app, enter coefficients, and advance to the Result tab.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "HOME",
+              "lcd_preview": "HOME\n[Select Equation icon → OK]",
+              "explain": "Press HOME, highlight [Equation], and press OK (p. 119)."
+            },
+            {
+              "type": "key",
+              "key_id": "OK",
+              "lcd_preview": "Equation [Type]\n 1:Simultaneous\n>2:Polynomial\n 3:Solver",
+              "explain": "Select [Polynomial], press OK, and pick degree 2 through 6 (e.g. a₂X²+a₁X+a₀=0; p. 119)."
+            },
+            {
+              "type": "input",
+              "label": "coefficients aₙ, ..., a₀ (EXE after each)",
+              "lcd_preview": "Equation [Editor]\n a₂X²+a₁X+a₀=0\n [ 1   2  -2 ]",
+              "explain": "Key in coefficients in descending power order pressing EXE after each (p. 120)."
+            },
+            {
+              "type": "key",
+              "key_id": "TAB_RIGHT",
+              "lcd_preview": "Equation [Result]\n X1 = -1+√3\n X2 = -1-√3\n[Press FORMAT for decimal]",
+              "explain": "Press ►| (or OK) to view all roots on the Result tab (exact radicals when √π Result is On; complex roots obey SETTINGS → Complex Mode; p. 120)."
+            }
+          ],
+          "result_state": {
+            "Result Tab": "All real/complex polynomial roots displayed (with multiplicity if repeated)"
+          },
+          "hidden_registers_used": [],
+          "notes": "Change Complex Mode on the Editor tab (SETTINGS is disabled on the Result tab; p. 120)."
+        },
+        {
+          "id": "equation_solver",
+          "label": "Multi-Variable Newton Solver (Equation → Solver)",
+          "summary": "Enter any formula LHS = RHS in Equation → Solver, pick the unknown in the Solve For dialog, fill knowns and optional bounds, and press ►|.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "HOME",
+              "lcd_preview": "HOME\n[Select Equation → Solver → OK]",
+              "explain": "Open HOME → Equation → [Solver] (p. 120)."
+            },
+            {
+              "type": "input",
+              "label": "equation LHS = RHS (SHIFT ( for =), then OK",
+              "lcd_preview": "Equation [Setup]\n Eq: H=V×T−(1/2)G×T²\n[Press OK]",
+              "explain": "Type the equation using SHIFT ( for = and ALPHA letters (or TOOLS → Recall to pull a Graph&Table function), then press OK (pp. 120–121)."
+            },
+            {
+              "type": "input",
+              "label": "pick Solve-for variable (OK), fill knowns & initial guess",
+              "lcd_preview": "Equation [Setup]\n Solve for: V\n H=14  V=0  T=2  G=9.8\n Lower=-9E99 Upper=9E99",
+              "explain": "Press OK to choose which variable to solve for, then enter known values, an initial guess for the unknown, and optional Lower/Upper bounds (pp. 120–121)."
+            },
+            {
+              "type": "key",
+              "key_id": "TAB_RIGHT",
+              "lcd_preview": "Equation [Result]\n V   = 16.8\n Lft = 14\n Rgt = 14",
+              "explain": "Press ►| (or highlight [Execute] + OK) to view the converged root and Lft/Rgt residual check on the Result tab (p. 121)."
+            }
+          ],
+          "result_state": {
+            "Solved Variable": "Updated in Alpha memory with Lft = Rgt verification"
+          },
+          "hidden_registers_used": [
+            "A–Z, r, θ"
+          ],
+          "notes": "If '=' is omitted in Eq, the solver automatically assumes expression = 0 (p. 121)."
+        },
+        {
+          "id": "solven_calculate",
+          "label": "Multi-Root Solver in Calculate (CATALOG → Function Analysis → SolveN)",
+          "summary": "Call SolveN(f(x)=rhs, x, lower, upper) to return up to 10 numerical roots simultaneously in List Ans.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "CATALOG",
+              "lcd_preview": "Catalog\n>Function Analysis\n SolveN()\n[Press OK]",
+              "explain": "In Calculate, press CAT (CATALOG) → [Function Analysis] → [Solve Equation (SolveN)] + OK (p. 275)."
+            },
+            {
+              "type": "input",
+              "label": "f(x)[=rhs, x, lo, hi]) (e.g. x²−5x−6))",
+              "lcd_preview": "Calculate [Calculation]\nSolveN(x²−5x−6)_",
+              "explain": "Type the equation using x,θ,T,Y (optional =rhs, variable, and [lower, upper] bounds), then press EXE (p. 275)."
+            },
+            {
+              "type": "key",
+              "key_id": "EXE",
+              "lcd_preview": "Calculate [Calculation]\nSolveN(x²−5x−6)\n             {-1, 6}",
+              "explain": "Press EXE to return up to 10 roots as a list in List Ans (p. 275)."
+            }
+          ],
+          "result_state": {
+            "List Ans": "Up to 10 numerical roots returned as a list"
+          },
+          "hidden_registers_used": [
+            "List 1–26 / List Ans"
+          ],
+          "notes": "Supplying [lower, upper] bounds guarantees SolveN finds every periodic trig root in your target interval (p. 275)."
+        }
+      ],
+      "result_state": {
+        "Root Finding": "Solved via Polynomial (2nd–6th), multi-var Solver, or Calculate SolveN"
+      },
+      "hidden_registers_used": [
+        "A–Z, r, θ",
+        "List 1–26 / List Ans"
+      ],
+      "notes": "You can also locate roots visually on a graph via Graph&Table → TOOLS → [Graph Solve] → [Root]."
+    },
+    {
+      "task_id": "solver.numerical_integration",
+      "prerequisites": [
+        "Set SETTINGS → Angle to Radian before integrating or differentiating trig functions. Insert templates via CATALOG → Function Analysis (nested ∫dx is disallowed; pp. 86, 274–275)."
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "calc_integral",
+          "label": "Definite Integral ∫ₐᵇ f(x) dx (CATALOG → Function Analysis)",
+          "summary": "Insert the 2D definite integral template from CATALOG → Function Analysis → Integration (∫dx) in Calculate.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "CATALOG",
+              "lcd_preview": "Catalog → Function Analysis\n 1st Derivative (d/dx)\n 2nd Derivative (d²/dx²)\n>Integration (∫dx)",
+              "explain": "In Calculate, press CAT (CATALOG) → [Function Analysis] → [Integration (∫dx)] + OK (pp. 274–275)."
+            },
+            {
+              "type": "input",
+              "label": "f(x) → ► → lower a → ▲ → upper b",
+              "lcd_preview": "Calculate [Calculation | Rad]\n∫[1^5] (2x²+3x+4) dx",
+              "explain": "Enter integrand f(x) using x,θ,T,Y, press ► for lower bound a, press ▲ for upper bound b, and press EXE (p. 275)."
+            },
+            {
+              "type": "key",
+              "key_id": "EXE",
+              "lcd_preview": "Calculate [Calculation | Rad]\n∫[1^5] (2x²+3x+4) dx\n               134.6666667",
+              "explain": "Press EXE to compute the numerical definite integral (press AC to interrupt a long integration; pp. 7, 275)."
+            }
+          ],
+          "result_state": {
+            "Ans": "Numerical definite integral computed"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "Nested ∫dx, d/dx, Σ, FMin/FMax, or Solve inside an integral is disallowed on the fx-CG100 (p. 275)."
+        },
+        {
+          "id": "calc_derivatives",
+          "label": "1st & 2nd Numerical Derivative (d/dx, d²/dx²)",
+          "summary": "Evaluate f'(a) or f''(a) via CATALOG → Function Analysis → 1st Derivative / 2nd Derivative.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "CATALOG",
+              "lcd_preview": "Catalog → Function Analysis\n>1st Derivative (d/dx)\n 2nd Derivative (d²/dx²)",
+              "explain": "Press CAT (CATALOG) → [Function Analysis] → [1st Derivative (d/dx)] or [2nd Derivative (d²/dx²)] + OK (p. 274)."
+            },
+            {
+              "type": "input",
+              "label": "f(x) → ► → point a (e.g. x³+4x²+x−6 ► 3)",
+              "lcd_preview": "Calculate [Calculation | Rad]\nd/dx(x³+4x²+x−6)|x=3",
+              "explain": "Enter f(x) and press ► to fill evaluation point x = a (p. 274)."
+            },
+            {
+              "type": "key",
+              "key_id": "EXE",
+              "lcd_preview": "Calculate [Calculation | Rad]\nd/dx(x³+4x²+x−6)|x=3\n                   52",
+              "explain": "Press EXE to evaluate the derivative at x = a (p. 274)."
+            }
+          ],
+          "result_state": {
+            "Ans": "Numerical derivative f'(a) or f''(a) computed"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "Always set SETTINGS → Angle to Radian for trigonometric derivatives (p. 274)."
+        },
+        {
+          "id": "graph_area_integral",
+          "label": "Graphical Area & Integral (Graph&Table → TOOLS → Graph Solve → ∫dx)",
+          "summary": "Shade and integrate a plotted curve between bounds, roots, or curve intersections in Graph&Table.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "TOOLS",
+              "lcd_preview": "Graph Tools\n>Graph Solve → ∫dx\n  1:∫dx  2:Root\n  3:Intersection  4:Mixed",
+              "explain": "On the Graph tab in Graph&Table (with curve(s) plotted), press TOOLS → [Graph Solve] → [∫dx] (p. 86)."
+            },
+            {
+              "type": "key",
+              "key_id": "OK",
+              "lcd_preview": "[Shaded region between limits]\n ∫dx  = 2.666667\n Area = 2.666667",
+              "explain": "Choose bounds (custom ∫dx, Root, Intersection, or Mixed), press OK at lower limit, move ► to upper limit, and press OK to display both signed ∫dx and geometric Area (p. 86)."
+            }
+          ],
+          "result_state": {
+            "Graph": "Signed integral and shaded geometric area displayed together"
+          },
+          "hidden_registers_used": [
+            "y1–y20 / r / Xt,Yt"
+          ],
+          "notes": "Press ↩ (BACK) to clear the shaded integral overlay (p. 86)."
+        }
+      ],
+      "result_state": {
+        "Calculus": "Definite integral or 1st/2nd derivative evaluated numerically"
+      },
+      "hidden_registers_used": [
+        "Ans",
+        "y1–y20 / r / Xt,Yt"
+      ],
+      "notes": "Pin ∫dx and d/dx inside Catalog → History (using TOOLS) for instant two-press access."
+    },
+    {
+      "task_id": "solver.nonlinear_systems",
+      "prerequisites": [
+        "Equation → Simultaneous is linear-only; solve 2-variable nonlinear systems graphically in HOME → Graph&Table using TOOLS → [Graph Solve] → [Intersection] (pp. 77, 86)."
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "HOME",
+          "lcd_preview": "HOME\n[Select Graph&Table icon → OK]",
+          "explain": "Press HOME, highlight [Graph&Table], and press OK (p. 77)."
+        },
+        {
+          "type": "input",
+          "label": "y1 = g₁(x) EXE, then y2 = g₂(x) EXE",
+          "lcd_preview": "Graph&Table [Function]\n y1=x²−4\n y2=2x−1\n[Press ►| to draw Graph]",
+          "explain": "On the Function tab, enter both equations solved for y into y1 and y2 (p. 78)."
+        },
+        {
+          "type": "key",
+          "key_id": "TAB_RIGHT",
+          "lcd_preview": "[Color 2D graph showing\n y1 and y2 intersecting]",
+          "explain": "Press ►| (Tab Right) to switch to the Graph tab and plot both curves (press OK on View Window if prompted; pp. 78, 268)."
+        },
+        {
+          "type": "key",
+          "key_id": "TOOLS",
+          "lcd_preview": "Graph Tools\n>Graph Solve\n  Root / Max / Min\n >Intersection",
+          "explain": "Press TOOLS → [Graph Solve] → [Intersection] + OK (p. 86)."
+        },
+        {
+          "type": "key",
+          "key_id": "OK",
+          "lcd_preview": "INTERSECTION\n x = -1   y = -3\n[Press ► for next: x=3, y=5]",
+          "explain": "Read the first intersection (x, y), and press ► / ◄ to jump to every additional intersection visible in the window (p. 86)."
+        }
+      ],
+      "result_state": {
+        "x, y": "Intersection coordinates displayed and stored in x and y"
+      },
+      "hidden_registers_used": [
+        "y1–y20 / r / Xt,Yt",
+        "A–Z, r, θ"
+      ],
+      "notes": "You can also eliminate y algebraically and pass g₁(x) = g₂(x) to Calculate → CATALOG → Function Analysis → SolveN."
+    },
+    {
+      "task_id": "solver.expr_eval",
+      "prerequisites": [
+        "Evaluate formulas repeatedly via stored Alpha variables + Calculate live History, Graph&Table function calls y1(a) via VAR → Function, or Equation → Solver variable prompts (pp. 17, 19–20, 120–121)."
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "sto_eval_history",
+          "label": "Store Alpha Vars & Live-Recalc History (→ + Calculate)",
+          "summary": "Assign variable values with SHIFT x,θ,T,Y (→), evaluate your formula, and edit the assignment lines in History to recalculate automatically.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "val₁ → A EXE, val₂ → B EXE (SHIFT x,θ,T,Y for →)",
+              "lcd_preview": "Calculate [Calculation]\n3→A                 3\n4→B                 4",
+              "explain": "Store each parameter into an Alpha variable (p. 19)."
+            },
+            {
+              "type": "input",
+              "label": "expression (e.g. √(A²+B²)) + EXE",
+              "lcd_preview": "Calculate [Calculation]\n√(A²+B²)\n                    5",
+              "explain": "Evaluate the formula; scroll ▲ to edit 3→A in History and press EXE to cascade-update the result automatically (p. 17)."
+            }
+          ],
+          "result_state": {
+            "Ans": "Expression evaluated and live-linked in History"
+          },
+          "hidden_registers_used": [
+            "A–Z, r, θ",
+            "Ans"
+          ],
+          "notes": "Press VAR → [Alpha] anytime to verify every stored parameter value."
+        },
+        {
+          "id": "call_y1_var",
+          "label": "Evaluate Stored Graph Function y1(x) via VAR → Function",
+          "summary": "Recall y1 from VAR → [Function] inside Calculate and pass any scalar or list argument y1(a).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "VARIABLE",
+              "lcd_preview": "Variable\n 1:Alpha\n>2:Function → y1\n[Press OK]",
+              "explain": "With a formula saved in y1 (via Graph&Table), press VAR → [Function] → [y1] + OK inside Calculate (pp. 12, 20)."
+            },
+            {
+              "type": "input",
+              "label": "(x_val) EXE (e.g. (2.5) EXE)",
+              "lcd_preview": "Calculate [Calculation]\ny1(2.5)\n                16.75",
+              "explain": "Type (argument) and press EXE to evaluate y1 at x = 2.5 (omitting (argument) evaluates y1 at the current stored value of x; p. 20)."
+            }
+          ],
+          "result_state": {
+            "Ans": "Evaluated value of y1(a)"
+          },
+          "hidden_registers_used": [
+            "y1–y20 / r / Xt,Yt",
+            "Ans"
+          ],
+          "notes": "You can also pass a list such as y1({1, 2.5, 4}) to evaluate multiple inputs at once."
+        },
+        {
+          "id": "equation_solver_table",
+          "label": "Prompted Formula Evaluation (Equation → Solver)",
+          "summary": "Enter Y = formula in Equation → Solver, pick Y in Solve For, type inputs in the variable table, and press ►|.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "HOME",
+              "lcd_preview": "HOME\n[Equation → Solver → Eq: Y=3A²−2B+1]",
+              "explain": "Open HOME → Equation → [Solver], type Y = expr (SHIFT ( for =), press OK, and set Solve for: Y (pp. 120–121)."
+            },
+            {
+              "type": "key",
+              "key_id": "TAB_RIGHT",
+              "lcd_preview": "Equation [Result]\n Y   = 3\n Lft = 3   Rgt = 3",
+              "explain": "Fill known input variables (A, B, …) and press ►| to compute Y on the Result tab; press |◄ to test another input set (p. 121)."
+            }
+          ],
+          "result_state": {
+            "Variables": "All formula variables updated and evaluated cleanly"
+          },
+          "hidden_registers_used": [
+            "A–Z, r, θ"
+          ],
+          "notes": "Equation → Solver doubles as both a prompted multi-variable evaluator and an equation inverter."
+        }
+      ],
+      "result_state": {
+        "Expression Evaluation": "Evaluated via Alpha vars, VAR → Function y1(x), or Equation Solver"
+      },
+      "hidden_registers_used": [
+        "A–Z, r, θ",
+        "y1–y20 / r / Xt,Yt"
+      ],
+      "notes": "Graph&Table's Table tab also supports ad-hoc Ask-x evaluation by typing new values directly into the x column."
+    },
+    {
+      "task_id": "solver.function_table",
+      "prerequisites": [
+        "The fx-CG100 merges Graph and Table into one tabbed app: HOME → Graph&Table [Function | Graph | Table]. Switch tabs directly with |◄ and ►| (pp. 77, 90)."
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "HOME",
+          "lcd_preview": "HOME\n[Select Graph&Table icon → OK]",
+          "explain": "Press HOME, highlight [Graph&Table], and press OK (p. 77)."
+        },
+        {
+          "type": "input",
+          "label": "y1 = f(x) EXE [, y2 = g(x) EXE]",
+          "lcd_preview": "Graph&Table [Function | Graph | Table]\n y1=3x²−2\n y2=2x+1",
+          "explain": "Enter one or more functions on the Function tab using x,θ,T,Y (p. 78)."
+        },
+        {
+          "type": "key",
+          "key_id": "TAB_RIGHT",
+          "lcd_preview": "Graph&Table [Table]\n  x    y1    y2\n -3    25    -5\n -2    10    -3",
+          "explain": "Press ►| twice to jump from Function → Graph → Table tab (p. 90)."
+        }
+      ],
+      "branches": [
+        {
+          "id": "range_table",
+          "label": "Configure Auto Start / End / Step (TOOLS → Set Table Domain → Range)",
+          "summary": "Press TOOLS on the Table tab, select Set Table Domain → Range, enter Start/End/Step, and confirm.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "TOOLS",
+              "lcd_preview": "Table Tools\n>Set Table Domain\n  1:Range  2:List\n Graph Points",
+              "explain": "On the Table tab, press TOOLS → [Set Table Domain] → [Range] (p. 90)."
+            },
+            {
+              "type": "input",
+              "label": "Start EXE, End EXE, Step EXE → [OK]",
+              "lcd_preview": "Table [Range: -3 to 3, Step 1]\n  x    y1    y2\n -3    25    -5\n  0    -2     1\n  3    25     7",
+              "explain": "Fill Start, End, and Step, then highlight [OK] + OK to generate the updated table (use TOOLS → Graph Points to plot; p. 90)."
+            }
+          ],
+          "result_state": {
+            "Table Tab": "Auto-generated x, y1, y2 table displayed"
+          },
+          "hidden_registers_used": [
+            "y1–y20 / r / Xt,Yt"
+          ],
+          "notes": "Set SETTINGS → [Derivative]: On to include a dy/dx column right next to y1."
+        },
+        {
+          "id": "list_or_ask_x",
+          "label": "Custom X List or Ad-Hoc Ask-x (Set Table Domain → List / Direct Edit)",
+          "summary": "Point the Table domain to any List 1–26 via TOOLS → Set Table Domain → List, or type arbitrary x values directly over cells in the x column.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "TOOLS",
+              "lcd_preview": "Table Tools\n>Set Table Domain → List\n  List 1 .. List 26",
+              "explain": "Press TOOLS → [Set Table Domain] → [List] and choose a List containing custom x values (or simply highlight any x cell on the Table tab, type a number, and press EXE; p. 90)."
+            },
+            {
+              "type": "key",
+              "key_id": "OK",
+              "lcd_preview": "Table [List 1]\n  x     y1\n 0.5  -1.25\n 2.5  16.75",
+              "explain": "Press OK then ↩ (BACK) to inspect the evaluated outputs for every custom x input (p. 90)."
+            }
+          ],
+          "result_state": {
+            "Table Tab": "Custom x-values evaluated cleanly"
+          },
+          "hidden_registers_used": [
+            "y1–y20 / r / Xt,Yt",
+            "List 1–26 / List Ans"
+          ],
+          "notes": "Direct cell overwriting in the x column gives instant Ask-x behavior without leaving the Table tab."
+        }
+      ],
+      "result_state": {
+        "Table": "Numeric table generated from Range, List, or interactive Ask-x entries"
+      },
+      "hidden_registers_used": [
+        "y1–y20 / r / Xt,Yt"
+      ],
+      "notes": "Use ▲▲ / ▼▼ (PAGE UP / PAGE DOWN) to page rapidly through long tables."
+    },
+    {
+      "task_id": "solver.inequalities",
+      "prerequisites": [
+        "The fx-CG100 offers BOTH a dedicated exact polynomial inequality solver (HOME → Num Ineq, 2nd–4th degree) AND shaded 2D inequality graphing in Graph&Table (pp. 78, 122)."
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "num_ineq_app",
+          "label": "Exact Polynomial Inequality Solver (HOME → Num Ineq, 2nd–4th Degree)",
+          "summary": "Pick degree 2–4 and inequality sign (>, <, ≥, ≤) in Num Ineq, enter coefficients, and view exact solution intervals on the Result tab.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "HOME",
+              "lcd_preview": "HOME\n[Select Num Ineq icon → OK]",
+              "explain": "Press HOME, highlight [Num Ineq] (exclusive to fx-CG100), and press OK (p. 122)."
+            },
+            {
+              "type": "key",
+              "key_id": "OK",
+              "lcd_preview": "Num Ineq [Degree → Type]\n 1:a₂X²+a₁X+a₀\n >  <  ≥  ≤\n[Pick Degree + OK, then Type + OK]",
+              "explain": "Select degree (2nd, 3rd, or 4th) + OK, then select the inequality direction (>, <, ≥, or ≤) + OK (p. 122)."
+            },
+            {
+              "type": "input",
+              "label": "coefficients aₙ, ..., a₀ (EXE after each, e.g. 1, 2, -3/4)",
+              "lcd_preview": "Num Ineq [Editor]\n a₂X²+a₁X+a₀ ≥ 0\n [ 1   2  -3/4 ]",
+              "explain": "Enter the polynomial coefficients on the Editor tab pressing EXE after each (p. 122)."
+            },
+            {
+              "type": "key",
+              "key_id": "TAB_RIGHT",
+              "lcd_preview": "Num Ineq [Result]\n X ≤ -1−√(7)/2,\n -1+√(7)/2 ≤ X",
+              "explain": "Press ►| (or EXE) to view the exact real solution intervals (or No Solution / All Real Values of X; press FORMAT for decimals; p. 122)."
+            }
+          ],
+          "result_state": {
+            "Result Tab": "Exact real interval solution (with radicals/fractions when √π Result is On)"
+          },
+          "hidden_registers_used": [],
+          "notes": "Num Ineq is new to the fx-CG100 and gives clean algebraic intervals directly, just like Casio ClassWiz scientific models (p. 122)."
+        },
+        {
+          "id": "graph_2d_ineq",
+          "label": "Shaded 2D Inequalities (Graph&Table → TOOLS → Inequality Type)",
+          "summary": "Change a Graph&Table line type to y>, y<, y≥, or y≤, set Intersection/Union shading in SETTINGS, and plot the feasible region.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "HOME",
+              "lcd_preview": "HOME\n[Select Graph&Table → Function tab]",
+              "explain": "Open HOME → Graph&Table and highlight an empty y1 line on the Function tab (p. 78)."
+            },
+            {
+              "type": "key",
+              "key_id": "TOOLS",
+              "lcd_preview": "Function Tools\n>Graph Type → y> / y< / y≥ / y≤\n[Or x> / x< / x≥ / x≤]",
+              "explain": "Press TOOLS → [Graph Type] and choose y>, y<, y≥, or y≤ (configure SETTINGS → Inequality Type: Intersection vs. Union for multi-constraint systems; p. 78)."
+            },
+            {
+              "type": "input",
+              "label": "boundary expressions (e.g. y1≤6−x, y2≤8−2x)",
+              "lcd_preview": "Graph&Table [Function]\n y1≤6−x\n y2≤8−2x",
+              "explain": "Enter each boundary expression + EXE, then press ►| to render the shaded feasible region and use TOOLS → Graph Solve → Intersection for vertices (p. 86)."
+            }
+          ],
+          "result_state": {
+            "Graph Tab": "Shaded 2D feasible region plotted with Intersection/Union control"
+          },
+          "hidden_registers_used": [
+            "y1–y20 / r / Xt,Yt"
+          ],
+          "notes": "Strict inequalities (>, <) draw dashed boundary lines; inclusive inequalities (≥, ≤) draw solid boundaries."
+        }
+      ],
+      "result_state": {
+        "Inequalities": "Solved algebraically in Num Ineq or graphically in Graph&Table"
+      },
+      "hidden_registers_used": [
+        "y1–y20 / r / Xt,Yt"
+      ],
+      "notes": "Having both Num Ineq and Graph&Table gives fx-CG100 users exact 1D intervals and shaded 2D linear-programming regions."
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "calculator_id": "fxcg100",
+  "manual_title": "Casio fx-CG100 Hardware User's Guide & Software Version 2.20 User's Guide",
+  "total_manual_pages": 310,
+  "not_supported_tasks": [
+    "basics.stored_operations",
+    "trig.ratio_proportion",
+    "matrices.eigenvalues",
+    "solver.double_integration",
+    "solver.equation_library",
+    "cas.symbolic_diff_int",
+    "cas.simplify_expand_factor",
+    "cas.equation_writer",
+    "cas.trig_exp_rewrite",
+    "cas.polynomial_arithmetic",
+    "cas.limits_series_sums",
+    "cas.odes_laplace_fft"
+  ],
+  "chapters": [
+    {
+      "chapter": "Basic Operations, Settings, Variables & Memory App (pp. 7–24, 211–215)",
+      "tier": 1,
+      "planned_tasks": [
+        {
+          "title": "History Recall, Ans & Clipboard Copy/Paste/Undo",
+          "task_id": "basics.stack_manipulation"
+        },
+        {
+          "title": "Display Formats (FORMAT Key, Fix/Sci/Norm/Eng & MathI/LineI)",
+          "task_id": "basics.display_formats"
+        },
+        {
+          "title": "Angle Modes (Settings Deg/Rad/Gra & CATALOG Angle Unit Overrides)",
+          "task_id": "basics.angle_modes"
+        },
+        {
+          "title": "Alpha Variables (A–Z, r, θ via VAR / →), Variable Arithmetic & Function Memory",
+          "task_id": "basics.storage_recall_arithmetic"
+        },
+        {
+          "title": "Memory App (Main/Storage Manager) & System Reset",
+          "task_id": "basics.memory_allocation"
+        }
+      ]
+    },
+    {
+      "chapter": "Calculate App & Database App: Math, Trig, DMS, Prob, Units & Constants (pp. 21–42, 188–194)",
+      "tier": 1,
+      "planned_tasks": [
+        {
+          "title": "Logs (log/ln/logab), Powers/Roots & CATALOG Numeric (Abs/Int/Frac/Rnd)",
+          "task_id": "trig.logs_powers_parts"
+        },
+        {
+          "title": "Hyperbolic & Inverse Hyperbolic Functions (CATALOG → Hyperbolic)",
+          "task_id": "trig.hyperbolics"
+        },
+        {
+          "title": "DMS/HMS Input (SHIFT +), FORMAT Sexagesimal & Angle Conversions",
+          "task_id": "trig.hms_conversion"
+        },
+        {
+          "title": "Combinatorics (x!, nPr, nCr) & Random Generators (CATALOG → Probability)",
+          "task_id": "trig.combinatorics_random"
+        },
+        {
+          "title": "Fractions (□/□, FORMAT), Prime Factorization, GCD/LCM & Finite Summation Σ(",
+          "task_id": "trig.fractions_pfactor_gcd"
+        },
+        {
+          "title": "Percentage Amount, Markup/Discount, Δ% & % of Total",
+          "task_id": "finance.percent_change"
+        },
+        {
+          "title": "Built-In Unit Conversions (CATALOG → Unit Conversion: 11 Categories)",
+          "task_id": "graphing.units_convert"
+        },
+        {
+          "title": "Built-In Fundamental Physical Constants & Periodic Table (Database App)",
+          "task_id": "trig.physical_constants"
+        }
+      ]
+    },
+    {
+      "chapter": "Equation, Num Ineq, Graph&Table & Calculus (pp. 29–30, 74–90, 114–125)",
+      "tier": 1,
+      "planned_tasks": [
+        {
+          "title": "Simultaneous Linear Equations (Equation → Simul 2–6 Unknowns & Mat A⁻¹B)",
+          "task_id": "matrices.solve_linear_system"
+        },
+        {
+          "title": "Root Finding (Equation → Polynomial 2nd–6th, Solver & Calculate SolveN)",
+          "task_id": "solver.find_root"
+        },
+        {
+          "title": "Definite Integration (∫dx), 1st/2nd Derivatives (d/dx, d²/dx²) & Graph ∫dx",
+          "task_id": "solver.numerical_integration"
+        },
+        {
+          "title": "2-Variable Nonlinear Systems via Graph&Table & TOOLS → Analyze → Intersection",
+          "task_id": "solver.nonlinear_systems"
+        },
+        {
+          "title": "Formula Evaluation via VAR/Alpha, Equation Solver & Y1(x) / f(x)",
+          "task_id": "solver.expr_eval"
+        },
+        {
+          "title": "Function Tables (Graph&Table: Table Tab, Start/End/Step & Ask-x Entry)",
+          "task_id": "solver.function_table"
+        },
+        {
+          "title": "Algebraic Polynomial Inequalities (Num Ineq App) & Shaded 2D Inequalities (Graph&Table)",
+          "task_id": "solver.inequalities"
+        }
+      ]
+    },
+    {
+      "chapter": "Calculate App: Complex Numbers & Vector Operations (pp. 35–38, 43–49)",
+      "tier": 1,
+      "planned_tasks": [
+        {
+          "title": "Complex Mode (a+bi / r∠θ), i Entry (SHIFT 9) & CATALOG → Complex (Abs/Arg/Conjg/ReP/ImP)",
+          "task_id": "complex.enter_and_inspect"
+        },
+        {
+          "title": "Complex Rectangular & Polar/Phasor Arithmetic (SHIFT 9 i & SHIFT 8 ∠)",
+          "task_id": "complex.arithmetic"
+        },
+        {
+          "title": "Complex Polar ↔ Rectangular Conversion (FORMAT & CATALOG → Complex)",
+          "task_id": "complex.polar_rect"
+        },
+        {
+          "title": "Coordinate Conversion Pol(x,y) & Rec(r,θ) via CATALOG → Angle/Coord/Sexagesimal",
+          "task_id": "vectors.polar_to_rect"
+        },
+        {
+          "title": "Vector Editor (CATALOG → Vector Vct A–Z), Addition, Norm, UnitV & Angle",
+          "task_id": "vectors.sum_resultant"
+        },
+        {
+          "title": "Vector Dot Product (DotP) & 2D/3D Cross Product (CrossP)",
+          "task_id": "engineering.dot_product"
+        }
+      ]
+    }
+  ]
+}

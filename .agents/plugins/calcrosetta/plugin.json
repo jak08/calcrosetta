@@ -1,0 +1,6 @@
+{
+  "name": "calcrosetta",
+  "displayName": "CalcRosetta Workflows",
+  "version": "1.0.0",
+  "description": "Repo-local Antigravity skills and workflow runbooks for adding calculators, authoring validated procedure packs, and maintaining CalcRosetta."
+}

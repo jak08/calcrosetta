@@ -1,0 +1,456 @@
+{
+  "pack_id": "fxcg100.complex_vectors",
+  "calculator_id": "fxcg100",
+  "topic": "Complex Numbers (a+bi & r∠θ Modes, SHIFT 9 i, SHIFT 8 ∠, CATALOG Complex) & Vectors (Vector Tab, Pol/Rec, VAR Vector, DotP, CrossP, Norm, Angle, UnitV)",
+  "manual_reference": "Casio fx-CG100 Software Version 2.20 User's Guide: Calculate Complex & Vector Tabs (pp. 22–25), Settings Complex Mode (p. 270), Catalog Vector/Complex/Angle (pp. 279, 281–282, 289)",
+  "procedures": [
+    {
+      "task_id": "complex.enter_and_inspect",
+      "prerequisites": [
+        "Configure SETTINGS → Complex Mode (a+bi or r∠θ) for complex output. Enter i directly via SHIFT 9 (i) and polar angle via SHIFT 8 (∠); inspect parts via CATALOG → Complex Number (pp. 22, 270, 281–282)."
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "mode_and_entry",
+          "label": "Enable Complex Mode & Enter a+bi / r∠θ (SETTINGS, SHIFT 9 i)",
+          "summary": "Switch SETTINGS → Complex Mode to a+bi or r∠θ, then type imaginary unit i via SHIFT 9 (i) or polar angle via SHIFT 8 (∠).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "SETTINGS",
+              "lcd_preview": "Settings\n Angle         :Degree\n Display       :Norm1\n>Complex Mode  :Real",
+              "explain": "In Calculate, press SETTINGS and highlight [Complex Mode] (p. 270)."
+            },
+            {
+              "type": "key",
+              "key_id": "OK",
+              "lcd_preview": "Complex Mode\n 1:Real\n>2:a+bi\n 3:r∠θ",
+              "explain": "Select [a+bi] (rectangular) or [r∠θ] (polar phasor) + OK, then press ↩ (BACK) (p. 270)."
+            },
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "lcd_preview": "[S] Calculate [Calculation | a+bi]\n3+4_",
+              "explain": "Type the real and imaginary coefficients and press teal SHIFT 9 (i) (p. 22)."
+            },
+            {
+              "type": "key",
+              "key_id": "N9",
+              "shift": "shift",
+              "function": "i",
+              "lcd_preview": "Calculate [Calculation | a+bi]\n3+4i\n                 3+4i",
+              "explain": "Press 9 (i) and press EXE to enter 3+4i (for polar phasor entry like 5∠53.13, use teal SHIFT 8 for ∠; pp. 22, 270)."
+            }
+          ],
+          "result_state": {
+            "Complex Mode": "a+bi or r∠θ enabled; complex value evaluated"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "Even in Real mode, typing SHIFT 9 (i) evaluates complex expressions, whereas √(-1) requires a+bi or r∠θ (p. 270)."
+        },
+        {
+          "id": "inspect_parts_conjg",
+          "label": "Inspect Abs, Arg, Conjg, ReP & ImP (CATALOG → Complex Number)",
+          "summary": "Open CAT (CATALOG) → Complex Number to extract |z|, Arg(z), conjugate, real part ReP, or imaginary part ImP.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "CATALOG",
+              "lcd_preview": "Catalog → Complex Number\n 1:Norm of a Complex (Abs)\n 2:Argument (Arg)\n 3:Conjugate (Conjg)\n 4:Real Part (ReP) / ImP",
+              "explain": "Press CAT (CATALOG) → [Complex Number] and select Abs, Arg, Conjg, ReP, or ImP + OK (pp. 281–282)."
+            },
+            {
+              "type": "input",
+              "label": "complex number z (e.g. 3+4i using SHIFT 9 for i) + EXE",
+              "lcd_preview": "Calculate [Calculation | a+bi]\n|3+4i|\n                    5",
+              "explain": "Enter z (or ALPHA FORMAT for Ans) and press EXE to inspect the requested component (p. 281)."
+            }
+          ],
+          "result_state": {
+            "Ans": "Extracted |z|, Arg(z), Conjg(z), Re(z), or Im(z)"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "Arg(z) follows SETTINGS → Angle (Degree: −180 < θ ≤ 180, Radian: −π < θ ≤ π; p. 22)."
+        }
+      ],
+      "result_state": {
+        "Complex Inspection": "Complex mode set and parts/conjugate/magnitude extracted"
+      },
+      "hidden_registers_used": [
+        "Ans"
+      ],
+      "notes": "Complex values can be stored in any Alpha variable A–Z via SHIFT x,θ,T,Y (→)."
+    },
+    {
+      "task_id": "complex.arithmetic",
+      "prerequisites": [
+        "Set SETTINGS → Complex Mode to a+bi or r∠θ (and check Angle: Degree/Radian for phasors). Notice i is on SHIFT 9 and ∠ is on SHIFT 8 (pp. 22, 270)."
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "rect_arithmetic",
+          "label": "Rectangular Arithmetic (+, −, ×, ÷, √, Powers)",
+          "summary": "Enter rectangular complex expressions with parentheses and SHIFT 9 (i), then press EXE.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "(a+bi) op (c+di) (e.g. (1+2i)+(2+3i), SHIFT 9 for i)",
+              "lcd_preview": "Calculate [Calculation | a+bi]\n(1+2i)+(2+3i)_",
+              "explain": "Wrap each complex number in ( ) using SHIFT 9 for i and standard +, −, ×, ÷, □/□, √□, or x□ keys (p. 22)."
+            },
+            {
+              "type": "key",
+              "key_id": "EXE",
+              "lcd_preview": "Calculate [Calculation | a+bi]\n(1+2i)+(2+3i)\n                 3+5i",
+              "explain": "Press EXE to compute the exact or decimal complex result (press FORMAT to toggle surd/fraction vs. decimal; p. 22)."
+            }
+          ],
+          "result_state": {
+            "Ans": "Complex arithmetic result displayed in active Complex Mode"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "Stacked fractions □/□ work cleanly for complex division like (3+4i)/(1−2i)."
+        },
+        {
+          "id": "polar_phasor_arithmetic",
+          "label": "Polar / Phasor Arithmetic (SHIFT 8 ∠)",
+          "summary": "Enter phasors as r SHIFT 8 (∠) θ and multiply, divide, or add them directly in Degree or Radian mode.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "magnitude r₁ (e.g. 2)",
+              "lcd_preview": "Calculate [Calculation | Deg | r∠θ]\n2_",
+              "explain": "Type the first phasor magnitude r₁ (set SETTINGS → Complex Mode: r∠θ for automatic polar output; p. 270)."
+            },
+            {
+              "type": "key",
+              "key_id": "SHIFT",
+              "lcd_preview": "[S] Calculate [Calculation | Deg | r∠θ]\n2_",
+              "explain": "Press teal SHIFT 8 (∠) to insert the polar angle operator (p. 22)."
+            },
+            {
+              "type": "key",
+              "key_id": "N8",
+              "shift": "shift",
+              "function": "∠",
+              "lcd_preview": "Calculate [Calculation | Deg | r∠θ]\n2∠30×3∠45",
+              "explain": "Press 8 (∠), complete the phasor expression (wrap phasors in parentheses when adding/dividing), and press EXE (p. 22)."
+            },
+            {
+              "type": "key",
+              "key_id": "EXE",
+              "lcd_preview": "Calculate [Calculation | Deg | r∠θ]\n2∠30×3∠45\n                 6∠75",
+              "explain": "Press EXE to evaluate the phasor product/quotient directly (p. 22)."
+            }
+          ],
+          "result_state": {
+            "Ans": "Phasor result displayed in r∠θ (or a+bi)"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "You can freely mix rectangular (a+bi) and polar (r∠θ) operands in the same calculation."
+        }
+      ],
+      "result_state": {
+        "Complex Arithmetic": "Rectangular or polar complex calculation completed"
+      },
+      "hidden_registers_used": [
+        "Ans"
+      ],
+      "notes": "Double-check Deg vs. Rad in the top status bar whenever entering ∠ angles."
+    },
+    {
+      "task_id": "complex.polar_rect",
+      "prerequisites": [
+        "Append ▷r∠θ or ▷a+bi from CAT (CATALOG) → Complex Number to convert any complex expression or Ans regardless of SETTINGS → Complex Mode (p. 282)."
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "CATALOG",
+          "lcd_preview": "Catalog → Complex Number\n Real Part (ReP) / ImP\n>▷r∠θ\n ▷a+bi",
+          "explain": "After typing a complex expression (or leaving Ans ready), press CAT (CATALOG) → [Complex Number] (p. 282)."
+        }
+      ],
+      "branches": [
+        {
+          "id": "rect_to_polar",
+          "label": "Rectangular → Polar (▷r∠θ)",
+          "summary": "Select ▷r∠θ from CATALOG → Complex Number and press EXE to convert a + bi into r∠θ.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "OK",
+              "lcd_preview": "Calculate [Calculation | Rad]\n1+√(3)i▷r∠θ_",
+              "explain": "Highlight [▷r∠θ] and press OK to append the polar conversion operator (p. 282)."
+            },
+            {
+              "type": "key",
+              "key_id": "EXE",
+              "lcd_preview": "Calculate [Calculation | Rad]\n1+√(3)i▷r∠θ\n               2∠(1/3)π",
+              "explain": "Press EXE to display r∠θ in the active Angle unit (in Degree mode, displays 2∠60; p. 282)."
+            }
+          ],
+          "result_state": {
+            "Display": "Complex number converted to polar form r∠θ"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "Press FORMAT to toggle between exact π-fraction angle and decimal radians (p. 17)."
+        },
+        {
+          "id": "polar_to_rect",
+          "label": "Polar → Rectangular (▷a+bi)",
+          "summary": "Select ▷a+bi from CATALOG → Complex Number and press EXE to convert r∠θ into a + bi.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "OK",
+              "lcd_preview": "Calculate [Calculation | Rad]\n2∠(π/3)▷a+bi_",
+              "explain": "Highlight [▷a+bi] and press OK to append the rectangular conversion operator (p. 282)."
+            },
+            {
+              "type": "key",
+              "key_id": "EXE",
+              "lcd_preview": "Calculate [Calculation | Rad]\n2∠(π/3)▷a+bi\n             1+√(3)i",
+              "explain": "Press EXE to display exact rectangular form a + bi (press FORMAT for decimal 1 + 1.732050808i; p. 282)."
+            }
+          ],
+          "result_state": {
+            "Display": "Complex number converted to rectangular a + bi form"
+          },
+          "hidden_registers_used": [
+            "Ans"
+          ],
+          "notes": "Pin ▷r∠θ and ▷a+bi inside Catalog → History via TOOLS for rapid phasor toggling."
+        }
+      ],
+      "result_state": {
+        "Conversion": "Complex value converted between a+bi and r∠θ"
+      },
+      "hidden_registers_used": [
+        "Ans"
+      ],
+      "notes": "Output angles automatically obey SETTINGS → Angle (Degree, Radian, or Gradian; p. 281)."
+    },
+    {
+      "task_id": "vectors.polar_to_rect",
+      "prerequisites": [
+        "Verify SETTINGS → Angle (Deg/Rad/Gra). Pol(x,y) and Rec(r,θ) live in CAT (CATALOG) → Angle/Coord/Sexa and return exact/decimal 2-element lists in List Ans (p. 289)."
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "CATALOG",
+          "lcd_preview": "Catalog → Angle/Coord/Sexa\n Degrees / Radians / Gradians\n>Rectangular to Polar Pol(,)\n Polar to Rectangular Rec(,)",
+          "explain": "In Calculate, press CAT (CATALOG) → [Angle/Coord/Sexa] (p. 289)."
+        }
+      ],
+      "branches": [
+        {
+          "id": "polar_to_rect",
+          "label": "Polar → Rectangular (Rec(r, θ))",
+          "summary": "Select Rec(r, θ) from CATALOG → Angle/Coord/Sexa to return Cartesian coordinates {x, y} in List Ans.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "select Rec(,) + OK, enter r, θ) (e.g. 2, π/4)) + EXE",
+              "lcd_preview": "Calculate [Calculation | Rad]\nRec(2,π/4)\n            {√2, √2}",
+              "explain": "Enter magnitude r, comma, angle θ, close ), and press EXE (element 1 is x and element 2 is y in List Ans; press FORMAT for decimals; p. 289)."
+            }
+          ],
+          "result_state": {
+            "List Ans": "{x, y} stored in List Ans[1] and List Ans[2]"
+          },
+          "hidden_registers_used": [
+            "List 1–26 / List Ans"
+          ],
+          "notes": "When √π Result is On, standard angles like 30°/45°/60° return exact surd components like {√2, √2} (p. 289)."
+        },
+        {
+          "id": "rect_to_polar",
+          "label": "Rectangular → Polar (Pol(x, y))",
+          "summary": "Select Pol(x, y) from CATALOG → Angle/Coord/Sexa to return polar coordinates {r, θ} in List Ans.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "select Pol(,) + OK, enter x, y) (e.g. √2, √2)) + EXE",
+              "lcd_preview": "Calculate [Calculation | Rad]\nPol(√2,√2)\n            {2, (1/4)π}",
+              "explain": "Enter x, comma, y, close ), and press EXE (element 1 is r and element 2 is θ in (−180°, 180°] or (−π, π]; p. 289)."
+            }
+          ],
+          "result_state": {
+            "List Ans": "{r, θ} stored in List Ans[1] and List Ans[2]"
+          },
+          "hidden_registers_used": [
+            "List 1–26 / List Ans"
+          ],
+          "notes": "Index individual results via VAR → List → List Ans followed by SHIFT 4 ([) 1 SHIFT 5 (])."
+        }
+      ],
+      "result_state": {
+        "List Ans": "Converted 2D coordinate pair returned cleanly in List Ans"
+      },
+      "hidden_registers_used": [
+        "List 1–26 / List Ans"
+      ],
+      "notes": "Unlike scientific ClassWiz models, Pol/Rec does not overwrite Alpha variables x and y."
+    },
+    {
+      "task_id": "vectors.sum_resultant",
+      "prerequisites": [
+        "In Calculate, press ►| (Tab Right) to open the dedicated Vector tab (Vct A–Z + Vct Ans, up to 999 elements as 1×n or m×1), or enter inline vectors via TOOLS → [m×n] (pp. 23–25, 279)."
+      ],
+      "steps": [],
+      "branches": [
+        {
+          "id": "vector_tab_and_sum",
+          "label": "Define Vct A & Vct B on Vector Tab & Sum (►| / VAR → Vector)",
+          "summary": "Switch to the Vector tab via ►|, set dimensions with TOOLS → Dimension, enter components, return via |◄, and sum via VAR → Vector.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "TAB_RIGHT",
+              "lcd_preview": "Calculate [Calculation | >Vector | Matrix | List]\n>Vct A :None\n Vct B :None",
+              "explain": "In Calculate, press ►| to open the Vector tab (p. 25)."
+            },
+            {
+              "type": "key",
+              "key_id": "TOOLS",
+              "lcd_preview": "Vector Tools\n>Dimension\n Delete\n Delete All",
+              "explain": "Highlight Vct A, press TOOLS → [Dimension] + OK (or press OK directly), pick shape (e.g. 1×2 or 1×3), enter components + EXE, repeat for Vct B, then press |◄ back to Calculation (p. 25)."
+            },
+            {
+              "type": "key",
+              "key_id": "VARIABLE",
+              "lcd_preview": "Variable → Vector\n>Vct A :[1  2]\n Vct B :[3  4]",
+              "explain": "On the Calculation tab, press VAR → [Vector] → [Vct A], press +, press VAR → [Vector] → [Vct B], and press EXE (or build inline vectors with TOOLS → m×n; pp. 23–24)."
+            },
+            {
+              "type": "key",
+              "key_id": "EXE",
+              "lcd_preview": "Calculate [Calculation]\nVct A+Vct B\n              [ 4   6 ]",
+              "explain": "Press EXE to compute the resultant vector into Vct Ans (p. 24)."
+            }
+          ],
+          "result_state": {
+            "Vct Ans": "Resultant vector stored in Vct Ans"
+          },
+          "hidden_registers_used": [
+            "Vct A–Z / Vct Ans"
+          ],
+          "notes": "Recall the previous vector result anytime via VAR → [Vector] → [Vct Ans]."
+        },
+        {
+          "id": "norm_unitv_angle",
+          "label": "Magnitude (Norm), Unit Vector (UnitV) & Angle (CATALOG → Vector)",
+          "summary": "Compute Euclidean norm ‖v‖, unit vector v̂, or inter-vector angle using CATALOG → Vector.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "CATALOG",
+              "lcd_preview": "Catalog → Vector\n DotP(,) / CrossP(,)\n>2-Vector Angle Angle(,)\n Unit Vector UnitV()\n Norm()",
+              "explain": "In Calculate, press CAT (CATALOG) → [Vector] and select Angle(,), UnitV(), or Norm() + OK (p. 279)."
+            },
+            {
+              "type": "input",
+              "label": "vector argument(s) via VAR → Vector (e.g. UnitV(Vct A)) + EXE",
+              "lcd_preview": "Calculate [Calculation]\nUnitV([5  5])\n          [ √2/2   √2/2 ]",
+              "explain": "Insert Vct A (and Vct B for Angle) via VAR → [Vector], close ), and press EXE (Angle uses the active SETTINGS → Angle unit; p. 279)."
+            }
+          ],
+          "result_state": {
+            "Ans / Vct Ans": "Magnitude, unit vector, or angle between vectors computed"
+          },
+          "hidden_registers_used": [
+            "Vct A–Z / Vct Ans",
+            "Ans"
+          ],
+          "notes": "Exact radical outputs like [√2/2, √2/2] appear automatically when √π Result is On (p. 279)."
+        }
+      ],
+      "result_state": {
+        "Vectors": "2D/3D/N-D vectors entered, summed, and analyzed cleanly"
+      },
+      "hidden_registers_used": [
+        "Vct A–Z / Vct Ans"
+      ],
+      "notes": "You can also enter small inline vectors (up to 6×1 or 1×6) directly on the Calculation tab via TOOLS → [m×n] (p. 23)."
+    },
+    {
+      "task_id": "engineering.dot_product",
+      "prerequisites": [
+        "Define equal-dimension vectors in Vct A / Vct B (on Calculate → Vector tab) or inline via TOOLS → [m×n]. DotP and CrossP live in CAT (CATALOG) → Vector (p. 279)."
+      ],
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "CATALOG",
+          "lcd_preview": "Catalog → Vector\n 1:Vector (Vct)\n>2:Dot Product DotP(,)\n 3:Cross Product CrossP(,)",
+          "explain": "In Calculate, press CAT (CATALOG) → [Vector] to display DotP(,) and CrossP(,) (p. 279)."
+        }
+      ],
+      "branches": [
+        {
+          "id": "dot_product",
+          "label": "N-Dimensional Dot Product (DotP(Vct A, Vct B))",
+          "summary": "Select Dot Product DotP(,), insert two equal-dimension vectors separated by a comma, close ), and press EXE.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "DotP(Vct A, Vct B) (via VAR → Vector) + EXE",
+              "lcd_preview": "Calculate [Calculation]\nDotP(Vct A,Vct B)\n                   11",
+              "explain": "Select [Dot Product] + OK, recall Vct A via VAR → [Vector], type comma, recall Vct B, close ), and press EXE (e.g. [1,2]·[3,4] = 11; p. 279)."
+            }
+          ],
+          "result_state": {
+            "Ans": "Scalar inner product a · b computed in Ans"
+          },
+          "hidden_registers_used": [
+            "Vct A–Z / Vct Ans",
+            "Ans"
+          ],
+          "notes": "DotP works on both row (1×n) and column (m×1) vectors of matching size (p. 279)."
+        },
+        {
+          "id": "cross_product",
+          "label": "2D / 3D Cross Product (CrossP(Vct A, Vct B))",
+          "summary": "Select Cross Product CrossP(,) for 2D or 3D vectors (1×2, 1×3, 2×1, or 3×1) and press EXE.",
+          "steps": [
+            {
+              "type": "input",
+              "label": "CrossP(Vct A, Vct B) (via VAR → Vector) + EXE",
+              "lcd_preview": "Calculate [Calculation]\nCrossP(Vct A,Vct B)\n            [ 0   0  -2 ]",
+              "explain": "Select [Cross Product] + OK, insert Vct A and Vct B (2D vectors automatically embed with z = 0), close ), and press EXE (p. 279)."
+            }
+          ],
+          "result_state": {
+            "Vct Ans": "3D cross-product vector stored in Vct Ans"
+          },
+          "hidden_registers_used": [
+            "Vct A–Z / Vct Ans"
+          ],
+          "notes": "Both vectors must have the same 2D or 3D shape (1×2, 1×3, 2×1, or 3×1; p. 279)."
+        }
+      ],
+      "result_state": {
+        "Vector Products": "Dot product (Ans) or Cross product (Vct Ans) computed"
+      },
+      "hidden_registers_used": [
+        "Vct A–Z / Vct Ans",
+        "Ans"
+      ],
+      "notes": "Inline vector templates via TOOLS → [m×n] work directly inside DotP(,) and CrossP(,) without pre-storing Vct A/B (p. 279)."
+    }
+  ]
+}

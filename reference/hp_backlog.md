@@ -1,6 +1,6 @@
 # CalcRosetta Internal HP / RPN Candidate Backlog
 
-> Generated automatically from `reference/hp_museum_features.json` (128 total models; 7 already in `data/catalog.json`, **121 remaining**).
+> Generated automatically from `reference/hp_museum_features.json` (128 total models; 7 already in `data/catalog.json`, **120 remaining**).
 > Source: TangentSoft Enter RPN Comparator (`https://tangentsoft.com/rpn/compare/`), distilled from Museum of HP Calculators + modern updates.
 
 ## Top Recommended Next Candidates
@@ -9,7 +9,6 @@
 | --- | --- | --- | ---: | --- | --- |
 | **HP 48GX** | 1993-06 | `cas` | 153 | RPN/RPL | Iconic RPL graphing benchmark; 128 KB RAM, Equation Library, Unit system, SOLVE, Matrices, 2D/3D plots — bridges HP-42S and HP 50g. |
 | **HP-41CX** | 1983-10 | `scientific` | 122 | RPN | Most influential expandable RPN scientific; alphanumeric display, Time/Extended Functions built-in, massive ROM module ecosystem. |
-| **HP-32SII** | 1991 | `scientific` | 91 | RPN | Beloved Pioneer RPN scientific; fractions, algebraic equations, SOLVE/∫dx, base conversions, complex ops — direct predecessor to HP 35s. |
 | **DM42n** | 2024-09 | `scientific` | 121 | RPN | Flagship modern SwissMicros hardware running Free42 (HP-42S superset) with USB-C, high-contrast LCD, and full RPN workflow. |
 | **HP 15c CE** | 2023 | `scientific` | 84 | RPN | Official 2023 Collector's Edition of HP-15C (~100x faster ARM Nut emulation + extended memory); shares HP-15C layout with CE quirks. |
 | **HP 16c CE** | 2026 | `programmer` | 63 | RPN | Official Collector's Edition of HP-16C programmer calculator; modern availability for Track 8 Base-N learners. |
@@ -51,13 +50,12 @@
 | HP-21 | 1975-09 | `scientific` | 34 | RPN |
 | HP-35 | 1972-02 | `scientific` | 29 | RPN |
 
-### Pioneer & Clamshell Series (16)
+### Pioneer & Clamshell Series (15)
 
 | Model | Year | Archetype | Feats | Standout Capabilities |
 | --- | --- | --- | ---: | --- |
 | HP 19BII | 1990-01 | `financial` | 91 | RPN / ALG, Graphics, SOLVE, TVM, NPV/IRR, Bonds, Units, TEXT lists |
 | HP-19B | 1988-01 | `financial` | 91 | Algebraic, Graphics, SOLVE, TVM, NPV/IRR, Bonds, Units, TEXT lists |
-| HP-32SII | 1991 | `scientific` | 91 | RPN, Complex, SOLVE, ∫dx, Base-N, Units, Fractions, Prog(RPN) |
 | HP-32S | 1988 | `scientific` | 82 | RPN, Complex, SOLVE, ∫dx, Base-N, Prog(RPN) |
 | HP-27S | 1988-01 | `scientific` | 80 | Algebraic, SOLVE, TVM, Base-N |
 | HP-20S | 1989 | `scientific` | 77 | Algebraic, Matrices, Complex, SOLVE, ∫dx, Base-N, Units, Prog(Algebraic) |

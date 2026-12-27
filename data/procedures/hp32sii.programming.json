@@ -1,0 +1,321 @@
+{
+  "calculator_id": "hp32sii",
+  "pack_name": "RPN Keystroke Programming, Debugging, Flags, Loops & Indirect (i)",
+  "source": "HP 32SII RPN Scientific Calculator Owner's Manual (Ed. 5, Ch. 12–13, pp. 12–1 to 13–24)",
+  "procedures": [
+    {
+      "task_id": "programming.mode_and_labels",
+      "prerequisites": [
+        "Check free bytes via ↰ MEM (384 bytes shared across variables, equations, and programs)."
+      ],
+      "result_state": {
+        "Program Memory": "Labeled RPN routine (LBL A..Z ... RTN) recorded with automatic line numbering and checksum"
+      },
+      "hidden_registers_used": [
+        "A–Z"
+      ],
+      "notes": "Up to 26 single-letter labels (A–Z) can mark separate programs or subroutines. Each program line takes 1.5 bytes (equations in programs also work!). Press ← in PRGM mode to delete the current line (pp. 12–3 to 12–7, 12–20).",
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "SHIFT_L",
+          "shift": "left",
+          "explain": "Press orange left-shift ↰ for PRGM (p. 12–5).",
+          "lcd_preview": "↰ 0.0000"
+        },
+        {
+          "type": "key",
+          "key_id": "RS",
+          "shift": "left",
+          "function": "PRGM",
+          "explain": "Press R/S (↰ PRGM) to enter Program Entry mode (PRGM annunciator lights; shows current line or PRGM TOP) (p. 12–5).",
+          "lcd_preview": "PRGM TOP"
+        },
+        {
+          "type": "key",
+          "key_id": "SHIFT_L",
+          "shift": "left",
+          "explain": "Press ↰ then + (↰ LBL) to start a named routine (p. 12–3).",
+          "lcd_preview": "PRGM ↰ TOP"
+        },
+        {
+          "type": "key",
+          "key_id": "ADD",
+          "shift": "left",
+          "function": "LBL",
+          "explain": "Press + (↰ LBL); A..Z activates so you can press any letter key A–Z (e.g., A) (p. 12–3).",
+          "lcd_preview": "A01 LBL A"
+        },
+        {
+          "type": "input",
+          "label": "Record keystrokes (e.g., x², ↱ π, ×, ↰ INPUT, ↱ VIEW)",
+          "explain": "Key in RPN steps (or embed an algebraic equation via ↱ EQN); lines auto-number A02, A03, … (pp. 12–4 to 12–7).",
+          "lcd_preview": "A04 ×"
+        },
+        {
+          "type": "key",
+          "key_id": "ADD",
+          "shift": "right",
+          "function": "RTN",
+          "explain": "Press ↱ + (↱ RTN) to end the routine, then press ↰ PRGM (or C) to return to Run mode (pp. 12–3, 12–5).",
+          "lcd_preview": "A05 RTN"
+        }
+      ]
+    },
+    {
+      "task_id": "programming.run_and_call",
+      "prerequisites": [
+        "At least one labeled routine (e.g., LBL A ... RTN) stored in program memory."
+      ],
+      "result_state": {
+        "Execution State": "Routine executed via XEQ label, R/S, or nested subroutine call (up to 7 levels deep)"
+      },
+      "hidden_registers_used": [],
+      "notes": "XEQ A runs label A from Run mode OR calls A as a nested subroutine inside another program (up to 7 nested levels). Use ↰ GTO . . to jump to PRGM TOP, and press C or R/S to interrupt a running program (pp. 12–8 to 12–9, 12–18, 13–2 to 13–6).",
+      "steps": [],
+      "branches": [
+        {
+          "id": "xeq_label",
+          "label": "Run Labeled Program or Call Subroutine (XEQ A–Z)",
+          "description": "Execute any routine by its single-letter label A–Z (p. 12–9).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Optional stack input (e.g., radius 5)",
+              "explain": "Enter any starting argument into X (or answer ↰ INPUT prompts during execution) (p. 12–9).",
+              "lcd_preview": "5_"
+            },
+            {
+              "type": "key",
+              "key_id": "XEQ",
+              "explain": "Press XEQ (displays 'XEQ _' with A..Z active) (p. 12–9).",
+              "lcd_preview": "A..Z XEQ _"
+            },
+            {
+              "type": "key",
+              "key_id": "SQRT",
+              "shift": "alpha",
+              "function": "A",
+              "explain": "Press the label letter (e.g., √x for A) to run; PRGM blinks while running and stops at RTN (p. 12–9).",
+              "lcd_preview": "78.5398"
+            }
+          ]
+        },
+        {
+          "id": "gto_and_rs",
+          "label": "Jump with ↰ GTO & Start/Resume with R/S",
+          "description": "Position the program pointer to PRGM TOP (↰ GTO . .) or a label (↰ GTO A), then run/resume with R/S (pp. 12–9, 13–6).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "XEQ",
+              "shift": "left",
+              "function": "GTO",
+              "explain": "Press ↰ XEQ (↰ GTO) then '.' '.' for PRGM TOP (or a label letter A–Z) (pp. 12–9, 13–6).",
+              "lcd_preview": "0.0000"
+            },
+            {
+              "type": "key",
+              "key_id": "RS",
+              "explain": "Press R/S to start execution (or resume after a STOP / INPUT prompt; press ↱ R/S [↱ PSE] inside code for a 1-second pause) (pp. 12–9, 12–18).",
+              "lcd_preview": "78.5398"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "programming.single_step",
+      "prerequisites": [
+        "Calculator in Run mode (PRGM annunciator OFF) with pointer positioned via ↰ GTO label."
+      ],
+      "result_state": {
+        "Debug Trace": "Next program line previewed while holding ↰ ▼ and executed on release; ↰ ▲ steps backward without executing"
+      },
+      "hidden_registers_used": [],
+      "notes": "On the HP-32SII, ↰ ▼ (key 7) acts as SST (Single-Step forward, executing each instruction on release) and ↰ ▲ (key 8) acts as BST (Back-Step without executing) in Run mode—and both scroll lines in PRGM mode (p. 12–10).",
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "XEQ",
+          "shift": "left",
+          "function": "GTO",
+          "explain": "In Run mode, press ↰ XEQ (↰ GTO) + label letter (e.g., A) to set the starting line (p. 12–10).",
+          "lcd_preview": "5.0000"
+        },
+        {
+          "type": "key",
+          "key_id": "SHIFT_L",
+          "shift": "left",
+          "explain": "Press orange left-shift ↰ for ▼ (SST) (p. 12–10).",
+          "lcd_preview": "↰ 5.0000"
+        },
+        {
+          "type": "key",
+          "key_id": "N7",
+          "shift": "left",
+          "function": "▼",
+          "explain": "Press and HOLD 7 (↰ ▼) to preview the line (e.g., A02 x²); release to execute it and see the new X-register (p. 12–10).",
+          "lcd_preview": "25.0000"
+        },
+        {
+          "type": "key",
+          "key_id": "N8",
+          "shift": "left",
+          "function": "▲",
+          "explain": "Press ↰ 8 (↰ ▲) to step backward one line without executing, letting you re-inspect earlier lines (p. 12–10).",
+          "lcd_preview": "A02 x²"
+        }
+      ]
+    },
+    {
+      "task_id": "programming.conditionals_and_flags",
+      "prerequisites": [
+        "Program Entry mode active (↰ PRGM) for recording tests, flags, or counter loops."
+      ],
+      "result_state": {
+        "Control Flow": "Do-if-True comparison (12 tests), flag operation (Flags 0–11), or ISG/DSE counter loop recorded"
+      },
+      "hidden_registers_used": [
+        "A–Z"
+      ],
+      "notes": "All conditionals follow HP's 'Do if True' rule: if true, execute the very next line (often GTO); if false, skip it. Flags 0–4 are general user flags, 5–6 control overflow, 7–9 control fractions, 10 displays equations as messages, and 11 prompts for confirmation (pp. 13–7 to 13–19).",
+      "steps": [],
+      "branches": [
+        {
+          "id": "comparison_tests",
+          "label": "Comparison Tests (↰ x?y & ↱ x?0 — 12 Tests)",
+          "description": "Compare X against Y or 0 using ≠, ≤, >, <, ≥, or = (pp. 1–5, 13–8).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "DIV",
+              "shift": "left",
+              "function": "x?y",
+              "explain": "Press ↰ ÷ (↰ x?y) — or ↱ ÷ (↱ x?0) — to display ≠ ≤ > < ≥ = across all 6 top soft keys (pp. 1–5, 13–8).",
+              "lcd_preview": "≠ ≤ > < ≥ ="
+            },
+            {
+              "type": "menu_select",
+              "key_id": "YX",
+              "menu_label": "< (or ≠ / ≤ / > / ≥ / =)",
+              "menu_row": [
+                "≠",
+                "≤",
+                ">",
+                "<",
+                "≥",
+                "="
+              ],
+              "menu_index": 3,
+              "explain": "Select any comparison operator (e.g., yˣ for {<}); if true, the next program line executes, otherwise it is skipped (p. 13–8).",
+              "lcd_preview": "T13 x<y?"
+            }
+          ]
+        },
+        {
+          "id": "flags_menu",
+          "label": "Set / Clear / Test Flags (↱ FLAGS: SF, CF, FS?)",
+          "description": "Control user and system flags 0–11 (use '.' 0 for Flag 10 and '.' 1 for Flag 11) (pp. 1–5, 13–9 to 13–16).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "MUL",
+              "shift": "right",
+              "function": "FLAGS",
+              "explain": "Press ↱ × (↱ FLAGS) to display SF CF FS? (pp. 1–5, 13–9).",
+              "lcd_preview": "SF CF FS?"
+            },
+            {
+              "type": "menu_select",
+              "key_id": "SQRT",
+              "menu_label": "SF (or CF / FS?)",
+              "menu_row": [
+                "SF",
+                "CF",
+                "FS?",
+                "",
+                "",
+                ""
+              ],
+              "menu_index": 0,
+              "explain": "Pick √x ({SF}), eˣ ({CF}), or LN ({FS?}), then enter flag 0–9 (or '.' 0 / '.' 1 for flags 10–11) (pp. 13–9, 13–16).",
+              "lcd_preview": "A06 SF 0"
+            }
+          ]
+        },
+        {
+          "id": "isg_dse_loops",
+          "label": "Counter Loops (↰ ISG / ↱ DSE var)",
+          "description": "Increment-and-Skip-if-Greater (ISG) or Decrement-and-Skip-if-Less-or-Equal (DSE) using cccccc.fffii control format (pp. 13–17 to 13–19).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Store start.end[step] in counter var (e.g., 1.010 STO I)",
+              "explain": "Initialize loop counter in cccccc.fffii format (e.g., 1.010 counts 1 to 10 by 1) (p. 13–17).",
+              "lcd_preview": "1.0100"
+            },
+            {
+              "type": "key",
+              "key_id": "N9",
+              "shift": "left",
+              "function": "ISG",
+              "explain": "In PRGM mode, press ↰ 9 (↰ ISG) or ↱ 9 (↱ DSE) + counter variable (e.g., I), followed by ↰ GTO loop-label (p. 13–18).",
+              "lcd_preview": "A08 ISG I"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "programming.indirect_addressing",
+      "prerequisites": [
+        "Index number (±1..±26 for A–Z, ±27 for i, ±28..±33 for stats regs) ready to store into variable i."
+      ],
+      "result_state": {
+        "Indirect Target": "Variable, statistics register, or program label addressed dynamically via (i)"
+      },
+      "hidden_registers_used": [
+        "i / (i)",
+        "A–Z"
+      ],
+      "notes": "Variable i ('.' key when A..Z is active) is distinct from letter variable I (R↓ key). Indirect pointer (i) (R/S key when A..Z is active) maps ±1..±26 → A..Z (or labels A..Z), ±27 → i, and ±28..±33 → n, Σx, Σy, Σx², Σy², Σxy. Works with STO, RCL, STO/RCL arithmetic, x≷, VIEW, INPUT, ISG, DSE, XEQ, GTO, and equations (pp. 13–20 to 13–24).",
+      "steps": [
+        {
+          "type": "input",
+          "label": "Index number (e.g., 1.005 for loop A..E, or 4 for var D)",
+          "explain": "Enter the target register index (1=A .. 26=Z; 28=n .. 33=Σxy) or an ISG loop control word into X (p. 13–21).",
+          "lcd_preview": "1.005_"
+        },
+        {
+          "type": "key",
+          "key_id": "STO",
+          "explain": "Press STO (A..Z annunciator activates) (p. 13–20).",
+          "lcd_preview": "A..Z STO _"
+        },
+        {
+          "type": "key",
+          "key_id": "DOT",
+          "shift": "alpha",
+          "function": "i",
+          "explain": "Press '.' (letter 'i', NOT R↓ 'I') to store the index into the special index variable i (p. 13–20).",
+          "lcd_preview": "1.0050"
+        },
+        {
+          "type": "key",
+          "key_id": "RCL",
+          "explain": "Press RCL (or STO, STO+, XEQ, GTO, VIEW, INPUT, x≷) to perform an indirect operation (p. 13–21).",
+          "lcd_preview": "A..Z RCL _"
+        },
+        {
+          "type": "key",
+          "key_id": "RS",
+          "shift": "alpha",
+          "function": "(i)",
+          "explain": "Press R/S (indirect '(i)') to access the variable or label whose index is stored in i (combine with ↰ ISG i for indexed register loops) (pp. 13–21 to 13–23).",
+          "lcd_preview": "A04 RCL (i)"
+        }
+      ]
+    }
+  ]
+}

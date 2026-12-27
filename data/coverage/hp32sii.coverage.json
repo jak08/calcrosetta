@@ -51,7 +51,22 @@
     "finance.mirr_after_tax",
     "finance.leasing_advance",
     "finance.rate_conversion",
-    "finance.bonds_30_360"
+    "finance.bonds_30_360",
+    "base_n.word_size_sign",
+    "base_n.bitwise_logic",
+    "base_n.bit_shift_rotate",
+    "base_n.bit_manipulation",
+    "base_n.bit_masks",
+    "base_n.double_math_remainder",
+    "base_n.float_switch",
+    "base_n.status_flags",
+    "base_n.float_math",
+    "base_n.multiword_math",
+    "base_n.checksum_loop",
+    "base_n.ieee754_to_float",
+    "base_n.float_to_ieee754",
+    "programming.custom_menus",
+    "programming.print_graphics"
   ],
   "chapters": [
     {
@@ -141,6 +156,106 @@
         {
           "title": "Vector Dot Product via Σ+ & ↱ SUMS {xy} (Reg 33)",
           "task_id": "engineering.dot_product"
+        }
+      ]
+    },
+    {
+      "chapter": "Ch. 11: Statistical Operations, Regression, RMS & Weighted Mean",
+      "tier": 1,
+      "planned_tasks": [
+        {
+          "title": "Clear Statistics Registers (↰ CLEAR → {Σ})",
+          "task_id": "summation.clear"
+        },
+        {
+          "title": "Enter Two-Variable Data Pairs (y ENTER x Σ+)",
+          "task_id": "summation.add_pair"
+        },
+        {
+          "title": "Remove Erroneous Data Pair (y ENTER x ↰ Σ−)",
+          "task_id": "summation.undo_pair"
+        },
+        {
+          "title": "Arithmetic Mean (↱ x̄,ȳ → {x̄}, {ȳ})",
+          "task_id": "stats.mean"
+        },
+        {
+          "title": "Sample & Population Standard Deviation (↱ S,σ → {sx}/{sy}/{σx}/{σy})",
+          "task_id": "stats.sdev"
+        },
+        {
+          "title": "Linear Regression Slope & Intercept (↱ L.R. → {m}, {b})",
+          "task_id": "stats.linear_regression"
+        },
+        {
+          "title": "Forecast ŷ / x̂ & Correlation r (↱ L.R. → {ŷ}, {x̂}, {r})",
+          "task_id": "stats.forecast_y"
+        },
+        {
+          "title": "Root Mean Square via ↱ SUMS (√(Σx² / n))",
+          "task_id": "engineering.rms"
+        },
+        {
+          "title": "Weighted Mean (weight ENTER value Σ+ → ↱ x̄,ȳ {x̄w})",
+          "task_id": "engineering.weighted_mean"
+        }
+      ]
+    },
+    {
+      "chapter": "Ch. 6–8 & Ch. 14: Equation List, HP Solve Root Finder & Numerical Integration (∫FN)",
+      "tier": 2,
+      "planned_tasks": [
+        {
+          "title": "Equation List Entry & Prompted Evaluation (↱ EQN → ENTER / XEQ)",
+          "task_id": "solver.expr_eval"
+        },
+        {
+          "title": "Numerical Root Finding (↱ EQN / ↱ FN= → ↱ SOLVE)",
+          "task_id": "solver.find_root"
+        },
+        {
+          "title": "Definite Numerical Integration & Uncertainty ΔI (↱ EQN / ↱ FN= → ↱ ∫)",
+          "task_id": "solver.numerical_integration"
+        }
+      ]
+    },
+    {
+      "chapter": "Ch. 10: Base Conversions, 36-Bit Two's-Complement Arithmetic & Window Scrolling",
+      "tier": 2,
+      "planned_tasks": [
+        {
+          "title": "Switch & Convert DEC / HEX / OCT / BIN & 36-Bit Arithmetic (↰ BASE)",
+          "task_id": "base_n.mode_convert"
+        },
+        {
+          "title": "Scroll 36-Bit Binary 12-Char Windows (√x ← / Σ+ →) & ↱ SHOW Hidden Digits",
+          "task_id": "base_n.window_scroll"
+        }
+      ]
+    },
+    {
+      "chapter": "Ch. 12–13: RPN Keystroke Programming, Debugging, Flags, Loops & Indirect (i)",
+      "tier": 3,
+      "planned_tasks": [
+        {
+          "title": "Program Mode, Single-Letter Labels (A–Z) & Subroutines (↰ PRGM / ↰ LBL / ↱ RTN)",
+          "task_id": "programming.mode_and_labels"
+        },
+        {
+          "title": "Run Programs, Nested Subroutines & Branching (XEQ / ↰ GTO / R/S)",
+          "task_id": "programming.run_and_call"
+        },
+        {
+          "title": "Single-Step & Back-Step Debugging (↰ ▼ SST / ↰ ▲ BST)",
+          "task_id": "programming.single_step"
+        },
+        {
+          "title": "12 Conditionals (↰ x?y / ↱ x?0), 12 Flags (↱ FLAGS) & Counter Loops (↰ ISG / ↱ DSE)",
+          "task_id": "programming.conditionals_and_flags"
+        },
+        {
+          "title": "Indirect Variable, Stats & Label Addressing via Index i & (i)",
+          "task_id": "programming.indirect_addressing"
         }
       ]
     }

@@ -14,6 +14,9 @@
       ],
       "category": "Base-N & Multi-Skill Capstones",
       "difficulty": "Intermediate",
+      "exclude_calculators": [
+        "hp32sii"
+      ],
       "calculator_notes": {
         "hp42s": "HP-42S provides circular 36-bit ROTXY under ■ BASE → LOGIC (positive X rotates right, negative X rotates left) instead of SL/SR — shift left k bits via −k ROTXY (or × 2^k in BASE) and shift right 4 bits on 0x7E0 via 4 ROTXY (or ÷ 10h in BASE)."
       },

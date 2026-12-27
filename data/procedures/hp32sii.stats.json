@@ -1,0 +1,619 @@
+{
+  "calculator_id": "hp32sii",
+  "pack_name": "Statistics, Linear Regression, RMS & Weighted Mean",
+  "source": "HP 32SII RPN Scientific Calculator Owner's Manual (Ed. 5, Ch. 11, pp. 11–1 to 11–13)",
+  "procedures": [
+    {
+      "task_id": "summation.clear",
+      "prerequisites": [
+        "Calculator in Run mode (decimal base)."
+      ],
+      "result_state": {
+        "Stats Registers (28–33)": "n, Σx, Σy, Σx², Σy², and Σxy cleared to zero (48 bytes freed)"
+      },
+      "hidden_registers_used": [
+        "n (reg 28)",
+        "Σx (reg 29)",
+        "Σy (reg 30)",
+        "Σx² (reg 31)",
+        "Σy² (reg 32)",
+        "Σxy (reg 33)"
+      ],
+      "notes": "Clearing statistics via ↰ CLEAR {Σ} zeros all six summation registers and frees their 48 bytes of dynamic memory back to the 384-byte user pool (pp. 1–4, 11–12).",
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "SHIFT_L",
+          "shift": "left",
+          "explain": "Press orange left-shift ↰ to access CLEAR (p. 1–4).",
+          "lcd_preview": "↰ 0.0000"
+        },
+        {
+          "type": "key",
+          "key_id": "BACK",
+          "shift": "left",
+          "function": "CLEAR",
+          "explain": "Press ← (↰ CLEAR) to show x VARS ALL Σ (p. 1–4).",
+          "lcd_preview": "x VARS ALL Σ"
+        },
+        {
+          "type": "menu_select",
+          "key_id": "SIGMA_PLUS",
+          "menu_label": "Σ",
+          "menu_row": [
+            "x",
+            "VARS",
+            "",
+            "ALL",
+            "",
+            "Σ"
+          ],
+          "menu_index": 5,
+          "explain": "Press Σ+ ({Σ}) to clear all six statistics registers (p. 11–2).",
+          "lcd_preview": "0.0000"
+        }
+      ]
+    },
+    {
+      "task_id": "summation.add_pair",
+      "prerequisites": [
+        "Statistics registers cleared with ↰ CLEAR {Σ}."
+      ],
+      "result_state": {
+        "Stats Registers": "Data pair (x, y) accumulated; X displays updated item count n"
+      },
+      "hidden_registers_used": [
+        "n (reg 28)",
+        "Σx (reg 29)",
+        "Σy (reg 30)",
+        "Σx² (reg 31)",
+        "Σy² (reg 32)",
+        "Σxy (reg 33)"
+      ],
+      "notes": "Enter y first (ENTER into Y-register), then x into X-register, then press Σ+. For 1-variable data, simply enter x and press Σ+ (pp. 11–2 to 11–3).",
+      "steps": [
+        {
+          "type": "input",
+          "label": "Enter y value (e.g., 4.63)",
+          "explain": "Key in the y-coordinate (or weight for weighted mean) first (p. 11–2).",
+          "lcd_preview": "4.63_"
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "explain": "Press ENTER to lift y into the Y-register (p. 11–2).",
+          "lcd_preview": "4.6300"
+        },
+        {
+          "type": "input",
+          "label": "Enter x value (e.g., 20)",
+          "explain": "Key in the paired x-coordinate into the X-register (p. 11–2).",
+          "lcd_preview": "20_"
+        },
+        {
+          "type": "key",
+          "key_id": "SIGMA_PLUS",
+          "explain": "Press Σ+ to accumulate (x, y) into registers 28–33; display shows updated count n (p. 11–2).",
+          "lcd_preview": "1.0000"
+        }
+      ]
+    },
+    {
+      "task_id": "summation.undo_pair",
+      "prerequisites": [
+        "Incorrect (x, y) pair previously entered via Σ+."
+      ],
+      "result_state": {
+        "Stats Registers": "Erroneous observation backed out and item count n decremented by 1"
+      },
+      "hidden_registers_used": [
+        "n (reg 28)",
+        "Σx (reg 29)",
+        "Σy (reg 30)",
+        "Σx² (reg 31)",
+        "Σy² (reg 32)",
+        "Σxy (reg 33)"
+      ],
+      "notes": "Re-enter the exact mistyped pair in y ENTER x order and press ↰ Σ− to subtract it out cleanly without clearing the dataset, then re-enter the corrected pair with Σ+ (p. 11–3).",
+      "steps": [
+        {
+          "type": "input",
+          "label": "Wrong y ENTER wrong x (e.g., 4 ENTER 20)",
+          "explain": "Enter the erroneous y value, press ENTER, then enter the erroneous x value (p. 11–3).",
+          "lcd_preview": "20_"
+        },
+        {
+          "type": "key",
+          "key_id": "SHIFT_L",
+          "shift": "left",
+          "explain": "Press orange left-shift ↰ for Σ− (p. 11–3).",
+          "lcd_preview": "↰ 20"
+        },
+        {
+          "type": "key",
+          "key_id": "SIGMA_PLUS",
+          "shift": "left",
+          "function": "Σ−",
+          "explain": "Press Σ+ (↰ Σ−) to remove the erroneous pair; display shows decremented n (p. 11–3).",
+          "lcd_preview": "1.0000"
+        }
+      ]
+    },
+    {
+      "task_id": "stats.mean",
+      "prerequisites": [
+        "At least 1 observation accumulated via Σ+."
+      ],
+      "result_state": {
+        "X-Register": "Arithmetic mean x̄ or ȳ displayed (leaves statistics registers intact)"
+      },
+      "hidden_registers_used": [
+        "n (reg 28)",
+        "Σx (reg 29)",
+        "Σy (reg 30)"
+      ],
+      "notes": "The ↱ x̄,ȳ menu on the yˣ key provides x̄ (mean of x), ȳ (mean of y), and x̄w (weighted mean of x weighted by y) (pp. 1–5, 11–4).",
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "SHIFT_R",
+          "shift": "right",
+          "explain": "Press blue right-shift ↱ for the x̄,ȳ menu (p. 11–4).",
+          "lcd_preview": "↱ 5.0000"
+        },
+        {
+          "type": "key",
+          "key_id": "YX",
+          "shift": "right",
+          "function": "x̄,ȳ",
+          "explain": "Press yˣ (↱ x̄,ȳ) to display x̄ ȳ x̄w across the first three soft keys (p. 11–4).",
+          "lcd_preview": "x̄ ȳ x̄w"
+        }
+      ],
+      "branches": [
+        {
+          "id": "mean_x",
+          "label": "Mean of x ({x̄})",
+          "description": "Compute arithmetic mean x̄ = Σx / n (p. 11–4).",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "SQRT",
+              "menu_label": "x̄",
+              "menu_row": [
+                "x̄",
+                "ȳ",
+                "x̄w",
+                "",
+                "",
+                ""
+              ],
+              "menu_index": 0,
+              "explain": "Press √x ({x̄}) to compute x̄ in X (p. 11–4).",
+              "lcd_preview": "40.0000"
+            }
+          ]
+        },
+        {
+          "id": "mean_y",
+          "label": "Mean of y ({ȳ})",
+          "description": "Compute arithmetic mean ȳ = Σy / n for two-variable data (p. 11–4).",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "EXP",
+              "menu_label": "ȳ",
+              "menu_row": [
+                "x̄",
+                "ȳ",
+                "x̄w",
+                "",
+                "",
+                ""
+              ],
+              "menu_index": 1,
+              "explain": "Press eˣ ({ȳ}) to compute ȳ in X (p. 11–4).",
+              "lcd_preview": "6.4020"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "stats.sdev",
+      "prerequisites": [
+        "At least 2 observations accumulated via Σ+."
+      ],
+      "result_state": {
+        "X-Register": "Sample (sx, sy; n−1) or population (σx, σy; n) standard deviation computed"
+      },
+      "hidden_registers_used": [
+        "n (reg 28)",
+        "Σx (reg 29)",
+        "Σy (reg 30)",
+        "Σx² (reg 31)",
+        "Σy² (reg 32)"
+      ],
+      "notes": "Unlike the HP-15C/HP-12C (which only have built-in sample s), the HP-32SII provides both sample (sx, sy) and population (σx, σy) standard deviations directly in the ↱ S,σ menu (pp. 11–6 to 11–7).",
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "SHIFT_R",
+          "shift": "right",
+          "explain": "Press blue right-shift ↱ for the S,σ menu (p. 11–6).",
+          "lcd_preview": "↱ 4.0000"
+        },
+        {
+          "type": "key",
+          "key_id": "INV",
+          "shift": "right",
+          "function": "S,σ",
+          "explain": "Press 1/x (↱ S,σ) to display sx sy σx σy (pp. 1–5, 11–6).",
+          "lcd_preview": "sx sy σx σy"
+        }
+      ],
+      "branches": [
+        {
+          "id": "sample_sdev",
+          "label": "Sample Standard Deviation ({sx} or {sy})",
+          "description": "Compute sample standard deviation (n−1 denominator) for x or y (p. 11–6).",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "SQRT",
+              "menu_label": "sx (or sy)",
+              "menu_row": [
+                "sx",
+                "sy",
+                "σx",
+                "σy",
+                "",
+                ""
+              ],
+              "menu_index": 0,
+              "explain": "Press √x ({sx}) or eˣ ({sy}) for sample standard deviation (p. 11–6).",
+              "lcd_preview": "4.2720"
+            }
+          ]
+        },
+        {
+          "id": "pop_sdev",
+          "label": "Population Standard Deviation ({σx} or {σy})",
+          "description": "Compute population standard deviation (n denominator) for x or y (p. 11–7).",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "LN",
+              "menu_label": "σx (or σy)",
+              "menu_row": [
+                "sx",
+                "sy",
+                "σx",
+                "σy",
+                "",
+                ""
+              ],
+              "menu_index": 2,
+              "explain": "Press LN ({σx}) or yˣ ({σy}) for population standard deviation (p. 11–7).",
+              "lcd_preview": "3.6997"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "stats.linear_regression",
+      "prerequisites": [
+        "At least 2 paired (x, y) observations entered via y ENTER x Σ+."
+      ],
+      "result_state": {
+        "X-Register": "Linear regression slope m, y-intercept b, or correlation r computed"
+      },
+      "hidden_registers_used": [
+        "n (reg 28)",
+        "Σx (reg 29)",
+        "Σy (reg 30)",
+        "Σx² (reg 31)",
+        "Σy² (reg 32)",
+        "Σxy (reg 33)"
+      ],
+      "notes": "The ↱ L.R. menu on the LN key exposes x̂, ŷ, r, m, and b directly without needing to swap X and Y (pp. 1–5, 11–8 to 11–9).",
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "SHIFT_R",
+          "shift": "right",
+          "explain": "Press blue right-shift ↱ for L.R. (p. 11–8).",
+          "lcd_preview": "↱ 5.0000"
+        },
+        {
+          "type": "key",
+          "key_id": "LN",
+          "shift": "right",
+          "function": "L.R.",
+          "explain": "Press LN (↱ L.R.) to display x̂ ŷ r m b (pp. 1–5, 11–8).",
+          "lcd_preview": "x̂ ŷ r m b"
+        }
+      ],
+      "branches": [
+        {
+          "id": "slope_m",
+          "label": "Slope ({m})",
+          "description": "Compute slope m of best-fit line y = mx + b (pp. 11–8 to 11–9).",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "YX",
+              "menu_label": "m",
+              "menu_row": [
+                "x̂",
+                "ŷ",
+                "r",
+                "m",
+                "b",
+                ""
+              ],
+              "menu_index": 3,
+              "explain": "Press yˣ ({m}) to compute the regression slope (p. 11–9).",
+              "lcd_preview": "0.0387"
+            }
+          ]
+        },
+        {
+          "id": "intercept_b",
+          "label": "y-Intercept ({b})",
+          "description": "Compute y-intercept b of best-fit line y = mx + b (pp. 11–8 to 11–9).",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "INV",
+              "menu_label": "b",
+              "menu_row": [
+                "x̂",
+                "ŷ",
+                "r",
+                "m",
+                "b",
+                ""
+              ],
+              "menu_index": 4,
+              "explain": "Press 1/x ({b}) to compute the y-intercept (p. 11–9).",
+              "lcd_preview": "4.8560"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "stats.forecast_y",
+      "prerequisites": [
+        "At least 2 paired (x, y) observations accumulated via y ENTER x Σ+."
+      ],
+      "result_state": {
+        "X-Register": "Forecasted ŷ (or x̂) or correlation coefficient r displayed"
+      },
+      "hidden_registers_used": [
+        "n (reg 28)",
+        "Σx (reg 29)",
+        "Σy (reg 30)",
+        "Σx² (reg 31)",
+        "Σy² (reg 32)",
+        "Σxy (reg 33)"
+      ],
+      "notes": "Key in the target x before opening ↱ L.R. {ŷ} (or target y before {x̂}); select {r} directly for Pearson's correlation coefficient (pp. 11–8 to 11–9).",
+      "steps": [],
+      "branches": [
+        {
+          "id": "predict_y_hat",
+          "label": "Predict ŷ from Target x (↱ L.R. → {ŷ})",
+          "description": "Estimate y for a given x along the fitted regression line (p. 11–8).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Target x value (e.g., 50)",
+              "explain": "Enter the target x value into X (p. 11–8).",
+              "lcd_preview": "50_"
+            },
+            {
+              "type": "key",
+              "key_id": "SHIFT_R",
+              "shift": "right",
+              "explain": "Press ↱ then LN (↱ L.R.) (p. 11–8).",
+              "lcd_preview": "↱ 50"
+            },
+            {
+              "type": "key",
+              "key_id": "LN",
+              "shift": "right",
+              "function": "L.R.",
+              "explain": "Displays x̂ ŷ r m b (p. 11–8).",
+              "lcd_preview": "x̂ ŷ r m b"
+            },
+            {
+              "type": "menu_select",
+              "key_id": "EXP",
+              "menu_label": "ŷ (or x̂)",
+              "menu_row": [
+                "x̂",
+                "ŷ",
+                "r",
+                "m",
+                "b",
+                ""
+              ],
+              "menu_index": 1,
+              "explain": "Press eˣ ({ŷ}) to forecast ŷ (or √x {x̂} to predict x from a given y) (p. 11–8).",
+              "lcd_preview": "6.7885"
+            }
+          ]
+        },
+        {
+          "id": "correlation_r",
+          "label": "Correlation Coefficient ({r})",
+          "description": "Inspect Pearson correlation coefficient r ∈ [−1, 1] (p. 11–9).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "SHIFT_R",
+              "shift": "right",
+              "explain": "Press ↱ then LN (↱ L.R.) (p. 11–9).",
+              "lcd_preview": "↱ 5.0000"
+            },
+            {
+              "type": "key",
+              "key_id": "LN",
+              "shift": "right",
+              "function": "L.R.",
+              "explain": "Displays x̂ ŷ r m b (p. 11–9).",
+              "lcd_preview": "x̂ ŷ r m b"
+            },
+            {
+              "type": "menu_select",
+              "key_id": "LN",
+              "menu_label": "r",
+              "menu_row": [
+                "x̂",
+                "ŷ",
+                "r",
+                "m",
+                "b",
+                ""
+              ],
+              "menu_index": 2,
+              "explain": "Press LN ({r}) to display the correlation coefficient (p. 11–9).",
+              "lcd_preview": "0.9854"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "engineering.rms",
+      "prerequisites": [
+        "Samples x₁, …, xₙ accumulated via Σ+ (after ↰ CLEAR {Σ})."
+      ],
+      "result_state": {
+        "X-Register": "Root Mean Square √(Σx² / n) computed cleanly from ↱ SUMS"
+      },
+      "hidden_registers_used": [
+        "n (reg 28)",
+        "Σx² (reg 31)"
+      ],
+      "notes": "Recall Σx² (reg 31) and n (reg 28) directly from the ↱ SUMS menu, divide, and take √x (pp. 11–4, 11–11).",
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "SHIFT_R",
+          "shift": "right",
+          "explain": "Press ↱ Σ+ (↱ SUMS) to access Σx² and n (p. 11–11).",
+          "lcd_preview": "n x y x² y² xy"
+        },
+        {
+          "type": "menu_select",
+          "key_id": "YX",
+          "menu_label": "x²",
+          "menu_row": [
+            "n",
+            "x",
+            "y",
+            "x²",
+            "y²",
+            "xy"
+          ],
+          "menu_index": 3,
+          "explain": "Press yˣ ({x²}) to recall Σx² into X (p. 11–11).",
+          "lcd_preview": "56.0000"
+        },
+        {
+          "type": "key",
+          "key_id": "SIGMA_PLUS",
+          "shift": "right",
+          "function": "SUMS",
+          "explain": "Press ↱ Σ+ (↱ SUMS) again to recall n (p. 11–11).",
+          "lcd_preview": "n x y x² y² xy"
+        },
+        {
+          "type": "menu_select",
+          "key_id": "SQRT",
+          "menu_label": "n",
+          "menu_row": [
+            "n",
+            "x",
+            "y",
+            "x²",
+            "y²",
+            "xy"
+          ],
+          "menu_index": 0,
+          "explain": "Press √x ({n}) to push item count n into X (Σx² lifts into Y) (p. 11–11).",
+          "lcd_preview": "3.0000"
+        },
+        {
+          "type": "key",
+          "key_id": "DIV",
+          "explain": "Press ÷ to compute the mean square Σx² / n (p. 11–11).",
+          "lcd_preview": "18.6667"
+        },
+        {
+          "type": "key",
+          "key_id": "SQRT",
+          "explain": "Press √x to obtain the Root Mean Square (RMS) (p. 4–2).",
+          "lcd_preview": "4.3205"
+        }
+      ]
+    },
+    {
+      "task_id": "engineering.weighted_mean",
+      "prerequisites": [
+        "Clear stats (↰ CLEAR {Σ}), then enter each pair as weight (y) ENTER value (x) Σ+."
+      ],
+      "result_state": {
+        "X-Register": "Weighted mean x̄w = Σ(x·y) / Σy displayed directly"
+      },
+      "hidden_registers_used": [
+        "Σy (reg 30)",
+        "Σxy (reg 33)"
+      ],
+      "notes": "Watch the RPN entry order: weight goes into y (enter first, press ENTER) and data value goes into x, then press Σ+. The built-in {x̄w} key in ↱ x̄,ȳ computes Σxy / Σy directly (p. 11–4).",
+      "steps": [
+        {
+          "type": "input",
+          "label": "For each item: weight ENTER value Σ+",
+          "explain": "Enter weight into Y and value into X (e.g., 0.3 ENTER 85 Σ+, 0.7 ENTER 92 Σ+) (p. 11–4).",
+          "lcd_preview": "2.0000"
+        },
+        {
+          "type": "key",
+          "key_id": "SHIFT_R",
+          "shift": "right",
+          "explain": "Press blue right-shift ↱ for x̄,ȳ (p. 11–4).",
+          "lcd_preview": "↱ 2.0000"
+        },
+        {
+          "type": "key",
+          "key_id": "YX",
+          "shift": "right",
+          "function": "x̄,ȳ",
+          "explain": "Press yˣ (↱ x̄,ȳ) to display x̄ ȳ x̄w (p. 11–4).",
+          "lcd_preview": "x̄ ȳ x̄w"
+        },
+        {
+          "type": "menu_select",
+          "key_id": "LN",
+          "menu_label": "x̄w",
+          "menu_row": [
+            "x̄",
+            "ȳ",
+            "x̄w",
+            "",
+            "",
+            ""
+          ],
+          "menu_index": 2,
+          "explain": "Press LN ({x̄w}) to compute weighted mean Σ(x·y)/Σy = 89.9000 (p. 11–4).",
+          "lcd_preview": "89.9000"
+        }
+      ]
+    }
+  ]
+}

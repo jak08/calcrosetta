@@ -1,0 +1,218 @@
+{
+  "calculator_id": "hp32sii",
+  "pack_name": "Equation List, HP Solve Root Finder & Numerical Integration (∫FN)",
+  "source": "HP 32SII RPN Scientific Calculator Owner's Manual (Ed. 5, Ch. 6–8 & Ch. 14, pp. 6–1 to 8–9, 14–1 to 14–10)",
+  "procedures": [
+    {
+      "task_id": "solver.expr_eval",
+      "prerequisites": [
+        "Calculator in Run mode (decimal base)."
+      ],
+      "result_state": {
+        "Equation List & Variables": "Algebraic equation saved in EQN list, variable prompts answered, and result computed (and stored in LHS variable for assignments)"
+      },
+      "hidden_registers_used": [
+        "A–Z"
+      ],
+      "notes": "Equations entered via ↱ EQN persist in the Equation List until deleted (scroll with ↰ ▼ / ↰ ▲; clear displayed equation with ↰ CLEAR). Pressing ENTER evaluates an assignment (V=...) and stores into V, while XEQ treats '=' as '−' (pp. 6–4 to 6–14).",
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "SHIFT_R",
+          "shift": "right",
+          "explain": "Press blue right-shift ↱ for EQN (p. 6–5).",
+          "lcd_preview": "↱ 0.0000"
+        },
+        {
+          "type": "key",
+          "key_id": "STO",
+          "shift": "right",
+          "function": "EQN",
+          "explain": "Press STO (↱ EQN) to enter Equation mode (EQN annunciator lights) (p. 6–5).",
+          "lcd_preview": "EQN"
+        },
+        {
+          "type": "input",
+          "label": "Type formula (e.g., V=.25×π×D^2×L) → ENTER",
+          "explain": "Type the algebraic equation using letter keys (RCL letter for variables in equation entry), ↱ =, ↱ (, ↱ ), and math keys, then press ENTER to store (pp. 6–5 to 6–7).",
+          "lcd_preview": "EQN V=.25×π×D^2"
+        },
+        {
+          "type": "key",
+          "key_id": "ENTER",
+          "explain": "With the equation displayed, press ENTER (or XEQ) to evaluate and prompt for each right-hand variable (pp. 6–12 to 6–14).",
+          "lcd_preview": "D? 0.0000"
+        },
+        {
+          "type": "input",
+          "label": "Answer each var? prompt with value + R/S",
+          "explain": "Type each variable value and press R/S (or just R/S to keep its existing stored value); final result displays and stores into LHS variable V (pp. 6–12 to 6–14).",
+          "lcd_preview": "78.5398"
+        }
+      ]
+    },
+    {
+      "task_id": "solver.find_root",
+      "prerequisites": [
+        "Equation entered in ↱ EQN list, OR RPN function routine labeled (e.g., LBL F) in program memory."
+      ],
+      "result_state": {
+        "Stack & Unknown Variable": "Root x* stored in unknown variable and displayed in X (Y holds previous estimate, Z holds f(x*))"
+      },
+      "hidden_registers_used": [
+        "A–Z"
+      ],
+      "notes": "HP Solve finds a real root for ANY variable in a displayed equation without algebraic rearrangement. Providing two bracketing guesses (store first guess in unknown variable, place second guess in X before ↱ SOLVE) guides convergence toward a specific root (pp. 7–1 to 7–10, 14–1).",
+      "steps": [],
+      "branches": [
+        {
+          "id": "solve_equation",
+          "label": "Solve Displayed Equation (↱ EQN → ↱ SOLVE)",
+          "description": "Solve any equation in the Equation List for any chosen variable (pp. 7–1 to 7–6).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "STO",
+              "shift": "right",
+              "function": "EQN",
+              "explain": "Press ↱ STO (↱ EQN) and scroll with ↰ ▼ / ↰ ▲ to display the target equation (p. 7–2).",
+              "lcd_preview": "EQN X^3-2×X-5=0"
+            },
+            {
+              "type": "key",
+              "key_id": "SHIFT_R",
+              "shift": "right",
+              "explain": "Press blue right-shift ↱ for SOLVE (p. 7–2).",
+              "lcd_preview": "↱ EQN X^3-2×X-5"
+            },
+            {
+              "type": "key",
+              "key_id": "N7",
+              "shift": "right",
+              "function": "SOLVE",
+              "explain": "Press 7 (↱ SOLVE); displays 'SOLVE _' with A..Z active (p. 7–2).",
+              "lcd_preview": "A..Z SOLVE _"
+            },
+            {
+              "type": "input",
+              "label": "Press unknown variable letter (e.g., X), answer prompts + R/S",
+              "explain": "Select the variable to solve for, supply known variables with R/S (optional initial guess in unknown var before solving), and wait for SOLVING to finish (pp. 7–2 to 7–7).",
+              "lcd_preview": "X=2.0946"
+            }
+          ]
+        },
+        {
+          "id": "solve_program",
+          "label": "Solve RPN Program Routine (↱ FN= → ↱ SOLVE)",
+          "description": "Designate a labeled RPN program (LBL F ... RTN) with ↱ FN= and solve for an unknown variable (pp. 14–1 to 14–5).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "XEQ",
+              "shift": "right",
+              "function": "FN=",
+              "explain": "In Run mode, press ↱ XEQ (↱ FN=) and press the program label letter (e.g., F) (p. 14–2).",
+              "lcd_preview": "FN= F"
+            },
+            {
+              "type": "input",
+              "label": "Store initial guess(es) in target var & X",
+              "explain": "Optionally store one initial estimate into the unknown variable and leave a second estimate in X (p. 14–2).",
+              "lcd_preview": "2.0000"
+            },
+            {
+              "type": "key",
+              "key_id": "N7",
+              "shift": "right",
+              "function": "SOLVE",
+              "explain": "Press ↱ 7 (↱ SOLVE) and press the unknown variable letter to find the root (p. 14–2).",
+              "lcd_preview": "X=2.0946"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "solver.numerical_integration",
+      "prerequisites": [
+        "Set display format (↰ DISP → {FX}/{SC} n) to control integration accuracy (more digits = tighter tolerance, longer runtime)."
+      ],
+      "result_state": {
+        "Stack (Y, X)": "Definite integral ∫ₐᵇ f(x) dx in X and estimated uncertainty ΔI in Y (x≷y to inspect)"
+      },
+      "hidden_registers_used": [
+        "A–Z"
+      ],
+      "notes": "Lower limit a goes into Y and upper limit b goes into X before launching ↱ ∫. Integration tolerance tracks the current display format (e.g., FIX 4 or SCI 3). Nested double integration is not supported (pp. 8–2 to 8–8, 14–7 to 14–10).",
+      "steps": [
+        {
+          "type": "input",
+          "label": "Lower limit a ENTER Upper limit b (e.g., 0 ENTER 2)",
+          "explain": "Push lower limit a into Y and upper limit b into X on the RPN stack (p. 8–3).",
+          "lcd_preview": "2.0000"
+        }
+      ],
+      "branches": [
+        {
+          "id": "integrate_equation",
+          "label": "Integrate Displayed Equation (↱ EQN → ↱ ∫)",
+          "description": "Numerically integrate an expression stored in the Equation List (pp. 8–2 to 8–7).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "STO",
+              "shift": "right",
+              "function": "EQN",
+              "explain": "Press ↱ STO (↱ EQN) and scroll to the integrand expression (e.g., SIN(X)÷X) (pp. 8–2, 8–8).",
+              "lcd_preview": "EQN SIN(X)÷X"
+            },
+            {
+              "type": "key",
+              "key_id": "SHIFT_R",
+              "shift": "right",
+              "explain": "Press blue right-shift ↱ for ∫ (p. 8–3).",
+              "lcd_preview": "↱ EQN SIN(X)÷X"
+            },
+            {
+              "type": "key",
+              "key_id": "N8",
+              "shift": "right",
+              "function": "∫",
+              "explain": "Press 8 (↱ ∫), then press the integration variable letter (e.g., X) and answer any constant prompts with R/S (pp. 8–3, 8–8).",
+              "lcd_preview": "∫=1.6054"
+            },
+            {
+              "type": "key",
+              "key_id": "SWAP",
+              "explain": "Press x≷y to inspect the estimated integration uncertainty ΔI in Y (p. 8–7).",
+              "lcd_preview": "0.0001"
+            }
+          ]
+        },
+        {
+          "id": "integrate_program",
+          "label": "Integrate RPN Program Routine (↱ FN= → ↱ ∫)",
+          "description": "Integrate a labeled RPN program (LBL F ... RTN) that evaluates f(x) from X (pp. 14–7 to 14–8).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "XEQ",
+              "shift": "right",
+              "function": "FN=",
+              "explain": "Press ↱ XEQ (↱ FN=) and enter the program label (e.g., F) (p. 14–7).",
+              "lcd_preview": "FN= F"
+            },
+            {
+              "type": "key",
+              "key_id": "N8",
+              "shift": "right",
+              "function": "∫",
+              "explain": "With limits a in Y and b in X, press ↱ 8 (↱ ∫) and press the variable of integration letter (p. 14–7).",
+              "lcd_preview": "∫=1.6054"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

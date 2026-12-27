@@ -231,7 +231,11 @@
       "procedure_files": [
         "data/procedures/hp32sii.basics.json",
         "data/procedures/hp32sii.trig.json",
-        "data/procedures/hp32sii.complex_vectors.json"
+        "data/procedures/hp32sii.complex_vectors.json",
+        "data/procedures/hp32sii.stats.json",
+        "data/procedures/hp32sii.solver.json",
+        "data/procedures/hp32sii.base_n.json",
+        "data/procedures/hp32sii.programming.json"
       ]
     }
   ]

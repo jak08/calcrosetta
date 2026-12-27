@@ -1,0 +1,175 @@
+{
+  "calculator_id": "hp32sii",
+  "pack_name": "Base-N Conversions, 36-Bit Two's-Complement Arithmetic & Window Scrolling",
+  "source": "HP 32SII RPN Scientific Calculator Owner's Manual (Ed. 5, Ch. 10, pp. 10–1 to 10–7)",
+  "procedures": [
+    {
+      "task_id": "base_n.mode_convert",
+      "prerequisites": [
+        "Calculator in Run mode."
+      ],
+      "result_state": {
+        "Number Base (36-Bit)": "Active base switched among DEC, HX, OC, or BN and X converted cleanly without truncating underlying decimal value until arithmetic is performed"
+      },
+      "hidden_registers_used": [
+        "LASTx"
+      ],
+      "notes": "In HX, OC, and BN modes, the HP-32SII uses fixed 36-bit two's-complement integers (+, −, ×, ÷, +/−; hex range 800000000..7FFFFFFFF, oct 12 digits, bin 36 bits). Top-row keys √x..Σ+ enter hex digits A..F. Note: unlike the HP-16C/HP-35s/HP-42S, the HP-32SII does NOT have built-in bitwise logic (AND/OR/XOR/NOT) or bit shifts (pp. 10–1 to 10–5).",
+      "steps": [
+        {
+          "type": "key",
+          "key_id": "SHIFT_L",
+          "shift": "left",
+          "explain": "Press orange left-shift ↰ for the BASE menu (p. 10–1).",
+          "lcd_preview": "↰ 255.0000"
+        },
+        {
+          "type": "key",
+          "key_id": "MUL",
+          "shift": "left",
+          "function": "BASE",
+          "explain": "Press × (↰ BASE) to display DEC HX OC BN across the top soft keys (pp. 1–5, 10–1).",
+          "lcd_preview": "DEC HX OC BN"
+        }
+      ],
+      "branches": [
+        {
+          "id": "switch_hex",
+          "label": "Hexadecimal Mode ({HX}) & 36-Bit Arithmetic",
+          "description": "Convert X to Hex (up to 9 hex digits); top-row keys √x..Σ+ type A..F (pp. 10–1 to 10–3).",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "EXP",
+              "menu_label": "HX",
+              "menu_row": [
+                "DEC",
+                "HX",
+                "OC",
+                "BN",
+                "",
+                ""
+              ],
+              "menu_index": 1,
+              "explain": "Press eˣ ({HX}) to switch to Hexadecimal (HEX annunciator lights; 255 → FF) (pp. 10–1 to 10–3).",
+              "lcd_preview": "H/O/B FF"
+            },
+            {
+              "type": "input",
+              "label": "Optional arithmetic (e.g., 12F ENTER E9A +)",
+              "explain": "Use √x..Σ+ for A..F and +, −, ×, ÷, or +/− (two's complement) for 36-bit integer arithmetic (pp. 10–3 to 10–5).",
+              "lcd_preview": "H/O/B FC9"
+            }
+          ]
+        },
+        {
+          "id": "switch_oct_bin",
+          "label": "Octal ({OC}) or Binary ({BN}) Mode",
+          "description": "Convert X to 12-digit Octal or 36-bit Binary (pp. 10–1 to 10–2).",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "YX",
+              "menu_label": "BN (or OC)",
+              "menu_row": [
+                "DEC",
+                "HX",
+                "OC",
+                "BN",
+                "",
+                ""
+              ],
+              "menu_index": 3,
+              "explain": "Press LN ({OC}) for Octal or yˣ ({BN}) for Binary; press ↰ BASE {DEC} (√x) to return to Decimal (pp. 10–1 to 10–2).",
+              "lcd_preview": "H/O/B 11111111"
+            }
+          ]
+        },
+        {
+          "id": "return_dec",
+          "label": "Return to Decimal Mode ({DEC})",
+          "description": "Restore standard base-10 floating-point display (fractional parts preserved if no base-N arithmetic ran) (p. 10–2).",
+          "steps": [
+            {
+              "type": "menu_select",
+              "key_id": "SQRT",
+              "menu_label": "DEC",
+              "menu_row": [
+                "DEC",
+                "HX",
+                "OC",
+                "BN",
+                "",
+                ""
+              ],
+              "menu_index": 0,
+              "explain": "Press √x ({DEC}) to return to Decimal mode (p. 10–2).",
+              "lcd_preview": "255.0000"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "base_n.window_scroll",
+      "prerequisites": [
+        "A binary integer longer than 12 bits displayed in {BN} mode, OR a long non-decimal variable inspected with ↱ VIEW / ↰ INPUT."
+      ],
+      "result_state": {
+        "12-Char LCD Window": "Hidden upper/lower 12-bit binary windows or label-obscured digits revealed cleanly"
+      },
+      "hidden_registers_used": [],
+      "notes": "36-bit binary values span up to three 12-bit windows; left/right arrow annunciators indicate hidden bits. Press √x (leftmost top key) to view higher bits, Σ+ (rightmost top key) to return to lower bits, or hold ↱ SHOW to reveal digits hidden behind 'A=...' (pp. 10–2, 10–6 to 10–7).",
+      "steps": [],
+      "branches": [
+        {
+          "id": "scroll_binary_windows",
+          "label": "Scroll 36-Bit Binary Windows (√x ← / Σ+ →)",
+          "description": "Step across the three 12-bit windows of a long binary integer (pp. 10–2, 10–6).",
+          "steps": [
+            {
+              "type": "input",
+              "label": "Convert long hex/dec to Binary (e.g., 24FF in HX → ↰ BASE {BN})",
+              "explain": "Enter 24FF in {HX} and switch to {BN}; the rightmost 12 bits display with a left-continuation annunciator (p. 10–2).",
+              "lcd_preview": "←010011111111"
+            },
+            {
+              "type": "key",
+              "key_id": "SQRT",
+              "explain": "Press √x (leftmost top key) once or twice to scroll left to higher 12-bit windows (shows upper bits '10') (pp. 10–2, 10–6).",
+              "lcd_preview": "10→"
+            },
+            {
+              "type": "key",
+              "key_id": "SIGMA_PLUS",
+              "explain": "Press Σ+ (rightmost top key) to scroll right back to the lowest 12-bit window (pp. 10–2, 10–6).",
+              "lcd_preview": "←010011111111"
+            }
+          ]
+        },
+        {
+          "id": "show_hidden_digits",
+          "label": "Reveal Label-Obscured Digits (Hold ↱ SHOW)",
+          "description": "Inspect full octal/hex digits truncated behind 'A=...' during ↱ VIEW or ↰ INPUT (pp. 10–6 to 10–7).",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "SHIFT_R",
+              "shift": "right",
+              "explain": "While viewing a long octal/hex variable (e.g., ↱ VIEW A shows 'A=...456712345'), press ↱ (p. 10–7).",
+              "lcd_preview": "↱ A=...5671234"
+            },
+            {
+              "type": "key",
+              "key_id": "ENTER",
+              "shift": "right",
+              "function": "SHOW",
+              "explain": "Press and hold ENTER (↱ SHOW) to display all 12 digits without the 'A=' prefix (p. 10–7).",
+              "lcd_preview": "123456712345"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

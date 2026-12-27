@@ -201,6 +201,10 @@ body {
   min-height: 0;
   overflow: hidden;
 }
+.workspace.workspace-full,
+.workspace:has(.sidebar.hidden) {
+  grid-template-columns: 1fr;
+}
 
 .sidebar {
   background: var(--panel);
@@ -2284,50 +2288,293 @@ body {
 }
 
 /* ==========================================================================
-   Calculator Feature Matrix Modal
+   Progress Hub (Top-Level 🏆 Progress View: Achievements, Mastery & Matrix)
    ========================================================================== */
-.modal-dialog-matrix {
-  width: min(1240px, 100%);
-  max-height: min(90vh, 900px);
+.sidebar.hidden {
+  display: none;
 }
-.matrix-modal-body {
+.progress-stage {
+  max-width: 1380px;
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
+  gap: 20px;
+  padding-bottom: 36px;
+}
+.progress-stage.hidden {
+  display: none;
+}
+.progress-hero {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
   gap: 12px;
-  padding: 14px 18px 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
 }
-.matrix-calc-strip {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+.progress-hero h2 {
+  font-size: 21px;
+  font-weight: 800;
+  color: #f8fafc;
+  margin-bottom: 4px;
+}
+.progress-hero-sub {
+  font-size: 13px;
+  color: var(--muted);
+}
+.progress-hero-stats {
+  display: flex;
   gap: 8px;
+  flex-wrap: wrap;
 }
-.matrix-calc-card {
+.progress-stat-pill {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #cbd5e1;
+}
+.progress-stat-pill strong {
+  color: #38bdf8;
+}
+.progress-section {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.progress-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.progress-section-head h3 {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #f8fafc;
+  letter-spacing: 0.01em;
+}
+.progress-section-sub {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Achievement Badges Row */
+.achievements-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+  gap: 10px;
+}
+.achievement-card {
   background: var(--bg);
   border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 12px 13px;
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.achievement-card.is-locked {
+  opacity: 0.68;
+}
+.achievement-card.is-unlocked {
+  border-color: rgba(234, 179, 8, 0.55);
+  background: linear-gradient(135deg, rgba(234, 179, 8, 0.1), rgba(249, 115, 22, 0.05));
+}
+.achievement-icon {
+  width: 36px;
+  height: 36px;
   border-radius: 9px;
-  padding: 8px 10px;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  flex-shrink: 0;
+  background: var(--panel-alt);
+  border: 1px solid var(--border);
+}
+.achievement-card.is-unlocked .achievement-icon {
+  background: rgba(234, 179, 8, 0.18);
+  border-color: rgba(234, 179, 8, 0.55);
+}
+.achievement-body {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 3px;
+  min-width: 0;
 }
-.matrix-calc-top {
+.achievement-title-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.achievement-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #f8fafc;
+}
+.achievement-status {
+  font-size: 9.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--panel-alt);
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+.achievement-card.is-unlocked .achievement-status {
+  background: rgba(34, 197, 94, 0.16);
+  color: #4ade80;
+  border-color: rgba(34, 197, 94, 0.45);
+}
+.achievement-desc {
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.35;
+}
+.achievement-progress {
+  font-size: 11px;
+  font-weight: 600;
+  color: #93c5fd;
+  margin-top: 2px;
+}
+.achievement-card.is-unlocked .achievement-progress {
+  color: #fde047;
+}
+
+/* Per-Calculator Mastery Grid */
+.mastery-board-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 10px;
+}
+.mastery-board-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 12px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  transition: border-color 0.15s ease;
+}
+.mastery-board-card:hover {
+  border-color: #3f4b61;
+}
+.mastery-board-card.has-progress {
+  border-color: rgba(56, 189, 248, 0.42);
+}
+.mastery-board-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 6px;
 }
-.matrix-calc-name {
-  font-size: 12.5px;
-  font-weight: 700;
+.mastery-board-name {
+  font-size: 13.5px;
+  font-weight: 800;
   color: #f8fafc;
 }
-.matrix-calc-meta {
+.mastery-board-meta {
   display: flex;
   align-items: center;
+  gap: 6px;
   flex-wrap: wrap;
-  gap: 5px;
   font-size: 11px;
   color: var(--muted);
+}
+.mastery-board-bar-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.mastery-board-bar-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11.5px;
+  color: #cbd5e1;
+  font-weight: 600;
+}
+.mastery-board-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 2px;
+}
+.mastery-board-procs {
+  font-size: 11px;
+  color: var(--muted);
+}
+.mastery-continue-btn {
+  padding: 5px 11px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  background: rgba(37, 99, 235, 0.18);
+  border: 1px solid rgba(59, 130, 246, 0.45);
+  color: #93c5fd;
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+.mastery-continue-btn:hover {
+  background: #2563eb;
+  border-color: #60a5fa;
+  color: #ffffff;
+}
+
+/* Unified Calculator Matrix (Tasks & Lessons Toggle) */
+.matrix-mode-toggle {
+  display: inline-flex;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 3px;
+  gap: 3px;
+}
+.matrix-mode-btn {
+  padding: 5px 12px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+.matrix-mode-btn.active {
+  background: #2563eb;
+  color: #ffffff;
+}
+.matrix-mode-btn:not(.active):hover {
+  color: var(--text);
+  background: var(--panel-alt);
+}
+.matrix-legend {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 11.5px;
+  color: var(--muted);
+  flex-wrap: wrap;
+}
+.matrix-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
 }
 .matrix-paradigm-pill {
   padding: 1px 6px;
@@ -2337,11 +2584,6 @@ body {
   color: #cbd5e1;
   font-size: 10px;
   font-weight: 600;
-}
-.matrix-proc-count {
-  margin-left: auto;
-  font-weight: 700;
-  color: #7dd3fc;
 }
 .matrix-filter-bar {
   display: flex;
@@ -2378,7 +2620,7 @@ body {
   border: 1px solid var(--border);
   border-radius: 10px;
   background: var(--bg);
-  max-height: 48vh;
+  max-height: 58vh;
   scrollbar-width: thin;
   scrollbar-color: #334155 transparent;
 }
@@ -2404,7 +2646,7 @@ body {
   z-index: 4;
   text-align: left;
   padding: 8px 12px;
-  min-width: 230px;
+  min-width: 250px;
   border-right: 1px solid var(--border);
 }
 .matrix-th-name {
@@ -2439,6 +2681,12 @@ body {
   border-bottom: 1px solid rgba(44, 51, 66, 0.65);
   padding: 5px 12px;
 }
+.matrix-task-cell-inner {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
 .matrix-task-btn {
   background: transparent;
   border: none;
@@ -2467,8 +2715,8 @@ body {
   width: 24px;
   height: 24px;
   border-radius: 6px;
-  border: 1px solid rgba(34, 197, 94, 0.4);
-  background: rgba(34, 197, 94, 0.14);
+  border: 1px solid rgba(34, 197, 94, 0.45);
+  background: rgba(34, 197, 94, 0.16);
   color: #4ade80;
   font-size: 13px;
   font-weight: 800;
@@ -2478,13 +2726,174 @@ body {
   transition: transform 0.1s ease, background 0.12s ease;
 }
 .matrix-check-btn:hover {
-  background: rgba(34, 197, 94, 0.28);
+  background: rgba(34, 197, 94, 0.3);
   border-color: #4ade80;
+  transform: scale(1.08);
+}
+.matrix-open-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  background: rgba(56, 189, 248, 0.1);
+  color: #7dd3fc;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-grid;
+  place-items: center;
+  transition: transform 0.1s ease, background 0.12s ease;
+}
+.matrix-open-btn:hover {
+  background: rgba(56, 189, 248, 0.26);
+  border-color: #38bdf8;
+  color: #ffffff;
   transform: scale(1.08);
 }
 .matrix-dash {
   color: #475569;
   font-size: 12px;
+}
+
+/* Print Hub Tabs & Settings Modal */
+.print-hub-tabs {
+  display: inline-flex;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 3px;
+  gap: 3px;
+}
+.print-hub-tab {
+  padding: 5px 11px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.print-hub-tab.active {
+  background: #2563eb;
+  color: #ffffff;
+}
+.print-hub-pane {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1;
+}
+.print-hub-pane.hidden {
+  display: none;
+}
+.cheatsheet-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 22px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+}
+.cheatsheet-toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.cheatsheet-toolbar-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.print-current-body {
+  padding: 24px 22px;
+}
+.print-current-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+.print-current-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #f8fafc;
+}
+.print-current-desc {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.modal-dialog-settings {
+  width: min(640px, 100%);
+  max-height: min(88vh, 860px);
+}
+.settings-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(44, 51, 66, 0.55);
+}
+.settings-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+.settings-label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.settings-label strong {
+  font-size: 13px;
+  color: #f8fafc;
+}
+.settings-label span {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.settings-seg-control {
+  padding: 3px;
+}
+.settings-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+}
+.settings-actions-row {
+  display: flex;
+  justify-content: flex-end;
+}
+.backup-btn-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.settings-pack-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 
 /* ==========================================================================
@@ -3149,10 +3558,11 @@ body {
   /* Dedicated 1–2 page ink-friendly print layout when Pocket Cheat Sheet is open */
   body.cheatsheet-open .topbar,
   body.cheatsheet-open .workspace,
-  body.cheatsheet-open #coverageModal,
   body.cheatsheet-open #shortcutsModal,
-  body.cheatsheet-open #backupModal,
+  body.cheatsheet-open #settingsModal,
   body.cheatsheet-open .cheatsheet-modal-header,
+  body.cheatsheet-open .cheatsheet-toolbar,
+  body.cheatsheet-open #printTabCurrent,
   body.cheatsheet-open .toast {
     display: none !important;
   }

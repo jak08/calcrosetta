@@ -57,7 +57,12 @@ const state = {
   lastActiveHelpStepKey: null,
   lessonProgressByCalc: {}, // { [calcId]: { [lessonId]: true } }
   lessonStepState: {},      // `${calcId}::${lessonId}::${stepIdx}` -> { value, status, feedback, hintOpen, helpOpen, helpTaskIdx, helpStepIdx, helpBranchId }
-  cheatSheetCalcId: null
+  cheatSheetCalcId: null,
+  printHubTab: "cheatsheet", // "cheatsheet" | "current"
+  progressMatrixMode: "tasks", // "tasks" | "lessons"
+  matrixSearch: "",
+  matrixCategory: "all",
+  matrixTrack: "all"
 };
 
 function loadUserPrefs() {
@@ -80,7 +85,7 @@ function loadUserPrefs() {
     if (prefs.viewCount === 1 || prefs.viewCount === 2 || prefs.viewCount === 3) {
       state.compareCount = prefs.viewCount;
     }
-    if (prefs.mode === "explore" || prefs.mode === "lessons") {
+    if (prefs.mode === "explore" || prefs.mode === "lessons" || prefs.mode === "progress") {
       state.appMode = prefs.mode;
     }
     if (typeof prefs.supportedOnlyLessons === "boolean") {
@@ -164,9 +169,13 @@ async function init() {
   renderStage();
   renderLessonsSidebar();
   renderLessonStage();
+  renderProgressHub();
 }
 
 function buildShareHash() {
+  if (state.appMode === "progress") {
+    return "mode=progress";
+  }
   if (state.appMode === "lessons") {
     const parts = ["mode=lessons"];
     if (state.selectedLessonId) parts.push(`lesson=${encodeURIComponent(state.selectedLessonId)}`);
@@ -211,7 +220,7 @@ function applyUrlHash() {
   let applied = false;
 
   const modeParam = params.get("mode");
-  if (modeParam === "lessons" || modeParam === "explore") {
+  if (modeParam === "lessons" || modeParam === "explore" || modeParam === "progress") {
     state.appMode = modeParam;
     applied = true;
   }
@@ -431,7 +440,7 @@ function isEditableTarget(el) {
 }
 
 function updateTopbarControls() {
-  const isLessons = state.appMode === "lessons";
+  const isExplore = state.appMode === "explore";
   const modeSwitcher = document.getElementById("modeSwitcher");
   if (modeSwitcher) {
     modeSwitcher.querySelectorAll(".mode-btn").forEach(btn => {
@@ -442,7 +451,7 @@ function updateTopbarControls() {
   }
   const segControl = document.getElementById("compareSegControl");
   if (segControl) {
-    segControl.classList.toggle("hidden", isLessons);
+    segControl.classList.toggle("hidden", !isExplore);
     segControl.querySelectorAll(".seg-btn").forEach(btn => {
       const isCurrent = Number(btn.dataset.count) === state.compareCount;
       btn.classList.toggle("active", isCurrent);
@@ -451,7 +460,7 @@ function updateTopbarControls() {
   }
   const syncBtn = document.getElementById("syncStepsBtn");
   if (syncBtn) {
-    const showSync = !isLessons && state.compareCount > 1;
+    const showSync = isExplore && state.compareCount > 1;
     syncBtn.classList.toggle("hidden", !showSync);
     syncBtn.classList.toggle("is-active", showSync && state.syncSteps);
     syncBtn.setAttribute("aria-pressed", String(showSync && state.syncSteps));
@@ -819,37 +828,33 @@ function bindUI() {
     });
   }
 
-  const printBtn = document.getElementById("printBtn");
-  if (printBtn) {
-    printBtn.addEventListener("click", () => {
-      closeToolsMenu();
-      window.print();
-    });
-  }
-
   const segControl = document.getElementById("compareSegControl");
   if (segControl) {
     Array.from(segControl.querySelectorAll(".seg-btn")).forEach(btn => {
       btn.addEventListener("click", () => {
         setCompareCount(Number(btn.dataset.count) || 1);
+        syncSettingsModalUI();
       });
     });
   }
 
-  const openCoverageBtn = document.getElementById("openCoverageBtn");
-  const closeCoverageBtn = document.getElementById("closeCoverageBtn");
-  const coverageModal = document.getElementById("coverageModal");
   const openShortcutsBtn = document.getElementById("openShortcutsBtn");
   const closeShortcutsBtn = document.getElementById("closeShortcutsBtn");
   const shortcutsModal = document.getElementById("shortcutsModal");
-  const openCheatSheetBtn = document.getElementById("openCheatSheetBtn");
+  const openPrintHubBtn = document.getElementById("openPrintHubBtn");
   const closeCheatSheetBtn = document.getElementById("closeCheatSheetBtn");
   const cheatSheetModal = document.getElementById("cheatSheetModal");
+  const printHubTabs = document.getElementById("printHubTabs");
   const cheatSheetCalcSelect = document.getElementById("cheatSheetCalcSelect");
   const printCheatSheetBtn = document.getElementById("printCheatSheetBtn");
-  const openBackupModalBtn = document.getElementById("openBackupModalBtn");
-  const closeBackupBtn = document.getElementById("closeBackupBtn");
-  const backupModal = document.getElementById("backupModal");
+  const printCurrentViewBtn = document.getElementById("printCurrentViewBtn");
+  const openSettingsBtn = document.getElementById("openSettingsBtn");
+  const closeSettingsBtn = document.getElementById("closeSettingsBtn");
+  const settingsModal = document.getElementById("settingsModal");
+  const prefCompareControl = document.getElementById("prefCompareControl");
+  const prefSupportedOnly = document.getElementById("prefSupportedOnly");
+  const prefCalcSortMode = document.getElementById("prefCalcSortMode");
+  const resetPrefsBtn = document.getElementById("resetPrefsBtn");
   const exportProgressBtn = document.getElementById("exportProgressBtn");
   const importProgressInput = document.getElementById("importProgressInput");
   const clearProgressBtn = document.getElementById("clearProgressBtn");
@@ -865,23 +870,21 @@ function bindUI() {
     }
   };
 
-  const closeCoverageModal = () => coverageModal.classList.add("hidden");
   const closeShortcutsModal = () => shortcutsModal && shortcutsModal.classList.add("hidden");
   const closeCheatSheetModal = () => {
     if (!cheatSheetModal) return;
     cheatSheetModal.classList.add("hidden");
     document.body.classList.remove("cheatsheet-open");
   };
-  const closeBackupModal = () => {
-    if (!backupModal) return;
-    backupModal.classList.add("hidden");
+  const closeSettingsModal = () => {
+    if (!settingsModal) return;
+    settingsModal.classList.add("hidden");
     resetClearConfirm();
   };
   const closeAllModals = () => {
-    closeCoverageModal();
     closeShortcutsModal();
     closeCheatSheetModal();
-    closeBackupModal();
+    closeSettingsModal();
   };
 
   const toggleShortcutsModal = () => {
@@ -896,17 +899,6 @@ function bindUI() {
     }
   };
 
-  openCoverageBtn.addEventListener("click", () => {
-    closeToolsMenu();
-    closeAllModals();
-    renderCoverageModal();
-    coverageModal.classList.remove("hidden");
-  });
-  closeCoverageBtn.addEventListener("click", closeCoverageModal);
-  coverageModal.addEventListener("click", (e) => {
-    if (e.target === coverageModal) closeCoverageModal();
-  });
-
   if (openShortcutsBtn && shortcutsModal) {
     openShortcutsBtn.addEventListener("click", toggleShortcutsModal);
     closeShortcutsBtn.addEventListener("click", closeShortcutsModal);
@@ -915,16 +907,18 @@ function bindUI() {
     });
   }
 
-  if (openCheatSheetBtn && cheatSheetModal) {
-    openCheatSheetBtn.addEventListener("click", () => {
+  if (openPrintHubBtn && cheatSheetModal) {
+    openPrintHubBtn.addEventListener("click", () => {
       closeToolsMenu();
       closeAllModals();
       const defaultCalc = state.appMode === "lessons"
         ? getActiveLessonCalcId()
         : (state.activeSlots[state.focusedSlot] || state.activeSlots[0]);
       renderCheatSheetModal(defaultCalc);
+      renderPrintCurrentSummary();
+      setPrintHubTab(state.printHubTab || "cheatsheet");
       cheatSheetModal.classList.remove("hidden");
-      document.body.classList.add("cheatsheet-open");
+      document.body.classList.toggle("cheatsheet-open", state.printHubTab !== "current");
     });
     if (closeCheatSheetBtn) {
       closeCheatSheetBtn.addEventListener("click", closeCheatSheetModal);
@@ -932,6 +926,13 @@ function bindUI() {
     cheatSheetModal.addEventListener("click", (e) => {
       if (e.target === cheatSheetModal) closeCheatSheetModal();
     });
+    if (printHubTabs) {
+      printHubTabs.querySelectorAll(".print-hub-tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          setPrintHubTab(btn.dataset.printTab || "cheatsheet");
+        });
+      });
+    }
     if (cheatSheetCalcSelect) {
       cheatSheetCalcSelect.addEventListener("change", (e) => {
         renderCheatSheetModal(e.target.value);
@@ -939,26 +940,74 @@ function bindUI() {
     }
     if (printCheatSheetBtn) {
       printCheatSheetBtn.addEventListener("click", () => {
+        setPrintHubTab("cheatsheet");
         document.body.classList.add("cheatsheet-open");
         window.print();
       });
     }
+    if (printCurrentViewBtn) {
+      printCurrentViewBtn.addEventListener("click", () => {
+        closeCheatSheetModal();
+        setTimeout(() => window.print(), 40);
+      });
+    }
   }
 
-  if (openBackupModalBtn && backupModal) {
-    openBackupModalBtn.addEventListener("click", () => {
+  if (openSettingsBtn && settingsModal) {
+    openSettingsBtn.addEventListener("click", () => {
       closeToolsMenu();
       closeAllModals();
       resetClearConfirm();
+      syncSettingsModalUI();
       renderBackupModalSummary();
-      backupModal.classList.remove("hidden");
+      settingsModal.classList.remove("hidden");
     });
-    if (closeBackupBtn) {
-      closeBackupBtn.addEventListener("click", closeBackupModal);
+    if (closeSettingsBtn) {
+      closeSettingsBtn.addEventListener("click", closeSettingsModal);
     }
-    backupModal.addEventListener("click", (e) => {
-      if (e.target === backupModal) closeBackupModal();
+    settingsModal.addEventListener("click", (e) => {
+      if (e.target === settingsModal) closeSettingsModal();
     });
+    if (prefCompareControl) {
+      prefCompareControl.querySelectorAll(".seg-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          setCompareCount(Number(btn.dataset.prefCount) || 1);
+          syncSettingsModalUI();
+        });
+      });
+    }
+    if (prefSupportedOnly) {
+      prefSupportedOnly.addEventListener("change", (e) => {
+        state.supportedOnlyLessons = e.target.checked;
+        const sidebarToggle = document.getElementById("toggleLessonSupportedOnly");
+        if (sidebarToggle) sidebarToggle.checked = state.supportedOnlyLessons;
+        saveUserPrefs();
+        populateLessonFilters();
+        const visible = getVisibleLessonsOrdered();
+        if (visible.length > 0 && !visible.some(l => l.id === state.selectedLessonId)) {
+          state.selectedLessonId = visible[0].id;
+          saveUserPrefs();
+          syncUrlHash();
+        }
+        renderLessonsSidebar();
+        renderLessonStage();
+        syncSettingsModalUI();
+      });
+    }
+    if (prefCalcSortMode) {
+      prefCalcSortMode.addEventListener("change", (e) => {
+        state.calcSortMode = e.target.value === "name" ? "name" : "brand";
+        saveUserPrefs();
+        renderStage();
+        renderLessonStage();
+        syncSettingsModalUI();
+      });
+    }
+    if (resetPrefsBtn) {
+      resetPrefsBtn.addEventListener("click", () => {
+        resetUserPreferences();
+      });
+    }
     if (exportProgressBtn) {
       exportProgressBtn.addEventListener("click", () => {
         exportProgressSnapshot();
@@ -994,9 +1043,8 @@ function bindUI() {
 
   document.addEventListener("keydown", (e) => {
     const shortcutsOpen = shortcutsModal && !shortcutsModal.classList.contains("hidden");
-    const coverageOpen = !coverageModal.classList.contains("hidden");
     const cheatSheetOpen = cheatSheetModal && !cheatSheetModal.classList.contains("hidden");
-    const backupOpen = backupModal && !backupModal.classList.contains("hidden");
+    const settingsOpen = settingsModal && !settingsModal.classList.contains("hidden");
 
     if (e.key === "Escape") {
       if (isToolsMenuOpen()) {
@@ -1009,19 +1057,14 @@ function bindUI() {
         closeCheatSheetModal();
         return;
       }
-      if (backupOpen) {
+      if (settingsOpen) {
         e.preventDefault();
-        closeBackupModal();
+        closeSettingsModal();
         return;
       }
       if (shortcutsOpen) {
         e.preventDefault();
         closeShortcutsModal();
-        return;
-      }
-      if (coverageOpen) {
-        e.preventDefault();
-        closeCoverageModal();
         return;
       }
       if (document.activeElement === searchInput) {
@@ -1045,7 +1088,14 @@ function bindUI() {
       return;
     }
 
-    if (shortcutsOpen || coverageOpen || cheatSheetOpen || backupOpen) {
+    if (shortcutsOpen || cheatSheetOpen || settingsOpen) {
+      return;
+    }
+
+    if (e.key === "p" || e.key === "P") {
+      e.preventDefault();
+      closeToolsMenu();
+      setAppMode("progress");
       return;
     }
 
@@ -1053,6 +1103,10 @@ function bindUI() {
       e.preventDefault();
       closeToolsMenu();
       setAppMode(state.appMode === "lessons" ? "explore" : "lessons");
+      return;
+    }
+
+    if (state.appMode === "progress") {
       return;
     }
 
@@ -1189,6 +1243,7 @@ function bindUI() {
       }
       renderLessonsSidebar();
       renderLessonStage();
+      syncSettingsModalUI();
     });
   }
 
@@ -1201,58 +1256,61 @@ function bindUI() {
       renderStage();
       renderLessonsSidebar();
       renderLessonStage();
+      renderProgressHub();
     }
   });
 
   const packUploader = document.getElementById("packUploader");
-  packUploader.addEventListener("click", () => closeToolsMenu());
-  packUploader.addEventListener("change", async (e) => {
-    closeToolsMenu();
-    const files = Array.from(e.target.files || []);
-    let loaded = 0;
-    for (const file of files) {
-      try {
-        const json = JSON.parse(await file.text());
-        if (json.keys && json.grid && json.id) {
-          registerHardware(json);
-          if (!state.activeSlots.includes(json.id)) state.activeSlots[1] = json.id;
-          loaded++;
-        } else if (json.procedures && json.calculator_id) {
-          registerProcedurePack(json);
-          loaded++;
-        } else if (json.chapters && json.calculator_id) {
-          registerCoverage(json);
-          loaded++;
-        } else if (json.tasks && json.categories) {
-          state.tasksDoc = json;
-          initDefaultExpandedCategories();
-          loaded++;
-        } else if (Array.isArray(json.lessons)) {
-          registerLessonsPack(json);
-          if (!state.selectedLessonId && state.lessonsDoc.lessons.length > 0) {
-            state.selectedLessonId = getAllLessonsOrdered()[0].id;
+  if (packUploader) {
+    packUploader.addEventListener("click", () => closeToolsMenu());
+    packUploader.addEventListener("change", async (e) => {
+      closeToolsMenu();
+      const files = Array.from(e.target.files || []);
+      let loaded = 0;
+      for (const file of files) {
+        try {
+          const json = JSON.parse(await file.text());
+          if (json.keys && json.grid && json.id) {
+            registerHardware(json);
+            if (!state.activeSlots.includes(json.id)) state.activeSlots[1] = json.id;
+            loaded++;
+          } else if (json.procedures && json.calculator_id) {
+            registerProcedurePack(json);
+            loaded++;
+          } else if (json.chapters && json.calculator_id) {
+            registerCoverage(json);
+            loaded++;
+          } else if (json.tasks && json.categories) {
+            state.tasksDoc = json;
+            initDefaultExpandedCategories();
+            loaded++;
+          } else if (Array.isArray(json.lessons)) {
+            registerLessonsPack(json);
+            if (!state.selectedLessonId && state.lessonsDoc.lessons.length > 0) {
+              state.selectedLessonId = getAllLessonsOrdered()[0].id;
+            }
+            populateLessonFilters();
+            loaded++;
           }
-          populateLessonFilters();
-          loaded++;
+        } catch (err) {
+          showToast(`Failed to parse ${file.name}: ${err.message}`);
         }
-      } catch (err) {
-        showToast(`Failed to parse ${file.name}: ${err.message}`);
       }
-    }
-    if (loaded > 0) {
-      showToast(`Loaded ${loaded} local JSON pack(s) dynamically — no rebuild needed!`);
-      syncUrlHash();
-      renderSidebar();
-      renderStage();
-      renderLessonsSidebar();
-      renderLessonStage();
-      if (!coverageModal.classList.contains("hidden")) renderCoverageModal();
-      if (cheatSheetModal && !cheatSheetModal.classList.contains("hidden")) {
-        renderCheatSheetModal(state.cheatSheetCalcId);
+      if (loaded > 0) {
+        showToast(`Loaded ${loaded} local JSON pack(s) dynamically — no rebuild needed!`);
+        syncUrlHash();
+        renderSidebar();
+        renderStage();
+        renderLessonsSidebar();
+        renderLessonStage();
+        renderProgressHub();
+        if (cheatSheetModal && !cheatSheetModal.classList.contains("hidden")) {
+          renderCheatSheetModal(state.cheatSheetCalcId);
+        }
       }
-    }
-    e.target.value = "";
-  });
+      e.target.value = "";
+    });
+  }
 }
 
 function taskMatchesTokens(task, category, tokens) {
@@ -2504,91 +2562,336 @@ function renderKeypad(hw, proc, activeStep, practiceCtx = null) {
   return chassis;
 }
 
-function computeCalculatorCoverage(calcId) {
-  const allTasks = state.tasksDoc ? state.tasksDoc.tasks : [];
-  const allTaskIds = new Set(allTasks.map(t => t.id));
-  const implemented = new Set(Object.keys(state.procedures[calcId] || {}));
-  const cov = state.coverage[calcId];
+// ==========================================================================
+// Progress Hub: Achievements, Per-Calculator Mastery & Unified Feature Matrix
+// ==========================================================================
 
-  const notSupported = new Set((cov && cov.not_supported_tasks) || []);
-  const supportedCanonical = [...allTaskIds].filter(tid => !notSupported.has(tid));
-  const parityDone = supportedCanonical.filter(tid => implemented.has(tid)).length;
-  const parityTotal = supportedCanonical.length;
+function getSupportedLessonsForCalc(calcId) {
+  if (!calcId) return [];
+  return getAllLessonsOrdered(calcId).filter(
+    l => getLessonCompatibility(l, calcId).status !== "none"
+  );
+}
 
-  let t12Done = 0, t12Total = 0, fullDone = 0, fullTotal = 0;
-  const chapters = [];
-
-  if (cov && Array.isArray(cov.chapters)) {
-    for (const ch of cov.chapters) {
-      let chDone = 0;
-      const items = (ch.planned_tasks || []).map(pt => {
-        const isDone = Boolean(pt.task_id && implemented.has(pt.task_id));
-        const inCanonical = Boolean(pt.task_id && allTaskIds.has(pt.task_id));
-        if (isDone) chDone++;
-        fullTotal++;
-        if (isDone) fullDone++;
-        if (ch.tier === 1 || ch.tier === 2) {
-          t12Total++;
-          if (isDone) t12Done++;
-        }
-        return { title: pt.title, taskId: pt.task_id, isDone, inCanonical };
-      });
-      chapters.push({
-        chapter: ch.chapter,
-        tier: ch.tier,
-        done: chDone,
-        total: items.length,
-        items
-      });
-    }
-  }
-
+function computeCalculatorMastery(calcId) {
+  const hw = state.hardware[calcId];
+  const supportedLessons = getSupportedLessonsForCalc(calcId);
+  const doneCount = supportedLessons.filter(l => isLessonCompleted(l.id, calcId)).length;
+  const totalCount = supportedLessons.length;
+  const nextLesson = supportedLessons.find(l => !isLessonCompleted(l.id, calcId)) || supportedLessons[0] || null;
+  const procCount = Object.keys(state.procedures[calcId] || {}).length;
   return {
-    cov,
-    parity: { done: parityDone, total: parityTotal, pct: parityTotal ? (parityDone / parityTotal) * 100 : 0 },
-    t12: { done: t12Done, total: t12Total, pct: t12Total ? (t12Done / t12Total) * 100 : 0 },
-    full: { done: fullDone, total: fullTotal, pct: fullTotal ? (fullDone / fullTotal) * 100 : 0 },
-    notSupportedCount: notSupported.size,
-    chapters
+    calcId,
+    hw,
+    supportedLessons,
+    doneCount,
+    totalCount,
+    nextLesson,
+    pct: totalCount > 0 ? Math.round((doneCount / totalCount) * 100) : 0,
+    procCount
   };
 }
 
-function renderCoverageModal() {
-  const body = document.getElementById("coverageModalBody");
-  const subtitle = document.getElementById("coverageModalSubtitle");
-  if (!body || !subtitle) return;
+function computeAchievements(calcs, masteryByCalc) {
+  const allLessons = state.lessonsDoc?.lessons || [];
+  const lessonById = new Map(allLessons.map(l => [l.id, l]));
+
+  let totalCompleted = 0;
+  let signatureCompleted = 0;
+  const completedParadigms = new Set();
+  let completedTracksCount = 0;
+  let firstCompletedTrackText = "";
+  let masteredCalcsCount = 0;
+  let firstMasteredCalcName = "";
+  let bestTrackRatio = 0;
+  let bestTrackLabel = "";
+  let bestCalcDone = 0;
+  let bestCalcTotal = 0;
+  let bestCalcName = "";
+
+  for (const hw of calcs) {
+    const cid = hw.id;
+    const mastery = masteryByCalc.get(cid);
+    const supported = mastery ? mastery.supportedLessons : [];
+    const doneIds = new Set(
+      supported.filter(l => isLessonCompleted(l.id, cid)).map(l => l.id)
+    );
+
+    if (doneIds.size > 0) {
+      totalCompleted += doneIds.size;
+      if (hw.paradigm) completedParadigms.add(hw.paradigm);
+      for (const lid of doneIds) {
+        if (isSignatureLesson(lessonById.get(lid))) signatureCompleted++;
+      }
+    }
+
+    if (supported.length > 0 && doneIds.size >= supported.length) {
+      masteredCalcsCount++;
+      if (!firstMasteredCalcName) firstMasteredCalcName = hw.name;
+    } else if (supported.length > 0 && doneIds.size > bestCalcDone) {
+      bestCalcDone = doneIds.size;
+      bestCalcTotal = supported.length;
+      bestCalcName = hw.name;
+    }
+
+    // Track-level mastery check per calculator
+    const byTrack = new Map();
+    for (const l of supported) {
+      if (!byTrack.has(l.track)) byTrack.set(l.track, []);
+      byTrack.get(l.track).push(l);
+    }
+    for (const [trackId, tLessons] of byTrack.entries()) {
+      if (tLessons.length === 0) continue;
+      const tDone = tLessons.filter(l => doneIds.has(l.id)).length;
+      if (tDone >= tLessons.length) {
+        completedTracksCount++;
+        if (!firstCompletedTrackText) {
+          firstCompletedTrackText = `${getTrackMeta(trackId).label} on ${hw.name}`;
+        }
+      } else if (tDone > 0 && (tDone / tLessons.length) > bestTrackRatio) {
+        bestTrackRatio = tDone / tLessons.length;
+        bestTrackLabel = `${tDone}/${tLessons.length} in ${getTrackMeta(trackId).label} (${hw.name})`;
+      }
+    }
+  }
+
+  return [
+    {
+      id: "first_steps",
+      icon: "🎯",
+      title: "First Steps",
+      desc: "Complete your first lesson on any calculator.",
+      unlocked: totalCompleted >= 1,
+      progress: totalCompleted >= 1
+        ? `${totalCompleted} ${totalCompleted === 1 ? "lesson" : "lessons"} completed`
+        : "0 / 1 lesson completed"
+    },
+    {
+      id: "signature_specialist",
+      icon: "★",
+      title: "Signature Specialist",
+      desc: "Complete any hardware-specific ★ Signature lesson.",
+      unlocked: signatureCompleted >= 1,
+      progress: signatureCompleted >= 1
+        ? `${signatureCompleted} ★ Signature ${signatureCompleted === 1 ? "lesson" : "lessons"} completed`
+        : "0 / 1 ★ Signature lesson"
+    },
+    {
+      id: "track_champion",
+      icon: "🏅",
+      title: "Track Champion",
+      desc: "Finish every supported lesson in any track on a calculator.",
+      unlocked: completedTracksCount >= 1,
+      progress: completedTracksCount >= 1
+        ? (completedTracksCount === 1 ? firstCompletedTrackText : `${completedTracksCount} tracks mastered`)
+        : (bestTrackLabel || "0 tracks completed")
+    },
+    {
+      id: "multi_paradigm",
+      icon: "🌐",
+      title: "Multi-Paradigm Polyglot",
+      desc: "Complete lessons across 2 or more different input styles.",
+      unlocked: completedParadigms.size >= 2,
+      progress: completedParadigms.size > 0
+        ? `${completedParadigms.size} / 2 input styles (${[...completedParadigms].slice(0, 3).join(", ")})`
+        : "0 / 2 input styles"
+    },
+    {
+      id: "calculator_master",
+      icon: "👑",
+      title: "Calculator Master",
+      desc: "Complete every supported lesson on any single calculator.",
+      unlocked: masteredCalcsCount >= 1,
+      progress: masteredCalcsCount >= 1
+        ? (masteredCalcsCount === 1 ? `Mastered ${firstMasteredCalcName}` : `${masteredCalcsCount} calculators mastered`)
+        : (bestCalcName ? `Closest: ${bestCalcName} (${bestCalcDone}/${bestCalcTotal})` : "No calculator mastered yet")
+    }
+  ];
+}
+
+function openTaskFromHub(task, calcId) {
+  if (calcId && !state.activeSlots.slice(0, state.compareCount).includes(calcId)) {
+    state.activeSlots[0] = calcId;
+  }
+  state.selectedTaskId = task.id;
+  state.stepIndex = {};
+  state.expandedCategories.add(task.category);
+  state.appMode = "explore";
+  saveUserPrefs();
+  updateTopbarControls();
+  applyAppModeVisibility();
+  syncUrlHash();
+  renderSidebar();
+  renderStage();
+}
+
+function openLessonFromHub(calcId, lessonId) {
+  if (calcId && state.hardware[calcId]) {
+    state.lessonCalcId = calcId;
+  }
+  if (lessonId) {
+    state.selectedLessonId = lessonId;
+    // Clear filters if they would hide the chosen lesson
+    const lesson = (state.lessonsDoc?.lessons || []).find(l => l.id === lessonId);
+    if (lesson) {
+      if (state.lessonFilterTrack !== "all" && state.lessonFilterTrack !== lesson.track) {
+        state.lessonFilterTrack = "all";
+      }
+      if (state.lessonFilterTier !== "all" && state.lessonFilterTier !== lesson.tier) {
+        state.lessonFilterTier = "all";
+      }
+      if (state.lessonFilterTag !== "all" && !(lesson.tags || []).includes(state.lessonFilterTag)) {
+        state.lessonFilterTag = "all";
+      }
+    }
+  }
+  state.appMode = "lessons";
+  saveUserPrefs();
+  updateTopbarControls();
+  applyAppModeVisibility();
+  syncUrlHash();
+  populateLessonFilters();
+  renderLessonsSidebar();
+  renderLessonStage();
+}
+
+function renderProgressHub() {
+  const container = document.getElementById("progressStagePane");
+  if (!container) return;
 
   const calcs = Object.values(state.hardware).sort((a, b) =>
     compareTextNatural(a.brand, b.brand) || compareTextNatural(a.name, b.name)
   );
   const categories = state.tasksDoc?.categories || [];
   const allTasks = state.tasksDoc?.tasks || [];
+  const allLessons = state.lessonsDoc?.lessons || [];
 
+  const masteryByCalc = new Map();
+  let totalCompletedAcrossCalcs = 0;
   let totalProcs = 0;
   for (const hw of calcs) {
-    totalProcs += Object.keys(state.procedures[hw.id] || {}).length;
+    const m = computeCalculatorMastery(hw.id);
+    masteryByCalc.set(hw.id, m);
+    totalCompletedAcrossCalcs += m.doneCount;
+    totalProcs += m.procCount;
   }
 
-  subtitle.textContent =
-    `${calcs.length} calculators · ${allTasks.length} tasks · ${totalProcs} documented procedures · Click any ✓ cell to open that procedure`;
+  const achievements = computeAchievements(calcs, masteryByCalc);
+  const unlockedCount = achievements.filter(a => a.unlocked).length;
 
-  body.innerHTML = "";
+  container.innerHTML = "";
 
-  // 1. Calculator Overview Cards (Name, Input Style, Archetype, Supported Procedures count)
-  const overviewWrap = document.createElement("div");
-  overviewWrap.className = "matrix-calc-strip";
+  // 0. Hero Header
+  const hero = document.createElement("div");
+  hero.className = "progress-hero";
+  const heroLeft = document.createElement("div");
+  const heroTitle = document.createElement("h2");
+  heroTitle.textContent = "🏆 Progress & Calculator Matrix";
+  const heroSub = document.createElement("p");
+  heroSub.className = "progress-hero-sub";
+  heroSub.textContent = "Track per-calculator lesson mastery, unlock achievements, and jump straight to any task or lesson.";
+  heroLeft.append(heroTitle, heroSub);
+
+  const heroStats = document.createElement("div");
+  heroStats.className = "progress-hero-stats";
+  const pillData = [
+    { val: `${unlockedCount} / ${achievements.length}`, label: "achievements" },
+    { val: String(totalCompletedAcrossCalcs), label: totalCompletedAcrossCalcs === 1 ? "lesson completed" : "lessons completed" },
+    { val: String(calcs.length), label: "calculators" },
+    { val: String(totalProcs), label: "procedures" }
+  ];
+  for (const p of pillData) {
+    const pill = document.createElement("span");
+    pill.className = "progress-stat-pill";
+    const strong = document.createElement("strong");
+    strong.textContent = p.val;
+    pill.append(strong, document.createTextNode(` ${p.label}`));
+    heroStats.appendChild(pill);
+  }
+  hero.append(heroLeft, heroStats);
+  container.appendChild(hero);
+
+  // 1. Top Section: Achievements + Calculator Mastery Board
+  const achSection = document.createElement("section");
+  achSection.className = "progress-section";
+  const achHead = document.createElement("div");
+  achHead.className = "progress-section-head";
+  const achH3 = document.createElement("h3");
+  achH3.textContent = "Achievements";
+  const achSub = document.createElement("span");
+  achSub.className = "progress-section-sub";
+  achSub.textContent = `${unlockedCount} of ${achievements.length} unlocked`;
+  achHead.append(achH3, achSub);
+  achSection.appendChild(achHead);
+
+  const achRow = document.createElement("div");
+  achRow.className = "achievements-row";
+  for (const a of achievements) {
+    const card = document.createElement("div");
+    card.className = `achievement-card ${a.unlocked ? "is-unlocked" : "is-locked"}`;
+    card.dataset.achievementId = a.id;
+
+    const icon = document.createElement("div");
+    icon.className = "achievement-icon";
+    icon.setAttribute("aria-hidden", "true");
+    icon.textContent = a.icon;
+
+    const body = document.createElement("div");
+    body.className = "achievement-body";
+    const titleRow = document.createElement("div");
+    titleRow.className = "achievement-title-row";
+    const titleEl = document.createElement("span");
+    titleEl.className = "achievement-title";
+    titleEl.textContent = a.title;
+    const statusEl = document.createElement("span");
+    statusEl.className = "achievement-status";
+    statusEl.textContent = a.unlocked ? "Unlocked" : "Locked";
+    titleRow.append(titleEl, statusEl);
+
+    const descEl = document.createElement("div");
+    descEl.className = "achievement-desc";
+    descEl.textContent = a.desc;
+
+    const progEl = document.createElement("div");
+    progEl.className = "achievement-progress";
+    progEl.textContent = a.progress;
+
+    body.append(titleRow, descEl, progEl);
+    card.append(icon, body);
+    achRow.appendChild(card);
+  }
+  achSection.appendChild(achRow);
+  container.appendChild(achSection);
+
+  // 2. Per-Calculator Mastery Board
+  const masterySection = document.createElement("section");
+  masterySection.className = "progress-section";
+  const masteryHead = document.createElement("div");
+  masteryHead.className = "progress-section-head";
+  const masteryH3 = document.createElement("h3");
+  masteryH3.textContent = "Calculator Mastery";
+  const masterySub = document.createElement("span");
+  masterySub.className = "progress-section-sub";
+  masterySub.textContent = "Pick any calculator to start or continue its tailored lesson track";
+  masteryHead.append(masteryH3, masterySub);
+  masterySection.appendChild(masteryHead);
+
+  const masteryGrid = document.createElement("div");
+  masteryGrid.className = "mastery-board-grid";
+
   for (const hw of calcs) {
-    const procCount = Object.keys(state.procedures[hw.id] || {}).length;
+    const m = masteryByCalc.get(hw.id);
     const archKey = hw.archetype || "scientific";
     const archLabel = ARCHETYPE_LABELS[archKey] || "Scientific";
 
     const card = document.createElement("div");
-    card.className = "matrix-calc-card";
+    card.className = `mastery-board-card${m.doneCount > 0 ? " has-progress" : ""}`;
+    card.dataset.calcId = hw.id;
 
     const top = document.createElement("div");
-    top.className = "matrix-calc-top";
+    top.className = "mastery-board-top";
     const nameEl = document.createElement("span");
-    nameEl.className = "matrix-calc-name";
+    nameEl.className = "mastery-board-name";
     nameEl.textContent = hw.name;
     const archEl = document.createElement("span");
     archEl.className = `archetype-badge archetype-${archKey}`;
@@ -2596,124 +2899,229 @@ function renderCoverageModal() {
     top.append(nameEl, archEl);
 
     const meta = document.createElement("div");
-    meta.className = "matrix-calc-meta";
+    meta.className = "mastery-board-meta";
     const brandSpan = document.createElement("span");
     brandSpan.textContent = hw.brand;
     const paradigmSpan = document.createElement("span");
     paradigmSpan.className = "matrix-paradigm-pill";
     paradigmSpan.textContent = hw.paradigm;
-    const countSpan = document.createElement("span");
-    countSpan.className = "matrix-proc-count";
-    countSpan.textContent = `${procCount} procedures`;
-    meta.append(brandSpan, paradigmSpan, countSpan);
+    meta.append(brandSpan, paradigmSpan);
 
-    card.append(top, meta);
-    overviewWrap.appendChild(card);
+    const barWrap = document.createElement("div");
+    barWrap.className = "mastery-board-bar-wrap";
+    const barLabel = document.createElement("div");
+    barLabel.className = "mastery-board-bar-label";
+    const lblLeft = document.createElement("span");
+    lblLeft.textContent = "Lesson Mastery";
+    const lblRight = document.createElement("span");
+    lblRight.textContent = `${m.doneCount} / ${m.totalCount} lessons`;
+    barLabel.append(lblLeft, lblRight);
+
+    const trackBar = document.createElement("div");
+    trackBar.className = "lesson-mastery-bar";
+    const trackFill = document.createElement("div");
+    trackFill.className = "lesson-mastery-bar-fill";
+    trackFill.style.width = `${m.pct}%`;
+    trackBar.appendChild(trackFill);
+    barWrap.append(barLabel, trackBar);
+
+    const foot = document.createElement("div");
+    foot.className = "mastery-board-foot";
+    const procsSpan = document.createElement("span");
+    procsSpan.className = "mastery-board-procs";
+    procsSpan.textContent = `${m.procCount} procedures`;
+
+    const actionBtn = document.createElement("button");
+    actionBtn.type = "button";
+    actionBtn.className = "mastery-continue-btn";
+    if (m.doneCount > 0 && m.doneCount < m.totalCount) {
+      actionBtn.textContent = "Continue →";
+    } else if (m.doneCount > 0 && m.doneCount >= m.totalCount) {
+      actionBtn.textContent = "Review →";
+    } else {
+      actionBtn.textContent = "Start →";
+    }
+    actionBtn.title = m.nextLesson
+      ? `Open "${m.nextLesson.title}" on ${hw.name}`
+      : `Open Guided Lessons for ${hw.name}`;
+    actionBtn.onclick = () => openLessonFromHub(hw.id, m.nextLesson ? m.nextLesson.id : null);
+
+    foot.append(procsSpan, actionBtn);
+    card.append(top, meta, barWrap, foot);
+    masteryGrid.appendChild(card);
   }
-  body.appendChild(overviewWrap);
+  masterySection.appendChild(masteryGrid);
+  container.appendChild(masterySection);
 
-  // 2. Filter Bar (Search + Category filter)
+  // 3. Bottom Section: Unified Calculator Matrix (Tasks & Lessons)
+  const matrixSection = document.createElement("section");
+  matrixSection.className = "progress-section";
+  const matrixHead = document.createElement("div");
+  matrixHead.className = "progress-section-head";
+
+  const matrixHeadLeft = document.createElement("div");
+  const matrixH3 = document.createElement("h3");
+  matrixH3.textContent = "Unified Calculator Matrix";
+  const matrixSub = document.createElement("div");
+  matrixSub.className = "progress-section-sub";
+  matrixHeadLeft.append(matrixH3, matrixSub);
+
+  const modeToggle = document.createElement("div");
+  modeToggle.className = "matrix-mode-toggle";
+  modeToggle.setAttribute("role", "tablist");
+  modeToggle.setAttribute("aria-label", "Matrix view mode");
+
+  const tasksToggleBtn = document.createElement("button");
+  tasksToggleBtn.type = "button";
+  tasksToggleBtn.className = `matrix-mode-btn${state.progressMatrixMode !== "lessons" ? " active" : ""}`;
+  tasksToggleBtn.dataset.matrixMode = "tasks";
+  tasksToggleBtn.textContent = `Tasks (${allTasks.length})`;
+
+  const lessonsToggleBtn = document.createElement("button");
+  lessonsToggleBtn.type = "button";
+  lessonsToggleBtn.className = `matrix-mode-btn${state.progressMatrixMode === "lessons" ? " active" : ""}`;
+  lessonsToggleBtn.dataset.matrixMode = "lessons";
+  lessonsToggleBtn.textContent = `Lessons (${allLessons.length})`;
+
+  modeToggle.append(tasksToggleBtn, lessonsToggleBtn);
+  matrixHead.append(matrixHeadLeft, modeToggle);
+  matrixSection.appendChild(matrixHead);
+
+  // Filter Bar + Legend
   const filterBar = document.createElement("div");
   filterBar.className = "matrix-filter-bar";
 
   const searchBox = document.createElement("input");
   searchBox.type = "text";
   searchBox.className = "matrix-search-input";
-  searchBox.placeholder = "Filter tasks by name or keyword...";
-  searchBox.setAttribute("aria-label", "Filter matrix tasks");
+  searchBox.setAttribute("aria-label", "Filter matrix rows");
   searchBox.value = state.matrixSearch || "";
 
-  const catSelect = document.createElement("select");
-  catSelect.className = "matrix-cat-select";
-  catSelect.setAttribute("aria-label", "Filter matrix by category");
-  const allOpt = document.createElement("option");
-  allOpt.value = "all";
-  allOpt.textContent = `All Categories (${allTasks.length})`;
-  catSelect.appendChild(allOpt);
-  for (const cat of categories) {
-    const count = allTasks.filter(t => t.category === cat.id).length;
-    const opt = document.createElement("option");
-    opt.value = cat.id;
-    opt.textContent = `${cat.label} (${count})`;
-    if (state.matrixCategory === cat.id) opt.selected = true;
-    catSelect.appendChild(opt);
-  }
+  const groupSelect = document.createElement("select");
+  groupSelect.className = "matrix-cat-select";
+  groupSelect.setAttribute("aria-label", "Filter matrix by group");
 
-  filterBar.append(searchBox, catSelect);
-  body.appendChild(filterBar);
+  const legend = document.createElement("div");
+  legend.className = "matrix-legend";
 
-  // 3. Interactive Task-by-Task Support Matrix Table
+  filterBar.append(searchBox, groupSelect);
+  matrixSection.append(filterBar, legend);
+
   const tableWrap = document.createElement("div");
   tableWrap.className = "matrix-table-wrap";
-  body.appendChild(tableWrap);
+  matrixSection.appendChild(tableWrap);
+  container.appendChild(matrixSection);
 
-  const openTaskCell = (task, calcId) => {
-    if (state.appMode !== "explore") {
-      setAppMode("explore");
+  const rebuildMatrixControls = () => {
+    const isLessonsView = state.progressMatrixMode === "lessons";
+    tasksToggleBtn.classList.toggle("active", !isLessonsView);
+    lessonsToggleBtn.classList.toggle("active", isLessonsView);
+    tasksToggleBtn.setAttribute("aria-selected", String(!isLessonsView));
+    lessonsToggleBtn.setAttribute("aria-selected", String(isLessonsView));
+
+    searchBox.placeholder = isLessonsView
+      ? "Filter lessons by title, track, tier, or tag..."
+      : "Filter tasks by name, formula, or keyword...";
+
+    matrixSub.textContent = isLessonsView
+      ? "Click any ✓ or ○ cell to jump straight into that lesson on that calculator."
+      : "Click any ✓ cell to open that procedure in Explore Tasks.";
+
+    groupSelect.innerHTML = "";
+    if (isLessonsView) {
+      const allOpt = document.createElement("option");
+      allOpt.value = "all";
+      allOpt.textContent = `All 8 Tracks (${allLessons.length})`;
+      groupSelect.appendChild(allOpt);
+      for (const tr of LESSON_TRACKS) {
+        const cnt = allLessons.filter(l => l.track === tr.id).length;
+        const opt = document.createElement("option");
+        opt.value = tr.id;
+        opt.textContent = `${tr.num}. ${tr.label} (${cnt})`;
+        if (state.matrixTrack === tr.id) opt.selected = true;
+        groupSelect.appendChild(opt);
+      }
+      groupSelect.value = state.matrixTrack || "all";
+
+      legend.innerHTML = "";
+      const items = [
+        { cls: "matrix-check-btn", sym: "✓", text: "Completed" },
+        { cls: "matrix-open-btn", sym: "○", text: "Supported (click to start)" },
+        { cls: "matrix-dash", sym: "—", text: "Not supported" }
+      ];
+      for (const it of items) {
+        const span = document.createElement("span");
+        span.className = "matrix-legend-item";
+        const badge = document.createElement("span");
+        badge.className = it.cls;
+        badge.textContent = it.sym;
+        badge.style.pointerEvents = "none";
+        span.append(badge, document.createTextNode(it.text));
+        legend.appendChild(span);
+      }
+    } else {
+      const allOpt = document.createElement("option");
+      allOpt.value = "all";
+      allOpt.textContent = `All Categories (${allTasks.length})`;
+      groupSelect.appendChild(allOpt);
+      for (const cat of categories) {
+        const cnt = allTasks.filter(t => t.category === cat.id).length;
+        const opt = document.createElement("option");
+        opt.value = cat.id;
+        opt.textContent = `${cat.label} (${cnt})`;
+        if (state.matrixCategory === cat.id) opt.selected = true;
+        groupSelect.appendChild(opt);
+      }
+      groupSelect.value = state.matrixCategory || "all";
+
+      legend.innerHTML = "";
+      const items = [
+        { cls: "matrix-check-btn", sym: "✓", text: "Supported (click to open procedure)" },
+        { cls: "matrix-dash", sym: "—", text: "Not supported on device" }
+      ];
+      for (const it of items) {
+        const span = document.createElement("span");
+        span.className = "matrix-legend-item";
+        const badge = document.createElement("span");
+        badge.className = it.cls;
+        badge.textContent = it.sym;
+        badge.style.pointerEvents = "none";
+        span.append(badge, document.createTextNode(it.text));
+        legend.appendChild(span);
+      }
     }
-    if (calcId && !state.activeSlots.slice(0, state.compareCount).includes(calcId)) {
-      state.activeSlots[0] = calcId;
-    }
-    state.selectedTaskId = task.id;
-    state.stepIndex = {};
-    state.expandedCategories.add(task.category);
-    document.getElementById("coverageModal").classList.add("hidden");
-    saveUserPrefs();
-    syncUrlHash();
-    renderSidebar();
-    renderStage();
   };
 
   const renderMatrixTable = () => {
+    const isLessonsView = state.progressMatrixMode === "lessons";
     const q = (state.matrixSearch || "").trim().toLowerCase();
     const tokens = q ? q.split(/\s+/).filter(Boolean) : [];
-    const activeCat = state.matrixCategory || "all";
-
-    const byCat = new Map();
-    for (const cat of categories) byCat.set(cat.id, { category: cat, tasks: [] });
-    for (const task of allTasks) {
-      if (activeCat !== "all" && task.category !== activeCat) continue;
-      const catObj = byCat.get(task.category)?.category || { id: task.category, label: task.category };
-      if (tokens.length > 0 && !taskMatchesTokens(task, catObj, tokens)) continue;
-      if (!byCat.has(task.category)) {
-        byCat.set(task.category, { category: catObj, tasks: [] });
-      }
-      byCat.get(task.category).tasks.push(task);
-    }
-
-    const groups = [...byCat.values()].filter(g => g.tasks.length > 0);
     tableWrap.innerHTML = "";
-
-    if (groups.length === 0) {
-      const empty = document.createElement("div");
-      empty.className = "empty-state";
-      empty.textContent = "No tasks match your filter.";
-      tableWrap.appendChild(empty);
-      return;
-    }
 
     const table = document.createElement("table");
     table.className = "matrix-table";
 
     const thead = document.createElement("thead");
     const headTr = document.createElement("tr");
-    const taskTh = document.createElement("th");
-    taskTh.className = "matrix-col-task";
-    taskTh.textContent = "Task";
-    headTr.appendChild(taskTh);
+    const firstTh = document.createElement("th");
+    firstTh.className = "matrix-col-task";
+    firstTh.textContent = isLessonsView ? "Guided Lesson" : "Task";
+    headTr.appendChild(firstTh);
 
     for (const hw of calcs) {
       const th = document.createElement("th");
       th.className = "matrix-col-calc";
-      const procCount = Object.keys(state.procedures[hw.id] || {}).length;
+      const m = masteryByCalc.get(hw.id);
       const archLabel = ARCHETYPE_LABELS[hw.archetype] || "Scientific";
-      th.title = `${hw.name} (${hw.brand} · ${hw.paradigm} · ${archLabel} · ${procCount} procedures)`;
+      th.title = isLessonsView
+        ? `${hw.name} (${hw.brand} · ${hw.paradigm} · ${archLabel} · ${m.doneCount}/${m.totalCount} lessons)`
+        : `${hw.name} (${hw.brand} · ${hw.paradigm} · ${archLabel} · ${m.procCount} procedures)`;
       const shortName = document.createElement("div");
       shortName.className = "matrix-th-name";
       shortName.textContent = hw.name.replace(" (2nd Ed.)", "").replace(" MathPrint", "");
       const subCount = document.createElement("div");
       subCount.className = "matrix-th-count";
-      subCount.textContent = String(procCount);
+      subCount.textContent = isLessonsView ? `${m.doneCount}/${m.totalCount}` : String(m.procCount);
       th.append(shortName, subCount);
       headTr.appendChild(th);
     }
@@ -2721,51 +3129,194 @@ function renderCoverageModal() {
     table.appendChild(thead);
 
     const tbody = document.createElement("tbody");
-    for (const { category, tasks } of groups) {
-      const catTr = document.createElement("tr");
-      catTr.className = "matrix-cat-row";
-      const catTd = document.createElement("td");
-      catTd.colSpan = calcs.length + 1;
-      catTd.textContent = `${category.label || category.id} (${tasks.length})`;
-      catTr.appendChild(catTd);
-      tbody.appendChild(catTr);
 
-      for (const task of tasks) {
-        const tr = document.createElement("tr");
-        const nameTd = document.createElement("td");
-        nameTd.className = "matrix-task-cell";
-        const taskBtn = document.createElement("button");
-        taskBtn.type = "button";
-        taskBtn.className = "matrix-task-btn";
-        taskBtn.textContent = task.title;
-        taskBtn.title = `Open "${task.title}" in Explore Tasks`;
-        taskBtn.onclick = () => openTaskCell(task, null);
-        nameTd.appendChild(taskBtn);
-        tr.appendChild(nameTd);
+    if (isLessonsView) {
+      const activeTrack = state.matrixTrack || "all";
+      const byTrack = new Map();
+      for (const tr of LESSON_TRACKS) byTrack.set(tr.id, { track: tr, lessons: [] });
 
-        for (const hw of calcs) {
-          const td = document.createElement("td");
-          td.className = "matrix-support-cell";
-          const supported = Boolean(state.procedures[hw.id] && state.procedures[hw.id][task.id]);
-          if (supported) {
-            const btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = "matrix-check-btn";
-            btn.textContent = "✓";
-            btn.title = `Open "${task.title}" on ${hw.name}`;
-            btn.setAttribute("aria-label", `Supported on ${hw.name} — open procedure`);
-            btn.onclick = () => openTaskCell(task, hw.id);
-            td.appendChild(btn);
-          } else {
-            const dash = document.createElement("span");
-            dash.className = "matrix-dash";
-            dash.textContent = "—";
-            dash.title = `Not supported on ${hw.name}`;
-            td.appendChild(dash);
-          }
-          tr.appendChild(td);
+      const sortedLessons = [...allLessons].sort((a, b) => {
+        const ta = getTrackMeta(a.track).num;
+        const tb = getTrackMeta(b.track).num;
+        if (ta !== tb) return ta - tb;
+        const oa = Number.isInteger(a.order) ? a.order : 999;
+        const ob = Number.isInteger(b.order) ? b.order : 999;
+        if (oa !== ob) return oa - ob;
+        return compareTextNatural(a.title, b.title);
+      });
+
+      for (const lesson of sortedLessons) {
+        if (activeTrack !== "all" && lesson.track !== activeTrack) continue;
+        if (tokens.length > 0) {
+          const trackLabel = getTrackMeta(lesson.track).label;
+          const hay = [
+            lesson.title || "",
+            lesson.summary || "",
+            lesson.tier || "",
+            trackLabel,
+            ...(lesson.tags || [])
+          ].join(" ").toLowerCase();
+          if (!tokens.every(tok => hay.includes(tok))) continue;
         }
-        tbody.appendChild(tr);
+        if (!byTrack.has(lesson.track)) {
+          byTrack.set(lesson.track, { track: getTrackMeta(lesson.track), lessons: [] });
+        }
+        byTrack.get(lesson.track).lessons.push(lesson);
+      }
+
+      const groups = [...byTrack.values()].filter(g => g.lessons.length > 0);
+      if (groups.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = "No lessons match your filter.";
+        tableWrap.appendChild(empty);
+        return;
+      }
+
+      for (const { track, lessons } of groups) {
+        const trRow = document.createElement("tr");
+        trRow.className = "matrix-cat-row";
+        const catTd = document.createElement("td");
+        catTd.colSpan = calcs.length + 1;
+        catTd.textContent = `${track.num}. ${track.label} (${lessons.length})`;
+        trRow.appendChild(catTd);
+        tbody.appendChild(trRow);
+
+        for (const lesson of lessons) {
+          const tr = document.createElement("tr");
+          const nameTd = document.createElement("td");
+          nameTd.className = "matrix-task-cell";
+          const inner = document.createElement("div");
+          inner.className = "matrix-task-cell-inner";
+
+          const lessonBtn = document.createElement("button");
+          lessonBtn.type = "button";
+          lessonBtn.className = "matrix-task-btn";
+          lessonBtn.textContent = lesson.title;
+          lessonBtn.title = `Open "${lesson.title}" in Guided Lessons`;
+          lessonBtn.onclick = () => {
+            const preferredCalc = (Array.isArray(lesson.target_calculators) && lesson.target_calculators.length > 0)
+              ? lesson.target_calculators[0]
+              : getActiveLessonCalcId();
+            openLessonFromHub(preferredCalc, lesson.id);
+          };
+          inner.appendChild(lessonBtn);
+
+          if (isSignatureLesson(lesson)) {
+            const sig = document.createElement("span");
+            sig.className = "signature-badge";
+            sig.textContent = "★ Signature";
+            inner.appendChild(sig);
+          }
+
+          nameTd.appendChild(inner);
+          tr.appendChild(nameTd);
+
+          for (const hw of calcs) {
+            const td = document.createElement("td");
+            td.className = "matrix-support-cell";
+            const targeted = isLessonTargetedForCalc(lesson, hw.id);
+            const supported = targeted && getLessonCompatibility(lesson, hw.id).status !== "none";
+            if (!supported) {
+              const dash = document.createElement("span");
+              dash.className = "matrix-dash";
+              dash.textContent = "—";
+              dash.title = targeted
+                ? `Not supported on ${hw.name}`
+                : `Signature lesson for other hardware`;
+              td.appendChild(dash);
+            } else {
+              const done = isLessonCompleted(lesson.id, hw.id);
+              const btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = done ? "matrix-check-btn" : "matrix-open-btn";
+              btn.textContent = done ? "✓" : "○";
+              btn.title = done
+                ? `Completed "${lesson.title}" on ${hw.name} — click to review`
+                : `Start "${lesson.title}" on ${hw.name}`;
+              btn.setAttribute(
+                "aria-label",
+                done
+                  ? `Completed on ${hw.name} — open lesson`
+                  : `Open lesson on ${hw.name}`
+              );
+              btn.onclick = () => openLessonFromHub(hw.id, lesson.id);
+              td.appendChild(btn);
+            }
+            tr.appendChild(td);
+          }
+          tbody.appendChild(tr);
+        }
+      }
+    } else {
+      const activeCat = state.matrixCategory || "all";
+      const byCat = new Map();
+      for (const cat of categories) byCat.set(cat.id, { category: cat, tasks: [] });
+      for (const task of allTasks) {
+        if (activeCat !== "all" && task.category !== activeCat) continue;
+        const catObj = byCat.get(task.category)?.category || { id: task.category, label: task.category };
+        if (tokens.length > 0 && !taskMatchesTokens(task, catObj, tokens)) continue;
+        if (!byCat.has(task.category)) {
+          byCat.set(task.category, { category: catObj, tasks: [] });
+        }
+        byCat.get(task.category).tasks.push(task);
+      }
+
+      const groups = [...byCat.values()].filter(g => g.tasks.length > 0);
+      if (groups.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = "No tasks match your filter.";
+        tableWrap.appendChild(empty);
+        return;
+      }
+
+      for (const { category, tasks } of groups) {
+        const catTr = document.createElement("tr");
+        catTr.className = "matrix-cat-row";
+        const catTd = document.createElement("td");
+        catTd.colSpan = calcs.length + 1;
+        catTd.textContent = `${category.label || category.id} (${tasks.length})`;
+        catTr.appendChild(catTd);
+        tbody.appendChild(catTr);
+
+        for (const task of tasks) {
+          const tr = document.createElement("tr");
+          const nameTd = document.createElement("td");
+          nameTd.className = "matrix-task-cell";
+          const taskBtn = document.createElement("button");
+          taskBtn.type = "button";
+          taskBtn.className = "matrix-task-btn";
+          taskBtn.textContent = task.title;
+          taskBtn.title = `Open "${task.title}" in Explore Tasks`;
+          taskBtn.onclick = () => openTaskFromHub(task, null);
+          nameTd.appendChild(taskBtn);
+          tr.appendChild(nameTd);
+
+          for (const hw of calcs) {
+            const td = document.createElement("td");
+            td.className = "matrix-support-cell";
+            const supported = Boolean(state.procedures[hw.id] && state.procedures[hw.id][task.id]);
+            if (supported) {
+              const btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = "matrix-check-btn";
+              btn.textContent = "✓";
+              btn.title = `Open "${task.title}" on ${hw.name}`;
+              btn.setAttribute("aria-label", `Supported on ${hw.name} — open procedure`);
+              btn.onclick = () => openTaskFromHub(task, hw.id);
+              td.appendChild(btn);
+            } else {
+              const dash = document.createElement("span");
+              dash.className = "matrix-dash";
+              dash.textContent = "—";
+              dash.title = `Not supported on ${hw.name}`;
+              td.appendChild(dash);
+            }
+            tr.appendChild(td);
+          }
+          tbody.appendChild(tr);
+        }
       }
     }
 
@@ -2773,15 +3324,32 @@ function renderCoverageModal() {
     tableWrap.appendChild(table);
   };
 
+  tasksToggleBtn.addEventListener("click", () => {
+    if (state.progressMatrixMode === "tasks") return;
+    state.progressMatrixMode = "tasks";
+    rebuildMatrixControls();
+    renderMatrixTable();
+  });
+  lessonsToggleBtn.addEventListener("click", () => {
+    if (state.progressMatrixMode === "lessons") return;
+    state.progressMatrixMode = "lessons";
+    rebuildMatrixControls();
+    renderMatrixTable();
+  });
   searchBox.addEventListener("input", (e) => {
     state.matrixSearch = e.target.value;
     renderMatrixTable();
   });
-  catSelect.addEventListener("change", (e) => {
-    state.matrixCategory = e.target.value;
+  groupSelect.addEventListener("change", (e) => {
+    if (state.progressMatrixMode === "lessons") {
+      state.matrixTrack = e.target.value;
+    } else {
+      state.matrixCategory = e.target.value;
+    }
     renderMatrixTable();
   });
 
+  rebuildMatrixControls();
   renderMatrixTable();
 }
 
@@ -2889,19 +3457,28 @@ function getOrderedTracksForCalc(calcId = getActiveLessonCalcId()) {
 
 function applyAppModeVisibility() {
   const isLessons = state.appMode === "lessons";
+  const isProgress = state.appMode === "progress";
+  const mainWorkspace = document.getElementById("mainWorkspace");
+  const mainSidebar = document.getElementById("mainSidebar");
   const tasksSidebar = document.getElementById("tasksSidebarPane");
   const lessonsSidebar = document.getElementById("lessonsSidebarPane");
   const tasksStage = document.getElementById("tasksStagePane");
   const lessonsStage = document.getElementById("lessonsStagePane");
+  const progressStage = document.getElementById("progressStagePane");
 
-  if (tasksSidebar) tasksSidebar.classList.toggle("hidden", isLessons);
-  if (lessonsSidebar) lessonsSidebar.classList.toggle("hidden", !isLessons);
-  if (tasksStage) tasksStage.classList.toggle("hidden", isLessons);
+  if (mainWorkspace) mainWorkspace.classList.toggle("workspace-full", isProgress);
+  if (mainSidebar) mainSidebar.classList.toggle("hidden", isProgress);
+  if (tasksSidebar) tasksSidebar.classList.toggle("hidden", isLessons || isProgress);
+  if (lessonsSidebar) lessonsSidebar.classList.toggle("hidden", !isLessons || isProgress);
+  if (tasksStage) tasksStage.classList.toggle("hidden", isLessons || isProgress);
   if (lessonsStage) lessonsStage.classList.toggle("hidden", !isLessons);
+  if (progressStage) progressStage.classList.toggle("hidden", !isProgress);
 }
 
 function setAppMode(nextMode) {
-  const normalized = nextMode === "lessons" ? "lessons" : "explore";
+  const normalized = nextMode === "lessons"
+    ? "lessons"
+    : (nextMode === "progress" ? "progress" : "explore");
   if (state.appMode === normalized) return;
   state.appMode = normalized;
   saveUserPrefs();
@@ -2912,6 +3489,8 @@ function setAppMode(nextMode) {
     populateLessonFilters();
     renderLessonsSidebar();
     renderLessonStage();
+  } else if (normalized === "progress") {
+    renderProgressHub();
   } else {
     renderSidebar();
     renderStage();
@@ -4365,6 +4944,8 @@ async function importProgressSnapshot(file, { mode = "merge", includePrefs = tru
   renderStage();
   renderLessonsSidebar();
   renderLessonStage();
+  renderProgressHub();
+  syncSettingsModalUI();
   renderBackupModalSummary();
 
   const stats = countProgressStats(cleanedImport);
@@ -4377,8 +4958,102 @@ function clearLocalLessonProgress() {
   saveLessonProgress();
   renderLessonsSidebar();
   renderLessonStage();
+  renderProgressHub();
   renderBackupModalSummary();
   showToast("Cleared all local lesson completions.");
+}
+
+// ==========================================================================
+// Unified Print Hub & Settings Helpers
+// ==========================================================================
+
+function setPrintHubTab(tab) {
+  const normalized = tab === "current" ? "current" : "cheatsheet";
+  state.printHubTab = normalized;
+  const tabsWrap = document.getElementById("printHubTabs");
+  if (tabsWrap) {
+    tabsWrap.querySelectorAll(".print-hub-tab").forEach(btn => {
+      const active = btn.dataset.printTab === normalized;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-selected", String(active));
+    });
+  }
+  const sheetPane = document.getElementById("printTabCheatSheet");
+  const currentPane = document.getElementById("printTabCurrent");
+  if (sheetPane) sheetPane.classList.toggle("hidden", normalized !== "cheatsheet");
+  if (currentPane) currentPane.classList.toggle("hidden", normalized !== "current");
+
+  const modal = document.getElementById("cheatSheetModal");
+  if (modal && !modal.classList.contains("hidden")) {
+    document.body.classList.toggle("cheatsheet-open", normalized === "cheatsheet");
+  }
+  if (normalized === "current") {
+    renderPrintCurrentSummary();
+  }
+}
+
+function renderPrintCurrentSummary() {
+  const summaryEl = document.getElementById("printCurrentSummary");
+  if (!summaryEl) return;
+  if (state.appMode === "lessons") {
+    const lesson = (state.lessonsDoc?.lessons || []).find(l => l.id === state.selectedLessonId);
+    const calcName = state.hardware[getActiveLessonCalcId()]?.name || "Selected calculator";
+    summaryEl.textContent = lesson
+      ? `Prints the active Guided Lesson ("${lesson.title}" on ${calcName}) with its scenario, steps, and formulas.`
+      : `Prints the active Guided Lessons workspace for ${calcName}.`;
+  } else if (state.appMode === "progress") {
+    summaryEl.textContent = "Prints the active Progress Hub, including achievements, per-calculator mastery, and the calculator matrix.";
+  } else {
+    const task = (state.tasksDoc?.tasks || []).find(t => t.id === state.selectedTaskId);
+    const activeNames = getActiveCalculatorIds()
+      .map(id => state.hardware[id]?.name || id)
+      .join(", ");
+    summaryEl.textContent = task
+      ? `Prints the active Explore view for "${task.title}" (${activeNames}).`
+      : `Prints the active Explore Tasks workspace (${activeNames}).`;
+  }
+}
+
+function syncSettingsModalUI() {
+  const prefCompareControl = document.getElementById("prefCompareControl");
+  if (prefCompareControl) {
+    prefCompareControl.querySelectorAll(".seg-btn").forEach(btn => {
+      const active = Number(btn.dataset.prefCount) === state.compareCount;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    });
+  }
+  const prefSupportedOnly = document.getElementById("prefSupportedOnly");
+  if (prefSupportedOnly) {
+    prefSupportedOnly.checked = Boolean(state.supportedOnlyLessons);
+  }
+  const prefCalcSortMode = document.getElementById("prefCalcSortMode");
+  if (prefCalcSortMode) {
+    prefCalcSortMode.value = state.calcSortMode === "name" ? "name" : "brand";
+  }
+}
+
+function resetUserPreferences() {
+  try {
+    window.localStorage.removeItem(PREFS_STORAGE_KEY);
+  } catch (_) {
+    // ignore storage errors
+  }
+  state.compareCount = 1;
+  state.supportedOnlyLessons = true;
+  state.calcSortMode = "brand";
+  const sidebarToggle = document.getElementById("toggleLessonSupportedOnly");
+  if (sidebarToggle) sidebarToggle.checked = true;
+  saveUserPrefs();
+  updateTopbarControls();
+  syncSettingsModalUI();
+  populateLessonFilters();
+  renderSidebar();
+  renderStage();
+  renderLessonsSidebar();
+  renderLessonStage();
+  renderProgressHub();
+  showToast("Reset workspace preferences to defaults.");
 }
 
 function showToast(msg) {

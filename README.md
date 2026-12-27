@@ -18,8 +18,8 @@ It is not a firmware emulator. Instead, you pick a math, engineering, finance, o
 
 - **Side-by-side comparison (1–3 calculators):** Compare workflows on 101 tasks across arithmetic, trigonometry, statistics, matrices, calculus, finance, base-N math, and programming, with interactive keypads, shift callouts, mode branches, hidden register maps, and synchronized stepping.
 - **Hands-on guided lessons:** 58 step-by-step practice lessons across 8 tracks (plus calculator-specific signature lessons) with numeric/hex answer checking, conceptual hints, collapsible keystroke drawers, and per-calculator progress tracking.
-- **Printable pocket cheat sheets:** Generate a compact, multi-column reference sheet for any supported calculator with its shift legend, register map, and keystroke sequences formatted for printing or saving to PDF.
-- **Local progress backup:** Export and import your lesson progress and workspace preferences as a `.json` file from the `⋯` menu.
+- **Progress hub & feature matrix:** Track achievements and per-calculator lesson mastery, resume your next unfinished lesson in one click, and browse an interactive Tasks & Lessons matrix across all 11 models.
+- **Print, cheat sheets & local backup:** Open **Print & Cheat Sheets** from the `⋯` menu to print the active view or a compact 1-page pocket cheat sheet, and use **Settings & Data** to adjust defaults, load custom JSON packs, or export/import local progress as `.json`.
 
 ## Supported Calculators
 

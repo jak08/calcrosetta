@@ -27,6 +27,9 @@
         <button type="button" class="mode-btn" data-mode="lessons" role="tab" aria-selected="false" title="Calculator-in-Hand Guided Lessons with real numerical scenarios (Key: L)">
           📚 Lessons
         </button>
+        <button type="button" class="mode-btn" data-mode="progress" role="tab" aria-selected="false" title="Achievements, per-calculator mastery, and feature matrix (Key: P)">
+          🏆 Progress
+        </button>
       </div>
       <button type="button" id="syncStepsBtn" class="btn btn-toggle hidden" aria-pressed="false" title="Step all visible calculators together in sync (Shift+←/→ always syncs)">
         ⇄ Sync Steps
@@ -48,43 +51,29 @@
           aria-label="More tools"
           aria-haspopup="menu"
           aria-expanded="false"
-          title="More tools (Copy Link, Print / PDF, Pocket Cheat Sheet, Calculator Matrix, Export / Import Progress, Load JSON Pack)"
+          title="More tools (Copy Link, Print &amp; Cheat Sheets, Settings &amp; Data)"
         >⋯</button>
         <div id="toolsMenuDropdown" class="tools-menu-dropdown hidden" role="menu" aria-label="Tools menu">
           <button type="button" id="copyLinkBtn" class="tools-menu-item" role="menuitem" title="Copy shareable link for this view">
             <span class="tools-menu-icon" aria-hidden="true">🔗</span>
             <span>Copy Link</span>
           </button>
-          <button type="button" id="printBtn" class="tools-menu-item" role="menuitem" title="Print or save current view as PDF">
+          <button type="button" id="openPrintHubBtn" class="tools-menu-item" role="menuitem" title="Print the active view or generate a 1-page Pocket Cheat Sheet">
             <span class="tools-menu-icon" aria-hidden="true">🖨</span>
-            <span>Print / PDF</span>
+            <span>Print &amp; Cheat Sheets</span>
           </button>
-          <button type="button" id="openCheatSheetBtn" class="tools-menu-item" role="menuitem" title="Generate a compact 1-page printable Pocket Cheat Sheet for any calculator">
-            <span class="tools-menu-icon" aria-hidden="true">🪪</span>
-            <span>Pocket Cheat Sheet</span>
+          <button type="button" id="openSettingsBtn" class="tools-menu-item" role="menuitem" title="Preferences, progress export/import, and custom JSON packs">
+            <span class="tools-menu-icon" aria-hidden="true">⚙</span>
+            <span>Settings &amp; Data</span>
           </button>
-          <button type="button" id="openCoverageBtn" class="tools-menu-item" role="menuitem" title="Compare supported features and procedures across all calculators">
-            <span class="tools-menu-icon" aria-hidden="true">📊</span>
-            <span>Calculator Matrix</span>
-          </button>
-          <div class="tools-menu-divider" role="separator"></div>
-          <button type="button" id="openBackupModalBtn" class="tools-menu-item" role="menuitem" title="Export or restore your per-calculator lesson progress and preferences as JSON">
-            <span class="tools-menu-icon" aria-hidden="true">💾</span>
-            <span>Export / Import Progress</span>
-          </button>
-          <label class="tools-menu-item" role="menuitem" title="Drop in any hardware, procedure, coverage, or lessons JSON file at runtime without rebuilding">
-            <span class="tools-menu-icon" aria-hidden="true">＋</span>
-            <span>Load Local JSON Pack</span>
-            <input type="file" id="packUploader" accept=".json" multiple hidden />
-          </label>
         </div>
       </div>
     </div>
   </header>
 
-  <main class="workspace">
+  <main class="workspace" id="mainWorkspace">
     <!-- Left Sidebar: Canonical Task Registry OR Guided Lessons -->
-    <aside class="sidebar">
+    <aside class="sidebar" id="mainSidebar">
       <div id="tasksSidebarPane" class="sidebar-pane">
         <div class="sidebar-header">
           <div class="search-wrap">
@@ -154,29 +143,16 @@
       </div>
     </aside>
 
-    <!-- Main Stage: Side-by-Side Calculators OR Guided Lesson Workspace -->
+    <!-- Main Stage: Side-by-Side Calculators, Guided Lessons, OR Progress Hub -->
     <section class="stage">
       <div id="tasksStagePane">
         <div id="taskBanner" class="task-banner"></div>
         <div id="calcGrid" class="calc-grid"></div>
       </div>
       <div id="lessonsStagePane" class="lessons-stage hidden"></div>
+      <div id="progressStagePane" class="progress-stage hidden"></div>
     </section>
   </main>
-
-  <!-- Calculator Feature Matrix Modal -->
-  <div id="coverageModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="coverageModalTitle">
-    <div class="modal-dialog modal-dialog-matrix">
-      <div class="modal-header">
-        <div>
-          <h2 id="coverageModalTitle">📊 Calculator Feature Matrix</h2>
-          <p id="coverageModalSubtitle" class="modal-subtitle"></p>
-        </div>
-        <button type="button" id="closeCoverageBtn" class="modal-close-btn" aria-label="Close calculator feature matrix">×</button>
-      </div>
-      <div id="coverageModalBody" class="modal-body matrix-modal-body"></div>
-    </div>
-  </div>
 
   <!-- Keyboard Shortcuts Cheat-Sheet Modal -->
   <div id="shortcutsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="shortcutsModalTitle">
@@ -194,6 +170,10 @@
           <div class="shortcut-row">
             <div class="shortcut-keys"><kbd>L</kbd></div>
             <div class="shortcut-desc">Toggle between <strong>Explore Tasks</strong> and <strong>📚 Lessons</strong></div>
+          </div>
+          <div class="shortcut-row">
+            <div class="shortcut-keys"><kbd>P</kbd></div>
+            <div class="shortcut-desc">Open the <strong>🏆 Progress</strong> Hub (achievements, mastery &amp; feature matrix)</div>
           </div>
           <div class="shortcut-row">
             <div class="shortcut-keys"><kbd>?</kbd></div>
@@ -248,52 +228,107 @@
     </div>
   </div>
 
-  <!-- Printable 1-Page Pocket Cheat Sheet Modal -->
+  <!-- Unified Print & Cheat Sheets Modal -->
   <div id="cheatSheetModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="cheatSheetModalTitle">
     <div class="modal-dialog modal-dialog-cheatsheet">
       <div class="modal-header cheatsheet-modal-header">
         <div>
-          <h2 id="cheatSheetModalTitle">🪪 Pocket Cheat Sheet</h2>
-          <p id="cheatSheetModalSubtitle" class="modal-subtitle">Compact 1-page printable quick reference for all supported procedures &amp; registers</p>
+          <h2 id="cheatSheetModalTitle">🖨 Print &amp; Cheat Sheets</h2>
+          <p id="cheatSheetModalSubtitle" class="modal-subtitle">Print the current view or generate a 1-page printable Pocket Cheat Sheet</p>
         </div>
         <div class="cheatsheet-modal-actions">
-          <select id="cheatSheetCalcSelect" class="cheatsheet-calc-select" aria-label="Select calculator for cheat sheet"></select>
-          <button type="button" id="printCheatSheetBtn" class="btn cheatsheet-print-btn">🖨 Print / Save 1-Page PDF</button>
-          <button type="button" id="closeCheatSheetBtn" class="modal-close-btn" aria-label="Close pocket cheat sheet">×</button>
+          <div class="print-hub-tabs" id="printHubTabs" role="tablist" aria-label="Print mode">
+            <button type="button" class="print-hub-tab active" data-print-tab="cheatsheet" role="tab" aria-selected="true">🪪 1-Page Pocket Cheat Sheet</button>
+            <button type="button" class="print-hub-tab" data-print-tab="current" role="tab" aria-selected="false">🖨 Print Current View</button>
+          </div>
+          <button type="button" id="closeCheatSheetBtn" class="modal-close-btn" aria-label="Close print and cheat sheets modal">×</button>
         </div>
       </div>
-      <div class="modal-body cheatsheet-modal-body">
-        <div id="cheatSheetContent" class="cheatsheet-sheet"></div>
+      <div id="printTabCheatSheet" class="print-hub-pane">
+        <div class="cheatsheet-toolbar">
+          <div class="cheatsheet-toolbar-left">
+            <label for="cheatSheetCalcSelect" class="cheatsheet-toolbar-label">Calculator</label>
+            <select id="cheatSheetCalcSelect" class="cheatsheet-calc-select" aria-label="Select calculator for cheat sheet"></select>
+          </div>
+          <button type="button" id="printCheatSheetBtn" class="btn cheatsheet-print-btn">🖨 Print / Save 1-Page PDF</button>
+        </div>
+        <div class="modal-body cheatsheet-modal-body">
+          <div id="cheatSheetContent" class="cheatsheet-sheet"></div>
+        </div>
+      </div>
+      <div id="printTabCurrent" class="print-hub-pane hidden">
+        <div class="modal-body print-current-body">
+          <div class="print-current-card">
+            <div class="print-current-title">Print Active Workspace View</div>
+            <p id="printCurrentSummary" class="print-current-desc"></p>
+            <button type="button" id="printCurrentViewBtn" class="btn cheatsheet-print-btn">🖨 Print / Save Current View as PDF</button>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- Progress Backup & Restore Modal -->
-  <div id="backupModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="backupModalTitle">
-    <div class="modal-dialog modal-dialog-compact">
+  <!-- Unified Settings & Data Modal -->
+  <div id="settingsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+    <div class="modal-dialog modal-dialog-settings">
       <div class="modal-header">
         <div>
-          <h2 id="backupModalTitle">💾 Export / Import Progress</h2>
-          <p class="modal-subtitle">Back up or restore your per-calculator lesson completions and workspace preferences</p>
+          <h2 id="settingsModalTitle">⚙ Settings &amp; Data</h2>
+          <p class="modal-subtitle">Workspace preferences, progress backup &amp; restore, and custom JSON packs</p>
         </div>
-        <button type="button" id="closeBackupBtn" class="modal-close-btn" aria-label="Close progress backup modal">×</button>
+        <button type="button" id="closeSettingsBtn" class="modal-close-btn" aria-label="Close settings and data modal">×</button>
       </div>
       <div class="modal-body backup-modal-body">
-        <div id="backupSummaryCard" class="backup-summary-card"></div>
-
+        <!-- Section 1: Preferences -->
         <div class="backup-section">
-          <div class="backup-section-title">Export Snapshot</div>
-          <p class="backup-section-desc">Downloads a timestamped <code>.json</code> snapshot containing <code>calcrosetta_lesson_progress_v2</code> and <code>calcrosetta_prefs_v1</code>.</p>
-          <button type="button" id="exportProgressBtn" class="btn backup-primary-btn">⬇ Export Progress (.json)</button>
+          <div class="backup-section-title">Preferences</div>
+          <div class="settings-grid">
+            <div class="settings-row">
+              <div class="settings-label">
+                <strong>Default Compare View</strong>
+                <span>Number of calculators shown side-by-side in Explore Tasks</span>
+              </div>
+              <div class="seg-control settings-seg-control" id="prefCompareControl" role="group" aria-label="Default compare view">
+                <button type="button" class="seg-btn" data-pref-count="1" aria-pressed="false">1</button>
+                <button type="button" class="seg-btn" data-pref-count="2" aria-pressed="false">2</button>
+                <button type="button" class="seg-btn" data-pref-count="3" aria-pressed="false">3</button>
+              </div>
+            </div>
+            <div class="settings-row">
+              <div class="settings-label">
+                <strong>Lessons: Supported Only</strong>
+                <span>Hide incompatible lessons by default when switching calculators</span>
+              </div>
+              <label class="settings-toggle">
+                <input type="checkbox" id="prefSupportedOnly" />
+                <span>Enabled</span>
+              </label>
+            </div>
+            <div class="settings-row">
+              <div class="settings-label">
+                <strong>Calculator Dropdown Sort</strong>
+                <span>Group models by manufacturer or list alphabetically</span>
+              </div>
+              <select id="prefCalcSortMode" class="cheatsheet-calc-select" aria-label="Default calculator sort order">
+                <option value="brand">Brand (Grouped)</option>
+                <option value="name">Name (A–Z)</option>
+              </select>
+            </div>
+          </div>
+          <div class="settings-actions-row">
+            <button type="button" id="resetPrefsBtn" class="btn btn-secondary">↺ Reset Preferences</button>
+          </div>
         </div>
 
+        <!-- Section 2: Progress Backup -->
         <div class="backup-section">
-          <div class="backup-section-title">Import Snapshot</div>
-          <p class="backup-section-desc">Select a previously exported CalcRosetta progress <code>.json</code> file to restore completions across calculators.</p>
+          <div class="backup-section-title">Progress Backup</div>
+          <div id="backupSummaryCard" class="backup-summary-card"></div>
+          <p class="backup-section-desc">Export a timestamped <code>.json</code> snapshot of <code>calcrosetta_lesson_progress_v2</code> and <code>calcrosetta_prefs_v1</code>, or import a saved backup.</p>
           <div class="backup-options">
             <label class="backup-radio">
               <input type="radio" name="importProgressMode" value="merge" checked />
-              <span><strong>Merge</strong> with existing completions</span>
+              <span><strong>Merge</strong> imported completions with existing progress</span>
             </label>
             <label class="backup-radio">
               <input type="radio" name="importProgressMode" value="replace" />
@@ -301,15 +336,30 @@
             </label>
             <label class="backup-checkbox">
               <input type="checkbox" id="importIncludePrefs" checked />
-              <span>Also restore workspace preferences (selected calculator &amp; filters)</span>
+              <span>Also restore workspace preferences</span>
             </label>
           </div>
           <div class="backup-import-actions">
-            <label class="btn backup-secondary-btn" for="importProgressInput">
-              ⬆ Import Progress (.json)
-              <input type="file" id="importProgressInput" accept=".json,application/json" hidden />
-            </label>
+            <div class="backup-btn-group">
+              <button type="button" id="exportProgressBtn" class="btn backup-primary-btn">⬇ Export Progress (.json)</button>
+              <label class="btn backup-secondary-btn" for="importProgressInput">
+                ⬆ Import Progress (.json)
+                <input type="file" id="importProgressInput" accept=".json,application/json" hidden />
+              </label>
+            </div>
             <button type="button" id="clearProgressBtn" class="btn backup-danger-btn" title="Clear local per-calculator lesson completions">Clear Local Progress</button>
+          </div>
+        </div>
+
+        <!-- Section 3: Advanced (Custom Packs) -->
+        <div class="backup-section">
+          <div class="backup-section-title">Advanced · Custom Packs</div>
+          <p class="backup-section-desc">Load local hardware, procedure, coverage, or lesson <code>.json</code> files directly into this session without rebuilding.</p>
+          <div>
+            <label class="btn btn-secondary settings-pack-btn" for="packUploader">
+              ＋ Load Local JSON Pack
+              <input type="file" id="packUploader" accept=".json" multiple hidden />
+            </label>
           </div>
         </div>
       </div>

@@ -14,6 +14,9 @@
       ],
       "category": "Base-N & Multi-Skill Capstones",
       "difficulty": "Intermediate",
+      "calculator_notes": {
+        "hp42s": "HP-42S provides circular 36-bit ROTXY under ■ BASE → LOGIC (positive X rotates right, negative X rotates left) instead of SL/SR — shift left k bits via −k ROTXY (or × 2^k in BASE) and shift right 4 bits on 0x7E0 via 4 ROTXY (or ÷ 10h in BASE)."
+      },
       "scenario": "A 16-bit SPI peripheral control register packs three fields into one word: [bits 15..12: 4-bit Device ID], [bits 11..4: 8-bit Payload], and [bits 3..0: 4-bit Mode]. Pack Device ID = 11, Payload = 165, and Mode = 3 into a single 16-bit control word, then unpack the middle 8-bit payload from an incoming telemetry word 0xD7E2 using a bitmask and right shift.",
       "steps": [
         {
@@ -110,6 +113,9 @@
       ],
       "category": "Base-N & Multi-Skill Capstones",
       "difficulty": "Intermediate",
+      "exclude_calculators": [
+        "hp42s"
+      ],
       "scenario": "Fixed-width two's-complement CPUs distinguish Arithmetic Shift Right (ASR, which preserves the sign bit for signed division by powers of 2) from Logical Shift Right (SR, which shifts 0s into the most-significant bit). Working in 8-bit Signed Two's-Complement mode (WSIZE = 8, range −128 to +127), compare ASR and SR on −48 (0xD0), then observe signed overflow wrapping and the out-of-range flag (G) on 100 + 50.",
       "steps": [
         {

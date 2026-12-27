@@ -3147,6 +3147,25 @@ body {
   align-items: center;
   gap: 6px;
 }
+.settings-about-section {
+  background: rgba(15, 23, 42, 0.45);
+}
+.settings-about-links {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.settings-about-link {
+  font-size: 12px;
+  font-weight: 600;
+  color: #7dd3fc;
+  text-decoration: none;
+}
+.settings-about-link:hover {
+  color: #bae6fd;
+  text-decoration: underline;
+}
 
 /* ==========================================================================
    Printable 1-Page Pocket Cheat Sheet Modal

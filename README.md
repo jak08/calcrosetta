@@ -61,3 +61,8 @@ python3 scripts/build_bundle.py
 ```
 
 See [SPEC.md](SPEC.md) for the data format overview.
+
+## Credits & Attribution
+
+CalcRosetta is an independent educational companion and is not affiliated with or endorsed by HP, Texas Instruments, or Casio. See [CREDITS.md](CREDITS.md) for official manual citations, community references, license notices, and trademark details.
+

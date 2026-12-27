@@ -8,18 +8,18 @@
 
 | Calculator | Ref Features | CalcRosetta Procs | Missing (Exact) | Missing (Broad) | Over-Claim (Exact) | Over-Claim (Broad) | Lesson Flags |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **HP-12C** (`hp12c`) | 66 | 39 | 0 | 0 | 0 | 0 | 4 |
+| **HP-12C** (`hp12c`) | 66 | 39 | 0 | 0 | 0 | 0 | 3 |
 | **HP-15C** (`hp15c`) | 80 | 42 | 0 | 1 | 0 | 0 | 0 |
 | **HP-16C** (`hp16c`) | 57 | 24 | 0 | 0 | 1 | 0 | 2 |
-| **HP-35s** (`hp35s`) | 100 | 41 | 2 | 4 | 2 | 1 | 3 |
-| **HP-42S** (`hp42s`) | 101 | 44 | 0 | 6 | 1 | 0 | 3 |
+| **HP-35s** (`hp35s`) | 100 | 42 | 1 | 4 | 2 | 1 | 3 |
+| **HP-42S** (`hp42s`) | 101 | 44 | 0 | 6 | 1 | 0 | 2 |
 | **HP 50g** (`hp50g`) | 157 | 73 | 4 | 2 | 0 | 0 | 0 |
 | **HP Prime** (`hpprime`) | 133 | 83 | 1 | 0 | 8 | 3 | 11 |
 
 - **Mapped canonical tasks audited:** 81 / 101
-- **Exact potential missing features:** 7 (plus 13 broad/partial)
+- **Exact potential missing features:** 6 (plus 13 broad/partial)
 - **Exact potential over-claims / upstream omissions:** 12 (plus 4 broad/partial)
-- **Guided lesson capability flags:** 18 task-level + 5 prompt-math heuristic flags across 58 lessons
+- **Guided lesson capability flags:** 17 task-level + 4 prompt-math heuristic flags across 58 lessons
 
 ---
 
@@ -32,10 +32,10 @@
 - None.
 
 ### 3. Guided Lessons Cross-Check
-- **[Prompt math | full]** `display-modes-fix-sci-eng` (Display Modes: FIX, SCI & ENG): ENG display notation (`engineering-number-format`=Absent)
-- **[Prompt math | full]** `logarithms-ph-decibels` (Logarithms, pH & Decibels): Common logarithm (log10) (`log-x`=Absent)
+- **[Prompt math | full]** `logarithms-ph-decibels` (Logarithms, pH & Decibels) *(has `calculator_notes` tip)*: Common logarithm (log10) (`log-x`=Absent)
 - **[Prompt math | partial]** `force-vector-resultant` (2D Force Vector Resultant): Polar <-> rectangular coordinate conversions (`polar-rectangular-conversions`=Absent)
 - **[Prompt math | partial]** `capstone-structural-truss-beam` (Capstone: Structural Truss & Beam Analysis): Polar <-> rectangular coordinate conversions (`polar-rectangular-conversions`=Absent)
+- **[Exclusion verified]** `display-modes-fix-sci-eng` (Display Modes: FIX, SCI & ENG): excluded & confirmed missing `engineering-number-format` (ENG display notation).
 
 ## HP-15C (`hp15c` ← `HP-15C`)
 
@@ -68,7 +68,6 @@
 ### 1. Potential Missing Features (Reference says YES, CalcRosetta lacks procedure)
 **High-confidence (exact mapping):**
 - `cas.equation_writer` (Build Expressions in the Equation Writer) — in `not_supported_tasks`; Ref: `equation-writer`=Yes. _Interactive equation writer / algebraic equation editor._
-- `trig.physical_constants` (Unit-Attached Physical Constants Library (CONLIB / CONST)) — in `not_supported_tasks`; Ref: `physics-constants`=40. _Built-in physical constants library (CONLIB / CONST)._
 **Context-dependent (broad mapping):**
 - `base_n.double_math_remainder` (Double-Precision Multiply/Divide & Remainder) — in `not_supported_tasks`; Ref: `integer-remainder`=Yes. _Double-width integer multiply/divide or integer remainder (RMD/MOD)._
 - `programming.custom_menus` (Custom & Programmable Soft Menus (CUSTOM / VARMENU / MENU)) — in `not_supported_tasks`; Ref: `softkeys-labeled-by-display-menus`=Yes. _Soft-key display menus / programmable custom menus._
@@ -105,7 +104,7 @@
 ### 3. Guided Lessons Cross-Check
 - **[Task conflict | full]** `embedded-register-bitmasking` (Embedded Register Bitmasking): `base_n.bit_shift_rotate` (missing `logical-shift`=Absent, `arithmetic-shift-right`=Absent, `rotate`=Absent, `rotate-through-carry`=Absent)
 - **[Task conflict | full]** `bitfield-packing-unpacking-registers` (Bit-Field Packing & Unpacking (Hardware Registers)): `base_n.bit_shift_rotate` (missing `logical-shift`=Absent, `arithmetic-shift-right`=Absent, `rotate`=Absent, `rotate-through-carry`=Absent)
-- **[Task conflict | partial]** `arithmetic-vs-logical-shifts-overflow` (Arithmetic vs. Logical Shifts & Signed Overflow): `base_n.bit_shift_rotate` (missing `logical-shift`=Absent, `arithmetic-shift-right`=Absent, `rotate`=Absent, `rotate-through-carry`=Absent)
+- **[Exclusion review]** `arithmetic-vs-logical-shifts-overflow` (Arithmetic vs. Logical Shifts & Signed Overflow): in `exclude_calculators`, no heuristic mismatch detected.
 
 ## HP 50g (`hp50g` ← `HP 50g`)
 

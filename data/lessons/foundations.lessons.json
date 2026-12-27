@@ -43,7 +43,7 @@
       "tags": ["circuits", "physics"],
       "category": "Foundations & Entry Fluency",
       "difficulty": "Beginner",
-      "exclude_calculators": ["hp16c"],
+      "exclude_calculators": ["hp16c", "hp12c"],
       "scenario": "A bench power supply applies V = 12.6 V across a test load drawing I = 0.00475 A (4.75 mA). Switching fluently between Fixed decimal places (FIX), Scientific notation (SCI), and Engineering multiples of 10³ (ENG) keeps circuit values readable without changing internal precision.",
       "steps": [
         {
@@ -76,7 +76,7 @@
       "category": "Foundations & Entry Fluency",
       "difficulty": "Beginner",
       "calculator_notes": {
-        "hp16c": "HP-16C boots in integer mode where '.' is inactive — press f FLOAT 4 first to enter decimals in this lesson (perform arithmetic on the stack then STO 1 / RCL 1 since HP-16C has no STO+, and press DEC or HEX to return to integer mode afterward)."
+        "hp16c": "HP-16C boots in integer mode where '.' is inactive — press f FLOAT 4 first to enter decimals (and DEC or HEX afterward). Also note HP-16C does not support direct STO+/RCL+ register arithmetic: use RCL 1, compute on the stack (+ / ×), then STO 1 to update memory."
       },
       "scenario": "You are preparing a lab equipment purchase order where each sensor module has a base price of $42.75, incurs $8.50 in flat calibration/shipping per unit, and is taxed at 7.5% (× 1.075). Use your calculator's storage memory (STO/RCL or variables) to accumulate the landed unit cost and scale it cleanly.",
       "steps": [

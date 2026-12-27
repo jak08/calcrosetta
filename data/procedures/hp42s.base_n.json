@@ -524,7 +524,7 @@
         "LAST X": "Bit rotation count x"
       },
       "hidden_registers_used": [],
-      "notes": "Because ROTXY wraps bits around the 36-bit word, a logical shift (zero-fill) can be achieved by masking off the wrapped bits with AND (e.g., rotate left 4 with X = −4, then AND FFFFFFFFF0h; Ch. 16, pp. 250–251)."
+      "notes": "HP-42S provides circular 36-bit ROTXY (not dedicated SL, SR, or ASR keys). For zero-filled logical shifts, either multiply/divide by 2^k inside the BASE menu (e.g. × 10h / ÷ 10h for ±4 bits) or mask off wrapped bits with AND after ROTXY (Ch. 16, pp. 250–251)."
     }
   ]
 }

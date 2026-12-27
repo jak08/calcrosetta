@@ -14,6 +14,9 @@
       ],
       "category": "Base-N & Multi-Skill Capstones",
       "difficulty": "Advanced",
+      "calculator_notes": {
+        "hp42s": "HP-42S uses fixed 36-bit two's-complement integers and provides circular ROTXY (not dedicated SL/SR) under ■ BASE → LOGIC — for Step 3 (>> 4 on 0x3C0), use 4 ROTXY (the low 4 bits are 0) or divide by 10h (2⁴) while the BASE menu is open."
+      },
       "scenario": "A microcontroller's 16-bit peripheral status register reads 0xA7C5 in hexadecimal. Bits 9..4 encode a 6-bit error code field, isolated by the mask 0x03F0. Use your calculator's Base-N and bitwise operations to inspect the register, isolate the field, and shift it down to read the error code.",
       "steps": [
         {

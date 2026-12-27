@@ -11,6 +11,9 @@
       "tags": ["chemistry", "physics"],
       "category": "Algebra & Functions",
       "difficulty": "Beginner",
+      "calculator_notes": {
+        "hp12c": "HP-12C has g LN and g eˣ but no dedicated LOG / 10ˣ key — compute log₁₀(x) via change of base: key x, press g LN, then 10 g LN ÷ (and for 10ˣ, key 10 ENTER x yˣ)."
+      },
       "scenario": "Base-10 logarithms (log₁₀), natural logarithms (ln), and exponential powers govern chemistry acidity scales, audio/RF decibels, and radioactive decay. Practice all three log/exponential workflows on your calculator.",
       "steps": [
         {

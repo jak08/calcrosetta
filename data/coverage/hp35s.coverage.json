@@ -55,7 +55,6 @@
     "graphing.plot_2d",
     "programming.custom_menus",
     "programming.print_graphics",
-    "trig.physical_constants",
     "cas.trig_exp_rewrite",
     "cas.polynomial_arithmetic",
     "graphing.polar_parametric_conic",
@@ -108,8 +107,12 @@
           "task_id": "finance.percent_change"
         },
         {
-          "title": "10 Keyboard Unit Conversions & 41 CODATA Physics Constants (↰ CONST)",
+          "title": "10 Keyboard Unit Conversions (→°F/°C, →lb/kg, →MILE/KM, →in/cm, →gal/l)",
           "task_id": "graphing.units_convert"
+        },
+        {
+          "title": "41 Built-In CODATA Physical Constants Library (↰ CONST)",
+          "task_id": "trig.physical_constants"
         },
         {
           "title": "HMS Time/Angle Conversions & DEG ↔ RAD (keys 8 & 9)",

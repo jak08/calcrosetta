@@ -300,6 +300,55 @@
             "I / (i)"
           ],
           "notes": "Use f x≷I (on GTO) or f x≷(i) (on GSB) to swap X directly with I or register R[I] (p. 70)."
+        },
+        {
+          "id": "stack_update",
+          "label": "Update Register via Stack (RCL n → op → STO n)",
+          "summary": "HP-16C has no STO+/−/×/÷ register arithmetic — recall Rn, operate on the stack, and store back to Rn.",
+          "steps": [
+            {
+              "type": "key",
+              "key_id": "RCL",
+              "explain": "Press RCL to bring the current register value onto the stack (Section 6, p. 66)."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_0",
+              "lcd_preview": "0010 h",
+              "explain": "Recalls R0 into X (stack lifts)."
+            },
+            {
+              "type": "input",
+              "label": "Key in the delta or factor (e.g. 5)",
+              "lcd_preview": "5 h",
+              "explain": "Enter the operand into X (R0 moves up into Y)."
+            },
+            {
+              "type": "key",
+              "key_id": "ADD",
+              "lcd_preview": "0015 h",
+              "explain": "Execute +, −, ×, or ÷ on the stack to compute the updated value."
+            },
+            {
+              "type": "key",
+              "key_id": "STO",
+              "explain": "Press STO to write the updated stack result back into the register."
+            },
+            {
+              "type": "key",
+              "key_id": "NUM_0",
+              "lcd_preview": "0015 h",
+              "explain": "Stores the new value back into R0 (p. 66)."
+            }
+          ],
+          "result_state": {
+            "R0": "Updated register value (computed on the stack)",
+            "X": "Same updated value"
+          },
+          "hidden_registers_used": [
+            "R0–R9 / R.0–R.9"
+          ],
+          "notes": "Unlike the HP-12C/15C/42S, the HP-16C omits direct STO +/−/×/÷ and RCL +/−/×/÷ register arithmetic — always use RCL n, operate on the stack, then STO n (Sec. 6, p. 66)."
         }
       ],
       "result_state": {
@@ -309,7 +358,7 @@
       "hidden_registers_used": [
         "I / (i)"
       ],
-      "notes": "Press f REG (on x≷y) to clear all allocated storage registers to 0 without affecting program memory or Index register I (p. 65)."
+      "notes": "Important: HP-16C does NOT support direct STO +/−/×/÷ or RCL +/−/×/÷ register arithmetic — recall Rn to the stack, compute, and STO n back. Press f REG (on x≷y) to clear all allocated storage registers to 0 without affecting program memory or Index register I (pp. 65–66)."
     },
     {
       "task_id": "basics.memory_allocation",
